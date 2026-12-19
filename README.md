@@ -120,7 +120,10 @@ Each region of `regions.txt` belongs to one category:
 | `game`: compiled C | 0x32208-0x74B80, without libc | 266,408 B, 1,108 functions | - |
 | `libc`: C library (printf family) | 0x3DD2C-0x3F5FC, data 0xA12D8-0xA13D8 | 6,352 B, 8 functions | 256 B |
 | `data`: tables and text | 0x74B80-0x12F284 and 0x274248-0x293A9E, without libc | - | 892,506 B |
-| `gfx`: 2D graphics (tiles, colours, screen layouts) | 0x12F284-0x274248 | - | 1,331,140 B, not counted |
+
+The rest of the image, 0x12F284-0x274248, is 2D graphics (category `gfx`). They are never
+source: every build copies them from your dump, and the numbers here and on the page leave
+them out.
 
 What counts as done:
 
@@ -130,9 +133,6 @@ What counts as done:
 - **Functions:** the same, counted in `func` units.
 - **Data:** bytes placed by a source file (a C file's `.rodata` and so on).
   Copied original bytes do not count.
-- **2D graphics** are not meant to become source. Every build copies them from your own
-  dump; they are listed with their size, and the meter's percentages leave them out. The
-  3D models and the sound are in other chips of the game and no part of this project.
 
 Most tables have no source yet. The C half's `.rodata` (constants and string literals)
 runs from about 0x92C34 to 0xB4350: each C function's block follows the previous

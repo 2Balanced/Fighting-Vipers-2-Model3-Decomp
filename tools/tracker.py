@@ -6,7 +6,7 @@
 tools/build.py calls update() after every build whose image equals the original, so a
 normal build keeps the tracker current. Written to docs/progress/:
 
-  data.js          what the page draws: every unit of the image with its place, size, source
+  data.js          what the page draws: every unit of the program with its place, size, source
                    file, calls and data, and the history (plain JSON behind an assignment, so
                    the page also opens from a file:// path)
   history.jsonl    one snapshot per commit that changed something, oldest first (see below)
@@ -45,15 +45,14 @@ BRANCH = "main"
 FINGERPRINT_PATHS = ("src", "include", "config")
 PLACEHOLDER = re.compile(r"(F|D|lbl)_[0-9A-F]+")
 
-# id, name on the page and the meter, what is in it, what its units are called. Those in
-# FROM_DUMP are shown with their size only, and the percentages leave them out.
+# id, name on the page and the meter, what is in it, what its units are called. The report's
+# categories in FROM_DUMP are not listed: the page and the meter leave them out.
 CATEGORIES = [
     ("game", "Game code", "compiled C", "function"),
     ("libc", "C library", "compiled C", "function"),
     ("asm", "Hand-written assembly", "system and drawing code", "routine"),
     ("boot", "Boot", "exception vectors and reset", "routine"),
     ("data", "Tables and text", "fighter moves, numbers, messages", ""),
-    ("gfx", "2D graphics", "always from your own dump", ""),
 ]
 KINDS = {"func": 0, "data": 1, "placed": 2, "original": 3}
 
@@ -151,9 +150,13 @@ def data_pointers(gen, regions):
 
 
 # ---- the page's data -------------------------------------------------------------------
+def tracked_regions():
+    return [r for r in fv2.read_regions() if r.category not in FROM_DUMP]
+
+
 def collect(report, gen, objdir):
-    """Every byte of the image as rows in address order, and what the rows point to."""
-    regions = fv2.read_regions()
+    """Every byte of the categories as rows in address order, and what the rows point to."""
+    regions = tracked_regions()
     cat_index = {c[0]: i for i, c in enumerate(CATEGORIES)}
     calls, pointers = references(gen), data_pointers(gen, regions)
     files = sorted({r["source"] for r in report["units"] + report["data"] if r["source"]})
@@ -195,17 +198,15 @@ def collect(report, gen, objdir):
                                  cat=cat_index[p["category"]], file=file_index[p["source"]], done=p["matched"]))
                 a = p["end"]
     rows.sort(key=lambda r: r["start"])
-    at = 0
-    for r in rows:                                  # every byte once
-        if r["start"] != at:
-            raise ValueError(f"tracker: hole or overlap at {at:#x}")
-        at = r["end"]
+    if any(a["end"] > b["start"] for a, b in zip(rows, rows[1:])) \
+            or sum(r["end"] - r["start"] for r in rows) != sum(r.end - r.start for r in regions):
+        raise ValueError("tracker: the rows do not cover every byte once")
     index = {r["start"]: i for i, r in enumerate(rows)}
     for r in rows:
         r["calls"] = sorted(index[t] for t in calls.get(r["start"], ()))
         r["uses"] = sorted(sym_index[s] for s in uses.get(r["start"], ()))
         r["ptrs"] = pointers.get(r["start"], [])
-    return dict(rows=rows, files=files, symbols=symbols, size=at)
+    return dict(rows=rows, files=files, symbols=symbols, size=rows[-1]["end"])
 
 
 def _symbol_key(name):
@@ -239,15 +240,17 @@ def totals(report, rows):
 
 def todays_rows(history, report, rows):
     """The snapshots with today's categories. What one from before a category existed counted as
-    `data` moves to the new category, so every row reads the same from the first snapshot on."""
+    `data` moves to the new category, so every row reads the same from the first snapshot on.
+    Those in FROM_DUMP are only here to be taken out of the older ones' `data`."""
+    index = {c[0]: i for i, c in enumerate(CATEGORIES)}
     size = {c["id"]: c["code_total"] + c["data_total"] for c in report["categories"]}
     done, out = set(), []
     for e in history:
         done = (done | addresses(e, "new")) - addresses(e, "gone")
         e = dict(e, data=list(e["data"]))
-        for i, (cid, *_) in enumerate(CATEGORIES):
+        for cid in size:
             if cid not in e:
-                n = sum(r["end"] - r["start"] for r in rows if r["cat"] == i and r["start"] in done)
+                n = sum(r["end"] - r["start"] for r in rows if r["cat"] == index.get(cid) and r["start"] in done)
                 e[cid] = [0, 0, n, size[cid]]
                 e["data"][2] -= n
                 e["data"][3] -= size[cid]
@@ -308,13 +311,12 @@ def write_data(data, history, report):
         while row[-1] == [] or (len(row) == 8 and row[-1] == 0):
             row.pop()
         lines.append(js(row))
-    slim = [{k: v for k, v in e.items() if k not in ("new", "gone", "model")}
+    slim = [{k: v for k, v in e.items() if k not in ("new", "gone", "model", *FROM_DUMP)}
             for e in todays_rows(history, report, data["rows"])]
     head = dict(repo=REPO, branch=BRANCH, size=data["size"], sha1=report["orig_sha1"],
-                categories=[dict(id=c[0], name=c[1], about=c[2], unit=c[3], counted=c[0] not in FROM_DUMP)
-                            for c in CATEGORIES],
+                categories=[dict(id=c[0], name=c[1], about=c[2], unit=c[3]) for c in CATEGORIES],
                 regions=[[r.start, r.end, [c[0] for c in CATEGORIES].index(r.category), 1 if r.kind == "code" else 0]
-                         for r in fv2.read_regions()])
+                         for r in tracked_regions()])
     text = ("// Written by tools/tracker.py from the last build. Do not edit.\n"
             "window.PROGRESS = {\n"
             f"\"info\": {js(head)},\n"
@@ -335,22 +337,19 @@ def _percent(part, whole):
 
 def meter_rows(report):
     """(name, done, total, text) per category, in the page's order, and the two totals: the code, and
-    everything outside FROM_DUMP, whose rows have None for done."""
-    cats = {c["id"]: c for c in report["categories"]}
+    code and data together."""
+    cats = {c["id"]: c for c in report["categories"] if c["id"] not in FROM_DUMP}
     rows = []
     for cid, name, _, unit in CATEGORIES:
         c = cats[cid]
-        if cid in FROM_DUMP:
-            rows.append((name, None, None, f"{c['data_total'] / 1024:,.0f} KB, not counted: always from your own dump"))
-        elif unit:
+        if unit:
             done, total, n, of = c["code_matched"], c["code_total"], c["funcs_matched"], c["funcs_total"]
             rows.append((name, done, total, f"{n:,} of {of:,} {unit}s"))
         else:
             done, total = c["data_matched"], c["data_total"]
             rows.append((name, done, total, f"{done / 1024:,.0f} of {total / 1024:,.0f} KB"))
     code = [sum(c[k] for c in cats.values()) for k in ("code_matched", "code_total")]
-    both = [code[i] + sum(c[k] for c in cats.values() if c["id"] not in FROM_DUMP)
-            for i, k in enumerate(("data_matched", "data_total"))]
+    both = [code[i] + sum(c[k] for c in cats.values()) for i, k in enumerate(("data_matched", "data_total"))]
     return rows, code, both
 
 
@@ -383,9 +382,6 @@ def write_meter(report):
         for i, (cat, done, total, text) in enumerate(rows):
             y = top + step * i
             out.append(f'<text class="a" x="{left}" y="{y}">{cat}</text>')
-            if done is None:
-                out.append(f'<text class="b" x="{bar_x}" y="{y}">{text}</text>')
-                continue
             out.append(f'<rect x="{bar_x}" y="{y - 11}" width="{bar_w}" height="12" rx="4" fill="{c["track"]}"/>')
             if done:
                 out.append(f'<rect x="{bar_x}" y="{y - 11}" width="{max(3.0, bar_w * done / total):.1f}" height="12" '

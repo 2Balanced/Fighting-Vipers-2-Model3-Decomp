@@ -12,7 +12,6 @@ if (!P) {
 // ---- data ------------------------------------------------------------------------------
 const FUNC = 0, TABLE = 1, PLACED = 2, ORIGINAL = 3;                // kinds, as in tracker.py
 const { categories: CATS, regions: REGIONS, repo: REPO, branch: BRANCH } = P.info;
-const COUNTED = CATS.filter(c => c.counted);                        // the 2D graphics always come from the dump
 const HISTORY = P.history, LAST = HISTORY.length - 1;
 const hex = (v, digits = 6) => "0x" + v.toString(16).toUpperCase().padStart(digits, "0");
 const int = v => Math.round(v).toLocaleString("en");
@@ -32,7 +31,7 @@ for (const u of units) {
     const what = { ".rodata": "Constants", ".data": "Data" }[P.units[u.i][2]] || "Data";
     u.name = `${what} of ${f ? f.name : P.files[u.file]}`;
     if (f) u.model = f.model;
-  } else if (u.kind === ORIGINAL) u.name = `${CATS[u.cat].counted ? "Original data" : CATS[u.cat].name} at ${hex(u.start, 1)}`;
+  } else if (u.kind === ORIGINAL) u.name = `Original data at ${hex(u.start, 1)}`;
 }
 // The order within a step of the replay: smallest first, as the work went. The history only
 // records whole steps, so the page calls anything between two of them approximate.
@@ -49,12 +48,14 @@ const unitAt = a => {
   while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (units[mid].start <= a) lo = mid; else hi = mid - 1; }
   return units[lo];
 };
+/** The unit an address lies in, or undefined: the page does not list every byte of the image. */
+const holding = a => [unitAt(a)].find(u => a >= u.start && a < u.end);
 
 const catId = id => CATS.findIndex(c => c.id === id);
 const PARTS = [
   { id: "code", name: "All code", has: r => r[3] === 1 },
   ...CATS.map((c, i) => ({ id: c.id, name: c.name, has: r => r[2] === i })),
-  { id: "all", name: "Whole image", has: () => true },
+  { id: "all", name: "Code, tables and text", has: () => true },
 ];
 const SHOW = [
   ["all", "Everything", () => true],
@@ -104,7 +105,7 @@ function buildMeter() {
   $("rows").replaceChildren(...CATS.map(c => el("button", { type: "button", class: "row", "data-part": c.id, "aria-pressed": "false",
     onclick: () => { set({ part: state.part === c.id ? "code" : c.id }); reveal($("map-title")); } },
     el("span", { class: "name" }, c.name, el("span", { class: "about" }, c.about)),
-    el("span", { class: c.counted ? "bar" : "bar none" }, el("span", { class: "fill" })),
+    el("span", { class: "bar" }, el("span", { class: "fill" })),
     el("span", { class: "share" }), el("span", { class: "amount" }))));
   $("verified").textContent = "✓ The rebuilt program is identical to the original";
   $("verified").title = `SHA-1 ${P.info.sha1}`;
@@ -115,7 +116,6 @@ function drawMeter() {
   for (const row of $("rows").children) {
     const c = CATS[catId(row.dataset.part)], [fd, f, bd, b] = at(c.id);
     row.setAttribute("aria-pressed", String(state.part === c.id));
-    if (!c.counted) { row.querySelector(".amount").textContent = `${int(b / 1024)} KB, not counted`; continue; }
     // Rows with functions count their code; the few constants of such a part do not change its share.
     const share = c.unit ? (Math.round(fd) === Math.round(f) ? 1 : Math.min(bd / (codeRegions[c.id] || b), 0.999)) : bd / b;
     codeDone += c.unit ? share * codeRegions[c.id] : 0; codeAll += codeRegions[c.id] || 0; allDone += bd; all += b;
@@ -448,8 +448,7 @@ function drawSide() {
     if (u.uses.length) parts.push(chips("Data it uses", u.uses, chipSymbol));
   }
   if (file) parts.push(sourceView(u, file));
-  else parts.push(el("p", { class: "links quiet" }, u.kind === ORIGINAL ? CATS[u.cat].counted ? "No source places this data yet. The build copies it from the original image."
-      : "Graphics are not turned into source. Every build copies them from the builder's own dump."
+  else parts.push(el("p", { class: "links quiet" }, u.kind === ORIGINAL ? "No source places this data yet. The build copies it from the original image."
     : "No source file yet. The build assembles it from a disassembly of the original image, which stays on the builder's machine."));
   side.replaceChildren(...parts);
 }
@@ -458,7 +457,7 @@ function drawSide() {
 function starters() {
   const item = (u, note) => el("li", {}, el("button", { type: "button", class: "chip", onclick: () => select(u.i) }, u.name), el("span", {}, note));
   const top = (list, value, n = 6) => [...list].sort((a, b) => value(b) - value(a)).slice(0, n);
-  const funcs = units.filter(u => u.kind === FUNC), inC = funcs.filter(u => CATS[u.cat].unit === "function"), left = units.filter(u => !isDone(u) && CATS[u.cat].counted);
+  const funcs = units.filter(u => u.kind === FUNC), inC = funcs.filter(u => CATS[u.cat].unit === "function"), left = units.filter(u => !isDone(u));
   const list = (title, rows) => rows.length ? [el("h4", {}, title), el("ul", {}, ...rows)] : [];
   return el("div", { class: "start" }, el("h3", {}, "Pick a block"),
     el("p", { class: "quiet" }, "Click one in the map or the list, or start with one of these. Press / to search."),
@@ -554,7 +553,7 @@ const SERIES = [
     for (const c of CATS) if (c.unit) { const [fd, f, b] = e[c.id]; done += fd === f ? codeRegions[c.id] : b; all += codeRegions[c.id]; }
     return done / all;
   } },
-  { name: "Code, tables and text", colour: "--third", value: e => COUNTED.reduce((n, c) => n + e[c.id][2], 0) / COUNTED.reduce((n, c) => n + e[c.id][3], 0) },
+  { name: "Code, tables and text", colour: "--third", value: e => CATS.reduce((n, c) => n + e[c.id][2], 0) / CATS.reduce((n, c) => n + e[c.id][3], 0) },
 ];
 const share = v => percent(v, 1), nameOf = e => e.label || `Commit of ${day.format(new Date(e.date))}`;
 const svg = (tag, attrs, ...children) => {
@@ -659,7 +658,7 @@ function drawTime() {
 function filter() {
   const q = state.query.trim(), low = q.toLowerCase(), show = SHOW.find(s => s[0] === state.show)[2];
   const symbol = symbolIndex.get(q), digits = /^(?:0x)?([0-9a-f]{3,6})$/i.exec(q), address = digits ? parseInt(digits[1], 16) : -1;
-  const holder = address >= 0 && address < P.info.size ? unitAt(address).i : -1;
+  const holder = address >= 0 ? holding(address)?.i : -1;
   const using = symbol !== undefined ? new Set(users[symbol]) : null;
   for (const u of units) {
     const found = !q || (using ? using.has(u.i) : u.i === holder || u.name.toLowerCase().includes(low) || (u.file >= 0 && P.files[u.file].includes(low)));
@@ -713,7 +712,7 @@ function readHash() {
     if (key === "part" && PARTS.some(p => p.id === value)) set({ part: value });
     else if (key === "find" && value) set({ query: decodeURIComponent(value) });
     else if (byName.has(part)) sel = byName.get(part).i;
-    else if (/^0x[0-9a-f]+$/i.test(part) && parseInt(part, 16) < P.info.size) sel = unitAt(parseInt(part, 16)).i;
+    else if (/^0x[0-9a-f]+$/i.test(part)) sel = holding(parseInt(part, 16))?.i ?? -1;
   }
   if (sel >= 0) { select(sel); reveal($("map-title")); }
 }

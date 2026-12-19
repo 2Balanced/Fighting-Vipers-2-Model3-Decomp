@@ -11,7 +11,7 @@ names one. Per category:
   fn    the same, counted in functions (func units)
   data  bytes of data regions placed by a source file (a C file's .rodata, .data...)
         and equal to the original; copied original bytes do not count.
-The share of the whole image is given with and without the categories in FROM_DUMP.
+Categories in FROM_DUMP are in the report but not in the table or its totals.
 """
 import json
 import os
@@ -20,8 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script folder out
 import fv2  # noqa: E402
 
-# Not meant to become source: every build copies these from the dump, and the meter's
-# percentages leave them out.
+# 2D graphics: never source, every build copies them from the dump. No table or tracker lists them.
 FROM_DUMP = ("gfx",)
 
 
@@ -85,7 +84,7 @@ def _pct(a, b):
 
 
 def print_report(rep):
-    rows = rep["categories"]
+    rows = [c for c in rep["categories"] if c["id"] not in FROM_DUMP]
     tot = {k: sum(c[k] for c in rows) for k in rows[0] if k not in ("id", "name")}
     w = max(len(c["name"]) for c in rows)
     print(f"Progress, {rep['version']}" + ("" if rep.get("match", True) else
@@ -106,12 +105,9 @@ def print_report(rep):
     line("all", "", tot)
     allb = tot["code_total"] + tot["data_total"]
     done = tot["code_matched"] + tot["data_matched"]
-    print(f"\n  whole image: {_pct(done, allb).strip()} of {allb:,} bytes from source"
+    print(f"\n  code, tables and text: {_pct(done, allb).strip()} of {allb:,} bytes from source"
           f" ({done:,}); code {_pct(tot['code_matched'], tot['code_total']).strip()},"
           f" data {_pct(tot['data_matched'], tot['data_total']).strip()}")
-    kept = [c for c in rows if c["id"] not in FROM_DUMP]
-    done, allb = (sum(c[f"code_{k}"] + c[f"data_{k}"] for c in kept) for k in ("matched", "total"))
-    print(f"  without the 2D graphics: {_pct(done, allb).strip()} of {allb:,} bytes")
 
 
 def main():
