@@ -146,7 +146,8 @@ As areas get identified, give them their own region lines and categories.
    `F_<hex>` / `D_<hex>`; they resolve to that address.
 3. `py -3.14 -I tools/match.py src/game/f3a0ac.c` for a side-by-side diff
    (`-v` shows the full listing even when it matches).
-4. `py -3.14 -I tools/build.py` must still say OK; the table then counts it.
+4. `py -3.14 -I tools/build.py` must still say OK; the table then counts it. Commit the
+   updated `docs/progress/` together with the file.
 5. A draft that does not match yet can stay in `src/` with `/* NONMATCHING */`.
 
 Functions whose constants share one `.rodata` pool were one source file in the
