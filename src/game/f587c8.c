@@ -1,0 +1,22 @@
+/* FUNC 0x587C8 0xBC */
+extern float F_2E64(float);
+
+float F_587C8(float *out, float x, float y, float z,
+              float cx, float cy, float cz, float r)
+{
+    float dx = x - cx;
+    float dy = y - cy;
+    float dz = z - cz;
+    float d = dx * dx + dy * dy + dz * dz;
+
+    if (d > r * r) {
+        d = r * F_2E64(d);
+        x = d * dx + cx;
+        y = d * dy + cy;
+        z = d * dz + cz;
+    }
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    return d;
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Holds back a push whose docs/progress/ was not made from the sources in it.
+# Switch it on once per clone: git config core.hooksPath tools/hooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+for py in "py -3" python3 python; do
+  if $py -c "" > /dev/null 2>&1; then
+    exec $py tools/tracker.py --check
+  fi
+done
+echo "pre-push: no Python found, the progress check is skipped" >&2

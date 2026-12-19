@@ -1,0 +1,343 @@
+"""Build the Fighting Vipers 2 program image and check it against the original.
+
+    py -3.14 -I tools/build.py            build, compare, print progress
+    py -3.14 -I tools/build.py -q         print only the result line and progress
+
+Every byte comes from one of three places, laid down in address order by a linker
+script so each piece lands at its original address:
+  - source files in src/ (C compiled with the 1996 cc1, or hand-kept .s), placed
+    by their FUNC / RODATA / DATA ... directives;
+  - assembly generated from the original image for the code units no source file
+    covers yet (tools/asmgen.py), in build/<version>/asm/<category>/<name>.s;
+  - the original image's bytes for data no source file has placed yet (.incbin).
+The result, build/<version>/<version>_ram.bin, must equal the original byte for
+byte. A source file with /* NONMATCHING */ is compiled but left out of the image.
+Progress by category goes to build/<version>/report.json and is printed. When the
+image matches, docs/progress/ (the progress page and the README's meter) is brought up
+to date as well: tools/tracker.py.
+"""
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script folder out
+import asmgen  # noqa: E402
+import fv2  # noqa: E402
+import progress  # noqa: E402
+import tracker  # noqa: E402
+
+IGNORED_SECTIONS = (".comment", ".gnu.attributes", ".note")
+BSS_SECTIONS = (".bss", ".sbss")
+
+
+class BuildError(Exception):
+    pass
+
+
+def section_sizes(obj):
+    """{section: size} of an object file."""
+    out = {}
+    for line in fv2.run([fv2.tool("size"), "-A", "-d", obj]).splitlines():
+        f = line.split()
+        if len(f) >= 2 and f[0].startswith(".") and f[1].isdigit():
+            out[f[0]] = int(f[1])
+    return out
+
+
+def write_if_changed(path, text):
+    if os.path.exists(path) and open(path, newline="").read() == text:
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="\n") as fh:
+        fh.write(text)
+    return True
+
+
+def nonmatching(path):
+    return "/* NONMATCHING */" in open(path, encoding="utf-8", errors="replace").read()
+
+
+# ---- compiling sources -------------------------------------------------------------
+def compile_sources(sources, objdir, jobs):
+    """C: cpp + cc1 in one WSL call for every changed file, then as. asm: as."""
+    c_todo, plan = [], {}
+    inc_key = ""
+    if os.path.isdir(fv2.INCLUDE):
+        h = hashlib.sha1()
+        for dp, _, fs in sorted(os.walk(fv2.INCLUDE)):
+            for f in sorted(fs):
+                h.update(f.encode() + open(os.path.join(dp, f), "rb").read())
+        inc_key = h.hexdigest()
+    for s in sources:
+        base = os.path.join(objdir, os.path.splitext(s.rel)[0])
+        os.makedirs(os.path.dirname(base), exist_ok=True)
+        key = hashlib.sha1(open(s.path, "rb").read() + " ".join(s.flags).encode()
+                           + fv2.CC1_TAG.encode() + inc_key.encode()).hexdigest()
+        obj = base + ".o"
+        plan[s.rel] = obj
+        if os.path.exists(obj) and os.path.exists(base + ".key") and open(base + ".key").read() == key:
+            continue
+        if s.lang == "c":
+            c_todo.append((s, base, key))
+        else:
+            fv2.run([fv2.tool("as"), *fv2.AS_GEN, "-I", fv2.INCLUDE, "-o", obj, s.path])
+            open(base + ".key", "w").write(key)
+    if c_todo:
+        script = ["set -e"]
+        cc1 = f"/root/fv2gcc/build/{fv2.CC1_TAG}/cc1"
+        for s, base, _ in c_todo:
+            i, out = fv2.wsl_path(base + ".i"), fv2.wsl_path(base + ".s")
+            script.append(f"echo '== {s.rel}' >&2")
+            script.append(f"cpp -undef -nostdinc -P -I '{fv2.wsl_path(fv2.INCLUDE)}' -D__PPC__ -D_BIG_ENDIAN "
+                          f"'{fv2.wsl_path(s.path)}' -o '{i}'")
+            script.append(f"{cc1} -quiet {' '.join(s.flags)} '{i}' -o '{out}'")
+        sh = os.path.join(objdir, "compile.sh")
+        with open(sh, "w", newline="\n") as fh:
+            fh.write("\n".join(script) + "\n")
+        try:
+            fv2.run(fv2.WSL + ["bash", fv2.wsl_path(sh)])
+        except RuntimeError as e:
+            raise BuildError(f"compile failed\n{e}")
+
+        def assemble(item):
+            s, base, key = item
+            fv2.run([fv2.tool("as"), *fv2.AS_C, "-o", base + ".o", base + ".s"])
+            open(base + ".key", "w").write(key)
+        with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+            list(ex.map(assemble, c_todo))
+    return plan
+
+
+# ---- the build -------------------------------------------------------------------------
+def build(jobs=8, quiet=False):
+    say = (lambda *a: None) if quiet else print
+    regions = fv2.read_regions()
+    symbols = fv2.read_symbols()
+    img = fv2.load_image()
+    all_sources = fv2.scan_sources()
+    sources = [s for s in all_sources if not nonmatching(s.path)]
+    skipped = [s for s in all_sources if s not in sources]
+
+    # 1. generated asm for every code unit
+    asmdir = os.path.join(fv2.BUILD, "asm")
+    gen, raw, unit_files = asmgen.generate(asmdir, symbols, regions, img)
+    units = gen.units
+    starts = {u.start: i for i, u in enumerate(units)}
+    say(f"asm: {len(units)} units, {len(raw)} words kept as .4byte")
+
+    # 2. compile sources (NONMATCHING ones too, so they keep compiling)
+    objdir = os.path.join(fv2.BUILD, "src")
+    objs = compile_sources(all_sources, objdir, jobs)
+    say(f"src: {len(sources)} files in the image" + (f", {len(skipped)} NONMATCHING left out" if skipped else ""))
+
+    # 3. what each source covers
+    owner = {}                  # unit index -> source rel
+    placements = []             # (addr, size, obj, section, label)
+    bss = []
+    for s in sources:
+        obj = objs[s.rel]
+        sizes = section_sizes(obj)
+        for sec, size in sizes.items():
+            if size == 0 or sec.startswith(IGNORED_SECTIONS):
+                continue
+            if sec == ".text":
+                if s.text_addr < 0:
+                    raise BuildError(f"{s.rel}: has code but no FUNC directive")
+                if 0 <= s.text_size != size:
+                    raise BuildError(f"{s.rel}: FUNC says {s.text_size:#x} bytes, .text is {size:#x}"
+                                     f" (mark it NONMATCHING to keep the original meanwhile)")
+                a, e = s.text_addr, s.text_addr + size
+                if a not in starts:
+                    raise BuildError(f"{s.rel}: {a:#x} is not the start of a unit in symbols.txt")
+                i = starts[a]
+                while i < len(units) and units[i].end <= e:
+                    if i in owner:
+                        raise BuildError(f"{s.rel}: {units[i].name} is also in {owner[i]}")
+                    owner[i] = s.rel
+                    i += 1
+                last = units[i - 1]
+                if last.end != e:
+                    nxt = units[i] if i < len(units) else None
+                    raise BuildError(f"{s.rel}: .text ends at {e:#x}, inside {nxt.name if nxt else '?'}"
+                                     f" ({nxt.start:#x}-{nxt.end:#x}); add a func symbol at {e:#x}")
+                placements.append((a, size, obj, ".text", s.rel))
+            elif sec in s.sections.values() or sec in s.sections:
+                addr = s.sections.get(sec)
+                if sec in BSS_SECTIONS:
+                    bss.append((addr, size, obj, sec, s.rel))
+                else:
+                    r = fv2.region_at(regions, addr)
+                    if r is None or r.kind != "data" or addr + size > r.end:
+                        raise BuildError(f"{s.rel}: {sec} at {addr:#x}+{size:#x} is not inside one data region")
+                    placements.append((addr, size, obj, sec, s.rel))
+            else:
+                d = {v: k for k, v in fv2.SECTION_DIRECTIVES.items()}.get(sec, "?")
+                raise BuildError(f"{s.rel}: has a {size:#x}-byte {sec} section but no /* {d} 0x... */ directive")
+
+    # 4. runs of generated units between source-covered ones
+    rundir = os.path.join(fv2.BUILD, "obj")
+    os.makedirs(rundir, exist_ok=True)
+    runs, cur = [], []
+    for i, u in enumerate(units):
+        if i in owner:
+            if cur:
+                runs.append(cur)
+            cur = []
+        else:
+            if cur and units[cur[-1]].end != u.start:
+                runs.append(cur)
+                cur = []
+            cur.append(i)
+    if cur:
+        runs.append(cur)
+    to_assemble = []
+    for run in runs:
+        u0, u1 = units[run[0]], units[run[-1]]
+        path = os.path.join(rundir, f"run_{u0.start:06X}.s")
+        text = "".join(open(unit_files[units[i].start], newline="").read() for i in run)
+        changed = write_if_changed(path, text)
+        obj = path[:-2] + ".o"
+        if changed or not os.path.exists(obj):
+            to_assemble.append((path, obj))
+        placements.append((u0.start, u1.end - u0.start, obj, ".text", f"asm {u0.name}..{u1.name}"))
+
+    # 5. original data where no source placed any
+    taken = sorted((a, a + n) for a, n, _, sec, _ in placements if sec != ".text")
+    for r in regions:
+        if r.kind != "data":
+            continue
+        a = r.start
+        for s0, s1 in [t for t in taken if r.start <= t[0] < r.end] + [(r.end, r.end)]:
+            if s0 > a:
+                path = os.path.join(rundir, f"data_{a:06X}.s")
+                text = (f'.section .fv2data, "a"\n'
+                        f'.incbin "{fv2.ORIG.replace(chr(92), "/")}", 0x{a:X}, 0x{s0 - a:X}\n')
+                changed = write_if_changed(path, text)
+                obj = path[:-2] + ".o"
+                if changed or not os.path.exists(obj):
+                    to_assemble.append((path, obj))
+                placements.append((a, s0 - a, obj, ".fv2data", "original data"))
+            a = max(a, s1)
+    # stale run/data files from an earlier layout would only confuse: remove them
+    keep = {p[2][:-2] + ".s" for p in placements} | {p[2] for p in placements}
+    for f in os.listdir(rundir):
+        full = os.path.join(rundir, f)
+        if re.match(r"(run|data)_[0-9A-F]{6}\.[so]$", f) and full not in keep:
+            os.remove(full)
+
+    def assemble(item):
+        path, obj = item
+        fv2.run([fv2.tool("as"), *fv2.AS_GEN, "-o", obj, path])
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        list(ex.map(assemble, to_assemble))
+    say(f"obj: {len(runs)} asm runs, {sum(1 for p in placements if p[3] == '.fv2data')} original-data pieces"
+        f" ({len(to_assemble)} assembled)")
+
+    # 6. linker script
+    placements.sort()
+    for (a0, n0, _, _, l0), (a1, _, _, _, l1) in zip(placements, placements[1:]):
+        if a0 + n0 > a1:
+            raise BuildError(f"{l0} ({a0:#x}+{n0:#x}) overlaps {l1} at {a1:#x}")
+    if placements[0][0] != 0 or placements[-1][0] + placements[-1][1] != len(img):
+        raise BuildError("placements do not cover the whole image")
+    provide = {}
+    for s in symbols:
+        provide.setdefault(s.name, s.addr)
+    for t in gen.outside:
+        provide.setdefault(gen.label(t), t)
+    for s in sources:
+        for n, a in s.syms.items():
+            provide.setdefault(n, a)
+        for n in fv2.run([fv2.tool("nm"), "-u", objs[s.rel]]).split():
+            m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", n)
+            if m:
+                provide.setdefault(n, int(m.group(1), 16))
+    ld = [f"/* generated by tools/build.py */",
+          "OUTPUT_ARCH(powerpc:common)",
+          "ENTRY(ExcReset)"]
+    ld += [f"PROVIDE({n} = 0x{a:X});" for n, a in sorted(provide.items(), key=lambda x: (x[1], x[0]))
+           if not n.startswith(".")]
+    ld += ["SECTIONS", "{", "    .image 0 : {"]
+    for a, n, obj, sec, label in placements:
+        ld.append(f"        . = 0x{a:06X}; \"{obj.replace(chr(92), '/')}\"({sec})")
+    ld.append("    }")
+    for a, n, obj, sec, label in sorted(bss):
+        ld.append(f"    .bss_{a:X} 0x{a:X} (NOLOAD) : {{ \"{obj.replace(chr(92), '/')}\"({sec}) }}")
+    ld += ["    /DISCARD/ : { *(.comment) *(.gnu.attributes) *(.note*) }", "}"]
+    script = os.path.join(fv2.BUILD, "fv2.ld")
+    write_if_changed(script, "\n".join(ld) + "\n")
+    elf = os.path.join(fv2.BUILD, fv2.VERSION + ".elf")
+    out = os.path.join(fv2.BUILD, fv2.VERSION + "_ram.bin")
+    objects = sorted({p[2] for p in placements} | {b[2] for b in bss})
+    rsp = os.path.join(fv2.BUILD, "objects.txt")
+    write_if_changed(rsp, "\n".join(o.replace("\\", "/") for o in objects) + "\n")
+    fv2.run([fv2.tool("ld"), "-T", script, "--no-warn-rwx-segments", "-Map",
+             os.path.join(fv2.BUILD, fv2.VERSION + ".map"), "-o", elf, "@" + rsp])
+    fv2.run([fv2.tool("objcopy"), "-O", "binary", "-j", ".image", elf, out])
+    built = open(out, "rb").read()
+
+    # 7. compare
+    diffs = []
+    n = min(len(built), len(img))
+    a = 0
+    while a < n and len(diffs) < 50:
+        if built[a] != img[a]:
+            s = a
+            while a < n and built[a] != img[a]:
+                a += 1
+            diffs.append((s, a))
+        a += 1
+    if len(built) != len(img):
+        diffs.append((n, max(len(built), len(img))))
+    owner_of = {}
+    for a0, n0, _, _, label in placements:
+        owner_of[(a0, a0 + n0)] = label
+
+    def where(x):
+        for (a0, a1), label in owner_of.items():
+            if a0 <= x < a1:
+                u = gen.unit_of(x)
+                return f"{label}" + (f" / {u.name}" if u else "")
+        return "?"
+    match = not diffs
+    # 8. progress
+    bad_ranges = diffs
+    report = progress.make_report(regions, units, owner, placements, img, built, bad_ranges)
+    report["match"] = match
+    report["built_sha1"] = fv2.sha1(built)
+    report["orig_sha1"] = fv2.sha1(img)
+    with open(os.path.join(fv2.BUILD, "report.json"), "w") as fh:
+        json.dump(report, fh, indent=1)
+    if match:
+        print(f"OK: {os.path.relpath(out, fv2.ROOT)} is byte-identical to the original"
+              f" (sha1 {report['built_sha1']})")
+    else:
+        print(f"MISMATCH: {len(diffs)} differing range(s); first ones:")
+        for s0, s1 in diffs[:20]:
+            print(f"  0x{s0:06X}-0x{s1:06X}  {where(s0)}")
+    print()
+    progress.print_report(report)
+    if match and tracker.update(report, gen):
+        print("\ndocs/progress updated: commit it together with the change")
+    return match
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("-j", type=int, default=8, help="parallel assembler jobs")
+    ap.add_argument("-q", action="store_true", help="quiet")
+    a = ap.parse_args()
+    try:
+        ok = build(a.j, a.q)
+    except BuildError as e:
+        print(f"build error: {e}")
+        sys.exit(2)
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

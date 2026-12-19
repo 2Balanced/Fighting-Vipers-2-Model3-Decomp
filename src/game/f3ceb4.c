@@ -1,0 +1,32 @@
+/* FUNC 0x3CEB4 0x10C */
+extern void F_206B8(int, int);
+extern unsigned char D_120557;
+
+void F_3CEB4(void)
+{
+    int v;
+
+    F_206B8(0x1d, 1);
+    F_206B8(0x57, 3);
+    F_206B8(0x14, 4);
+    F_206B8(0x1b, 7);
+    F_206B8(0x1e, 0xe);
+    F_206B8(0x1f, 0x12);
+    F_206B8(0x52, 0x13);
+    F_206B8(0x53, 0x14);
+    F_206B8(0x3f, 0x15);
+    F_206B8(0x41, 8);
+    if (D_120557 == 0) {
+        F_206B8(0x51, 0x1d);
+        v = 0x42;
+    } else {
+        F_206B8(0x50, 0x1d);
+        v = 0x4e;
+    }
+    F_206B8(v, 0x20);
+    F_206B8(0x49, 0x25);
+    F_206B8(0x47, 0x26);
+    F_206B8(0xd, 0x2e);
+    F_206B8(0x59, 0x2f);
+    F_206B8(9, 0x30);
+}

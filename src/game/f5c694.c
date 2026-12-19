@@ -1,0 +1,26 @@
+/* FUNC 0x5C694 0xCC */
+extern unsigned char D_581453;
+extern int D_58FD80;
+extern unsigned char D_279653;
+extern int D_5819F8;
+extern int D_B1110[];
+extern void F_3BA30(int, short, short, short);
+extern void F_3BC18(int, short, short, short, short);
+
+void F_5C694(void)
+{
+    int buf[14];
+
+    memcpy(buf, D_B1110, 0x38);
+    if (!D_581453)
+        F_3BA30(0x9F, 9, 11, 0);
+    else
+        F_3BA30(0xA0, 9, 11, 0);
+    if (D_58FD80 <= 0x60) {
+        F_3BC18(buf[D_279653], 15, 22, 31, 0);
+        if (D_5819F8 & 3) {
+            if (++D_279653 > 13)
+                D_279653 = 0;
+        }
+    }
+}

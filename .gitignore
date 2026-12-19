@@ -1,0 +1,11 @@
+# Game data never goes in the repository: dumps, downloads and everything
+# generated from them (asm, data, the rebuilt image) stay local.
+/orig/
+/dl/
+/build/
+/ghidra/
+# Research scratch: string dumps of the ROM, GCC source files (GPL), listings.
+/work/
+/.claude/
+*.pyc
+__pycache__/

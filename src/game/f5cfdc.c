@@ -1,0 +1,12 @@
+/* FUNC 0x5CFDC 0x34 */
+extern unsigned char D_581896[];
+extern unsigned char D_279640;
+
+void F_5CFDC(void)
+{
+    unsigned char i;
+
+    for (i = 0; i <= 11; i++)
+        D_581896[i] = 0;
+    D_279640 = 0;
+}

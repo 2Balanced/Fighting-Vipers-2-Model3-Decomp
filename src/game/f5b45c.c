@@ -1,0 +1,80 @@
+/* FUNC 0x5B45C 0x288 */
+typedef struct {
+    char pad0[0x180];
+    unsigned char wins[2];         /* 0x180 */
+} Book;
+
+extern Book D_11F024;
+extern unsigned char D_58145A, D_580D7C, D_27963C;
+extern signed char D_580D7A, D_580D75;
+extern const signed char D_B30D4[];
+extern unsigned char F_5D918(unsigned short a, unsigned short b);
+
+void F_5B45C(void)
+{
+    unsigned short v[2] = { 0x97, 0x97 };
+    int i = 0;
+    unsigned short last[2] = { 0x97, 0x94 };
+    unsigned char n[2] = { D_11F024.wins[0], D_11F024.wins[1] };
+    unsigned short first[3] = { 0x95, 0x93, 0x9A };
+    unsigned short more[2] = { 0x96, 0x93 };
+    unsigned short all[2] = { 0x97, 0x93 };
+    int k;
+    int c;                         /* also set below without being read: keeps the branches */
+
+    if (D_58145A == 1) {
+        v[0] = 0;
+        i = 1;
+    } else {
+        v[1] = 0;
+    }
+    if (D_580D7C == 0) {
+        k = 0;
+        if (n[0] == 0) {
+            k = 1;
+        } else if (n[0] < D_580D7A) {
+            k = 2;
+            c = 2;
+        } else {
+            k = 3;
+        }
+        if (D_580D75 == 0x1B)
+            k = 0;
+    } else {
+        k = 0;
+        if (n[i] == 0) {
+            k = 1;
+        } else if (n[i] < D_580D7A) {
+            k = 2;
+            c = 2;
+        } else {
+            k = 3;
+        }
+        if (D_B30D4[D_580D75] == 0x1B)
+            k = 0;
+    }
+    switch (k) {
+    case 0:
+        v[i] = last[D_27963C];
+        break;
+    case 1:
+        v[i] = first[D_27963C];
+        break;
+    case 2:
+        v[i] = more[D_27963C];
+        break;
+    case 3:
+        v[i] = all[D_27963C];
+        break;
+    }
+    c = F_5D918(v[0], v[1]);
+    if (c == 1)
+        D_27963C++;
+    if (k == 1) {
+        if (D_27963C > 2)
+            D_27963C = 0;
+    } else {
+        if (D_27963C > 1)
+            D_27963C = 0;
+    }
+}

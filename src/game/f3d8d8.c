@@ -1,0 +1,10 @@
+/* FUNC 0x3D8D8 0x4C */
+extern void F_2074C(int, int);
+
+void F_3D8D8(void)
+{
+    F_2074C(0x48, 0xA);
+    F_2074C(0x4D, 0x15);
+    F_2074C(0x56, 0x21);
+    F_2074C(0xB, 0x22);
+}

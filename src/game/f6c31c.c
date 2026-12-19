@@ -1,0 +1,65 @@
+/* FUNC 0x6C31C 0x254 */
+/* RODATA 0xB2700 */
+typedef struct {
+    float x, y, z;
+} Vec;
+
+typedef struct {
+    float x, y;
+} Vec2;
+
+typedef struct {
+    char pad0[0xE2];
+    unsigned char bE2;             /* 0xE2 */
+    char padE3[0xEC - 0xE3];
+    float mEC[12];                 /* 0xEC */
+    float m11C[12];                /* 0x11C */
+} Cam;
+
+extern unsigned int D_5810D8;
+extern Cam *D_7515C;
+extern unsigned char D_58145A, D_581895, D_58FD9F;
+extern float D_292440[];
+extern Vec2 D_483310[], D_483314[];
+extern float F_290C(int);
+extern void F_1FC0(void), F_201C(void);
+extern void F_2078(float *);
+extern void F_8BEC(Vec *, float, float, float);
+
+void F_6C31C(float a, float b, int n, int (*out)[7])
+{
+    Vec v;
+    float one = 1.0f;
+    float step = a / n;
+    float scale = F_290C(D_5810D8 >> 1) * b * 2.0;
+    float x, z, d, sx, sy;
+    int i, j, f;
+
+    F_1FC0();
+    F_2078(D_7515C->mEC);
+    if (D_58145A == 3 && D_7515C->bE2 == 3 && D_581895 != 0)
+        F_2078(D_7515C->m11C);
+    z = -a / 2.0f;
+    for (i = 0; i < 7; i++) {
+        x = -a / 2.0f;
+        for (j = 0; j < 7; j++) {
+            F_8BEC(&v, x, -D_292440[D_58FD9F], z);
+            d = v.z;
+            sx = -v.x / (d * scale);
+            sy = -v.y / (d * scale);
+            D_483310[i * 7 + j].x = sx;
+            D_483314[i * 7 + j].x = sy;
+            f = 0;
+            if (d > 0.0f)
+                f = 0x1F;
+            if (sx < -one)
+                f |= 1;
+            if (one < sx)
+                f |= 2;
+            out[i][j] = f;
+            x += step;
+        }
+        z += step;
+    }
+    F_201C();
+}

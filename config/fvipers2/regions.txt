@@ -1,0 +1,18 @@
+# Fighting Vipers 2, Rev A (fvipers2.zip): program RAM image orig/model3/fvipers2_ram.bin
+# (the CROM's gzip stream inflated to RAM 0, 0x293A9E bytes).
+#
+# Every byte belongs to exactly one region, in address order. The category is what
+# tools/progress.py reports under. Code regions are split into units at the func/data
+# symbols of symbols.txt; data regions are copied from the original image wherever no
+# source file has placed its own data.
+#
+# start    end       kind  lang  category  note
+0x000000  0x001500  code  asm   boot      exception vectors (0x100 = reset stub, 0x500/0x900 into the game)
+0x001500  0x001540  data  -     boot      constants read as lfs N(0): 0.0 1.0 0.5 10.0 0.1 2048.0 2^52
+0x001540  0x032208  code  asm   asm       hand-written assembly
+0x032208  0x03DD2C  code  c     game      compiled C
+0x03DD2C  0x03F5FC  code  c     libc      C library: printf family and small string helpers (by code shape, not yet named)
+0x03F5FC  0x074B80  code  c     game      compiled C
+0x074B80  0x0A12D8  data  -     data      data not yet attributed to a category
+0x0A12D8  0x0A13D8  data  -     libc      printf tables, float constants, "infinity", "QNaN", hex digits
+0x0A13D8  0x293A9E  data  -     data      data not yet attributed to a category

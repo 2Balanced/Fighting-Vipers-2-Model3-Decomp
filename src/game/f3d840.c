@@ -1,0 +1,10 @@
+/* FUNC 0x3D840 0x4C */
+extern void F_20694(int, int);
+
+void F_3D840(void)
+{
+    F_20694(0x48, 0xa);
+    F_20694(0x4d, 0x15);
+    F_20694(0x56, 0x21);
+    F_20694(0xb, 0x22);
+}

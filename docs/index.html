@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fighting Vipers 2 decompilation: progress</title>
+<meta name="description" content="Interactive progress map of the matching decompilation of Fighting Vipers 2 for the Sega Model 3: every function with its source, its callers and what it calls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23257de0' d='M1 2h9v3H1zM1 6.500h14v3H1z'/%3E%3Cpath fill='%239a9a9a' d='M11 2h4v3h-4zM1 11h14v3H1z'/%3E%3C/svg%3E">
+<script>
+  // The chosen theme, before anything is drawn.
+  try { const t = localStorage.getItem("fv2-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Fighting Vipers 2, decompiled</h1>
+    <p>Matching decompilation of the Sega Model 3 arcade game, revision A (March 1998)</p>
+  </div>
+  <nav>
+    <a class="button" id="repo" href="https://github.com/2Balanced/Fighting-Vipers-2-Model3-Decomp">Source on GitHub</a>
+    <button class="button" id="theme" type="button">Dark theme</button>
+  </nav>
+</header>
+
+<main>
+  <noscript><p class="card">This page needs JavaScript. The numbers are also in the project's README on GitHub.</p></noscript>
+
+  <section class="card meter" aria-label="Progress by part">
+    <div class="hero">
+      <p class="figure" id="hero-value"></p>
+      <p class="figure-label">of the code is built from source</p>
+      <p class="quiet" id="hero-image"></p>
+      <p class="verified" id="verified"></p>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="explorer" aria-labelledby="map-title">
+    <div class="section-head">
+      <h2 id="map-title">Map of the program</h2>
+      <p class="quiet">Every block is a function, a routine or a table, in address order; its length is its size.
+        Pick one to see its source, what it calls and what calls it.</p>
+    </div>
+
+    <form class="filters" id="filters" role="search">
+      <label class="grow">Find
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, address, file or data symbol"></label>
+      <label>Part <select id="part"></select></label>
+      <label>Show <select id="show"></select></label>
+      <label>Colour by <select id="colour"></select></label>
+    </form>
+
+    <div class="explore">
+      <div class="work">
+        <div class="card map-card">
+          <div class="map-bar">
+            <div class="legend" id="legend"></div>
+            <div class="zoom" role="group" aria-label="Zoom">
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="zoom-fit">Fit</button>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="map" id="map" tabindex="0" role="application" aria-label="Memory map. Arrow keys move from block to block, plus and minus zoom, Escape clears the selection. The list below holds the same blocks as a table.">
+            <div class="map-space" id="map-space"><canvas id="canvas"></canvas></div>
+          </div>
+          <div class="tip" id="tip" hidden></div>
+          <div class="replay">
+            <button type="button" class="button" id="play">Replay the work</button>
+            <input id="time" type="range" min="0" step="0.01" aria-label="Point in time">
+            <output id="time-label" for="time"></output>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <p class="count" id="count" role="status"></p>
+          <div class="list" id="list" tabindex="0" aria-label="List of blocks">
+            <table id="table"><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card side" id="side" aria-label="Details"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="history-title">
+    <div class="section-head">
+      <h2 id="history-title">Over time</h2>
+      <p class="quiet">Share of the bytes built from source, at each recorded build. Select a point to see the map as it was then.</p>
+    </div>
+    <div class="card">
+      <div class="chart" id="chart"></div>
+      <details><summary>Show as a table</summary><div class="scroll-x"><table class="plain" id="history-table"></table></div></details>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">What counts</h2>
+    <p>The game's program is one image of 2.7 MB. Every build puts it back together and compares it with the original:
+      it has to be the same, byte for byte. A block counts as <strong>built from source</strong> when its bytes come from a file in
+      the repository: C that the rebuilt 1996 compiler turns into exactly the original instructions, with its constants. Everything
+      else is still taken from the original game, which the builder has to own.</p>
+    <p>Names like <code>F_3A94C</code> are placeholders made from the address. The assembly was written by hand in the original
+      too, so it will be kept as assembly with names and comments, not turned into C.</p>
+    <p class="quiet">This page holds addresses, sizes and names only, nothing of the game itself. Fighting Vipers 2 belongs to SEGA;
+      this project has no connection to SEGA.</p>
+  </section>
+</main>
+
+<dialog id="code-dialog" aria-labelledby="code-dialog-title">
+  <div class="dialog-head"><h2 id="code-dialog-title"></h2><button type="button" class="button" id="code-dialog-close">Close</button></div>
+  <div class="dialog-code" id="code-dialog-body"></div>
+</dialog>
+
+<script src="progress/data.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>

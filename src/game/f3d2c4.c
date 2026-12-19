@@ -1,0 +1,9 @@
+/* FUNC 0x3D2C4 0x40 */
+extern void F_206B8(int, int);
+
+void F_3D2C4(void)
+{
+    F_206B8(0x1a, 0x2c);
+    F_206B8(0x1c, 0x2e);
+    F_206B8(0x4a, 0xf);
+}

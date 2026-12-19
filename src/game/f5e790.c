@@ -1,0 +1,28 @@
+/* FUNC 0x5E790 0x190 */
+/* RODATA 0xB1498 */
+extern unsigned short D_212670[], D_2127C4[], D_212AF8[], D_21301C[], D_2135A0[];
+extern unsigned short D_213A94[], D_214068[], D_21455C[], D_214940[], D_215284[];
+extern void F_3BB44(int, short, short);
+extern void F_3BD08();
+
+void F_5E790(unsigned char n, short x, short y)
+{
+    unsigned short a[16] = {
+        0xBE, 0xC0, 0xC3, 0xC4, 0xC6, 0xC8, 0xCA, 0xCC,
+        0xCE, 0xCE, 0xD0, 0xD2, 0xC1, 0xD4, 0xD6, 0xCE
+    };
+    short b[10] = { 17, 16, 16, 14, 14, 12, 15, 14, 13, 10 };
+    short c[10] = { 21, 16, 12, 13, 14, 14, 14, 17, 7, 21 };
+    unsigned short *d[10] = {
+        D_212670, D_2127C4, D_212AF8, D_21301C, D_2135A0,
+        D_213A94, D_214068, D_21455C, D_214940, D_215284
+    };
+
+    if (n <= 0xF)
+        F_3BB44(a[n], x, y);
+    else {
+        unsigned char k = n - 0x15;
+
+        F_3BD08(d[k], 0x16, x + b[k], y + c[k]);
+    }
+}

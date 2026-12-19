@@ -1,0 +1,11 @@
+/* FUNC 0x3D584 0x58 */
+extern void F_2074C(int, int);
+
+void F_3D584(void)
+{
+    F_2074C(0x20, 2);
+    F_2074C(0x16, 3);
+    F_2074C(0x17, 0xa);
+    F_2074C(0x54, 0xf);
+    F_2074C(0x4c, 0x13);
+}

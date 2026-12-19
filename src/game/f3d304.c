@@ -1,0 +1,9 @@
+/* FUNC 0x3D304 0x40 */
+extern void F_2074C(int, int);
+
+void F_3D304(void)
+{
+    F_2074C(0x1a, 0x2c);
+    F_2074C(0x1c, 0x2e);
+    F_2074C(0x4a, 0xf);
+}

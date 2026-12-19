@@ -1,0 +1,7 @@
+# LF everywhere: the scripts in tools/gcc run in Linux, and fingerprints stay the same.
+* text=auto eol=lf
+
+# Written by tools/build.py. Never merged by hand: build again after a merge. The history
+# only ever grows, so both sides of a merge keep their lines.
+docs/progress/* linguist-generated -merge
+docs/progress/history.jsonl merge=union

@@ -1,0 +1,286 @@
+# How the functions were decompiled
+
+Small functions were drafted by a language model running on a local PC, in four waves of
+growing size. Everything the model missed was then worked out one function at a time by
+Claude (in Claude Code) with the tools of this repository; the reports below call that "by
+hand". Neither had the last word: a function counts when the 1996 compiler (cc1) turns its
+C into exactly the original bytes.
+
+The model matched 574 of the 1,116 C functions. The interactive map shows which ones
+("Colour by: how it was matched").
+
+## The wave tool
+
+`tools/wave.py` decompiles a batch of functions in one process:
+
+1. It picks C units that no file in `src/` covers yet, up to `--max-size` bytes,
+   smallest first (units holding two routines are left for a `symbols.txt` split).
+2. For each it asks a local model (OpenAI-compatible server, default
+   `http://127.0.0.1:47831/v1`) for C. The prompt has the compiler rules
+   (the rules in `wave.py` grow with each idiom a wave turns up),
+   thirteen matched functions as worked examples (plus the nearest matched
+   sibling or a function using the same rare globals), and the function's
+   disassembly with every global, constant and string named, the argument
+   registers it reads, what each `rlwinm` mask computes and which case each
+   word of a switch table jumps to. Notes on the listing spell out what the
+   model tends to read backwards: the compare behind a branch-free 0/1 value
+   (`subfic`/`adde`, `neg`/`srwi`, and the CR bit an `mfcr` + `rlwinm` takes),
+   and the registers set before each call (one left unset is passed through,
+   or holds an earlier call's result). A pointer a loop steps is named only
+   where it starts. Calls to matched functions carry their prototypes and
+   what the callee does with each argument register.
+3. Every draft is compiled with the 1996 cc1 through one long-lived WSL process
+   (`tools/wsl_cc1_server.py`), assembled, linked in Python (relocations applied
+   here) and compared with the image, `.text` and `.rodata`.
+4. On a miss the model gets the compiler errors or the instruction diff and tries
+   again, `--rounds` drafts in all (default 3). A draft identical to an earlier
+   one is pointed out (and sampling loosened); a draft for the wrong function
+   is refused.
+5. Before the diff goes back to the model, a draft that misses but is at least
+   80% alike goes through the statement-order search: each run of up to five
+   statements (or declarations) in every order, then single moves of one
+   statement and swaps of two, best first, while the code gets closer, up to
+   `--order-budget` compiles (default 150, about 25 a second, so seconds
+   against a model round's half minute). The scheduler often shows the order
+   of the source only by where it puts a load or a constant, which a diff
+   explains badly.
+6. Matches are written to `src/<category>/f<addr>.c` with their `FUNC` and
+   `RODATA` lines; `tools/build.py` then has to say OK.
+
+Functions whose constants share a pool with neighbours not matched yet can be
+listed in `POOL_GAP` in `wave.py`; they are left out unless `--blocked` is given
+(none is left). With `--permute SECONDS` a near miss also goes through
+`tools/permute.py` before the diff goes back to the model.
+
+```
+py -3.14 -I tools/wave.py --wave 4 --max-size 0x140 --jobs 3 --max-tokens 48000 --permute 60
+py -3.14 -I tools/wave.py --report --wave 4     # summary
+py -3.14 -I tools/wave.py --digest --wave 4     # build/fvipers2/wave4/misses.txt
+py -3.14 -I tools/wave.py --check "src/game/*.c"
+py -3.14 -I tools/wave.py --order draft.c --budget 400   # writes draft.order.c
+```
+
+`--check` compiles and compares finished files, all in one process (use it
+instead of running `match.py` once per file). It compares one function per
+file, so a file holding several shows a diff there; `tools/side.py -q` and
+`tools/build.py` check those. Every reply, draft and diff stays
+in `build/fvipers2/wave<N>/`; a rerun of the same wave skips the functions
+already in its `results.jsonl`.
+
+Byte-reversed loads and stores (`lwbrx`, `stwbrx`: little-endian hardware
+data) have no C form: they come from the `LOAD_LE32` and `STORE_LE32` macros
+in `include/ppc.h` (plain `asm`, not `asm volatile`, which schedules
+differently; the store copies its pointer to a local, as the original does).
+
+## Wave 1 (2026-12-18)
+
+All 274 single-routine C functions of 0x40 bytes or less (272 game, 2 libc).
+
+| | Functions |
+|---|---|
+| Matched by the model, first draft | 180 |
+| Matched by the model after one diff | 48 |
+| Matched by the model after two diffs | 13 |
+| **Model total** | **241 (88%)** |
+| Missed by the model, matched by hand | 30 |
+| Missed, no C matches with this cc1 | 3 (F_52F28, F_52F60, F_52F98) |
+
+414 model calls; 62 minutes at 3 in parallel; median 20 s a call; 1.0M tokens
+out, 96% of it reasoning. By size: 0x00-0x0F 19/19, 0x10-0x1F 48/50,
+0x20-0x2F 93/103, 0x30-0x3F 66/85, 0x40 15/17. Afterwards `src/` holds 286
+files and the build is byte-identical; game code is 284 of 1,081 functions,
+4.65% of its bytes (small functions first).
+
+A re-run of the 33 misses with the prompt rules wave 1 added (`--wave 901
+--no-write`): 23 match (10 on the first draft), 10 still miss (3 of them the
+gap below, 2 that need a statement-order search). The rules were written from
+these very functions, so wave 2 is the real test.
+
+The three left over looked like a compiler gap: every function of the original
+with a float-to-int conversion (`fctiwz`) has a frame of 0x20 where this cc1 made
+0x10. The cause was a patch of ours, see "After wave 4".
+
+## Wave 2 (2026-12-18)
+
+The next size band: 249 functions, all game code: the 231 single-routine C
+functions of 0x44 to 0x80 bytes and 18 smaller ones from units split since
+wave 1. It ran in three parts: a 13-function pilot, a first run stopped after
+50 functions to add the rules it had turned up, and the rest.
+
+| | Functions |
+|---|---|
+| Matched by the model, first draft | 94 |
+| Matched by the model after one diff | 68 (2 of them by the order search) |
+| Matched by the model after two diffs | 23 |
+| **Model total** | **185 (74%)** |
+| Missed by the model, matched by hand | 45 |
+| Missed, near misses kept as `NONMATCHING` | 7 |
+| Missed, no C matches with this cc1 | 12 (the two gaps below) |
+
+491 model calls; 144 minutes at 3 in parallel; median 49 s a call; 2.4M
+tokens out, 96% of it reasoning. By size: up to 0x3F 18/18, 0x40-0x4F 49/64,
+0x50-0x5F 48/59, 0x60-0x6F 40/63, 0x70-0x7F 23/34, 0x80 7/11. The order
+search ran 283 times (4,002 compiles). Afterwards `src/` holds 535 files (516
+in the image, 19 `NONMATCHING`) and the build is byte-identical; game code is
+514 of 1,092 functions, 12.16% of its bytes.
+
+The model's reasoning is capped by the server at three quarters of
+`--max-tokens` (9,000 of the default 12,000). 199 of the 491 drafts stopped at
+the cap, and 19% of those matched, against 50% of the drafts that finished
+their reasoning (wave 1: 19% and 66%).
+
+A re-run of the 52 misses outside the two gaps below, with the rules wave 2
+added and twice the token budget (`--wave 902 --no-write --max-tokens 24000`):
+30 match (10 on the first draft), 22 still miss, the seven near misses among
+them. The rules were written from these very functions, so wave 3 is the real
+test. The bigger budget helps: 8 of the 30 came from drafts that reasoned for
+9,000 to 18,000 tokens, which the default budget cuts off. Calls ran twice as
+long (97 s at the median, against 49 s).
+
+The misses taught new rules ("Reading the code" now has 56; RESEARCH.md,
+"Wave 2 added", lists the main ones) and three notes on the listing, written
+where the model went wrong: the compare an
+`mfcr` + `rlwinm` reads, the compare behind a `subfic`/`adde` or `neg`/`srwi`
+0/1 value, and the registers set before each call. `include/ppc.h` gained
+`STORE_LE32`. The default flags now make f14-f19 call-used (the game never keeps
+a float in them across a call); every file was checked again under them.
+
+Twelve functions seemed blocked by the compiler: seven had a frame that was too
+small (F_6C004, F_52E7C, F_52ED0, F_52E24, F_595A8, F_5CC4C, F_5E4AC), five
+stored constants to the stack in another order (F_32648, F_32B00, F_32B68,
+F_32BE4, F_32C4C). Neither was a gap, see "After wave 4".
+
+## Wave 3 (2026-12-18)
+
+The next size band: 270 functions, the 248 single-routine C functions of 0x84
+to 0x100 bytes (246 game code, 2 libc) and 22 smaller ones from the units
+split before it (16 split off, 6 left smaller by those splits). The 9 with a
+float-to-int conversion were left out (the `fctiwz` gap above). Every call had
+`--max-tokens 24000`. It ran in three parts: a 12-function pilot, a first run
+stopped after 85 functions to add the rules and tools it had turned up, and
+the other 173. Functions are picked smallest first, so part 2 had the larger
+ones.
+
+| | Part 1 | Part 2 | Wave 3 |
+|---|---|---|---|
+| Functions | 97 | 173 | 270 |
+| Matched by the model, first draft | 36 (1 by the order search) | 31 | 67 (1 by the order search) |
+| Matched by the model after one diff | 17 | 29 (3 by the order search) | 46 (3 by the order search) |
+| Matched by the model after two diffs | 5 | 15 (1 by the order search) | 20 (1 by the order search) |
+| **Model total** | **58 (60%)** | **75 (43%)** | **133 (49%)** |
+| Missed by the model, matched by hand | 34 | 80 | 114 |
+| Missed, matched in its neighbour's file (shared constant pool) | 0 | 1 | 1 |
+| Missed, near misses kept as `NONMATCHING` | 0 | 4 | 4 |
+| Missed, waits on its neighbours (shared constant pool, `POOL_GAP`) | 0 | 1 | 1 |
+| Missed, no C matches with this cc1 (stack-slot gap, `SLOT_GAP`) | 5 | 12 | 17 |
+
+630 model calls; about 7.7 hours at 3 in parallel (22 hours of calls); median
+124 s a call; 8.3M tokens out, 97% of it reasoning. By size: the 22 split
+units 18 matched, 0x84-0x9F 43/80, 0xA0-0xBF 42/72, 0xC0-0xDF 16/47,
+0xE0-0xFF 14/49. The model's share falls with size. Part 2 had the larger
+functions and part 1's rules in its prompt; it matched its 0xA0-0xBF
+functions at 61%, no lower than part 1 did its 0x84-0x9F ones (56%). The order
+search ran 468 times (9,671 compiles) and found 5 matches.
+
+`--max-tokens 24000` lets the model reason for 18,000 tokens (three quarters
+of the budget). 351 of the 630 drafts still stopped at that cap, and 7% of
+those matched, against 37% of the drafts that finished their reasoning. 129
+of the 137 misses hit the cap in at least one of their three rounds, 59 in
+all three.
+
+Hand matching every miss taught 85 new rules (the prompt has 148 now, against
+63 before wave 3: 10 on registers and calls, 2 on names, 136 on reading the
+code; RESEARCH.md, "Wave 3 added", lists the main ones). The listing and the
+retry feedback gained notes, each written where the model went wrong:
+
+- The closest matched functions that are siblings (mnemonics at least 0.75
+  alike) or share rare globals and callees are added as extra examples.
+- Calls to matched functions show the callee's prototype, and say when the
+  callee narrows a parameter (`extsb`, `clrlwi`) at its start, when a call
+  sets argument registers that the callee only hands on to its own first
+  call (declare them), and when it never reads one.
+- The argument-register note follows branches (a register set on one arm
+  only is not set after the join), and stack arguments above the frame are
+  named.
+- A `.rodata` address whose first word points into the image is shown as a
+  table of words (F_5EBBC's pointer table had read as an empty string); a
+  diff whose loads and stores differ only in their displacement from one base
+  register says the struct padding is off; a `.rodata` difference shows the
+  original's words as the short decimals they were written as.
+- The order search also tries swaps of two statements.
+
+17 functions had stack slots 16 bytes apart where this cc1 made them 8 apart
+(floats kept on the stack across calls, int-to-float conversion slots, an 8-byte
+local table), with every instruction right. That was the hint that the original
+compiler had a `BIGGEST_ALIGNMENT` of 128, see "After wave 4".
+
+One source file can hold several functions. The original compiler gave each
+source file one constant pool, so a function whose constants follow another
+function's only matches in one file with it: `src/game/f71994.c` holds
+F_71994 and F_71A40 (`FUNC 0x71994 0x198`, one `RODATA` line for the shared
+pool), and `wave.py` counts every unit inside a file's FUNC range as done.
+F_45BDC had to wait for the functions between 0x455D4 and itself
+(`src/game/f455d4.c` holds all seven now).
+
+Afterwards `src/` holds 804 files (763 in the image, 41 `NONMATCHING`) and the
+build is byte-identical; game code is 760 of 1,108 functions (the splits
+added 16), 27.82% of its bytes, and libc 4 of 8.
+
+## Wave 4 (2026-12-19)
+
+73 functions of 0x88 to 0x140 bytes: the next band, 0x104 to 0x140, and six
+smaller ones held back earlier for the frame that was too small. The compiler was
+corrected before this wave (see below), and the model got a larger budget: the
+first 22 functions ran with `--max-tokens 64000`, the other 51 with 48000.
+
+| | Functions |
+|---|---|
+| Matched by the model, first draft | 3 |
+| Matched by the model after one or two diffs | 9 |
+| Matched by the permuter from a draft of the model | 3 |
+| **Model total** | **15 (21%)** |
+| Missed, matched by hand | 58 |
+
+198 model calls; 11.2 hours of calls; median 217 s a call; 6.5M tokens out, 97% of
+it reasoning. Five functions ended in a server error (HTTP 502) and count as
+missed.
+
+The server lets the model reason for three quarters of `--max-tokens`:
+
+| Reasoning allowed | Drafts cut off at the limit | of those matched |
+|---|---|---|
+| 18,000 (wave 3) | 351 of 630 | 26 (7%) |
+| 36,000 (wave 4, second part) | 108 of 145 | 2 (2%) |
+| 48,000 (wave 4, first part) | 34 of 53 | 0 |
+
+More budget helped up to a point: of the 12 drafts that matched (without the
+permuter), seven reasoned for up to 5,200 tokens and five for 30,000 to 36,000,
+which wave 3's limit would have cut off. Beyond 36,000 nothing matched. The share
+the model matches keeps falling with size (88%, 74%, 49%, 21% over the four waves).
+Many of the misses did the right thing and differed in the order of statements or by a
+local variable more or less, which the diff does not tell the model.
+
+## After wave 4: the rest by hand (2026-12-19)
+
+Everything not matched yet was matched by hand, with the rules now in
+[MATCHING.md](MATCHING.md): 333 functions of the game and the last four of the C
+library, the largest 0xD4C bytes. Of all 1,116 C functions the model matched 574.
+
+Two things that had looked like limits of the compiler turned out to be our own
+mistakes:
+
+- **The frame that was too small** (36 functions): the stock compiler source has
+  `BIGGEST_ALIGNMENT` 128. Our patch for this project had set it to 64 after a
+  wrong reading of one function. Without the patch all 36 match.
+- **The "scheduler gap"** (5 functions): F_335A0 takes nine arguments, and the ninth
+  goes to the stack. The C had passed eight.
+
+New default flag: `-G0` (the original keeps small objects out of `.sdata`).
+
+Five functions hold a test that does nothing. The original had some test at that
+place, its traces are in the code, but what it asked can't be read any more.
+MATCHING.md, "Stand-ins", lists them.
+
+Afterwards `src/` holds 1,069 files, all in the image, and the build is
+byte-identical: game code 1,108 of 1,108 functions, libc 8 of 8, and 11,385 bytes
+of data (constants, strings, one `.data` table).

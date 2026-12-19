@@ -1,0 +1,499 @@
+# Fighting Vipers 2 — matching-decompilation feasibility
+
+Research notes, 2026-12-18. Everything below was measured on our own dumps
+unless marked as coming from the web. Reproduce with the scripts in `tools/`.
+
+## 1. What is on hand
+
+| Dump | File | Local copy (not in the repository) |
+|---|---|---|
+| Model 3 `fvipers2` (Rev A) | `fvipers2.zip` | `orig/model3/` |
+| Model 3 `fvipers2o` (the older revision) | `fvipers2o.zip` | `orig/model3/` |
+| Dreamcast JP (Redump) | `Fighting Vipers 2 (Japan) (En,Ja).chd` | `orig/dc/` (files extracted to `orig/dc/files/`) |
+
+The two arcade sets differ only in the four main-program EPROMs (epr-20596..20599,
+ICs 17-20). Banked CROM (ICs 1-16, 64 MB), video ROM (ICs 26-41), the 68000 sound
+program (epr-20600a) and samples are shared, and the banked CROM contains no code
+and no gzip streams.
+
+## 2. Model 3 (PowerPC 603e, Step 2.0)
+
+### Program packaging
+- Fixed CROM (8 MB at 0xFF800000) = byte offsets 0,2,4,6 of each 64-bit word from
+  ICs .20, .19, .18, .17, each 16-bit word byte-swapped (`tools/build_crom.py`).
+- Reset (0xFFF00100) is Sega boot code: MPC105/106 PCI setup, RAM clear, stack at
+  0x700000, then `inflate(0xFF800000 -> RAM 0)` (a gzip `unzip`/`inflate` port at
+  0xFFF01C98) and a jump to RAM 0x100.
+- The program is one **gzip** stream: name `foo.bin`, OS byte = Unix, mtime
+  1998-03-26 16:01:08 UTC (Rev A) / 1998-03-13 06:34:43 UTC (original).
+  It inflates to 0x293A9E bytes (2.58 MB), the same size in both revisions.
+- Modern zlib (levels 1-9, memLevel 8/9) does **not** reproduce the 897,259-byte
+  deflate stream; the size sits between zlib 8 and 9, as expected of gzip 1.2.4
+  (untested — its block-split heuristic differs from zlib's).
+
+### RAM image (`orig/model3/fvipers2_ram.bin`, load and run address 0)
+- Code 0x00000-0x74B80 (~467 KB); data to 0x293A9E; banner at 0x9EB4:
+  `[[ Fighting Vipers 2 ]] in <<MODEL-3>> Copyright (C)1998 SEGA`.
+- Two separately built bodies of code:
+
+| Range | Routines | Shape | Reading |
+|---|---|---|---|
+| 0x00000-~0x32000 (~200 KB) | ~710 | every frame exactly 16 bytes: `addi r1,r1,-16; mflr r0; stw r0,0(r1)` (no back chain); never saves r14-r31 but uses r14-r17 as permanent base registers; `lis r2,hi` re-materialised before every global; absolute jump tables via r2; cr0 compares; no varargs marker | hand-written macro assembly (inferred) |
+| 0x30000-0x74B80 (~275 KB) | 784 | `stwu r1,-N(r1); mflr r0; [mfcr r2]; stw rN..r31 ascending at frame top; stw r0,4(r1); [stw r2 just below GPRs]` | compiled C, GCC rs6000 back end, modified prologue |
+
+Evidence that the C half is GCC (checked against GCC sources of 1995-1998 in the
+gcc-mirror history):
+- scratch registers r0, r9, r11, r10, r8... = GCC `REG_ALLOC_ORDER`;
+- integer compares mostly in cr1, loop invariants kept in callee-saved cr2/cr3 =
+  GCC's CR order cr1, cr6, cr7, cr0, cr2, cr3, cr4;
+- `addic` whenever the source register is r0 (GCC `addsi3` "?r" alternative);
+- switch tables are PC-relative (`.long Lcase-Ltable`), placed in `.text` right
+  after `bctr`, with the table label materialised twice (GCC `tablejump`);
+- `crclr 6` before varargs calls (466 sites).
+
+What is *not* stock GCC:
+- LR is stored at `4(r1)` of the **new** frame. GCC of Oct 1995 stores everything
+  at old-SP offsets before `stwu`; GCC from mid-1996 through 2.8.1/egcs 1.1 stores
+  LR at N+4 (the caller's slot).
+- CR is moved through **r2** (GCC: r12) and r2 is otherwise a free scratch register
+  (GCC: fixed for every ABI).
+- r14 and r15 are never allocated, and r14 is used as a base register 3,242 times:
+  global register variables (`-ffixed-r14 -ffixed-r15` or equivalent) shared with
+  the assembly half.
+
+So the compiler is a 1995-98 GCC with a Sega-modified prologue/epilogue and
+register setup. No off-the-shelf compiler, and nothing in decomp.me's archive
+(which has no PowerPC GCC 2.x), reproduces it.
+
+The boot ROM's inflate routine shows the same prologue style. The C library is
+not newlib: its printf prints `-infinity`, `infinity`, `QNaN`, `SNaN`.
+
+No symbols. Some tables pair names with code (e.g. `get_game_info` -> 0x1FDA4), and
+there are many task/state-name lists (`FV2_TITLE_INT`, `ADV_REPLAY_DSP`, ...).
+
+## 3. Dreamcast (SH-4)
+
+- IP.BIN: HDR-0133, V1.001, 2000-10-19, "FIGHTING VIPERS2". Released JP 2001-01-18
+  (web: Wikipedia, Hidden Palace). Known other builds: Oct 8 2000 "Review"
+  prototype, Dec 12 2000, Dec 25 2000 PAL prototype, PAL final; none is reported
+  to carry symbols.
+- `1ST_READ.BIN` 1,365,980 bytes at 0x8C010000. Code at 0x8C010000-0x8C05FFFF,
+  0x8C0A0000-0x8C0CFFFF and 0x8C120000-0x8C14FFFF (~700 KB); the rest is data.
+- Libraries named in the binary: **AM R&D "NAOMI LIBRARY Ver 0.8"** (Feb 21 2000),
+  NLOBJPUT 0.99, NLSPRITE 0.2, libintr 1.051, libsnd 0.95, ntInf 4.01, ntLD 1.04
+  (Jun 2000), Shinobi 1.68 (Mar 2000), Kamui 1.11.0.0, gdFs 1.09, CRI ADXT 5.76 /
+  ADXF 5.55 / SJ 5.52 / mwRna 1.30 / LSC 1.02. Dream Passport 3 ships on the disc.
+- Compiler: **Hitachi SHC** (registers pushed r14 first, descending, then FPRs,
+  then PR; float constants through `mova` pools). Exact release still to be
+  identified among decomp.me's 11 builds (5.0 R10/R26/R28/R31/R32,
+  5.1 R01/R03/R04/R08/R11/R13).
+- 324 strings are shared with the Model 3 program, including the task/state names:
+  the game logic comes from the same source, re-engined on the NAOMI library.
+
+## 4. Tools
+
+On this machine: Ghidra 12.1.2 (project `ghidra/FV2.gpr`, both executables
+imported: 1,546 functions found in the Model 3 image, 2,335 in 1ST_READ.BIN),
+JDK 21, Python 3.14 + capstone 5.0.7 (PPC and SH-4), REA.
+
+Written here: `build_crom.py` (ROM interleave), `survey_rom.py`, `disasm.py`,
+`disasm_sh4.py`, `fingerprint_ppc.py`, `chd_gdrom.py` (CHD v5 + GD-ROM ISO9660
+reader, no chdman needed), `ghidra/DecompileAt.java` (headless decompile).
+
+Not on this machine: Supermodel/MAME (FV2 runs in Supermodel, marked "Slow"),
+Flycast, SHC, gzip 1.2.4. PowerPC cc1 builds now exist (section 6).
+
+From the web: objdiff handles PowerPC and, since April 2025, SuperH
+(preliminary). m2c handles PowerPC. The Sonic Adventure DC decomp matched all
+of its game code with SHC 5.0/5.1 run through wibo. model3recomp is a PPC-to-C
+static recompiler for Model 3 Step 1.5 (not Step 2.x). decomp.me's PS1 platform
+hosts GCC 2.5.7-2.95.2 rebuilt from source, the precedent for rebuilding a
+mid-90s GCC.
+
+## 5. Recommendation
+
+Use the **Model 3** program as the base, behind a short compiler gate:
+
+| | Model 3 | Dreamcast |
+|---|---|---|
+| Compiler | patched mid-90s GCC; must be rebuilt | SHC 5.x, available |
+| Precedent | old-GCC rebuilds (PS1, N64, Saturn) | Sonic Adventure, complete |
+| Code | ~467 KB: ~200 KB asm (stays asm) + 784 C functions | ~700 KB: game + NAOMI lib + SDK + CRI |
+| Packaging | gzip'd flat image (gzip 1.2.4 for a ROM-exact rebuild) | flat 1ST_READ.BIN |
+| Testing | Supermodel, MAME | Flycast, Redream |
+| Serves the arcade goal | directly | game logic only; C must be re-tuned for GCC |
+
+The Dreamcast build stays useful as a reference: the same game-logic source
+compiled by a second compiler shows types, structures and some names.
+
+### Phase 0: compiler gate
+1. Get GCC 2.7.2.x, 2.8.0/2.8.1 and egcs 1.0.x sources (ftp.gnu.org) and build
+   `powerpc-eabi` cc1 under WSL or MSYS2.
+2. Patch `output_prolog`/`output_epilog` to the observed frame (LR at 4(new sp),
+   CR via r2, r2 allocatable), fix r14/r15, keep jump tables in `.text`.
+3. Hand-decompile 10-20 varied C functions from 0x30000-0x74B80 (loops, switch,
+   float, struct copies) and compare with objdiff at -O1/-O2/-O3.
+4. Pass = several non-trivial functions byte-exact on one base version.
+   Fail = fall back to the Dreamcast build or accept non-matching C.
+
+### After the gate
+- Rebuild the 0x293A9E-byte RAM image byte-exact (linker script at fixed addresses,
+  asm half as `.s`), then gzip 1.2.4 -> four EPROM images matching MAME's CRCs,
+  booted in Supermodel.
+- Decompile the 784 C functions in agent waves; name tables from the DC build.
+- Later and optional: the 68000 sound program; functional C rewrites of the asm half.
+
+## 6. Phase 0 result (2026-12-18): pass, 15 of 15 byte-exact
+
+Fifteen functions from the C half were written by hand (now `src/game/f*.c`),
+compiled, linked at their original addresses and compared word for word. On
+**`gcc-960510-sega`** (GCC development sources of 1996-05-10 plus FV2's
+conventions) **all 15 match byte for byte: 460 of 460 instruction words**,
+and their .rodata. GCC 2.8.1 with the same conventions and four later changes
+undone (`gcc-2.8.1-win`) gets 12 of 15: it picks different registers in three.
+
+| Function | Words | 1996 compiler | patched 2.8.1 | What it is |
+|---|---|---|---|---|
+| 0x37AE0 | 30 | match | match | 256-byte local buffer, unprototyped call |
+| 0x37B58 | 8 | match | match | `double` absolute value, constant in .rodata |
+| 0x37DCC | 11 | match | match | `double` call, divide by a constant |
+| 0x38104 | 28 | match | 24/28 | local table of 24 function pointers (memcpy init) |
+| 0x3832C | 57 | match | match | byte switch, jump table |
+| 0x39090 | 8 | match | match | three global stores |
+| 0x390B0 | 30 | match | match | struct copy loop |
+| 0x39EFC | 41 | match | 37/41 | state step through a function pointer |
+| 0x3A0AC | 21 | match | 19/21 | counting loop (loop-variable elimination) |
+| 0x3A94C | 36 | match | match | switch |
+| 0x3C200 | 49 | match | match | text-cell copy: nested loops, divide by 16 |
+| 0x3C384 | 59 | match | match | string printer: 0x120-byte local table, CR save |
+| 0x45CC4 | 15 | match | match | `float` multiply loop |
+| 0x48604 | 22 | match | match | global base register r14, table lookup |
+| 0x5326C | 45 | match | match | matrix transform, saves f20-f31 |
+
+### The compiler
+FSF gcc2 development sources from between **1996-02-13 and 1996-05-10**, plus
+local conventions. Dated by changes the code shows:
+- 1996-02-13 (979721f881, "Make eabi update stack first"): FV2 moves the stack
+  pointer before saving registers, so the compiler is at least this new.
+- 1996-05-10 (fbdc6da816) turned off a loop optimization that 0x3A0AC uses, so
+  the compiler is older than this. The base is the commit just before it,
+  `cb9e8ad176`.
+- On 2.8.1, four later changes had to be undone: combine_givs benefit counting
+  (1996-09/10), reload_cse_regs (1997-03-26), RTX_COSTS for PLUS/AND/IOR/XOR
+  (1997-06-29), jump tables moved out of .text in sysv4.h (1997-11-02). Even
+  then its register allocator differs; the 1996 sources pick the arcade's
+  registers everywhere tested.
+- The PowerPC EABI code of that period was written at Cygnus (979721f881 also
+  adds Cygwin32 support), so a Cygnus-supplied snapshot is the likeliest source.
+  This is a guess, not shown.
+
+FV2's conventions (none appear in the stock versions checked: 2.7.2, 1996-98
+snapshots, 2.8.1), all in `tools/gcc/sega_281.sh` or match.py's default flags:
+- LR saved at 4(new sp); CR saved through r2 (`mfcr r2` ... `mtcrf mask,r2`).
+- Stack frames and spilled values aligned to 16 bytes, as the stock source has
+  it (`BIGGEST_ALIGNMENT` 128). Until 2026-12-19 the script forced 64; see
+  "The stack-slot gap" below.
+- r14 and r15 are global base registers; r13 is never used.
+- The allocator never hands out f12, f13 or f20-f31. Across the C half f12/f13
+  never appear, though the hand-written asm uses them about 900 times. f20-f31
+  appear only in a few functions that read them as inputs (local register
+  variables) and still save them in the prologue. f19 is the only call-saved
+  FPR the allocator uses (142 uses; f14-f18 none). `-ffixed-` for those 14
+  registers reproduces this.
+
+### Building the 1996 compiler
+`dl/gcc-snap/` holds the gcc-mirror archive of commit cb9e8ad176 (`gcc/` only,
+4.8 MB, sha256 eef37dd2...). `tools/gcc/prep_960510.sh` unpacks it to
+`/root/fv2gcc/src/gcc-960510` in WSL and makes it buildable:
+- The mirror's early history lacks files GCC never kept in its own revision
+  control. 122 of them (configure, obstack, getopt, version.c, the stabs
+  headers, host config headers, the pre-built bi-parser and c-gperf.h) come
+  from the 2.7.2 release, and only where the snapshot has no file of that name.
+  The list is written to `FROM-2.7.2.txt` in the tree.
+- The C parser is generated with today's bison, with three fixes so it reads
+  the 1996 grammar as bison 1.x did: types on four mid-rule values (`<ttype>`,
+  as 2.7.2's pre-built parser has them), a `YYLEX` definition, and token codes
+  as `#define`s instead of enum members (`tools/gcc/bison1_tokens.pl`; RETURN is
+  also a GCC rtx code).
+- `expmed.c` in the mirror ends with six orphaned lines (the tail of a function
+  whose start is missing) from January 1996 on. 2.7.2 ends cleanly and nothing
+  calls that function, so they are dropped.
+
+Then `tools/gcc/build_hand.sh gcc-960510 gcc-960510-sega tools/gcc/sega_281.sh`
+builds a 32-bit cc1 for powerpc-sysv4.
+
+### Things the C must do to match
+- A file-scope `register Dst *cur asm("r12");` for objects taken from the table
+  at 0x75108. The C half writes r12 in only 14 places: 11 loads (mostly from
+  that table, three from a struct field at 0xDF8) and 3 register copies.
+- f20-f31 are read through local register variables (`asm("52")`..`asm("63")`
+  in this cc1: register numbers, fN = 32 + N).
+- A constant loaded before the first address it is stored to came from a
+  variable (`int zero = 0;`), in 0x39090 and 0x390B0.
+- Statement and increment order matter (`i++, s++, pp++` in 0x390B0), as does
+  assigning a pointer before adjusting it (`src = font; src += 2;` in 0x3C200).
+
+Wave 1 added more (each one is a rule in `tools/wave.py`'s prompt now):
+- `p++; *c = p;` keeps the step in p's register; `*c = p + 1;` computes into r0.
+  One handler (0x420FC) needs `register char *p asm("r11")`: it is the only
+  r11/`addi` step of 59.
+- Declared types change the schedule: a callee declared `int` that returns
+  nothing (0x3B498), a parameter that is `signed char` (0x4BBF8), or five
+  parameters where the function has three (0x3337C) each give the right
+  instructions in another order.
+- `if (c) f(0); else f(1);` is branchy; `f(c != 1)` compiles branch-free.
+- A word that is also read by halves and bytes is a union (0x48DE4, 0x48D1C).
+- `lwbrx` comes from `LOAD_LE32` in `include/ppc.h` (plain asm; volatile moves
+  the `lis`).
+- Statement order can be invisible in the output: the scheduler swaps stores
+  to different fields. 0x64548 and 0x43738 were found by trying every order
+  (140 and 720 variants, about a minute each). `wave.py` now does this itself
+  (`order_search`, about 25 compiles a second).
+
+Wave 2 added (0x44-0x80):
+- A field through a pointer and a plain global are assumed never to overlap
+  (GCC 2.7's `MEM_IN_STRUCT_P` rule), so the scheduler moves one past the
+  other: `D_75130->flags &= ~2` next to `D_5813F0 &= ~0x20` (0x73720). As
+  `*(int *)p` the order stays as written.
+- A table named through a local pointer keeps the index arithmetic apart from
+  its address: `E *e = D_FF980008; f(&e[i - 1]);` (0x53A8C). Named directly,
+  the -1 folds into the address.
+- A value just stored to a global is reused when the source names the global
+  again, so `D_580B48 = 0; D_580B4C[D_580B48] = 0;` keeps a 0 index in a
+  register (0x6A31C).
+- Strength reduction turns `tbl[i].a` in a loop into a stepped pointer; the
+  source still indexes (0x564E0, 0x52A98), also in two dimensions
+  (`D[i][j].a`, 0x56D34).
+- `x >= y` on floats compiles to `cror` + branch; a lone branch means `<` or
+  `>` (0x4F034). A switch's jump table spans its lowest to highest case, so
+  empty end cases are written (0x3AAEC).
+- A value loaded into r3 and used before a call is also the call's argument
+  (0x57CBC).
+- `i-- != 0` on a signed char counter is folded to `--i != -1`; comparing
+  with `0U` keeps the old-value test (0x68768). After any store through a
+  pointer, CSE forgets every value read through a pointer, so a value reused
+  without a reload was held in a local (same function).
+- Switches show in the compare tree: the root is the middle case, an empty
+  `case 0: break;` moves it (0x544DC), `case 6: case 7:` is a range test
+  (0x5BA8C), cases 2, 5, 6 test 2 and then the range (0x643F4), and a case
+  that falls through shares its tail (0x558D8).
+- Two calls that differ in one constant argument are merged by cross-jumping,
+  leaving a branch that loads r3 (0x61264, 0x6435C); one variable chosen by
+  if/else or `?:` is turned into masks instead (`neg`, `andi.`, `ori`, or
+  `mfcr` + `rlwinm` of a CR bit, 0x6D364, 0x6D1B4, 0x6E788).
+- A counter assigned inside its loop (`i = 32;` to leave it) is not strength
+  reduced, so a stepped limit is a loop variable of the source (0x70158).
+- Tables of records show their shape: two-byte records read with `lbzx` and
+  `add` + `lbz 1()` (0x6E714), rows of four halfwords as `D[i][x & 3]`
+  (0x643F4).
+- A load above an early return was read at its declaration (0x4F45C); a sum
+  with a constant base kept apart is a variable of its own (0x4CE54); a
+  function that passes r3 unset to its second call returns a count,
+  `n = F(n, d + 1); n = F(n, d); return n;` (0x56928).
+- `stwbrx` comes from `STORE_LE32` in `include/ppc.h`, which copies the
+  pointer to a local as the original does (`mr r0,r9`, 0x562BC).
+- A local array with an initializer is cleared first with a DImode zero
+  (`li r9,0` `li r10,0` two `stw`), then stored element by element (0x5CC4C).
+
+**The stack-slot gap (waves 1 to 3, solved 2026-12-19).** 36 functions had every
+instruction right but a smaller frame than the original: an unused slot after a
+float-to-int conversion (F_52F28), `float[2]` locals 16 bytes apart (F_6C004),
+floats spilled across calls at 0x14, 0x24 … where this cc1 put them at 0xc, 0x14
+(F_530E8, F_587C8), arrays that only matched when declared too large (F_5EBBC,
+F_3E930, F_5FBA4). It was one case: `assign_stack_local (mode, size, -1)` rounds
+each slot up to `BIGGEST_ALIGNMENT` and puts the value at its high end, so the
+original had 128, the value in the stock source. The 64 was this project's own
+patch, from a wrong reading of 0x37AE0 (its buffer is 256 bytes, not 264). With
+the patch gone all 36 have the right frame and match, the three enlarged arrays
+have their natural size, and no file that matched before broke.
+
+**Registers across calls.** f14-f19 never hold a value across a call in the
+game, so the default flags make them call-used (`-fcall-used-46` to `-51`).
+F_52E7C spills its two arguments only then. Caller-saves stay on (F_483B0 and
+F_464C4 save registers around a call); turning them off in wave 2 was a mistake.
+
+**The "scheduler gap" was a missing argument.** F_32648, F_32B00, F_32B68, F_32BE4
+and F_32C4C store a constant to the stack before they load D_580BEC. That is no
+different scheduler: F_335A0 takes nine arguments, and the ninth goes to the
+stack (`F_335A0(out, v, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08)`).
+
+Wave 3 added (0x84-0x100):
+- CSE never records an expression that involves a global register variable
+  (`cur` in r12, the globals in r14 and r15): each `cur->x` or `g->x` is a new
+  load. A field loaded once and used twice was read into a local (0x64694,
+  0x63228, 0x45A48); loads above the first test are locals set at the top,
+  even when one branch reads the field again itself (0x63228).
+- fold makes `a && b` branch-free (`and.` of two 0/1 values) only when both
+  operands are locals, parameters or constants, never fields: such code
+  compared locals (0x4601C).
+- A test already known on a path is dropped (jump threading); values are
+  reloaded only where paths join, and a constant reloaded before a shared
+  call means the call was written twice (0x5B188).
+- A value kept out of r0 while r0 is free lives in a local that is set again
+  where r0 is busy: one local for every limit compared against (0x41364),
+  one register holding two fields in turn (0x4E5F8).
+- A loop over records indexed `q[j]` loses its counter to the pointer (a
+  signed `cmpw` of pointers); stepping the pointer by hand keeps the counter
+  (0x57494).
+- An add of two shorts into a short is narrowed to 16 bits and loads with
+  `lhz`; `lha` means both operands were short locals first. An indexed load
+  from a base set up apart is a pointer local, `tb = &g->h1A7C[-1]`
+  (0x4211C).
+- One store after two arms reading different fields of one table entry is a
+  `?:`; as if/else the address registers are swapped (0x6B360). A load
+  between a compare and its branch was read before the test (0x64044).
+- Float tables must be written as the short decimals (`1075.6f`): a long
+  decimal copied from a float value can name the neighbouring float (0x67088).
+- `D_X[n].p` puts the table first in `lwzx`, `(D_X + n)->p` the index
+  (0x3BB44); `t = a - 15; t -= v;` survives GCC's regrouping of
+  `a - 15 - v` into `a - (v + 15)` (0x424E0).
+- The printf part of the libc (0x3DEF0-0x3F5FC) follows Berkeley's `doprnt.c` of 1988:
+  0x3E930 is its `exponent()`.
+- r12 is reserved in the default flags (`-ffixed-12`): only F_73970 uses it as a
+  scratch register (see wave 4 below).
+- fold rewrites `x < C` as `x <= C-1` and `x >= C` as `x > C-1` for C > 0,
+  so a `cmpwi 6` + `blt` was never `x < 6` on a constant: a range of modes
+  tested that way is a switch with case lists (0x653BC), a single test a
+  compare against a local set to the limit (0x4D054). fold_truthop merges
+  bit tests of one variable joined by `||`/`&&` into one mask compare;
+  separate tests were separate `if`s (0x63F58).
+- Two plain values compared in `a != b && n != 0` become branch-free 0/1
+  arithmetic; one branch per test means nested `if`s (0x71DDC). A byte global
+  kept in an `unsigned char` local costs an `mr` copy that an `int` local
+  does not have.
+- CSE's `find_best_addr` (ADDRESS_COST is 0 on rs6000, so ties go to the
+  costlier form) folds a pointer local into a reg+reg address when it can see
+  the pointer's definition, and loop.c's `combine_givs` merges an address giv
+  with a `2k` giv into `lhax`; the original's `slwi`/`add` + `lha 0(rN)` is a
+  pointer set from the counter before the loop and again after `k++`
+  (0x6C818).
+- The final jump pass cross-jumps identical arms that end in a branch to one
+  label (each arm wrote its own call: 0x63F58), but not arms whose label it
+  made itself during the pass. A block placed last and reached by the first
+  branch is the `else` of an `if` around the rest (0x63CD0).
+- A run of `stwbrx` with a pointer copy before each is `STORE_LE32(q++, v)`
+  every time; the first copy can land in r4 when the pointer is also the next
+  call's argument (0x5633C).
+- The stack pointer read into a variable is `asm ("mr %0,1" : "=r" (s))`
+  (0x39128); the time base is `asm volatile ("mftb %0" ...)`, and a hardware
+  register addressed like a global (`lis rN,-0x1f0` + `stb 0x1c(rN)`) is an
+  `extern volatile` at that address via `/* SYM */` (0x38FA4).
+- GCC 2.7's `expand_end_loop` rolls a loop's leading exit test (a `while`
+  or `for` condition, or a first-statement `break`) to the bottom, and jump
+  then copies it before the loop, unless the body already ends in a
+  conditional jump. A test that stays at the loop's top label is an endless
+  loop starting with `if (i > n) return 0;` (0x4B04C).
+- Two arms that only load r3 and join before the other arguments are one
+  call with `?:` (0x6D864); two calls written out keep the other argument
+  loads in both arms.
+- In a loop, a field pointer set up after the entry test is strength
+  reduction's (`&a4->val`); pointers copied from the parameters before it are
+  the parameters stepped in the `for` (0x569A0).
+- `v += g->sC` adds the local first when the field is a signed `short` and
+  the field first when it is `unsigned short`; both load with `lhz` (0x417B8).
+- `x = c ? p->a : p->b;` builds the value in a temporary and copies it to the
+  variable after the join; `if (c) x = p->a; else x = p->b;` loads straight
+  into the variable's register (0x68F10).
+- Stack slots: arrays lie in the order of their declaration, and a variable whose
+  address is taken gets its slot where `&x` first appears. An array above that slot
+  was declared in an inner block (0x33D68).
+- Through a pointer global, `D_580C38[n].id = v;` adds offset + base; a
+  pointer local `p = &D_580C38[n];` adds base + offset (0x33C68).
+- When two pseudos trade registers, count uses: global-alloc serves the one
+  with more uses per instruction it lives across first. `p->b = c ? t[i] : 9;`
+  gives the pointer one use more than a `val` local does (0x716FC).
+
+Shared constant pools. Each original source file had one `.rodata` pool for
+all its functions, so a function's constants can sit after another
+function's: F_71A40's -0.01f follows F_71994's 1.0f at 0xB41B0. Compiled
+alone, F_71A40 places them from its own start and cannot match; one file
+holding both functions (`src/game/f71994.c`, FUNC size covering the two)
+matches, and `wave.py` counts every unit inside a file's FUNC range as
+claimed. F_45BDC needed the same: its pool starts with F_455D4's constant at
+0xA1660, so `src/game/f455d4.c` holds the seven functions from there on.
+
+The near misses of this wave (F_4855C, F_56430, F_424E0 and F_41F70) all match now;
+MATCHING.md names the cause of each.
+
+### What wave 4 and the hand work after it added
+
+The rules found from wave 4 on are in [MATCHING.md](MATCHING.md), sorted by what
+the listing shows. In short, what was new about the compiler itself:
+
+- `-G0` is a default flag now. Without it this cc1 moves objects of up to 8 bytes
+  to `.sdata`; the original keeps them in line in `.data` and `.rodata`
+  (0x292504 and 0xB2F20 in `f6e0e8.c`, the first file with its own `.data`). It
+  changes no other file.
+- r12 is kept free by the header's `register` declaration, not by a compiler
+  flag: F_73970 matches only with r12 free, so its file did not include that
+  header. Over all files 879 match with r12 reserved and 870 without; the nine
+  that need it are F_3BB44, F_3BC18, F_3BD08, F_3F774, F_41B70, F_48150, F_55A3C,
+  F_55C00 and F_70EBC. `-ffixed-12` stands in for the header.
+- Register allocation, scheduling and cse were read in the compiler's source, and
+  most near misses then had one exact cause (reference counts, variables set
+  once or twice, labels that stop cse, the local allocator's sort of three
+  values). MATCHING.md names each with the function that shows it.
+- The whole libc part matches: 0x3DEF0 is `cvt()`, 0x3E78C `round()`, 0x3E930
+  `exponent()` and 0x3E9F0 `vsprintf()`, all in the form of Berkeley's `doprnt.c`
+  (4.3BSD-Tahoe, 1988; README.md, "Licence").
+- The constant pools show where source files began and ended. Merging by them
+  corrected two files that had matched one function at a time: F_5012C held a test
+  made up to fill a word of its neighbour's string, and F_67274 had no source at all,
+  hidden by a neighbour's `FUNC` range. 14 files hold several functions now.
+
+### How to run
+The 15 files now live in `src/game/` (see README.md for the full build).
+```
+py -3.14 -I tools/match.py src/game/f*.c    # build + side-by-side diff
+py -3.14 -I tools/score.py src/game/f*.c    # table of exact words
+```
+Both default to `gcc-960510-sega`; `--cc1 TAG` picks another build.
+- `tools/gcc/build_hand.sh` (2.7-era trees) and `build_ac.sh` (2.8 / egcs):
+  build a cc1; `.sh` patches run in the tree, others go through `patch -p1`.
+- `tools/gcc/sega_281.sh`: FV2 conventions (2.8.1 and the 1996 snapshot);
+  `tools/gcc/window_281.sh`: the four reverts, 2.8.1 only.
+- `tools/gcc/dump.sh <tag> <file.c> [flags]`: cc1 RTL dumps (`-da`).
+- `work/` (local, not in the repository): source variants that were tried, and the GCC
+  source files and commit lists used for the dating (`tools/bisect_gcc.py` fetches them).
+
+### Next
+Done 2026-12-18: the project skeleton (README.md). `tools/build.py` rebuilds
+the whole image byte for byte from generated asm (2,079 units), the 15 C files
+and the original data. It prints progress by category: boot, asm, game, libc,
+data.
+
+Done 2026-12-18: wave 1 (WAVES.md, "Wave 1"): 274 functions up to 0x40 bytes,
+241 matched by the local model, 30 by hand, 3 blocked by the `fctiwz` frame
+gap above. `src/` has 286 files; game code 284 / 1,081 functions.
+
+Done 2026-12-18: the statement-order search in `wave.py`, and wave 2 (WAVES.md,
+"Wave 2"): 249 functions up to 0x80 bytes, 185 matched by the model, 45 by
+hand, 7 near misses kept as NONMATCHING, 12 blocked by the two gaps above.
+`src/` has 535 files (516 in the image); game code 514 / 1,092 functions,
+12.16% of its bytes.
+
+Done 2026-12-18: wave 3 (WAVES.md, "Wave 3"): 270 functions, those of
+0x84-0x100 bytes and 22 smaller ones from units split before it; 133 matched
+by the model, 114 by hand, 1 in its neighbour's file (a shared constant pool),
+4 near misses kept as NONMATCHING, 17 blocked by the slot gap and 1 by a pool
+shared with functions not matched yet. The prompt grew from 63 rules to 148.
+`src/` has 804 files (763 in the image); game code 760 / 1,108 functions,
+27.82% of its bytes.
+
+Done 2026-12-19: the compiler with the stock `BIGGEST_ALIGNMENT` of 128, wave 4 and
+the hand work after it (WAVES.md, "Wave 4" and "After wave 4"). Every C function
+matches: game code 1,108 / 1,108, libc 8 / 8, checked by a clean build of all 1,069
+files. Data from source: 11,385 bytes.
+
+Next, in no fixed order:
+1. One set of structures and names. Each file has its own `Player`, `Obj` and so on
+   with the fields it uses; they agree in their offsets and can become shared headers
+   in `include/`. `src/game/f3f874.c` sets up nearly every field of `Player`.
+2. The constant tables of the C half. Between 0x92C34 and 0xB4350 only what a function
+   owns itself is in the sources (0x299D of 0x2171C bytes); the tables between, the
+   largest at 0xA2628-0xB0E98 and 0x92D8C-0xA09B0, need C definitions.
+3. Source files as in the original, by their constant pools and by the order of the
+   functions.
+4. The hand-written assembly (984 routines, 199,880 bytes) as kept `.s` source with
+   names and comments.
+5. The older revision (`fvipers2o`) against this one: which functions changed.

@@ -1,0 +1,29 @@
+/* FUNC 0x653BC 0xF4 */
+extern unsigned char D_2797A8, D_58FD98, D_58FD99, D_581456;
+extern unsigned char *D_7515C;
+
+void F_653BC(void)
+{
+    int mode = D_58FD98;
+
+    D_2797A8 = 1;
+    switch (mode) {
+    case 6: case 7: case 8: case 9: case 10: case 11:
+    case 20: case 21:
+        break;
+    default:
+        return;
+    }
+    D_2797A8 = 0;
+    if (mode != 7)
+        return;
+    switch (D_58FD99) {
+    case 4: case 5: case 16:
+        D_2797A8 = 1;
+        break;
+    case 6: case 7: case 8:
+        if (D_581456 == 1 && D_7515C[0xE2] == 3)
+            D_2797A8 = 1;
+        break;
+    }
+}

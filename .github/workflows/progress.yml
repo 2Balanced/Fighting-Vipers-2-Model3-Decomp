@@ -1,0 +1,12 @@
+# The meter and the map must describe the sources they are committed with. The game itself
+# can't be built here (that takes a dump), so this only compares fingerprints.
+name: Progress page
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tracker.py --check
