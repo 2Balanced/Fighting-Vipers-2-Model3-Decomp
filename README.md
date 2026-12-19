@@ -119,7 +119,8 @@ Each region of `regions.txt` belongs to one category:
 | `asm`: hand-written assembly | 0x1540-0x32208 | 199,880 B, 984 routines | - |
 | `game`: compiled C | 0x32208-0x74B80, without libc | 266,408 B, 1,108 functions | - |
 | `libc`: C library (printf family) | 0x3DD2C-0x3F5FC, data 0xA12D8-0xA13D8 | 6,352 B, 8 functions | 256 B |
-| `data`: not yet attributed | 0x74B80-0x293A9E, without libc | - | 2,223,646 B |
+| `data`: tables and text | 0x74B80-0x12F284 and 0x274248-0x293A9E, without libc | - | 892,506 B |
+| `gfx`: 2D graphics (tiles, colours, screen layouts) | 0x12F284-0x274248 | - | 1,331,140 B, not counted |
 
 What counts as done:
 
@@ -129,13 +130,17 @@ What counts as done:
 - **Functions:** the same, counted in `func` units.
 - **Data:** bytes placed by a source file (a C file's `.rodata` and so on).
   Copied original bytes do not count.
+- **2D graphics** are not meant to become source. Every build copies them from your own
+  dump; they are listed with their size, and the meter's percentages leave them out. The
+  3D models and the sound are in other chips of the game and no part of this project.
 
-Data is one big category until its layout is worked out. The C half's
-`.rodata` (constants and string literals) runs from about 0x92C34 to 0xB4350:
-each C function's block follows the previous function's, with the libc block
-(0xA12D8-0xA13D8) in the middle. `tools/wave.py` finds that range from the
-code (addresses only one function uses, rising with the function address).
-As areas get identified, give them their own region lines and categories.
+Most tables have no source yet. The C half's `.rodata` (constants and string literals)
+runs from about 0x92C34 to 0xB4350: each C function's block follows the previous
+function's, with the libc block (0xA12D8-0xA13D8) in the middle. `tools/wave.py` finds
+that range from the code (addresses only one function uses, rising with the function
+address). What is known about the rest is in [RESEARCH.md](RESEARCH.md), section 2. When
+another area is identified, give it its own region line and category: the tracker shows
+the older snapshots with the new rows too.
 
 ## Decompiling a function
 

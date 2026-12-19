@@ -15,7 +15,8 @@ normal build keeps the tracker current. Written to docs/progress/:
 
 A snapshot of history.jsonl:
   date, label      when (UTC), and a name for it if somebody gives it one
-  boot, asm, ...   per category: functions done, functions, bytes done, bytes
+  boot, asm, ...   per category: functions done, functions, bytes done, bytes. A category split
+                   off later is missing in older snapshots; its bytes are in their `data`
   named            functions with a real name
   new, gone        addresses (hex) that count as built from source since the snapshot before,
                    and those that no longer do
@@ -36,6 +37,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script folder out
 import fv2  # noqa: E402
+from progress import FROM_DUMP  # noqa: E402
 
 OUT = os.path.join(fv2.ROOT, "docs", "progress")
 REPO = "https://github.com/2Balanced/Fighting-Vipers-2-Model3-Decomp"
@@ -43,13 +45,15 @@ BRANCH = "main"
 FINGERPRINT_PATHS = ("src", "include", "config")
 PLACEHOLDER = re.compile(r"(F|D|lbl)_[0-9A-F]+")
 
-# id, name on the page and the meter, what its units are called
+# id, name on the page and the meter, what is in it, what its units are called. Those in
+# FROM_DUMP are shown with their size only, and the percentages leave them out.
 CATEGORIES = [
     ("game", "Game code", "compiled C", "function"),
     ("libc", "C library", "compiled C", "function"),
     ("asm", "Hand-written assembly", "system and drawing code", "routine"),
     ("boot", "Boot", "exception vectors and reset", "routine"),
-    ("data", "Data", "tables, models, text", ""),
+    ("data", "Tables and text", "fighter moves, numbers, messages", ""),
+    ("gfx", "2D graphics", "always from your own dump", ""),
 ]
 KINDS = {"func": 0, "data": 1, "placed": 2, "original": 3}
 
@@ -233,6 +237,24 @@ def totals(report, rows):
     return out, named
 
 
+def todays_rows(history, report, rows):
+    """The snapshots with today's categories. What one from before a category existed counted as
+    `data` moves to the new category, so every row reads the same from the first snapshot on."""
+    size = {c["id"]: c["code_total"] + c["data_total"] for c in report["categories"]}
+    done, out = set(), []
+    for e in history:
+        done = (done | addresses(e, "new")) - addresses(e, "gone")
+        e = dict(e, data=list(e["data"]))
+        for i, (cid, *_) in enumerate(CATEGORIES):
+            if cid not in e:
+                n = sum(r["end"] - r["start"] for r in rows if r["cat"] == i and r["start"] in done)
+                e[cid] = [0, 0, n, size[cid]]
+                e["data"][2] -= n
+                e["data"][3] -= size[cid]
+        out.append(e)
+    return out
+
+
 def update_history(report, rows):
     """The committed snapshots, plus one for what changed since: builds between two commits
     replace it instead of piling up."""
@@ -246,7 +268,7 @@ def update_history(report, rows):
         done = (done | addresses(e, "new")) - addresses(e, "gone")
     now = {r["start"] for r in rows if r["done"]}
     cats, named = totals(report, rows)
-    last = history[-1] if history else {}
+    last = todays_rows(history, report, rows)[-1] if history else {}
     if now != done or named != last.get("named") or any(cats[k] != last.get(k) for k in cats):
         e = dict(date=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **cats, named=named)
         for key, value in (("new", now - done), ("gone", done - now)):
@@ -286,9 +308,11 @@ def write_data(data, history, report):
         while row[-1] == [] or (len(row) == 8 and row[-1] == 0):
             row.pop()
         lines.append(js(row))
-    slim = [{k: v for k, v in e.items() if k not in ("new", "gone", "model")} for e in history]
+    slim = [{k: v for k, v in e.items() if k not in ("new", "gone", "model")}
+            for e in todays_rows(history, report, data["rows"])]
     head = dict(repo=REPO, branch=BRANCH, size=data["size"], sha1=report["orig_sha1"],
-                categories=[dict(id=c[0], name=c[1], about=c[2], unit=c[3]) for c in CATEGORIES],
+                categories=[dict(id=c[0], name=c[1], about=c[2], unit=c[3], counted=c[0] not in FROM_DUMP)
+                            for c in CATEGORIES],
                 regions=[[r.start, r.end, [c[0] for c in CATEGORIES].index(r.category), 1 if r.kind == "code" else 0]
                          for r in fv2.read_regions()])
     text = ("// Written by tools/tracker.py from the last build. Do not edit.\n"
@@ -310,19 +334,23 @@ def _percent(part, whole):
 
 
 def meter_rows(report):
-    """(name, share, text) per category, in the page's order, and the two totals."""
+    """(name, done, total, text) per category, in the page's order, and the two totals: the code, and
+    everything outside FROM_DUMP, whose rows have None for done."""
     cats = {c["id"]: c for c in report["categories"]}
     rows = []
     for cid, name, _, unit in CATEGORIES:
         c = cats[cid]
-        if unit:
+        if cid in FROM_DUMP:
+            rows.append((name, None, None, f"{c['data_total'] / 1024:,.0f} KB, not counted: always from your own dump"))
+        elif unit:
             done, total, n, of = c["code_matched"], c["code_total"], c["funcs_matched"], c["funcs_total"]
             rows.append((name, done, total, f"{n:,} of {of:,} {unit}s"))
         else:
             done, total = c["data_matched"], c["data_total"]
             rows.append((name, done, total, f"{done / 1024:,.0f} of {total / 1024:,.0f} KB"))
     code = [sum(c[k] for c in cats.values()) for k in ("code_matched", "code_total")]
-    both = [code[i] + sum(c[k] for c in cats.values()) for i, k in enumerate(("data_matched", "data_total"))]
+    both = [code[i] + sum(c[k] for c in cats.values() if c["id"] not in FROM_DUMP)
+            for i, k in enumerate(("data_matched", "data_total"))]
     return rows, code, both
 
 
@@ -339,7 +367,7 @@ def write_meter(report):
     w, left, bar_x, bar_w, top, step = 800, 28, 226, 300, 118, 32
     h = top + step * (len(rows) - 1) + 30
     label = ("Built from source: " + "; ".join(f"{n}, {t}" for n, _, _, t in rows)
-             + f". {_percent(*code)} of all code, {_percent(*both)} of the whole program image.")
+             + f". {_percent(*code)} of all code, {_percent(*both)} of code, tables and text together.")
     changed = False
     for name, c in THEMES.items():
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
@@ -350,11 +378,14 @@ def write_meter(report):
                f'<text class="a" x="{left}" y="42" style="font-size:20px;font-weight:650">Fighting Vipers 2, '
                'built from source</text>',
                f'<text class="l" x="{w - left}" y="42" text-anchor="end">Open the interactive map →</text>',
-               f'<text class="b" x="{left}" y="68">{_percent(*code)} of the code, {_percent(*both)} of the whole '
-               'program. The rebuilt image is identical to the original.</text>']
+               f'<text class="b" x="{left}" y="68">{_percent(*code)} of the code, {_percent(*both)} of code, tables '
+               'and text together. The rebuilt image is identical to the original.</text>']
         for i, (cat, done, total, text) in enumerate(rows):
             y = top + step * i
             out.append(f'<text class="a" x="{left}" y="{y}">{cat}</text>')
+            if done is None:
+                out.append(f'<text class="b" x="{bar_x}" y="{y}">{text}</text>')
+                continue
             out.append(f'<rect x="{bar_x}" y="{y - 11}" width="{bar_w}" height="12" rx="4" fill="{c["track"]}"/>')
             if done:
                 out.append(f'<rect x="{bar_x}" y="{y - 11}" width="{max(3.0, bar_w * done / total):.1f}" height="12" '

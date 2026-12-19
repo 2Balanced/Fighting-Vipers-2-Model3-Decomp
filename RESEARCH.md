@@ -71,6 +71,32 @@ not newlib: its printf prints `-infinity`, `infinity`, `QNaN`, `SNaN`.
 No symbols. Some tables pair names with code (e.g. `get_game_info` -> 0x1FDA4), and
 there are many task/state-name lists (`FV2_TITLE_INT`, `ADV_REPLAY_DSP`, ...).
 
+### What the data holds
+More than half of the image's 2.17 MB of data is one area, 0x12F284-0x274248 (1,331,140
+bytes): the 2D graphics the program carries itself. These pieces fill it, with nothing but
+zero padding between them:
+
+| Piece | Format | Bytes |
+|---|---|---|
+| Tiles, 24 sets | {u16 count, u16 first tile}, then count x 64 bytes (8x8 pixels, one byte each); count 0 ends the set | 1,205,892 |
+| Colours, a list per set | {u16 n}, then 256 x u16, loaded n times in a row; n = 0 ends the list | 12,898 |
+| Screen layouts, 207 | u16 width, u16 height, u16 tile[height][width] | 110,084 |
+| Table of sets, 0x1A0824 | u32 count, then {tiles, colours} per set | 196 |
+| Table of layouts, 0x1A08E8 | u32 count, then {layout, set} per layout | 1,660 |
+
+- `F_20694(set, bank)` loads a set: 0-0x41 through a table in the banked ROM (0xFF300000),
+  0x42-0x59 through the one here. F_20884 writes the tiles, F_208D4 the colours.
+- F_3BC18 and F_3BD08 draw a layout from its address. No code was found that uses the table
+  of layouts, but its set numbers (0 = set 0x42) fit: no layout asks for a tile its set does
+  not have, and the last tile of each set is used by one of its layouts.
+- The rest, 0x74B80-0x12F284 and 0x274248-0x293A9E, is tables and text: moves, lists of
+  pointers, numbers, strings and the starting values of variables.
+- There are no 3D models in the program. They are in the video ROM (ICs 26-41): a search for
+  polygon lists (7 header words, of which words 1-3 hold a unit normal; 4 words per vertex
+  not shared with the polygon before; bit 2 of word 1 ends the list) finds 8,612 lists of 8 or
+  more polygons there and none in the program's data. A 32-bit word of that ROM is IC 27's
+  halfword above IC 26's, each byte-swapped, and so on in pairs, 32 bytes a line.
+
 ## 3. Dreamcast (SH-4)
 
 - IP.BIN: HDR-0133, V1.001, 2000-10-19, "FIGHTING VIPERS2". Released JP 2001-01-18

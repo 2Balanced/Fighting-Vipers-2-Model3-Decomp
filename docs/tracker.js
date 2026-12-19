@@ -12,6 +12,7 @@ if (!P) {
 // ---- data ------------------------------------------------------------------------------
 const FUNC = 0, TABLE = 1, PLACED = 2, ORIGINAL = 3;                // kinds, as in tracker.py
 const { categories: CATS, regions: REGIONS, repo: REPO, branch: BRANCH } = P.info;
+const COUNTED = CATS.filter(c => c.counted);                        // the 2D graphics always come from the dump
 const HISTORY = P.history, LAST = HISTORY.length - 1;
 const hex = (v, digits = 6) => "0x" + v.toString(16).toUpperCase().padStart(digits, "0");
 const int = v => Math.round(v).toLocaleString("en");
@@ -31,7 +32,7 @@ for (const u of units) {
     const what = { ".rodata": "Constants", ".data": "Data" }[P.units[u.i][2]] || "Data";
     u.name = `${what} of ${f ? f.name : P.files[u.file]}`;
     if (f) u.model = f.model;
-  } else if (u.kind === ORIGINAL) u.name = `Original data at ${hex(u.start, 1)}`;
+  } else if (u.kind === ORIGINAL) u.name = `${CATS[u.cat].counted ? "Original data" : CATS[u.cat].name} at ${hex(u.start, 1)}`;
 }
 // The order within a step of the replay: smallest first, as the work went. The history only
 // records whole steps, so the page calls anything between two of them approximate.
@@ -103,7 +104,7 @@ function buildMeter() {
   $("rows").replaceChildren(...CATS.map(c => el("button", { type: "button", class: "row", "data-part": c.id, "aria-pressed": "false",
     onclick: () => { set({ part: state.part === c.id ? "code" : c.id }); reveal($("map-title")); } },
     el("span", { class: "name" }, c.name, el("span", { class: "about" }, c.about)),
-    el("span", { class: "bar" }, el("span", { class: "fill" })),
+    el("span", { class: c.counted ? "bar" : "bar none" }, el("span", { class: "fill" })),
     el("span", { class: "share" }), el("span", { class: "amount" }))));
   $("verified").textContent = "✓ The rebuilt program is identical to the original";
   $("verified").title = `SHA-1 ${P.info.sha1}`;
@@ -113,16 +114,17 @@ function drawMeter() {
   let codeDone = 0, codeAll = 0, allDone = 0, all = 0;
   for (const row of $("rows").children) {
     const c = CATS[catId(row.dataset.part)], [fd, f, bd, b] = at(c.id);
+    row.setAttribute("aria-pressed", String(state.part === c.id));
+    if (!c.counted) { row.querySelector(".amount").textContent = `${int(b / 1024)} KB, not counted`; continue; }
     // Rows with functions count their code; the few constants of such a part do not change its share.
     const share = c.unit ? (Math.round(fd) === Math.round(f) ? 1 : Math.min(bd / (codeRegions[c.id] || b), 0.999)) : bd / b;
     codeDone += c.unit ? share * codeRegions[c.id] : 0; codeAll += codeRegions[c.id] || 0; allDone += bd; all += b;
     row.querySelector(".fill").style.width = share ? `max(3px, ${100 * share}%)` : "0";
     row.querySelector(".share").textContent = percent(share, 1);
     row.querySelector(".amount").textContent = c.unit ? `${int(fd)} of ${plural(f, c.unit)}` : `${int(bd / 1024)} of ${int(b / 1024)} KB`;
-    row.setAttribute("aria-pressed", String(state.part === c.id));
   }
   $("hero-value").textContent = percent(codeDone, codeAll);
-  $("hero-image").textContent = `and ${percent(allDone, all)} of the whole program, which is mostly data`;
+  $("hero-image").textContent = `and ${percent(allDone, all)} of code, tables and text together`;
 }
 
 // ---- colours ---------------------------------------------------------------------------
@@ -424,7 +426,7 @@ function drawSide() {
   if (!u) { side.replaceChildren(starters()); return; }
   const file = u.file >= 0 ? P.files[u.file] : null, when = u.since >= 0 ? HISTORY[u.since] : null;
   const step = (n, label, text) => el("button", { type: "button", class: "button", "aria-label": label, disabled: !units[u.i + n], onclick: () => select(u.i + n) }, text);
-  const facts = [["Place", `${hex(u.start)} to ${hex(u.end)}, ${CATS[u.cat].name.toLowerCase()}`],
+  const facts = [["Place", `${hex(u.start)} to ${hex(u.end)}, ${CATS[u.cat].name.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())}`],
     ["Size", u.kind === FUNC ? `${plural(u.size, "byte")}, ${plural(u.size / 4, "instruction")}` : bytes(u.size)]];
   if (file) facts.push(["File", el("a", { href: `${REPO}/blob/${BRANCH}/src/${file}`, target: "_blank", rel: "noopener" }, `src/${file}`)]);
   if (when) {
@@ -446,7 +448,8 @@ function drawSide() {
     if (u.uses.length) parts.push(chips("Data it uses", u.uses, chipSymbol));
   }
   if (file) parts.push(sourceView(u, file));
-  else parts.push(el("p", { class: "links quiet" }, u.kind === ORIGINAL ? "No source places this data yet. The build copies it from the original image."
+  else parts.push(el("p", { class: "links quiet" }, u.kind === ORIGINAL ? CATS[u.cat].counted ? "No source places this data yet. The build copies it from the original image."
+      : "Graphics are not turned into source. Every build copies them from the builder's own dump."
     : "No source file yet. The build assembles it from a disassembly of the original image, which stays on the builder's machine."));
   side.replaceChildren(...parts);
 }
@@ -455,7 +458,7 @@ function drawSide() {
 function starters() {
   const item = (u, note) => el("li", {}, el("button", { type: "button", class: "chip", onclick: () => select(u.i) }, u.name), el("span", {}, note));
   const top = (list, value, n = 6) => [...list].sort((a, b) => value(b) - value(a)).slice(0, n);
-  const funcs = units.filter(u => u.kind === FUNC), inC = funcs.filter(u => CATS[u.cat].unit === "function"), left = units.filter(u => !isDone(u));
+  const funcs = units.filter(u => u.kind === FUNC), inC = funcs.filter(u => CATS[u.cat].unit === "function"), left = units.filter(u => !isDone(u) && CATS[u.cat].counted);
   const list = (title, rows) => rows.length ? [el("h4", {}, title), el("ul", {}, ...rows)] : [];
   return el("div", { class: "start" }, el("h3", {}, "Pick a block"),
     el("p", { class: "quiet" }, "Click one in the map or the list, or start with one of these. Press / to search."),
@@ -551,7 +554,7 @@ const SERIES = [
     for (const c of CATS) if (c.unit) { const [fd, f, b] = e[c.id]; done += fd === f ? codeRegions[c.id] : b; all += codeRegions[c.id]; }
     return done / all;
   } },
-  { name: "Whole program", colour: "--third", value: e => CATS.reduce((n, c) => n + e[c.id][2], 0) / CATS.reduce((n, c) => n + e[c.id][3], 0) },
+  { name: "Code, tables and text", colour: "--third", value: e => COUNTED.reduce((n, c) => n + e[c.id][2], 0) / COUNTED.reduce((n, c) => n + e[c.id][3], 0) },
 ];
 const share = v => percent(v, 1), nameOf = e => e.label || `Commit of ${day.format(new Date(e.date))}`;
 const svg = (tag, attrs, ...children) => {

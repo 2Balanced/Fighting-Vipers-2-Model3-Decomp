@@ -13,6 +13,8 @@
 0x032208  0x03DD2C  code  c     game      compiled C
 0x03DD2C  0x03F5FC  code  c     libc      C library: printf family and small string helpers (by code shape, not yet named)
 0x03F5FC  0x074B80  code  c     game      compiled C
-0x074B80  0x0A12D8  data  -     data      data not yet attributed to a category
+0x074B80  0x0A12D8  data  -     data      tables and text: pointers, numbers, strings
 0x0A12D8  0x0A13D8  data  -     libc      printf tables, float constants, "infinity", "QNaN", hex digits
-0x0A13D8  0x293A9E  data  -     data      data not yet attributed to a category
+0x0A13D8  0x12F284  data  -     data      tables and text
+0x12F284  0x274248  data  -     gfx       2D graphics: 24 sets of tiles and colours, 207 screen layouts (RESEARCH.md, section 2)
+0x274248  0x293A9E  data  -     data      tables and text, starting values of variables

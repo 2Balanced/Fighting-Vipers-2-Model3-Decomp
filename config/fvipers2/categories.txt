@@ -4,4 +4,5 @@ boot  Boot: exception vectors, reset stub, low constants
 asm   Hand-written assembly (system, test mode, ...)
 game  Game code (compiled C)
 libc  C library (printf family)
-data  Data not yet attributed to a category
+data  Tables and text
+gfx   2D graphics, always copied from the dump
