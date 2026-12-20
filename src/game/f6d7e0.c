@@ -7,7 +7,7 @@ typedef struct {
 } Rec;
 
 extern void F_3B498(void);
-extern void F_20408(char *, short *, int, int, int, int);
+extern void draw_text(char *, short *, int, int, int, int);
 extern short D_30EDCC[];
 extern Rec D_B2ADC[];
 
@@ -17,5 +17,5 @@ void F_6D7E0(void)
 
     F_3B498();
     for (i = 0; i < 15; i++)
-        F_20408(D_B2ADC[i].c, D_30EDCC, D_B2ADC[i].a, D_B2ADC[i].b, 0, 0);
+        draw_text(D_B2ADC[i].c, D_30EDCC, D_B2ADC[i].a, D_B2ADC[i].b, 0, 0);
 }

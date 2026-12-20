@@ -14,8 +14,8 @@ typedef struct {
     float m6338[28][12];           /* 0x6338 */
 } Player;
 
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
 extern int F_589C4(float, float, float, void *, Vec3 *);
 extern int F_58AA4(float, float, float, void *, Vec3 *);
 extern int F_58B2C(float, float, float, void *, Vec3 *);
@@ -29,10 +29,10 @@ int F_58884(Player *p, float x, float y, float z, Shape *s, Vec3 *v)
     v->x = x;
     v->y = y;
     v->z = z;
-    F_1FC0();
+    mtx_push();
     m = p->m6338;
     for (; s->type != 4; s++) {
-        F_2078(m[s->bone]);
+        mtx_load(m[s->bone]);
         switch (s->type) {
         case 0:
             n += F_589C4(v->x, v->y, v->z, s->v, v);
@@ -48,6 +48,6 @@ int F_58884(Player *p, float x, float y, float z, Shape *s, Vec3 *v)
             break;
         }
     }
-    F_201C();
+    mtx_pop();
     return n;
 }

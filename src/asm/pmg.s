@@ -1,0 +1,697 @@
+/* FUNC 0x498C 0xDF0 */
+/* DATA 0x11094C */
+# Display list: frame, views and lights
+#
+# This is the display library, PMG in its own error messages. Its state (D_5810C0 and what
+# follows) has the view, the window, the light, the fog; each change sets a flag, and the next
+# node takes it over. The list of a frame is put together in RAM between pmg_begin_frame and
+# pmg_end_frame, and then goes to the Real3D board by DMA. The table of the levels of detail says
+# at which size the models of a group show.
+
+    .include "asm.inc"
+    .include "model3.inc"
+
+    .text
+
+# Sets up the display library and its state.
+func    pmg_init
+    enter
+    li      r10, 0
+    putw    r10, D_580F98
+    addr    r10, D_7D8010
+    putw    r10, D_580F9C
+    bl      mtx_push
+    addr    r3, D_4EAC
+    bl      mtx_load
+    li      r3, 0
+    bl      pmg_store_matrix
+    bl      mtx_pop
+    bl      pmg_send_lod_table
+    bl      pmg_clear_nodes
+    li32    r10, 0x804DA8
+    putw    r10, D_580FB4
+    li32    r10, 0x8058A8
+    putw    r10, D_580FB8
+    li32    r10, 0x805BA8
+    putw    r10, D_580FBC
+    li32    r10, 0x805CA8
+    putw    r10, D_580FC0
+    li32    r10, 0x805CE8
+    putw    r10, D_580FC4
+    li32    r10, 0x805D28
+    putw    r10, D_580FC8
+    li32    r10, 0x805D68
+    putw    r10, D_580FCC
+    li32    r10, 0x805DA8
+    putw    r10, D_580FD0
+    li32    r10, 0x805DA8
+    putw    r10, D_580FD4
+    li32    r10, 0x805DA8
+    putw    r10, D_580FD8
+    li32    r10, 0x805DA8
+    putw    r10, D_580FDC
+    li32    r10, 0x805DA8
+    putw    r10, D_580FE0
+    li32    r10, 0x805DA8
+    putw    r10, D_580FE4
+    li32    r10, 0x805DA8
+    putw    r10, D_580FE8
+    li32    r10, 0x805DA8
+    putw    r10, D_580FEC
+    li32    r10, 0x805DA8
+    putw    r10, D_580FF0
+    bl      pmg_init_viewport
+    bl      pmg_set_defaults
+    return
+
+# Puts the library's state to its start values.
+func    pmg_set_defaults
+    enter
+    bl      mtx_push
+    bl      mtx_identity
+    flag_on D_5810C0, 27
+    flag_on D_5810C0, 25
+    addr    r3, D_581160
+    bl      mtx_store
+    bl      mtx_pop
+    flag_off D_5810C0, 19
+    li      r3, 0
+    flag_on D_5810C0, 29
+    putw    r3, D_5810C8
+    li      r3, 0
+    flag_on D_5810C0, 29
+    putw    r3, D_5810C4
+    li      r3, 0
+    flag_on D_5810C0, 29
+    putw    r3, D_5810CC
+    li      r3, 0
+    flag_on D_5810C0, 29
+    putw    r3, D_5810D0
+    li      r3, 0
+    flag_on D_5810C0, 29
+    putw    r3, D_5810D4
+    li      r3, 0x4000
+    flag_on D_5810C0, 28
+    flag_off D_5810C0, 30
+    putw    r3, D_5810D8
+    getw    r3, D_580E2C
+    btst    r3, 1
+    beq     .L_4C84
+    lfs     f1, FLT_0(0)
+    lfs     f2, FLT_0(0)
+    getf    f3, D_11094C                    # 638.0
+    getf    f4, D_110950                    # 480.0
+    flag_on D_5810C0, 28
+    putf    f1, D_5810EC
+    putf    f2, D_5810F0
+    putf    f3, D_5810F4
+    putf    f4, D_5810F8
+    b       .L_4CD0
+.L_4C84:
+    lfs     f1, FLT_0(0)
+    lfs     f2, FLT_0(0)
+    getf    f3, D_110954                    # 496.0
+    getf    f4, D_110958                    # 384.0
+    flag_on D_5810C0, 28
+    putf    f1, D_5810EC
+    putf    f2, D_5810F0
+    putf    f3, D_5810F4
+    putf    f4, D_5810F8
+.L_4CD0:
+    lfs     f1, FLT_1(0)
+    flag_on D_5810C0, 26
+    putf    f1, D_5810FC
+    lfs     f1, FLT_1(0)
+    getf    f2, D_11095C                    # -2.0
+    lfs     f3, FLT_1(0)
+    flag_on D_5810C0, 25
+    putf    f1, D_581100
+    putf    f2, D_581104
+    putf    f3, D_581108
+    lfs     f1, FLT_HALF(0)
+    lfs     f2, FLT_1(0)
+    flag_on D_5810C0, 24
+    putf    f1, D_581134
+    putf    f2, D_581158
+    lfs     f1, FLT_0(0)
+    lfs     f2, FLT_0(0)
+    flag_on D_5810C0, 24
+    putf    f1, D_581110
+    putf    f2, D_58110C
+    lfs     f1, FLT_0(0)
+    lfs     f2, FLT_0(0)
+    flag_on D_5810C0, 24
+    putf    f1, D_581138
+    putf    f2, D_58113C
+    li      r3, 0
+    li      r4, 0
+    li      r5, 16
+    li      r6, 16
+    getf    f1, D_110960                    # 200.0
+    getf    f2, D_110964                    # 200.0
+    getf    f3, D_110968                    # 0.125
+    getf    f4, D_11096C                    # 0.125
+    flag_on D_5810C0, 24
+    putw    r3, D_581128
+    putw    r4, D_58112C
+    putw    r5, D_581120
+    putw    r6, D_58111C
+    putf    f1, D_581118
+    putf    f2, D_581114
+    putf    f3, D_581130
+    putf    f4, D_581124
+    li      r3, 255
+    li      r4, 255
+    li      r5, 255
+    lfs     f1, FLT_0(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    flag_on D_5810C0, 24
+    putw    r3, D_581140
+    putw    r4, D_581144
+    putw    r5, D_581148
+    putf    f1, D_58114C
+    putf    f2, D_581150
+    putf    f3, D_581154
+    lis     r3, 0x2000
+    putw    r3, D_58107C
+    return
+
+table   D_4EAC
+    .float  0.0, 1.0, 0.0
+    .float  0.0, 0.0, -1.0
+    .float  -1.0, 0.0, 0.0
+    .float  0.0, 0.0, 0.0
+
+# Starts the display list of a frame.
+func    pmg_begin_frame
+    enter
+    getw    r3, D_580F98
+    cmpwi   r3, 1
+    beq     .L_4F18
+    li      r10, 1
+    putw    r10, D_580F98
+    addr    r10, D_7D8010
+    putw    r10, D_580F9C
+    b       .L_4F34
+.L_4F18:
+    li      r10, 0
+    putw    r10, D_580F98
+    addr    r10, D_7D8010
+    putw    r10, D_580F9C
+.L_4F34:
+    getw    r3, D_580FB0
+    putw    r3, D_581284
+    li      r10, 0
+    putw    r10, D_580FA0
+    li      r10, 1
+    putw    r10, D_580FAC
+    li      r10, 33
+    putw    r10, D_580FB0
+    lis     r10, 0x80
+    putw    r10, D_580FA4
+    li32    r10, 0x800B40
+    putw    r10, D_580FA8
+    li      r10, 0
+    putw    r10, D_581290
+    lfs     f10, FLT_1(0)
+    putf    f10, D_58129C
+    addr    r3, D_58129C
+    putw    r3, D_58128C
+    addr    r2, D_580FB4
+    addr    r10, D_580FF4
+    mr      r2, r2
+    mr      r10, r10
+    li      r9, 16
+.L_4FC8:
+    lwz     r0, 0(r2)
+    stw     r0, 0(r10)
+    addi    r2, r2, 4
+    addi    r10, r10, 4
+    addic.  r9, r9, -1
+    bne     .L_4FC8
+    getw    r3, D_5810C0
+    rlwinm  r3, r3, 0, 0x7FFFFFFF
+    putw    r3, D_5810C0
+    return
+
+# Ends the frame: closes its last node, makes a list of what has to go to the Real3D board (nodes,
+# matrices, changed levels of detail and so on), has the DMA unit copy it and tells the board to
+# take it over. If one of the buffers has run over, it leaves the message at D_274A24 and stops
+# for ever.
+func    pmg_end_frame
+    enter
+    getw    r3, D_5810C0
+    btst    r3, 31
+    bne     .L_5024
+    bl      pmg_open_node
+.L_5024:
+    bl      pmg_close_node
+    getw    r6, D_580FA4
+    addi    r6, r6, -58
+    lis     r3, 0x100
+    getw    r0, D_580F9C, r2
+    addi    r2, r6, 1
+    rlwinm  r2, r2, 2, 0xFDFFFFFF
+    stwbrx  r3, r2, r0
+    getw    r3, D_5810C0
+    btst    r3, 19
+    beq     .L_506C
+    getw    r3, D_581284
+    putw    r3, D_580FB0
+.L_506C:
+    bl      pmg_copy_begin
+    lis     r4, 0x80
+    getw    r3, D_580FA4
+    subf    r3, r4, r3
+    bl      pmg_copy_add
+    push    r16, r17, r18, r19
+    getw    r3, D_580F98
+    addr    r16, D_581080
+    mulli   r3, r3, 32
+    add     r16, r16, r3
+    li      r17, 0
+    li      r18, 32
+.L_50B8:
+    lwzx    r2, r16, r17
+    cmpwi   r2, 0
+    cntlzw  r3, r2
+    bne     .L_50D8
+    addi    r17, r17, 4
+    cmpw    r17, r18
+    bne     .L_50B8
+    b       .L_50F0
+.L_50D8:
+    rlwnm   r2, r2, r3, 0x7FFFFFFF
+    neg     r0, r3
+    rlwnm   r2, r2, r0, 0xFFFFFFFF
+    stwx    r2, r16, r17
+    slwi    r0, r17, 3
+    add     r3, r3, r0
+.L_50F0:
+    beq     .L_5164
+    mr      r4, r3
+    mulli   r3, r3, 32
+    addr    r5, D_30A00C
+    add     r5, r5, r3
+    mulli   r3, r4, 8
+    li32    r4, 0x800740
+    add     r4, r4, r3
+    push    r4
+    getw    r0, D_580F9C, r2
+    rlwinm  r2, r4, 2, 0xFDFFFFFF
+    add     r2, r2, r0
+    mr      r10, r5
+    li      r9, 8
+.L_5138:
+    lwz     r0, 0(r10)
+    stw     r0, 0(r2)
+    addi    r10, r10, 4
+    addi    r2, r2, 4
+    addic.  r9, r9, -1
+    bne     .L_5138
+    pop     r4
+    li      r3, 8
+    bl      pmg_copy_add
+    b       .L_50B8
+.L_5164:
+    pop     r16, r17, r18, r19
+    li32    r4, 0x802A80
+    getw    r3, D_580FAC
+    mulli   r3, r3, 12
+    bl      pmg_copy_add
+    li32    r4, 0x802C0C
+    getw    r3, D_580FB0
+    addi    r3, r3, -33
+    mulli   r3, r3, 12
+    bl      pmg_copy_add
+    li32    r4, 0x800B40
+    getw    r3, D_580FA8
+    subf    r3, r4, r3
+    bl      pmg_copy_add
+    addr    r7, D_580FB4
+    addr    r8, D_580FF4
+    li      r9, 16
+.L_51D8:
+    lwz     r4, 0(r7)
+    addi    r7, r7, 4
+    lwz     r3, 0(r8)
+    addi    r8, r8, 4
+    subf    r3, r4, r3
+    bl      pmg_copy_add
+    addic.  r9, r9, -1
+    bne-    .L_51D8
+    bl      pmg_copy_end
+    li32    r3, 0x176A0
+    getw    r4, D_580F9C
+    add     r3, r3, r4
+    bl      dma_run
+    bl      dma_wait
+    li      r3, 2
+    ccall   F_33518
+    getw    r3, D_580FA4
+    li32    r4, 0x800740
+    cmpw    r3, r4
+    ble     .L_5254
+    addr    r3, D_74B90                     # "PMG ERROR:TOO MANY VIEWPORT"
+    putw    r3, D_274A24
+.L_5250:
+    b       .L_5250
+.L_5254:
+    getw    r3, D_580FA8
+    li32    r4, 0x802A80
+    cmpw    r3, r4
+    ble     .L_5280
+    addr    r3, D_74BAC                     # "PMG ERROR:TOO MANY CULLING NODE"
+    putw    r3, D_274A24
+.L_527C:
+    b       .L_527C
+.L_5280:
+    getw    r3, D_580FB0
+    li      r4, 750
+    cmpw    r3, r4
+    ble     .L_52A8
+    addr    r3, D_74BCC                     # "PMG ERROR:TOO MANY MATRIX"
+    putw    r3, D_274A24
+.L_52A4:
+    b       .L_52A4
+.L_52A8:
+    li32    r3, 0x17DD4
+    getw    r4, D_580F9C
+    add     r3, r3, r4
+    getw    r4, D_581074
+    cmpw    r4, r3
+    ble     .L_52E0
+    addr    r3, D_74BE6                     # "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
+    putw    r3, D_274A24
+.L_52DC:
+    b       .L_52DC
+.L_52E0:
+    addr    r7, D_580FF4
+    addr    r8, D_580FB8
+    li      r9, 15
+.L_52F4:
+    lwz     r3, 0(r7)
+    addi    r7, r7, 4
+    lwz     r4, 0(r8)
+    addi    r8, r8, 4
+    push    r16, r17, r18, r19
+    li      r16, 15
+    subf    r16, r9, r16
+    lwz     r17, -8(r8)
+    subf    r18, r17, r3
+    subf    r19, r17, r4
+    pop     r16, r17, r18, r19
+    cmpw    r3, r4
+    ble     .L_535C
+    addr    r3, D_74C07                     # "PMG ERROR:TOO MANY SIBTBL_?"
+    putw    r3, D_274A24
+.L_5358:
+    b       .L_5358
+.L_535C:
+    addic.  r9, r9, -1
+    bne-    .L_52F4
+    getw    r3, D_581030
+    li32    r4, 0x805DA8
+    cmpw    r3, r4
+    ble     .L_5390
+    addr    r3, D_74C23                     # "PMG ERROR:TOO MANY SIBTBL_15"
+    putw    r3, D_274A24
+.L_538C:
+    b       .L_538C
+.L_5390:
+    return
+
+# Starts a list of copies to the Real3D board.
+func    pmg_copy_begin
+    li32    r3, 0x176A0
+    getw    r4, D_580F9C
+    add     r3, r3, r4
+    putw    r3, D_581074
+    blr
+
+# Adds a copy to the list.
+func    pmg_copy_add
+    cmpwi   r3, 0
+    beq     .L_5418
+    mr      r5, r4
+    getw    r6, D_581074
+    rlwinm  r4, r4, 0, ~0x800000
+    slwi    r3, r3, 2
+    slwi    r4, r4, 2
+    slwi    r5, r5, 2
+    oris    r3, r3, 0xC000
+    getw    r2, D_580F9C
+    add     r4, r4, r2
+    oris    r5, r5, 0x8C00
+    stwbrx  r3, 0, r6
+    addi    r6, r6, 4
+    stwbrx  r4, 0, r6
+    addi    r6, r6, 4
+    stwbrx  r5, 0, r6
+    addi    r6, r6, 4
+    putw    r6, D_581074
+.L_5418:
+    blr
+
+# Puts the end mark after the list.
+func    pmg_copy_end
+    getw    r3, D_581074
+    lis     r4, 0x9808
+    stwbrx  r4, 0, r3
+    addi    r3, r3, 4
+    li      r4, 1
+    stwbrx  r4, 0, r3
+    addi    r3, r3, 4
+    putw    r3, D_581074
+    blr
+
+# Puts the whole table of the levels of detail into the display list and marks its 128 entries as
+# changed, so that pmg_end_frame sends them.
+func    pmg_send_lod_table
+    addr    r5, D_30A00C
+    getw    r3, D_580C88
+    li32    r6, 0x800740
+    getw    r0, D_580F9C, r2
+    rlwinm  r2, r6, 2, 0xFDFFFFFF
+    add     r2, r2, r0
+    mr      r10, r5
+    mr      r9, r3
+.L_5478:
+    lwz     r0, 0(r10)
+    stw     r0, 0(r2)
+    addi    r10, r10, 4
+    addi    r2, r2, 4
+    addic.  r9, r9, -1
+    bne     .L_5478
+    addr    r3, D_581080
+    addr    r4, D_5810A0
+    li      r6, 0
+.L_54A4:
+    rlwinm  r0, r6, 29, 0x1FFFFFFC
+    lwzx    r2, r3, r0
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    oris    r2, r2, 0x8000
+    neg     r6, r6
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    stwx    r2, r3, r0
+    neg     r6, r6
+    rlwinm  r0, r6, 29, 0x1FFFFFFC
+    lwzx    r2, r4, r0
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    oris    r2, r2, 0x8000
+    neg     r6, r6
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    stwx    r2, r4, r0
+    neg     r6, r6
+    addi    r6, r6, 1
+    cmpwi   r6, 128
+    blt-    .L_54A4
+    blr
+
+# Sets entry r3 of the table of the levels of detail: for four levels, the size at which one
+# starts to show (f1, f3, f5, f7) and 1 / the range in which it fades in (up to f2, f4, f6, f8).
+# Nothing calls it.
+func    pmg_set_lod
+    getf    f10, D_110970                   # 1e-05
+    lfs     f9, FLT_1(0)
+    fsubs   f2, f2, f1
+    fsubs   f0, f2, f10
+    fsel    f2, f0, f2, f10
+    fdivs   f2, f9, f2
+    fsubs   f4, f4, f3
+    fsubs   f0, f4, f10
+    fsel    f4, f0, f4, f10
+    fdivs   f4, f9, f4
+    fsubs   f6, f6, f5
+    fsubs   f0, f6, f10
+    fsel    f6, f0, f6, f10
+    fdivs   f6, f9, f6
+    fsubs   f8, f8, f7
+    fsubs   f0, f8, f10
+    fsel    f8, f0, f8, f10
+    fdivs   f8, f9, f8
+    mr      r6, r3
+    addr    r3, D_581080
+    rlwinm  r0, r6, 29, 0x1FFFFFFC
+    lwzx    r2, r3, r0
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    oris    r2, r2, 0x8000
+    neg     r6, r6
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    stwx    r2, r3, r0
+    neg     r6, r6
+    addr    r3, D_5810A0
+    rlwinm  r0, r6, 29, 0x1FFFFFFC
+    lwzx    r2, r3, r0
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    oris    r2, r2, 0x8000
+    neg     r6, r6
+    rlwnm   r2, r2, r6, 0xFFFFFFFF
+    stwx    r2, r3, r0
+    neg     r6, r6
+    mulli   r6, r6, 32
+    addr    r3, D_30A00C
+    add     r3, r3, r6
+    addi    r1, r1, -32
+    mr      r4, r1
+    stfs    f1, 0(r4)
+    stfs    f2, 4(r4)
+    stfs    f3, 8(r4)
+    stfs    f4, 0xC(r4)
+    stfs    f5, 0x10(r4)
+    stfs    f6, 0x14(r4)
+    stfs    f7, 0x18(r4)
+    stfs    f8, 0x1C(r4)
+    mr      r2, r4
+    mr      r10, r3
+    li      r9, 8
+.L_55D8:
+    lwz     r0, 0(r2)
+    stwbrx  r0, 0, r10
+    addi    r2, r2, 4
+    addi    r10, r10, 4
+    addic.  r9, r9, -1
+    bne     .L_55D8
+    addi    r1, r1, 32
+    blr
+
+# Puts entry r3 of that table into the display list. By a slip it takes 8 bytes for an entry and
+# not 32 on the way to it. Nothing calls it.
+func    pmg_send_lod
+    mulli   r6, r3, 8
+    addr    r4, D_30A00C
+    add     r4, r4, r6
+    li32    r3, 0x800740
+    add     r3, r3, r6
+    getw    r0, D_580F9C, r2
+    rlwinm  r2, r3, 2, 0xFDFFFFFF
+    add     r2, r2, r0
+    mr      r10, r4
+    li      r9, 8
+.L_562C:
+    lwz     r0, 0(r10)
+    stw     r0, 0(r2)
+    addi    r10, r10, 4
+    addi    r2, r2, 4
+    addic.  r9, r9, -1
+    bne     .L_562C
+    blr
+
+# Pushes the library's state on its stack (top in D_5900CC). Stops for ever if the stack is full.
+func    pmg_push_state
+    push    r3
+    mfctr   r0
+    stw     r0, 4(r1)
+    getw    r3, D_125520
+    addr    r2, D_5900CC
+    lwz     r0, 0(r2)
+    subf    r0, r3, r0
+    cmpw    r0, r2
+    blt     .L_56B8
+    stw     r0, 0(r2)
+    srwi    r3, r3, 2
+    mtctr   r3
+    mr      r3, r0
+    addi    r3, r3, -4
+    addr    r2, D_5810C0
+    addi    r2, r2, -4
+.L_5698:
+    lwzu    r0, 4(r2)
+    stwu    r0, 4(r3)
+    bdnz    .L_5698
+    lwz     r0, 4(r1)
+    mtctr   r0
+    pop     r3
+    blr
+.L_56B8:
+    b       .L_56B8
+
+# Takes the library's state back from its stack and opens a new node with it. Stops for ever if
+# the stack is empty.
+func    pmg_pop_state
+    push    r3
+    mfctr   r0
+    stw     r0, 4(r1)
+    mflr    r0
+    stw     r0, 8(r1)
+    addr    r2, D_5900CC
+    lwz     r0, 0(r2)
+    addr    r2, D_591D10
+    cmpw    r0, r2
+    bgt     .L_5778
+    getw    r3, D_125524
+    mtctr   r3
+    getw    r3, D_5900CC
+    addi    r3, r3, -4
+    addr    r2, D_5810C0
+    addi    r2, r2, -4
+.L_5714:
+    lwzu    r0, 4(r3)
+    stwu    r0, 4(r2)
+    bdnz    .L_5714
+    addi    r3, r3, 4
+    putw    r3, D_5900CC
+    pmg_node
+    lwz     r0, 8(r1)
+    mtlr    r0
+    lwz     r0, 4(r1)
+    mtctr   r0
+    pop     r3
+    blr
+.L_5778:
+    b       .L_5778
+
+# ---- constants and tables --------------------------------------------------------------
+
+    .data
+
+entry   D_11094C
+    .float  638.0
+
+entry   D_110950
+    .float  480.0
+
+entry   D_110954
+    .float  496.0
+
+entry   D_110958
+    .float  384.0
+
+entry   D_11095C
+    .float  -2.0
+
+entry   D_110960
+    .float  200.0
+
+entry   D_110964
+    .float  200.0
+
+entry   D_110968
+    .float  0.125
+
+entry   D_11096C
+    .float  0.125
+
+entry   D_110970
+    .float  0.00001

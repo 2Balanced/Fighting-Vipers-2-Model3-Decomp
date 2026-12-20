@@ -18,9 +18,9 @@ extern int D_58FDC4;
 extern unsigned int D_5813F0;
 extern unsigned int D_580E28;
 
-extern void F_A424(void);
-extern void F_A448(void *);
-extern void F_1FC0(void);
+extern void stopwatch3_start(void);
+extern void stopwatch3_read(void *);
+extern void mtx_push(void);
 extern void F_5051C(void);
 
 void F_39128(void)
@@ -32,7 +32,7 @@ void F_39128(void)
     n = D_75164;
     pp = D_75108;
     for (i = 0; i < n; i++, pp++) {
-        F_A424();
+        stopwatch3_start();
         cur = *pp;
         asm ("mr %0,1" : "=r" (s));    /* the stack pointer, kept by the task */
         cur->sp = s;
@@ -41,9 +41,9 @@ void F_39128(void)
         cur->w2C = D_58FDC4;
         if (cur->flags & 1)
             cur->fn();
-        F_A448(cur->buf);
+        stopwatch3_read(cur->buf);
     }
     if ((D_5813F0 & 1) && (D_580E28 & 0x800))
-        F_1FC0();
+        mtx_push();
     F_5051C();
 }

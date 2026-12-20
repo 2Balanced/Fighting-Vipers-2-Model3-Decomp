@@ -1,6 +1,6 @@
 /* FUNC 0x3D164 0x88 */
 extern unsigned short D_A12D8[][16];
-extern void F_206B8(unsigned short, int);
+extern void load_tileset_tiles(unsigned short, int);
 
 typedef struct {
     char pad[0xB8];
@@ -10,6 +10,6 @@ typedef struct {
 
 void F_3D164(Obj *a, Obj *b)
 {
-    F_206B8(D_A12D8[a->row][a->col], 0x2c);
-    F_206B8(D_A12D8[b->row][b->col], 0x2d);
+    load_tileset_tiles(D_A12D8[a->row][a->col], 0x2c);
+    load_tileset_tiles(D_A12D8[b->row][b->col], 0x2d);
 }

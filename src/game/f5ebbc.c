@@ -1,8 +1,18 @@
 /* FUNC 0x5EBBC 0xB8 */
-extern unsigned char D_279656;
+/* RODATA 0xB1598 */
+/* DATA 0x279656 */
 extern int D_5819F8;
-extern void F_209B8(int, int, int, int);
-extern int D_B1598[];
+extern void copy_tile_colors(int, int, int, int);
+
+unsigned char D_279656 = 0;
+
+/* Thirty pictures by their addresses, up and back down; a new one every eighth frame. */
+const int D_B1598[] = {
+    0x2786A4, 0x278784, 0x278864, 0x278944, 0x278A24, 0x278B04, 0x278BE4, 0x278CC4, 0x278DA4,
+    0x278E84, 0x278F64, 0x279044, 0x279124, 0x279204, 0x2792E4, 0x2793C4, 0x2792E4, 0x279204,
+    0x279124, 0x279044, 0x278F64, 0x278E84, 0x278DA4, 0x278CC4, 0x278BE4, 0x278B04, 0x278A24,
+    0x278944, 0x278864, 0x278784,
+};
 
 void F_5EBBC(void)
 {
@@ -12,7 +22,7 @@ void F_5EBBC(void)
     memcpy(buf, D_B1598, 0x78);
     if (!(D_5819F8 & 7)) {
         for (i = 0; i <= 10; i++)
-            F_209B8(buf[D_279656], i + 10, 0, 0x38);
+            copy_tile_colors(buf[D_279656], i + 10, 0, 0x38);
         if (++D_279656 > 29)
             D_279656 = 0;
     }

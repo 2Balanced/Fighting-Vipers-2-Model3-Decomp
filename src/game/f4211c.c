@@ -25,8 +25,8 @@ typedef struct {
 register Player *g asm("r14");
 
 extern unsigned int D_58FD4C, D_58FD50;
-extern float F_2720(short);
-extern float F_2718(short);
+extern float sin_angle(short);
+extern float cos_angle(short);
 
 /* Script command: turns the angle at 0xC by the step for the level in 0x1A7A plus the command's value, and
    rotates the position (0x10, 0x18) about (0x94, 0x9C) by the change. */
@@ -45,8 +45,8 @@ void F_4211C(int a, int b, Cmd **pp)
         old = g->sC;
         d = old - ang;
         g->sC = ang;
-        s = F_2720(d);
-        c = F_2718(d);
+        s = sin_angle(d);
+        c = cos_angle(d);
         x = g->f10;
         z = g->f18;
         cx = g->f94;

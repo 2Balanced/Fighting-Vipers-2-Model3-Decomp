@@ -1,0 +1,190 @@
+/* FUNC 0xE858 0x6B4 */
+# Test mode: states
+#
+# The first two states, with the menu, and the tests of the memories. Such a test goes on in
+# steps: the ROMs, PRESS TEST BUTTON TO CONTINUE, the RAM, PRESS TEST BUTTON TO EXIT. The other
+# states are in testmode_menu.s.
+
+    .include "asm.inc"
+    .include "model3.inc"
+
+    .text
+
+# Has texture set 46 loaded, with no numbers changed and no list of objects.
+func    load_texture_set_46
+    enter
+    li      r3, 46
+    li      r4, 0
+    li      r5, 0
+    li      r6, -1
+    bl      F_55A3C
+    return
+
+# The states of the test mode (D_58FD9B). The first switches off the game's tasks and sets up the
+# display. The second is the menu (F_6D604), which names the test to run or leaves the test mode:
+# then the program starts afresh. A test has two states, one that writes its title and one that
+# runs its steps by D_58FDB6; here are those of the CPU's memory, with the steps D_10EE8.
+func    test_mode_states
+    obj_off D_75108
+    obj_off D_7510C
+    obj_off D_75110
+    obj_off D_75114
+    obj_off D_75118
+    obj_off D_7511C
+    obj_off D_75120
+    obj_off D_75124
+    obj_off D_75128
+    obj_off D_75130
+    obj_off D_75134
+    obj_off D_75138
+    obj_off D_7513C
+    obj_off D_75148
+    obj_off D_7514C
+    obj_off D_75150
+    obj_off D_7512C
+    obj_off D_75154
+    obj_off D_7515C
+    bl      pmg_init
+    bl      F_3D438
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+entry   lbl_EA24                            # test state 1
+    bl      F_6D604
+    cmpwi   r3, 0
+    blt     .L_EA3C
+    putb    r3, D_58FD9B
+    b       lbl_E6F4
+.L_EA3C:
+    bl      F_3B498
+    bl      irq_off
+    b       startup
+entry   lbl_EA48                            # test state 2
+    addb    D_58FD9B, 1
+    li      r3, 0
+    putb    r3, D_58FDB6
+    bl      F_3B498
+    print   D_881C2, 20, 5                  # "CPU ROM TEST"
+    print   D_881CF, 15, 45                 # "TESTING NOW"
+    b       lbl_E6F4
+entry   lbl_EAC8                            # test state 3
+    enter
+    mfctr   r0
+    stw     r0, 4(r1)
+    bl      save_regs
+    getb    r3, D_58FDB6
+    calltab r3, D_10EE8
+    bl      restore_regs
+    lwz     r0, 4(r1)
+    mtctr   r0
+    leave
+    b       lbl_E6F4
+
+# Test of the CPU's memory, first step: checks the ROMs (test_roms), writes PRESS TEST BUTTON TO
+# CONTINUE and goes on to the next step.
+func    cpu_rom_test_step
+    enter
+    bl      test_roms
+    print   D_881DB, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
+    addb    D_58FDB6, 1
+    return
+
+# Second step: as soon as the test button is down, clears the text layer, writes CPU RAM TEST and
+# TESTING NOW and goes on.
+func    cpu_ram_test_title
+    enter
+    getw    r3, D_580EB0
+    btst    r3, 2
+    bne     .L_EBA0
+    btst    r3, 31
+    beq     .L_EC10
+.L_EBA0:
+    addb    D_58FDB6, 1
+    bl      F_3B498
+    print   D_881F9, 20, 5                  # "CPU RAM TEST"
+    print   D_88206, 15, 45                 # "TESTING NOW"
+.L_EC10:
+    return
+
+# Third step: tests the RAM (test_rams), writes PRESS TEST BUTTON TO EXIT and goes on.
+func    cpu_ram_test_step
+    enter
+    bl      test_rams
+    print   D_88212, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+    addb    D_58FDB6, 1
+    return
+
+# Last step: when the test button is pressed, goes back to the first state, which leads to the
+# menu.
+func    cpu_test_end
+    enter
+    getw    r3, D_580EB4
+    btst    r3, 2
+    bne     .L_ECA4
+    btst    r3, 31
+    beq     .L_ECBC
+.L_ECA4:
+    li      r3, 0
+    putb    r3, D_58FDB6
+    setb    D_58FD9B, 0
+.L_ECBC:
+    return
+
+# The two states for the test of the video memory: one writes VIDEO ROM TEST and TESTING NOW, the
+# other runs the steps of D_10EF8 by D_58FDB6.
+func    test_mode_video_states
+    addb    D_58FD9B, 1
+    li      r3, 0
+    putb    r3, D_58FDB6
+    bl      F_3B498
+    print   D_8822C, 20, 5                  # "VIDEO ROM TEST"
+    print   D_8823B, 15, 45                 # "TESTING NOW"
+    b       lbl_E6F4
+entry   lbl_ED4C                            # test state 5
+    enter
+    mfctr   r0
+    stw     r0, 4(r1)
+    bl      save_regs
+    getb    r3, D_58FDB6
+    calltab r3, D_10EF8
+    bl      restore_regs
+    lwz     r0, 4(r1)
+    mtctr   r0
+    leave
+    b       lbl_E6F4
+
+# Test of the video memory, first step: checks the video ROMs (test_vroms), writes PRESS TEST
+# BUTTON TO CONTINUE and goes on to the next step.
+func    video_rom_test_step
+    enter
+    bl      test_vroms
+    print   D_88247, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
+    addb    D_58FDB6, 1
+    return
+
+# Second step: as soon as the test button is down, clears the text layer, writes VIDEO RAM TEST
+# and TESTING NOW and goes on.
+func    video_ram_test_title
+    enter
+    getw    r3, D_580EB0
+    btst    r3, 2
+    bne     .L_EE24
+    btst    r3, 31
+    beq     .L_EE94
+.L_EE24:
+    addb    D_58FDB6, 1
+    bl      F_3B498
+    print   D_88265, 20, 5                  # "VIDEO RAM TEST"
+    print   D_88274, 15, 45                 # "TESTING NOW"
+.L_EE94:
+    return
+
+# Third step: tests the memories of the graphics board (test_memories), sets up the tile layers
+# again (F_3D5DC, F_3D7FC), writes PRESS TEST BUTTON TO EXIT and goes on.
+func    video_ram_test_step
+    enter
+    bl      test_memories
+    bl      F_3D5DC
+    bl      F_3D7FC
+    print   D_88280, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+    addb    D_58FDB6, 1
+    return

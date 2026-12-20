@@ -1,5 +1,6 @@
 /* FUNC 0x5B388 0xD0 */
 /* RODATA 0xB1078 */
+/* DATA 0x279632 */
 typedef struct {
     char pad0[0xA];
     short a;                          /* 0xA */
@@ -15,11 +16,14 @@ typedef struct {
 } Obj;
 
 extern Obj *D_7515C;
-extern unsigned char D_279632;
 extern short D_5813F6, D_5813F4;
 extern float D_581134, D_5810FC, D_581158;
 extern int D_5810C0;
 extern void F_5024C(int, int, int);
+
+unsigned char D_279632 = 0;
+/* F_596A8 clears these, nothing reads them. */
+unsigned char D_279633 = 0, D_279634 = 0, D_279635 = 0, D_279636 = 0;
 
 void F_5B388(void)
 {

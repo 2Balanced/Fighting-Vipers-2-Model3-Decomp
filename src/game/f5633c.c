@@ -1,7 +1,7 @@
 /* FUNC 0x5633C 0xF4 */
 #include "ppc.h"
 
-extern void F_A068(void);
+extern void wait_frame_part(void);
 extern int F_56430(int, int);
 extern void F_333F4(int, unsigned int *, int);
 extern void F_33518(int);
@@ -20,7 +20,7 @@ void F_5633C(int i, int j, int k)
     idx = D_FFDD7000[i * 2];
     if (D_FFDD7400[idx] != 0x90000000)
         return;
-    F_A068();
+    wait_frame_part();
     q = D_798000;
     index = j * 3 + idx;
     b = D_FFDD7408[index];

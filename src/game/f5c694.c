@@ -1,11 +1,17 @@
 /* FUNC 0x5C694 0xCC */
+/* RODATA 0xB1110 */
 extern unsigned char D_581453;
 extern int D_58FD80;
 extern unsigned char D_279653;
 extern int D_5819F8;
-extern int D_B1110[];
 extern void F_3BA30(int, short, short, short);
 extern void F_3BC18(int, short, short, short, short);
+
+/* Fourteen pictures by their addresses, shown in turn: up to the eighth and back down. */
+const int D_B1110[] = {
+    0x1A1304, 0x1A1428, 0x1A154C, 0x1A1670, 0x1A1794, 0x1A18B8, 0x1A19DC, 0x1A1B00, 0x1A19DC,
+    0x1A18B8, 0x1A1794, 0x1A1670, 0x1A154C, 0x1A1428,
+};
 
 void F_5C694(void)
 {

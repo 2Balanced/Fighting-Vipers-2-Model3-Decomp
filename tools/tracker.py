@@ -44,6 +44,7 @@ REPO = "https://github.com/2Balanced/Fighting-Vipers-2-Model3-Decomp"
 BRANCH = "main"
 FINGERPRINT_PATHS = ("src", "include", "config")
 PLACEHOLDER = re.compile(r"(F|D|lbl)_[0-9A-F]+")
+DIRECTIVE = re.compile(r"/\* (FUNC|RODATA|DATA|SDATA|SBSS|BSS|SYM|FLAGS|NONMATCHING)\b")
 
 # id, name on the page and the meter, what is in it, what its units are called. The report's
 # categories in FROM_DUMP are not listed: the page and the meter leave them out.
@@ -154,6 +155,24 @@ def tracked_regions():
     return [r for r in fv2.read_regions() if r.category not in FROM_DUMP]
 
 
+def title(source):
+    """What a file under src/ calls itself: its first comment that is not a directive."""
+    with open(os.path.join(fv2.ROOT, "src", *source.split("/")), encoding="utf-8") as fh:
+        for line in fh:
+            m = None if DIRECTIVE.match(line) else re.match(r"(?:#|/\*) (.+?)(?: \*/)?$", line.rstrip())
+            if m:
+                return m.group(1)
+    return source
+
+
+def placed_name(p):
+    """Name of a piece of placed data: a table file's title; for constants of a C file the section, from
+    which the page makes "Constants of <function>"."""
+    if p["source"].startswith("data/"):
+        return title(p["source"])
+    return f"{title(p['source'])} (data)" if p["source"].endswith(".s") else p["section"]
+
+
 def collect(report, gen, objdir):
     """Every byte of the categories as rows in address order, and what the rows point to."""
     regions = tracked_regions()
@@ -174,7 +193,7 @@ def collect(report, gen, objdir):
         base = min(u["start"] for u in units)
         for off, name in text_symbols(obj):
             u = next(x for x in units if x["start"] <= base + off < x["end"])
-            if name not in func_names and not name.startswith((".", "F_")):
+            if name not in func_names and not name.startswith((".", "F_", "lbl_")):
                 uses.setdefault(u["start"], set()).add(name)
     symbols = sorted(set().union(*uses.values()), key=_symbol_key) if uses else []
     sym_index = {s: i for i, s in enumerate(symbols)}
@@ -194,7 +213,7 @@ def collect(report, gen, objdir):
                 rows.append(dict(start=a, end=end, name="", kind=KINDS["original"], cat=cat_index[r.category],
                                  file=-1, done=False))
             if p:
-                rows.append(dict(start=p["start"], end=p["end"], name=p["section"], kind=KINDS["placed"],
+                rows.append(dict(start=p["start"], end=p["end"], name=placed_name(p), kind=KINDS["placed"],
                                  cat=cat_index[p["category"]], file=file_index[p["source"]], done=p["matched"]))
                 a = p["end"]
     rows.sort(key=lambda r: r["start"])

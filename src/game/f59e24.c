@@ -1,10 +1,13 @@
 /* FUNC 0x59E24 0x4C0 */
 /* RODATA 0xB0F60 */
-extern unsigned short D_279624, D_279626;
+/* DATA 0x279624 */
 extern unsigned char D_279640, D_120554, D_581453, D_581454, D_581455, D_581456;
 extern unsigned char D_581896[], D_581897[];
 extern int D_58142C, D_5813F0, D_5819F8, D_58FD50;
 extern void F_3BA30(int, int, int, int);
+
+unsigned short D_279624 = 0x0000;
+unsigned short D_279626 = 0x0000;
 
 void F_59E24(void)
 {

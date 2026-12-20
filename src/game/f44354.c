@@ -11,7 +11,7 @@ typedef struct {
 
 register G *g asm("r14");
 
-extern unsigned char F_83BC(void);
+extern unsigned char random_hash(void);
 
 void F_44354(void)
 {
@@ -48,7 +48,7 @@ void F_44354(void)
             return;
         break;
     }
-    if (!(F_83BC() & 0x7F)) {
+    if (!(random_hash() & 0x7F)) {
         g->b607C |= 1;
         g->b607D = 4;
         if (g->b607C & 2)

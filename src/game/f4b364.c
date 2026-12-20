@@ -11,7 +11,7 @@ typedef struct {
 register G *g asm("r14");
 
 extern void F_43E84(short);
-extern void F_21388(int);
+extern void play_char_sound_noted(int);
 
 void F_4B364(void)
 {
@@ -24,5 +24,5 @@ void F_4B364(void)
         F_43E84(lim);
     }
     if (g->mode != 2)
-        F_21388(0);
+        play_char_sound_noted(0);
 }

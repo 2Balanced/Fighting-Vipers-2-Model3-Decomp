@@ -1,5 +1,6 @@
 /* FUNC 0x70360 0xB48 */
 /* RODATA 0xB3F80 */
+/* DATA 0x2928B8 */
 typedef struct {
     signed char x, y;              /* 0x0 */
     char *s;                       /* 0x4 */
@@ -40,15 +41,16 @@ extern int D_580EB4;
 extern signed char D_580D84, D_580D85, D_581588, D_581688;
 extern unsigned char D_58FD9B;
 extern int D_58FD54, D_2750B8;
-extern char D_2928B8[];
 extern void F_3B498(void);
 void F_70924(Chara *);
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int F_3DD5C(char *, const char *, ...);
+
+char D_2928B8[4] = "\034";
 
 static inline void put(char *s, int x, int y, int n)
 {
-    F_20408(s, D_30EDCC, x, y + n, 0, 0);
+    draw_text(s, D_30EDCC, x, y + n, 0, 0);
 }
 
 void F_70360(void)
@@ -66,10 +68,10 @@ void F_70360(void)
         F_70924(&D_2927E4[D_580D85 - 1]);
     } else {
         F_3B498();
-        F_20408("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
-        F_20408("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
+        draw_text("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
+        draw_text("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
         for (i = 0; i < 2; i++)
-            F_20408(vsTotal[i].s, D_30EDCC, vsTotal[i].x, vsTotal[i].y, 0, 0);
+            draw_text(vsTotal[i].s, D_30EDCC, vsTotal[i].x, vsTotal[i].y, 0, 0);
         tn = ta = tb = t10 = t0 = t4 = t8 = tc = 0;
         for (i = 0; i < 13; i++) {
             no = D_2927E4[i].no;
@@ -141,7 +143,7 @@ void F_70360(void)
             y = vsTotal[1].y + 0x20;
         else
             y = vsTotal[1].y + (D_580D84 * 2 + 3);
-        F_20408(D_2928B8, D_30EDCC, vsTotal[1].x, y, 0, 0);
+        draw_text(D_2928B8, D_30EDCC, vsTotal[1].x, y, 0, 0);
     }
     D_581588 = D_580D85;
     D_581688 = D_580D84;
@@ -155,11 +157,11 @@ void F_70924(Chara *c)
     unsigned int tn, tw, tl, tr, n, a, b, d;
     float x;
 
-    F_20408("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
-    F_20408("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
+    draw_text("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
+    draw_text("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 2; i++)
-        F_20408(vsOne[i].s, D_30EDCC, vsOne[i].x, vsOne[i].y, 0, 0);
-    F_20408(c->name, D_30EDCC, vsOne[0].x + 0xB, vsOne[0].y, 0, 0);
+        draw_text(vsOne[i].s, D_30EDCC, vsOne[i].x, vsOne[i].y, 0, 0);
+    draw_text(c->name, D_30EDCC, vsOne[0].x + 0xB, vsOne[0].y, 0, 0);
     tn = tw = tl = tr = 0;
     for (i = 0, p = D_2927E4; i < 13; i++, p++) {
         n = D_11F7E0[c->no].a14[p->no];
@@ -198,7 +200,7 @@ void F_70924(Chara *c)
     else
         x = 0;
     F_3DD5C(buf, "TOTAL    %5d %5d %5d %5d   %6.2f%%", tn, tw, tl, tr, x);
-    F_20408(buf, D_30EDCC, vsOne[1].x + 2, vsOne[1].y + 0x1E, 0, 0);
+    draw_text(buf, D_30EDCC, vsOne[1].x + 2, vsOne[1].y + 0x1E, 0, 0);
     if (D_580EB4 & 0x40525208) {
         D_580D85++;
         if ((D_2927E4[D_580D85 - 1].no == 0xD) & (D_11F024.b3C == 0))

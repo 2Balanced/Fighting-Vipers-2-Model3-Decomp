@@ -1,8 +1,8 @@
 /* FUNC 0x417B8 0xF8 */
 /* Script command: when the two arguments are equal and nothing pauses play,
    turns the angle at 6 by the one at 0xC (negated when 0x2000000 is set) and
-   sets the speeds from it: 0x1C = f8 * F_2720(angle), 0x20 = fC * D_5813E8,
-   0x24 = f8 * F_2718(angle). */
+   sets the speeds from it: 0x1C = f8 * sin_angle(angle), 0x20 = fC * D_5813E8,
+   0x24 = f8 * cos_angle(angle). */
 typedef struct {
     char pad0[6];
     unsigned short f6;      /* 0x6 */
@@ -26,8 +26,8 @@ register G *g asm("r14");
 
 extern int D_58FD4C, D_58FD50;
 extern float D_5813E8;
-extern float F_2720(int);
-extern float F_2718(int);
+extern float sin_angle(int);
+extern float cos_angle(int);
 extern void F_43BD8(int, int);
 
 void F_417B8(short a, short b, Entry **pp)
@@ -42,9 +42,9 @@ void F_417B8(short a, short b, Entry **pp)
         if (g->w0 & 0x2000000)
             v = -v;
         v += g->s_C;
-        x = p->f8 * F_2720(v);
+        x = p->f8 * sin_angle(v);
         y = p->fC * D_5813E8;
-        z = p->f8 * F_2718(v);
+        z = p->f8 * cos_angle(v);
         g->f1C = x;
         g->f20 = y;
         g->f24 = z;

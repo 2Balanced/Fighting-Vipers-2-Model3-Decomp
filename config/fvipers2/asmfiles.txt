@@ -1,0 +1,94 @@
+# Source files of the hand-written assembly: start address, file under src/, title.
+# A file ends where the next one begins. tools/asmsrc.py wrote them from this list.
+0x001540  asm/selftest.s         Tests of the memories
+0x001E18  asm/string.s           Copying memory and strings
+0x001FC0  asm/matrix.s           The current matrix
+0x002718  asm/math.s             Sine, cosine and roots
+0x003120  asm/credit.s           Coins and credits
+0x003B44  asm/error.s            The error screen
+0x003C54  asm/interrupt.s        Interrupts and timers
+0x0041EC  asm/input.s            Buttons, switches and outputs
+0x004454  asm/eeprom.s           The settings chip
+0x00498C  asm/pmg.s              Display list: frame, views and lights
+0x00577C  asm/pmg_node.s         Display list: nodes
+0x006508  asm/pmg_object.s       Display list: models
+0x00703C  asm/scsi.s             The SCSI chip that copies data
+0x007434  asm/sound.s            Commands to the sound board
+0x007680  asm/start.s            Start of the program
+0x007B84  asm/clock.s            Clock of the board
+0x0080DC  asm/vector.s           Vectors and matrices for C
+0x008FB0  asm/dma.s              Copying by DMA
+0x0090C0  asm/mmu.s              Address translation
+0x00977C  asm/real3d.s           The Real3D board
+0x009C84  asm/security.s         The protection chip
+0x009FC0  asm/timing.s           Frame timing
+0x00A4F0  asm/random.s           Random numbers
+0x00A614  asm/savereg.s          Saving registers
+0x00A7C4  asm/crashlog.s         The crash log
+0x00ABC4  asm/game.s             States of the game
+0x00D12C  asm/sko.s              The picture after a super K.O.
+0x00D6E0  asm/fight_states.s     States of a fight
+0x00E858  asm/testmode.s         Test mode: states
+0x00EF0C  asm/testmode_menu.s    Test mode: menus
+0x010804  asm/testmode_screen.s  Test mode: screens that are no longer used
+0x0119E0  asm/move.s             Moving a fighter
+0x012520  asm/fighter_draw.s     Drawing a fighter
+0x012E6C  asm/sign.s             The display board above the screen
+0x0136B0  asm/hit.s              Hits
+0x015A4C  asm/control.s          Control: from buttons to moves
+0x017E2C  asm/input_text.s       Input as text
+0x017FDC  asm/stage.s            The stage
+0x018E18  asm/camera.s           The camera and the picture
+0x01E628  asm/replay.s           Recording and playing back a fight
+0x01FDA4  asm/effect.s           Effects of the stages
+0x02013C  asm/tilemap.s          Tile maps and text
+0x020CD0  asm/bookkeeping.s      Book-keeping
+0x021640  asm/sound_test.s       Sound test
+0x021A78  asm/parts.s            Parts of the figures
+0x024168  asm/effects/common.s   What the stage effects share
+0x0246A4  asm/effects/fx00.s     Effect 0, the flash of a hit, in every arena
+0x024AF0  asm/effects/fx01.s     Effect 1, the sparks of a hit, in every arena
+0x02569C  asm/effects/fx02.s     Effect 2, the light of an attack with the flag g_atk, in every arena
+0x025A0C  asm/effects/fx03.s     Effect 3, dust from the floor, in every arena
+0x025E60  asm/effects/fx04.s     Effect 4, the glow on a fist or foot, in every arena
+0x0261F0  asm/effects/fx05.s     Effect 5, the flash of breaking a fall, in every arena
+0x026488  asm/effects/fx06.s     Effect 6, moving pictures around the arena, in WESTERN
+0x026728  asm/effects/fx07.s     Effect 7, the burst around the loser at the last hit, in every arena
+0x0270D0  asm/poses.s            The poses before and after a match
+0x027900  asm/effects/fx08.s     Effect 8, a side of the fence that breaks, in every arena
+0x028610  asm/effects/fx09.s     Effect 9, moving pictures around the arena, in FURNACE
+0x0288AC  asm/effects/fx10.s     Effect 10, flashes on the loser at the last hit, in every arena
+0x028BD0  asm/effects/fx11.s     Effect 11, moving pictures on the four corners, in ROOM_00
+0x028E40  asm/effects/fx12.s     Effect 12, the flash when armour breaks, in every arena
+0x029024  asm/effects/fx13.s     Effect 13, the burst of a blow inside a throw, in every arena
+0x0295A8  asm/effects/fx15.s     Effect 15, the trail of a kick or a punch, in every arena
+0x029998  asm/effects/fx17.s     Effect 17, sparks from the fence, in every arena
+0x02A0B4  asm/effects/fx14.s     Effect 14, the picture FINISH01
+0x02A8B8  asm/effects/fx16.s     Effect 16, the picture FINISH00
+0x02B154  asm/effects/fx18.s     Effect 18, the flash of reaching for a throw, in every arena
+0x02B368  asm/effects/fx19.s     Effect 19, the explosion behind the fence, in 8 arenas
+0x02B66C  asm/effects/fx20.s     Effect 20, the dust of a landing, in every arena
+0x02B908  asm/effects/fx21.s     Effect 21, a moving part of the arena, in STORE
+0x02B9E4  asm/effects/fx23.s     Effect 23, the running water, in DAM
+0x02BD70  asm/effects/fx22.s     Effect 22, the fall into the molten metal, in FURNACE
+0x02C064  asm/effects/fx25.s     Effect 25, the fall into the water, in DAM
+0x02C31C  asm/effects/fx26.s     Effect 26, pieces of what is knocked over, in AC_CARRIER, STORE and HANGAR
+0x02CBA8  asm/effects/fx27.s     Effect 27, the light under a super K.O. attack, in every arena
+0x02CDB0  asm/effects/fx28.s     Effect 28, SANMAN's armour, in every arena
+0x02D144  asm/effects/fx29.s     Effect 29, the light of a guard shift, in every arena
+0x02D564  asm/effects/fx30.s     Effect 30, EMI's armour, in every arena
+0x02DAA4  asm/effects/fx24.s     Effect 24, the picture FINISH02
+0x02E464  asm/effects/fx31.s     Effect 31, KUMA's laser, in every arena
+0x02E818  asm/effects/fx32.s     Effect 32, what a hard fall sets off, in GREAT_BM
+0x02E9C4  asm/effects/fx33.s     Effect 33, the picture FINISH03
+0x02EFDC  asm/effects/fx34.s     Effect 34, the picture FINISH04
+0x02F960  asm/effects/fx35.s     Effect 35, what is knocked over, in MUSEUM
+0x0307A0  asm/effects/fx36.s     Effect 36, the picture FINISH05
+0x030D48  asm/effects/fx37.s     Effect 37, the demo's change of picture, in ADV_SQUARE and ADV_SQUARE2
+0x031250  asm/effects/fx38.s     Effect 38, a film on one model, in the demo's ADV_TOWER
+0x031414  asm/effects/fx39.s     Effect 39, the water, in the demo's ADV_DAM
+0x031640  asm/effects/fx40.s     Effect 40, two films, in the demo's ADV_BM
+0x031890  asm/effects/fx41.s     Effect 41, pieces of what is knocked over, in WESTERN
+0x031D9C  asm/effects/fx42.s     Effect 42, the end of a match won with TETSUZAN, in every arena
+0x03207C  asm/effects/fx43.s     Effect 43, the lightning of the name entry, in GREAT_BM
+0x032208  -                      (C from here on)

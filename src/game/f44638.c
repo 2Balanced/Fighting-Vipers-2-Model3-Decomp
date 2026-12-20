@@ -1,4 +1,5 @@
 /* FUNC 0x44638 0x9C */
+/* RODATA 0xA14DC */
 typedef struct {
     int state;       /* 0x0 */
     char pad[6];
@@ -6,8 +7,9 @@ typedef struct {
     short idxC;      /* 0xC */
 } Cfg;
 
-extern short D_A14DC[];
 extern unsigned int D_591D14;
+
+const short D_A14DC[] = {5094, 5095, 5096, 5089, 5090, 5091, 5092, 5097};
 
 void F_44638(int unused, Cfg *cfg, short *tbl, int *out)
 {

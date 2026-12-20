@@ -4,11 +4,11 @@ typedef struct {
     signed char idx;                /* 0x8 */
 } Obj;
 
-extern void F_1FC0(void);
-extern void F_2078(char *);
-extern void F_20D4(char *);
-extern void F_201C(void);
-extern void F_224C0();
+extern void mtx_push(void);
+extern void mtx_load(char *);
+extern void mtx_store(char *);
+extern void mtx_pop(void);
+extern void ramobj_add();
 extern char D_471C48[];
 extern char D_471CA0[];
 extern char D_471CE8[];
@@ -19,14 +19,14 @@ void F_592B8(Obj *o)
     char *q;
     char *p;
 
-    F_1FC0();
-    F_2078((char *)o + 0x63C8);
-    F_20D4(D_471CA0 + i);
-    F_224C0(D_471C48 + o->idx * 0xA00);
-    F_2078((char *)o + 0x6368);
+    mtx_push();
+    mtx_load((char *)o + 0x63C8);
+    mtx_store(D_471CA0 + i);
+    ramobj_add(D_471C48 + o->idx * 0xA00);
+    mtx_load((char *)o + 0x6368);
     q = D_471CE8;
     p = q + i;
-    F_20D4(p + 0x58);
-    F_224C0(q + o->idx * 0xA00);
-    F_201C();
+    mtx_store(p + 0x58);
+    ramobj_add(q + o->idx * 0xA00);
+    mtx_pop();
 }

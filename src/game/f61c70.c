@@ -1,5 +1,6 @@
 /* FUNC 0x61C70 0x2D4 */
 /* RODATA 0xB1830 */
+/* DATA 0x279706 */
 typedef struct {
     unsigned char no;              /* 0x0 */
     char pad1[7];
@@ -15,10 +16,9 @@ typedef struct {
     char name[4];                  /* 0x4 */
 } Best;                            /* 0x8 */
 
-extern Entry D_2927E4[], D_292804[], D_292824[];
+extern Entry D_2927E4[];
 extern Book D_11F024;
 extern Best D_11F760[];
-extern short D_279706[];
 extern char *D_2796B0[];
 extern char D_580A40[];
 extern unsigned int D_580A24;
@@ -27,6 +27,8 @@ extern unsigned short D_252F38[];
 extern void F_3BD08();
 extern int F_3DD5C(char *, const char *, ...);
 extern void F_3C470();
+
+short D_279706[] = {64, -64, 64, -64, 64, -64};
 
 void F_61C70(unsigned char mode)
 {
@@ -42,11 +44,11 @@ void F_61C70(unsigned char mode)
         n = 4;
         break;
     case 1:
-        e = D_292804;
+        e = D_2927E4 + 4;
         n = 4;
         break;
     case 2:
-        e = D_292824;
+        e = D_2927E4 + 8;
         n = 5;
         break;
     }

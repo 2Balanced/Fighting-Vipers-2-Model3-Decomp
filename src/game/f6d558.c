@@ -1,6 +1,6 @@
 /* FUNC 0x6D558 0x54 */
 extern unsigned char D_580D74, D_2924FC, D_58FD9B;
-extern void F_20E8C(void);
+extern void save_bookkeep_assignment(void);
 
 void F_6D558(void)
 {
@@ -8,6 +8,6 @@ void F_6D558(void)
 
     D_580D74 = zero;
     D_2924FC = zero;
-    F_20E8C();
+    save_bookkeep_assignment();
     D_58FD9B = zero;
 }

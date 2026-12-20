@@ -21,9 +21,9 @@ extern unsigned char D_30EDCC[];
 extern int F_3A94C(char *, int *, unsigned int);
 extern void F_3A8D8(char *, unsigned int);
 extern int F_3DD2C(const char *);
-extern void F_1E50(char *, char *, int);
+extern void str_ncopy(char *, char *, int);
 extern void F_3ACC8(char *, unsigned int);
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 
 void F_3AE48(Win *p, Item *q, char *s)
 {
@@ -41,7 +41,7 @@ void F_3AE48(Win *p, Item *q, char *s)
 
             if (n < 12)
                 n = 12;
-            F_1E50(s + 2, t, n);
+            str_ncopy(s + 2, t, n);
         }
         if (m2 & bits) {
             char *t = names[i + 16];
@@ -49,9 +49,9 @@ void F_3AE48(Win *p, Item *q, char *s)
 
             if (n < 12)
                 n = 12;
-            F_1E50(s + 0xF, t, n);
+            str_ncopy(s + 0xF, t, n);
         }
         F_3ACC8(s, p->w);
-        F_20408(s + 1, D_30EDCC, p->x + 1, p->y + p->top + 2 + i, 0, 0);
+        draw_text(s + 1, D_30EDCC, p->x + 1, p->y + p->top + 2 + i, 0, 0);
     }
 }

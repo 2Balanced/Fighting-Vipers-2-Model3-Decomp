@@ -8,7 +8,7 @@ typedef struct {
     float x, y, z;
 } Vec;
 
-extern float F_2E64(float);
+extern float rsqrt_fast(float);
 
 int F_58C3C(Cyl *p, Vec *out, float x, float y, float z, float a, float b)
 {
@@ -25,7 +25,7 @@ int F_58C3C(Cyl *p, Vec *out, float x, float y, float z, float a, float b)
         dz = z - lo;
         d = dx * dx + dy * dy + dz * dz;
         if (d < r * r) {
-            k = r * F_2E64(d);
+            k = r * rsqrt_fast(d);
             x = a + dx * k;
             y = b + dy * k;
             z = lo + dz * k;
@@ -35,7 +35,7 @@ int F_58C3C(Cyl *p, Vec *out, float x, float y, float z, float a, float b)
         dz = z - hi;
         d = dx * dx + dy * dy + dz * dz;
         if (d < r * r) {
-            k = r * F_2E64(d);
+            k = r * rsqrt_fast(d);
             x = a + dx * k;
             y = b + dy * k;
             z = hi + dz * k;
@@ -44,7 +44,7 @@ int F_58C3C(Cyl *p, Vec *out, float x, float y, float z, float a, float b)
     } else {
         d = dx * dx + dy * dy;
         if (d < r * r) {
-            k = r * F_2E64(d);
+            k = r * rsqrt_fast(d);
             x = a + dx * k;
             y = b + dy * k;
             hit = 1;

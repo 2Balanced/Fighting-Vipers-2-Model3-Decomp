@@ -1,5 +1,6 @@
 /* FUNC 0x3F874 0x624 */
 /* RODATA 0xA14EC */
+/* DATA 0x2748C0 */
 typedef struct {
     float x, y, z;
 } Vec;
@@ -311,13 +312,17 @@ extern unsigned char D_581456, D_58145F;
 extern signed char D_58145C;
 extern float D_5817F4, D_5813E8;
 extern int D_11F04C, D_5813F0;
-extern unsigned short *D_2748C0[];
 extern char D_3E51A8[], D_3C43A8[], D_30E04C[];
 extern int D_75140, D_75144;
-extern void F_A40C(void), F_556DC(void), F_3FE98(void), F_40134(void);
-extern void F_22660(char *);
+extern void stopwatch1_start(void), F_556DC(void), F_3FE98(void), F_40134(void);
+extern void joint_load(char *);
 extern void F_67B80(), F_5756C(void), F_575A0(void);
-extern int F_A438();
+extern int stopwatch1_read();
+
+extern unsigned short D_120544[];
+extern unsigned short D_120546[];
+
+unsigned short *D_2748C0[] = {D_120544, D_120546};
 
 void F_3F874(void)
 {
@@ -328,7 +333,7 @@ void F_3F874(void)
     float *a, *b, *c;
     Bone *p;
 
-    F_A40C();
+    stopwatch1_start();
     g = cur;
     g2 = g->p44;
     g->p4 = F_40134;
@@ -571,12 +576,12 @@ void F_3F874(void)
         }
     }
     if (g->b8 == 0) {
-        F_22660(D_3E51A8);
+        joint_load(D_3E51A8);
         F_67B80(D_75140, F_5756C);
     } else {
-        F_22660(D_3C43A8);
+        joint_load(D_3C43A8);
         F_67B80(D_75144, F_575A0);
     }
-    F_A438(D_30E04C);
-    F_A40C();
+    stopwatch1_read(D_30E04C);
+    stopwatch1_start();
 }

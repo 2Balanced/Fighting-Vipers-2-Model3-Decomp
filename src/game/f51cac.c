@@ -16,9 +16,9 @@ typedef struct Key {
 } Key;
 
 extern float F_55778(Key *p, int n, float x);
-extern void F_8238(int);
-extern void F_81F4(int);
-extern void F_81B0(int);
+extern void mtx_turn_z(int);
+extern void mtx_turn_y(int);
+extern void mtx_turn_x(int);
 
 void F_51CAC(Key *k, float t)
 {
@@ -26,11 +26,11 @@ void F_51CAC(Key *k, float t)
 
     v = F_55778(k->p5C, k->n2C, t) * 10430.378851790503;
     k->s70 = v;
-    F_8238(v);
+    mtx_turn_z(v);
     v = F_55778(k->p58, k->n28, t) * 10430.378851790503;
     k->s6E = v;
-    F_81F4(v);
+    mtx_turn_y(v);
     v = F_55778(k->p54, k->n24, t) * 10430.378851790503;
     k->s6C = v;
-    F_81B0(v);
+    mtx_turn_x(v);
 }

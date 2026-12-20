@@ -30,7 +30,7 @@ extern Entry D_29284C[];
 extern Book D_11F024;
 extern Time D_580B7C;
 extern unsigned char D_30EDCC[];
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int F_3DD5C(char *, const char *, ...);
 extern void F_6F83C(unsigned int t);
 
@@ -45,7 +45,7 @@ void F_6EAA0(void)
     for (j = 0, n = 0; j < 13; j++, e++)
         n += D_11F024.w3C0[e->no];
     for (i = 0; i < 20; i++) {
-        F_20408(D_B3498[i].s, D_30EDCC, D_B3498[i].x, D_B3498[i].y, 0, 0);
+        draw_text(D_B3498[i].s, D_30EDCC, D_B3498[i].x, D_B3498[i].y, 0, 0);
         switch (i) {
         case 2:
             F_3DD5C(buf, "%d", D_11F024.w170 + D_11F024.w174);
@@ -124,6 +124,6 @@ void F_6EAA0(void)
             F_3DD5C(buf, D_B3D20);
             break;
         }
-        F_20408(buf, D_30EDCC, 0x28, D_B3498[i].y, 0, 0);
+        draw_text(buf, D_30EDCC, 0x28, D_B3498[i].y, 0, 0);
     }
 }

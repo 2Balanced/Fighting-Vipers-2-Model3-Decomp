@@ -8,19 +8,19 @@ extern Rec D_B1A38[];
 extern unsigned char D_58FD9F;
 extern float D_580D58;
 
-extern void F_1FC0(void);
-extern void F_827C(float);
-extern void F_82CC(float);
-extern void F_6B3C(int);
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_scale_x(float);
+extern void mtx_scale_z(float);
+extern void pmg_draw_model(int);
+extern void mtx_pop(void);
 
 void F_64D74(void)
 {
     if (D_B1A38[D_58FD9F].v >= 0) {
-        F_1FC0();
-        F_827C(D_580D58);
-        F_82CC(D_580D58);
-        F_6B3C(D_B1A38[D_58FD9F].v);
-        F_201C();
+        mtx_push();
+        mtx_scale_x(D_580D58);
+        mtx_scale_z(D_580D58);
+        pmg_draw_model(D_B1A38[D_58FD9F].v);
+        mtx_pop();
     }
 }

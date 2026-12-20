@@ -1,5 +1,6 @@
 /* FUNC 0x431F4 0x300 */
 /* RODATA 0xA1558 */
+/* DATA 0x274750 */
 typedef struct {
     float lo, hi;
 } Range;
@@ -64,10 +65,47 @@ register Player *g2 asm("r15");
 
 extern unsigned char *D_B4368[];
 extern unsigned short *D_FF980008[];
-extern unsigned char *(*D_274750[])(unsigned char *);
 extern unsigned char D_7AC38[], D_7AC04[];
 extern Range D_7ACB4[];
 extern void F_56F1C(void);
+
+extern unsigned char *F_434F4();
+extern unsigned char *F_43508();
+extern unsigned char *F_43560();
+extern unsigned char *F_43618();
+extern unsigned char *F_43684();
+extern unsigned char *F_43738();
+extern unsigned char *F_43778();
+extern unsigned char *F_43794();
+extern unsigned char *F_437A8();
+extern unsigned char *F_437BC();
+extern unsigned char *F_43808();
+extern unsigned char *F_4382C();
+extern unsigned char *F_43878();
+extern unsigned char *F_43898();
+extern unsigned char *F_438B0();
+extern unsigned char *F_439A4();
+extern unsigned char *F_439AC();
+extern unsigned char *F_439B4();
+extern unsigned char *F_439BC();
+extern unsigned char *F_43A48();
+extern unsigned char *F_43A50();
+extern unsigned char *F_43A78();
+extern unsigned char *F_43A88();
+extern unsigned char *F_43A90();
+extern unsigned char *F_43A98();
+extern unsigned char *F_43AC0();
+extern unsigned char *F_43AC8();
+extern unsigned char *F_43AE8();
+extern unsigned char *F_43BBC();
+
+/* The commands in the data of a move, by their first byte. Each sets something in the fighter's
+   record and returns the address of the next one. */
+unsigned char *(*D_274750[])(unsigned char *) = {
+    F_434F4, F_43508, F_43560, F_43618, F_43684, F_43738, F_43778, F_43794, F_437A8, F_437BC,
+    F_43808, F_4382C, F_43878, F_43898, F_438B0, F_439A4, F_439AC, F_439B4, F_439BC, F_43A48,
+    F_43A50, F_43A78, F_43A88, F_43A90, F_43A98, F_43AC0, F_43AC8, F_43AE8, F_43BBC,
+};
 
 void F_431F4(short n)
 {

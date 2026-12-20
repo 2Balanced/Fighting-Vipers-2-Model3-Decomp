@@ -1,7 +1,7 @@
 /* FUNC 0x33188 0x104 */
 extern int D_798000[];
 extern int F_33518(int);
-extern void F_A030(void);
+extern void wait_vblank(void);
 extern void F_33418(int, int *, unsigned int);
 
 void F_33188(int *s, int b)
@@ -10,7 +10,7 @@ void F_33188(int *s, int b)
     int a, n;
 
     F_33518(2);
-    F_A030();
+    wait_vblank();
     a = *p++;
     D_798000[0] = *p++;
     n = 3;
@@ -21,7 +21,7 @@ void F_33188(int *s, int b)
         D_798000[2] = *p++;
         F_33418(a, D_798000, n);
         F_33518(2);
-        F_A030();
+        wait_vblank();
         D_798000[0] = *p++;
     }
 }

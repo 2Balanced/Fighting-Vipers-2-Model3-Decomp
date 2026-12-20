@@ -1,5 +1,6 @@
 /* FUNC 0x4F61C 0xC30 */
 /* RODATA 0xA22F8 */
+/* DATA 0x274A30 */
 /* Test mode viewers (characters, pictures) and the saving and restoring of the lights. One source
    file in the original: F_5012C's constants follow F_4FAA0's string in one .rodata pool that is
    8-aligned from F_4F61C's first constant at 0xA22F8. */
@@ -44,8 +45,6 @@ extern unsigned int D_71B200;
 extern float D_581468, D_58146C, D_581470;
 extern int D_115754, D_115758, D_11575C, D_115760;
 extern Pad D_3179CC;
-extern int D_274A30;                    /* first character of the character viewer */
-extern int D_274A34, D_274A38, D_274A3C; /* picture viewer: picture, its left and top edge */
 extern int *D_FFDE0000;                 /* number of pictures */
 extern Pic D_FFDE0004[];
 extern int D_FFDE0008[][2];              /* the same table from its first palette number on */
@@ -72,15 +71,20 @@ extern unsigned char D_580CD4, D_580CC0, D_580CBB;
 extern int D_580EC0, D_580EC4, D_580EC8, D_580ECC, D_580ED0, D_580ED4, D_580ED8, D_580EDC;
 
 extern int F_3DD5C(char *, const char *, ...);
-extern void F_20408(char *, unsigned short *, int, int, int, int);
-extern void F_207E0();
+extern void draw_text(char *, unsigned short *, int, int, int, int);
+extern void load_tileset();
 extern int F_55A3C(int, int, int, int);
 extern int F_5633C(int, int, int);
 extern void F_440A0(signed char, float, float, float, short);
 extern void F_3F874(void);
 extern void F_44138(unsigned char);
-extern void F_182CC(void), F_18314(void), F_1809C(void), F_2113C(void);
+extern void stage_restart(void), stage_start_round(void), load_stage_record(void), draw_model_1288(void);
 extern void F_5024C(unsigned short, unsigned short, int);
+
+int D_274A30 = 0;
+int D_274A34 = 0;
+int D_274A38 = 0;
+int D_274A3C = 0;
 
 void F_4F61C(void)
 {
@@ -130,7 +134,7 @@ void F_4F730(Win *p)
     dst = &D_30EDCC[pos];
     for (i = 0; i < p->h; i++, dst += 64) {
         F_3DD5C(buf, "%04x", n & 0xFFFF);
-        F_20408(buf, D_30EDCC, p->x + 1, p->y + i + 2, 0, 0);
+        draw_text(buf, D_30EDCC, p->x + 1, p->y + i + 2, 0, 0);
         q = dst + 5;
         for (j = 0; j < 16; j++)
             *q++ = n++;
@@ -142,7 +146,7 @@ void F_4F838(void)
     D_274A34 = 0;
     D_274A38 = 0;
     D_274A3C = 0;
-    F_207E0(1, 0x200);
+    load_tileset(1, 0x200);
 }
 
 /* Picture viewer, input: the stick scrolls, with the button held it picks the picture. */
@@ -175,7 +179,7 @@ void F_4F880(Win *v)
                 D_274A34 = 0;
             if (D_274A34 < 0)
                 D_274A34 = n - 1;
-            F_207E0(D_FFDE0008[D_274A34][0], 0x200);
+            load_tileset(D_FFDE0008[D_274A34][0], 0x200);
         }
     }
     w = D_FFDE0004[D_274A34].img->w;
@@ -209,7 +213,7 @@ void F_4FAA0(Win *p)
     dst = D_30EDCC + pos;
     pal = D_3131CC[D_FFDE0004[D_274A34].pal] << 4;
     F_3DD5C(buf, "%02d", D_274A34);
-    F_20408(buf, D_30EDCC, p->x + 0x19, p->y + 1, 0, 0);
+    draw_text(buf, D_30EDCC, p->x + 0x19, p->y + 1, 0, 0);
     src = (unsigned short *)D_FFDE0004[D_274A34].img;
     n = *src++;
     ih = *src++;
@@ -287,9 +291,9 @@ void F_4FEA0(void)
 void F_4FEB0(void)
 {
     D_58FD90 = D_8D118[D_58FD9F];
-    F_182CC();
-    F_18314();
-    F_1809C();
+    stage_restart();
+    stage_start_round();
+    load_stage_record();
 }
 
 /* Copies the lights in use. */
@@ -336,7 +340,7 @@ void F_500D8(void)
     F_5024C(D_5813F4, D_5813F6, 0);
     D_5810C0 |= D_115760;
     F_4FEB0();
-    F_2113C();
+    draw_model_1288();
 }
 
 /* Takes the lights from the values set in the test menu. */

@@ -9,7 +9,7 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern void F_14990(int *, int);
+extern void transform_32_points(int *, int);
 
 /* Swap fdbc and fdc0 (the temporary holds fdbc, not fdc0). */
 void F_48118(void)
@@ -18,5 +18,5 @@ void F_48118(void)
 
     g->fdbc = g->fdc0;
     g->fdc0 = t;
-    F_14990(&g->f6338, g->fdbc);
+    transform_32_points(&g->f6338, g->fdbc);
 }

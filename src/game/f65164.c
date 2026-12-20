@@ -4,11 +4,11 @@ extern unsigned char D_2797A8;
 extern int D_581738;
 extern float D_580D58;
 extern const int D_B1C20[], D_B1C5C[], D_B1C84[];
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_827C(float), F_82CC(float), F_81F4(short);
-extern void F_2610(float, float, float);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_scale_x(float), mtx_scale_z(float), mtx_turn_y(short);
+extern void mtx_translate(float, float, float);
 extern void F_6560C(unsigned char i);
-extern void F_6B3C(int);
+extern void pmg_draw_model(int);
 
 void F_65164(void)
 {
@@ -20,18 +20,18 @@ void F_65164(void)
     short ang[4] = { 0, 0x4000, 0x8000, 0xC000 };
     unsigned char i, j;
 
-    F_1FC0();
+    mtx_push();
     if (D_2797A8 == 0) {
         for (i = 0; i < 4; i++) {
             if ((D_581738 & D_B1C20[i]) && !(D_581738 & D_B1C5C[i])) {
                 for (j = 0; j < 9; j++) {
-                    F_213C();
-                    F_827C(D_580D58);
-                    F_82CC(D_580D58);
-                    F_81F4(ang[i]);
-                    F_2610(pts[j][0], pts[j][1], pts[j][2]);
+                    mtx_identity();
+                    mtx_scale_x(D_580D58);
+                    mtx_scale_z(D_580D58);
+                    mtx_turn_y(ang[i]);
+                    mtx_translate(pts[j][0], pts[j][1], pts[j][2]);
                     F_6560C(i);
-                    F_6B3C(0x643);
+                    pmg_draw_model(0x643);
                 }
             }
         }
@@ -39,20 +39,20 @@ void F_65164(void)
         for (i = 0; i < 4; i++) {
             if (!(D_581738 & D_B1C5C[i])) {
                 for (j = 0; j < 9; j++) {
-                    F_213C();
-                    F_827C(D_580D58);
-                    F_82CC(D_580D58);
-                    F_81F4(ang[i]);
+                    mtx_identity();
+                    mtx_scale_x(D_580D58);
+                    mtx_scale_z(D_580D58);
+                    mtx_turn_y(ang[i]);
                     if (D_581738 & D_B1C84[i]) {
-                        F_2610(0, 0, -12.0f);
-                        F_81F4(0x8000);
+                        mtx_translate(0, 0, -12.0f);
+                        mtx_turn_y(0x8000);
                     }
-                    F_2610(pts[j][0], pts[j][1], pts[j][2]);
+                    mtx_translate(pts[j][0], pts[j][1], pts[j][2]);
                     F_6560C(i);
-                    F_6B3C(0x643);
+                    pmg_draw_model(0x643);
                 }
             }
         }
     }
-    F_201C();
+    mtx_pop();
 }

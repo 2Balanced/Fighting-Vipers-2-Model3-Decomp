@@ -1,7 +1,9 @@
 /* FUNC 0x5BAF0 0xBC */
-extern unsigned char D_279638[];
+/* DATA 0x279638 */
 extern unsigned int D_58FD54;
 extern void F_3BA30(int, short, short, short);
+
+unsigned char D_279638[2] = {0};
 
 void F_5BAF0(unsigned char c)
 {

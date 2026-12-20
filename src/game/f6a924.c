@@ -5,7 +5,7 @@ extern unsigned char D_580B48;
 
 extern void F_3B5E4(void);
 extern void F_6A974(void);
-extern void F_20E04(void);
+extern void bookkeep_save_rankings(void);
 
 void F_6A924(void)
 {
@@ -14,5 +14,5 @@ void F_6A924(void)
     D_580B48--;
     F_3B5E4();
     F_6A974();
-    F_20E04();
+    bookkeep_save_rankings();
 }

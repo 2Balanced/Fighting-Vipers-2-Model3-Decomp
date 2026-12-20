@@ -28,9 +28,9 @@ register Player *g asm("r14");
 
 extern const float D_B20B4[];
 extern const unsigned short D_B2134[];
-extern float F_2718(short), F_2720(short);
-extern float F_878C(float, float);
-extern int F_2AA4(float, float);
+extern float cos_angle(short), sin_angle(short);
+extern float length2(float, float);
+extern int atan2_angle(float, float);
 
 void F_688D0(Obj *p)
 {
@@ -43,16 +43,16 @@ void F_688D0(Obj *p)
     b = g->sC + (D_B2134[i] + g->s1A6A);
     d = D_B20B4[i];
     g->b19C8 = (i + 1) & 0x1F;
-    x = r * F_2718(a) + d;
-    y = r * F_2720(a) + d;
-    z = x * F_2718(b);
-    x = -x * F_2720(b);
+    x = r * cos_angle(a) + d;
+    y = r * sin_angle(a) + d;
+    z = x * cos_angle(b);
+    x = -x * sin_angle(b);
     y += 2.0 / p->f50 * 0.2 * y;
     p->f44 = z;
     p->f40 = y;
     p->f3C = x;
     if (g->bB8 == 12 || g->bB8 == 13) {
-        p->s60 = F_2AA4(F_878C(x, z), -y);
-        p->s62 = F_2AA4(x, -z) + 0x4000;
+        p->s60 = atan2_angle(length2(x, z), -y);
+        p->s62 = atan2_angle(x, -z) + 0x4000;
     }
 }

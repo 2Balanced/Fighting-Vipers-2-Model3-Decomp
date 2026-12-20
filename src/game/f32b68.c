@@ -7,7 +7,7 @@ typedef struct {
 extern int D_580BEC;
 extern char D_580C6C[];
 extern void F_335A0();
-extern void F_A030(void);
+extern void wait_vblank(void);
 
 void F_32B68(void)
 {
@@ -18,9 +18,9 @@ void F_32B68(void)
     a.n = 0;
     c.n = 0xC;
     F_335A0(&b, &a, &c, D_580BEC + 0x20, 0, 0, 8, 5, D_580C6C);
-    F_A030();
-    F_A030();
-    F_A030();
-    F_A030();
-    F_A030();
+    wait_vblank();
+    wait_vblank();
+    wait_vblank();
+    wait_vblank();
+    wait_vblank();
 }

@@ -134,6 +134,16 @@ def read_symbols(path=None):
     return out
 
 
+def read_shared(path=None):
+    """{name: (source file, section, offset)} of config/.../shared.txt; a plain number has no file."""
+    out = {}
+    for line in open(path or os.path.join(CONFIG, "shared.txt"), encoding="utf-8"):
+        f = line.split(None, 4)
+        if f and not f[0].startswith("#"):
+            out[f[0]] = (None, None, _int(f[2])) if f[1] == "=" else (f[1].removeprefix("src/"), f[2], _int(f[3]))
+    return out
+
+
 def write_symbols(symbols, path=None, header=""):
     path = path or os.path.join(CONFIG, "symbols.txt")
     lines = [header.rstrip("\n")] if header else []

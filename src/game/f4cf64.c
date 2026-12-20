@@ -38,7 +38,7 @@ register H *h asm("r15");
 
 extern P *D_75124;
 extern unsigned short *F_411CC(int, int);
-extern void F_21388(int);
+extern void play_char_sound_noted(int);
 
 void F_4CF64(void)
 {
@@ -59,7 +59,7 @@ void F_4CF64(void)
                 g->c4c = 0x0A000000;
                 g->bBA = 4;
             } else {
-                F_21388(1);
+                play_char_sound_noted(1);
                 g->c4c = v;
                 g->f1c = 0;
                 g->f20 = 0;

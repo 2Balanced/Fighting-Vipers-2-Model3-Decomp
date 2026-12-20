@@ -13,7 +13,7 @@ register S_7511C *r14 asm("r14");
 
 extern S_75120 *D_75120;
 extern S_7511C *D_7511C;
-extern void F_136B0(void);
+extern void apply_attack_hit(void);
 extern void F_680A0(void);
 
 void F_460E4(void)
@@ -21,7 +21,7 @@ void F_460E4(void)
     r15 = D_75120;
     r14 = D_7511C;
     if (!(r15->flags & 0x400)) {
-        F_136B0();
+        apply_attack_hit();
         F_680A0();
     }
 }

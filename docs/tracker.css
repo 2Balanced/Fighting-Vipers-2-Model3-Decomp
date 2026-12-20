@@ -5,7 +5,7 @@
   --track: #e4e4e4; --hover: #f1f1f0;
   --source: #257de0; --original: #d4d4d4; --second: #f47230; --third: #00b894;
   --on-source: #ffffff; --on-original: #3a3a3a;
-  --how-model: #84b9f3; --how-claude: #1b64be;
+  --how-model: #84b9f3; --how-claude: #1b64be; --how-kept: #8a8f2a;
   --link: #1b64be; --good: #006c10; --select: #191919;
   --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #2576d9; --seq-4: #1857a8; --seq-5: #0e3d7e;
   --code-comment: #6a6a6a; --code-string: #7a4a00; --code-number: #6b2fa0;
@@ -19,7 +19,7 @@
     --track: #3a3a3a; --hover: #242424;
     --source: #338ced; --original: #444444; --second: #e76624; --third: #00a888;
     --on-source: #ffffff; --on-original: #dddddd;
-    --how-model: #9cc7f6; --how-claude: #2370cd;
+    --how-model: #5a9fea; --how-claude: #1f66bd; --how-kept: #8f9430;
     --link: #84b9f3; --good: #53c556; --select: #ffffff;
     --seq-1: #0f4a96; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
     --code-comment: #9c9c9c; --code-string: #e0b070; --code-number: #c5a3ee;
@@ -32,7 +32,7 @@
   --track: #3a3a3a; --hover: #242424;
   --source: #338ced; --original: #444444; --second: #e76624; --third: #00a888;
   --on-source: #ffffff; --on-original: #dddddd;
-  --how-model: #9cc7f6; --how-claude: #2370cd;
+  --how-model: #5a9fea; --how-claude: #1f66bd; --how-kept: #8f9430;
   --link: #84b9f3; --good: #53c556; --select: #ffffff;
   --seq-1: #0f4a96; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
   --code-comment: #9c9c9c; --code-string: #e0b070; --code-number: #c5a3ee;
@@ -140,6 +140,8 @@ td .swatch { display: inline-block; vertical-align: -1px; margin-right: 8px; }
 .side h4 { margin: 0 0 6px; font-size: 14px; }
 .side .state { color: var(--ink-2); margin: 2px 0 12px; }
 .side .state .swatch { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.note { font-size: 14px; max-width: 70ch; }
+.note p { margin: 0 0 10px; }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }

@@ -1,20 +1,23 @@
 /* FUNC 0x36100 0x650 */
-/* RODATA 0xA0BF0 */
+/* RODATA 0xA0BC8 */
+/* DATA 0x2742B4 */
 register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
-extern char D_2742B4[];
 extern int D_580BEC;
 extern char *D_1104A4;
 extern int D_300000[], D_300144[];
-extern int F_1F90(char *, char *);
+extern int next_test_value(char *, char *);
 extern int F_33D68(unsigned char, int, int *);
 extern void F_335A0();
 extern int F_33BB8();
-extern void F_1DF8(char *, unsigned int);
-extern void F_1EB0(char *, char *);
-extern void F_1E34(char *, int);
-extern void F_1CB4(int, char *, char **);
+extern void old_number_text(char *, unsigned int);
+extern void str_append(char *, char *);
+extern void str_copy(char *, int);
+extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
+
+/* The menu for the depth buffer, ended by 0. */
+char *D_2742B4[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
 void F_36100(int *m, int mode)
 {
@@ -32,7 +35,7 @@ void F_36100(int *m, int mode)
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = F_1F90("Depth Buffer Test Menu", D_2742B4);
+            k = next_test_value("Depth Buffer Test Menu", D_2742B4);
         if (k != 0)
             break;
         title = "DBM Quick Test";
@@ -113,12 +116,12 @@ void F_36100(int *m, int mode)
             }
         }
         if (r == 1) {
-            F_1DF8(num, a);
+            old_number_text(num, a);
             strcpy(msg[0], "Adrs  : ");
-            F_1EB0(msg[0], num);
+            str_append(msg[0], num);
         } else {
-            F_1E34(msg[0], 0);
+            str_copy(msg[0], 0);
         }
-        F_1CB4(r, D_1104A4, msg);
+        show_error(r, D_1104A4, msg);
     }
 }

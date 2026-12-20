@@ -1,9 +1,17 @@
 /* FUNC 0x3B748 0x114 */
+/* DATA 0x274680 */
 extern short D_274670, D_274674, D_274678, D_27467C;
 extern unsigned short D_274672, D_274676, D_27467A, D_27467E;
-extern unsigned char D_274680, D_274681, D_274682, D_274683;
-extern unsigned char D_274684, D_274685, D_274686, D_274687;
 extern int D_274660, D_274664, D_274668, D_27466C;
+
+unsigned char D_274680 = 1;
+unsigned char D_274681 = 1;
+unsigned char D_274682 = 1;
+unsigned char D_274683 = 1;
+unsigned char D_274684 = 0;
+unsigned char D_274685 = 0;
+unsigned char D_274686 = 0;
+unsigned char D_274687 = 0;
 
 void F_3B748(void)
 {

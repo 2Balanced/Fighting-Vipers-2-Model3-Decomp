@@ -52,7 +52,7 @@ extern unsigned int D_58FD4C, D_58FD50;
 extern void F_42E38(unsigned short);
 extern void F_53D58(void *, float);
 extern void F_416E4(short);
-extern void F_88B0(float, float, unsigned short, Vec2 *);
+extern void rotate_2d_to(float, float, unsigned short, Vec2 *);
 
 void F_41444(void)
 {
@@ -134,7 +134,7 @@ void F_41444(void)
     if (m & 0x1000000)
         h |= 0x4000000;
     if (h & 0x1000000) {
-        F_88B0(g->f61E8, g->f61F0, g->hC, &v);
+        rotate_2d_to(g->f61E8, g->f61F0, g->hC, &v);
         x = g->f94 - v.x;
         z = g->f9C - v.z;
         h &= ~0x1000000;

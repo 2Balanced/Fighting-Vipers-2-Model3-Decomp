@@ -33,18 +33,18 @@ extern Vec D_27988C[9][8];
 extern unsigned int D_5810D8;
 extern float D_5810EC, D_5810F0, D_5810F4, D_5810F8;
 
-extern void F_1FC0(void);
-extern void F_201C(void);
-extern void F_2078(float *);
-extern void F_20D4(float *);
-extern void F_21C0(float *);
-extern void F_25E8(float, float, float);
-extern void F_2610(float, float, float);
-extern double F_290C(int);
-extern void F_81F4(int);
-extern void F_8238(int);
-extern void F_8BEC(Vec *, float, float, float);
-extern void F_6B3C(int);
+extern void mtx_push(void);
+extern void mtx_pop(void);
+extern void mtx_load(float *);
+extern void mtx_store(float *);
+extern void mtx_mul(float *);
+extern void mtx_scale(float, float, float);
+extern void mtx_translate(float, float, float);
+extern double tan_angle(int);
+extern void mtx_turn_y(int);
+extern void mtx_turn_z(int);
+extern void mtx_point_to(Vec *, float, float, float);
+extern void pmg_draw_model(int);
 extern int F_567AC();
 extern void F_6738C(int, Vec *);
 extern void F_67408(int, Vec *, unsigned char *);
@@ -60,13 +60,13 @@ void F_67168(void)
     unsigned char i;
 
     for (i = 0; i <= 3; i++) {
-        F_1FC0();
-        F_2610(arr[i].x, arr[i].y, arr[i].z);
-        F_25E8(10.0f, 10.0f, 10.0f);
-        F_81F4(arr[i].a + (D_5819F8.v << 7));
-        F_8238(0x2000);
-        F_6B3C(arr[i].b);
-        F_201C();
+        mtx_push();
+        mtx_translate(arr[i].x, arr[i].y, arr[i].z);
+        mtx_scale(10.0f, 10.0f, 10.0f);
+        mtx_turn_y(arr[i].a + (D_5819F8.v << 7));
+        mtx_turn_z(0x2000);
+        pmg_draw_model(arr[i].b);
+        mtx_pop();
     }
 }
 
@@ -83,14 +83,14 @@ void F_67274(void)
 {
     Obj *o;
 
-    F_20D4(D_5819BC);
+    mtx_store(D_5819BC);
     o = D_7515C;
-    F_1FC0();
+    mtx_push();
     if (D_58145A == 3 && o->bE2 == 3 && D_581895 != 0)
-        F_2078(o->m11C);
+        mtx_load(o->m11C);
     else
-        F_2078(o->mEC);
-    F_21C0(D_5819BC);
+        mtx_load(o->mEC);
+    mtx_mul(D_5819BC);
     F_6738C(0x65A, D_27988C[0]);
     F_6738C(0x654, D_27988C[1]);
     F_6738C(0x657, D_27988C[2]);
@@ -100,7 +100,7 @@ void F_67274(void)
     F_6738C(0x653, D_27988C[6]);
     F_6738C(0x656, D_27988C[7]);
     F_6738C(0x64E, D_27988C[8]);
-    F_201C();
+    mtx_pop();
 }
 
 /* Draws model a unless all eight corners of its box at b lie beyond one edge of the view.
@@ -109,7 +109,7 @@ void F_67274(void)
    (no prototype in scope) but not before F_67168's. */
 void F_6738C(int a, Vec *b)
 {
-    extern void F_6B3C();
+    extern void pmg_draw_model();
     unsigned char buf[8];
     int i;
     unsigned char v;
@@ -119,10 +119,10 @@ void F_6738C(int a, Vec *b)
     for (i = 0; i < 8; i++)
         v = buf[i] & v;
     if (v == 0) {
-        F_1FC0();
-        F_2078(D_5819BC);
-        F_6B3C(a);
-        F_201C();
+        mtx_push();
+        mtx_load(D_5819BC);
+        pmg_draw_model(a);
+        mtx_pop();
     }
 }
 
@@ -132,14 +132,14 @@ void F_67408(int n, Vec *v, unsigned char *out)
     Vec p;
     float w;
     float h = (D_5810F8 - D_5810F0) / (D_5810F4 - D_5810EC);
-    float k = F_290C(D_5810D8 >> 1) * 1.5;
+    float k = tan_angle(D_5810D8 >> 1) * 1.5;
     float x, y, z;
     int i;
     unsigned char c;
 
     w = 1.0f;
     for (i = 0; i < n; i++) {
-        F_8BEC(&p, v->x, v->y, v->z);
+        mtx_point_to(&p, v->x, v->y, v->z);
         v++;
         z = p.z;
         x = -p.x / (z * k);

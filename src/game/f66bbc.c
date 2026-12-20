@@ -21,12 +21,12 @@ extern P *D_7515C;
 extern unsigned char D_58145A, D_581895;
 extern float D_5819BC[];
 extern Ctl D_5819F8;
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *), F_20D4(float *);
-extern void F_2610(float, float, float);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *), mtx_store(float *);
+extern void mtx_translate(float, float, float);
 extern void F_67408(int, Vec *, unsigned char *);
-extern void F_81B0(int), F_81F4(int), F_8238(int);
-extern void F_6B3C(int);
+extern void mtx_turn_x(int), mtx_turn_y(int), mtx_turn_z(int);
+extern void pmg_draw_model(int);
 
 void F_66BBC(float x, float y, float z, short a, short b)
 {
@@ -39,36 +39,36 @@ void F_66BBC(float x, float y, float z, short a, short b)
     unsigned char all;
     int i;
 
-    F_1FC0();
+    mtx_push();
     if (D_58145A == 3 && p->e2 == 3 && D_581895 != 0)
-        F_2078(p->m11C);
+        mtx_load(p->m11C);
     else
-        F_2078(p->mEC);
+        mtx_load(p->mEC);
     all = 0xFF;
-    F_2610(x, y, z);
+    mtx_translate(x, y, z);
     F_67408(8, v, out);
-    F_201C();
+    mtx_pop();
     for (i = 0; i < 8; i++)
         all &= out[i];
-    F_1FC0();
-    F_2610(x, y, z);
-    F_81B0(a);
-    F_81F4(b);
-    F_8238(a);
-    F_20D4(D_5819BC);
+    mtx_push();
+    mtx_translate(x, y, z);
+    mtx_turn_x(a);
+    mtx_turn_y(b);
+    mtx_turn_z(a);
+    mtx_store(D_5819BC);
     if (all == 0) {
-        F_6B3C(0x716);
-        F_2078(D_5819BC);
-        F_2610(0.3f, 4.0f, 0);
-        F_81F4(D_5819F8.v << 13);
-        F_6B3C(0x72F);
-        F_2078(D_5819BC);
-        F_2610(-16.8f, 1.85f, -0.8f);
-        F_8238(D_5819F8.v << 13);
-        F_6B3C(0x72B);
+        pmg_draw_model(0x716);
+        mtx_load(D_5819BC);
+        mtx_translate(0.3f, 4.0f, 0);
+        mtx_turn_y(D_5819F8.v << 13);
+        pmg_draw_model(0x72F);
+        mtx_load(D_5819BC);
+        mtx_translate(-16.8f, 1.85f, -0.8f);
+        mtx_turn_z(D_5819F8.v << 13);
+        pmg_draw_model(0x72B);
     }
-    F_2078(D_5819BC);
-    F_2610(5.0f, -3.3f, 0);
-    F_6B3C(0x721);
-    F_201C();
+    mtx_load(D_5819BC);
+    mtx_translate(5.0f, -3.3f, 0);
+    pmg_draw_model(0x721);
+    mtx_pop();
 }

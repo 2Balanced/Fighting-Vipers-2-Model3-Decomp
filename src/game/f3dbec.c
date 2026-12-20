@@ -1,20 +1,20 @@
 /* FUNC 0x3DBEC 0xA0 */
-extern void F_206B8(int, int);
+extern void load_tileset_tiles(int, int);
 extern unsigned char D_120557;
 
 void F_3DBEC(void)
 {
-    F_206B8(0x1E, 0xE);
-    F_206B8(0x1F, 0x12);
-    F_206B8(0x52, 0x13);
-    F_206B8(0x53, 0x14);
-    F_206B8(0x3F, 0x15);
+    load_tileset_tiles(0x1E, 0xE);
+    load_tileset_tiles(0x1F, 0x12);
+    load_tileset_tiles(0x52, 0x13);
+    load_tileset_tiles(0x53, 0x14);
+    load_tileset_tiles(0x3F, 0x15);
     if (D_120557 == 0) {
-        F_206B8(0x51, 0x1D);
-        F_206B8(0x42, 0x20);
+        load_tileset_tiles(0x51, 0x1D);
+        load_tileset_tiles(0x42, 0x20);
     } else {
-        F_206B8(0x50, 0x1D);
-        F_206B8(0x4E, 0x20);
+        load_tileset_tiles(0x50, 0x1D);
+        load_tileset_tiles(0x4E, 0x20);
     }
-    F_206B8(0x49, 0x25);
+    load_tileset_tiles(0x49, 0x25);
 }

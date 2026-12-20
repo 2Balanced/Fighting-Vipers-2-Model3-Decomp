@@ -36,7 +36,7 @@ extern unsigned char D_580DCC, D_292914, D_580F00, D_58FD9F;
 extern int D_580DEC, D_580DB0, D_580E10, D_580E0C, D_580DC0, D_580DC4, D_580E1C;
 extern int D_580DE4, D_580E18, D_580EA0;
 extern Flags *D_75130, *D_75140, *D_75144;
-extern void F_41444(void), F_53484(void), F_3B498(void), F_1809C(void);
+extern void F_41444(void), F_53484(void), F_3B498(void), load_stage_record(void);
 extern void F_5E790(unsigned char, short, short);
 extern void F_743B0(int);
 
@@ -85,7 +85,7 @@ void F_73330(Scene *s)
         D_75144->w0 |= 4;
         if (s->h20 == 6 && D_580DCC == 2) {
             D_58FD9F = 0x16;
-            F_1809C();
+            load_stage_record();
         }
     }
     if (D_580F00 & 0x80) {

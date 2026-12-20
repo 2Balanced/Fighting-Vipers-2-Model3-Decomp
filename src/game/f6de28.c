@@ -8,7 +8,7 @@ extern Setup D_120520;
 extern unsigned char D_580D75, D_580D76, D_580D77, D_580D78, D_580D79, D_580D7A;
 extern unsigned char D_580D7B, D_580D7C, D_580D7D, D_580D7E, D_580D7F, D_580D80, D_580D83;
 extern unsigned char D_58FD9B;
-extern void F_20E8C(void);
+extern void save_bookkeep_assignment(void);
 
 void F_6DE28(void)
 {
@@ -26,5 +26,5 @@ void F_6DE28(void)
     D_120520.b11 = D_580D80;
     D_120520.b12 = D_580D7D;
     D_120520.b13 = D_580D76;
-    F_20E8C();
+    save_bookkeep_assignment();
 }

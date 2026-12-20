@@ -25,7 +25,7 @@ extern unsigned char D_58145E, D_120557;
 extern int D_EE000[], D_EE040[], D_EE080[];
 extern void F_5F340(void), F_60774(void), F_601D0(void), F_606D0(void);
 extern void F_70EBC(unsigned char);
-extern void F_7510(int);
+extern void sound_play_game(int);
 
 void F_5EDF8(void)
 {
@@ -59,11 +59,11 @@ void F_5EDF8(void)
             if ((b & 0xF) || D_581408 <= 0x3E) {
                 F_60774();
                 if (D_120557 == 3)
-                    F_7510(D_EE080[g->bB8]);
+                    sound_play_game(D_EE080[g->bB8]);
                 else if (g->bB9 == 0)
-                    F_7510(D_EE000[g->bB8]);
+                    sound_play_game(D_EE000[g->bB8]);
                 else
-                    F_7510(D_EE040[g->bB8]);
+                    sound_play_game(D_EE040[g->bB8]);
                 cur->w0 |= 0x20;
             }
         }

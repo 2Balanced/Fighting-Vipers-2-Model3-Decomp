@@ -18,11 +18,11 @@ typedef struct {
 extern unsigned char D_58FDBB;
 extern int D_2750BC, D_2750C8, D_2750CC;
 extern unsigned char D_34050B[], D_34050C[];
-extern void F_7B4C(int);
+extern void crom_bank(int);
 extern void F_5655C(unsigned char *, int, unsigned char *);
-extern void F_20240(unsigned char *, int *, unsigned int);
-extern unsigned int F_A49C(void);
-extern void F_A068(void);
+extern void copy_word_block(unsigned char *, int *, unsigned int);
+extern unsigned int frame_time_us(void);
+extern void wait_frame_part(void);
 extern void F_561E4(int, int, unsigned int);
 
 void F_56070(Job *p, Pack *q)
@@ -31,20 +31,20 @@ void F_56070(Job *p, Pack *q)
 
     if (D_58FDBB != 0) {
         if (D_2750BC != 2) {
-            F_7B4C(p->bank);
+            crom_bank(p->bank);
             if (q->kind == 2)
                 F_5655C(q->data, q->len, D_34050B);
             else if (q->kind == 0)
-                F_20240(D_34050C, &q->len, ((p->size >> 1) + 2) >> 2);
-            F_7B4C(3);
+                copy_word_block(D_34050C, &q->len, ((p->size >> 1) + 2) >> 2);
+            crom_bank(3);
         }
         if (D_2750BC == 1)
             return;
-        n = F_A49C();
+        n = frame_time_us();
         if (n <= 0x3DA7) {
             if (n <= 0x100E) {
                 D_2750CC++;
-                F_A068();
+                wait_frame_part();
             }
         } else {
             D_2750BC = 2;
@@ -52,12 +52,12 @@ void F_56070(Job *p, Pack *q)
             return;
         }
     } else {
-        F_7B4C(p->bank);
+        crom_bank(p->bank);
         if (q->kind == 2)
             F_5655C(q->data, q->len, D_34050B);
         else if (q->kind == 0)
-            F_20240(D_34050C, &q->len, ((p->size >> 1) + 2) >> 2);
-        F_7B4C(3);
+            copy_word_block(D_34050C, &q->len, ((p->size >> 1) + 2) >> 2);
+        crom_bank(3);
     }
     F_561E4(p->hE, p->w4, p->size);
 }

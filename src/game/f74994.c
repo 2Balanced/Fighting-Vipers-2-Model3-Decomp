@@ -1,11 +1,14 @@
 /* FUNC 0x74994 0x1EC */
-extern unsigned char D_293A9C, D_293A9D;
+/* DATA 0x293A9D */
+extern unsigned char D_293A9C;
 extern int D_581438;
 extern unsigned char D_58145B, D_581453, D_581457;
 extern int F_74778(void);
 extern void F_74750(int);
 extern void F_748D4(int, int);
 extern void F_747AC(int), F_74890(int), F_74808(int);
+
+unsigned char D_293A9D = 0;
 
 void F_74994(void)
 {

@@ -1,5 +1,6 @@
 /* FUNC 0x5A3C4 0x694 */
 /* RODATA 0xB0FD8 */
+/* DATA 0x27963E */
 typedef struct {
     char pad0[0x180];
     unsigned char wins[2];         /* 0x180 */
@@ -8,12 +9,14 @@ typedef struct {
 extern Book D_11F024;
 extern int D_5819F8;
 extern unsigned short D_58FD56;
-extern unsigned char D_58145A, D_27963E, D_580D7C;
+extern unsigned char D_58145A, D_580D7C;
 extern signed char D_580D75, D_580D78;
 extern const unsigned char D_B30D4[];
 extern void F_3BA30(int, int, int, int);
 extern void F_3C384(char *, short, short, short);
 extern int F_3DD5C(char *, const char *, ...);
+
+unsigned char D_27963E = 0;
 
 void F_5A3C4(void)
 {

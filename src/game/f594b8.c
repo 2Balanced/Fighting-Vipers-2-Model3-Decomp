@@ -1,15 +1,15 @@
 /* FUNC 0x594B8 0x6C */
-extern void F_1FC0(float *);
-extern void F_2610(float, float, float);
-extern void F_25E8(float, float, float);
-extern int F_6B3C();
-extern void F_201C(void);
+extern void mtx_push(float *);
+extern void mtx_translate(float, float, float);
+extern void mtx_scale(float, float, float);
+extern int pmg_draw_model();
+extern void mtx_pop(void);
 
 void F_594B8(float *v)
 {
-    F_1FC0(v);
-    F_2610(v[0], v[1], v[2]);
-    F_25E8(v[3], v[3], v[3]);
-    F_6B3C(0x12D5);
-    F_201C();
+    mtx_push(v);
+    mtx_translate(v[0], v[1], v[2]);
+    mtx_scale(v[3], v[3], v[3]);
+    pmg_draw_model(0x12D5);
+    mtx_pop();
 }

@@ -1,4 +1,5 @@
 /* FUNC 0x56D78 0x1A4 */
+/* DATA 0x2750E8 */
 typedef struct {
     int w0;                        /* 0x0 */
     unsigned char b4;              /* 0x4 */
@@ -22,11 +23,15 @@ register Player *g asm("r14");
 extern Rec D_407368[][11];
 extern char D_4065A8[][11][0xA0];
 extern char D_40BC48[][11][0x1000];
-extern unsigned char D_2750E8[], D_275100[];
-extern void F_21BCC();
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_22474(float *, float, float, float);
+extern void ramobj_load();
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void transform_point_store(float *, float, float, float);
+
+/* The two parts of the body each weapon trail hangs between: twelve pairs. */
+unsigned char D_2750E8[] = {10, 11, 6, 7, 9, 10, 5, 6, 21, 23, 16, 18, 20, 21, 15, 16, 13, 3, 11, 26, 7, 24, 0, 0};
+/* The same for a fighter who is mirrored. */
+unsigned char D_275100[] = {6, 7, 10, 11, 5, 6, 9, 10, 16, 18, 21, 23, 15, 16, 20, 21, 13, 3, 7, 24, 11, 26, 0, 0};
 
 void F_56D78(int n, unsigned char a, float *p, float *q)
 {
@@ -49,12 +54,12 @@ void F_56D78(int n, unsigned char a, float *p, float *q)
         t = D_2750E8;
     else
         t = D_275100;
-    F_21BCC(D_4065A8[k][n], 0xD6F, D_40BC48[k][n]);
-    F_1FC0();
+    ramobj_load(D_4065A8[k][n], 0xD6F, D_40BC48[k][n]);
+    mtx_push();
     m = g->m6338;
     for (i = 0; i < 2; i++) {
-        F_2078(m[t[n * 2 + i]]);
-        F_22474(v, r->f8[0], r->f8[1], r->f8[2]);
+        mtx_load(m[t[n * 2 + i]]);
+        transform_point_store(v, r->f8[0], r->f8[1], r->f8[2]);
         r->b6[i] = t[n * 2 + i];
         s = r->pts[i][0];
         s--;
@@ -64,5 +69,5 @@ void F_56D78(int n, unsigned char a, float *p, float *q)
             *++s = v[2];
         }
     }
-    F_201C();
+    mtx_pop();
 }

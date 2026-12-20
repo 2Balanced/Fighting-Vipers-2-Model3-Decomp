@@ -13,7 +13,7 @@ extern Obj *D_7511C, *D_75120, *D_75124, *D_75128, *D_7515C;
 extern int D_580D9C, D_580DA0, D_580DA8, D_5819F8;
 extern unsigned char D_58FDB4, D_58FDB5;
 extern void F_67B94(Obj *);
-extern void F_72C70(void), F_3F874(void), F_1809C(void), F_21928(void), F_219E8(void);
+extern void F_72C70(void), F_3F874(void), load_stage_record(void), send_stage_dspcc(void), play_stage_ambience(void);
 extern void F_44138();
 extern void F_5E010(int);
 
@@ -43,9 +43,9 @@ void F_725D0(void)
     D_580DA8 = 0;
     D_580DA0 = D_580D9C = D_5819F8;
     D_75124->wC0 = 0;
-    F_1809C();
-    F_21928();
-    F_219E8();
+    load_stage_record();
+    send_stage_dspcc();
+    play_stage_ambience();
     F_5E010(D_58FDB5);
     D_58FDB4++;
 }

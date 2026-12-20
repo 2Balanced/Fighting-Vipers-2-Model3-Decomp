@@ -8,18 +8,18 @@ typedef struct {
     unsigned short c;               /* 0x1E */
 } Obj;
 
-extern void F_1FC0(Obj *);
+extern void mtx_push(Obj *);
 extern void F_52D18(Obj *);
 extern void F_51B9C(int, int, float);
-extern void F_201C(void);
+extern void mtx_pop(void);
 
 void F_53CC8(Obj *p)
 {
     float f;
 
-    F_1FC0(p);
+    mtx_push(p);
     F_52D18(p);
     f = p->c;
     F_51B9C(p->b, p->a, f * 0.03333333333333333);
-    F_201C();
+    mtx_pop();
 }

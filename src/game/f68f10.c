@@ -23,8 +23,8 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern float F_878C(float, float);
-extern int F_2AA4(float, float);
+extern float length2(float, float);
+extern int atan2_angle(float, float);
 
 void F_68F10(Obj *p)
 {
@@ -57,7 +57,7 @@ void F_68F10(Obj *p)
         if (flags & 0x80)
             z += d;
         if (g->bB8 == 12 || g->bB8 == 13)
-            x = F_2AA4(F_878C(p->f3C, p->f44), -p->f40);
+            x = atan2_angle(length2(p->f3C, p->f44), -p->f40);
     }
     p->s60 = x;
     p->s62 = y;

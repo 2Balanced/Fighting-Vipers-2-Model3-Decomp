@@ -65,10 +65,10 @@ register Player *g2 asm("r15");
 extern Obj *D_7515C;
 extern int D_58FD4C, D_58FD50;
 extern const Vec D_A1DC8[2], D_A1DE0[2];
-extern void F_48150(void), F_1FC0(void), F_11B94(void), F_201C(void), F_120D0(void);
-extern void F_2078(float *);
+extern void F_48150(void), mtx_push(void), mtx_pos_clear(void), mtx_pop(void), player_landing_check(void);
+extern void mtx_load(float *);
 extern int F_4E490(const Vec *, Vec *);
-extern int F_2AA4(float, float);
+extern int atan2_angle(float, float);
 extern short F_4B270(float);
 extern short F_4E5F8(signed char);
 extern short F_4E5D4(short);
@@ -105,21 +105,21 @@ void F_4DE98(void)
     } else {
         float x1, y1, z1, x2, y2, z2, gx, gy, gz;
 
-        F_1FC0();
-        F_2078(g->m6338[1]);
-        F_11B94();
+        mtx_push();
+        mtx_load(g->m6338[1]);
+        mtx_pos_clear();
         a = F_4E490(D_A1DC8, (Vec *)&g->f13C);
-        F_2078(g->m6338[22]);
-        F_11B94();
+        mtx_load(g->m6338[22]);
+        mtx_pos_clear();
         b = F_4E490(D_A1DE0, 0);
-        F_2078(g->m6338[17]);
-        F_11B94();
+        mtx_load(g->m6338[17]);
+        mtx_pos_clear();
         t = F_4E490(D_A1DE0, 0);
         g->s5FD0 = a;
         g->s5FD2 = b;
         a = t;
         g->s5FD4 = a;
-        F_201C();
+        mtx_pop();
         y1 = g->m6338[22][10];
         gx = g->f94;
         gy = g->f98;
@@ -154,7 +154,7 @@ void F_4DE98(void)
         if (n != 0) {
             float dx = x2 - gx;
 
-            t = F_2AA4(gz - z2, dx);
+            t = atan2_angle(gz - z2, dx);
             g->s5FD6 = t;
             a = 0;
             if (g->f140 < 0.0)
@@ -177,7 +177,7 @@ void F_4DE98(void)
     g->w6C = f;
     g->w0 = s;
     g->sAC = F_4B270(g->f1A04);
-    F_120D0();
+    player_landing_check();
     s = g->w0;
     f = g->w6C;
     d = D_7515C->sC;

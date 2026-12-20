@@ -7,7 +7,7 @@ typedef struct {
     char pad0[0xDFC];
     float dx, dy, dz;           /* 0xDFC */
     char pad1[0x6338 - 0xE08];
-    Mtx bone[28];               /* 0x6338, also passed to F_14990 by F_48118 */
+    Mtx bone[28];               /* 0x6338, also passed to transform_32_points by F_48118 */
 } Obj;
 
 /* Moves all 28 matrices by (dx, dy, dz). The record pointer steps by 0x30;

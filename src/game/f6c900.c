@@ -1,6 +1,6 @@
 /* FUNC 0x6C900 0x130 */
 extern unsigned char D_30EDCC[];
-extern void F_6B3C(int);
+extern void pmg_draw_model(int);
 
 void F_6C900(short *t, int (*m)[7], int x0, int y0)
 {
@@ -15,7 +15,7 @@ void F_6C900(short *t, int (*m)[7], int x0, int y0)
             if ((m[i][j] & m[i + 1][j] & m[i][j + 1] & m[i + 1][j + 1]) == 0) {
                 *q = 0x41;
                 if (t[k] != -1) {
-                    F_6B3C(t[k]);
+                    pmg_draw_model(t[k]);
                     *q = 0x43;
                 }
             } else {

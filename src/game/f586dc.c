@@ -24,10 +24,10 @@ typedef struct {
 
 register struct { unsigned int w0; } *cur asm("r12");
 
-extern void F_1FC0(void);
-extern void F_201C(void);
-extern void F_2078(void *);
-extern void F_8BEC(Vec3 *, float, float, float);
+extern void mtx_push(void);
+extern void mtx_pop(void);
+extern void mtx_load(void *);
+extern void mtx_point_to(Vec3 *, float, float, float);
 
 void F_586DC(Work *w, Mesh *s, Sel *c)
 {
@@ -36,20 +36,20 @@ void F_586DC(Work *w, Mesh *s, Sel *c)
     Mat *mt;
     Vec3 v;                        /* unused: it only sizes the frame (0x40) */
 
-    F_1FC0();
+    mtx_push();
     mt = w->mat;
-    F_2078(&mt[c->b2]);
+    mtx_load(&mt[c->b2]);
     m = s->m;
     p = s->src;
     d = s->dst;
     n = s->n;
     for (i = 0; i < m; i++) {
         for (j = 0; j < n; j++) {
-            F_8BEC(d, p->x, p->y, p->z);
+            mtx_point_to(d, p->x, p->y, p->z);
             p++;
             d++;
         }
     }
-    F_201C();
+    mtx_pop();
     cur->w0 &= ~4;
 }

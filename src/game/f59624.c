@@ -8,21 +8,21 @@ typedef struct {
     float e;                       /* 0x14 */
 } T;
 
-extern void F_1FC0(void);
-extern void F_2610(float, float, float);
-extern void F_25E8(float, float, float);
-extern void F_23B0(int);
-extern int F_6B3C();
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_scale(float, float, float);
+extern void mtx_rot_x_back(int);
+extern int pmg_draw_model();
+extern void mtx_pop(void);
 
 void F_59624(T *t)
 {
     float v = t->e - t->d;
 
-    F_1FC0();
-    F_2610(t->a, t->b, t->d);
-    F_25E8(t->c, t->c, v);
-    F_23B0(-0x4000);
-    F_6B3C(0x12d6);
-    F_201C();
+    mtx_push();
+    mtx_translate(t->a, t->b, t->d);
+    mtx_scale(t->c, t->c, v);
+    mtx_rot_x_back(-0x4000);
+    pmg_draw_model(0x12d6);
+    mtx_pop();
 }

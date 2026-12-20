@@ -13,10 +13,10 @@ extern unsigned char D_58FD9F, D_581456;
 extern unsigned short D_292918;
 extern short D_29291A;
 extern void F_53CC8(Obj *);
-extern void F_7510();
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_6B3C();
+extern void sound_play_game();
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void pmg_draw_model();
 
 void F_74078(Obj *p)
 {
@@ -38,22 +38,22 @@ void F_74078(Obj *p)
 
             if (n == t || n == t + 10 || n == t + 20 || n == t + 25 || n == t + 30
                 || n == t + 35 || n == t + 40 || n == t + 50 || n == t + 70 || n == t + 90)
-                F_7510(0xA02E0F);
+                sound_play_game(0xA02E0F);
             if (n == D_29291A) {
-                F_7510(0xA02E10);
-                F_7510(0xA02E10);
-                F_7510(0xA02E10);
+                sound_play_game(0xA02E10);
+                sound_play_game(0xA02E10);
+                sound_play_game(0xA02E10);
             }
         }
     }
-    F_1FC0();
+    mtx_push();
     q = p->p18;
     m = p->m24;
     for (i = 0; i < 4; i++, q++, m++) {
         if (*q <= 0)
             break;
-        F_2078(*m);
-        F_6B3C(*q);
+        mtx_load(*m);
+        pmg_draw_model(*q);
     }
-    F_201C();
+    mtx_pop();
 }

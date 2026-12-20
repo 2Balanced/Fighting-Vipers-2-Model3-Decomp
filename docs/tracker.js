@@ -26,9 +26,11 @@ const units = P.units.map(([start, size, name, kind, cat, file, since, model, ca
      placeholder: name === 0, name: name || (kind === FUNC ? "F_" : "D_") + start.toString(16).toUpperCase() }));
 for (const u of units) {
   for (const t of u.calls) units[t].callers.push(u.i);
-  if (u.kind === PLACED) {                                          // constants belong to their file's first function
+  // Assembly was assembly in the original too, and tables have no form to find: nothing to match there.
+  u.kept = u.file >= 0 && /\.s$|^data\//.test(P.files[u.file]);
+  const what = u.kind === PLACED && { ".rodata": "Constants", ".data": "Data" }[P.units[u.i][2]];
+  if (what) {                                                       // constants belong to their file's first function
     const f = units.find(x => x.kind === FUNC && x.file === u.file);
-    const what = { ".rodata": "Constants", ".data": "Data" }[P.units[u.i][2]] || "Data";
     u.name = `${what} of ${f ? f.name : P.files[u.file]}`;
     if (f) u.model = f.model;
   } else if (u.kind === ORIGINAL) u.name = `Original data at ${hex(u.start, 1)}`;
@@ -61,14 +63,15 @@ const SHOW = [
   ["all", "Everything", () => true],
   ["source", "Built from source", u => isDone(u)],
   ["original", "Still from the original", u => !isDone(u)],
-  ["model", "Drafted by a local AI model", u => u.model && isDone(u)],
-  ["claude", "Worked out with Claude", u => !u.model && isDone(u)],
+  ["model", "C drafted by a local AI model", u => u.model && isDone(u)],
+  ["claude", "C worked out with Claude", u => !u.model && !u.kept && isDone(u)],
+  ["kept", "Assembly and tables", u => u.kept && isDone(u)],
   ["unnamed", "Without a real name", u => u.kind === FUNC && u.placeholder],
   ["uncalled", "Never called directly", u => u.kind === FUNC && !u.callers.length],
 ];
 const SEQ = [[1, "1"], [2, "2–3"], [4, "4–9"], [10, "10–29"], [30, "30 or more"]];
 const COLOUR = [
-  ["source", "Built from source"], ["how", "How it was matched"], ["calls", "How often it is called"], ["named", "Has a real name"],
+  ["source", "Built from source"], ["how", "How it was made"], ["calls", "How often it is called"], ["named", "Has a real name"],
 ];
 
 // ---- state -----------------------------------------------------------------------------
@@ -131,11 +134,11 @@ function drawMeter() {
 function readColours() {
   const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue("--" + n).trim();
   colours = { seq: [1, 2, 3, 4, 5].map(n => v("seq-" + n)) };
-  for (const n of ["ink", "ink-2", "source", "original", "second", "third", "how-model", "how-claude", "select"]) colours[n] = v(n);
+  for (const n of ["ink", "ink-2", "source", "original", "second", "third", "how-model", "how-claude", "how-kept", "select"]) colours[n] = v(n);
 }
 function fillOf(u) {
   if (state.colour === "source") return isDone(u) ? colours.source : colours.original;
-  if (state.colour === "how") return !isDone(u) ? colours.original : u.model ? colours["how-model"] : colours["how-claude"];
+  if (state.colour === "how") return !isDone(u) ? colours.original : colours[u.kept ? "how-kept" : u.model ? "how-model" : "how-claude"];
   if (state.colour === "named") return u.kind === FUNC && !u.placeholder ? colours.source : colours.original;
   const n = u.callers.length;
   return n ? colours.seq[SEQ.findLastIndex(([min]) => n >= min)] : colours.original;
@@ -149,7 +152,7 @@ function drawLegend() {
   const key = (colour, text) => el("span", { class: "key" }, el("span", { class: "swatch", style: `background:${colour}` }), text);
   const out = [];
   if (state.colour === "source") out.push(key(colours.source, "Built from source"), key(colours.original, "From the original"));
-  if (state.colour === "how") out.push(key(colours["how-model"], "Drafted by a local AI model"), key(colours["how-claude"], "Worked out with Claude"), key(colours.original, "From the original"));
+  if (state.colour === "how") out.push(key(colours["how-model"], "C drafted by a local AI model"), key(colours["how-claude"], "C worked out with Claude"), key(colours["how-kept"], "Assembly and tables"), key(colours.original, "From the original"));
   if (state.colour === "named") out.push(key(colours.source, "Has a real name"), key(colours.original, "Placeholder or data"));
   if (state.colour === "calls") out.push(key(colours.original, "Not called directly"), ...SEQ.map(([, t], i) => key(colours.seq[i], i ? t : "1 caller")));
   const u = filtered() ? null : units[state.sel];                   // a filter takes over the highlighting
@@ -408,7 +411,8 @@ function stateOf(u) {
   if (isDone(u)) return "Built from source";
   return u.kind === ORIGINAL || u.kind === TABLE ? "Original data" : "Still the original machine code";
 }
-const KIND = u => u.kind === FUNC ? (CATS[u.cat].unit === "routine" ? "Assembly routine" : "Function") : u.kind === TABLE ? "Data between routines" : "Data";
+const KIND = u => u.kind === FUNC ? (CATS[u.cat].unit === "routine" ? "Assembly routine" : "Function") : u.kind === TABLE ? "Data between routines"
+  : u.kept ? "Table file" : "Data";
 const chipTo = u => el("button", { type: "button", class: "chip", title: `${hex(u.start)}, ${bytes(u.size)}`, onclick: () => select(u.i) }, u.name);
 const chipSymbol = s => el("button", { type: "button", class: "chip", title: `Used by ${plural(users[s].length, "function")}: show them`,
   onclick: () => set({ query: P.symbols[s], part: "code", show: "all" }) }, P.symbols[s]);
@@ -430,8 +434,9 @@ function drawSide() {
     ["Size", u.kind === FUNC ? `${plural(u.size, "byte")}, ${plural(u.size / 4, "instruction")}` : bytes(u.size)]];
   if (file) facts.push(["File", el("a", { href: `${REPO}/blob/${BRANCH}/src/${file}`, target: "_blank", rel: "noopener" }, `src/${file}`)]);
   if (when) {
-    const how = u.kind !== FUNC ? "" : u.model ? "Drafted by a local AI model, checked by the compiler. " : "Worked out with Claude, one function at a time. ";
-    facts.push(["Matched", `${how}${when.label ? when.label + ", " : ""}${day.format(new Date(when.date))}`]);
+    const how = u.kept ? (u.kind === FUNC ? "Assembly, as in the original. " : "") + "The names and comments are mostly Claude's. "
+      : u.kind !== FUNC ? "" : u.model ? "Drafted by a local AI model, checked by the compiler. " : "Worked out with Claude, one function at a time. ";
+    facts.push([u.kept ? "Added" : "Matched", `${how}${when.label ? when.label + ", " : ""}${day.format(new Date(when.date))}`]);
   }
   const parts = [
     el("div", { class: "side-bar" }, step(-1, "Previous block", "←"), el("span", { class: "push" }, step(1, "Next block", "→")),
@@ -439,6 +444,7 @@ function drawSide() {
       el("button", { type: "button", class: "button", onclick: () => select(-1) }, "Close")),
     el("h3", { "aria-live": "polite" }, u.name),
     el("p", { class: "state" }, el("span", { class: "swatch", style: `background:${isDone(u) ? colours.source : colours.original}` }), `${KIND(u)}. ${stateOf(u)}.`),
+    el("div", { class: "note", id: "note" }),
     el("dl", { class: "facts" }, ...facts.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
   ];
   if (u.kind === FUNC) {
@@ -463,6 +469,7 @@ function starters() {
     el("p", { class: "quiet" }, "Click one in the map or the list, or start with one of these. Press / to search."),
     ...list("Called from the most places", top(funcs, u => u.callers.length).map(u => item(u, plural(u.callers.length, "caller")))),
     ...list("Largest functions in C", top(inC, u => u.size).map(u => item(u, bytes(u.size)))),
+    ...list("Largest table files", top(units.filter(u => u.kind === PLACED && u.kept), u => u.size).map(u => item(u, bytes(u.size)))),
     ...list("Largest parts not from source yet", top(left, u => u.size).map(u => item(u, bytes(u.size)))));
 }
 
@@ -482,13 +489,17 @@ function loadSource(file) {
 }
 const KEYWORDS = new Set(("auto break case char const continue default do double else enum extern float for goto if int long register return short "
   + "signed sizeof static struct switch typedef union unsigned void volatile while asm").split(" "));
-const TOKEN = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(0[xX][\da-fA-F]+|\d+\.?\d*(?:[eE][-+]?\d+)?)[uUlLfF]*\b|([A-Za-z_]\w*)/g;
+const TOKEN_C = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(0[xX][\da-fA-F]+|\d+\.?\d*(?:[eE][-+]?\d+)?)[uUlLfF]*\b|([A-Za-z_]\w*)/g;
+// The same groups; the last word class takes an instruction or directive, the first word of its line.
+const TOKEN_S = /(\/\*[^\n]*?\*\/|#[^\n]*)|("(?:\\.|[^"\\\n])*")|\b(0x[\da-fA-F]+|\d+\.?\d*(?:e[-+]?\d+)?)\b|(\.?[A-Za-z_][\w$]*)/g;
 
-/** The C text as nodes: comments, strings, numbers and keywords marked, known names clickable. */
-function highlight(text, own) {
+/** The text as nodes: comments, strings, numbers and keywords marked, known names clickable. */
+function highlight(text, own, assembly) {
   const out = document.createDocumentFragment();
+  const isKeyword = assembly ? m => /^(?:func|entry|string)$/.test(m[4]) || (/(?:^|\n|;)[ \t]+$/.test(text.slice(Math.max(0, m.index - 40), m.index)))
+    : m => KEYWORDS.has(m[4]);
   let at = 0;
-  for (const m of text.matchAll(TOKEN)) {
+  for (const m of text.matchAll(assembly ? TOKEN_S : TOKEN_C)) {
     out.append(text.slice(at, m.index));
     at = m.index + m[0].length;
     const target = m[4] && byName.get(m[4]), symbol = m[4] && symbolIndex.get(m[4]);
@@ -496,45 +507,72 @@ function highlight(text, own) {
     else if (target) out.append(el("button", { type: "button", title: `Go to ${m[4]}`, onclick: () => { closeDialog(); select(target.i); } }, m[0]));
     else if (symbol !== undefined) out.append(el("button", { type: "button", title: `Show the ${plural(users[symbol].length, "function")} using ${m[4]}`,
       onclick: () => { closeDialog(); set({ query: m[4], part: "code", show: "all" }); } }, m[0]));
-    else out.append(m[4] ? (KEYWORDS.has(m[4]) ? el("span", { class: "k" }, m[0]) : m[0]) : el("span", { class: m[1] ? "c" : m[2] ? "s" : "n" }, m[0]));
+    else out.append(m[4] ? (isKeyword(m) ? el("span", { class: "k" }, m[0]) : m[0]) : el("span", { class: m[1] ? "c" : m[2] ? "s" : "n" }, m[0]));
   }
   out.append(text.slice(at));
   return out;
 }
-/** Line (from 0) where a function's definition starts, or 0. */
-function definitionLine(text, name) {
-  const m = new RegExp(`^[^\\n;/#]*\\b${name}\\s*\\([^;{]*\\)\\s*\\{`, "m").exec(text);
+/** Line (from 0) where the definition of a unit starts, or 0. */
+function definitionLine(text, u) {
+  if (u.kind === PLACED || u.kind === ORIGINAL) return 0;
+  const m = new RegExp(/\.s$/.test(P.files[u.file]) ? `^(?:func|entry|string)\\s+${u.name}\\b`
+    : `^[^\\n;/#]*\\b${u.name}\\s*\\([^;{]*\\)\\s*\\{`, "m").exec(text);
   return m ? text.slice(0, m.index).split("\n").length - 1 : 0;
 }
+/** What the source says about a unit: the comment above its definition, or a table file's introduction. */
+function noteOf(text, u) {
+  const lines = text.split("\n"), assembly = /\.s$/.test(P.files[u.file]), out = [];
+  if (u.kind === PLACED) {
+    if (!u.kept || P.units[u.i][2].startsWith(".")) return [];
+    let i = lines.findIndex(l => l.startsWith(assembly ? "# " : "/* ") && !/^\/\* [A-Z]+ /.test(l));   // the title
+    if (i < 0) return [];
+    if (assembly) while (lines[i + 1]?.startsWith("#")) out.push(lines[++i].slice(2));
+    else if (!lines[i].includes("*/")) while (lines[i + 1] !== undefined && !lines[i].includes("*/")) out.push(lines[++i].replace("*/", "").trim());
+  } else {
+    let i = definitionLine(text, u);
+    if (assembly) while (i > 0 && lines[i - 1].startsWith("#")) out.unshift(lines[--i].slice(2));
+    else if (lines[i - 1]?.endsWith("*/")) {
+      do out.unshift(lines[--i].replace(/^\/\*|\*\/$/g, "").trim()); while (i > 0 && !lines[i].startsWith("/*"));
+      if (/^[A-Z]+ (0x|D_|F_)/.test(out[0])) return [];
+    }
+  }
+  return out.join("\n").split(/\n\s*\n/).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+const LONG = 2500;                                                   // lines shown of a longer file
 function codeBlock(text, u) {
-  const pre = el("pre", { class: "code", tabindex: "0", "aria-label": `Source of ${u.name}` }, highlight(text, u.name));
-  pre.dataset.line = u.kind === FUNC ? definitionLine(text, u.name) : 0;
-  return pre;
+  const lines = text.split("\n"), at = definitionLine(text, u), from = lines.length > LONG ? Math.max(0, at - 200) : 0;
+  const part = lines.length > LONG ? lines.slice(from, from + LONG).join("\n") : text;
+  const pre = el("pre", { class: "code", tabindex: "0", "aria-label": `Source of ${u.name}` }, highlight(part, u.name, /\.s$/.test(P.files[u.file])));
+  pre.dataset.line = at - from;
+  const cut = lines.length > LONG && el("p", { class: "quiet" }, `Lines ${int(from + 1)} to ${int(Math.min(lines.length, from + LONG))} of ${int(lines.length)}. `,
+    el("a", { href: `${REPO}/blob/${BRANCH}/src/${P.files[u.file]}`, target: "_blank", rel: "noopener" }, "The whole file"));
+  return { pre, cut };
 }
 function scrollToLine(pre) {
   const line = +pre.dataset.line, total = pre.textContent.split("\n").length;
   if (line > 3) pre.scrollTop = Math.max(0, (pre.scrollHeight - 20) * line / total - 24);
 }
 function sourceView(u, file) {
-  const others = units.filter(x => x.kind === FUNC && x.file === u.file).length;
+  const others = units.filter(x => x.kind === FUNC && x.file === u.file).length, one = CATS[u.cat].unit || "function";
   const body = el("div", {}, el("p", { class: "quiet" }, "Loading the source…"));
   const tools = el("span", {});
   loadSource(file).then(text => {
-    const pre = codeBlock(text, u);
-    body.replaceChildren(pre);
+    const { pre, cut } = codeBlock(text, u);
+    body.replaceChildren(...(cut ? [cut] : []), pre);
+    if (body.isConnected) $("note").replaceChildren(...noteOf(text, u).map(p => el("p", {}, p)));
     tools.replaceChildren(
       el("button", { type: "button", class: "text-button", onclick: e => copy(text, e.target, "Copy") }, "Copy"), "  ",
       el("button", { type: "button", class: "text-button", onclick: () => openDialog(text, u, file) }, "Larger"));
     if (pre.isConnected) scrollToLine(pre);
   }, () => body.replaceChildren(el("p", { class: "quiet" }, "The source could not be loaded here. ",
     el("a", { href: `${REPO}/blob/${BRANCH}/src/${file}`, target: "_blank", rel: "noopener" }, "Open it on GitHub"), ".")));
-  return el("div", {}, el("div", { class: "source-head" }, el("h4", {}, others > 1 ? `Source (the file holds ${int(others)} functions)` : "Source"), tools), body);
+  return el("div", {}, el("div", { class: "source-head" }, el("h4", {}, others > 1 ? `Source (the file holds ${plural(others, one)})` : "Source"), tools), body);
 }
 const dialog = $("code-dialog"), closeDialog = () => { if (dialog.open) dialog.close(); };
 function openDialog(text, u, file) {
   $("code-dialog-title").textContent = `src/${file}`;
-  const pre = codeBlock(text, u);
-  $("code-dialog-body").replaceChildren(pre);
+  const { pre, cut } = codeBlock(text, u);
+  $("code-dialog-body").replaceChildren(...(cut ? [cut] : []), pre);
   dialog.showModal();
   scrollToLine(pre);
 }

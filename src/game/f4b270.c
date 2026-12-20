@@ -24,7 +24,7 @@ typedef struct {
 
 register Player *g asm("r14");
 
-extern float F_2DB0(float);
+extern float sqrt_fast(float);
 
 short F_4B270(float y)
 {
@@ -41,7 +41,7 @@ short F_4B270(float y)
         a = g->f1A08 * g->f1B0;
         v = g->f20 - a * 0.5;
         d = g->f98 - y - g->fA4;
-        n = (F_2DB0(v * v + a * 2 * d) + v) / a;
+        n = (sqrt_fast(v * v + a * 2 * d) + v) / a;
     }
     if (n < 0)
         n = 0;

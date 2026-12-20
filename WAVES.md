@@ -1,4 +1,7 @@
-# How the functions were decompiled
+# How the work went
+
+Most of this file is about the C, which came first. The assembly, the tables and the text
+followed; the last section is about them.
 
 Small functions were drafted by a language model running on a local PC, in four waves of
 growing size. Everything the model missed was then worked out one function at a time by
@@ -7,7 +10,7 @@ hand". Neither had the last word: a function counts when the 1996 compiler (cc1)
 C into exactly the original bytes.
 
 The model matched 574 of the 1,116 C functions. The interactive map shows which ones
-("Colour by: how it was matched").
+("Colour by: How it was made").
 
 ## The wave tool
 
@@ -284,3 +287,94 @@ MATCHING.md, "Stand-ins", lists them.
 Afterwards `src/` holds 1,069 files, all in the image, and the build is
 byte-identical: game code 1,108 of 1,108 functions, libc 8 of 8, and 11,385 bytes
 of data (constants, strings, one `.data` table).
+
+## After the C: assembly, tables and text (2026-12-19 and 20)
+
+What still came out of the original image then was the hand-written assembly (1,143 routines),
+the boot code, and 892,506 bytes of tables and text. The assembly was assembly in the original
+too, so there is no C to find for it. Source here means something one can read and change: a
+name and a description for every routine, typed tables with a note on what they are for, and
+names instead of addresses, so that code and data can move.
+
+**The assembly** (91 files in `src/asm/`). `tools/asmsrc.py` turned the listings into source:
+macros for the sequences that come back everywhere (calling C, reading a variable, switching an
+object on), names for the registers of the hardware, the text next to the pointer that leads to
+it, and the game's own words for the flags and states a routine asks about
+(`tools/flagnames.py`; RESEARCH.md, "Names the program brings along").
+
+**The tables and the text** (79 files in `src/data/`; what belongs to one function stands in that
+function's file). The type of a table comes from the code that reads it: how far it steps, what
+it loads, where the address goes. Tables of the C half are C, tables of the assembly are
+assembly, with macros where a table is a little language of its own: the moves, the commands,
+the debug windows.
+
+### What the local model did
+
+The same model as in the waves wrote the first version of most of the English: what a routine
+does, what a table is for, what a file is about. Hardly any of it is left.
+
+| Task | Items | Time | Tokens out |
+|---|---|---|---|
+| Descriptions and names of the longer routines | 809 | 42 min | 0.66M |
+| Names, titles and introductions of the files | 90 | 8 min | |
+| Notes on the tables | 823, in 138 groups | 51 min | 0.97M |
+| Second pass over weak descriptions | 102 | 26 min | 0.53M |
+| Third pass, with the game's words for flags and states | 164 | 44 min | 0.90M |
+| Review: which statements of a description does the listing contradict? | 351 | 94 min | 1.72M |
+
+No call failed. Other work ran on the computer at the same time, so the times are rough.
+
+Then Claude read 40 of the model's descriptions, picked at random, against the code: 9 had a
+detail wrong and 6 more missed or misled about the purpose. That was too many, so the descriptions
+were written anew, with the code next to them: all but 5 of its 809. The other 334 belong to short
+routines and were by hand from the start, and so are the introductions of the files now. Of the
+model's 631 names for routines 103 are in use.
+
+None of its 823 notes on the tables is left either: 851 notes now follow from the pointers in the
+data (which stage, fighter or window a table belongs to), and 589 are by hand. When the last
+173 of the model's were read against the code, about 40 had something wrong: a lifetime taken for
+a type, angles for places, the slopes of a curve for coordinates.
+
+So the model didn't save the writing. It gave a first overview: after an hour every routine had a
+name and a few lines to hold against the code.
+
+How it fared:
+
+- **Good at what happens, with slips.** It reads PowerPC assembly well: which field is written,
+  under which condition, what a loop runs over. The mistakes were in details: x for y, a condition
+  the wrong way round, a byte for a word, the wrong one of the two fighters.
+- **Weak at what it is for.** "Draws the character again with the whole-body matrix": that is the
+  fighter's shadow. "Draws one of the models listed in a stage effect's record": the flash where
+  a blow lands. "Character data entries of both players": the colours of their costumes. It
+  missed what whole files are for: the camera, the stage, the drawing of the fighters, the picture
+  after a super K.O.
+- **It repeats what it is told.** The first pass had one-line summaries of the C functions a
+  routine calls, written by the model itself. What was wrong in one of them came back in dozens
+  of descriptions. The second pass got the C instead.
+- **Numbers without names are guesswork for it.** "Ranking or over", it wrote for the mask of the
+  winner's pose. A prompt that explains the masks helped little. What helped was a script that
+  writes the names next to the tests before the model sees them; its notes are now part of the
+  sources. With them the third pass named states, flags and fighters 163 times, once wrongly.
+- **A better reviewer than writer.** Given a routine and its description and asked only which
+  statements the listing contradicts, it found 7 of 9 known mistakes and raised no false alarm
+  over three correct texts. Of 139 descriptions of its own it flagged 49, nearly all with reason.
+  Then it went over 200 of those already written anew, mostly the longest, and flagged 62;
+  19 had something to correct. In the others it had misread a branch or didn't know what the
+  caller sets up. Its best find is a slip of the original program that the reading had missed, in
+  `solve_3x3` (RESEARCH.md, "Slips of the original program").
+
+### How it was checked
+
+After every step the whole image was built and compared with the original. Two more checks look
+for what that can't show. Every object file has to hold exactly what its header says. And the
+program has to bear being moved: linked with everything from 0x1540 on 0x2340 bytes higher, it
+differs from the normal one in 57,236 bytes, and each of them belongs to one of its 52,121
+addresses. For that, some 880 places inside tables and files needed a label; until then only the
+linker script had known them, as numbers. The build now refuses a name that no source defines.
+Only the 2D graphics have to stay where they are: a few tables hold the addresses of their
+pictures as numbers.
+
+The descriptions are another matter: no compiler checks them. Scripts compared the states, flags,
+fighters, addresses and numbers they name with the code of the routine, and the model reviewed them
+as described above. Mistakes may well be left. Where a description and the code disagree, the code
+is right.

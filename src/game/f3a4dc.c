@@ -1,4 +1,6 @@
 /* FUNC 0x3A4DC 0x3FC */
+/* RODATA 0xA1130 */
+/* DATA 0x27431C */
 typedef struct {
     char *name;                    /* 0x0 */
     char pad4[4];
@@ -9,12 +11,19 @@ typedef struct {
     unsigned char type, b1F;       /* 0x1E */
 } Item;                            /* 0x20 */
 
-extern char *D_27431C[], *D_274350[];
 extern int F_3DD5C(char *, const char *, ...);
 extern int F_3DD2C(const char *);
-extern void F_1E50(char *, char *, int);
+extern void str_ncopy(char *, char *, int);
 extern int F_3A94C(char *, int *, unsigned int), F_3A904(char *, int *, unsigned int, unsigned int);
 extern float F_3A9DC(char *, int *, unsigned int);
+
+
+/* How each type of value is printed. */
+char *D_27431C[] = {
+    "%13.4f", "%13.8f", "%8d", "%8d", "%8x", "%08x", "%8X", "%08X", "", "", "", "", "",
+};
+
+char *D_274350[] = {"OFF", "ON "};
 
 void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
 {
@@ -24,13 +33,13 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
     int n;
 
     d = p + len + 3;
-    F_1E50(p + 2, it->name, len);
+    str_ncopy(p + 2, it->name, len);
     fmt = D_27431C[it->type];
     switch (it->type) {
     case 0:
     case 1:
         F_3DD5C(buf, fmt, F_3A9DC(it->pC, (int *)q, it->b1C));
-        F_1E50(d - 5, buf, F_3DD2C(buf));
+        str_ncopy(d - 5, buf, F_3DD2C(buf));
         break;
     case 2:
     case 3:
@@ -39,7 +48,7 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
     case 6:
     case 7:
         F_3DD5C(buf, fmt, F_3A94C(it->pC, (int *)q, it->b1C));
-        F_1E50(d, buf, F_3DD2C(buf));
+        str_ncopy(d, buf, F_3DD2C(buf));
         break;
     case 8:
     case 9:
@@ -61,7 +70,7 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
             if (w - n + 1 > 0)
                 d += w - n + 1;
         }
-        F_1E50(d, s, n);
+        str_ncopy(d, s, n);
         break;
     case 11:
     case 12:
@@ -83,10 +92,10 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
             if (w - n + 1 > 0)
                 d += w - n + 1;
         }
-        F_1E50(d, s, n);
+        str_ncopy(d, s, n);
         break;
     case 14:
-        F_1E50(d, D_274350[F_3A904(it->pC, (int *)q, it->b1C, it->b1D)], 3);
+        str_ncopy(d, D_274350[F_3A904(it->pC, (int *)q, it->b1C, it->b1D)], 3);
         break;
     case 15:
         switch (it->b1F) {
@@ -100,7 +109,7 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
         case 1:
             n = F_3A94C(it->pC, (int *)q, it->b1C);
             names = it->p8;
-            F_1E50(d, names[n], 0x40 - len);
+            str_ncopy(d, names[n], 0x40 - len);
             break;
         case 9:
             n = F_3A94C(it->pC, (int *)q, it->b1C);
@@ -110,12 +119,12 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
             d = p;
             if (w - n + 1 > 0)
                 d += w - n + 1;
-            F_1E50(d, t, n);
+            str_ncopy(d, t, n);
             break;
         case 2:
             n = F_3A94C(it->pC, (int *)q, it->b1C);
             names = *(char ***)it->p8;
-            F_1E50(d, names[n], 0x40 - len);
+            str_ncopy(d, names[n], 0x40 - len);
             break;
         case 10:
             n = F_3A94C(it->pC, (int *)q, it->b1C);
@@ -125,7 +134,7 @@ void F_3A4DC(Item *it, int no, char *p, int w, int q, int len)
             d = p;
             if (w - n + 1 > 0)
                 d += w - n + 1;
-            F_1E50(d, t, n);
+            str_ncopy(d, t, n);
             break;
         }
         break;

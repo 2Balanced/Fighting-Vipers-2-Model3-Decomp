@@ -1,4 +1,5 @@
 /* FUNC 0x44B78 0x5C */
+/* DATA 0x2749E0 */
 typedef struct {
     char pad0[0x10];
     float x;                        /* 0x10 */
@@ -11,7 +12,8 @@ typedef struct {
 } G;
 
 register G *g asm("r14");
-extern float D_2749E0;
+
+float D_2749E0 = 0.7;
 
 void F_44B78(void)
 {

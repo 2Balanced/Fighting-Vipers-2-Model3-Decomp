@@ -14,10 +14,10 @@ typedef struct {
 extern unsigned char D_580F00;
 extern short D_FF980002;
 extern Mot D_FF980008[];
-extern unsigned char *const D_B4364[];
+extern unsigned char *const D_B4368[];
 extern struct { char *name[0x200]; } *D_27439C;
 extern unsigned char D_30EDCC[];
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int F_3DD5C(char *, const char *, ...);
 
 void F_44980(void)
@@ -36,7 +36,7 @@ void F_44980(void)
     f = 0;
     for (i = 1; i <= cnt; i++) {
         Mot *m = &D_FF980008[i];
-        unsigned char *p = D_B4364[i];
+        unsigned char *p = D_B4368[i - 1];
         short l;
 
         p += 0xC;
@@ -54,14 +54,14 @@ void F_44980(void)
         }
     }
     if (n != 0) {
-        F_20408("wrong data for mothead. follow2_coma > length", D_30EDCC, 0xA, 2, 0, 0);
+        draw_text("wrong data for mothead. follow2_coma > length", D_30EDCC, 0xA, 2, 0, 0);
         for (i = 0; i < n; i++) {
             *(char **)buf = D_27439C->name[no[i]];
-            F_20408(*(char **)buf, D_30EDCC, 0xA, i + 5, 0, 0);
+            draw_text(*(char **)buf, D_30EDCC, 0xA, i + 5, 0, 0);
             F_3DD5C(buf, "%d", want[i]);
-            F_20408(buf, D_30EDCC, 0x26, i + 5, 0, 0);
+            draw_text(buf, D_30EDCC, 0x26, i + 5, 0, 0);
             F_3DD5C(buf, "%d", len[i]);
-            F_20408(buf, D_30EDCC, 0x32, i + 5, 0, 0);
+            draw_text(buf, D_30EDCC, 0x32, i + 5, 0, 0);
         }
         while (1)
             ;

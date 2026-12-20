@@ -61,11 +61,11 @@ extern Player *D_7511C, *D_75120;
 extern int D_591D14, D_274990, D_274964;
 extern char D_30E00C[], D_30E010[], D_30E014[], D_30E018[], D_30E01C[], D_30E020[], D_30E024[], D_30E028[], D_30E02C[], D_30E030[], D_30E034[], D_30E038[], D_30E03C[], D_30E040[], D_30E044[];
 extern const unsigned int D_7AB14[];
-extern void F_A400(void), F_464C4(void), F_44D08(void);
+extern void stopwatch0_start(void), F_464C4(void), F_44D08(void);
 extern void F_46F68(float *), F_45BDC(Player *), F_45CC4(Player *), F_57310(Player *);
 extern void F_483B0(void), F_47B64(void), F_467A8(void), F_4543C(void), F_455D4(void), F_48098(void), F_467E4(void), F_47570(void), F_48020(void), F_45D00(void);
-extern void F_2034C(void *, int, int);
-extern int F_A430();
+extern void fill_word_block(void *, int, int);
+extern int stopwatch0_read();
 
 void F_44BD4(void)
 {
@@ -73,7 +73,7 @@ void F_44BD4(void)
         cur = D_75124;
         g = D_7511C;
         g2 = D_75120;
-        F_A400();
+        stopwatch0_start();
         cur->bD7 = 0;
         cur->bD9 = 0;
         cur->wBC = cur->wC0 = 0;
@@ -103,11 +103,11 @@ void F_44BD4(void)
         F_464C4();
         cur->f4C = cur->f44;
         cur->f50 = cur->f48;
-        F_2034C(g->a1BC, 0x240, 0);
-        F_2034C(g2->a1BC, 0x240, 0);
+        fill_word_block(g->a1BC, 0x240, 0);
+        fill_word_block(g2->a1BC, 0x240, 0);
         cur->p4 = F_44D08;
-        F_A430(D_30E00C);
-        F_A400();
+        stopwatch0_read(D_30E00C);
+        stopwatch0_start();
     }
 }
 
@@ -115,7 +115,7 @@ void F_44D08(void)
 {
     float zero = 0;
 
-    F_A400();
+    stopwatch0_start();
     if (D_591D14 & 0x4000000)
         return;
     g = D_7511C;
@@ -175,45 +175,45 @@ void F_44D08(void)
     F_45BDC(g2);
     F_45CC4(g);
     F_45CC4(g2);
-    F_A430(D_30E010);
-    F_A400();
+    stopwatch0_read(D_30E010);
+    stopwatch0_start();
     F_483B0();
-    F_A430(D_30E014);
-    F_A400();
+    stopwatch0_read(D_30E014);
+    stopwatch0_start();
     F_47B64();
-    F_A430(D_30E018);
-    F_A400();
+    stopwatch0_read(D_30E018);
+    stopwatch0_start();
     F_464C4();
-    F_A430(D_30E01C);
-    F_A400();
+    stopwatch0_read(D_30E01C);
+    stopwatch0_start();
     F_467A8();
-    F_A430(D_30E020);
-    F_A400();
+    stopwatch0_read(D_30E020);
+    stopwatch0_start();
     F_4543C();
-    F_A430(D_30E024);
-    F_A400();
+    stopwatch0_read(D_30E024);
+    stopwatch0_start();
     F_455D4();
-    F_A430(D_30E028);
-    F_A400();
+    stopwatch0_read(D_30E028);
+    stopwatch0_start();
     F_48098();
-    F_A430(D_30E02C);
-    F_A400();
+    stopwatch0_read(D_30E02C);
+    stopwatch0_start();
     F_467E4();
-    F_A430(D_30E030);
-    F_A400();
+    stopwatch0_read(D_30E030);
+    stopwatch0_start();
     F_47570();
-    F_A430(D_30E034);
-    F_A400();
+    stopwatch0_read(D_30E034);
+    stopwatch0_start();
     F_48020();
-    F_A430(D_30E038);
-    F_A400();
+    stopwatch0_read(D_30E038);
+    stopwatch0_start();
     F_45D00();
-    F_A430(D_30E03C);
-    F_A400();
+    stopwatch0_read(D_30E03C);
+    stopwatch0_start();
     F_57310(D_7511C);
-    F_A430(D_30E040);
-    F_A400();
+    stopwatch0_read(D_30E040);
+    stopwatch0_start();
     F_57310(D_75120);
-    F_A430(D_30E044);
-    F_A400();
+    stopwatch0_read(D_30E044);
+    stopwatch0_start();
 }

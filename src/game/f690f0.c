@@ -12,12 +12,12 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern int F_21BCC();
+extern int ramobj_load();
 extern Item D_473048[];
 extern char D_473188[];
 
 void F_690F0(void)
 {
-    F_21BCC(&D_473048[g->sel], 0x43A, &D_473188[g->sel << 15]);
+    ramobj_load(&D_473048[g->sel], 0x43A, &D_473188[g->sel << 15]);
     D_473048[g->sel].type = 2;
 }

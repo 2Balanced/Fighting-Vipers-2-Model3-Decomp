@@ -21,29 +21,29 @@ extern Cam *D_7515C;
 extern unsigned char D_58145A, D_581895, D_58FD9F;
 extern float D_292440[];
 extern Vec2 D_483310[], D_483314[];
-extern float F_290C(int);
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_8BEC(Vec *, float, float, float);
+extern float tan_angle(int);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void mtx_point_to(Vec *, float, float, float);
 
 void F_6C31C(float a, float b, int n, int (*out)[7])
 {
     Vec v;
     float one = 1.0f;
     float step = a / n;
-    float scale = F_290C(D_5810D8 >> 1) * b * 2.0;
+    float scale = tan_angle(D_5810D8 >> 1) * b * 2.0;
     float x, z, d, sx, sy;
     int i, j, f;
 
-    F_1FC0();
-    F_2078(D_7515C->mEC);
+    mtx_push();
+    mtx_load(D_7515C->mEC);
     if (D_58145A == 3 && D_7515C->bE2 == 3 && D_581895 != 0)
-        F_2078(D_7515C->m11C);
+        mtx_load(D_7515C->m11C);
     z = -a / 2.0f;
     for (i = 0; i < 7; i++) {
         x = -a / 2.0f;
         for (j = 0; j < 7; j++) {
-            F_8BEC(&v, x, -D_292440[D_58FD9F], z);
+            mtx_point_to(&v, x, -D_292440[D_58FD9F], z);
             d = v.z;
             sx = -v.x / (d * scale);
             sy = -v.y / (d * scale);
@@ -61,5 +61,5 @@ void F_6C31C(float a, float b, int n, int (*out)[7])
         }
         z += step;
     }
-    F_201C();
+    mtx_pop();
 }

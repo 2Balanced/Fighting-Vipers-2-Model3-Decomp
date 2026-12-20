@@ -1,7 +1,7 @@
 /* FUNC 0x718E8 0xAC */
 /* RODATA 0xB41AC */
+/* DATA 0x2928BC */
 extern unsigned short D_5818CA;
-extern short D_2928BC;
 extern float D_581800, D_581804;
 
 typedef struct {
@@ -15,6 +15,8 @@ extern void F_67A08(float, float);
 extern void F_679C0(float);
 extern void F_67BA4(unsigned short, int, int);
 extern void F_67834(void);
+
+short D_2928BC = 256;
 
 void F_718E8(void)
 {

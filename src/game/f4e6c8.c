@@ -1,5 +1,6 @@
 /* FUNC 0x4E6C8 0x2F8 */
 /* RODATA 0xA1E30 */
+/* DATA 0x2749F4 */
 typedef struct {
     unsigned int w0;               /* 0x0 */
     char pad4[0x4C - 4];
@@ -25,14 +26,18 @@ typedef struct {
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_2749F4, D_2749F8, D_2749FC, D_274A00, D_274A04;
-extern float F_2DB0(float);
-extern int F_2AA4(float, float);
+extern float D_274A00, D_274A04;
+extern float sqrt_fast(float);
+extern int atan2_angle(float, float);
 extern int F_4E9C0(int, short);
 extern int F_4EA60(int, int);
 extern void F_4F3BC(int, int, short, float);
 extern void F_4F45C(void), F_4F4D4(void);
 extern void F_4EAA4(int, int, int, short), F_4F078(int, int, int, short);
+
+float D_2749F4 = 1.4;
+float D_2749F8 = 0.01;
+float D_2749FC = 0.4;
 
 void F_4E6C8(void)
 {
@@ -50,8 +55,8 @@ void F_4E6C8(void)
     float d = (x2 - x1) * (x2 - x1) + (z2 - z1) * (z2 - z1);
 
     if (d > D_2749F8)
-        g->f90 = dist = F_2DB0(d);
-    ang = -F_2AA4(z1 - z2, x1 - x2);
+        g->f90 = dist = sqrt_fast(d);
+    ang = -atan2_angle(z1 - z2, x1 - x2);
     if ((f1 ^ f2) & 0x8000000) {
         if (dist >= D_2749FC)
             g->sB4 = ang;

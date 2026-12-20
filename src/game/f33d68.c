@@ -4,7 +4,7 @@ extern int D_580BEC;
 extern char D_300288[], D_300000[], D_300144[];
 extern void F_335A0();
 extern void F_33BB8();
-extern void F_A030();
+extern void wait_vblank();
 
 int F_33D68(unsigned char type, int b, int q)
 {
@@ -14,8 +14,8 @@ int F_33D68(unsigned char type, int b, int q)
         F_335A0(buf, D_300288, D_300000, D_580BEC + 0x20, 0, 0, 8, 5, q);
     else
         F_335A0(buf, &b, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, q);
-    F_A030();
-    F_A030();
+    wait_vblank();
+    wait_vblank();
     if (type == 0x77) {
         int buf2[4];
 

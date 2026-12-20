@@ -12,21 +12,21 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern void F_1FC0(void);
-extern void F_2078(void *);
+extern void mtx_push(void);
+extern void mtx_load(void *);
 extern void F_67B18(int, int, int);
-extern void F_6B3C(unsigned short);
-extern void F_201C(void);
+extern void pmg_draw_model(unsigned short);
+extern void mtx_pop(void);
 
 void F_6B1B4(void)
 {
     char buf[0x20];
 
-    F_1FC0();
-    F_2078(&g->blk65A8);
+    mtx_push();
+    mtx_load(&g->blk65A8);
     if (g->c60A3 == 0) {
         F_67B18(0, g->b8 * 8, -1);
-        F_6B3C(g->w60A0);
+        pmg_draw_model(g->w60A0);
     }
-    F_201C();
+    mtx_pop();
 }

@@ -1,4 +1,5 @@
 /* FUNC 0x5F340 0x864 */
+/* DATA 0x279691 */
 typedef struct {
     int w0;                        /* 0x0 */
     char pad4[4];
@@ -24,12 +25,15 @@ extern Pad D_3179CC[];
 extern const float D_B1610[2];
 extern signed char D_279668[], D_27966C[], D_279670[], D_279674[], D_27967C[];
 extern float D_279680[];
-extern unsigned char D_279691, D_279692, D_279693;
 extern int D_279694[];
 extern int D_581408;
 extern unsigned char D_580F00, D_58FDAA;
 extern int F_60584(void);
 extern void F_5FC64(int), F_5FBA4(void);
+
+unsigned char D_279691 = 0;
+unsigned char D_279692 = 0;
+unsigned char D_279693 = 0;
 
 void F_5F340(void)
 {

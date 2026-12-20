@@ -1,5 +1,6 @@
 /* FUNC 0x499E8 0x2EC */
 /* RODATA 0xA1B28 */
+/* DATA 0x2749DC */
 typedef struct {
     char pad0[0x1E];
     unsigned short h1E;            /* 0x1E */
@@ -60,10 +61,11 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern unsigned char D_A1A28[];
-extern float D_2749DC;
-extern float F_2718(int), F_2720(int);
+extern float cos_angle(int), sin_angle(int);
 extern int F_42E38(unsigned short);
 extern unsigned char F_43D18(void);
+
+float D_2749DC = 0.12;
 
 void F_499E8(void)
 {
@@ -78,8 +80,8 @@ void F_499E8(void)
         float c, s;
 
         *p &= ~0x20000;
-        c = F_2720(g2->hB4);
-        s = F_2718(g2->hB4);
+        c = sin_angle(g2->hB4);
+        s = cos_angle(g2->hB4);
         g2->wEB8 = 0xC;
         g2->fEBC = -c * D_2749DC;
         g2->fEC0 = s * D_2749DC;

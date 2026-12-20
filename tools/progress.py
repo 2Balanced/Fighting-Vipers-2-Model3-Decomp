@@ -10,7 +10,8 @@ names one. Per category:
         strings and padding inside a unit count with it.
   fn    the same, counted in functions (func units)
   data  bytes of data regions placed by a source file (a C file's .rodata, .data...)
-        and equal to the original; copied original bytes do not count.
+        and equal to the original, with the alignment between two such files; copied
+        original bytes do not count.
 Categories in FROM_DUMP are in the report but not in the table or its totals.
 """
 import json
@@ -66,10 +67,13 @@ def make_report(regions, units, owner, placements, img, built, bad_ranges):
     for r in regions:
         if r.kind == "data":
             cats[r.category]["data_total"] += r.end - r.start
-    for a, n, obj, sec, label in placements:
+    starts = [p[0] for p in placements] + [len(img)]
+    for i, (a, n, obj, sec, label) in enumerate(placements):
         if sec in (".text", ".fv2data"):
             continue
         r = fv2.region_at(regions, a)
+        if a + n < starts[i + 1] < r.end:       # build.py leaves no other gap than alignment
+            n = starts[i + 1] - a
         ok = not _overlaps(a, a + n, bad_ranges)
         if ok:
             cats[r.category]["data_matched"] += n

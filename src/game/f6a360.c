@@ -1,4 +1,5 @@
 /* FUNC 0x6A360 0x46C */
+/* DATA 0x279BFC */
 typedef struct {
     unsigned short *big, *small;   /* 0x0 */
     short code;                    /* 0x8 */
@@ -9,13 +10,17 @@ typedef struct {
 } Pad;                             /* 0x10 */
 
 extern const Letter D_B22B0[];
-extern unsigned short *D_279BFC[];
 extern signed char D_580B48, D_580B49, D_580B4C[];
 extern unsigned char D_58145A, D_5818F5;
 extern Pad D_3179CC[];
 extern int D_580B64, D_58FD54;
 extern void F_3B59C(void), F_6AC34(void), F_6A924(void);
 extern void F_3BC18();
+
+extern unsigned short D_19E218[];
+extern unsigned short D_19E26C[];
+
+unsigned short *D_279BFC[] = {D_19E218, D_19E26C};
 
 void F_6A360(void)
 {

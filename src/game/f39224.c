@@ -1,5 +1,5 @@
 /* FUNC 0x39224 0x9C */
-extern void F_205A0(void);
+extern void store_motion_names(void);
 extern void F_3F5FC(void);
 extern void F_3F68C(int, int);
 
@@ -19,7 +19,7 @@ void F_39224(void)
 {
     int i;
 
-    F_205A0();
+    store_motion_names();
     F_3F5FC();
     F_3F68C(0x14, 1);
     for (i = 0; i < D_11F020; i++) {

@@ -1,5 +1,6 @@
 /* FUNC 0x46164 0x360 */
 /* RODATA 0xA1688 */
+/* DATA 0x2748E0 */
 typedef struct {
     char pad0[0x44];
     float f44, f48;                /* 0x44 */
@@ -26,7 +27,21 @@ register Obj *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_2748E0, D_2748E4, D_2748E8, D_2748EC, D_2748F0, D_2748F4, D_2748F8, D_274900, D_274904, D_274908, D_27490C, D_274910, D_274914, D_274918;
+float D_2748E0 = 0.65;
+float D_2748E4 = 0.5;
+float D_2748E8 = 0.4;
+float D_2748EC = 0.3;
+float D_2748F0 = 0.5;
+float D_2748F4 = 0.6;
+float D_2748F8 = 0.7;
+float D_2748FC = 0.75;
+float D_274900 = 0;
+float D_274904 = 1.8;
+float D_274908 = 0.5;
+float D_27490C = 0.3;
+float D_274910 = 0.7;
+float D_274914 = 0.6;
+float D_274918 = 0.3;
 
 void F_46164(void)
 {

@@ -10,15 +10,15 @@ extern Obj *D_7511C, *D_75120, *D_75128, *D_7515C;
 extern unsigned char D_581452, D_581887, D_580DA4;
 extern unsigned char D_58FD9F, D_58FDA3, D_58FDA7, D_58FDB4, D_58FDB5;
 extern int D_5819F8, D_58FD8C;
-extern void F_1F3E8(void), F_19078(void);
+extern void replay(void), camera_draw_view(void);
 extern void F_67B80(Obj *, void (*)(void));
 extern void F_3B5E4(void), F_3B534(void);
 extern void F_5E13C(unsigned char, unsigned char);
 
 void F_727B8(void)
 {
-    F_67B80(D_75128, F_1F3E8);
-    F_67B80(D_7515C, F_19078);
+    F_67B80(D_75128, replay);
+    F_67B80(D_7515C, camera_draw_view);
     D_58FDA7 = 0;
     D_58FD8C = D_5819F8;
     F_3B5E4();

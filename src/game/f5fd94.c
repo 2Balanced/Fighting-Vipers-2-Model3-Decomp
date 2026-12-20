@@ -1,5 +1,6 @@
 /* FUNC 0x5FD94 0xA4 */
 /* RODATA 0xB1640 */
+/* DATA 0x27968C */
 extern int D_7511C, D_75120;
 extern unsigned char D_58FDAA, D_58FDB0, D_581892;
 extern float D_580D54;
@@ -13,6 +14,8 @@ struct Pair279688 {
     int b;    /* D_27968C */
 };
 extern struct Pair279688 D_279688;
+
+int D_27968C = 0;
 
 void F_5FD94(void)
 {

@@ -1,9 +1,9 @@
 /* FUNC 0x3D704 0x40 */
-extern void F_206B8(int, int);
+extern void load_tileset_tiles(int, int);
 
 void F_3D704(void)
 {
-    F_206B8(7, 0x14);
-    F_206B8(0x55, 0x2C);
-    F_206B8(0x40, 0x17);
+    load_tileset_tiles(7, 0x14);
+    load_tileset_tiles(0x55, 0x2C);
+    load_tileset_tiles(0x40, 0x17);
 }

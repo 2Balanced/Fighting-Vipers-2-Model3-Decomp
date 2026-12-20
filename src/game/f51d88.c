@@ -24,10 +24,10 @@ typedef struct Key {
 } Key;
 
 extern float F_55778(Key *, int, float);
-extern void F_2610(float, float, float);
-extern void F_8238(int);
-extern void F_81F4(int);
-extern void F_81B0(int);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_z(int);
+extern void mtx_turn_y(int);
+extern void mtx_turn_x(int);
 
 void F_51D88(Key *k, float t)
 {
@@ -40,17 +40,17 @@ void F_51D88(Key *k, float t)
     k->f64 = b;
     c = F_55778(k->p50, k->n20, t);
     k->f68 = c;
-    F_2610(a, b, c);
+    mtx_translate(a, b, c);
 
     v = F_55778(k->p5C, k->n2C, t) * 10430.378851790503;
     k->s70 = v;
-    F_8238(v);
+    mtx_turn_z(v);
 
     v = F_55778(k->p58, k->n28, t) * 10430.378851790503;
     k->s6E = v;
-    F_81F4(v);
+    mtx_turn_y(v);
 
     v = F_55778(k->p54, k->n24, t) * 10430.378851790503;
     k->s6C = v;
-    F_81B0(v);
+    mtx_turn_x(v);
 }

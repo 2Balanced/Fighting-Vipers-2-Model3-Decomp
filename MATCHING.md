@@ -300,7 +300,7 @@ passes delete anything.
 - `p = T[k][j]; n = *p++; m = 0; while ((unsigned int)n-- > 0)` on a signed byte:
   `lbzx; extsb; mr r0; cmpwi r0,0; … addic -1; extsb; beq` (F_6E0E8).
 - `addi r0,r31,0x6338; mr r29,r0` at a loop start: the pointer is set before calls,
-  `m = p->m6338; F_1FC0(); …` (F_575D4, F_58884).
+  `m = p->m6338; mtx_push(); …` (F_575D4, F_58884).
 - A pointer that turns into an index computed once:
   `q = (short *)D + pos; if (…) *q = a; else *q = b;` (F_6C900).
 - A loop that does not start with its exit test is rotated: everything up to the
@@ -341,7 +341,7 @@ passes delete anything.
   separate offsets (`-0xc, -8, -4`) are a plain `float *` with `d[(n - 1) * 3 + 1]`
   (F_5805C).
 - `*a++ * k` in a call's arguments: the stepped pointers of F_5805C,
-  `F_8DA4(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);`
+  `mtx_vec_to(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);`
 
 ## Stack frame
 
@@ -387,7 +387,12 @@ passes delete anything.
   `/* RODATA 0xADDR */` gives their place.
 - Small objects stay in `.data` and `.rodata` because of `-G0`; without it this
   compiler moves everything up to 8 bytes to `.sdata`.
-- One-dimensional char arrays are word-aligned, two-dimensional ones are not.
+- Strings and one-dimensional char arrays are word-aligned. Two-dimensional char arrays
+  and shorts start wherever their own size allows, so a table of shorts can follow a
+  string's last byte at once.
+- A table one function uses can be defined in that function's file, or in a file with its
+  neighbours: the compiler writes the same bytes. Which of them shared a file in the
+  original shows only where strings are shared or the order gives it away.
 
 ## Calls and prototypes
 
@@ -401,12 +406,15 @@ passes delete anything.
   other use different copies of a parameter (F_44138).
 - The same function called with a prototype and, further down in the same source file,
   without one: the second function declares it in its own body, which hides the
-  prototype (F_6738C, `extern void F_6B3C();`).
+  prototype (F_6738C, `extern void pmg_draw_model();`).
 - Small inline functions: `static inline int facing(short ang, short hi, short lo)`
   (F_4F078), `next` (F_42DA0), `put` (F_70360), one with its constants inside
   (F_6AC34).
 - `strcpy` with a short literal is expanded inline; `strcpy(d, c ? "a" : "b")` is a
   call (F_3DEF0).
+- `memcpy` is the name the compiler itself calls: for copies of structures and for local
+  arrays with starting values, and it expands a `memcpy` written in the source when the
+  length is a small constant. So the assembly routine at 0x1E18 has to keep that name.
 
 ## Stand-ins
 

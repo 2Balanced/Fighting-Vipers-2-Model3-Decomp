@@ -1,17 +1,36 @@
 /* FUNC 0x665AC 0x160 */
 /* RODATA 0xB1E8C */
+/* DATA 0x27981C */
 typedef struct {
     short s0;                      /* 0x0 */
     short s2;                      /* 0x2 */
     int w4;                        /* 0x4 */
 } Ent;                             /* 0x8 */
 
-extern Ent D_27981C[];
 extern int D_581738, D_581950, D_5819F8;
 extern unsigned char D_2797A8;
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_2610(float, float, float);
-extern void F_81F4(int), F_8238(int), F_6B3C(int);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_y(int), mtx_turn_z(int), pmg_draw_model(int);
+
+/* The 14 pieces around the ring of WESTERN: the model of each while it stands, the one once it
+   lies (-1: none), and its bit in D_581950. */
+Ent D_27981C[] = {
+    {1976, 1972, 1},
+    {1977, 1971, 2},
+    {1979, 1975, 4},
+    {1980, 1973, 8},
+    {1983, 1968, 16},
+    {1985, 1967, 32},
+    {1992, 1970, 64},
+    {1999, 1969, 128},
+    {1926, 1965, 256},
+    {1930, 1964, 512},
+    {1929, -1, 1024},
+    {1925, 1989, 2048},
+    {1932, 1991, 8192},
+    {1946, 1987, 32768},
+};
 
 void F_665AC(void)
 {
@@ -22,30 +41,30 @@ void F_665AC(void)
 
     if (D_2797A8 | (D_581738 & 0x20000000)) {
         if (!(v & 0x10000))
-            F_6B3C(0x8CA);
-        F_1FC0();
-        F_213C();
-        F_2610(-4.2f, 0.0f, 10.6f);
-        F_81F4(-0x160B);
+            pmg_draw_model(0x8CA);
+        mtx_push();
+        mtx_identity();
+        mtx_translate(-4.2f, 0.0f, 10.6f);
+        mtx_turn_y(-0x160B);
         t = (D_5819F8 & 0x3FF) - 0x200;
         t = abs(t);
-        F_8238((t - 0x100) << 3);
+        mtx_turn_z((t - 0x100) << 3);
         if (!(v & 0x1000))
-            F_6B3C(0x793);
-        F_201C();
+            pmg_draw_model(0x793);
+        mtx_pop();
     }
     if (D_2797A8 | (D_581738 & 0x80000000))
     {
         if (v & 0x4000)
-            F_6B3C(0x7C2);
+            pmg_draw_model(0x7C2);
         else
-            F_6B3C(0x7A2);
+            pmg_draw_model(0x7A2);
     }
     for (i = 0, e = D_27981C; i < 14; i++, e++) {
         if (v & e->w4) {
             if (e->s2 > 0)
-                F_6B3C(e->s2);
+                pmg_draw_model(e->s2);
         } else
-            F_6B3C(e->s0);
+            pmg_draw_model(e->s0);
     }
 }

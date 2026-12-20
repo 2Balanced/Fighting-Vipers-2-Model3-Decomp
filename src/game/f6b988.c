@@ -23,7 +23,7 @@ typedef struct {
 
 register G *g asm("r14");
 
-extern int F_2AA4(float, float);    /* asm; an angle from two coordinates */
+extern int atan2_angle(float, float);    /* asm; an angle from two coordinates */
 
 /* With flag 0x20 set, points sub's angle away from b as seen from a (the angle
    of a - b turned half way round). The first test, r14 != -0x5E45, is the
@@ -35,5 +35,5 @@ void F_6B988(void)
     Sub *s = &g->sub;
 
     if (s != (Sub *)-1 && (g->flags & 0x20))
-        s->angle = 0x8000 - F_2AA4(a->x - b->x, a->z - b->z);
+        s->angle = 0x8000 - atan2_angle(a->x - b->x, a->z - b->z);
 }

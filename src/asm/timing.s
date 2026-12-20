@@ -1,0 +1,290 @@
+/* FUNC 0x9FC0 0x530 */
+/* DATA 0x110AEC */
+# Frame timing
+#
+# Waiting for the interrupt of the next frame, and measuring how long things take. Times are in
+# ticks of the time base, about 16 to the microsecond; only the four stopwatches and frame_time_us
+# give microseconds.
+
+    .include "asm.inc"
+    .include "model3.inc"
+
+    .text
+
+# Notes the time of the frame interrupt and how long after the last one it came (D_2742F8).
+func    irq_time_start
+    addr    r3, D_274308
+    addr    r4, D_27430C
+    lwz     r5, 0(r4)
+    mftb    r6
+    stw     r5, 0(r3)
+    stw     r6, 0(r4)
+    subf    r6, r5, r6
+    putw    r6, D_2742F8
+    blr
+
+# Ends the timing of the frame interrupt, after sending the tile maps, their registers and the
+# colours that have changed (F_3B308). D_2742FC gets the time it took.
+func    irq_time_end
+    enter
+    bl      F_3B308
+    mftb    r3
+    putw    r3, D_274310
+    getw    r4, D_27430C
+    subf    r3, r4, r3
+    putw    r3, D_2742FC
+    return
+
+# Waits for the next frame interrupt.
+func    wait_vblank
+    getb    r3, D_580E5C
+.L_A038:
+    getb    r4, D_580E5C
+    cmpw    r4, r3
+    beq-    .L_A038
+    li      r4, 0
+    putb    r4, D_580E5C
+    addr    r4, TILE_REGS+0xC
+    li      r3, 3
+    stwbrx  r3, 0, r4
+    blr
+
+# Waits, once a frame, until 0xCE4 ticks (0.2 ms) after the frame interrupt. The time spent goes
+# to D_580E70.
+func    wait_frame_part
+    getb    r3, D_580E32
+    cmpwi   r3, 0
+    bnelr
+    mftb    r5
+    li      r4, 0xCE4
+    getw    r6, D_580E58
+    subf    r6, r4, r6
+    mfspr   r4, DEC
+    cmpwi   r4, 0
+    bgt     .L_A0B0
+    getb    r3, D_580E5C
+.L_A0A0:
+    getb    r4, D_580E5C
+    cmpw    r4, r3
+    beq-    .L_A0A0
+.L_A0B0:
+    mfspr   r4, DEC
+    cmpw    r4, r6
+    bgt-    .L_A0B0
+    mftb    r6
+    subf    r6, r5, r6
+    putw    r6, D_580E70
+    li      r4, 0
+    putb    r4, D_580E5C
+    li      r3, 1
+    putb    r3, D_580E32
+    blr
+
+# Ends a frame: finishes the display (F_39338, F_3B444), saves the book-keeping record, and with
+# the switch for debug displays writes how long everything took (POWER, FALSE, POLY, GP, DP). Then
+# it waits for the next interrupt of the decrementer (D_580E5F). If there have been two since the
+# last time, the frame was too long; D_580E31 counts those.
+func    end_frame
+    enter
+    mfctr   r0
+    stw     r0, 4(r1)
+    stw     r30, 8(r1)
+    stw     r31, 0xC(r1)
+    pushf   f12
+    bl      F_39338
+    bl      F_3B444
+    bl      bookkeep_save_record
+    mftb    r30
+    getf    f12, D_110AEC                   # 0.059999
+    putw    r30, D_274318
+    getw    r4, D_274314
+    subf    r5, r4, r30
+    putw    r5, D_274304
+    getw    r3, D_27430C
+    subf    r3, r3, r4
+    putw    r3, D_274300
+    getw    r3, D_591D14
+    btst    r3, 22                          # debug displays
+    beq     .L_A2E0
+    utof    f1, r5
+    fmuls   f1, f1, f12
+    ftoi    r31, f1
+    li      r3, 0x43E8
+    subf    r31, r31, r3
+    addi    r1, r1, -16
+    addr    r3, D_88190                     # "POWER:%8d"
+    addi    r4, r31, 0
+    li      r5, 45
+    li      r6, 42
+    bl      F_3B920
+    addi    r1, r1, 16
+    getb    r31, D_580E31
+    addi    r1, r1, -16
+    addr    r3, D_8819A                     # "FALSE:%8d"
+    addi    r4, r31, 0
+    li      r5, 45
+    li      r6, 43
+    bl      F_3B920
+    addi    r1, r1, 16
+    getw    r31, D_580E34
+    addi    r1, r1, -16
+    addr    r3, D_881A4                     # " POLY:%8d"
+    addi    r4, r31, 0
+    li      r5, 45
+    li      r6, 44
+    bl      F_3B920
+    addi    r1, r1, 16
+    li      r3, 0
+    putw    r3, D_580E34
+    getw    r31, D_580E50
+    utof    f1, r31
+    fmuls   f1, f1, f12
+    ftoi    r31, f1
+    addi    r1, r1, -16
+    addr    r3, D_881AE                     # "   GP:%8d"
+    addi    r4, r31, 0
+    li      r5, 45
+    li      r6, 45
+    bl      F_3B920
+    addi    r1, r1, 16
+    getw    r31, D_580E54
+    utof    f1, r31
+    fmuls   f1, f1, f12
+    ftoi    r31, f1
+    addi    r1, r1, -16
+    addr    r3, D_881B8                     # "   DP:%8d"
+    addi    r4, r31, 0
+    li      r5, 45
+    li      r6, 46
+    bl      F_3B920
+    addi    r1, r1, 16
+.L_A2E0:
+    mfspr   r3, DEC
+    cmpwi   r3, 0
+    blt-    .L_A2E0
+    addr    r4, TILE_REGS+0xC
+    li      r3, 3
+    stwbrx  r3, 0, r4
+    getb    r4, D_580E5F
+.L_A304:
+    getb    r3, D_580E5F
+    cmpw    r3, r4
+    beq-    .L_A304
+    cmpwi   r3, 2
+    blt     .L_A330
+    getb    r3, D_580E31
+    addi    r3, r3, 1
+    putb    r3, D_580E31
+.L_A330:
+    li      r3, 0
+    putb    r3, D_580E5F
+    li      r3, 0
+    putb    r3, D_580E32
+    popf    f12
+    lwz     r31, 0xC(r1)
+    lwz     r30, 8(r1)
+    lwz     r0, 4(r1)
+    mtctr   r0
+    return
+
+# Waits for the next interrupt 0x08. Nothing calls it.
+func    wait_irq_08
+    push    r2, r3, r4
+    getb    r3, D_580E5D
+.L_A388:
+    getb    r4, D_580E5D
+    cmpw    r4, r3
+    beq-    .L_A388
+    li      r4, 0
+    putb    r4, D_580E5D
+    pop     r2, r3, r4
+    blr
+
+# Waits for the next interrupt 0x04. Nothing calls it.
+func    wait_irq_04
+    push    r2, r3, r4
+    getb    r3, D_580E5E
+.L_A3D0:
+    getb    r4, D_580E5E
+    cmpw    r4, r3
+    beq-    .L_A3D0
+    li      r4, 0
+    putb    r4, D_580E5E
+    pop     r2, r3, r4
+    blr
+
+# Starts stopwatch 0 (SPRG0).
+func    stopwatch0_start
+    mftb    r0
+    mtspr   SPRG0, r0
+    blr
+
+# Starts stopwatch 1 (SPRG1).
+func    stopwatch1_start
+    mftb    r0
+    mtspr   SPRG1, r0
+    blr
+
+# Starts stopwatch 2 (SPRG2). Nothing calls it.
+func    stopwatch2_start
+    mftb    r0
+    mtspr   SPRG2, r0
+    blr
+
+# Starts stopwatch 3 (SPRG3).
+func    stopwatch3_start
+    mftb    r0
+    mtspr   SPRG3, r0
+    blr
+
+# Stores the time of stopwatch 0 at r3, in microseconds.
+func    stopwatch0_read
+    mfspr   r2, SPRG0
+    b       lbl_A44C
+
+# Stores the time of stopwatch 1 at r3, in microseconds.
+func    stopwatch1_read
+    mfspr   r2, SPRG1
+    b       lbl_A44C
+
+# Stores the time of stopwatch 2 at r3, in microseconds. Nothing calls it.
+func    stopwatch2_read
+    mfspr   r2, SPRG2
+    b       lbl_A44C
+
+# Stores the time of stopwatch 3 at r3, in microseconds.
+func    stopwatch3_read
+    mfspr   r2, SPRG3
+entry   lbl_A44C
+    mftb    r4
+    subf    r4, r2, r4
+    getf    f2, D_110AF0                    # 0.059999
+    utof    f1, r4
+    fmuls   f1, f1, f2
+    ftoi    r4, f1
+    stw     r4, 0(r3)
+    blr
+
+# Returns the microseconds since the frame began.
+func    frame_time_us
+    getw    r3, D_274314
+    mftb    r0
+    subf    r3, r3, r0
+    utof    f1, r3
+    getf    f0, D_110AF4                    # 0.059999
+    fmuls   f1, f1, f0
+    ftoi    r3, f1
+    blr
+
+# ---- constants and tables --------------------------------------------------------------
+
+    .data
+
+entry   D_110AEC
+    .float  0.059999
+
+entry   D_110AF0
+    .float  0.059999
+
+entry   D_110AF4
+    .float  0.059999

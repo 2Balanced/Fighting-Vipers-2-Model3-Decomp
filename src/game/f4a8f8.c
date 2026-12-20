@@ -78,7 +78,7 @@ extern void F_4B35C(void), F_4AECC(void), F_4AFF4(void);
 extern void F_4AF70(short, float);
 extern unsigned char F_4B04C(short);
 extern short F_4B270(float);
-extern void F_11B64(float, float, int);
+extern void rotate_2d_to_scratch(float, float, int);
 
 void F_4A8F8(void)
 {
@@ -226,7 +226,7 @@ void F_4A8F8(void)
         if (g->sF28 != 0) {
             float a, b, c, u;
 
-            F_11B64(g->f61E8, g->f61F0, g->hC);
+            rotate_2d_to_scratch(g->f61E8, g->f61F0, g->hC);
             u = g->f58 > g->s1A2E ? g->s1A2E : g->f58;
             a = g->fF0C;
             b = g->fF10;

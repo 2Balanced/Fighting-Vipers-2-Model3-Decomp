@@ -18,12 +18,12 @@ typedef struct {
 
 register G *g asm("r14");
 
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_81F4(short), F_81B0(short);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void mtx_turn_y(short), mtx_turn_x(short);
 extern void F_67B18(int, int, int);
-extern void F_6B3C(int);
-extern void F_2610(float, float, float);
+extern void pmg_draw_model(int);
+extern void mtx_translate(float, float, float);
 
 void F_6B20C(void)
 {
@@ -50,17 +50,17 @@ void F_6B20C(void)
                 a -= (n - 0x30) * 0xC00;
         } else
             a = -0x4000;
-        F_1FC0();
-        F_2078(g->f6368);
-        F_81F4(0x4000);
-        F_81B0(0x4000);
+        mtx_push();
+        mtx_load(g->f6368);
+        mtx_turn_y(0x4000);
+        mtx_turn_x(0x4000);
         F_67B18(0, g->b8 << 3, -1);
-        F_6B3C(g->s60A0);
-        F_2610(0.0f, 0.17f, -0.22f);
-        F_81B0(b);
-        F_81F4(a);
+        pmg_draw_model(g->s60A0);
+        mtx_translate(0.0f, 0.17f, -0.22f);
+        mtx_turn_x(b);
+        mtx_turn_y(a);
         F_67B18(0, g->b8 << 3, -1);
-        F_6B3C(c);
-        F_201C();
+        pmg_draw_model(c);
+        mtx_pop();
     }
 }

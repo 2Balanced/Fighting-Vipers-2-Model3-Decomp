@@ -1,4 +1,5 @@
 /* FUNC 0x4E5F8 0xD0 */
+/* RODATA 0xA1DF8 */
 typedef struct {
     char pad0[0x5E];
     short s5E;                     /* 0x5E */
@@ -20,7 +21,10 @@ typedef struct {
 
 register G *g asm("r14");
 
-extern const signed char D_A1DF8[][3];
+const signed char D_A1DF8[][3] = {
+    {4, 12, 5},
+    {8, 8, 9},
+};
 
 short F_4E5F8(signed char idx)
 {

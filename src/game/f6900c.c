@@ -24,34 +24,34 @@ register Globals *g asm("r14");
 extern char D_4730A0[];
 extern char D_473048[];
 
-extern void F_1FC0(void);
-extern void F_213C(void);
-extern void F_2610(float, float, float);
-extern void F_2430(int);
-extern void F_23B0(int);
-extern void F_24B0(int);
-extern void F_20D4(void *);
-extern int F_224C0();
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_identity(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_rot_y_back(int);
+extern void mtx_rot_x_back(int);
+extern void mtx_rot_z_back(int);
+extern void mtx_store(void *);
+extern int ramobj_add();
+extern void mtx_pop(void);
 
 void F_6900C(Obj *p)
 {
-    F_1FC0();
-    F_213C();
-    F_2610(p->x, p->y, p->z);
+    mtx_push();
+    mtx_identity();
+    mtx_translate(p->x, p->y, p->z);
     if (g->mode >= 12 && g->mode <= 13) {
-        F_2430(p->b);
-        F_23B0(p->a);
-        F_24B0(p->c);
+        mtx_rot_y_back(p->b);
+        mtx_rot_x_back(p->a);
+        mtx_rot_z_back(p->c);
     } else {
-        F_24B0(p->c);
-        F_2430(p->b);
-        F_23B0(p->a);
+        mtx_rot_z_back(p->c);
+        mtx_rot_y_back(p->b);
+        mtx_rot_x_back(p->a);
     }
-    F_20D4(p);
+    mtx_store(p);
     if (g->mode == 4 && (p->flags & 0x800)) {
-        F_20D4(&D_4730A0[g->id * 0xA0]);
-        F_224C0(&D_473048[g->id * 0xA0]);
+        mtx_store(&D_4730A0[g->id * 0xA0]);
+        ramobj_add(&D_473048[g->id * 0xA0]);
     }
-    F_201C();
+    mtx_pop();
 }

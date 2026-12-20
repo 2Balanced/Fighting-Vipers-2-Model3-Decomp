@@ -28,12 +28,12 @@ extern Info *D_580DF8;
 extern Node *D_293494[];
 extern float D_2928F0, D_2928F4, D_2928F8, D_2928FC;
 extern unsigned short D_292904, D_292906, D_292908;
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_2610(float, float, float);
-extern void F_25E8(float, float, float);
-extern void F_8238(int), F_81F4(int), F_81B0(int);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_scale(float, float, float);
+extern void mtx_turn_z(int), mtx_turn_y(int), mtx_turn_x(int);
 extern void F_67B18();
-extern void F_6B3C();
+extern void pmg_draw_model();
 
 void F_73970(void)
 {
@@ -44,33 +44,33 @@ void F_73970(void)
     if (D_292916 != 0 && D_580DF0->h20 == 0xB)
         p = D_293494;
     while (*p != 0) {
-        F_1FC0();
-        F_213C();
+        mtx_push();
+        mtx_identity();
         if (D_580F00 & 1) {
-            F_2610((*p)->x + D_2928F4, (*p)->y + D_2928F8, (*p)->z + D_2928FC);
-            F_8238((*p)->h1A + D_292904);
-            F_81F4((*p)->h18 + D_292906);
-            F_81B0((*p)->h16 + D_292908);
+            mtx_translate((*p)->x + D_2928F4, (*p)->y + D_2928F8, (*p)->z + D_2928FC);
+            mtx_turn_z((*p)->h1A + D_292904);
+            mtx_turn_y((*p)->h18 + D_292906);
+            mtx_turn_x((*p)->h16 + D_292908);
             {
                 float s = (*p)->s * D_2928F0;
 
-                F_25E8(s, s, s);
+                mtx_scale(s, s, s);
             }
         } else {
-            F_2610((*p)->x, (*p)->y, (*p)->z);
-            F_8238((*p)->h1A);
-            F_81F4((*p)->h18);
-            F_81B0((*p)->h16);
+            mtx_translate((*p)->x, (*p)->y, (*p)->z);
+            mtx_turn_z((*p)->h1A);
+            mtx_turn_y((*p)->h18);
+            mtx_turn_x((*p)->h16);
             {
                 float s = (*p)->s;
 
-                F_25E8(s, s, s);
+                mtx_scale(s, s, s);
             }
         }
         if ((*p)->w10 == 1)
             F_67B18(0, D_580DF8->b8 * 8, -1);
-        F_6B3C((*p)->h14);
-        F_201C();
+        pmg_draw_model((*p)->h14);
+        mtx_pop();
         p++;
     }
 }

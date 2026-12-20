@@ -1,6 +1,6 @@
 /* FUNC 0x53190 0xDC */
 /* RODATA 0xA2508 */
-extern float F_2DB0(float);
+extern float sqrt_fast(float);
 
 void F_53190(int p, float *q, float *r, float a, float b, float c)
 {
@@ -13,7 +13,7 @@ void F_53190(int p, float *q, float *r, float a, float b, float c)
         t = -1.0f;
     *r = t;
     if (!p)
-        *q = -F_2DB0(1.0 - t * t);
+        *q = -sqrt_fast(1.0 - t * t);
     else
-        *q = F_2DB0(1.0 - t * t);
+        *q = sqrt_fast(1.0 - t * t);
 }

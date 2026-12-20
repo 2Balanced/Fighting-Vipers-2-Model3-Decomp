@@ -18,7 +18,7 @@ extern G *D_7511C;
 extern G *D_75120;
 extern signed char D_279668[];
 extern signed char D_279670[];
-extern void F_7510(int);
+extern void sound_play_game(int);
 extern signed char F_60184(signed char i);
 extern void F_67BE4(void);
 extern void F_44138(unsigned char);
@@ -32,7 +32,7 @@ void F_5FBA4(void)
     tbl[0] = D_7511C;
     tbl[1] = D_75120;
     o = cur;
-    F_7510(0xA02C0D);
+    sound_play_game(0xA02C0D);
     g = tbl[o->b8];
     p = g;
     p->bB8 = F_60184(D_279668[o->b8]);

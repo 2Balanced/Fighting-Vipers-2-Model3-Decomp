@@ -10,9 +10,9 @@ typedef struct {
     float x, y, z;
 } Vec;
 
-extern void F_8CE4(Vec *);
-extern void F_8BEC(Vec *, float, float, float);
-extern float F_2E64(float);
+extern void mtx_unpoint_to(Vec *);
+extern void mtx_point_to(Vec *, float, float, float);
+extern float rsqrt_fast(float);
 
 int F_589C4(Sphere *s, Vec *v)
 {
@@ -20,7 +20,7 @@ int F_589C4(Sphere *s, Vec *v)
     int hit;
     Vec unused;                    /* only its place in the frame is left */
 
-    F_8CE4(v);
+    mtx_unpoint_to(v);
     x = v->x;
     y = v->y;
     z = v->z;
@@ -31,12 +31,12 @@ int F_589C4(Sphere *s, Vec *v)
     r = s->r;
     hit = 0;
     if (d2 < r * r) {
-        k = r * F_2E64(d2);
+        k = r * rsqrt_fast(d2);
         hit = 1;
         x = s->x + dx * k;
         y = s->y + dy * k;
         z = s->z + dz * k;
     }
-    F_8BEC(v, x, y, z);
+    mtx_point_to(v, x, y, z);
     return hit;
 }

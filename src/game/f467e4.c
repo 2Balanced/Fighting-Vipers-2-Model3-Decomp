@@ -21,7 +21,7 @@ register G *g asm("r14");
 register G *g2 asm("r15");
 
 extern float D_5813F8;
-extern void F_1FC0(void), F_201C(void);
+extern void mtx_push(void), mtx_pop(void);
 extern void F_46A60(G *), F_46F84(G *, G *);
 
 void F_467E4(void)
@@ -31,7 +31,7 @@ void F_467E4(void)
     if (cur->w0 & 4)
         return;
     r = D_5813F8 + 0.2;
-    F_1FC0();
+    mtx_push();
     F_46A60(g);
     if (cur->wC0 == 0) {
         F_46F84(g, g2);
@@ -52,5 +52,5 @@ void F_467E4(void)
         if ((g2->w0 & 0x4000000) && x < r && z < r)
             cur->wC0 |= g2->wE8C;
     }
-    F_201C();
+    mtx_pop();
 }

@@ -69,8 +69,8 @@ register Player *g2 asm("r15");
 
 extern Obj *D_7515C;
 extern Vec2 D_58172C;
-extern void F_11B64(float, float, int);
-extern void F_21388(int);
+extern void rotate_2d_to_scratch(float, float, int);
+extern void play_char_sound_noted(int);
 extern int F_42E60(unsigned short);
 extern void F_43BD8(int, int), F_43C1C(int, int);
 extern void F_4BBF8(void);
@@ -134,7 +134,7 @@ void F_4B650(void)
                 dz = 0;
                 dx = 0;
             }
-            F_11B64(dx, dz, D_7515C->sC);
+            rotate_2d_to_scratch(dx, dz, D_7515C->sC);
             dx = D_58172C.x;
             dz = D_58172C.y;
             y = g->f20;
@@ -194,7 +194,7 @@ void F_4B650(void)
         } else {
             g->b6052 = 1;
             F_43C1C(g->w0, g->w6C);
-            F_21388(1);
+            play_char_sound_noted(1);
             g->bBA = 4;
         }
         break;

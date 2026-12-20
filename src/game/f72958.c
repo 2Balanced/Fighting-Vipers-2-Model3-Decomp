@@ -8,7 +8,7 @@ extern Obj *D_7511C, *D_75120, *D_75124;
 extern unsigned char D_58FD9F, D_58FDA3, D_58FDA6, D_58FDA7, D_58FDB0, D_58FDB4, D_58FDB5, D_581452, D_5818ED;
 extern int D_5819F8, D_580DA0;
 extern int D_483728[];
-extern void F_21A40(void), F_1AA90(void), F_1809C(void);
+extern void stop_stage_ambience(void), set_stage_fog(void), load_stage_record(void);
 extern void F_67B94(Obj *);
 extern void F_5E010(int);
 
@@ -17,17 +17,17 @@ void F_72958(void)
     D_483728[D_58FDB5] = D_5819F8 - D_580DA0;
     D_58FDB5++;
     D_58FDA7 = 0;
-    F_21A40();
+    stop_stage_ambience();
     if (D_58FDB5 > 9) {
         F_67B94(D_7511C);
         F_67B94(D_75120);
-        F_1AA90();
+        set_stage_fog();
         D_58FDB0 = 0;
         D_58FDA3 = 0;
         D_58FD9F = 4;
         D_58FDB4++;
         D_580DA0 = D_5819F8;
-        F_1809C();
+        load_stage_record();
         D_75124->wC0 = 0;
         F_5E010(0xA);
         if (D_581452 == 3) {

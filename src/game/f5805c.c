@@ -1,5 +1,6 @@
 /* FUNC 0x5805C 0x680 */
 /* RODATA 0xB0EC0 */
+/* DATA 0x276B00 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -59,20 +60,24 @@ register Obj *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_591D14;
-extern float D_276B00, D_276B04, D_276B08, D_276B0C;
 extern float D_5813E8;
 extern Wind *D_75130;
 extern float D_421C48[2][0x1000], D_429C48[2][0x1000];
-extern void F_224C0();
+extern void ramobj_add();
 extern void F_586DC(Player *, Chain *, Sel *);
 extern float F_44860(float, float);
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_8BEC(float *, float, float, float);
-extern void F_8DA4(Vec3 *, float, float, float);
-extern float F_2E64(float);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void mtx_point_to(float *, float, float, float);
+extern void mtx_vec_to(Vec3 *, float, float, float);
+extern float rsqrt_fast(float);
 extern float F_587C8(Vec3 *, float, float, float, float, float, float, float);
 extern int F_58884(Player *, float, float, float, Shape *, Vec3 *);
+
+float D_276B00 = 0;
+float D_276B04 = 0;
+float D_276B08 = 0;
+float D_276B0C = 0;
 
 void F_5805C(Player *p, Chain *s, Sel *c)
 {
@@ -87,7 +92,7 @@ void F_5805C(Player *p, Chain *s, Sel *c)
     int hit;
 
     if (cur->w0 < 0 && (D_591D14 & 0x4000000)) {
-        F_224C0(s);
+        ramobj_add(s);
         return;
     }
     if (s->s28 == 0)
@@ -106,9 +111,9 @@ void F_5805C(Player *p, Chain *s, Sel *c)
     damp += D_276B04;
     grav += D_276B08;
     lim += D_276B0C;
-    F_1FC0();
+    mtx_push();
     mt = p->m6338;
-    F_2078(mt[c->b2]);
+    mtx_load(mt[c->b2]);
     vel = D_421C48[no];
     force = D_429C48[no];
     n = s->s88;
@@ -117,7 +122,7 @@ void F_5805C(Player *p, Chain *s, Sel *c)
     d = s->p40;
     prev = d;
     for (i = 0; i < n; i++) {
-        F_8BEC(d, src[0], src[1], src[2]);
+        mtx_point_to(d, src[0], src[1], src[2]);
         src += 3;
         d += 3;
         vel += 3;
@@ -130,7 +135,7 @@ void F_5805C(Player *p, Chain *s, Sel *c)
             x = d[0] - prev[0];
             y = d[1] - prev[1];
             z = d[2] - prev[2];
-            t = (float)__builtin_fabs(y) * F_2E64(x * x + y * y + z * z);
+            t = (float)__builtin_fabs(y) * rsqrt_fast(x * x + y * y + z * z);
             rest = *len++;
             wx = D_75130->f44 * t;
             wy = D_75130->f48 * t;
@@ -141,7 +146,7 @@ void F_5805C(Player *p, Chain *s, Sel *c)
             x = d[0] + vel[0];
             y = d[1] + vel[1] - D_5813E8;
             z = d[2] + vel[2];
-            F_8DA4(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);
+            mtx_vec_to(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);
             x += v.x;
             y += v.y;
             z += v.z;
@@ -206,6 +211,6 @@ void F_5805C(Player *p, Chain *s, Sel *c)
             vel += 3;
         }
     }
-    F_224C0(s);
-    F_201C();
+    ramobj_add(s);
+    mtx_pop();
 }

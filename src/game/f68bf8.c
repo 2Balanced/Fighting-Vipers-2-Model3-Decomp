@@ -20,7 +20,7 @@ register Player *g asm("r14");
 extern float D_5813E8, D_5817F4, D_5813F8, D_581400;
 extern unsigned char D_581452;
 extern float F_44860(float, float);
-extern void F_7510(int);
+extern void sound_play_game(int);
 
 void F_68BF8(Part *p)
 {
@@ -60,7 +60,7 @@ void F_68BF8(Part *p)
                 vz *= 0.8;
             }
             if (n == 1)
-                F_7510(0xA02E03);
+                sound_play_game(0xA02E03);
         }
     }
     lim = D_5813F8 - p->f4C;

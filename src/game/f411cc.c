@@ -1,7 +1,14 @@
 /* FUNC 0x411CC 0x84 */
+/* RODATA 0xA13EC */
 extern unsigned char *D_B4368[];
 extern unsigned short D_FF980002;
-extern unsigned char D_A13EC[];
+
+/* How many bytes each command in the data of a motion takes (D_274750 has their routines). The
+   search ends at command 0 or 8. */
+const unsigned char D_A13EC[] = {
+    12, 4, 8, 24, 20, 8, 8, 4, 4, 16, 8, 12, 4, 4, 16, 4, 4, 8, 12, 16, 8, 4, 4, 8, 12, 8, 4,
+    0,
+};
 
 unsigned char *F_411CC(unsigned short a, unsigned char b)
 {

@@ -28,12 +28,12 @@ register Player *g2 asm("r15");
 
 extern unsigned int D_58FD4C, D_58FD50;
 extern float D_58172C[2];
-extern float F_2720(short);
-extern float F_2718(short);
-extern int F_11A3C(void);
+extern float sin_angle(short);
+extern float cos_angle(short);
+extern int store_three_floats(void);
 
-/* Script command: when nothing pauses play and 0x90 is set, calls F_11A3C as the partner (g and g2 swapped)
-   and aims the speeds at 0x1C/0x24 at the point F_11A3C left in D_58172C over the command's time at 4.
+/* Script command: when nothing pauses play and 0x90 is set, calls store_three_floats as the partner (g and g2 swapped)
+   and aims the speeds at 0x1C/0x24 at the point store_three_floats left in D_58172C over the command's time at 4.
    The two switches are stand-ins. The original tested the command's byte at 2 in both places: the byte is
    loaded into ang's register and never read, the angle's sine and cosine are computed for nothing, and the
    first test ends its block. What the cases held can't be read from the code any more: the first one's
@@ -47,8 +47,8 @@ void F_41F70(int a, int b, Cmd **pp)
 
     if (!(D_58FD4C & 0xC0000) && !(D_58FD50 & 0x18000)) {
         ang = g->sC;
-        s = F_2720(ang);
-        c = F_2718(ang);
+        s = sin_angle(ang);
+        c = cos_angle(ang);
         ang = p->b2;
         switch (ang) {
         case 0:
@@ -66,13 +66,13 @@ void F_41F70(int a, int b, Cmd **pp)
             g2 = t;
             switch (ang) {
             case 0:
-                ang = F_11A3C();
+                ang = store_three_floats();
                 break;
             case 1:
-                ang = F_11A3C();
+                ang = store_three_floats();
                 break;
             default:
-                ang = F_11A3C();
+                ang = store_three_floats();
                 break;
             }
             g2 = g;

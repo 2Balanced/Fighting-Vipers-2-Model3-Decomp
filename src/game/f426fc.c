@@ -13,7 +13,7 @@ register Player *g asm("r14");
 extern int D_ED480[][16], D_ED9C0[][16], D_120D60[];
 extern unsigned char D_120557;
 extern int D_58FD4C;
-extern void F_7510(int);
+extern void sound_play_game(int);
 
 void F_426FC(short a, short b, unsigned char **pp)
 {
@@ -26,7 +26,7 @@ void F_426FC(short a, short b, unsigned char **pp)
                 n = 0xBD5000;
                 if (g->b8 == 0)
                     n = 0xBC5000;
-                F_7510(n);
+                sound_play_game(n);
             } else {
                 if (D_120557 == 3)
                     n = D_ED9C0[p[3]][g->bB8];
@@ -35,7 +35,7 @@ void F_426FC(short a, short b, unsigned char **pp)
                 if (n != 0) {
                     if (g->b8 != 0)
                         n += D_120D60[g->bB8];
-                    F_7510(n);
+                    sound_play_game(n);
                 }
             }
         }

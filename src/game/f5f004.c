@@ -47,7 +47,7 @@ extern int D_279694[], D_2750B8;
 extern float D_279680[];
 extern unsigned short D_26FD68[];
 
-extern void F_4AF0(void), F_3F68C(int, int), F_1809C(void), F_3B5E4(void), F_70EA8(void), F_5B05C(void), F_60584(void), F_67BE4(void);
+extern void pmg_set_defaults(void), F_3F68C(int, int), load_stage_record(void), F_3B5E4(void), F_70EA8(void), F_5B05C(void), F_60584(void), F_67BE4(void);
 extern signed char F_60184(signed char);
 extern void F_44138(unsigned char);
 extern void F_3BC18();
@@ -61,10 +61,10 @@ void F_5F004(void)
 
     tbl[0] = D_7511C;
     tbl[1] = D_75120;
-    F_4AF0();
+    pmg_set_defaults();
     F_3F68C(0x14, 0xA);
     D_58FD9F = 0x1A;
-    F_1809C();
+    load_stage_record();
     F_3B5E4();
     F_70EA8();
     F_5B05C();

@@ -50,17 +50,17 @@ extern unsigned char D_580F00, D_58FDA3, D_58FDA8, D_58FDAC, D_58FDAD, D_58FDAE,
 extern int D_58FD4C, D_58FD50, D_591D14;
 extern int D_AB414[];
 extern Vec2 D_58172C;
-extern void F_1FC0(void), F_201C(void), F_213C(void), F_6B988(void), F_6B9F0(void), F_54BBC(void), F_54B70(void), F_53AD0(void);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void), F_6B988(void), F_6B9F0(void), F_54BBC(void), F_54B70(void), F_53AD0(void);
 extern int F_5484C(int, int);
 extern void F_554C8(Obj *, int, unsigned char *);
 extern void F_52B08(int, int);
 extern void F_50DBC(int, int, float);
 extern void F_55408(int), F_54544(int), F_51EC0(int, int);
-extern void F_20240(void *, void *, int);
-extern void F_11B64(float, float, int);
-extern void F_2610(float, float, float);
-extern void F_81F4(short);
-extern void F_21C0(void *), F_20D4(void *);
+extern void copy_word_block(void *, void *, int);
+extern void rotate_2d_to_scratch(float, float, int);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_y(short);
+extern void mtx_mul(void *), mtx_store(void *);
 
 void F_53484(void)
 {
@@ -69,7 +69,7 @@ void F_53484(void)
     float dt, t, x, y, z;
     Mat *a, *c;
 
-    F_1FC0();
+    mtx_push();
     t = g->f58;
     dt = g->s5E == 1 ? 0.0f : -0.5f;
     if (!(f & 0x60)) {
@@ -134,34 +134,34 @@ void F_53484(void)
             F_54544(g->w2378);
         F_51EC0(g->w2378, g->w2374);
     } else
-        F_20240(g->m6878, g->m6338, 0x150);
-    F_213C();
+        copy_word_block(g->m6878, g->m6338, 0x150);
+    mtx_identity();
     x = g->f10;
     y = g->f14;
     z = g->f18;
     if (f & 0x20000000) {
         float h = g->m6338[0][10];
 
-        F_11B64(g->m6338[0][9], g->m6338[0][11], g->hC);
+        rotate_2d_to_scratch(g->m6338[0][9], g->m6338[0][11], g->hC);
         x -= D_58172C.x;
         y -= h;
         z -= D_58172C.y;
     }
-    F_2610(x, y, z);
-    F_81F4(-g->hC);
+    mtx_translate(x, y, z);
+    mtx_turn_y(-g->hC);
     for (i = 0, a = g->m6338, c = g->m6878; i < 28; i++, a++, c++) {
-        F_1FC0();
-        F_21C0(*a);
-        F_20D4(*a);
+        mtx_push();
+        mtx_mul(*a);
+        mtx_store(*a);
         if (!(f & 0x60)) {
-            F_201C();
-            F_1FC0();
-            F_21C0(*c);
+            mtx_pop();
+            mtx_push();
+            mtx_mul(*c);
         }
-        F_20D4(*c);
-        F_201C();
+        mtx_store(*c);
+        mtx_pop();
     }
-    F_201C();
+    mtx_pop();
     g->f94 = g->m6338[0][9];
     g->f98 = g->m6338[0][10];
     g->f9C = g->m6338[0][11];

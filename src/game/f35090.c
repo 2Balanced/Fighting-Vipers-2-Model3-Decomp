@@ -1,19 +1,22 @@
 /* FUNC 0x35090 0x53C */
-/* RODATA 0xA09EC */
+/* RODATA 0xA09C4 */
+/* DATA 0x274278 */
 register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
-extern char D_274278[];
 extern int D_580BEC;
 extern int D_300000[], D_300144[], D_300288[];
-extern int F_1F90(char *, char *);
+extern int next_test_value(char *, char *);
 extern int F_33D68(unsigned char, int, int *);
 extern void F_335A0();
 extern int F_33BB8();
-extern void F_1DF8(char *, unsigned int);
-extern void F_1EB0(char *, char *);
-extern void F_1E34(char *, char *);
-extern void F_1CB4(int, char *, char **);
+extern void old_number_text(char *, unsigned int);
+extern void str_append(char *, char *);
+extern void str_copy(char *, char *);
+extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
+
+/* The menu of the test, ended by 0. */
+char *D_274278[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
 int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
             int *m, char *pos, int mode)
@@ -35,19 +38,19 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
     r = 0;
     msg[1] = 0;
     strcpy(title, "Memory Test:");
-    F_1EB0(title, pos);
+    str_append(title, pos);
     k = 0;
     bit = lim;
     F_335A0(save, in, D_300000, D_580BEC + 0x20, 0, 0, 8, 5, m);
     for (;;) {
         F_33D68(0x77, save[0], m);
         if (mode == 0)
-            k = F_1F90(title, D_274278);
+            k = next_test_value(title, D_274278);
         F_33D68(0x77, size, m);
         if (k == 0) {
             name = "Quick Test";
             strcpy(line, "Walk 1's:");
-            F_1EB0(line, pos);
+            str_append(line, pos);
             for (a = 1; a < lim; a <<= 1) {
                 in[0] = a | bit;
                 F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
@@ -65,7 +68,7 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
             }
             if (r == 0) {
                 strcpy(line, "Walk 0's:");
-                F_1EB0(line, pos);
+                str_append(line, pos);
                 for (a = 1; a < lim; a <<= 1) {
                     in[0] = ~a | bit;
                     F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
@@ -91,13 +94,13 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
         }
         F_33D68(0x77, save[0], m);
         if (r == 1) {
-            F_1DF8(num, a);
+            old_number_text(num, a);
             strcpy(msg[0], "Adrs  : ");
-            F_1EB0(msg[0], num);
+            str_append(msg[0], num);
         } else {
-            F_1E34(line, pos);
-            F_1E34(msg[0], 0);
+            str_copy(line, pos);
+            str_copy(msg[0], 0);
         }
-        F_1CB4(r, pos, msg);
+        show_error(r, pos, msg);
     }
 }

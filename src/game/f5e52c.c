@@ -1,6 +1,10 @@
 /* FUNC 0x5E52C 0x70 */
-extern unsigned char D_279650, D_279651, D_279652;
+/* DATA 0x279650 */
+extern unsigned char D_279652;
 extern int D_274634, D_58FD54;
+
+unsigned char D_279650 = 0;
+unsigned char D_279651 = 0;
 
 void F_5E52C(void)
 {

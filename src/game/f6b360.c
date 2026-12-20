@@ -1,4 +1,5 @@
 /* FUNC 0x6B360 0xDC */
+/* RODATA 0xB2520 */
 typedef struct {
     unsigned short a;                 /* 0x0 */
     unsigned short b;                 /* 0x2 */
@@ -23,12 +24,23 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern Entry D_B2520[];
-extern void F_1FC0(void);
-extern void F_2078(float *);
+extern void mtx_push(void);
+extern void mtx_load(float *);
 extern void F_67B18(int, int, int);
-extern void F_6B3C(unsigned short);
-extern void F_201C(void);
+extern void pmg_draw_model(unsigned short);
+extern void mtx_pop(void);
+
+/* Seven pairs of models, with the upper armour and without it, and the frame of motion 0x942 from
+   which on each is shown. The first one that fits is taken. Nothing calls the function. */
+const Entry D_B2520[] = {
+    {4842, 4843, 56},
+    {4840, 4841, 48},
+    {4846, 4847, 40},
+    {4844, 4845, 16},
+    {4846, 4847, 14},
+    {4840, 4841, 10},
+    {4842, 4843},
+};
 
 void F_6B360(void)
 {
@@ -44,10 +56,10 @@ void F_6B360(void)
             }
         }
         g->w60A0 = (g->wF44 & 4) ? D_B2520[idx].b : D_B2520[idx].a;
-        F_1FC0();
-        F_2078(g->m);
+        mtx_push();
+        mtx_load(g->m);
         F_67B18(0, g->b8 << 3, -1);
-        F_6B3C(g->w60A0);
-        F_201C();
+        pmg_draw_model(g->w60A0);
+        mtx_pop();
     }
 }

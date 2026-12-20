@@ -33,13 +33,13 @@ typedef struct {
 register G *g asm("r14");
 extern unsigned char D_581452;
 extern Ent D_4730A0[], D_473048[];
-extern void F_1FC0(void), F_201C(void), F_213C(void);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern float F_44860(float, float);
-extern void F_8160(float);
-extern void F_21C0(void *);
+extern void mtx_move_y(float);
+extern void mtx_mul(void *);
 extern void F_67B18(int, int, int);
-extern void F_6784();
-extern void F_6B3C(int);
+extern void pmg_draw_node_matrix();
+extern void pmg_draw_model(int);
 
 void F_69178(signed char n)
 {
@@ -57,7 +57,7 @@ void F_69178(signed char n)
         p += 14;
     } else
         return;
-    F_1FC0();
+    mtx_push();
     while ((unsigned int)cnt-- > 0) {
         if (!(p->flags & 1)) {
             p++;
@@ -69,24 +69,24 @@ void F_69178(signed char n)
                 continue;
             }
         }
-        F_213C();
+        mtx_identity();
         if (n == 0) {
             id = p->s5A;
         } else {
-            F_8160(F_44860(p->f30, p->f38));
-            F_21C0(g->m6DB8);
+            mtx_move_y(F_44860(p->f30, p->f38));
+            mtx_mul(g->m6DB8);
             id = p->s5E;
         }
         if (g->bB8 == 4 && ((p->flags >> 11) & 1) && n == 0) {
-            F_21C0(&D_4730A0[g->b8]);
+            mtx_mul(&D_4730A0[g->b8]);
             F_67B18(0, g->b8 * 8, 0);
-            F_6784(&D_473048[g->b8]);
+            pmg_draw_node_matrix(&D_473048[g->b8]);
         } else {
-            F_21C0(p);
+            mtx_mul(p);
             F_67B18(0, g->b8 * 8, 0);
-            F_6B3C(id);
+            pmg_draw_model(id);
         }
         p++;
     }
-    F_201C();
+    mtx_pop();
 }

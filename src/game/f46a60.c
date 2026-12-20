@@ -1,5 +1,6 @@
 /* FUNC 0x46A60 0x508 */
 /* RODATA 0xA16C0 */
+/* DATA 0x274930 */
 typedef struct {
     float x, y, z;                 /* 0x0 */
 } Vec;
@@ -25,9 +26,13 @@ typedef struct {
     unsigned int wE8C, wE90, wE94, wE98, wE9C;    /* 0xE8C */
 } Player;
 
-extern float D_274930, D_274934, D_274938, D_274960, D_5813F8;
+extern float D_274960, D_5813F8;
 extern void F_46F68(Vec *);
 extern float F_47350(float, float, float), F_47384(float, float);
+
+float D_274930 = 0.005;
+float D_274934 = 0.15;
+float D_274938 = 0.7;
 
 void F_46A60(Player *p)
 {

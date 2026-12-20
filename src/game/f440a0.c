@@ -1,4 +1,5 @@
 /* FUNC 0x440A0 0x98 */
+/* DATA 0x2748C8 */
 typedef struct {
     int f0;                         /* 0x0 */
     void (*fn)();                   /* 0x4 */
@@ -25,9 +26,13 @@ typedef struct {
     unsigned char f_6050;           /* 0x6050 */
 } Big;
 
-extern Big **D_2748C8[];
 extern unsigned char *D_7F9CC[];
 extern void F_3F874();
+
+extern Big *D_7511C[];
+extern Big *D_75120[];
+
+Big **D_2748C8[] = {D_7511C, D_75120};
 
 void F_440A0(signed char type, float x, float y, float z, short f_c)
 {

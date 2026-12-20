@@ -1,7 +1,10 @@
 /* FUNC 0x5ACD4 0x114 */
-extern int D_27964C, D_581438, D_58FD50;
+/* DATA 0x27964C */
+extern int D_581438, D_58FD50;
 extern unsigned char D_27963B, D_58145B;
 extern unsigned char F_5D918(unsigned short, unsigned short);
+
+int D_27964C = 0;
 
 void F_5ACD4(void)
 {

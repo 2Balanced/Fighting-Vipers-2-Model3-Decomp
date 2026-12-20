@@ -1,0 +1,277 @@
+/* FUNC 0xD12C 0x5B4 */
+/* DATA 0x110BC4 */
+# The picture after a super K.O.
+#
+# After a super K.O. the fight goes on in another place: one of the six picture stages FINISH00 to
+# FINISH05. These are the last states of the fight for it, in their order: wait for the replay to
+# end, choose the picture and set it up, wait out the last move, change to the picture's stage,
+# show it, and go back to the arena. Model 0x12D9, drawn right in front of the camera, covers the
+# screen while the stages change. Two of the states do nothing. The names sko_... are the original
+# ones, from the list of states for debugging.
+
+    .include "asm.inc"
+    .include "model3.inc"
+    .include "sound.inc"
+
+    .text
+
+# Chooses the picture that follows the super K.O., D_5818EC: by the number of the match (table
+# D_8CEB8) in the survival mode, by the count of wins in a row (D_8CEA8) when two people play,
+# otherwise by the stage (D_8CE98).
+func    sko_pick_picture
+    getb    r3, D_58145F
+    cmpwi   r3, 0
+    beq     .L_D158
+    getb    r3, D_58145C
+    andi.   r3, r3, 0xF
+    addr    r4, D_8CEB8
+    lbzx    r5, r3, r4
+    b       .L_D198
+.L_D158:
+    getb    r3, D_58145A
+    cmpwi   r3, 3
+    bne     .L_D184
+    getw    r3, D_581438
+    andi.   r3, r3, 0xF
+    addr    r4, D_8CEA8
+    lbzx    r5, r3, r4
+    b       .L_D198
+.L_D184:
+    getb    r3, D_58FD9F
+    addr    r4, D_8CE98
+    lbzx    r5, r3, r4
+.L_D198:
+    putb    r5, D_5818EC
+    blr
+
+# State "wait for the replay": nothing to do.
+func    sko_replay_wait
+    blr
+
+# Chooses the picture that follows the super K.O. and prepares for it: ends the sound in the
+# background, notes the present stage for the way back, chooses the camera's track for the
+# picture, slows the motions down to a quarter and starts two sounds, one of them an explosion.
+# The next state waits 20 frames.
+func    sko_set_image_stage
+    enter
+    li      r3, 0
+    putb    r3, D_58FDA8
+    bl      F_556A8
+    bl      stop_stage_ambience
+    bl      sko_pick_picture
+    getb    r3, D_5818EC
+    putb    r3, D_58FDA4
+    getf    f1, D_110BC4                    # 0.25
+    putf    f1, D_5817F4
+    getb    r3, D_58FD9F
+    putb    r3, D_58FDA5
+    getb    r3, D_58FDA4
+    addi    r3, r3, -13
+    cmpwi   r3, 6
+    ble     .L_D214
+    li      r3, 7
+.L_D214:
+    putb    r3, D_581887
+    li      r4, 20
+    puth    r4, D_5818D0
+    addb    D_58FDA3, 1
+    li      r3, 1
+    putb    r3, D_5818F1
+    li32    r3, 0xA0037F
+    bl      sound_play_game
+    li32    r3, sd_explosion00_16
+    bl      sound_play_game
+    return
+
+# Waits out the 20 frames of the last move. Then, behind the cover, makes the picture the current
+# stage and has its tile sets loaded.
+func    sko_waza_wait
+    enter
+    geth    r3, D_5818D0
+    addi    r3, r3, -1
+    puth    r3, D_5818D0
+    cmpwi   r3, 0
+    bgt     .L_D2D8
+    bl      sko_draw_cover
+    getb    r3, D_58FDA4
+    putb    r3, D_58FD9F
+    bl      load_stage_record
+    bl      F_3D2C4
+    bl      sko_draw_cover
+    li      r3, 1
+    putb    r3, D_58FDA7
+    addb    D_58FDA3, 1
+.L_D2D8:
+    return
+
+# Holds the cover in front until everything is loaded. Then sets the picture's fog, starts its
+# sound and the camera mode SUPER_KO_INIT, and gives the picture 240 frames. The control object
+# takes up its work again, except in the ending.
+func    sko_trans_wait
+    enter
+    bl      sko_draw_cover
+    li      r3, 9
+    putb    r3, D_58FDA7
+    getw    r3, D_2750B8
+    cmpwi   r3, 0
+    bne     .L_D418
+    getw    r6, D_58FD90
+    lbz     r3, 0x69(r6)
+    lbz     r4, 0x6A(r6)
+    lbz     r5, 0x6B(r6)
+    lfs     f1, 0x50(r6)
+    lfs     f2, 0x54(r6)
+    lfs     f3, 0x58(r6)
+    flag_on D_5810C0, 24
+    putw    r3, D_581140
+    putw    r4, D_581144
+    putw    r5, D_581148
+    putf    f1, D_58114C
+    putf    f2, D_581150
+    putf    f3, D_581154
+    pmg_node
+    li      r3, 240
+    putw    r3, D_58FD80
+    li      r3, 0
+    putb    r3, D_58FDA7
+    bl      play_stage_ambience
+    addb    D_58FDA3, 1
+    getw    r3, D_7515C
+    li      r0, 26
+    stb     r0, 0xE2(r3)                    # SUPER_KO_INIT
+    getb    r3, D_58FD98
+    cmpwi   r3, 13                          # ENDING_DSP
+    beq     .L_D418
+    obj_start D_75118, lbl_15A74
+.L_D418:
+    return
+
+# Shows the picture for 240 frames, with the messages of the super K.O. by the time left. At the
+# end the cover comes in front and the camera goes back to mode GAME.
+func    sko_image_disp
+    enter
+    getw    r3, D_58FD80
+    addi    r3, r3, -1
+    putw    r3, D_58FD80
+    bl      F_5C760
+    getw    r3, D_58FD80
+    cmpwi   r3, 0
+    bne     .L_D4A8
+    enter
+    bl      sko_draw_cover
+    leave
+    li      r3, 2
+    putb    r3, D_58FDA7
+    addb    D_58FDA3, 1
+    getw    r3, D_7515C
+    li      r0, 6
+    stb     r0, 0xE2(r3)                    # GAME
+.L_D4A8:
+    return
+
+# Behind the cover, goes back to the stage of the fight and has its tile sets loaded. Ends the
+# picture's sound, stops the recording of the fight and clears the fighters' flags except
+# super_ko_ok and hadaka. Except in the ending it also copies 13 words of the recording's record
+# for the replay.
+func    sko_reset_stage
+    enter
+    bl      sko_draw_cover
+    li      r5, 0x802
+    getw    r4, D_7511C
+    lwz     r3, 0(r4)
+    and     r3, r3, r5                      # super_ko_ok, hadaka
+    stw     r3, 0(r4)
+    getw    r4, D_75120
+    lwz     r3, 0(r4)
+    and     r3, r3, r5                      # super_ko_ok, hadaka
+    stw     r3, 0(r4)
+    bl      stop_stage_ambience
+    obj_off D_75158
+    getb    r3, D_58FD98
+    cmpwi   r3, 13                          # ENDING_DSP
+    beq     .L_D548
+    getw    r3, D_75128
+    getw    r4, D_75158
+    li      r0, 68
+    li      r5, 52
+    add     r3, r3, r0
+    add     r4, r4, r0
+    srwi    r5, r5, 2
+    bl      copy_word_block
+    bl      F_72B7C
+.L_D548:
+    getb    r3, D_58FDA5
+    putb    r3, D_58FD9F
+    bl      load_stage_record
+    bl      sko_draw_cover
+    bl      F_3D390
+    bl      F_3D274
+    li      r3, 4
+    putb    r3, D_5818ED
+    addb    D_58FDA3, 1
+    return
+
+# Holds the cover in front until everything is loaded. Then puts the motions back to full speed,
+# clears the texts and makes both fighters active again.
+func    sko_trans_wait2
+    enter
+    bl      sko_draw_cover
+    getw    r3, D_2750B8
+    cmpwi   r3, 0
+    bne     .L_D624
+    lfs     f1, FLT_1(0)
+    putf    f1, D_5817F4
+    li      r3, 0
+    putw    r3, D_58FD54
+    putb    r3, D_58FDA6
+    putb    r3, D_58FDA7
+    bl      F_3B5E4
+    bl      sko_draw_cover
+    addb    D_58FDA3, 1
+    getw    r4, D_7511C
+    lwz     r3, 0(r4)
+    ori     r3, r3, 0x1                     # event
+    stw     r3, 0(r4)
+    getw    r4, D_75120
+    lwz     r3, 0(r4)
+    ori     r3, r3, 0x1                     # event
+    stw     r3, 0(r4)
+.L_D624:
+    return
+
+# Last state: nothing to do.
+func    sko_image_stage_end
+    blr
+
+# Draws model 0x12D9 0.1 in front of the camera, in a node of its own with priority 3: it covers
+# the screen while the stage changes.
+func    sko_draw_cover
+    enter
+    bl      save_regs
+    bl      mtx_push
+    li      r3, 3
+    flag_on D_5810C0, 29
+    putw    r3, D_5810C4
+    pmg_node
+    addr    r3, D_581160
+    bl      mtx_load
+    bl      mtx_invert
+    lfs     f1, FLT_0(0)
+    getf    f3, D_110BC8                    # -0.1
+    fmr     f2, f1
+    bl      mtx_translate
+    li      r3, 0x12D9
+    bl      pmg_draw_model
+    bl      mtx_pop
+    bl      restore_regs
+    return
+
+# ---- constants and tables --------------------------------------------------------------
+
+    .data
+
+entry   D_110BC4
+    .float  0.25
+
+entry   D_110BC8
+    .float  -0.1

@@ -28,8 +28,8 @@ typedef struct {
 register G *g asm("r14");
 register G *g2 asm("r15");
 
-extern int *D_B4364[];
-extern unsigned short F_14830(int);
+extern int *D_B4368[];
+extern unsigned short attack_hit_table_lookup(int);
 extern Ent *F_411CC(unsigned short, unsigned char);
 extern int F_42E38(unsigned short);
 
@@ -58,10 +58,10 @@ int F_43D18(void)
         t = g;
         g = g2;
         g2 = t;
-        id = F_14830(0);
+        id = attack_hit_table_lookup(0);
         g2 = g;
         g = t;
-        if (id != 0 && (*D_B4364[id] & 0x40000)) {
+        if (id != 0 && (*D_B4368[id - 1] & 0x40000)) {
             e = F_411CC(id, 2);
             if (e != 0) {
                 short k = g2->s1B0A - g2->s1B08;

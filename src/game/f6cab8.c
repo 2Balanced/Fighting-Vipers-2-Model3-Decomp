@@ -1,9 +1,9 @@
 /* FUNC 0x6CAB8 0xF4 */
 /* RODATA 0xB2730 */
-extern void F_1FC0(void);
-extern void F_2610(float, float, float);
-extern void F_6B3C(int);
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_translate(float, float, float);
+extern void pmg_draw_model(int);
+extern void mtx_pop(void);
 
 /* Draws object 0x12D4 at 7 x 7 points from (-s/2, -s/2), s / n apart. */
 void F_6CAB8(int n, float s)
@@ -16,10 +16,10 @@ void F_6CAB8(int n, float s)
     for (i = 0; i <= 6; i++) {
         x = -s / 2;
         for (j = 0; j <= 6; j++) {
-            F_1FC0();
-            F_2610(x, 0.0f, z);
-            F_6B3C(0x12D4);
-            F_201C();
+            mtx_push();
+            mtx_translate(x, 0.0f, z);
+            pmg_draw_model(0x12D4);
+            mtx_pop();
             x += d;
         }
         z += d;

@@ -13,7 +13,7 @@ extern unsigned char D_30EDCC[];
 extern int D_580EB4;
 extern unsigned char D_581464;
 extern void F_3B498(void);
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 
 int F_6D604(void)
 {
@@ -33,11 +33,11 @@ int F_6D604(void)
     } else if (D_580EB4 & 0x80010104)
         r = D_B2960[D_581464].next;
     F_3B498();
-    F_20408(D_292500, D_30EDCC, 0x14, D_B2960[D_581464].y, 0, 0);
-    F_20408("TEST MENU", D_30EDCC, 0x19, 3, 0, 0);
-    F_20408("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
-    F_20408("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
+    draw_text(D_292500, D_30EDCC, 0x14, D_B2960[D_581464].y, 0, 0);
+    draw_text("TEST MENU", D_30EDCC, 0x19, 3, 0, 0);
+    draw_text("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
+    draw_text("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 14; i++)
-        F_20408(D_B2960[i].s, D_30EDCC, D_B2960[i].x, D_B2960[i].y, 0, 0);
+        draw_text(D_B2960[i].s, D_30EDCC, D_B2960[i].x, D_B2960[i].y, 0, 0);
     return r;
 }

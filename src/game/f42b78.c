@@ -1,5 +1,6 @@
 /* FUNC 0x42B78 0x2C0 */
 /* RODATA 0xA1548 */
+/* DATA 0x27489C */
 typedef struct {
     short h0, h2, h4;
 } Turn;                            /* 0x6 */
@@ -36,10 +37,11 @@ register G *g2 asm("r15");
 extern const Turn D_A1408[];
 extern const signed char D_A14C4[16];
 extern const short D_A14D4[4];
-extern short D_27489C;
 extern float D_5817F4;
 extern float D_58172C[2];
-extern void F_11B64(int, float, float);
+extern void rotate_2d_to_scratch(int, float, float);
+
+short D_27489C = 364;
 
 void F_42B78(signed char n)
 {
@@ -88,7 +90,7 @@ void F_42B78(signed char n)
         if (!(g->w0 & 0x20000000) || !(g->b1A72 & 1)) {
             x = g->f94;
             z = g->f9C;
-            F_11B64(d, g->f10 - x, g->f18 - z);
+            rotate_2d_to_scratch(d, g->f10 - x, g->f18 - z);
             x += D_58172C[0];
             z += D_58172C[1];
             g->f10 = x;

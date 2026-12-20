@@ -6,10 +6,10 @@ extern const int D_B1C20[], D_B1C5C[], D_B1C84[];
 extern unsigned char D_58FD9F, D_2797A8;
 extern int D_581738;
 extern float D_580D58;
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_827C(float), F_82CC(float), F_81F4(short);
-extern void F_2610(float, float, float);
-extern void F_6B3C(int);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_scale_x(float), mtx_scale_z(float), mtx_turn_y(short);
+extern void mtx_translate(float, float, float);
+extern void pmg_draw_model(int);
 
 void F_64ED8(void)
 {
@@ -18,38 +18,38 @@ void F_64ED8(void)
 
     if (D_B1ADA[D_58FD9F][0] < 0)
         return;
-    F_1FC0();
-    F_827C(D_580D58);
-    F_82CC(D_580D58);
+    mtx_push();
+    mtx_scale_x(D_580D58);
+    mtx_scale_z(D_580D58);
     if (D_2797A8 == 0) {
         for (i = 0; i < 4; i++) {
             if ((D_581738 & D_B1C20[i]) && !(D_581738 & D_B1C5C[i]))
-                F_6B3C(D_B1ADA[D_58FD9F][i]);
-            F_81F4(0x4000);
+                pmg_draw_model(D_B1ADA[D_58FD9F][i]);
+            mtx_turn_y(0x4000);
         }
     } else if (D_B1CA8[D_58FD9F] == 0) {
         for (i = 0; i < 4; i++) {
             if (!(D_581738 & D_B1C5C[i]))
-                F_6B3C(D_B1ADA[D_58FD9F][i]);
-            F_81F4(0x4000);
+                pmg_draw_model(D_B1ADA[D_58FD9F][i]);
+            mtx_turn_y(0x4000);
         }
     } else {
         for (i = 0; i < 4; i++) {
             if (!(D_581738 & D_B1C5C[i])) {
                 if (D_581738 & D_B1C84[i]) {
-                    F_2610(0, 0, -6.0f);
-                    F_81F4(0x8000);
-                    F_2610(0, 0, 6.0f);
-                    F_6B3C(D_B1ADA[D_58FD9F][i]);
+                    mtx_translate(0, 0, -6.0f);
+                    mtx_turn_y(0x8000);
+                    mtx_translate(0, 0, 6.0f);
+                    pmg_draw_model(D_B1ADA[D_58FD9F][i]);
                 } else {
-                    F_6B3C(D_B1ADA[D_58FD9F][i]);
+                    pmg_draw_model(D_B1ADA[D_58FD9F][i]);
                 }
             }
-            F_213C();
-            F_827C(D_580D58);
-            F_82CC(D_580D58);
-            F_81F4(ang[i]);
+            mtx_identity();
+            mtx_scale_x(D_580D58);
+            mtx_scale_z(D_580D58);
+            mtx_turn_y(ang[i]);
         }
     }
-    F_201C();
+    mtx_pop();
 }

@@ -1,9 +1,9 @@
 /* FUNC 0x333F4 0x24 */
-extern void F_8FB0(void);
-extern void F_8FE0(void);
+extern void dma_copy(void);
+extern void dma_wait(void);
 
 void F_333F4(void)
 {
-    F_8FB0();
-    F_8FE0();
+    dma_copy();
+    dma_wait();
 }

@@ -21,10 +21,10 @@ extern unsigned char D_580DCC;
 extern short D_580DD2;
 extern Obj *D_274DB4[8];
 extern void F_53CC8(Obj *p);
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(void *);
-extern void F_25E8(float, float, float);
-extern void F_6B3C();
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(void *);
+extern void mtx_scale(float, float, float);
+extern void pmg_draw_model();
 
 void F_73C80(void)
 {
@@ -44,18 +44,18 @@ void F_73C80(void)
             continue;
         p->frame = D_580DD2;
         F_53CC8(p);
-        F_1FC0();
+        mtx_push();
         m = p->model;
         s = p->scale;
-        F_2078(p->m[0]);
-        F_25E8(s, s, s);
-        F_6B3C(m[0]);
-        F_2078(p->m[1]);
-        F_25E8(s, s, s);
-        F_6B3C(m[1]);
-        F_2078(p->m[2]);
-        F_25E8(s, s, s);
-        F_6B3C(m[2]);
+        mtx_load(p->m[0]);
+        mtx_scale(s, s, s);
+        pmg_draw_model(m[0]);
+        mtx_load(p->m[1]);
+        mtx_scale(s, s, s);
+        pmg_draw_model(m[1]);
+        mtx_load(p->m[2]);
+        mtx_scale(s, s, s);
+        pmg_draw_model(m[2]);
         if (m[3] > 0) {
             int show = 1;
 
@@ -66,11 +66,11 @@ void F_73C80(void)
                 || (sc->h20 == 7 && ((D_580DD2 >= 0x3A && D_580DD2 <= 0x4A) || (D_580DD2 >= 0x83 && D_580DD2 <= 0xCC))))
                 show = 0;
             if (show) {
-                F_2078(p->m[3]);
-                F_25E8(s, s, s);
-                F_6B3C(m[3]);
+                mtx_load(p->m[3]);
+                mtx_scale(s, s, s);
+                pmg_draw_model(m[3]);
             }
         }
-        F_201C();
+        mtx_pop();
     }
 }

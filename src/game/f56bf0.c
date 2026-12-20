@@ -1,18 +1,18 @@
 /* FUNC 0x56BF0 0xDC */
 extern int D_115754;
-extern void F_5648(void);
-extern void F_1FC0(void);
-extern void F_213C(void);
+extern void pmg_push_state(void);
+extern void mtx_push(void);
+extern void mtx_identity(void);
 extern void F_67874(void);
 extern void F_678AC(int);
-extern void F_6264(void);
-extern void F_2610(float, float, float);
-extern void F_24B0(int);
-extern void F_2430(int);
-extern void F_23B0(int);
-extern void F_6B3C();
-extern void F_201C(void);
-extern void F_56BC(void);
+extern void pmg_open_node(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_rot_z_back(int);
+extern void mtx_rot_y_back(int);
+extern void mtx_rot_x_back(int);
+extern void pmg_draw_model();
+extern void mtx_pop(void);
+extern void pmg_pop_state(void);
 extern void F_56CCC(void *);
 
 typedef struct { int a; int b; } Slot;
@@ -33,17 +33,17 @@ void F_56BF0(void)
         s.b = -1;
         F_56CCC(&s);
     }
-    F_5648();
-    F_1FC0();
-    F_213C();
+    pmg_push_state();
+    mtx_push();
+    mtx_identity();
     F_67874();
     F_678AC(3);
-    F_6264();
-    F_2610(D_581468, D_58146C, D_581470);
-    F_24B0(D_580ECA << 8);
-    F_2430(D_580EC6 << 8);
-    F_23B0(D_580EC2 << 8);
-    F_6B3C(D_115754);
-    F_201C();
-    F_56BC();
+    pmg_open_node();
+    mtx_translate(D_581468, D_58146C, D_581470);
+    mtx_rot_z_back(D_580ECA << 8);
+    mtx_rot_y_back(D_580EC6 << 8);
+    mtx_rot_x_back(D_580EC2 << 8);
+    pmg_draw_model(D_115754);
+    mtx_pop();
+    pmg_pop_state();
 }

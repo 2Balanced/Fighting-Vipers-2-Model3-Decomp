@@ -5,7 +5,7 @@ typedef struct {
 } G;
 
 extern G D_11F024;
-extern void F_6B3C(int);
+extern void pmg_draw_model(int);
 
 void F_6C818(short *list, int (*m)[7])
 {
@@ -18,7 +18,7 @@ void F_6C818(short *list, int (*m)[7])
         for (j = 0; j <= 5; j++) {
             if ((D_11F024.flags & 0x800) || !(m[i][j] & m[i + 1][j] & m[i][j + 1] & m[i + 1][j + 1])) {
                 if (*lp != -1)
-                    F_6B3C(*lp);
+                    pmg_draw_model(*lp);
             }
             k++;
             lp = &list[k];

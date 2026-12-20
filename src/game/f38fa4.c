@@ -10,19 +10,19 @@ extern unsigned int D_58FD4C;
 extern unsigned char D_58FD99;
 
 extern void F_3B440(void);
-extern void F_20C10(void);
-extern void F_20A5C(void);
-extern void F_21300(void);
+extern void read_inputs(void);
+extern void update_debug_switches(void);
+extern void check_test_button(void);
 extern void F_71D3C(void);
-extern void F_A614(void);
-extern void F_ABC4(void);
-extern void F_A690(void);
-extern void F_4EDC(void);
+extern void save_regs(void);
+extern void main_state_step(void);
+extern void restore_regs(void);
+extern void pmg_begin_frame(void);
 extern void F_39128(void);
-extern void F_224EC(void);
+extern void load_colors(void);
 extern void F_392C0(void);
 extern void F_55D5C(void);
-extern void F_5004(void);
+extern void pmg_end_frame(void);
 
 void F_38FA4(void)
 {
@@ -32,7 +32,7 @@ void F_38FA4(void)
     D_274314 = t;
     D_FE10001C = -D_580E28++;
     F_3B440();
-    F_20C10();
+    read_inputs();
     if (D_110B20 != 1) {
         D_580F03 = 0;
         D_580F02 = 0;
@@ -40,22 +40,22 @@ void F_38FA4(void)
         D_580F00 = 0;
         D_591D14 = 0;
     }
-    F_20A5C();
-    F_21300();
+    update_debug_switches();
+    check_test_button();
     F_71D3C();
     if ((D_58FD4C & 0xC00) && D_58FD99 < 0x20) {
-        F_A614();
-        F_ABC4();
-        F_A690();
+        save_regs();
+        main_state_step();
+        restore_regs();
     } else {
-        F_4EDC();
-        F_A614();
-        F_ABC4();
-        F_A690();
+        pmg_begin_frame();
+        save_regs();
+        main_state_step();
+        restore_regs();
         F_39128();
-        F_224EC();
+        load_colors();
         F_392C0();
         F_55D5C();
-        F_5004();
+        pmg_end_frame();
     }
 }

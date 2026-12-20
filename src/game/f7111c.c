@@ -1,5 +1,5 @@
 /* FUNC 0x7111C 0xB4 */
-extern unsigned char F_83BC(void);
+extern unsigned char random_hash(void);
 extern void F_71098(void);
 extern unsigned char D_4836FF[];
 
@@ -8,7 +8,7 @@ signed char F_7111C(void)
     unsigned char i;
     unsigned int n;
 
-    i = F_83BC() % 27;
+    i = random_hash() % 27;
     n = 0;
     while (1) {
         if (D_4836FF[i] == 0)

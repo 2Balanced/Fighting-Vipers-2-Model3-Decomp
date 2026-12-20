@@ -1,4 +1,5 @@
 /* FUNC 0x52D40 0x38 */
+/* DATA 0x274DAC */
 typedef struct {
     char pad[0x2380];
     int a;      /* 0x2380 */
@@ -6,7 +7,8 @@ typedef struct {
 } T;
 
 extern T *D_274D94[];
-extern int D_274DAC[];
+
+int D_274DAC[] = {0x317E74, 0x32025C};
 
 void F_52D40(void)
 {

@@ -13,16 +13,16 @@ typedef struct { char b[0x18]; } E;
 extern char D_30E074[], D_30E078[], D_30E07C[];
 extern E D_FF980008[];
 extern void F_53E08(int, int, int, E *);
-extern int F_A438();
-extern int F_A40C();
+extern int stopwatch1_read();
+extern int stopwatch1_start();
 
 void F_53384(int n)
 {
     g->f2384 = 0;
-    F_A438(D_30E074);
-    F_A40C();
-    F_A438(D_30E078);
-    F_A40C();
+    stopwatch1_read(D_30E074);
+    stopwatch1_start();
+    stopwatch1_read(D_30E078);
+    stopwatch1_start();
     {
         /* named through a local pointer here, so the table address is
            built at the point of use and the -1 stays in the index */
@@ -30,6 +30,6 @@ void F_53384(int n)
 
         F_53E08(0, 0x40, g->f2378, &e[n - 1]);
     }
-    F_A438(D_30E07C);
-    F_A40C();
+    stopwatch1_read(D_30E07C);
+    stopwatch1_start();
 }

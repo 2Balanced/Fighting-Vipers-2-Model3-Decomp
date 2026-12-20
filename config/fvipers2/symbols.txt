@@ -28,990 +28,1157 @@
 0x001200  func   ExcDTLBStoreMiss
 0x001300  func   ExcIABreakpoint
 0x001400  func   ExcSystemManagement
-0x001540  func   F_1540
-0x0015C8  func   F_15C8
-0x0016A8  func   F_16A8
-0x0016D0  func   F_16D0
-0x0016F8  func   F_16F8
-0x001750  func   F_1750
-0x00176C  func   F_176C
-0x00180C  func   F_180C
-0x001834  func   F_1834
-0x001878  func   F_1878
-0x001948  func   F_1948
-0x001A54  func   F_1A54
-0x001A98  func   F_1A98
-0x001ACC  func   F_1ACC
-0x001B64  func   F_1B64
-0x001B90  func   F_1B90
-0x001C04  func   F_1C04
-0x001CA8  func   F_1CA8
-0x001CB4  func   F_1CB4
-0x001D1C  func   F_1D1C
-0x001D3C  func   F_1D3C
-0x001D6C  func   F_1D6C
-0x001D88  func   F_1D88
-0x001DA4  func   F_1DA4
-0x001DC0  func   F_1DC0
-0x001DDC  func   F_1DDC
-0x001DF8  func   F_1DF8
+0x001540  func   test_roms
+0x0015C8  func   test_rom
+0x0016A8  func   map_crom_all
+0x0016D0  func   map_crom
+0x0016F8  func   crc_rom
+0x001750  func   test_rams
+0x00180C  func   ram_cache_off
+0x001834  func   ram_cache_on
+0x001878  func   test_ram
+0x001948  func   input_test_old
+0x001A54  func   test_vroms
+0x001A98  func   test_memories
+0x001ACC  func   show_board_test
+0x001B64  func   selftest_new_page
+0x001B90  func   next_list_line
+0x001C04  func   sound_rom_test_old
+0x001CA8  func   sound_rom_sums
+0x001CB4  func   show_error
+0x001D1C  func   selftest_clear_text
+0x001D3C  func   selftest_set_byte
+0x001D6C  func   selftest_empty1
+0x001D88  func   selftest_empty2
+0x001DA4  func   selftest_empty3
+0x001DC0  func   selftest_empty4
+0x001DDC  func   selftest_empty5
+0x001DF8  func   old_number_text
 0x001E18  func   memcpy
-0x001E34  func   F_1E34
-0x001E50  func   F_1E50
-0x001EB0  func   F_1EB0
-0x001EDC  func   F_1EDC
-0x001F20  func   F_1F20
-0x001F90  func   F_1F90
-0x001FC0  func   F_1FC0
-0x00201C  func   F_201C
-0x002078  func   F_2078
-0x0020AC  func   F_20AC
-0x0020D4  func   F_20D4
-0x002108  func   F_2108
-0x00213C  func   F_213C
-0x002160  func   F_2160
-0x0021AC  func   F_21AC
-0x0021C0  func   F_21C0
-0x002300  func   F_2300
-0x0023B0  func   F_23B0
-0x0023F0  func   F_23F0
-0x002430  func   F_2430
-0x002470  func   F_2470
-0x0024B0  func   F_24B0
-0x0024F0  func   F_24F0
-0x002554  func   F_2554
-0x0025E8  func   F_25E8
-0x002610  func   F_2610
-0x002638  func   F_2638
-0x00266C  func   F_266C
-0x0026A0  func   F_26A0
-0x0026D4  func   F_26D4
-0x0026E4  func   F_26E4
-0x002718  func   F_2718
-0x002720  func   F_2720
-0x002754  func   F_2754
-0x00279C  func   F_279C
-0x00290C  func   F_290C
-0x00293C  func   F_293C
-0x0029DC  func   F_29DC
-0x002AA4  func   F_2AA4
-0x002BF4  func   F_2BF4
-0x002D0C  func   F_2D0C
-0x002DB0  func   F_2DB0
-0x002E18  func   F_2E18
-0x002E64  func   F_2E64
-0x002ECC  func   F_2ECC
-0x002F20  func   F_2F20
-0x002F60  func   F_2F60
-0x002F90  func   F_2F90
-0x002FF0  func   F_2FF0
-0x003018  func   F_3018
-0x003030  func   F_3030
-0x003060  func   F_3060
-0x0030B4  func   F_30B4
-0x003120  func   F_3120
-0x00315C  func   F_315C
-0x0031AC  func   F_31AC
-0x0031D4  func   F_31D4
-0x0031FC  func   F_31FC
-0x003234  func   F_3234
-0x003334  func   F_3334
-0x0033B8  func   F_33B8
-0x00347C  func   F_347C
-0x003598  func   F_3598
-0x0038A8  func   F_38A8
-0x0038F4  func   F_38F4
-0x0039EC  func   F_39EC
-0x003A94  func   F_3A94
-0x003B04  func   F_3B04
-0x003B24  func   F_3B24
-0x003B88  func   F_3B88
-0x003B94  func   F_3B94
-0x003C54  func   F_3C54
-0x003C90  func   F_3C90
-0x003CA8  func   F_3CA8
-0x003D80  func   F_3D80
-0x003E64  func   F_3E64
-0x003F00  func   F_3F00
-0x003F68  func   F_3F68
-0x004018  func   F_4018
-0x004028  func   F_4028
-0x0040C0  func   F_40C0
-0x004164  func   F_4164
-0x004198  func   F_4198
-0x0041CC  func   F_41CC
-0x0041DC  func   F_41DC
-0x0041EC  func   F_41EC
-0x004210  func   F_4210
-0x004224  func   F_4224
-0x0042BC  func   F_42BC
-0x004354  func   F_4354
-0x0043FC  func   F_43FC
-0x004454  func   F_4454
-0x004564  func   F_4564
-0x004848  func   F_4848
-0x0048DC  func   F_48DC
-0x004960  func   F_4960
-0x00498C  func   F_498C
-0x004AF0  func   F_4AF0
-0x004EDC  func   F_4EDC
-0x005004  func   F_5004
-0x0053A0  func   F_53A0
-0x0053C0  func   F_53C0
-0x00541C  func   F_541C
-0x005448  func   F_5448
-0x005648  func   F_5648
-0x0056BC  func   F_56BC
-0x00577C  func   F_577C
-0x0058C4  func   F_58C4
-0x005D30  func   F_5D30
-0x00611C  func   F_611C
-0x00619C  func   F_619C
-0x006264  func   F_6264
-0x0064D8  func   F_64D8
-0x006508  func   F_6508
-0x006650  func   F_6650
-0x006784  func   F_6784
-0x006900  func   F_6900
-0x006944  func   F_6944
-0x006994  func   F_6994
-0x006B3C  func   F_6B3C
-0x006C60  func   F_6C60
-0x006DAC  func   F_6DAC
-0x006EA0  func   F_6EA0
-0x00703C  func   F_703C
-0x007334  func   F_7334
-0x0073D0  func   F_73D0
-0x007408  func   F_7408
-0x007410  func   F_7410
-0x007434  func   F_7434
-0x0074E0  func   F_74E0
-0x007510  func   F_7510
-0x007568  func   F_7568
-0x007608  func   F_7608
-0x007680  func   F_7680
-0x0076D8  func   F_76D8
-0x007700  func   F_7700
-0x007728  func   F_7728
-0x007758  func   F_7758
-0x00776C  func   F_776C
-0x007780  func   F_7780
-0x0077A8  func   F_77A8
-0x0077BC  func   F_77BC
-0x007804  func   F_7804
-0x007858  func   F_7858
-0x007938  func   F_7938
-0x00798C  func   F_798C
-0x0079C8  func   F_79C8
-0x007A5C  func   F_7A5C
-0x007A80  func   F_7A80
-0x007B14  func   F_7B14
-0x007B30  func   F_7B30
-0x007B4C  func   F_7B4C
-0x007B84  func   F_7B84
-0x007BCC  func   F_7BCC
-0x007C30  func   F_7C30
-0x007C3C  func   F_7C3C
-0x007CA8  func   F_7CA8
-0x007D38  func   F_7D38
-0x007D88  func   F_7D88
-0x0080DC  func   F_80DC
-0x00810C  func   F_810C
-0x008138  func   F_8138
-0x008160  func   F_8160
-0x008188  func   F_8188
-0x0081B0  func   F_81B0
-0x0081D0  func   F_81D0
-0x0081F4  func   F_81F4
-0x008214  func   F_8214
-0x008238  func   F_8238
-0x008258  func   F_8258
-0x00827C  func   F_827C
-0x0082A4  func   F_82A4
-0x0082CC  func   F_82CC
-0x0082F4  func   F_82F4
-0x008318  func   F_8318
-0x00833C  func   F_833C
-0x008374  func   F_8374
-0x00839C  func   F_839C
-0x0083BC  func   F_83BC
-0x0084E0  func   F_84E0
-0x008550  func   F_8550
-0x0085BC  func   F_85BC
-0x008618  func   F_8618
-0x00866C  func   F_866C
-0x0086A8  func   F_86A8
-0x0086F0  func   F_86F0
-0x008734  func   F_8734
-0x00878C  func   F_878C
-0x0087B4  func   F_87B4
-0x0087E4  func   F_87E4
-0x008810  func   F_8810
-0x008848  func   F_8848
-0x008878  func   F_8878
-0x0088B0  func   F_88B0
-0x0088E0  func   F_88E0
-0x008ACC  func   F_8ACC
-0x008B38  func   F_8B38
-0x008B9C  func   F_8B9C
-0x008BC8  func   F_8BC8
-0x008BEC  func   F_8BEC
-0x008C2C  func   F_8C2C
-0x008CE4  func   F_8CE4
-0x008D24  func   F_8D24
-0x008D94  func   F_8D94
-0x008DA4  func   F_8DA4
-0x008DE4  func   F_8DE4
-0x008E9C  func   F_8E9C
-0x008EDC  func   F_8EDC
-0x008F28  func   F_8F28
-0x008F78  func   F_8F78
-0x008FB0  func   F_8FB0
-0x008FC8  func   F_8FC8
-0x008FE0  func   F_8FE0
-0x009088  func   F_9088
-0x0090C0  func   F_90C0
-0x00910C  func   F_910C
-0x0092E8  func   F_92E8
-0x00977C  func   F_977C
-0x009934  func   F_9934
-0x0099EC  func   F_99EC
-0x009BEC  func   F_9BEC
-0x009C84  func   F_9C84
-0x009D6C  func   F_9D6C
-0x009E44  func   F_9E44
-0x009FC0  func   F_9FC0
-0x009FF0  func   F_9FF0
-0x00A030  func   F_A030
-0x00A068  func   F_A068
-0x00A0E8  func   F_A0E8
-0x00A400  func   F_A400
-0x00A40C  func   F_A40C
-0x00A424  func   F_A424
-0x00A430  func   F_A430
-0x00A438  func   F_A438
-0x00A448  func   F_A448
-0x00A49C  func   F_A49C
-0x00A548  func   F_A548
-0x00A5BC  func   F_A5BC
-0x00A614  func   F_A614
-0x00A690  func   F_A690
-0x00AB70  func   F_AB70
-0x00ABC4  func   F_ABC4
-0x00CF9C  func   F_CF9C
-0x00D12C  func   F_D12C
-0x00D1A8  func   F_D1A8
-0x00D270  func   F_D270
-0x00D2E8  func   F_D2E8
-0x00D428  func   F_D428
-0x00D45C  func   F_D45C
-0x00D4B8  func   F_D4B8
-0x00D598  func   F_D598
-0x00D638  func   F_D638
-0x00DD70  func   F_DD70
-0x00E760  func   F_E760
-0x00E858  func   F_E858
-0x00EAC8  func   F_EAC8
-0x00EB1C  func   F_EB1C
-0x00EB7C  func   F_EB7C
-0x00EC20  func   F_EC20
-0x00EC80  func   F_EC80
-0x00ED4C  func   F_ED4C
-0x00EDA0  func   F_EDA0
-0x00EE00  func   F_EE00
-0x00EEA4  func   F_EEA4
-0x00EF0C  func   F_EF0C
-0x0101E8  func   F_101E8
-0x0104F8  func   F_104F8
-0x010644  func   F_10644
-0x01069C  func   F_1069C
-0x0106EC  func   F_106EC
-0x0106F4  func   F_106F4
-0x010790  func   F_10790
-0x010804  func   F_10804
-0x010B20  func   F_10B20
-0x010F4C  func   F_10F4C
-0x0112C0  func   F_112C0
-0x0114F0  func   F_114F0
-0x011594  func   F_11594
-0x0116E8  func   F_116E8
-0x011868  func   F_11868
-0x0119E0  func   F_119E0
-0x011A00  func   F_11A00
-0x011A3C  func   F_11A3C
-0x011A6C  func   F_11A6C
-0x011B64  func   F_11B64
-0x011B94  func   F_11B94
-0x011BA4  func   F_11BA4
-0x011C28  func   F_11C28
-0x011F00  func   F_11F00
-0x0120D0  func   F_120D0
-0x0122D8  func   F_122D8
-0x0122EC  func   F_122EC
-0x0124AC  func   F_124AC
-0x012520  func   F_12520
-0x0125C8  func   F_125C8
-0x012874  func   F_12874
-0x0129C8  func   F_129C8
-0x0129CC  func   F_129CC
-0x012A5C  func   F_12A5C
-0x012BCC  func   F_12BCC
-0x012CFC  func   F_12CFC
-0x012D68  func   F_12D68
-0x012EB4  func   F_12EB4
-0x0135C0  func   F_135C0
-0x013604  func   F_13604
-0x013648  func   F_13648
-0x01369C  func   F_1369C
-0x0136B0  func   F_136B0
-0x0144AC  func   F_144AC
-0x0144C0  func   F_144C0
-0x0145A8  func   F_145A8
-0x0145F4  func   F_145F4
-0x014664  func   F_14664
-0x0147BC  func   F_147BC
-0x014830  func   F_14830
-0x014934  func   F_14934
-0x014990  func   F_14990
-0x014A4C  func   F_14A4C
-0x014B28  func   F_14B28
-0x014C88  func   F_14C88
-0x014DD4  func   F_14DD4
-0x014E00  func   F_14E00
-0x015050  func   F_15050
-0x015120  func   F_15120
-0x015228  func   F_15228
-0x015324  func   F_15324
-0x015338  func   F_15338
-0x0154B8  func   F_154B8
-0x01563C  func   F_1563C
-0x0156C0  func   F_156C0
-0x01576C  func   F_1576C
-0x0158A4  func   F_158A4
-0x015A74  func   F_15A74
-0x015B38  func   F_15B38
-0x0160BC  func   F_160BC
-0x01615C  func   F_1615C
-0x016258  func   F_16258
-0x0165EC  func   F_165EC
-0x016660  func   F_16660
-0x0169A0  func   F_169A0
-0x016A70  func   F_16A70
-0x016B3C  func   F_16B3C
-0x016B58  func   F_16B58
-0x016B74  func   F_16B74
-0x016BA4  func   F_16BA4
-0x016BC0  func   F_16BC0
-0x016BF0  func   F_16BF0
-0x016BF8  func   F_16BF8
-0x016C08  func   F_16C08
-0x017B70  func   F_17B70
-0x017C78  func   F_17C78
-0x017D1C  func   F_17D1C
-0x017D8C  func   F_17D8C
-0x017E2C  func   F_17E2C
-0x017EE0  func   F_17EE0
-0x017FDC  func   F_17FDC
-0x017FE8  func   F_17FE8
-0x01809C  func   F_1809C
-0x018244  func   F_18244
-0x0182CC  func   F_182CC
-0x018314  func   F_18314
-0x018374  func   F_18374
-0x0183CC  func   F_183CC
-0x018424  func   F_18424
-0x018444  func   F_18444
-0x018468  func   F_18468
-0x0184AC  func   F_184AC
-0x0184D8  func   F_184D8
-0x0184F8  func   F_184F8
-0x018568  func   F_18568
-0x0185A4  func   F_185A4
-0x018608  func   F_18608
-0x018628  func   F_18628
-0x018658  func   F_18658
-0x018714  func   F_18714
-0x018754  func   F_18754
-0x018988  func   F_18988
-0x018C5C  func   F_18C5C
-0x018C84  func   F_18C84
-0x018CC4  func   F_18CC4
-0x018CE8  func   F_18CE8
-0x018D44  func   F_18D44
-0x018D68  func   F_18D68
-0x018DBC  func   F_18DBC
-0x018E10  func   F_18E10
-0x018E18  func   F_18E18
-0x018EC8  func   F_18EC8
-0x019078  func   F_19078
-0x0198F4  func   F_198F4
-0x0199AC  func   F_199AC
-0x019A98  func   F_19A98
-0x019B84  func   F_19B84
-0x019CE8  func   F_19CE8
-0x019E40  func   F_19E40
-0x019ECC  func   F_19ECC
-0x01A124  func   F_1A124
-0x01A4B8  func   F_1A4B8
-0x01A5CC  func   F_1A5CC
-0x01A84C  func   F_1A84C
-0x01A958  func   F_1A958
-0x01AA90  func   F_1AA90
-0x01AB4C  func   F_1AB4C
-0x01ABC8  func   F_1ABC8
-0x01B530  func   F_1B530
-0x01B5AC  func   F_1B5AC
-0x01B61C  func   F_1B61C
-0x01B620  func   F_1B620
-0x01B6A0  func   F_1B6A0
-0x01B70C  func   F_1B70C
-0x01B824  func   F_1B824
-0x01B84C  func   F_1B84C
-0x01B8A8  func   F_1B8A8
-0x01BAFC  func   F_1BAFC
-0x01BCB8  func   F_1BCB8
-0x01BD88  func   F_1BD88
-0x01BE0C  func   F_1BE0C
-0x01BFC8  func   F_1BFC8
-0x01C178  func   F_1C178
-0x01C264  func   F_1C264
-0x01C438  func   F_1C438
-0x01C448  func   F_1C448
-0x01C4A0  func   F_1C4A0
-0x01C4F8  func   F_1C4F8
-0x01C52C  func   F_1C52C
-0x01C53C  func   F_1C53C
-0x01C640  func   F_1C640
-0x01C728  func   F_1C728
-0x01C738  func   F_1C738
-0x01CA70  func   F_1CA70
-0x01CAB4  func   F_1CAB4
-0x01CAE8  func   F_1CAE8
-0x01CAF8  func   F_1CAF8
-0x01CDD4  func   F_1CDD4
-0x01CE90  func   F_1CE90
-0x01CF20  func   F_1CF20
-0x01D0E4  func   F_1D0E4
-0x01D174  func   F_1D174
-0x01D1A8  func   F_1D1A8
-0x01D2A0  func   F_1D2A0
-0x01D318  func   F_1D318
-0x01D36C  func   F_1D36C
-0x01D5B0  func   F_1D5B0
-0x01D63C  func   F_1D63C
-0x01D718  func   F_1D718
-0x01D79C  func   F_1D79C
-0x01D87C  func   F_1D87C
-0x01D8EC  func   F_1D8EC
-0x01D988  func   F_1D988
-0x01D9B4  func   F_1D9B4
-0x01DAA4  func   F_1DAA4
-0x01DB50  func   F_1DB50
-0x01DD0C  func   F_1DD0C
-0x01DD60  func   F_1DD60
-0x01E13C  func   F_1E13C
-0x01E168  func   F_1E168
-0x01E1B4  func   F_1E1B4
-0x01E230  func   F_1E230
-0x01E4C4  func   F_1E4C4
-0x01E554  func   F_1E554
-0x01E628  func   F_1E628
-0x01E708  func   F_1E708
-0x01E730  func   F_1E730
-0x01E898  func   F_1E898
-0x01E8F0  func   F_1E8F0
-0x01ECE8  func   F_1ECE8
-0x01EDA0  func   F_1EDA0
-0x01EDE0  func   F_1EDE0
-0x01EF24  func   F_1EF24
-0x01EFA0  func   F_1EFA0
-0x01F080  func   F_1F080
-0x01F3F8  func   F_1F3F8
-0x01F5B0  func   F_1F5B0
-0x01F678  func   F_1F678
-0x01F810  func   F_1F810
-0x01FA18  func   F_1FA18
-0x01FA40  func   F_1FA40
-0x01FAB0  func   F_1FAB0
-0x01FC08  func   F_1FC08
-0x01FD08  func   F_1FD08
-0x01FDA4  func   F_1FDA4
-0x01FE28  func   F_1FE28
-0x01FEA0  func   F_1FEA0
-0x01FEF0  func   F_1FEF0
-0x01FF50  func   F_1FF50
-0x020000  func   F_20000
-0x020068  func   F_20068
-0x02013C  func   F_2013C
-0x02017C  func   F_2017C
-0x020240  func   F_20240
-0x02027C  func   F_2027C
-0x0202B8  func   F_202B8
-0x0202FC  func   F_202FC
-0x02033C  func   F_2033C
-0x02034C  func   F_2034C
-0x0203B0  func   F_203B0
-0x020408  func   F_20408
-0x0205A0  func   F_205A0
-0x0205BC  func   F_205BC
-0x020600  func   F_20600
-0x020694  func   F_20694
-0x0206B8  func   F_206B8
-0x02074C  func   F_2074C
-0x0207E0  func   F_207E0
-0x020884  func   F_20884
-0x0208D4  func   F_208D4
-0x020980  func   F_20980
-0x0209B8  func   F_209B8
-0x020A5C  func   F_20A5C
-0x020C10  func   F_20C10
-0x020CD0  func   F_20CD0
-0x020CD8  func   F_20CD8
-0x020D10  func   F_20D10
-0x020D48  func   F_20D48
-0x020D80  func   F_20D80
-0x020DB4  func   F_20DB4
-0x020E04  func   F_20E04
-0x020E54  func   F_20E54
-0x020E8C  func   F_20E8C
-0x020EC0  func   F_20EC0
-0x020F38  func   F_20F38
-0x020F74  func   F_20F74
-0x020F98  func   F_20F98
-0x021008  func   F_21008
-0x021034  func   F_21034
-0x02113C  func   F_2113C
-0x021214  func   F_21214
-0x021300  func   F_21300
-0x021388  func   F_21388
-0x0213D4  func   F_213D4
-0x02141C  func   F_2141C
-0x021454  func   F_21454
-0x0214E8  func   F_214E8
-0x021640  func   F_21640
-0x0216A4  func   F_216A4
-0x02173C  func   F_2173C
-0x021774  func   F_21774
-0x021798  func   F_21798
-0x0217C0  func   F_217C0
-0x0217E8  func   F_217E8
-0x021810  func   F_21810
-0x021838  func   F_21838
-0x021860  func   F_21860
-0x021888  func   F_21888
-0x0218A4  func   F_218A4
-0x021928  func   F_21928
-0x021960  func   F_21960
-0x0219E8  func   F_219E8
-0x021A40  func   F_21A40
-0x021A78  func   F_21A78
-0x021AA0  func   F_21AA0
-0x021AF8  func   F_21AF8
-0x021B14  func   F_21B14
-0x021B30  func   F_21B30
-0x021B5C  func   F_21B5C
-0x021BA0  func   F_21BA0
-0x021BCC  func   F_21BCC
-0x021D68  func   F_21D68
-0x021DDC  func   F_21DDC
-0x021E3C  func   F_21E3C
-0x021EE8  func   F_21EE8
-0x021F80  func   F_21F80
-0x022030  func   F_22030
-0x022200  func   F_22200
-0x022300  func   F_22300
-0x022440  func   F_22440
-0x022474  func   F_22474
-0x0224C0  func   F_224C0
-0x0224EC  func   F_224EC
-0x0225B8  func   F_225B8
-0x022660  func   F_22660
-0x022798  func   F_22798
-0x0227EC  func   F_227EC
-0x022880  func   F_22880
-0x0228F4  func   F_228F4
-0x022980  func   F_22980
-0x0229E0  func   F_229E0
-0x022B4C  func   F_22B4C
-0x022B7C  func   F_22B7C
-0x022BEC  func   F_22BEC
-0x022C44  func   F_22C44
-0x022E40  func   F_22E40
-0x022F4C  func   F_22F4C
-0x022FC8  func   F_22FC8
-0x023054  func   F_23054
-0x0232E8  func   F_232E8
-0x02337C  func   F_2337C
-0x02341C  func   F_2341C
-0x023660  func   F_23660
-0x0236D4  func   F_236D4
-0x023748  func   F_23748
-0x0237BC  func   F_237BC
-0x023834  func   F_23834
-0x023880  func   F_23880
-0x0238D8  func   F_238D8
-0x023930  func   F_23930
-0x02397C  func   F_2397C
-0x023AA8  func   F_23AA8
-0x023AF0  func   F_23AF0
-0x023B30  func   F_23B30
-0x023B70  func   F_23B70
-0x023BB0  func   F_23BB0
-0x023C38  func   F_23C38
-0x023CBC  func   F_23CBC
-0x023D48  func   F_23D48
-0x023D80  func   F_23D80
-0x023DC4  func   F_23DC4
-0x023E08  func   F_23E08
-0x023E44  func   F_23E44
-0x023E98  func   F_23E98
-0x023FD4  func   F_23FD4
-0x024168  func   F_24168
-0x0246C4  func   F_246C4
-0x024728  func   F_24728
-0x0247C0  func   F_247C0
-0x0248E8  func   F_248E8
-0x024918  func   F_24918
-0x0249B4  func   F_249B4
-0x024AF4  func   F_24AF4
-0x024BB4  func   F_24BB4
-0x024D88  func   F_24D88
-0x024DB0  func   F_24DB0
-0x024E08  func   F_24E08
-0x024FC4  func   F_24FC4
-0x024FF8  func   F_24FF8
-0x02514C  func   F_2514C
-0x0251A0  func   F_251A0
-0x02530C  func   F_2530C
-0x025388  func   F_25388
-0x02543C  func   F_2543C
-0x02550C  func   F_2550C
-0x0256A0  func   F_256A0
-0x0256FC  func   F_256FC
-0x025768  func   F_25768
-0x025804  func   F_25804
-0x0258A0  func   F_258A0
-0x025A10  func   F_25A10
-0x025A6C  func   F_25A6C
-0x025AE8  func   F_25AE8
-0x025C20  func   F_25C20
-0x025C74  func   F_25C74
-0x025D10  func   F_25D10
-0x025E64  func   F_25E64
-0x025EA4  func   F_25EA4
-0x025F20  func   F_25F20
-0x025FD0  func   F_25FD0
-0x02606C  func   F_2606C
-0x0261F4  func   F_261F4
-0x026268  func   F_26268
-0x0262D4  func   F_262D4
-0x026328  func   F_26328
-0x0263C4  func   F_263C4
-0x02648C  func   F_2648C
-0x026520  func   F_26520
-0x0265A8  func   F_265A8
-0x0265D8  func   F_265D8
-0x026620  func   F_26620
-0x0266BC  func   F_266BC
-0x02672C  func   F_2672C
-0x026780  func   F_26780
-0x0268A4  func   F_268A4
-0x026908  func   F_26908
-0x026994  func   F_26994
-0x026AAC  func   F_26AAC
-0x026B0C  func   F_26B0C
-0x026B68  func   F_26B68
-0x026BB4  func   F_26BB4
-0x026C00  func   F_26C00
-0x026C50  func   F_26C50
-0x026D1C  func   F_26D1C
-0x026E04  func   F_26E04
-0x026EBC  func   F_26EBC
-0x026F70  func   F_26F70
-0x027048  func   F_27048
-0x0270D0  func   F_270D0
-0x02730C  func   F_2730C
-0x0274C8  func   F_274C8
-0x0275A8  func   F_275A8
-0x0276B4  func   F_276B4
-0x0276C4  func   F_276C4
-0x0277BC  func   F_277BC
-0x027830  func   F_27830
-0x027884  func   F_27884
-0x027904  func   F_27904
-0x027A34  func   F_27A34
-0x027A60  func   F_27A60
-0x027B70  func   F_27B70
-0x027C04  func   F_27C04
-0x027D2C  func   F_27D2C
-0x027FEC  func   F_27FEC
-0x0280AC  func   F_280AC
-0x028240  func   F_28240
-0x028294  func   F_28294
-0x028374  func   F_28374
-0x028420  func   F_28420
-0x0284F4  func   F_284F4
-0x02855C  func   F_2855C
-0x028614  func   F_28614
-0x028684  func   F_28684
-0x02871C  func   F_2871C
-0x02875C  func   F_2875C
-0x028840  func   F_28840
-0x0288B0  func   F_288B0
-0x0288F0  func   F_288F0
-0x02897C  func   F_2897C
-0x028A6C  func   F_28A6C
-0x028B08  func   F_28B08
-0x028BD4  func   F_28BD4
-0x028C40  func   F_28C40
-0x028CB8  func   F_28CB8
-0x028D04  func   F_28D04
-0x028D90  func   F_28D90
-0x028E44  func   F_28E44
-0x028E84  func   F_28E84
-0x028EF0  func   F_28EF0
-0x028F10  func   F_28F10
-0x028F7C  func   F_28F7C
-0x029028  func   F_29028
-0x029068  func   F_29068
-0x0290FC  func   F_290FC
-0x02918C  func   F_2918C
-0x0291D4  func   F_291D4
-0x0292B0  func   F_292B0
-0x029358  func   F_29358
-0x029384  func   F_29384
-0x029430  func   F_29430
-0x0294FC  func   F_294FC
-0x0295AC  func   F_295AC
-0x0295EC  func   F_295EC
-0x0296C0  func   F_296C0
-0x029710  func   F_29710
-0x029744  func   F_29744
-0x029828  func   F_29828
-0x02986C  func   F_2986C
-0x0298F0  func   F_298F0
-0x02999C  func   F_2999C
-0x0299F8  func   F_299F8
-0x029A7C  func   F_29A7C
-0x029AE8  func   F_29AE8
-0x029B48  func   F_29B48
-0x029D18  func   F_29D18
-0x029E70  func   F_29E70
-0x029EC8  func   F_29EC8
-0x029F74  func   F_29F74
-0x02A0B8  func   F_2A0B8
-0x02A23C  func   F_2A23C
-0x02A3F8  func   F_2A3F8
-0x02A418  func   F_2A418
-0x02A470  func   F_2A470
-0x02A494  func   F_2A494
-0x02A560  func   F_2A560
-0x02A62C  func   F_2A62C
-0x02A690  func   F_2A690
-0x02A7A0  func   F_2A7A0
-0x02A830  func   F_2A830
-0x02A8BC  func   F_2A8BC
-0x02A9AC  func   F_2A9AC
-0x02AAC8  func   F_2AAC8
-0x02AC78  func   F_2AC78
-0x02ACF8  func   F_2ACF8
-0x02ADBC  func   F_2ADBC
-0x02AEB0  func   F_2AEB0
-0x02AF14  func   F_2AF14
-0x02B0B0  func   F_2B0B0
-0x02B158  func   F_2B158
-0x02B198  func   F_2B198
-0x02B1F4  func   F_2B1F4
-0x02B24C  func   F_2B24C
-0x02B2B0  func   F_2B2B0
-0x02B36C  func   F_2B36C
-0x02B3D4  func   F_2B3D4
-0x02B46C  func   F_2B46C
-0x02B4D0  func   F_2B4D0
-0x02B55C  func   F_2B55C
-0x02B5C0  func   F_2B5C0
-0x02B670  func   F_2B670
-0x02B6D0  func   F_2B6D0
-0x02B76C  func   F_2B76C
-0x02B7B8  func   F_2B7B8
-0x02B854  func   F_2B854
-0x02B90C  func   F_2B90C
-0x02B94C  func   F_2B94C
-0x02B968  func   F_2B968
-0x02B9E8  func   F_2B9E8
-0x02BA58  func   F_2BA58
-0x02BAB0  func   F_2BAB0
-0x02BAF4  func   F_2BAF4
-0x02BB3C  func   F_2BB3C
-0x02BD74  func   F_2BD74
-0x02BDB4  func   F_2BDB4
-0x02BE3C  func   F_2BE3C
-0x02BED0  func   F_2BED0
-0x02BF5C  func   F_2BF5C
-0x02BFA0  func   F_2BFA0
-0x02C068  func   F_2C068
-0x02C0A8  func   F_2C0A8
-0x02C138  func   F_2C138
-0x02C1AC  func   F_2C1AC
-0x02C214  func   F_2C214
-0x02C28C  func   F_2C28C
-0x02C330  func   F_2C330
-0x02C3B0  func   F_2C3B0
-0x02C458  func   F_2C458
-0x02C488  func   F_2C488
-0x02C4E8  func   F_2C4E8
-0x02C5F4  func   F_2C5F4
-0x02C68C  func   F_2C68C
-0x02C7E4  func   F_2C7E4
-0x02C8B8  func   F_2C8B8
-0x02C96C  func   F_2C96C
-0x02C9A0  func   F_2C9A0
-0x02CAD0  func   F_2CAD0
-0x02CBAC  func   F_2CBAC
-0x02CBEC  func   F_2CBEC
-0x02CC48  func   F_2CC48
-0x02CCA0  func   F_2CCA0
-0x02CD14  func   F_2CD14
-0x02CDB4  func   F_2CDB4
-0x02CDF4  func   F_2CDF4
-0x02CE60  func   F_2CE60
-0x02CF10  func   F_2CF10
-0x02CF9C  func   F_2CF9C
-0x02D148  func   F_2D148
-0x02D188  func   F_2D188
-0x02D1FC  func   F_2D1FC
-0x02D22C  func   F_2D22C
-0x02D2AC  func   F_2D2AC
-0x02D348  func   F_2D348
-0x02D400  func   F_2D400
-0x02D568  func   F_2D568
-0x02D5A8  func   F_2D5A8
-0x02D614  func   F_2D614
-0x02D6AC  func   F_2D6AC
-0x02D748  func   F_2D748
-0x02DAA8  func   F_2DAA8
-0x02DCE4  func   F_2DCE4
-0x02DD40  func   F_2DD40
-0x02DDF4  func   F_2DDF4
-0x02DED4  func   F_2DED4
-0x02DFB4  func   F_2DFB4
-0x02E00C  func   F_2E00C
-0x02E088  func   F_2E088
-0x02E11C  func   F_2E11C
-0x02E1E4  func   F_2E1E4
-0x02E240  func   F_2E240
-0x02E38C  func   F_2E38C
-0x02E408  func   F_2E408
-0x02E468  func   F_2E468
-0x02E4F4  func   F_2E4F4
-0x02E560  func   F_2E560
-0x02E5B0  func   F_2E5B0
-0x02E644  func   F_2E644
-0x02E714  func   F_2E714
-0x02E81C  func   F_2E81C
-0x02E85C  func   F_2E85C
-0x02E8AC  func   F_2E8AC
-0x02E8D4  func   F_2E8D4
-0x02E900  func   F_2E900
-0x02E93C  func   F_2E93C
-0x02E9C8  func   F_2E9C8
-0x02EA60  func   F_2EA60
-0x02EB28  func   F_2EB28
-0x02EC00  func   F_2EC00
-0x02EC84  func   F_2EC84
-0x02ED10  func   F_2ED10
-0x02ED50  func   F_2ED50
-0x02EDB0  func   F_2EDB0
-0x02EE08  func   F_2EE08
-0x02EE90  func   F_2EE90
-0x02EF54  func   F_2EF54
-0x02EF74  func   F_2EF74
-0x02EFBC  func   F_2EFBC
-0x02EFEC  func   F_2EFEC
-0x02F0D0  func   F_2F0D0
-0x02F124  func   F_2F124
-0x02F158  func   F_2F158
-0x02F1D4  func   F_2F1D4
-0x02F2D0  func   F_2F2D0
-0x02F36C  func   F_2F36C
-0x02F3E8  func   F_2F3E8
-0x02F478  func   F_2F478
-0x02F518  func   F_2F518
-0x02F5AC  func   F_2F5AC
-0x02F64C  func   F_2F64C
-0x02F71C  func   F_2F71C
-0x02F744  func   F_2F744
-0x02F788  func   F_2F788
-0x02F804  func   F_2F804
-0x02F8DC  func   F_2F8DC
-0x02F9FC  func   F_2F9FC
-0x02FA90  func   F_2FA90
-0x02FB70  func   F_2FB70
-0x02FBD8  func   F_2FBD8
-0x02FC80  func   F_2FC80
-0x02FCFC  func   F_2FCFC
-0x030040  func   F_30040
-0x0300F4  func   F_300F4
-0x0301F4  func   F_301F4
-0x0303E8  func   F_303E8
-0x030734  func   F_30734
-0x0307A4  func   F_307A4
-0x030818  func   F_30818
-0x0308B0  func   F_308B0
-0x0309B4  func   F_309B4
-0x030A44  func   F_30A44
-0x030A8C  func   F_30A8C
-0x030B2C  func   F_30B2C
-0x030B70  func   F_30B70
-0x030BAC  func   F_30BAC
-0x030C34  func   F_30C34
-0x030CCC  func   F_30CCC
-0x030D4C  func   F_30D4C
-0x030DAC  func   F_30DAC
-0x030DF8  func   F_30DF8
-0x030E2C  func   F_30E2C
-0x030EBC  func   F_30EBC
-0x030F28  func   F_30F28
-0x031048  func   F_31048
-0x031158  func   F_31158
-0x0311E4  func   F_311E4
-0x031254  func   F_31254
-0x031294  func   F_31294
-0x0312EC  func   F_312EC
-0x031378  func   F_31378
-0x0313B0  func   F_313B0
-0x031418  func   F_31418
-0x031470  func   F_31470
-0x031498  func   F_31498
-0x031568  func   F_31568
-0x031590  func   F_31590
-0x031644  func   F_31644
-0x031684  func   F_31684
-0x0316B0  func   F_316B0
-0x0316D4  func   F_316D4
-0x0316F8  func   F_316F8
-0x031728  func   F_31728
-0x031770  func   F_31770
-0x0317F4  func   F_317F4
-0x031894  func   F_31894
-0x0318E0  func   F_318E0
-0x031978  func   F_31978
-0x0319A8  func   F_319A8
-0x0319E8  func   F_319E8
-0x031A7C  func   F_31A7C
-0x031B88  func   F_31B88
-0x031BB4  func   F_31BB4
-0x031C70  func   F_31C70
-0x031C9C  func   F_31C9C
-0x031DA0  func   F_31DA0
-0x031DE0  func   F_31DE0
-0x031E64  func   F_31E64
-0x031EB0  func   F_31EB0
-0x031F44  func   F_31F44
-0x032080  func   F_32080
-0x0320CC  func   F_320CC
-0x03211C  func   F_3211C
-0x032140  func   F_32140
+0x001E34  func   str_copy
+0x001E50  func   str_ncopy
+0x001E7C  func   str_ncopy_end    # split 2026-12-19: no reference in the image
+0x001EB0  func   str_append
+0x001EDC  func   wait_time
+0x001F20  func   wait_button
+0x001F90  func   next_test_value
+0x001FB8  func   string_empty    # split 2026-12-19: no reference in the image
+0x001FC0  func   mtx_push
+0x00201C  func   mtx_pop
+0x002078  func   mtx_load
+0x0020AC  func   mtx_load_rot
+0x0020D4  func   mtx_store
+0x002108  func   mtx_store_rot
+0x002130  func   mtx_set_scale    # split 2026-12-19: no reference in the image
+0x00213C  func   mtx_identity
+0x002154  func   mtx_set_rot_scale    # split 2026-12-19: no reference in the image
+0x002160  func   mtx_identity_rot
+0x002188  func   mtx_mul_rot_at    # split 2026-12-19: no reference in the image
+0x0021AC  func   mtx_mul_rot
+0x0021C0  func   mtx_mul
+0x0022A8  func   mtx_invert_rigid    # split 2026-12-19: no reference in the image
+0x002300  func   mtx_invert
+0x0023B0  func   mtx_rot_x_back
+0x0023F0  func   mtx_rot_x
+0x002430  func   mtx_rot_y_back
+0x002470  func   mtx_rot_y
+0x0024B0  func   mtx_rot_z_back
+0x0024F0  func   mtx_rot_z
+0x002530  func   mtx_rot_axis_any    # split 2026-12-19: no reference in the image
+0x002554  func   mtx_rot_axis
+0x0025E8  func   mtx_scale
+0x002610  func   mtx_translate
+0x002638  func   mtx_set_translate
+0x00266C  func   mtx_mul_point
+0x0026A0  func   mtx_mul_vec
+0x0026D4  func   mtx_unmul_point
+0x0026E4  func   mtx_unmul_vec
+0x002718  func   cos_angle
+0x002720  func   sin_angle
+0x002754  func   sincos_angle
+0x00279C  func   sincos_float
+0x00290C  func   tan_angle
+0x00293C  func   asin_angle
+0x0029DC  func   atan_angle
+0x002AA4  func   atan2_angle
+0x002BF4  func   atan2_float
+0x002D0C  func   atan_poly
+0x002D58  func   int_to_double    # split 2026-12-19: no reference in the image
+0x002DB0  func   sqrt_fast
+0x002E18  func   sqrt_fast_raw
+0x002E64  func   rsqrt_fast
+0x002ECC  func   rsqrt_fast_raw
+0x002F20  func   rsqrt_step2
+0x002F60  func   rsqrt_step3
+0x002F90  func   normalize_f6
+0x002FF0  func   rotate_2d
+0x003018  func   next_play_count
+0x003030  func   hash2
+0x003034  func   hash2_float    # split 2026-12-19: no reference in the image
+0x003060  func   hash2_rounds
+0x0030B4  func   hash2_round
+0x0030F0  func   float_special    # split 2026-12-19: entered by a jump from another routine
+0x003120  func   clear_coins
+0x00315C  func   clear_credits
+0x0031AC  func   clear_coin_rests
+0x0031D4  func   clear_coin_bonus
+0x0031FC  func   clear_coin_pulses
+0x003234  func   coin_init
+0x003334  func   coin_set_rates
+0x0033B8  func   coin_frame
+0x00347C  func   coin_service
+0x003598  func   coin_insert
+0x0038A8  func   coin_to_credit
+0x0038F4  func   coin_counter_pulse
+0x0039EC  func   credit_take
+0x003A94  func   credit_sub
+0x003B04  func   coin_sound_on
+0x003B24  func   coin_sound_off
+0x003B44  func   blink_error    # split 2026-12-19: entered by a jump from another routine
+0x003B88  func   fatal_error
+0x003C54  func   irq_on
+0x003C90  func   irq_off
+0x003CA8  func   irq_handler
+0x003D80  func   dec_handler
+0x003E10  func   irq_network    # split 2026-12-19: called
+0x003E34  func   irq_tile_01    # split 2026-12-19: called
+0x003E58  func   irq_frame    # split 2026-12-19: called
+0x003F00  func   irq_tile_08
+0x003F68  func   irq_tile_04
+0x003FD0  func   irq_sound    # split 2026-12-19: called
+0x003FF0  func   irq_80    # split 2026-12-19: called
+0x004004  func   irq_20    # split 2026-12-19: called
+0x004018  func   read_video_status
+0x0040C0  func   measure_frame
+0x004164  func   timer_a_stop
+0x004198  func   timer_b_stop
+0x0041CC  func   timer_a_start
+0x0041DC  func   timer_b_start
+0x0041EC  func   io_init
+0x004210  func   write_outputs
+0x004224  func   read_buttons
+0x0042BC  func   read_buttons_frame
+0x004354  func   read_switches
+0x0043B4  func   read_adc_once    # split 2026-12-19: no reference in the image
+0x0043FC  func   read_adc
+0x004454  func   eeprom_read
+0x004564  func   eeprom_write
+0x004848  func   eeprom_send
+0x0048DC  func   eeprom_receive
+0x004958  func   mtx_push_pop    # split 2026-12-19: no reference in the image
+0x00498C  func   pmg_init
+0x004AF0  func   pmg_set_defaults
+0x004EAC  data   D_4EAC    # split 2026-12-19: table in the code
+0x004EDC  func   pmg_begin_frame
+0x005004  func   pmg_end_frame
+0x0053A0  func   pmg_copy_begin
+0x0053C0  func   pmg_copy_add
+0x00541C  func   pmg_copy_end
+0x005448  func   pmg_send_lod_table
+0x0054F4  func   pmg_set_lod    # split 2026-12-19: no reference in the image
+0x0055F8  func   pmg_send_lod    # split 2026-12-19: no reference in the image
+0x005648  func   pmg_push_state
+0x0056BC  func   pmg_pop_state
+0x00577C  func   pmg_init_viewport
+0x0057F8  func   pmg_apply_viewport    # split 2026-12-19: called
+0x0058C4  func   pmg_apply_window
+0x005D30  func   pmg_apply_light
+0x00611C  func   pmg_apply_view
+0x006184  func   pmg_apply_light_power    # split 2026-12-19: called
+0x00619C  func   pmg_apply_light_dir
+0x006264  func   pmg_open_node
+0x0064D8  func   pmg_close_node
+0x006508  func   pmg_draw_models_in_node
+0x0065FC  func   pmg_draw_node    # split 2026-12-19: no reference in the image
+0x006650  func   pmg_draw_node_moved
+0x006784  func   pmg_draw_node_matrix
+0x0068C0  func   pmg_draw_model_in_node    # split 2026-12-19: no reference in the image
+0x006900  func   pmg_add_to_list
+0x006944  func   pmg_end_list
+0x006994  func   pmg_clear_nodes
+0x006A2C  func   pmg_draw_model_moved    # split 2026-12-19: no reference in the image
+0x006B3C  func   pmg_draw_model
+0x006C60  func   pmg_open_group
+0x006DAC  func   pmg_close_group
+0x006E0C  func   pmg_store_matrix_mirrored    # split 2026-12-19: no reference in the image
+0x006EA0  func   pmg_store_matrix
+0x006F20  func   pmg_store_rot_mirrored    # split 2026-12-19: no reference in the image
+0x006FA8  func   pmg_store_rot    # split 2026-12-19: entered by a jump from another routine
+0x007020  func   pmg_next_matrix    # split 2026-12-19: no reference in the image
+0x00702C  func   pmg_store_matrix_jump    # split 2026-12-19: no reference in the image
+0x007034  func   pmg_store_rot_jump    # split 2026-12-19: no reference in the image
+0x00703C  func   scsi_find
+0x007110  func   scsi_copy    # split 2026-12-19: entered by a jump from another routine
+0x00723C  func   scsi_run    # split 2026-12-19: entered by a jump from another routine
+0x0072F4  func   scsi_lock    # split 2026-12-19: no reference in the image
+0x007334  func   scsi_irq
+0x0073D0  func   scsi_irq_wait
+0x007408  func   wait_33_ticks
+0x007410  func   scsi_clear_irq
+0x007434  func   sound_reset
+0x0074E0  func   sound_play
+0x007510  func   sound_play_game
+0x007540  func   sound_play_demo    # split 2026-12-19: entered by a jump from another routine
+0x007568  func   sound_queue
+0x007608  func   sound_send_byte
+0x007680  func   startup
+0x0076D8  func   icache_on
+0x007700  func   dcache_on
+0x007728  func   dcache_flush
+0x007758  func   get_kept_words
+0x00776C  func   put_kept_words
+0x007780  func   clear_ram
+0x0077A8  func   clear_fpscr
+0x0077BC  func   init_sysregs
+0x007804  func   init_pci
+0x007858  func   get_bridge_version
+0x007938  func   hook_vectors
+0x00798C  func   unhook_vectors
+0x0079C8  func   pci_read
+0x007A5C  func   pci_read_r3
+0x007A80  func   pci_write
+0x007B14  func   get_tile_version
+0x007B30  func   crom_bank_off
+0x007B4C  func   crom_bank
+0x007B84  func   clock_init
+0x007BCC  func   clock_start
+0x007C30  func   clock_hold
+0x007CA8  func   clock_stop
+0x007CE8  func   clock_hold_old    # split 2026-12-19: no reference in the image
+0x007D38  func   clock_check_old
+0x007D70  func   clock_set_default    # split 2026-12-19: no reference in the image
+0x007D88  func   clock_set
+0x007F48  func   clock_read    # split 2026-12-19: no reference in the image
+0x0080D0  func   clock_timeout    # split 2026-12-19: entered by a jump from another routine
+0x0080D4  func   battery_low_1    # split 2026-12-19: called
+0x0080D8  func   battery_low_2    # split 2026-12-19: called
+0x0080DC  func   sincos_angle_to
+0x00810C  func   mtx_translate_back
+0x008138  func   mtx_move_x
+0x008160  func   mtx_move_y
+0x008188  func   mtx_move_z
+0x0081B0  func   mtx_turn_x
+0x0081D0  func   mtx_turn_x_back
+0x0081F4  func   mtx_turn_y
+0x008214  func   mtx_turn_y_back
+0x008238  func   mtx_turn_z
+0x008258  func   mtx_turn_z_back
+0x00827C  func   mtx_scale_x
+0x0082A4  func   mtx_scale_y
+0x0082CC  func   mtx_scale_z
+0x0082F4  func   sin_squared
+0x008318  func   cos_squared
+0x00833C  func   sincos_float_to
+0x008374  func   atan2_float_c
+0x008394  func   atan2_float_at    # split 2026-12-19: no reference in the image
+0x0083BC  func   random_hash
+0x0083EC  func   dot3    # split 2026-12-19: no reference in the image
+0x0083FC  func   dot3_at    # split 2026-12-19: no reference in the image
+0x008424  func   dot2    # split 2026-12-19: no reference in the image
+0x008430  func   dot2_at    # split 2026-12-19: no reference in the image
+0x00844C  func   cross3    # split 2026-12-19: no reference in the image
+0x008484  func   cross3_at    # split 2026-12-19: no reference in the image
+0x0084D4  func   normalize3    # split 2026-12-19: no reference in the image
+0x008544  func   normalize3_at    # split 2026-12-19: no reference in the image
+0x0085B4  func   normalize2    # split 2026-12-19: no reference in the image
+0x008610  func   normalize2_at    # split 2026-12-19: no reference in the image
+0x00866C  func   dist2
+0x0086A8  func   dist2_at
+0x0086F0  func   dist3
+0x008734  func   dist3_at
+0x00878C  func   length2
+0x0087B4  func   length2_at
+0x0087E4  func   length3
+0x008810  func   length3_at
+0x008848  func   angle_between
+0x008878  func   angle_between_at
+0x0088B0  func   rotate_2d_to
+0x0088E0  func   rotate_2d_at
+0x00891C  func   add3    # split 2026-12-19: no reference in the image
+0x008948  func   add3_at    # split 2026-12-19: no reference in the image
+0x00898C  func   sub3    # split 2026-12-19: no reference in the image
+0x0089B8  func   sub3_at    # split 2026-12-19: no reference in the image
+0x0089FC  func   scale3    # split 2026-12-19: no reference in the image
+0x008A28  func   scale3_at    # split 2026-12-19: no reference in the image
+0x008A60  func   div3    # split 2026-12-19: no reference in the image
+0x008A90  func   div3_at    # split 2026-12-19: no reference in the image
+0x008ACC  func   angles_to_dir
+0x008B2C  func   angles_to_dir_at    # split 2026-12-19: no reference in the image
+0x008B9C  func   mtx_turn_axis
+0x008BBC  func   mtx_turn_axis_at    # split 2026-12-19: no reference in the image
+0x008BEC  func   mtx_point_to
+0x008C20  func   mtx_point_at    # split 2026-12-19: no reference in the image
+0x008C60  func   mtx_point_x    # split 2026-12-19: no reference in the image
+0x008C8C  func   mtx_point_y    # split 2026-12-19: no reference in the image
+0x008CB8  func   mtx_point_z    # split 2026-12-19: no reference in the image
+0x008CE4  func   mtx_unpoint_to
+0x008D18  func   mtx_unpoint_at    # split 2026-12-19: no reference in the image
+0x008D58  func   mtx_clear_pos    # split 2026-12-19: no reference in the image
+0x008D68  func   mtx_set_pos    # split 2026-12-19: no reference in the image
+0x008D78  func   mtx_set_pos_at    # split 2026-12-19: no reference in the image
+0x008D94  func   mtx_get_pos
+0x008DA4  func   mtx_vec_to
+0x008DD8  func   mtx_vec_at    # split 2026-12-19: no reference in the image
+0x008E18  func   mtx_vec_x    # split 2026-12-19: no reference in the image
+0x008E44  func   mtx_vec_y    # split 2026-12-19: no reference in the image
+0x008E70  func   mtx_vec_z    # split 2026-12-19: no reference in the image
+0x008E9C  func   mtx_unvec_to
+0x008ED0  func   mtx_unvec_at    # split 2026-12-19: no reference in the image
+0x008F10  func   normalize3_len    # split 2026-12-19: no reference in the image
+0x008F60  func   normalize3_len_at    # split 2026-12-19: no reference in the image
+0x008FB0  func   dma_copy
+0x008FC8  func   dma_run
+0x008FE0  func   dma_wait
+0x009050  func   copy_words_sum    # split 2026-12-19: no reference in the image
+0x009074  func   fill_words    # split 2026-12-19: no reference in the image
+0x009088  func   wait_ticks
+0x0090C0  func   mmu_init
+0x00910C  func   mmu_init_bats
+0x0092E8  func   mmu_init_pages
+0x009454  func   itlb_miss    # split 2026-12-19: no reference in the image
+0x009474  func   dtlb_fault    # split 2026-12-19: entered by a jump from another routine
+0x0094DC  func   dtlb_load_miss    # split 2026-12-19: no reference in the image
+0x00956C  func   dtlb_store_miss    # split 2026-12-19: no reference in the image
+0x009618  func   itlb_miss_2    # split 2026-12-19: no reference in the image
+0x009638  func   dtlb_fault_2    # split 2026-12-19: entered by a jump from another routine
+0x0096A0  func   dtlb_load_miss_2    # split 2026-12-19: no reference in the image
+0x009700  func   dtlb_store_miss_2    # split 2026-12-19: no reference in the image
+0x00977C  func   dma_find
+0x00987C  func   real3d_config_read    # split 2026-12-19: no reference in the image
+0x009934  func   real3d_config_write
+0x0099EC  func   read_video_word
+0x009A38  func   dma_unit_copy    # split 2026-12-19: entered by a jump from another routine
+0x009B38  func   dma_unit_run    # split 2026-12-19: entered by a jump from another routine
+0x009BEC  func   dma_unit_irq
+0x009C84  func   security_check
+0x009D6C  func   security_exchange
+0x009E44  func   security_start_check
+0x009EB0  data   D_9EB0    # split 2026-12-19: table in the code
+0x009FC0  func   irq_time_start
+0x009FF0  func   irq_time_end
+0x00A030  func   wait_vblank
+0x00A068  func   wait_frame_part
+0x00A0E8  func   end_frame
+0x00A370  func   wait_irq_08    # split 2026-12-19: no reference in the image
+0x00A3B8  func   wait_irq_04    # split 2026-12-19: no reference in the image
+0x00A400  func   stopwatch0_start
+0x00A40C  func   stopwatch1_start
+0x00A418  func   stopwatch2_start    # split 2026-12-19: no reference in the image
+0x00A424  func   stopwatch3_start
+0x00A430  func   stopwatch0_read
+0x00A438  func   stopwatch1_read
+0x00A440  func   stopwatch2_read    # split 2026-12-19: no reference in the image
+0x00A448  func   stopwatch3_read
+0x00A49C  func   frame_time_us
+0x00A4F0  func   rand2_seed    # split 2026-12-19: no reference in the image
+0x00A50C  func   rand2    # split 2026-12-19: no reference in the image
+0x00A548  func   rand_seed
+0x00A594  func   rand_seed_fixed    # split 2026-12-19: no reference in the image
+0x00A5BC  func   rand_next
+0x00A5EC  func   rand_next_fixed    # split 2026-12-19: no reference in the image
+0x00A614  func   save_regs
+0x00A690  func   restore_regs
+0x00A70C  func   save_regs_int    # split 2026-12-19: no reference in the image
+0x00A768  func   restore_regs_int    # split 2026-12-19: no reference in the image
+0x00A7C4  func   crash_log    # split 2026-12-19: no reference in the image
+0x00AB70  func   clear_bookkeeping
+0x00ABC4  func   main_state_step
+0x00D12C  func   sko_pick_picture
+0x00D1A4  func   sko_replay_wait    # split 2026-12-19: reached only through a table (word at 0x24474)
+0x00D1A8  func   sko_set_image_stage
+0x00D270  func   sko_waza_wait
+0x00D2E8  func   sko_trans_wait
+0x00D428  func   sko_image_disp
+0x00D4B8  func   sko_reset_stage
+0x00D598  func   sko_trans_wait2
+0x00D634  func   sko_image_stage_end    # split 2026-12-19: reached only through a table (word at 0x24490)
+0x00D638  func   sko_draw_cover
+0x00D6E0  func   fight_states_after_round    # split 2026-12-19: states of the machine above, behind a routine
+0x00DD70  func   add_match_time
+0x00DDA4  func   post_match_main_states    # split 2026-12-19: states of the machine above, behind a routine
+0x00E760  func   survival_next_match
+0x00E858  func   load_texture_set_46
+0x00E888  func   test_mode_states    # split 2026-12-19: states of the machine above, behind a routine
+0x00EB1C  func   cpu_rom_test_step
+0x00EB7C  func   cpu_ram_test_title
+0x00EC20  func   cpu_ram_test_step
+0x00EC80  func   cpu_test_end
+0x00ECCC  func   test_mode_video_states    # split 2026-12-19: states of the machine above, behind a routine
+0x00EDA0  func   video_rom_test_step
+0x00EE00  func   video_ram_test_title
+0x00EEA4  func   video_ram_test_step
+0x00EF0C  func   video_test_end
+0x00EF58  func   test_mode_screens    # split 2026-12-19: states of the machine above, behind a routine
+0x010668  func   copy_brightness_curve    # split 2026-12-19: no reference in the image
+0x010694  func   build_brightness_curve    # split 2026-12-19: no reference in the image
+0x0106EC  func   build_grey_palette
+0x010790  func   fill_curve_between
+0x010804  func   draw_test_main_menu
+0x010B10  data   D_10B10    # split 2026-12-19: table in the code
+0x010B20  func   draw_test_input_labels
+0x010E58  data   D_10E58    # split 2026-12-19: table in the code
+0x010F4C  func   draw_test_options_menu
+0x0112B0  data   D_112B0    # split 2026-12-19: table in the code
+0x0112C0  func   draw_coin_credit_settings
+0x0114F0  func   draw_lost_test_screen_1
+0x011594  func   draw_lost_test_screen_2
+0x0116E8  func   draw_coin_settings_labels
+0x011868  func   draw_lost_test_screen_3
+0x01190C  data   D_1190C    # split 2026-12-19: table in the code
+0x0119E0  func   check_abs_gt_5
+0x011A00  func   store_two_floats
+0x011A3C  func   store_three_floats
+0x011A6C  func   measure_room_to_roll
+0x011B64  func   rotate_2d_to_scratch
+0x011B94  func   mtx_pos_clear
+0x011BA4  func   xform_point_to_scratch
+0x011BD8  func   copy_player_vectors    # split 2026-12-19: no reference in the image
+0x011C28  func   calc_lying_direction
+0x011F00  func   player_move_step
+0x0120D0  func   player_landing_check
+0x0122D8  func   player_hits_wall
+0x0124AC  func   fighter_is_shown
+0x012520  func   draw_fighter_if_shown
+0x0125C8  func   draw_fighter
+0x012874  func   draw_hit_balls
+0x0129C4  func   draw_empty    # split 2026-12-19: no reference in the image
+0x0129C8  func   draw_empty2
+0x0129CC  func   draw_body_balls
+0x012A5C  func   draw_armour_pieces
+0x012BCC  func   draw_fighter_shadow
+0x012CFC  func   make_shadow_matrices
+0x012D68  func   make_shadow_matrix
+0x012E6C  func   sign_queue_clear    # split 2026-12-19: no reference in the image
+0x012EA4  func   sign_build_message_queue    # split 2026-12-19: no reference in the image
+0x0135C0  func   sign_queue_240_147
+0x013604  func   sign_queue_249_155
+0x013648  func   sign_queue_list
+0x01369C  func   sign_queue_add
+0x0136B0  func   apply_attack_hit
+0x0144AC  func   calc_hit_frame_counts
+0x0145A8  func   calc_profit_guard
+0x0145F4  func   reduce_if_repeated
+0x014664  func   calc_profit_hit
+0x01476C  func   attack_hit_rest    # split 2026-12-19: no reference in the image
+0x0147BC  func   adjust_for_armor
+0x014830  func   attack_hit_table_lookup
+0x014934  func   reaction_by_height
+0x014990  func   transform_32_points
+0x014A4C  func   get_hit_sound
+0x014B28  func   body_move
+0x014C88  func   body_add_pushes
+0x014DD4  func   body_bounce
+0x015050  func   body_point_speed
+0x0150EC  func   body_point_turn_speed    # split 2026-12-19: no reference in the image
+0x015120  func   body_push_matrix
+0x015228  func   solve_3x3
+0x015324  func   body_hits_surface
+0x0154B8  func   body_contact_point
+0x01563C  func   body_corners_to_world
+0x0156B0  func   body_draw    # split 2026-12-19: no reference in the image
+0x015730  func   body_set_box    # split 2026-12-19: no reference in the image
+0x01576C  func   body_turn_matrix
+0x0158A4  func   hit_empty
+0x015920  func   body_save_on_stack    # split 2026-12-19: no reference in the image
+0x0159B4  func   body_load_from_stack    # split 2026-12-19: no reference in the image
+0x015A4C  func   control    # split 2026-12-19: reached only through a table (word at 0x8cf54)
+0x015B38  func   control_step_player
+0x0160BC  func   control_player_step
+0x0169A0  func   control_note_stick
+0x016A70  func   control_join_buttons
+0x016B3C  func   run_commands_after_guard
+0x016B58  func   run_commands_of_stick
+0x016B74  func   run_fixed_command
+0x016BA4  func   run_commands
+0x016BF0  func   run_new_command
+0x016BF8  func   run_command_script
+0x017B70  func   update_button_hold_state
+0x017C78  func   control_hold_state
+0x017D1C  func   clear_input_history
+0x017D8C  func   record_input_history
+0x017E2C  func   input_history_to_text
+0x017EE0  func   input_history_rest
+0x017FDC  func   draw_stage
+0x01809C  func   load_stage_record
+0x018244  func   load_stage_textures
+0x0182CC  func   stage_restart
+0x018314  func   stage_start_round
+0x018374  func   stage_draw_before
+0x0183CC  func   stage_draw_after
+0x018424  func   western_light
+0x018444  func   western_draw
+0x018468  func   ac_carrier_start
+0x0184AC  func   ac_carrier_draw
+0x0184D8  func   furnace_draw
+0x0184F8  func   room_00_draw
+0x018568  func   great_bm_start
+0x0185A4  func   great_bm_draw
+0x018608  func   finish05_draw
+0x018628  func   store_draw
+0x018658  func   note_knocked_pieces
+0x018714  func   capsule_draw
+0x018738  func   tower_start    # split 2026-12-19: reached only through a table (word at 0x755dc)
+0x018754  func   tower_draw
+0x018974  func   building_start    # split 2026-12-19: reached only through a table (word at 0x7564c)
+0x018988  func   building_draw
+0x018C5C  func   hangar_draw
+0x018C84  func   dam_draw
+0x018CC4  func   museum_draw
+0x018CE8  func   adv_tower_draw
+0x018D44  func   adv_draw
+0x018D68  func   draw_stage_extras
+0x018DBC  func   height_above_ground
+0x018E10  func   return_zero_cb
+0x018E18  func   camera_load_defaults
+0x018EC8  func   camera
+0x019078  func   camera_draw_view
+0x0198F4  func   camera_draw_effects
+0x0199AC  func   camera_draw_player_1
+0x019A98  func   camera_draw_player_2
+0x019B84  func   camera_draw_stage
+0x019CE8  func   camera_draw_wipe
+0x019E40  func   camera_start_wipe
+0x019ECC  func   fighter_flash
+0x01A124  func   fighter_light
+0x01A4B8  func   scene_light
+0x01A5CC  func   fighter_spotlight
+0x01A84C  func   fade_to_white
+0x01A958  func   fade_from_white
+0x01AA90  func   set_stage_fog
+0x01AB4C  func   find_on_screen
+0x01ABC8  func   project_point
+0x01AD2C  data   D_1AD2C    # split 2026-12-19: table in the code
+0x01ADD0  func   cam_fix    # split 2026-12-19: reached only through a table (word at 0x1ad2c)
+0x01ADD4  func   cam_test    # split 2026-12-19: reached only through a table (word at 0x1ad30)
+0x01B530  func   look_angles
+0x01B5AC  func   cam_sel_init
+0x01B618  func   cam_sel    # split 2026-12-19: reached only through a table (word at 0x1ad88)
+0x01B61C  func   cam_empty3
+0x01B620  func   load_stage_light
+0x01B6A0  func   load_stage_fog
+0x01B70C  func   cam_empty4
+0x01B728  func   cam_empty5    # split 2026-12-19: no reference in the image
+0x01B72C  func   cam_empty6    # split 2026-12-19: no reference in the image
+0x01B730  func   cam_test_marker    # split 2026-12-19: called
+0x01B824  func   cam_reset_mode
+0x01B84C  func   cam_game_init
+0x01B8A8  func   cam_game
+0x01BAFC  func   fight_camera_focus
+0x01BCB8  func   fight_camera_follow
+0x01BD88  func   fight_camera_turn
+0x01BE0C  func   fight_camera_move
+0x01BFC8  func   fight_camera_check_line
+0x01C178  func   fight_camera_jump
+0x01C254  func   cam_s_rep_init    # split 2026-12-19: reached only through a table (word at 0x1ad48)
+0x01C438  func   cam_s_replay
+0x01C4A0  func   cam_sr_to_game_init
+0x01C4E8  func   cam_vic_init    # split 2026-12-19: reached only through a table (word at 0x1ad64)
+0x01C52C  func   cam_victory
+0x01C640  func   cam_rep_init
+0x01C728  func   cam_replay
+0x01CA70  func   camera_reset
+0x01CAA4  func   cam_set_init    # split 2026-12-19: reached only through a table (word at 0x1ad34)
+0x01CAE8  func   cam_set
+0x01CDD4  func   camera_track_at_fighter
+0x01CE90  func   cam_set_to_game
+0x01CF10  func   cam_lose_init    # split 2026-12-19: reached only through a table (word at 0x1ad6c)
+0x01D0D4  func   cam_lose    # split 2026-12-19: reached only through a table (word at 0x1ad70)
+0x01D174  func   cam_sic_init
+0x01D1A8  func   cam_sic
+0x01D2A0  func   camera_track_sample
+0x01D318  func   cam_adv_rep_init
+0x01D36C  func   cam_adv_replay
+0x01D5B0  func   cam_super_ko_init
+0x01D63C  func   cam_super_ko
+0x01D718  func   cam_demo_init
+0x01D79C  func   cam_demo
+0x01D87C  func   cam_nage_init
+0x01D8EC  func   cam_nage
+0x01D988  func   cam_proto1_init
+0x01D9B4  func   cam_proto1
+0x01DAA4  func   cam_proto2_init
+0x01DB50  func   proto2_focus
+0x01DD0C  func   proto2_turn
+0x01DD60  func   cam_proto2
+0x01E13C  func   cam_sel_reset
+0x01E168  func   cam_empty7
+0x01E1B4  func   vec_to_yaw_pitch
+0x01E230  func   camera_move
+0x01E4C4  func   camera_button_axes
+0x01E554  func   camera_draw_markers
+0x01E628  func   record
+0x01E708  func   record_fight_frames
+0x01E888  func   short_replay    # split 2026-12-19: no reference in the image
+0x01E8F0  func   record_write_entry
+0x01EAE4  func   short_replay_check    # split 2026-12-19: no reference in the image
+0x01EDE0  func   short_replay_start
+0x01EF24  func   short_replay_again
+0x01EFA0  func   replay_show_frame
+0x01F080  func   short_replay_play
+0x01F3E8  func   replay    # split 2026-12-19: reached only through a table (word at 0x8cfb4)
+0x01F5B0  func   replay_find_range
+0x01F668  func   replay_play_frame    # split 2026-12-19: no reference in the image
+0x01F810  func   replay_load_player_state
+0x01FA18  func   replay_go_before_start
+0x01FA40  func   debug_replay_open
+0x01FAB0  func   debug_replay_step
+0x01FC08  func   replay_advance_frame
+0x01FD08  func   DEBUG_REPLAY
+0x01FD80  func   effects_clear_memory    # split 2026-12-19: no reference in the image
+0x01FDA4  func   effect
+0x01FE28  func   effects_init
+0x01FEA0  func   effects_restart
+0x01FEF0  func   effects_move
+0x01FF50  func   effects_draw
+0x020000  func   effects_may_run
+0x020030  func   find_effect_list    # split 2026-12-19: no reference in the image
+0x020068  func   effects_call
+0x02013C  func   write_font_test
+0x02017C  func   init_tile_map_regs
+0x020240  func   copy_word_block
+0x02027C  func   copy_word_block_bswap
+0x0202B8  func   copy_halves_to_words
+0x0202FC  func   copy_words_to_halves
+0x02033C  func   fill_word_block_bswap
+0x02034C  func   fill_word_block
+0x02037C  func   swap_word_block    # split 2026-12-19: no reference in the image
+0x0203B0  func   draw_text_line
+0x020408  func   draw_text
+0x020464  func   put_picture_small_tiles    # split 2026-12-19: no reference in the image
+0x020508  func   put_picture_large_tiles    # split 2026-12-19: no reference in the image
+0x0205A0  func   store_motion_names
+0x0205BC  func   read_pads
+0x020600  func   fill_pad_record
+0x020694  func   load_tileset_at
+0x0206B8  func   load_tileset_tiles
+0x02074C  func   load_tileset_colors
+0x0207E0  func   load_tileset
+0x020884  func   copy_tiles_to_tile_ram
+0x0208D4  func   copy_tileset_colors
+0x02092C  func   copy_tiles_to_place    # split 2026-12-19: no reference in the image
+0x020980  func   load_tile_colors
+0x0209B8  func   copy_tile_colors
+0x0209F8  func   put_crom_picture    # split 2026-12-19: no reference in the image
+0x020A5C  func   update_debug_switches
+0x020C10  func   read_inputs
+0x020CD0  func   bookkeep_empty
+0x020CD4  func   bookkeep_empty2    # split 2026-12-19: no reference in the image
+0x020CD8  func   bookkeep_load_record
+0x020D10  func   bookkeep_load_rankings
+0x020D48  func   bookkeep_load_vs_diagram
+0x020D80  func   load_bookkeep_assignment
+0x020DB4  func   bookkeep_save_record
+0x020E04  func   bookkeep_save_rankings
+0x020E54  func   bookkeep_save_vs_diagram
+0x020E8C  func   save_bookkeep_assignment
+0x020EC0  func   init_bookkeep
+0x020F38  func   init_bookkeep_assignment
+0x020F74  func   bookkeep_init_all
+0x020F98  func   bookkeep_load_all
+0x021008  func   bookkeep_save_all
+0x021034  func   draw_model_1204
+0x02113C  func   draw_model_1288
+0x021214  func   draw_model_12d4_twice
+0x021300  func   check_test_button
+0x021388  func   play_char_sound_noted
+0x0213D4  func   play_char_sound
+0x02141C  func   play_stage_hit_sound
+0x021454  func   note_sound_for_replay
+0x0214E8  func   sound_test_step
+0x021640  func   win_snd_tmp
+0x021668  func   win_snd_save1    # split 2026-12-19: reached only through a table (word at 0x11c684)
+0x02167C  func   win_snd_save2    # split 2026-12-19: reached only through a table (word at 0x11c6a4)
+0x021690  func   win_snd_save3    # split 2026-12-19: reached only through a table (word at 0x11c6c4)
+0x0216A4  func   win_snd_play_ex
+0x0216E4  func   snd_test_select_entry    # split 2026-12-19: reached only through a table (word at 0x11c8a8)
+0x021728  func   snd_test_zero_sound_number    # split 2026-12-19: reached only through a table (word at 0x11c8a4)
+0x02173C  func   win_snd_test
+0x021774  func   win_snd_init
+0x021798  func   win_snd_bgm_off
+0x0217C0  func   win_snd_se_off
+0x0217E8  func   win_snd_all_off
+0x021810  func   win_snd_pause
+0x021838  func   win_snd_bgm_vol
+0x021860  func   win_snd_fade_out
+0x021888  func   win_snd_engine
+0x0218A4  func   win_cv_test
+0x021910  func   win_cv_test_clear    # split 2026-12-19: reached only through a table (word at 0x11c938)
+0x021928  func   send_stage_dspcc
+0x021960  func   play_stage_music
+0x0219E8  func   play_stage_ambience
+0x021A40  func   stop_stage_ambience
+0x021A78  func   efc_snd
+0x021AA0  func   effect_snd_step
+0x021AF8  func   part_empty
+0x021B14  func   part_empty2
+0x021B30  func   part_empty3
+0x021B4C  func   debug_display_noop    # split 2026-12-19: no reference in the image
+0x021BA0  func   ramobj_reset
+0x021BCC  func   ramobj_load
+0x021D68  func   ramobj_load_header
+0x021DDC  func   ramobj
+0x021E3C  func   ramobj_step
+0x021EE8  func   ramobj_start_dma
+0x021F80  func   ramobj_add_dma
+0x022030  func   ramobj_clear_list
+0x022060  func   ramobj_put_points_normals    # split 2026-12-19: reached only through a table (word at 0x120da0)
+0x022200  func   mesh_face_normals
+0x022300  func   mesh_point_normals
+0x022420  func   inv_sqrt_safe    # split 2026-12-19: no reference in the image
+0x022440  func   inv_sqrt
+0x022474  func   transform_point_store
+0x0224C0  func   ramobj_add
+0x0224EC  func   load_colors
+0x0225B8  func   get_costume_colors
+0x022620  func   joint_pol0    # split 2026-12-19: reached only through a table (word at 0x8cffc)
+0x022640  func   joint_pol1    # split 2026-12-19: reached only through a table (word at 0x8d014)
+0x022660  func   joint_load
+0x022798  func   joint_clear_list
+0x0227EC  func   joint_load_list
+0x022880  func   joint_step_p1
+0x0228F4  func   joint_step_p2
+0x022980  func   joint_move_list
+0x0229E0  func   joint_move
+0x022B4C  func   joint_draw
+0x022B7C  func   joint_draw_list
+0x022C44  func   joint_get_lists
+0x022C80  func   ramobj_put_points    # split 2026-12-19: reached only through a table (word at 0x120da4)
+0x022E40  func   ramobj_put_point
+0x022EC0  func   osage    # split 2026-12-19: reached only through a table (word at 0x8cfe4)
+0x022F4C  func   osage_init_fighter
+0x022FC8  func   osage_init_anchor
+0x023054  func   osage_init_piece
+0x023204  func   osage_init_solid    # split 2026-12-19: reached only through a table (word at 0x120de4)
+0x02320C  func   osage_step    # split 2026-12-19: no reference in the image
+0x0232E8  func   osage_move_fighter
+0x023374  func   osage_move_solid    # split 2026-12-19: reached only through a table (word at 0x120df0)
+0x02337C  func   osage_move_anchor
+0x02341C  func   osage_move_piece
+0x023660  func   osage_turn_yz
+0x0236D4  func   osage_turn_xz
+0x023748  func   osage_turn_zx
+0x0237BC  func   osage_turn_yx
+0x023834  func   osage_turn_x
+0x023880  func   osage_turn_y_z90
+0x0238D8  func   osage_turn_y_x90
+0x023930  func   osage_turn_z
+0x02397C  func   osage_keep_out
+0x023AA8  func   osage_keep_out_ball
+0x023AF0  func   osage_keep_out_cyl_z
+0x023B30  func   osage_keep_out_cyl_x
+0x023B70  func   osage_keep_out_cyl_y
+0x023BB0  func   osage_draw_fighter
+0x023C28  func   osage_draw_anchor    # split 2026-12-19: reached only through a table (word at 0x120e24)
+0x023C38  func   osage_draw_piece
+0x023CBC  func   osage_draw_solids
+0x023D48  func   osage_draw_ball
+0x023D80  func   osage_draw_cyl_z
+0x023DC4  func   osage_draw_cyl_x
+0x023E08  func   osage_draw_cyl_y
+0x023E44  func   osage_get_list
+0x023E98  func   osage_wind
+0x023FD4  func   osage_wind_picky
+0x024098  func   ramobj_put_reflection    # split 2026-12-19: reached only through a table (word at 0x120da8)
+0x024168  func   reflection_tex_coords
+0x024280  func   set_texture_offset    # split 2026-12-19: no reference in the image
+0x0242A4  func   ramobj_put_moved_texture    # split 2026-12-19: reached only through a table (word at 0x120dac)
+0x024354  data   D_24354    # split 2026-12-19: table in the code
+0x0246A4  func   fx00_setup    # split 2026-12-19: reached only through a table (word at 0x114fe0)
+0x0246C4  func   fx00_init
+0x024728  func   fx00_move
+0x0247C0  func   fx00_start_flash
+0x0248E8  func   fx00_find_hit_ball
+0x024918  func   fx00_draw
+0x0249B4  func   fx00_draw_flash
+0x024AF0  func   fx01_setup    # split 2026-12-19: reached only through a table (word at 0x114ffc)
+0x024AF4  func   fx01_init
+0x024BB4  func   fx01_move
+0x024D88  func   fx01_request_sparks
+0x024DB0  func   fx01_update_effects
+0x024E08  func   fx01_start_sparks
+0x024FC4  func   fx01_four_steps
+0x024FF8  func   fx01_random_spread_dir
+0x02514C  func   fx01_dir_to_angles
+0x0251A0  func   fx01_random_vector
+0x02530C  func   fx01_add_scaled_dir
+0x025388  func   fx01_move_effects
+0x02543C  func   fx01_draw
+0x02550C  func   fx01_draw_sparks
+0x02569C  func   fx02_setup    # split 2026-12-19: reached only through a table (word at 0x115018)
+0x0256A0  func   fx02_init
+0x0256FC  func   fx02_move
+0x025768  func   fx02_switch_films
+0x025804  func   fx02_draw
+0x0258A0  func   fx02_draw_films
+0x025A0C  func   fx03_setup    # split 2026-12-19: reached only through a table (word at 0x115034)
+0x025A10  func   fx03_init
+0x025A6C  func   fx03_move
+0x025AE8  func   fx03_update_pool
+0x025C74  func   fx03_draw
+0x025D10  func   fx03_draw_clouds
+0x025E60  func   fx04_setup    # split 2026-12-19: reached only through a table (word at 0x115050)
+0x025E64  func   fx04_init
+0x025EA4  func   fx04_move
+0x025F20  func   fx04_switch
+0x025FD0  func   fx04_draw
+0x02606C  func   fx04_draw_body_part_effects
+0x0261F0  func   fx05_setup    # split 2026-12-19: reached only through a table (word at 0x11506c)
+0x0261F4  func   fx05_init
+0x026268  func   fx05_move
+0x0262D4  func   fx05_start_check
+0x026314  func   fx05_stop    # split 2026-12-19: no reference in the image
+0x026328  func   fx05_draw
+0x0263C4  func   fx05_draw_flash
+0x026488  func   fx06_setup    # split 2026-12-19: reached only through a table (word at 0x115088)
+0x02648C  func   fx06_init
+0x026520  func   fx06_move
+0x0265A8  func   fx06_set_picture
+0x0265D8  func   fx06_draw
+0x026620  func   fx06_draw_picture
+0x0266BC  func   fx06_draw_at_variables
+0x026728  func   fx07_setup    # split 2026-12-19: reached only through a table (word at 0x1150a4)
+0x02672C  func   fx07_init
+0x026780  func   fx07_move
+0x0268A4  func   fx07_start_rays
+0x026908  func   fx07_place_rays
+0x026994  func   fx07_rand_direction
+0x026AAC  func   fx07_angles_from_dir
+0x026B0C  func   fx07_move_rays
+0x026B68  func   fx07_start_sparks
+0x026BB4  func   fx07_leave_trails
+0x026C00  func   fx07_leave_trail
+0x026C50  func   fx07_place_sparks
+0x026D1C  func   fx07_rand_velocity
+0x026E04  func   fx07_move_sparks
+0x026EBC  func   fx07_draw
+0x026F70  func   fx07_draw_sparks
+0x027048  func   fx07_draw_rays
+0x0270D0  func   start_winner_pose
+0x02730C  func   start_defeat_scene
+0x0274C8  func   start_opening_poses
+0x0275A8  func   choose_opening_pose
+0x0276B4  func   skip_opening_poses
+0x0277BC  func   show_fight_objects
+0x027830  func   start_basic_motion
+0x027884  func   start_pressed
+0x027900  func   fx08_setup    # split 2026-12-19: reached only through a table (word at 0x1150c0)
+0x027904  func   fx08_init
+0x027A34  func   fx08_set_sound_counts
+0x027A60  func   fx08_move
+0x027B70  func   fx08_start_broken_sides
+0x027C04  func   fx08_place_pieces
+0x027D2C  func   fx08_build_pieces
+0x027FEC  func   fx08_random_speed
+0x0280AC  func   fx08_move_pieces
+0x028240  func   fx08_stop_slow_piece
+0x028294  func   fx08_ground_height
+0x028374  func   fx08_piece_lands
+0x028420  func   fx08_draw
+0x0284F4  func   fx08_draw_pieces
+0x02855C  func   fx08_draw_film
+0x028610  func   fx09_setup    # split 2026-12-19: reached only through a table (word at 0x1150dc)
+0x028614  func   fx09_init
+0x028684  func   fx09_move
+0x02871C  func   fx09_draw
+0x02875C  func   fx09_draw_picture
+0x028840  func   fx09_draw_at_variables
+0x0288AC  func   fx10_setup    # split 2026-12-19: reached only through a table (word at 0x1150f8)
+0x0288B0  func   fx10_init
+0x0288F0  func   fx10_move
+0x02897C  func   fx10_start_flashes
+0x028A6C  func   fx10_draw
+0x028B08  func   fx10_draw_flashes
+0x028BD0  func   fx11_setup    # split 2026-12-19: reached only through a table (word at 0x115114)
+0x028BD4  func   fx11_init
+0x028C40  func   fx11_move
+0x028CB8  func   fx11_draw
+0x028D04  func   fx11_draw_picture
+0x028D90  func   fx11_draw_at_variables
+0x028E40  func   fx12_setup    # split 2026-12-19: reached only through a table (word at 0x115130)
+0x028E44  func   fx12_init
+0x028E84  func   fx12_move
+0x028EF0  func   fx12_start_flash
+0x028F10  func   fx12_draw
+0x028F7C  func   fx12_draw_flash
+0x029024  func   fx13_setup    # split 2026-12-19: reached only through a table (word at 0x11514c)
+0x029028  func   fx13_init
+0x029068  func   fx13_move
+0x0290FC  func   fx13_start_burst
+0x02918C  func   fx13_set_random_speed
+0x0291D4  func   fx13_random_numbers
+0x0292B0  func   fx13_move_sparks
+0x029358  func   fx13_body_part_matrix
+0x029384  func   fx13_draw
+0x029430  func   fx13_draw_flash
+0x0294FC  func   fx13_draw_sparks
+0x0295A8  func   fx15_setup    # split 2026-12-19: reached only through a table (word at 0x115184)
+0x0295AC  func   fx15_init
+0x0295EC  func   fx15_move
+0x0296C0  func   fx15_take_entries
+0x029710  func   fx15_take_entry
+0x029744  func   fx15_place_flashes
+0x029828  func   fx15_place_flash
+0x02986C  func   fx15_draw
+0x0298F0  func   fx15_draw_flashes
+0x029998  func   fx17_setup    # split 2026-12-19: reached only through a table (word at 0x1151bc)
+0x02999C  func   fx17_init
+0x0299F8  func   fx17_move
+0x029A7C  func   fx17_start_sparks
+0x029AE8  func   fx17_set_angles
+0x029B48  func   fx17_place_spark
+0x029D18  func   fx17_random_vector
+0x029E70  func   fx17_move_sparks
+0x029EC8  func   fx17_draw
+0x029F74  func   fx17_draw_sparks
+0x02A0B4  func   fx14_setup    # split 2026-12-19: reached only through a table (word at 0x115168)
+0x02A0B8  func   fx14_init
+0x02A23C  func   fx14_move
+0x02A3A0  func   fx14_move_step_1    # split 2026-12-19: reached only through a table (word at 0x1272a0)
+0x02A3F8  func   fx14_move_step_2
+0x02A418  func   fx14_move_step_3
+0x02A470  func   fx14_move_step_4
+0x02A490  func   fx14_empty    # split 2026-12-19: reached only through a table (word at 0x1272bc)
+0x02A494  func   fx14_thin_fog
+0x02A560  func   fx14_fade_to_white
+0x02A62C  func   fx14_draw
+0x02A690  func   fx14_draw_step_1
+0x02A7A0  func   fx14_draw_step_2
+0x02A830  func   fx14_draw_step_3
+0x02A8B8  func   fx16_setup    # split 2026-12-19: reached only through a table (word at 0x1151a0)
+0x02A8BC  func   fx16_init
+0x02A9AC  func   fx16_move
+0x02AAC8  func   fx16_move_step_1
+0x02AC78  func   fx16_move_step_2
+0x02ACF4  func   fx16_empty    # split 2026-12-19: reached only through a table (word at 0x127568)
+0x02ACF8  func   fx16_fade_to_white
+0x02ADBC  func   fx16_place_objects
+0x02AEB0  func   fx16_draw
+0x02AF14  func   fx16_draw_step_1
+0x02B0B0  func   fx16_draw_step_2
+0x02B154  func   fx18_setup    # split 2026-12-19: reached only through a table (word at 0x1151d8)
+0x02B158  func   fx18_init
+0x02B198  func   fx18_move
+0x02B1F4  func   fx18_start_or_end
+0x02B24C  func   fx18_draw
+0x02B2B0  func   fx18_draw_flash
+0x02B368  func   fx19_setup    # split 2026-12-19: reached only through a table (word at 0x1151f4)
+0x02B36C  func   fx19_init
+0x02B3D4  func   fx19_move
+0x02B46C  func   fx19_start_and_run
+0x02B4D0  func   fx19_step
+0x02B55C  func   fx19_draw
+0x02B5C0  func   fx19_draw_explosion
+0x02B66C  func   fx20_setup    # split 2026-12-19: reached only through a table (word at 0x115210)
+0x02B670  func   fx20_init
+0x02B6D0  func   fx20_move
+0x02B76C  func   fx20_start_dust
+0x02B7B8  func   fx20_draw
+0x02B854  func   fx20_draw_dust
+0x02B908  func   fx21_setup    # split 2026-12-19: reached only through a table (word at 0x11522c)
+0x02B90C  func   fx21_init
+0x02B94C  func   fx21_move
+0x02B968  func   fx21_draw
+0x02B9E4  func   fx23_setup    # split 2026-12-19: reached only through a table (word at 0x115264)
+0x02B9E8  func   fx23_init
+0x02BA58  func   fx23_move
+0x02BAB0  func   fx23_move_textures
+0x02BAF4  func   fx23_draw
+0x02BB3C  func   fx23_draw_water
+0x02BD70  func   fx22_setup    # split 2026-12-19: reached only through a table (word at 0x115248)
+0x02BD74  func   fx22_init
+0x02BDB4  func   fx22_move
+0x02BE3C  func   fx22_start_and_run
+0x02BED0  func   fx22_step_object
+0x02BF5C  func   fx22_draw
+0x02BFA0  func   fx22_draw_flames
+0x02C064  func   fx25_setup    # split 2026-12-19: reached only through a table (word at 0x11529c)
+0x02C068  func   fx25_init
+0x02C0A8  func   fx25_move
+0x02C138  func   fx25_start_splash
+0x02C1AC  func   fx25_draw
+0x02C214  func   fx25_draw_surface
+0x02C28C  func   fx25_draw_splash
+0x02C31C  func   fx26_setup    # split 2026-12-19: reached only through a table (word at 0x1152b8)
+0x02C320  func   fx26_init    # split 2026-12-19: reached only through a table (word at 0x1152bc)
+0x02C330  func   fx26_restart
+0x02C3B0  func   fx26_move
+0x02C458  func   fx26_spawn_player_tick
+0x02C488  func   fx26_start
+0x02C4E8  func   fx26_start_explosion
+0x02C5F4  func   fx26_update_moving_fx
+0x02C68C  func   fx26_start_pieces
+0x02C7E4  func   fx26_move_pieces
+0x02C8B8  func   fx26_random_speed
+0x02C96C  func   fx26_draw
+0x02C9A0  func   fx26_draw_explosions
+0x02CAD0  func   fx26_draw_pieces
+0x02CBA8  func   fx27_setup    # split 2026-12-19: reached only through a table (word at 0x1152d4)
+0x02CBAC  func   fx27_init
+0x02CBEC  func   fx27_move
+0x02CC48  func   fx27_set_state
+0x02CCA0  func   fx27_draw
+0x02CD14  func   fx27_draw_light
+0x02CDB0  func   fx28_setup    # split 2026-12-19: reached only through a table (word at 0x1152f0)
+0x02CDB4  func   fx28_init
+0x02CDF4  func   fx28_move
+0x02CE60  func   fx28_start
+0x02CF10  func   fx28_draw
+0x02CF9C  func   fx28_draw_films
+0x02D144  func   fx29_setup    # split 2026-12-19: reached only through a table (word at 0x11530c)
+0x02D148  func   fx29_init
+0x02D188  func   fx29_move
+0x02D1FC  func   fx29_start_flash
+0x02D22C  func   fx29_set_state_from_action
+0x02D2AC  func   fx29_draw
+0x02D348  func   fx29_draw_flash
+0x02D400  func   fx29_draw_film
+0x02D564  func   fx30_setup    # split 2026-12-19: reached only through a table (word at 0x115328)
+0x02D568  func   fx30_init
+0x02D5A8  func   fx30_move
+0x02D614  func   fx30_start
+0x02D6AC  func   fx30_draw
+0x02D748  func   fx30_draw_films
+0x02DAA4  func   fx24_setup    # split 2026-12-19: reached only through a table (word at 0x115280)
+0x02DAA8  func   fx24_init
+0x02DCE4  func   fx24_move
+0x02DD40  func   fx24_run_step
+0x02DDF4  func   fx24_move_step_1
+0x02DED4  func   fx24_move_step_2
+0x02DFB4  func   fx24_move_by_part
+0x02E00C  func   fx24_turn_by_part
+0x02E084  func   fx24_empty    # split 2026-12-19: reached only through a table (word at 0x1285d0)
+0x02E088  func   fx24_run_second_film
+0x02E11C  func   fx24_fade_to_white
+0x02E1E4  func   fx24_draw
+0x02E240  func   fx24_move_and_draw
+0x02E38C  func   fx24_draw_object
+0x02E408  func   fx24_draw_second_film
+0x02E464  func   fx31_setup    # split 2026-12-19: reached only through a table (word at 0x115344)
+0x02E468  func   fx31_init
+0x02E4F4  func   fx31_move
+0x02E560  func   fx31_start
+0x02E5B0  func   fx31_draw
+0x02E644  func   fx31_draw_beam
+0x02E714  func   fx31_draw_flash
+0x02E818  func   fx32_setup    # split 2026-12-19: reached only through a table (word at 0x115360)
+0x02E81C  func   fx32_init
+0x02E85C  func   fx32_move
+0x02E8AC  func   fx32_start
+0x02E8D4  func   fx32_draw
+0x02E900  func   fx32_draw_arena_part
+0x02E93C  func   fx32_draw_film
+0x02E9C4  func   fx33_setup    # split 2026-12-19: reached only through a table (word at 0x11537c)
+0x02E9C8  func   fx33_init
+0x02EA60  func   fx33_move
+0x02EB28  func   fx33_move_step_1
+0x02EC00  func   fx33_move_step_2
+0x02EC84  func   fx33_run_film
+0x02ED0C  func   fx33_empty    # split 2026-12-19: reached only through a table (word at 0x12884c)
+0x02ED10  func   fx33_move_by_part
+0x02ED50  func   fx33_turn_by_part
+0x02EDB0  func   fx33_draw
+0x02EE08  func   fx33_draw_film
+0x02EE90  func   fx33_draw_object
+0x02EF54  func   fx33_draw_step_1
+0x02EF74  func   fx33_draw_step_2
+0x02EFBC  func   fx33_draw_step_3
+0x02EFDC  func   fx34_setup    # split 2026-12-19: reached only through a table (word at 0x115398)
+0x02EFEC  func   fx34_init
+0x02F0D0  func   fx34_move
+0x02F124  func   fx34_move_pieces
+0x02F158  func   fx34_start_piece
+0x02F1D4  func   fx34_random_speed
+0x02F2D0  func   fx34_move_piece
+0x02F36C  func   fx34_run_film
+0x02F3E8  func   fx34_run_step
+0x02F478  func   fx34_turn_step_1
+0x02F518  func   fx34_turn_step_2
+0x02F5AC  func   fx34_turn_step_3
+0x02F64C  func   fx34_fade_out
+0x02F71C  func   fx34_turn_by_part
+0x02F744  func   fx34_draw
+0x02F788  func   fx34_draw_pieces
+0x02F804  func   fx34_draw_films
+0x02F8DC  func   fx34_draw_two_objects
+0x02F960  func   fx35_setup    # split 2026-12-19: reached only through a table (word at 0x1153b4)
+0x02F964  func   fx35_init    # split 2026-12-19: reached only through a table (word at 0x1153b8)
+0x02F9FC  func   fx35_restart
+0x02FA90  func   fx35_move
+0x02FB70  func   fx35_find_exhibit
+0x02FBD8  func   fx35_break_exhibit
+0x02FC80  func   fx35_place_pieces
+0x02FCFC  func   fx35_build_pieces
+0x030040  func   fx35_random_speed
+0x0300F4  func   fx35_random_turn
+0x0301F4  func   fx35_move_pieces
+0x030394  func   fx35_stop_slow_piece    # split 2026-12-19: no reference in the image
+0x0303E8  func   fx35_draw
+0x030734  func   fx35_draw_pieces
+0x0307A0  func   fx36_setup    # split 2026-12-19: reached only through a table (word at 0x1153d0)
+0x0307A4  func   fx36_init
+0x030818  func   fx36_move
+0x0308B0  func   fx36_draw_front_film
+0x0309B4  func   fx36_start_lightning
+0x030A44  func   fx36_start_second_film
+0x030A8C  func   fx36_run_texture_film
+0x030B2C  func   fx36_draw
+0x030B70  func   fx36_draw_still_part
+0x030BAC  func   fx36_draw_second_film
+0x030C34  func   fx36_draw_lightning
+0x030CCC  func   fx36_draw_texture_film
+0x030D48  func   fx37_setup    # split 2026-12-19: reached only through a table (word at 0x1153ec)
+0x030D4C  func   fx37_init
+0x030DAC  func   fx37_move
+0x030DF8  func   fx37_start_wipe
+0x030E2C  func   fx37_fill_objects
+0x030EBC  func   fx37_draw
+0x030F28  func   fx37_draw_wipe
+0x031048  func   fx37_draw_wipe_2
+0x031158  func   fx37_draw_object
+0x0311E4  func   fx37_draw_at_variables
+0x031250  func   fx38_setup    # split 2026-12-19: reached only through a table (word at 0x115408)
+0x031254  func   fx38_init
+0x031294  func   fx38_move
+0x0312EC  func   fx38_run_film
+0x031378  func   fx38_draw
+0x0313B0  func   fx38_draw_film
+0x031414  func   fx39_setup    # split 2026-12-19: reached only through a table (word at 0x115424)
+0x031418  func   fx39_init
+0x031470  func   fx39_move
+0x031498  func   fx39_run_films
+0x031568  func   fx39_draw
+0x031590  func   fx39_draw_water
+0x031640  func   fx40_setup    # split 2026-12-19: reached only through a table (word at 0x115440)
+0x031644  func   fx40_init
+0x031684  func   fx40_move
+0x0316B0  func   fx40_start_first_film
+0x0316D4  func   fx40_start_second_film
+0x0316F8  func   fx40_draw
+0x031728  func   fx40_draw_still_part
+0x031770  func   fx40_draw_first_film
+0x0317F4  func   fx40_draw_second_film
+0x031890  func   fx41_setup    # split 2026-12-19: reached only through a table (word at 0x11545c)
+0x031894  func   fx41_init
+0x0318E0  func   fx41_move
+0x031978  func   fx41_spawn_gate
+0x0319A8  func   fx41_start
+0x0319E8  func   fx41_start_pieces
+0x031A7C  func   fx41_set_random_velocity
+0x031B88  func   fx41_set_random_angles
+0x031BB4  func   fx41_move_pieces
+0x031C70  func   fx41_draw
+0x031C9C  func   fx41_draw_pieces
+0x031D9C  func   fx42_setup    # split 2026-12-19: reached only through a table (word at 0x115478)
+0x031DA0  func   fx42_init
+0x031DE0  func   fx42_move
+0x031E64  func   fx42_set_start_flag
+0x031EB0  func   fx42_draw
+0x031F44  func   fx42_draw_film
+0x03207C  func   fx43_setup    # split 2026-12-19: reached only through a table (word at 0x115494)
+0x032080  func   fx43_init
+0x0320CC  func   fx43_move
+0x03211C  func   fx43_restart_film
+0x032140  func   fx43_draw
 0x032208  func   F_32208
 0x032334  func   F_32334
 0x032448  func   F_32448
@@ -1325,6 +1492,7 @@
 0x04293C  func   F_4293C
 0x042988  func   F_42988
 0x042B78  func   F_42B78
+0x042DA0  func   F_42DA0    # split 2026-12-19: a function of its own in the source, f42b78.c
 0x042E38  func   F_42E38
 0x042E60  func   F_42E60
 0x042E88  func   F_42E88
@@ -1647,10 +1815,12 @@
 0x055054  func   F_55054
 0x0550F0  func   F_550F0
 0x055278  func   F_55278
+0x055350  func   F_55350    # split 2026-12-19: a function of its own in the source, f55278.c
 0x055380  func   F_55380
 0x055408  func   F_55408
 0x055488  func   F_55488
 0x0554C8  func   F_554C8
+0x0555C8  func   F_555C8    # split 2026-12-19: a function of its own in the source, f554c8.c
 0x0556A8  func   F_556A8
 0x0556DC  func   F_556DC
 0x055778  func   F_55778
@@ -1672,6 +1842,7 @@
 0x056430  func   F_56430
 0x0564E0  func   F_564E0
 0x05655C  func   F_5655C
+0x056798  func   F_56798    # split 2026-12-19: a function of its own in the source, f5655c.c
 0x0567AC  func   F_567AC
 0x056814  func   F_56814
 0x056928  func   F_56928
@@ -1762,6 +1933,7 @@
 0x05D010  func   F_5D010
 0x05D020  func   F_5D020
 0x05D2A0  func   F_5D2A0
+0x05D640  func   F_5D640    # split 2026-12-19: a function of its own in the source, f5d2a0.c
 0x05D660  func   F_5D660
 0x05D690  func   F_5D690
 0x05D7EC  func   F_5D7EC
@@ -1786,6 +1958,7 @@
 0x05EC74  func   F_5EC74
 0x05ECAC  func   F_5ECAC
 0x05ECE0  func   F_5ECE0
+0x05ED48  func   F_5ED48    # split 2026-12-19: a function of its own in the source, f5ece0.c
 0x05EDF8  func   F_5EDF8
 0x05EF68  func   F_5EF68
 0x05EFC8  func   F_5EFC8
@@ -1905,6 +2078,13 @@
 0x067834  func   F_67834
 0x067874  func   F_67874
 0x0678AC  func   F_678AC
+0x0678C8  func   F_678C8    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x0678E4  func   F_678E4    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x067900  func   F_67900    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x06791C  func   F_6791C    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x067938  func   F_67938    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x06796C  func   F_6796C    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x06798C  func   F_6798C    # split 2026-12-19: a function of its own in the source, f678ac.c
 0x0679C0  func   F_679C0
 0x0679DC  func   F_679DC
 0x067A08  func   F_67A08
@@ -1924,6 +2104,7 @@
 0x067E90  func   F_67E90
 0x067F04  func   F_67F04
 0x0680A0  func   F_680A0
+0x0681BC  func   F_681BC    # split 2026-12-19: a function of its own in the source, f67ddc.c
 0x068248  func   F_68248
 0x0683B0  func   F_683B0
 0x06845C  func   F_6845C
@@ -1957,6 +2138,7 @@
 0x06A974  func   F_6A974
 0x06AB98  func   F_6AB98
 0x06AC34  func   F_6AC34
+0x06AFE4  func   F_6AFE4    # split 2026-12-19: a function of its own in the source, f6ac34.c
 0x06B058  func   F_6B058
 0x06B0EC  func   F_6B0EC    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADAC)
 0x06B144  func   F_6B144    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADB0)
@@ -2055,6 +2237,7 @@
 0x0701C8  func   F_701C8
 0x070360  func   F_70360
 0x070924  func   F_70924
+0x070E84  func   F_70E84    # split 2026-12-19: a function of its own in the source, f70360.c
 0x070EA8  func   F_70EA8
 0x070EBC  func   F_70EBC
 0x070FA0  func   F_70FA0

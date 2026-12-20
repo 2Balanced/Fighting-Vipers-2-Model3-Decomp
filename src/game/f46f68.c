@@ -49,8 +49,8 @@ register Obj *cur asm("r12");
 
 extern float D_581400;
 extern const Vec D_A1780[4];
-extern float F_2F20(float, float, float);
-extern float F_2718(int), F_2720(int);
+extern float rsqrt_step2(float, float, float);
+extern float cos_angle(int), sin_angle(int);
 
 void F_46F68(float *v)
 {
@@ -86,12 +86,12 @@ void F_46F84(Player *p, Player *q)
         out = cur->f98;
         n = D_A1780;
         if (d > 0.0) {
-            t = F_2F20(d, 0.5f, 1.5f);
+            t = rsqrt_step2(d, 0.5f, 1.5f);
             x = x * t;
             z = z * t;
         } else {
-            x = F_2720(p->sB2);
-            z = -F_2718(p->sB2);
+            x = sin_angle(p->sB2);
+            z = -cos_angle(p->sB2);
         }
         for (i = 0, bit = 1; i < 4; i++, n++, out++, bit <<= 1) {
             if (mask & bit) {

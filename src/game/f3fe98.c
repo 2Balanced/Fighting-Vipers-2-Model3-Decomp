@@ -92,8 +92,8 @@ extern void F_52A98(Node *, Node *);
 extern void F_549CC(void);
 extern void F_67CB0(void);
 extern void F_43FDC(Chara *);
-extern void F_2034C(void *, int, int);
-extern void F_20240(void *, void *, int);
+extern void fill_word_block(void *, int, int);
+extern void copy_word_block(void *, void *, int);
 extern void F_42E38(unsigned short);
 
 void F_3FE98(void)
@@ -142,10 +142,10 @@ void F_3FE98(void)
         s = D_7FC7C;
     else if (g->bB8 == 2 && D_5818F6[g->b8] != 0)
         s = D_7FB64;
-    F_2034C(d, 0x58, -1);
+    fill_word_block(d, 0x58, -1);
     if (s != (Rec *)-1) {
         while (s->h2 >= 0) {
-            F_20240(d, s, 0xB);
+            copy_word_block(d, s, 0xB);
             s++;
             d++;
         }

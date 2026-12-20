@@ -6,10 +6,10 @@ typedef struct {
 } Obj;
 
 extern unsigned short D_A12D8[][16];
-extern void F_20694(unsigned short, int);
+extern void load_tileset_at(unsigned short, int);
 
 void F_3D0DC(Obj *a, Obj *b)
 {
-    F_20694(D_A12D8[a->y][a->x], 0x2c);
-    F_20694(D_A12D8[b->y][b->x], 0x2d);
+    load_tileset_at(D_A12D8[a->y][a->x], 0x2c);
+    load_tileset_at(D_A12D8[b->y][b->x], 0x2d);
 }

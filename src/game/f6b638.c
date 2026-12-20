@@ -20,9 +20,9 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern void F_1FC0(void);
+extern void mtx_push(void);
 extern void F_6B6D4(Rec *, Rec *);
-extern void F_201C(void);
+extern void mtx_pop(void);
 
 void F_6B638(void)
 {
@@ -32,7 +32,7 @@ void F_6B638(void)
     first = p = &g->a5E44;
     if (p == (Rec *)-1)
         return;
-    F_1FC0();
+    mtx_push();
     for (;;) {
         if (g->w5FAC & 1) {
             if (g->w5FAC & 0x20)
@@ -46,5 +46,5 @@ void F_6B638(void)
         F_6B6D4(first, p);
         p++;
     }
-    F_201C();
+    mtx_pop();
 }

@@ -24,12 +24,12 @@ extern const Line D_B3CE8[];
 extern Chara D_2927E4[];
 extern Book D_11F024;
 extern unsigned char D_30EDCC[];
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int F_3DD5C(char *, const char *, ...);
 
 static inline void put(char *s, int x, int y, int n)
 {
-    F_20408(s, D_30EDCC, x, y + n, 0, 0);
+    draw_text(s, D_30EDCC, x, y + n, 0, 0);
 }
 
 void F_6F58C(void)
@@ -43,7 +43,7 @@ void F_6F58C(void)
     total2 = 0;
     total = 0;
     for (i = 0; i < 2; i++)
-        F_20408(D_B3CE8[i].s, D_30EDCC, D_B3CE8[i].x, D_B3CE8[i].y, 0, 0);
+        draw_text(D_B3CE8[i].s, D_30EDCC, D_B3CE8[i].x, D_B3CE8[i].y, 0, 0);
     for (p = D_2927E4, i = 0; i < 13; i++, p++) {
         total += D_11F024.w2C0[p->no];
         total2 += D_11F024.w300[p->no];

@@ -33,10 +33,10 @@ register Player *cur asm("r12");
 extern Rec D_407368[][11];
 extern Strip D_4065A8[][11];
 extern int D_591D14;
-extern void F_1FC0(void), F_201C(void);
-extern void F_2078(float *);
-extern void F_22474(float *, float, float, float);
-extern void F_224C0();
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_load(float *);
+extern void transform_point_store(float *, float, float, float);
+extern void ramobj_add();
 
 void F_56FA8(Player *p)
 {
@@ -46,7 +46,7 @@ void F_56FA8(Player *p)
     float (*m1)[12], (*m2)[12];
     float v[3];
 
-    F_1FC0();
+    mtx_push();
     id = p->b8;
     m1 = p->m6338;
     m2 = p->m6878;
@@ -60,18 +60,18 @@ void F_56FA8(Player *p)
                 continue;
             }
         }
-        F_2078(m2[r->b6[0]]);
+        mtx_load(m2[r->b6[0]]);
         out = r->pts[0][cur->w44 * 2];
-        F_22474(out, r->f8[0], r->f8[1], r->f8[2]);
-        F_2078(m1[r->b6[0]]);
+        transform_point_store(out, r->f8[0], r->f8[1], r->f8[2]);
+        mtx_load(m1[r->b6[0]]);
         out = r->pts[0][cur->w44 * 2 + 1];
-        F_22474(out, r->f8[0], r->f8[1], r->f8[2]);
-        F_2078(m2[r->b6[1]]);
+        transform_point_store(out, r->f8[0], r->f8[1], r->f8[2]);
+        mtx_load(m2[r->b6[1]]);
         out = r->pts[1][cur->w44 * 2];
-        F_22474(out, r->f14[0], r->f14[1], r->f14[2]);
-        F_2078(m1[r->b6[1]]);
+        transform_point_store(out, r->f14[0], r->f14[1], r->f14[2]);
+        mtx_load(m1[r->b6[1]]);
         out = r->pts[1][cur->w44 * 2 + 1];
-        F_22474(out, r->f14[0], r->f14[1], r->f14[2]);
+        transform_point_store(out, r->f14[0], r->f14[1], r->f14[2]);
         out = D_4065A8[id][i].out;
         n = cur->w44 * 2 + 1;
         for (j = 0; j < 17; j++) {
@@ -82,7 +82,7 @@ void F_56FA8(Player *p)
             n--;
             n = n >= 0 ? n : 33;
         }
-        F_224C0(&D_4065A8[id][i]);
+        ramobj_add(&D_4065A8[id][i]);
     }
-    F_201C();
+    mtx_pop();
 }

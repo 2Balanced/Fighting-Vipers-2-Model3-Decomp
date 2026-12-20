@@ -1,5 +1,5 @@
 /* FUNC 0x587C8 0xBC */
-extern float F_2E64(float);
+extern float rsqrt_fast(float);
 
 float F_587C8(float *out, float x, float y, float z,
               float cx, float cy, float cz, float r)
@@ -10,7 +10,7 @@ float F_587C8(float *out, float x, float y, float z,
     float d = dx * dx + dy * dy + dz * dz;
 
     if (d > r * r) {
-        d = r * F_2E64(d);
+        d = r * rsqrt_fast(d);
         x = d * dx + cx;
         y = d * dy + cy;
         z = d * dz + cz;

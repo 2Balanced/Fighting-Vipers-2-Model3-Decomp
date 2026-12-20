@@ -1,10 +1,13 @@
 /* FUNC 0x59970 0x2BC */
+/* DATA 0x27963A */
 extern unsigned int D_58FD50;
 extern int D_581404;
-extern unsigned char D_27963A, D_58145F;
+extern unsigned char D_58145F;
 extern void F_3C02C(unsigned short, short, short, short);
 extern void F_3C0C8(unsigned short, short, short, short);
 extern void F_3BE94(short w, short h, short x, short y, short f);
+
+unsigned char D_27963A = 0;
 
 /* The round timer. */
 void F_59970(void)

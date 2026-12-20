@@ -53,7 +53,7 @@ register G *g asm("r14");
 
 extern float D_5813E8;
 extern int F_42E60(unsigned short);
-extern void F_43C1C(int, int), F_43BD8(int, int), F_122D8(void), F_4B364(void);
+extern void F_43C1C(int, int), F_43BD8(int, int), player_hits_wall(void), F_4B364(void);
 
 void F_4B3C0(void)
 {
@@ -97,7 +97,7 @@ void F_4B3C0(void)
         g->bBA = 2;
         break;
     case 2:
-        F_122D8();
+        player_hits_wall();
         if (g->w0 & 0x20000000)
             break;
         g->f58 = g->s1A36;
@@ -110,7 +110,7 @@ void F_4B3C0(void)
         g->bBA = 4;
         break;
     case 3:
-        F_122D8();
+        player_hits_wall();
         if (g->s5E < g->s1A36)
             break;
         F_4B364();

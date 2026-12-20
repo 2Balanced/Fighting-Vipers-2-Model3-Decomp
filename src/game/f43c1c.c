@@ -22,13 +22,13 @@ typedef struct {
 register Globals *g asm("r14");
 
 extern float D_58172C[2];
-extern void F_11B64(float, float, int);
+extern void rotate_2d_to_scratch(float, float, int);
 
 void F_43C1C(int a, int b)
 {
     if (a & 0x20000000) {
         if (!(g->b1A72 & 1)) {
-            F_11B64(g->f61E8, g->f61F0, g->s1A0C);
+            rotate_2d_to_scratch(g->f61E8, g->f61F0, g->s1A0C);
             g->f10 -= D_58172C[0];
             g->f18 -= D_58172C[1];
         }

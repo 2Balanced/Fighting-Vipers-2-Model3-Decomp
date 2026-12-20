@@ -97,9 +97,9 @@ extern float D_5817F4;
 extern Vec2 D_58172C;
 extern int F_42E60(unsigned short);
 extern void F_43BD8(int, int);
-extern void F_122D8(void);
+extern void player_hits_wall(void);
 extern Cmd *F_411CC(unsigned short, unsigned char);
-extern void F_11B64(float, float, int);
+extern void rotate_2d_to_scratch(float, float, int);
 extern void F_43E84(short);
 extern void *F_43CBC(unsigned char);
 
@@ -167,7 +167,7 @@ void F_4C4D4(unsigned char no)
         case 4:
             if (g->s5E < g->s1A36) {
                 if (f & 0x8000000)
-                    F_122D8();
+                    player_hits_wall();
                 if (!(g2->w1AE8 & 0x2000) && (f & 0x1000) && g->s5E <= g->s1A4C) {
                     g->w50 = 0x1000000;
                     g->w0 &= ~0x8000000;
@@ -196,10 +196,10 @@ void F_4C4D4(unsigned char no)
                     x += p->f4;
                     z += p->fC;
                 }
-                F_11B64(x, z, g2->h1B0C);
+                rotate_2d_to_scratch(x, z, g2->h1B0C);
                 x = g2->f1AB4 - D_58172C.x;
                 z = g2->f1ABC - D_58172C.z;
-                F_11B64(g->f61E8, g->f61F0, g->hC);
+                rotate_2d_to_scratch(g->f61E8, g->f61F0, g->hC);
                 x = x - (g->f10 - D_58172C.x);
                 y = g->f61EC - g2->f1AD0;
                 z = z - (g->f18 - D_58172C.z);

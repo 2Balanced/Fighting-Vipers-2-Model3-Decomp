@@ -1,13 +1,16 @@
 /* FUNC 0x5B800 0x28C */
+/* DATA 0x279657 */
 typedef struct Player Player;
 
 extern Player *D_7511C, *D_75120;
-extern unsigned char D_58FD98, D_58FD99, D_58FDB3, D_58FDA3, D_279655, D_279657;
+extern unsigned char D_58FD98, D_58FD99, D_58FDB3, D_58FDA3, D_279655;
 extern int D_58FD5C, D_274634;
 extern void F_5E684(void), F_3DA94(void), F_3DC8C(void), F_3CFC0(void), F_3CC14(void), F_5CC4C(void);
 extern void F_3C7DC(void), F_3D1EC(Player *, Player *), F_596A8(void), F_5B7A0(void), F_3D304(void);
 extern void F_3D3DC(void), F_5D2A0(void), F_5C870(void), F_5B6E4(void), F_5E59C(void), F_5E4AC(void);
 extern void F_3D8D8(void), F_5EBBC(void), F_3D7D4(void), F_3D744(void), F_5EB2C(void);
+
+unsigned char D_279657 = 0;
 
 void F_5B800(void)
 {

@@ -14,7 +14,7 @@ typedef struct {
 register Globals *g asm("r14");
 
 extern void F_6845C(void);
-extern void F_7510(int);
+extern void sound_play_game(int);
 extern void F_68A54(Rec *);
 extern void F_68BF8(Rec *);
 extern void F_68F10(Rec *);
@@ -29,7 +29,7 @@ void F_683B0(void)
     count = 0;
     if (g->field_F44 & 0x30) {
         F_6845C();
-        F_7510(0xA02E01);
+        sound_play_game(0xA02E01);
     }
     p = &g->array[0];
     i = 23;

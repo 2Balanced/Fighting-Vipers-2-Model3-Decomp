@@ -1,5 +1,6 @@
 /* FUNC 0x554C8 0x1E0 */
 /* RODATA 0xA25E8 */
+/* DATA 0x274FE8 */
 /* F_554C8 and F_555C8 (only reached through a pointer, so it has no symbol of
    its own): one file, their constant pools follow each other. */
 typedef struct {
@@ -31,7 +32,10 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Params *D_75124;
-extern float D_274FE8, D_274FEC, D_274FF0, D_275000, D_275004;
+extern float D_274FF0, D_275000, D_275004;
+
+float D_274FE8 = 0.2;
+float D_274FEC = 0.08;
 
 void F_554C8(Obj *p, int mask, unsigned char *t)
 {

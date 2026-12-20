@@ -55,11 +55,11 @@ extern int D_591D14;
 extern float D_5817F4;
 extern unsigned char D_580F00;
 extern char D_30E050[], D_30E054[], D_30E058[], D_30E05C[], D_30E060[], D_30E064[], D_30E068[], D_30E06C[], D_30E070[], D_30E084[], D_30E088[];
-extern float F_2718(int), F_2720(int);
-extern int F_A438();
-extern void F_A40C(void), F_404D8(void), F_4067C(void), F_40528(void), F_446D4(void), F_4293C(void), F_41250(void), F_48604(void), F_48FF4(void), F_41364(void), F_41444(void),
-    F_11F00(void), F_42988(void), F_683B0(void), F_67DDC(void), F_42818(void), F_44B78(void), F_53484(void);
-extern void F_14990(void *, void *);
+extern float cos_angle(int), sin_angle(int);
+extern int stopwatch1_read();
+extern void stopwatch1_start(void), F_404D8(void), F_4067C(void), F_40528(void), F_446D4(void), F_4293C(void), F_41250(void), F_48604(void), F_48FF4(void), F_41364(void), F_41444(void),
+    player_move_step(void), F_42988(void), F_683B0(void), F_67DDC(void), F_42818(void), F_44B78(void), F_53484(void);
+extern void transform_32_points(void *, void *);
 
 void F_40134(void)
 {
@@ -71,8 +71,8 @@ void F_40134(void)
     g2 = g->p44;
     if (!(D_591D14 & 0x4000000)) {
         g->w0 |= 0x10000;
-        g->f5FC8 = F_2720(g->s1AE);
-        g->f5FCC = F_2718(g->s1AE);
+        g->f5FC8 = sin_angle(g->s1AE);
+        g->f5FCC = cos_angle(g->s1AE);
         if (g->b8 == 0) {
             F_404D8();
             if (g2->w0 & 1)
@@ -123,50 +123,50 @@ void F_40134(void)
                 g->b605A--;
         }
         g->w0 = w;
-        F_A438(D_30E050);
-        F_A40C();
+        stopwatch1_read(D_30E050);
+        stopwatch1_start();
         F_446D4();
         F_4293C();
         F_41250();
         F_48604();
         F_48FF4();
         F_41364();
-        F_A438(D_30E054);
-        F_A40C();
+        stopwatch1_read(D_30E054);
+        stopwatch1_start();
         F_41444();
-        F_A438(D_30E058);
-        F_A40C();
-        F_11F00();
-        F_A438(D_30E05C);
-        F_A40C();
+        stopwatch1_read(D_30E058);
+        stopwatch1_start();
+        player_move_step();
+        stopwatch1_read(D_30E05C);
+        stopwatch1_start();
         F_42988();
-        F_A438(D_30E060);
-        F_A40C();
+        stopwatch1_read(D_30E060);
+        stopwatch1_start();
         F_683B0();
-        F_A438(D_30E064);
-        F_A40C();
+        stopwatch1_read(D_30E064);
+        stopwatch1_start();
         F_67DDC();
-        F_A438(D_30E068);
-        F_A40C();
+        stopwatch1_read(D_30E068);
+        stopwatch1_start();
         F_42818();
-        F_A438(D_30E06C);
-        F_A40C();
+        stopwatch1_read(D_30E06C);
+        stopwatch1_start();
         F_44B78();
-        F_A438(D_30E070);
-        F_A40C();
+        stopwatch1_read(D_30E070);
+        stopwatch1_start();
         if (!(D_580F00 & 0x20))
             F_53484();
     }
     if (D_580F00 & 0x20)
         F_53484();
-    F_A438(D_30E084);
-    F_A40C();
+    stopwatch1_read(D_30E084);
+    stopwatch1_start();
     t = g->pDBC;
     g->pDBC = g->pDC0;
     g->pDC0 = t;
-    F_14990(g->m6338, g->pDBC);
-    F_14990(g->m6878, g->pDCC);
-    F_A438(D_30E088);
-    F_A40C();
+    transform_32_points(g->m6338, g->pDBC);
+    transform_32_points(g->m6878, g->pDCC);
+    stopwatch1_read(D_30E088);
+    stopwatch1_start();
     g->w0 |= 0x1000000;
 }

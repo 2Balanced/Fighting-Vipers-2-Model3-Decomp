@@ -1,4 +1,5 @@
 /* FUNC 0x550F0 0x188 */
+/* DATA 0x274FE2 */
 typedef struct {
     float x, y, z;
 } Vec;
@@ -32,10 +33,11 @@ typedef struct {
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern short D_274FE2;
-extern short F_2AA4(float, float);
-extern float F_2DB0(float);
+extern short atan2_angle(float, float);
+extern float sqrt_fast(float);
 extern short F_55380(unsigned short, unsigned short);
+
+short D_274FE2 = 0;
 
 void F_550F0(int flags, Out *out)
 {
@@ -53,9 +55,9 @@ void F_550F0(int flags, Out *out)
     dz = q->z - p->z;
     dy = q->y - p->y;
 
-    a = F_2AA4(-dz, dx);
-    dx = F_2DB0(dx * dx + dz * dz);
-    b = F_2AA4(dy, dx);
+    a = atan2_angle(-dz, dx);
+    dx = sqrt_fast(dx * dx + dz * dz);
+    b = atan2_angle(dy, dx);
     c = -a;
     g->s5D5E = g->s1AE + c;
     g->s5D5C = b - 0x4000;

@@ -1,12 +1,14 @@
 /* FUNC 0x59760 0x210 */
 /* RODATA 0xB0EC8 */
+/* DATA 0x279648 */
 extern int D_58FD50;
 extern unsigned int D_581438;
-extern int D_279648;
 extern unsigned char D_58145A, D_58145B;
 extern unsigned short D_152914[], D_152988[], D_1529FC[], D_152A70[], D_152AE4[], D_152B58[], D_152BCC[], D_152C40[], D_152CB4[], D_152D28[], D_152D9C[];
 extern unsigned short D_152E10[], D_152E84[], D_152EF8[], D_152F6C[], D_152FE0[], D_153054[], D_1530C8[], D_15313C[], D_1531B0[], D_153224[], D_153298[];
 extern void F_3BC18(unsigned short *s, short color, short x, short y, short f);
+
+int D_279648 = 0;
 
 void F_59760(void)
 {

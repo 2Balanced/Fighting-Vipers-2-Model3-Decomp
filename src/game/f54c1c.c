@@ -21,7 +21,7 @@ typedef struct {
     float x, y, z;                 /* 0x0 */
 } Vec;
 
-extern float F_2DB0(float);
+extern float sqrt_fast(float);
 extern void F_54CDC(float *, float *, float *, float, float, float);
 
 void F_54C1C(Obj *o, float s)
@@ -52,7 +52,7 @@ void F_54CDC(float *out, float *a, float *b, float t, float dx, float dz)
     v.x = out[0] = t * a[0] + s * b[0];
     v.y = out[3] = t * a[3] + s * b[3];
     v.z = out[6] = t * a[6] + s * b[6];
-    len = F_2DB0(v.x * v.x + v.y * v.y + v.z * v.z);
+    len = sqrt_fast(v.x * v.x + v.y * v.y + v.z * v.z);
     if (len > 1.1920929e-07f) {
         k = 1.0 / len;
         out[0] *= k;
@@ -68,14 +68,14 @@ void F_54CDC(float *out, float *a, float *b, float t, float dx, float dz)
     d.x = c.y * v.z - c.z * v.y;
     d.y = c.z * v.x - c.x * v.z;
     d.z = c.x * v.y - c.y * v.x;
-    len = F_2DB0(d.x * d.x + d.y * d.y + d.z * d.z);
+    len = sqrt_fast(d.x * d.x + d.y * d.y + d.z * d.z);
     if (len > 1.1920929e-07f) {
         k = 1.0 / len;
         out[1] = d.x * k;
         out[4] = d.y * k;
         out[7] = d.z * k;
     }
-    len = F_2DB0(c.x * c.x + c.y * c.y + c.z * c.z);
+    len = sqrt_fast(c.x * c.x + c.y * c.y + c.z * c.z);
     if (len > 1.1920929e-07f) {
         k = 1.0 / len;
         out[2] = c.x * k;

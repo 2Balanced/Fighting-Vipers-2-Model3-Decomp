@@ -5,16 +5,16 @@ typedef struct {
     float z;    /* 0x8 */
 } Vec3;
 
-extern void F_8CE4(Vec3 *);
+extern void mtx_unpoint_to(Vec3 *);
 extern int F_58C3C(Vec3 *, Vec3 *, float, float, float, float, float);
-extern void F_8BEC(Vec3 *, float, float, float);
+extern void mtx_point_to(Vec3 *, float, float, float);
 
 int F_58BB4(Vec3 *a, Vec3 *b)
 {
     int result;
 
-    F_8CE4(b);
+    mtx_unpoint_to(b);
     result = F_58C3C(a, b, b->x, b->z, b->y, a->x, a->z);
-    F_8BEC(b, b->x, b->z, b->y);
+    mtx_point_to(b, b->x, b->z, b->y);
     return result;
 }

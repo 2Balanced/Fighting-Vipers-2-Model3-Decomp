@@ -1,29 +1,29 @@
 /* FUNC 0x3C7DC 0x130 */
-extern void F_2074C(int, int);
+extern void load_tileset_colors(int, int);
 
 void F_3C7DC(void)
 {
-    F_2074C(0x45, 1);
-    F_2074C(0x46, 3);
-    F_2074C(0xe, 5);
-    F_2074C(0xf, 6);
-    F_2074C(3, 7);
-    F_2074C(0x4f, 8);
-    F_2074C(6, 0xb);
-    F_2074C(8, 0xf);
-    F_2074C(0xa, 0x12);
-    F_2074C(0xb, 0x14);
-    F_2074C(0xc, 0x15);
-    F_2074C(0x10, 0x16);
-    F_2074C(0x13, 0x17);
-    F_2074C(0xd, 0x19);
-    F_2074C(0x20, 0x1a);
-    F_2074C(0x16, 0x1b);
-    F_2074C(0x17, 0x22);
-    F_2074C(0x3b, 0x28);
-    F_2074C(0x3c, 0x29);
-    F_2074C(0x3d, 0x2a);
-    F_2074C(0x3e, 0x2b);
-    F_2074C(0x1a, 0x2c);
-    F_2074C(0x43, 0x2e);
+    load_tileset_colors(0x45, 1);
+    load_tileset_colors(0x46, 3);
+    load_tileset_colors(0xe, 5);
+    load_tileset_colors(0xf, 6);
+    load_tileset_colors(3, 7);
+    load_tileset_colors(0x4f, 8);
+    load_tileset_colors(6, 0xb);
+    load_tileset_colors(8, 0xf);
+    load_tileset_colors(0xa, 0x12);
+    load_tileset_colors(0xb, 0x14);
+    load_tileset_colors(0xc, 0x15);
+    load_tileset_colors(0x10, 0x16);
+    load_tileset_colors(0x13, 0x17);
+    load_tileset_colors(0xd, 0x19);
+    load_tileset_colors(0x20, 0x1a);
+    load_tileset_colors(0x16, 0x1b);
+    load_tileset_colors(0x17, 0x22);
+    load_tileset_colors(0x3b, 0x28);
+    load_tileset_colors(0x3c, 0x29);
+    load_tileset_colors(0x3d, 0x2a);
+    load_tileset_colors(0x3e, 0x2b);
+    load_tileset_colors(0x1a, 0x2c);
+    load_tileset_colors(0x43, 0x2e);
 }

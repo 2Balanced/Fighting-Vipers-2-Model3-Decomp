@@ -39,14 +39,14 @@ register G *g asm("r14");
 
 extern float D_5819BC[];
 extern Stage *D_58FD90;
-extern void F_2078(float *);
-extern void F_20D4(float *);
-extern void F_21C0(void *);
-extern void F_2610(float, float, float);
-extern void F_8238(unsigned short), F_81F4(unsigned short), F_81B0(unsigned short);
+extern void mtx_load(float *);
+extern void mtx_store(float *);
+extern void mtx_mul(void *);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_z(unsigned short), mtx_turn_y(unsigned short), mtx_turn_x(unsigned short);
 extern void F_67B18(int, int, int);
-extern void F_6B3C(int);
-extern void F_8D94(Vec *);
+extern void pmg_draw_model(int);
+extern void mtx_get_pos(Vec *);
 extern float F_44860(float, float);
 
 void F_6B6D4(Part *a, Part *b)
@@ -56,65 +56,65 @@ void F_6B6D4(Part *a, Part *b)
 
     if (g->w5FAC & 1) {
         if (b->b12 == 1)
-            F_2078(g->w5FB0);
+            mtx_load(g->w5FB0);
         else
-            F_2078(g->w5FB4);
+            mtx_load(g->w5FB4);
         if (b->b10 != 0)
-            F_2610(b->f20, b->f24, b->f28);
+            mtx_translate(b->f20, b->f24, b->f28);
         if (g->bB8 == 7 && (g->w0 & 0x2000000))
-            F_2610(0.0f, 0.0f, 0.22f);
-        F_8238(b->h1E);
-        F_81F4(b->h1C);
-        F_81B0(b->h1A);
-        F_20D4(D_5819BC);
+            mtx_translate(0.0f, 0.0f, 0.22f);
+        mtx_turn_z(b->h1E);
+        mtx_turn_y(b->h1C);
+        mtx_turn_x(b->h1A);
+        mtx_store(D_5819BC);
         F_67B18(0, g->b8 * 8, -1);
         if (g->w5FAC & 0x20)
-            F_6B3C(b->s6);
+            pmg_draw_model(b->s6);
         else
-            F_6B3C(b->s4);
+            pmg_draw_model(b->s4);
         if (D_58FD90->b6E != 0) {
-            F_2078(g->m6DB8);
-            F_21C0(D_5819BC);
-            F_8D94(&v);
+            mtx_load(g->m6DB8);
+            mtx_mul(D_5819BC);
+            mtx_get_pos(&v);
             if (F_44860(v.x, v.z) < 0.0 || g->b604E != 0) {
-                F_2078(g->m6DE8);
-                F_21C0(D_5819BC);
+                mtx_load(g->m6DE8);
+                mtx_mul(D_5819BC);
             }
             if (g->w5FAC & 0x20)
                 n = b->sE;
             else
                 n = b->sC;
             if (n > 0)
-                F_6B3C(n);
+                pmg_draw_model(n);
         }
     } else if (b->b11 >= 0) {
         float (*m)[12] = g->m6338;
 
-        F_2078(m[b->b11]);
+        mtx_load(m[b->b11]);
         if (b->b10 != 0) {
-            F_2610(a->f20, a->f24, a->f28);
-            F_8238(a->h18);
-            F_81F4(a->h16);
-            F_81B0(a->h14);
+            mtx_translate(a->f20, a->f24, a->f28);
+            mtx_turn_z(a->h18);
+            mtx_turn_y(a->h16);
+            mtx_turn_x(a->h14);
         }
-        F_2610(b->f20, b->f24, b->f28);
-        F_8238(b->h18);
-        F_81F4(b->h16);
-        F_81B0(b->h14);
-        F_20D4(D_5819BC);
+        mtx_translate(b->f20, b->f24, b->f28);
+        mtx_turn_z(b->h18);
+        mtx_turn_y(b->h16);
+        mtx_turn_x(b->h14);
+        mtx_store(D_5819BC);
         F_67B18(0, g->b8 * 8, -1);
-        F_6B3C(b->s2);
+        pmg_draw_model(b->s2);
         if (D_58FD90->b6E != 0) {
-            F_2078(g->m6DB8);
-            F_21C0(D_5819BC);
-            F_8D94(&v);
+            mtx_load(g->m6DB8);
+            mtx_mul(D_5819BC);
+            mtx_get_pos(&v);
             if (F_44860(v.x, v.z) < 0.0 || g->b604E != 0) {
-                F_2078(g->m6DE8);
-                F_21C0(D_5819BC);
+                mtx_load(g->m6DE8);
+                mtx_mul(D_5819BC);
             }
             n = b->sA;
             if (n > 0)
-                F_6B3C(n);
+                pmg_draw_model(n);
         }
     }
 }

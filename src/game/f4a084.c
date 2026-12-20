@@ -89,11 +89,11 @@ register Player *g2 asm("r15");
 
 extern float D_5813E8, D_5813F8, D_581400, D_5817F4;
 extern int F_42E38(unsigned short);
-extern void F_43BD8(int, int), F_7510(int), F_21388(int);
+extern void F_43BD8(int, int), sound_play_game(int), play_char_sound_noted(int);
 extern void F_491F0(void), F_4A8F8(void);
-extern float F_866C(float, float, float, float);
-extern void F_80DC(int, float *);
-extern float F_2718(int), F_2720(int);
+extern float dist2(float, float, float, float);
+extern void sincos_angle_to(int, float *);
+extern float cos_angle(int), sin_angle(int);
 
 void F_4A084(void)
 {
@@ -165,7 +165,7 @@ void F_4A1C0(void)
 /* Movement state: case 0 works out the speed for the move (towards the
    nearest wall, along a target point, or straight ahead), case 1 keeps
    closing in on the target.  `h` is one variable with two uses (z distance
-   and tolerance), and F_7510 is called in both arms of an `if`: both can
+   and tolerance), and sound_play_game is called in both arms of an `if`: both can
    only be seen in the original's scheduling and register numbers. */
 void F_4A240(void)
 {
@@ -205,11 +205,11 @@ void F_4A240(void)
             pt[2][1] = pt[1][0] = lim;
             pt[0][0] = pt[2][0] = g2->f1AB4;
             pt[1][1] = pt[3][1] = g2->f1ABC;
-            d[0] = F_866C(x, z, pt[0][0], pt[0][1]);
-            d[1] = F_866C(x, z, pt[1][0], pt[1][1]);
-            d[2] = F_866C(x, z, pt[2][0], pt[2][1]);
+            d[0] = dist2(x, z, pt[0][0], pt[0][1]);
+            d[1] = dist2(x, z, pt[1][0], pt[1][1]);
+            d[2] = dist2(x, z, pt[2][0], pt[2][1]);
             k = 0;
-            d[3] = F_866C(x, z, pt[3][0], pt[3][1]);
+            d[3] = dist2(x, z, pt[3][0], pt[3][1]);
             min = d[0];
             for (i = 1; i < 4; i++) {
                 if (min > d[i]) {
@@ -235,7 +235,7 @@ void F_4A240(void)
                 float a = g->f1A18, b = g->f1A1C;
                 float cx, cz, dx, r, d;
 
-                F_80DC(g->hB4, m);
+                sincos_angle_to(g->hB4, m);
                 z -= a * m[1] - b * m[0];
                 x -= -a * m[0] + b * m[1];
                 cx = g->f94;
@@ -298,16 +298,16 @@ void F_4A240(void)
                 }
                 s *= lim / t;
                 ang = g->sC;
-                g->f1C = s * F_2720(ang);
-                g->f24 = -s * F_2718(ang);
+                g->f1C = s * sin_angle(ang);
+                g->f24 = -s * cos_angle(ang);
             }
         }
         F_43BD8(g->w0, g->w6C);
         g->bBA = st + 1;
         if (f & 0x8000000)
-            F_7510(0xA02E06);
+            sound_play_game(0xA02E06);
         else
-            F_7510(0xA02E06);
+            sound_play_game(0xA02E06);
         break;
     }
     case 1:
@@ -344,9 +344,9 @@ void F_4A240(void)
             F_4A8F8();
         } else {
             if (f & 0x20000000)
-                F_21388(2);
+                play_char_sound_noted(2);
             else
-                F_21388(1);
+                play_char_sound_noted(1);
             g->wEFC = 0;
             g->bF2A = 0;
             g->u4C.w = 0;

@@ -1,19 +1,27 @@
 /* FUNC 0x34ECC 0x1C4 */
-/* RODATA 0xA09B0 */
+/* RODATA 0xA08A4 */
+/* DATA 0x274248 */
 extern int D_580C00[], D_580C2C[];
 extern int D_580C1C[], D_580BC8[], D_580BD4[], D_580C3C[];
 extern int D_580BEC;
 extern int D_1104AC, D_1104B0, D_1104B4, D_1104B8;
-extern char D_274248[];
-extern int F_1F90(char *, char *);
+extern int next_test_value(char *, char *);
 extern void F_355CC(void), F_356DC(int), F_35BE0(int);
 extern void F_36100(int *, int), F_36750(int *, int);
 extern void F_37218(int, int, int, int, int, int, int, int, int, int *, int, int);
 
+/* The menu of the memory tests, ended by 0. */
+char *D_274248[] = {
+    "Check Culling Memory", "Check Polygon Memory", "Check Polygon FIFO",
+    "Check Depth Buffer Memory 0", "Check Depth Buffer Memory 1", "Check Video Memory 0",
+    "Check Video Memory 1", "Check Texture Memory 00", "Check Texture Memory 01",
+    "Check Texture Memory 10", "Check Texture Memory 11", 0,
+};
+
 void F_34ECC(void)
 {
     for (;;) {
-        switch (F_1F90("Memory Test Menu", D_274248)) {
+        switch (next_test_value("Memory Test Menu", D_274248)) {
         case 0:
             F_355CC();
             break;

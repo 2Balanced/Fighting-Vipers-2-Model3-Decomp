@@ -15,7 +15,7 @@ typedef struct {
 extern Player *D_7511C, *D_75120;
 extern Stat D_11F7E0[];
 extern unsigned char D_581452, D_581453, D_120554;
-extern void F_20E54(void);
+extern void bookkeep_save_vs_diagram(void);
 
 void F_701C8(void)
 {
@@ -56,5 +56,5 @@ void F_701C8(void)
             break;
         }
     }
-    F_20E54();
+    bookkeep_save_vs_diagram();
 }

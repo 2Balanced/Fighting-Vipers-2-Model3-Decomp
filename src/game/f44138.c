@@ -1,4 +1,5 @@
 /* FUNC 0x44138 0x13C */
+/* DATA 0x2748D0 */
 typedef struct {
     char pad0[0xB8];
     unsigned char bB8, bB9;        /* 0xB8 */
@@ -10,12 +11,17 @@ typedef struct {
     unsigned short h6A[2];         /* 0x6A */
 } Chara;
 
-extern Player **D_2748D0[];
 extern Chara *D_7F9CC[];
 extern unsigned char D_2748B8[], D_2748BC[];
 extern int D_2750DC, D_2750E0, D_2750D4, D_2750CC, D_2750C8, D_2750C4;
 extern void F_55A3C(int, int, int, int);
 extern void F_55A04();
+
+extern Player *D_7511C[];
+extern Player *D_75120[];
+
+/* Where the addresses of the two fighters' records are kept. The last two words aren't used here. */
+Player **D_2748D0[] = {D_7511C, D_75120, (Player **)0x3B23D70A, (Player **)0x3D000000};
 
 void F_44138(unsigned char no)
 {

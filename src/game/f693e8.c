@@ -22,9 +22,9 @@ register Player *g asm("r14");
 extern unsigned char D_581452, D_58FDA3;
 extern int D_591D14;
 extern Ent *D_872C8[];
-extern void F_1FC0(void), F_201C(void);
-extern void F_2610(float, float, float);
-extern void F_2430(int), F_6B3C(int);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_rot_y_back(int), pmg_draw_model(int);
 
 void F_693E8(void)
 {
@@ -43,20 +43,20 @@ void F_693E8(void)
     x = g->x;
     y = g->y;
     z = g->z;
-    F_1FC0();
-    F_2610(x, y, z);
+    mtx_push();
+    mtx_translate(x, y, z);
     n = 2;
     while ((unsigned int)n-- > 0) {
         if (n & 1)
             id = a;
         else
             id = b;
-        F_1FC0();
-        F_2430(n * 0x7FF8);
-        F_6B3C(id);
-        F_201C();
+        mtx_push();
+        mtx_rot_y_back(n * 0x7FF8);
+        pmg_draw_model(id);
+        mtx_pop();
     }
-    F_201C();
+    mtx_pop();
     if (!(D_591D14 & 0x4000000) && (g->w0 & 0x10000)) {
         i++;
         if (i > 0x3F) {

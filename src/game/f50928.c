@@ -1,5 +1,6 @@
 /* FUNC 0x50928 0x414 */
 /* RODATA 0xA2380 */
+/* DATA 0x274A10 */
 typedef struct {
     float f0;                      /* 0x0 */
     unsigned int w4;               /* 0x4 */
@@ -21,11 +22,12 @@ typedef struct {
 register Player *g asm("r14");
 
 extern Mot D_FF980008[];
-extern unsigned int D_274A10;
 extern int D_274A14, D_3179D0, D_3179D4;
 extern float D_274A18;
 extern void F_41444(void), F_53484(void);
 extern void F_507F0(Arg *);
+
+unsigned int D_274A10 = 0;
 
 void F_50928(Arg *a, Arg *b, void (*fn)(void))
 {

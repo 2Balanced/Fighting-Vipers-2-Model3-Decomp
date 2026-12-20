@@ -24,7 +24,7 @@
 #define to_char(n) ((n) + '0')
 
 extern int F_3DD2C(const char *);                       /* strlen */
-extern char *F_1E34(char *, const char *);              /* strcpy */
+extern char *str_copy(char *, const char *);              /* strcpy */
 extern double F_3DE14(double, double *);                /* modf */
 extern char *F_3E78C(double, int *, char *, char *, char, char *); /* round */
 extern char *F_3E930(char *, int, int);                 /* exponent */
@@ -39,7 +39,7 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
 
     if ((hi & 0x7FF00000) == 0x7FF00000) {
         if ((hi & 0xFFFFF) == 0)
-            F_1E34(startp, hi < 0 ? "-infinity" : "infinity");
+            str_copy(startp, hi < 0 ? "-infinity" : "infinity");
         else if (hi & 0x80000)
             strcpy(startp, "QNaN");
         else

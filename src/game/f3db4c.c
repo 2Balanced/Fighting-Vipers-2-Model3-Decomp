@@ -1,20 +1,20 @@
 /* FUNC 0x3DB4C 0xA0 */
-extern void F_20694(int, int);
+extern void load_tileset_at(int, int);
 extern unsigned char D_120557;
 
 void F_3DB4C(void)
 {
-    F_20694(0x1e, 0xe);
-    F_20694(0x1f, 0x12);
-    F_20694(0x52, 0x13);
-    F_20694(0x53, 0x14);
-    F_20694(0x3f, 0x15);
+    load_tileset_at(0x1e, 0xe);
+    load_tileset_at(0x1f, 0x12);
+    load_tileset_at(0x52, 0x13);
+    load_tileset_at(0x53, 0x14);
+    load_tileset_at(0x3f, 0x15);
     if (D_120557 == 0) {
-        F_20694(0x51, 0x1d);
-        F_20694(0x42, 0x20);
+        load_tileset_at(0x51, 0x1d);
+        load_tileset_at(0x42, 0x20);
     } else {
-        F_20694(0x50, 0x1d);
-        F_20694(0x4e, 0x20);
+        load_tileset_at(0x50, 0x1d);
+        load_tileset_at(0x4e, 0x20);
     }
-    F_20694(0x49, 0x25);
+    load_tileset_at(0x49, 0x25);
 }

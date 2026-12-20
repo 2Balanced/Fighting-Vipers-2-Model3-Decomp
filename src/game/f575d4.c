@@ -33,10 +33,10 @@ extern float D_431C48[2][4][0x2000];
 extern char D_2766D0[], D_276720[], D_276738[], D_276750[], D_276954[], D_27696C[], D_2768CC[], D_2767F4[], D_276844[], D_2769BC[], D_276A60[], D_276AE8[];
 extern unsigned char D_120557;
 extern int D_581438;
-extern float *F_21BCC();
+extern float *ramobj_load();
 extern void F_57BF4(Player *, Chain *, void *);
-extern void F_1FC0(void), F_213C(void), F_201C(void);
-extern void F_20D4(float *);
+extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
+extern void mtx_store(float *);
 
 void F_575D4(Player *p)
 {
@@ -49,29 +49,29 @@ void F_575D4(Player *p)
     no = p->b8;
     switch (p->bB8) {
     case 1:
-        F_21BCC(&D_471C48[no][0], 0x4FB, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][0], 0x4FB, D_431C48[no][0]);
         F_57BF4(p, &D_471C48[no][0], D_2766D0);
-        F_21BCC(&D_471C48[no][1], 0x14B1, D_431C48[no][2]);
+        ramobj_load(&D_471C48[no][1], 0x14B1, D_431C48[no][2]);
         D_471C48[no][1].p40 = D_471C48[no][0].p40;
         break;
     case 2:
-        F_21BCC(&D_471C48[no][0], 0x502, D_431C48[no][0]);
-        F_21BCC(&D_471C48[no][1], 0x503, D_431C48[no][1]);
-        F_21BCC(&D_471C48[no][2], 0x504, D_431C48[no][2]);
+        ramobj_load(&D_471C48[no][0], 0x502, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][1], 0x503, D_431C48[no][1]);
+        ramobj_load(&D_471C48[no][2], 0x504, D_431C48[no][2]);
         F_57BF4(p, &D_471C48[no][0], D_276720);
         F_57BF4(p, &D_471C48[no][1], D_276738);
         F_57BF4(p, &D_471C48[no][2], D_276750);
         break;
     case 11:
-        b = F_21BCC(&D_471C48[no][0], 0x50D, D_431C48[no][0]);
-        b = F_21BCC(&D_471C48[no][1], 0x510, b);
-        b = F_21BCC(&D_471C48[no][2], 0x511, b);
-        b = F_21BCC(&D_471C48[no][3], 0x506, b);
-        b = F_21BCC(&D_471C48[no][4], 0x50A, b);
-        b = F_21BCC(&D_471C48[no][5], 0x509, b);
-        b = F_21BCC(&D_471C48[no][6], 0x508, b);
-        b = F_21BCC(&D_471C48[no][7], 0x50B, b);
-        F_21BCC(&D_471C48[no][8], 0x507, b);
+        b = ramobj_load(&D_471C48[no][0], 0x50D, D_431C48[no][0]);
+        b = ramobj_load(&D_471C48[no][1], 0x510, b);
+        b = ramobj_load(&D_471C48[no][2], 0x511, b);
+        b = ramobj_load(&D_471C48[no][3], 0x506, b);
+        b = ramobj_load(&D_471C48[no][4], 0x50A, b);
+        b = ramobj_load(&D_471C48[no][5], 0x509, b);
+        b = ramobj_load(&D_471C48[no][6], 0x508, b);
+        b = ramobj_load(&D_471C48[no][7], 0x50B, b);
+        ramobj_load(&D_471C48[no][8], 0x507, b);
         F_57BF4(p, &D_471C48[no][0], D_2768CC);
         F_57BF4(p, &D_471C48[no][1], D_276954);
         F_57BF4(p, &D_471C48[no][2], D_27696C);
@@ -84,13 +84,13 @@ void F_575D4(Player *p)
         }
         break;
     case 3:
-        F_21BCC(&D_471C48[no][0], 0x56C, D_431C48[no][0]);
-        F_21BCC(&D_471C48[no][1], 0x5AC, D_431C48[no][2]);
+        ramobj_load(&D_471C48[no][0], 0x56C, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][1], 0x5AC, D_431C48[no][2]);
         F_57BF4(p, &D_471C48[no][0], D_2767F4);
         F_57BF4(p, &D_471C48[no][1], D_276844);
         break;
     case 0:
-        F_21BCC(&D_471C48[no][0], 0x512, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][0], 0x512, D_431C48[no][0]);
         F_57BF4(p, &D_471C48[no][0], D_2769BC);
         break;
     case 6:
@@ -98,15 +98,15 @@ void F_575D4(Player *p)
             for (i = 0; i < 3; i++)
                 D_471C48[no][i].s28 = 0;
         } else {
-        F_21BCC(&D_471C48[no][0], 0x525, D_431C48[no][0]);
-        F_21BCC(&D_471C48[no][1], 0x14AD, D_431C48[no][2]);
+        ramobj_load(&D_471C48[no][0], 0x525, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][1], 0x14AD, D_431C48[no][2]);
         F_57BF4(p, &D_471C48[no][0], D_276A60);
         F_57BF4(p, &D_471C48[no][1], D_276AE8);
         }
         break;
     case 4:
-        b = F_21BCC(&D_471C48[no][0], 0x4F8, D_431C48[no][0]);
-        F_21BCC(&D_471C48[no][1], 0x43A, b);
+        b = ramobj_load(&D_471C48[no][0], 0x4F8, D_431C48[no][0]);
+        ramobj_load(&D_471C48[no][1], 0x43A, b);
         for (i = 0; i < 2; i++) {
             s = D_471C48[no][i].p3C;
             d = D_471C48[no][i].p40;
@@ -117,9 +117,9 @@ void F_575D4(Player *p)
         break;
     }
     m = p->m6338;
-    F_1FC0();
-    F_213C();
+    mtx_push();
+    mtx_identity();
     for (i = 0; i < 24; i++)
-        F_20D4(m[i]);
-    F_201C();
+        mtx_store(m[i]);
+    mtx_pop();
 }

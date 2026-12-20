@@ -1,5 +1,5 @@
 /* FUNC 0x6CA30 0x88 */
-extern void F_6B3C(int);
+extern void pmg_draw_model(int);
 
 void F_6CA30(short *t)
 {
@@ -8,5 +8,5 @@ void F_6CA30(short *t)
     for (i = 0; i < 6; i++)
         for (j = 0; j < 6; j++, k++)
             if (t[k] != -1)
-                F_6B3C(t[k]);
+                pmg_draw_model(t[k]);
 }

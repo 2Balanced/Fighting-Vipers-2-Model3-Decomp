@@ -22,14 +22,14 @@ typedef struct {
 
 register Player *g asm("r14");
 
-extern void F_1FC0(void), F_201C(void), F_213C(void);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void F_52CF4(void *, int);
 extern void F_51B08(void *, void *, float);
 extern void F_5464C(void *);
 extern void F_52948(void *, void *);
-extern void F_2610(float, float, float);
-extern void F_81F4(int);
-extern void F_21C0(float *), F_20D4(float *);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_y(int);
+extern void mtx_mul(float *), mtx_store(float *);
 
 void F_53AD0(void)
 {
@@ -39,7 +39,7 @@ void F_53AD0(void)
     float (*a)[12];
     float (*b)[12];
 
-    F_1FC0();
+    mtx_push();
     d = 0;
     f = g->w0;
     t = g->f58;
@@ -55,20 +55,20 @@ void F_53AD0(void)
     if (f & 0x2000000)
         F_5464C(g->p237C);
     F_52948(g->p237C, g->p2374);
-    F_213C();
-    F_2610(g->x, g->y, g->z);
-    F_81F4(-g->hC);
+    mtx_identity();
+    mtx_translate(g->x, g->y, g->z);
+    mtx_turn_y(-g->hC);
     a = g->m67B8;
     b = g->m6CF8;
     for (i = 0; i < 2; i++, a++, b++) {
-        F_1FC0();
-        F_21C0(*a);
-        F_20D4(*a);
-        F_201C();
-        F_1FC0();
-        F_21C0(*b);
-        F_20D4(*b);
-        F_201C();
+        mtx_push();
+        mtx_mul(*a);
+        mtx_store(*a);
+        mtx_pop();
+        mtx_push();
+        mtx_mul(*b);
+        mtx_store(*b);
+        mtx_pop();
     }
-    F_201C();
+    mtx_pop();
 }

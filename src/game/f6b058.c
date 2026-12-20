@@ -1,6 +1,6 @@
 /* FUNC 0x6B058 0x94 */
-extern float F_2720(unsigned short);
-extern float F_2718(unsigned short);
+extern float sin_angle(unsigned short);
+extern float cos_angle(unsigned short);
 extern unsigned short D_580B78, D_580B7A;
 extern float D_580B74;
 
@@ -21,7 +21,7 @@ void F_6B058(void)
 
     p = D_7515C;
     D_580B78 += D_580B7A;
-    p->d = D_580B74 * F_2720(D_580B78);
-    p->e = D_580B74 * F_2718(D_580B78);
+    p->d = D_580B74 * sin_angle(D_580B78);
+    p->e = D_580B74 * cos_angle(D_580B78);
     p->c = D_580B78;
 }

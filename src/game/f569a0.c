@@ -7,7 +7,7 @@ typedef struct {
     char pad2[0x8];
 } Rec;                  /* 0x28 bytes */
 
-extern void F_20240(void *, void *, int);
+extern void copy_word_block(void *, void *, int);
 extern unsigned int D_580A18, D_580A1C;
 
 void F_569A0(Rec *a3, Rec *a4, int a5, int n)
@@ -17,7 +17,7 @@ void F_569A0(Rec *a3, Rec *a4, int a5, int n)
 
     acc = 0;
     for (i = 0; i < n; i++, a4++, a3++) {
-        F_20240(a4, a3, 10);
+        copy_word_block(a4, a3, 10);
         x = LOAD_LE32(&a4->val);
         D_580A18 = x;
         if (x & 0x1000000) {

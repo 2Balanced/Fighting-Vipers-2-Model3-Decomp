@@ -1,20 +1,20 @@
 /* FUNC 0x3DC8C 0xA0 */
-extern void F_2074C(int, int);
+extern void load_tileset_colors(int, int);
 extern unsigned char D_120557;
 
 void F_3DC8C(void)
 {
-    F_2074C(0x1E, 0xE);
-    F_2074C(0x1F, 0x12);
-    F_2074C(0x52, 0x13);
-    F_2074C(0x53, 0x14);
-    F_2074C(0x3F, 0x15);
+    load_tileset_colors(0x1E, 0xE);
+    load_tileset_colors(0x1F, 0x12);
+    load_tileset_colors(0x52, 0x13);
+    load_tileset_colors(0x53, 0x14);
+    load_tileset_colors(0x3F, 0x15);
     if (D_120557 == 0) {
-        F_2074C(0x51, 0x1D);
-        F_2074C(0x42, 0x20);
+        load_tileset_colors(0x51, 0x1D);
+        load_tileset_colors(0x42, 0x20);
     } else {
-        F_2074C(0x50, 0x1D);
-        F_2074C(0x4E, 0x20);
+        load_tileset_colors(0x50, 0x1D);
+        load_tileset_colors(0x4E, 0x20);
     }
-    F_2074C(0x49, 0x25);
+    load_tileset_colors(0x49, 0x25);
 }

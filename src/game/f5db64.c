@@ -1,9 +1,11 @@
 /* FUNC 0x5DB64 0x44 */
+/* DATA 0x27963B */
 extern short D_279642;
 extern short D_580D50;
 extern unsigned char D_279641;
-extern unsigned char D_27963C;
-extern unsigned char D_27963B;
+
+unsigned char D_27963B = 0;
+unsigned char D_27963C = 0;
 
 void F_5DB64(void)
 {

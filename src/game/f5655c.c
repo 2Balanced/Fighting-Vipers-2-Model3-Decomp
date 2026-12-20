@@ -7,7 +7,7 @@ extern unsigned char *D_580D18, *D_580D1C, *D_580D3C, D_3C2D84[];
 extern int D_580D14, D_580D28;
 extern unsigned int D_580D2C;
 extern unsigned char D_58FDBB;
-extern int F_A49C(void);
+extern int frame_time_us(void);
 
 #define GETC(c) { c = *src++; if (--n == 0) break; }
 
@@ -57,7 +57,7 @@ void F_5655C(unsigned char *src, int n, unsigned char *dst)
                 r &= 0xFFF;
             }
         }
-        if (D_58FDBB == 0 || (F_A49C(), F_A49C() <= 0x40C8))
+        if (D_58FDBB == 0 || (frame_time_us(), frame_time_us() <= 0x40C8))
             continue;
         D_580D18 = src;
         D_580D14 = n;

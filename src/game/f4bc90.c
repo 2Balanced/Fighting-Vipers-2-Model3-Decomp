@@ -42,7 +42,7 @@ register Player *g asm("r14");
 
 extern Vec2 D_58172C;
 extern int F_42E38(unsigned short);
-extern void F_11A6C(void);
+extern void measure_room_to_roll(void);
 extern void F_4BC2C(char *, unsigned char);
 
 void F_4BC90(void)
@@ -103,7 +103,7 @@ void F_4BC90(void)
         else if (k & 8)
             F_4BC2C(p->b96, 3);
         else {
-            F_11A6C();
+            measure_room_to_roll();
             x = D_58172C.x;
             y = D_58172C.y;
             if (k & 0x10) {

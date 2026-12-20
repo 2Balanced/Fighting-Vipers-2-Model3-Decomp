@@ -12,13 +12,13 @@ typedef struct {
 } Ctrl;
 
 extern Ctrl D_5819F8;
-extern void F_1FC0(void);
-extern void F_2610(float, float, float);
-extern void F_25E8(float, float, float);
-extern void F_81F4(int);
-extern void F_8238(int);
-extern void F_6B3C(int);
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_scale(float, float, float);
+extern void mtx_turn_y(int);
+extern void mtx_turn_z(int);
+extern void pmg_draw_model(int);
+extern void mtx_pop(void);
 
 void F_67088(void)
 {
@@ -31,12 +31,12 @@ void F_67088(void)
     unsigned char i;
 
     for (i = 0; i <= 3; i++) {
-        F_1FC0();
-        F_2610(v[i].x, v[i].y, v[i].z);
-        F_25E8(100.0f, 100.0f, 100.0f);
-        F_81F4(v[i].a + D_5819F8.b * 0x80);
-        F_8238(0x2000);
-        F_6B3C(v[i].b);
-        F_201C();
+        mtx_push();
+        mtx_translate(v[i].x, v[i].y, v[i].z);
+        mtx_scale(100.0f, 100.0f, 100.0f);
+        mtx_turn_y(v[i].a + D_5819F8.b * 0x80);
+        mtx_turn_z(0x2000);
+        pmg_draw_model(v[i].b);
+        mtx_pop();
     }
 }

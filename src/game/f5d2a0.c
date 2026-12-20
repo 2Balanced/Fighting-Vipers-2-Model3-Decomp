@@ -19,7 +19,7 @@ extern char D_277B44[], D_277B74[], D_277BA4[], D_277BD4[];
 extern Player *D_7511C, *D_75120;
 extern short D_279628;
 
-extern void F_209B8(char *, int, int, int);
+extern void copy_tile_colors(char *, int, int, int);
 
 void F_5D2A0(void)
 {
@@ -61,12 +61,12 @@ void F_5D2A0(void)
         n = p->wF44 & 1;
     switch (n) {
     case 1:
-        F_209B8(a[D_279628], 1, 0, 0x14);
-        F_209B8(a[D_279628], 2, 0, 0x14);
+        copy_tile_colors(a[D_279628], 1, 0, 0x14);
+        copy_tile_colors(a[D_279628], 2, 0, 0x14);
         break;
     case 2:
-        F_209B8(c[D_279628], 1, 0, 0x14);
-        F_209B8(c[D_279628], 2, 0, 0x14);
+        copy_tile_colors(c[D_279628], 1, 0, 0x14);
+        copy_tile_colors(c[D_279628], 2, 0, 0x14);
         break;
     }
     if (p->wF44 & 8)
@@ -75,12 +75,12 @@ void F_5D2A0(void)
         n = (p->wF44 >> 1) & 1;
     switch (n) {
     case 1:
-        F_209B8(b[D_279628], 1, 1, 0x14);
-        F_209B8(b[D_279628], 2, 1, 0x14);
+        copy_tile_colors(b[D_279628], 1, 1, 0x14);
+        copy_tile_colors(b[D_279628], 2, 1, 0x14);
         break;
     case 2:
-        F_209B8(e[D_279628], 1, 1, 0x14);
-        F_209B8(e[D_279628], 2, 1, 0x14);
+        copy_tile_colors(e[D_279628], 1, 1, 0x14);
+        copy_tile_colors(e[D_279628], 2, 1, 0x14);
         break;
     }
     p = D_75120;
@@ -90,12 +90,12 @@ void F_5D2A0(void)
         n = p->wF44 & 1;
     switch (n) {
     case 1:
-        F_209B8(a[D_279628], 3, 0, 0x14);
-        F_209B8(a[D_279628], 4, 0, 0x14);
+        copy_tile_colors(a[D_279628], 3, 0, 0x14);
+        copy_tile_colors(a[D_279628], 4, 0, 0x14);
         break;
     case 2:
-        F_209B8(c[D_279628], 3, 0, 0x14);
-        F_209B8(c[D_279628], 4, 0, 0x14);
+        copy_tile_colors(c[D_279628], 3, 0, 0x14);
+        copy_tile_colors(c[D_279628], 4, 0, 0x14);
         break;
     }
     if (p->wF44 & 8)
@@ -104,12 +104,12 @@ void F_5D2A0(void)
         n = (p->wF44 >> 1) & 1;
     switch (n) {
     case 1:
-        F_209B8(b[D_279628], 3, 1, 0x14);
-        F_209B8(b[D_279628], 4, 1, 0x14);
+        copy_tile_colors(b[D_279628], 3, 1, 0x14);
+        copy_tile_colors(b[D_279628], 4, 1, 0x14);
         break;
     case 2:
-        F_209B8(e[D_279628], 3, 1, 0x14);
-        F_209B8(e[D_279628], 4, 1, 0x14);
+        copy_tile_colors(e[D_279628], 3, 1, 0x14);
+        copy_tile_colors(e[D_279628], 4, 1, 0x14);
         break;
     }
     D_279628++;

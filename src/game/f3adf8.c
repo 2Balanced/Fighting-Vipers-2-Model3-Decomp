@@ -1,4 +1,5 @@
 /* FUNC 0x3ADF8 0x50 */
+/* DATA 0x274358 */
 typedef struct {
     char pad[0x28];
     unsigned char a;                    /* 0x28 */
@@ -7,11 +8,12 @@ typedef struct {
     unsigned char c;                    /* 0x2D */
 } Obj;
 
-extern char D_274358[];
 extern short D_30EDCC[];
-extern void F_20408(char *, short *, int, int, int, int);
+extern void draw_text(char *, short *, int, int, int, int);
+
+char D_274358[4] = "\034";
 
 void F_3ADF8(Obj *o, int *p)
 {
-    F_20408(D_274358, D_30EDCC, o->a + 1, o->b + o->c + 2, p, 0);
+    draw_text(D_274358, D_30EDCC, o->a + 1, o->b + o->c + 2, p, 0);
 }

@@ -11,7 +11,7 @@ extern int D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, D_580C54;
 extern unsigned int D_300288[], D_300000[];
 extern char D_15[], D_16[], D_17[], D_18[], D_19[], D_1A[];
 extern void F_335A0();
-extern void F_3B88(char *);
+extern void fatal_error(char *);
 
 void F_348E8(void)
 {
@@ -34,43 +34,43 @@ void F_348E8(void)
         p3 = buf[1];
         p4 = buf[0];
         if ((e ^ 0x416C7057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((j ^ 0x416C3057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((r ^ 0x316C4057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((v ^ 0x416C5057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p2 ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((v2 ^ 0x416C5057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p3 ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p4 ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if (e != 0x416C7057 && e != 0x516C7057)
-            F_3B88(D_19);
+            fatal_error(D_19);
         if (j != 0x416C3057)
-            F_3B88(D_15);
+            fatal_error(D_15);
         if (r != 0x316C4057)
-            F_3B88(D_16);
+            fatal_error(D_16);
         if (v != 0x416C5057 && v != 0x516C5057)
-            F_3B88(D_17);
+            fatal_error(D_17);
         if (p != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         if (p2 != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         if (v2 != 0x416C5057 && v2 != 0x516C5057)
-            F_3B88(D_17);
+            fatal_error(D_17);
         if (p3 != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         if (p4 != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         if (v != v2)
-            F_3B88(D_17);
+            fatal_error(D_17);
         break;
     case 1:
         F_335A0(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
@@ -81,29 +81,29 @@ void F_348E8(void)
         p = buf[1];
         p2 = buf[0];
         if ((e ^ 0x416C7057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((j ^ 0x416C3057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((r ^ 0x316C4057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((v ^ 0x416C5057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if ((p2 ^ 0x316C6057) & 0xFFFFFFF)
-            F_3B88(D_1A);
+            fatal_error(D_1A);
         if (e != 0x416C7057 && e != 0x516C7057)
-            F_3B88(D_19);
+            fatal_error(D_19);
         if (j != 0x416C3057)
-            F_3B88(D_15);
+            fatal_error(D_15);
         if (r != 0x316C4057)
-            F_3B88(D_16);
+            fatal_error(D_16);
         if (v != 0x416C5057 && v != 0x516C5057)
-            F_3B88(D_17);
+            fatal_error(D_17);
         if (p != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         if (p2 != 0x316C6057)
-            F_3B88(D_18);
+            fatal_error(D_18);
         break;
     }
     D_580CA4.p = p >> 28;

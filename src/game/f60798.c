@@ -1,5 +1,6 @@
 /* FUNC 0x60798 0x59C */
 /* RODATA 0xB1728 */
+/* DATA 0x279690 */
 /* Blinking messages on the free side of the character select: insert coin / press start, credits, wins. */
 typedef struct {
     char pad0[0x180];
@@ -9,13 +10,15 @@ typedef struct {
 extern unsigned short D_273FD8[], D_273F30[], D_27414C[], D_2741A0[], D_27402C[], D_274080[], D_273F84[];
 extern Book D_11F024;
 extern int D_5819F8;
-extern unsigned char D_58FDAA, D_279690, D_580D7C, D_120557, D_580D75;
+extern unsigned char D_58FDAA, D_580D7C, D_120557, D_580D75;
 extern signed char D_580D7A;
 extern const signed char D_B30D4[];
 extern void F_3BC18();
 extern void F_3BE94(short, short, short, short, short);
 extern void F_3C384(char *, short, short, short);
 extern int F_3DD5C(char *, const char *, ...);
+
+unsigned char D_279690 = 0;
 
 void F_60798(void)
 {

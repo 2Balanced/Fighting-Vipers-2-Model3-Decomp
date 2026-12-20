@@ -1,29 +1,29 @@
 /* FUNC 0x3C6AC 0x130 */
-extern void F_206B8(int, int);
+extern void load_tileset_tiles(int, int);
 
 void F_3C6AC(void)
 {
-    F_206B8(0x45, 1);
-    F_206B8(0x46, 3);
-    F_206B8(0xE, 5);
-    F_206B8(0xF, 6);
-    F_206B8(3, 7);
-    F_206B8(0x4F, 8);
-    F_206B8(6, 0xB);
-    F_206B8(8, 0xF);
-    F_206B8(0xA, 0x12);
-    F_206B8(0xB, 0x14);
-    F_206B8(0xC, 0x15);
-    F_206B8(0x10, 0x16);
-    F_206B8(0x13, 0x17);
-    F_206B8(0xD, 0x19);
-    F_206B8(0x20, 0x1A);
-    F_206B8(0x16, 0x1B);
-    F_206B8(0x17, 0x22);
-    F_206B8(0x3B, 0x28);
-    F_206B8(0x3C, 0x29);
-    F_206B8(0x3D, 0x2A);
-    F_206B8(0x3E, 0x2B);
-    F_206B8(0x1A, 0x2C);
-    F_206B8(0x43, 0x2E);
+    load_tileset_tiles(0x45, 1);
+    load_tileset_tiles(0x46, 3);
+    load_tileset_tiles(0xE, 5);
+    load_tileset_tiles(0xF, 6);
+    load_tileset_tiles(3, 7);
+    load_tileset_tiles(0x4F, 8);
+    load_tileset_tiles(6, 0xB);
+    load_tileset_tiles(8, 0xF);
+    load_tileset_tiles(0xA, 0x12);
+    load_tileset_tiles(0xB, 0x14);
+    load_tileset_tiles(0xC, 0x15);
+    load_tileset_tiles(0x10, 0x16);
+    load_tileset_tiles(0x13, 0x17);
+    load_tileset_tiles(0xD, 0x19);
+    load_tileset_tiles(0x20, 0x1A);
+    load_tileset_tiles(0x16, 0x1B);
+    load_tileset_tiles(0x17, 0x22);
+    load_tileset_tiles(0x3B, 0x28);
+    load_tileset_tiles(0x3C, 0x29);
+    load_tileset_tiles(0x3D, 0x2A);
+    load_tileset_tiles(0x3E, 0x2B);
+    load_tileset_tiles(0x1A, 0x2C);
+    load_tileset_tiles(0x43, 0x2E);
 }

@@ -84,18 +84,126 @@ zero padding between them:
 | Table of sets, 0x1A0824 | u32 count, then {tiles, colours} per set | 196 |
 | Table of layouts, 0x1A08E8 | u32 count, then {layout, set} per layout | 1,660 |
 
-- `F_20694(set, bank)` loads a set: 0-0x41 through a table in the banked ROM (0xFF300000),
-  0x42-0x59 through the one here. F_20884 writes the tiles, F_208D4 the colours.
+- `load_tileset_at(set, bank)` loads a set: 0-0x41 through a table in the banked ROM (0xFF300000),
+  0x42-0x59 through the one here. copy_tiles_to_tile_ram writes the tiles, copy_tileset_colors the colours.
 - F_3BC18 and F_3BD08 draw a layout from its address. No code was found that uses the table
   of layouts, but its set numbers (0 = set 0x42) fit: no layout asks for a tile its set does
   not have, and the last tile of each set is used by one of its layouts.
-- The rest, 0x74B80-0x12F284 and 0x274248-0x293A9E, is tables and text: moves, lists of
-  pointers, numbers, strings and the starting values of variables.
+- The rest, 0x74B80-0x12F284 and 0x274248-0x293A9E, is tables and text, and is source now. The
+  largest pieces, each explained at the top of its file:
+
+  | File in `src/data/` | What | Bytes |
+  |---|---|---|
+  | `moves.s` | Every move of every fighter: motion, hit, timing, and what happens at which frame | 228,536 |
+  | `camera.s` | Curves the camera follows | 100,408 |
+  | `commands.s` | A small program for each fighter that turns stick and buttons into the next move | 98,132 |
+  | `skeletons.c` | 64 bones for each fighter: name, place, turn, children | 59,504 |
+  | `boundary_scan.c` | The self-test of the board's chips: what it sends through their test port (JTAG) and what it expects back | 56,088 |
+  | `names.s`, `sounds.s` | The 631 sounds with their original names, and the lists of each fighter | 49,292 |
+  | `menus.s` | 97 windows of the debug menu, which shows and changes nearly every variable | 39,096 |
+  | `fighters.s`, `armour.s` | Models, hands, heads, weight, armour and the places of the body a blow can hit | 37,736 |
+  | `cpu.s`, `cpu_lists.s` | The computer player: 684 sequences of buttons, and when it picks which | 32,592 |
+  | `stages.s`, `stage_list.s` | The 27 stages: models, sounds, effects, walls, light, fog, gravity | 23,764 |
 - There are no 3D models in the program. They are in the video ROM (ICs 26-41): a search for
   polygon lists (7 header words, of which words 1-3 hold a unit normal; 4 words per vertex
   not shared with the polygon before; bit 2 of word 1 ends the list) finds 8,612 lists of 8 or
   more polygons there and none in the program's data. A 32-bit word of that ROM is IC 27's
   halfword above IC 26's, each byte-swapped, and so on in pairs, 32 bytes a line.
+
+### How the assembly half works
+Found while its routines were given names; the files say more.
+
+- **Tasks.** Nearly everything runs as a task: a name, a record, and a routine for each frame
+  (`src/data/tasks.s`). A task goes on to its next step by putting another routine in its record.
+- **From buttons to moves** (`src/asm/control.s`). The buttons of the last 64 frames are kept in
+  the fighter's record, 32 bytes a frame from 0x1B18 on. The commands are small programs, one for
+  each fighter (`src/data/commands.s`), that search this history from the newest frame back. What
+  comes out is a request at 0x48 of the record, with the number of the action in its upper byte.
+- **What is drawn** (`src/asm/pmg_object.s`). The graphics board gets a tree of nodes of ten
+  words: a kind, where the textures lie, the number of a matrix or a place, and a pointer to a
+  model, to another node or to a list of models. There is room for 800 of them.
+- **Models the program computes** (`src/asm/parts.s`). The points of a joint follow two parts of
+  the body at once. So the joints are copied into polygon RAM, and their points and normals are
+  written anew every frame. The same goes for surfaces that mirror and textures that move.
+- **What swings** (`src/asm/parts.s`, the task osage). Hair, ribbons and the like are chains, with
+  up to 64 pieces for each fighter. A piece falls, is blown by the wind, is pulled towards a
+  direction of its own, and stays out of the balls and cylinders that stand for the body.
+- **What breaks** (`src/asm/hit.s`, effects 8 and 35). The pieces of the fence are rigid bodies
+  with mass, moments of inertia, bounce and friction, pushed off the ground at their corners.
+- **Effects of the stages** (`src/asm/effects/`). There are 44, with five routines each: for the
+  start of the program, for a new stage, for starting afresh, for each frame and for drawing.
+  Every stage has a list of the ones it uses.
+
+### Slips of the original program
+A matching build keeps these too. The routines' comments say more.
+
+- `solve_3x3` (`src/asm/hit.s`), which gives the pieces of the fence the push they need at a
+  corner, takes a wrong number in one product of each determinant. Its answer is only right for
+  simple matrices.
+- `fatal_error` writes "ERROR" and the number, but never the text that goes with it: the place
+  of the text is loaded as the number 16 instead of from register 16.
+- `cam_proto2_init` draws one of four camera angles by lot, but shifts the index into the table by
+  16 bits instead of 1. So only the first is ever used; for the others it reads whatever stands
+  64, 128 or 192 KB further on.
+- `fx08_build_pieces` counts 32 pieces from 32 down to 1 and uses that as the index into a table
+  of 32 speeds. The first is never used, and one piece takes what stands behind the table.
+- `angles_to_dir` and `angles_to_dir_at` can't work: angles they still need are overwritten on the
+  way. Nothing calls them.
+
+### Names the program brings along
+The program still has its debug windows, 97 of them (`src/data/menus.s`), and the words they
+print: what a variable is, what state the program is in, what each bit of a flag word means.
+With the names in the ROMs that is where most names in the sources come from.
+
+- **Motions**: the banked ROM (bank 3) has their number, 3,003, at 0xFF980000 and the address
+  of their names at 0xFF980004. `include/motions.inc` has them for the moves. Some are left
+  over from Virtua Fighter 3: their names hold AKIRA, JACKY, LAU, PAI, KAGE or VF3.
+- **Sounds**: 631 names (`src/data/names.s`). **Stages**: 27, in their records. **Camera modes**:
+  41, and the routines in `src/asm/camera.s` are named after them.
+- **States**: D_58FD98 is the main state (WARNING, ADV, SEL, GAME, CONTINUE, INTRUDE, ENDING,
+  NAME, RANKING, OVER, TEST, RESULT, each as _INT to set it up and _DSP to run it), D_58FD99
+  the state within it. The words D_58FD4C and D_58FD50 hold the same as a mask: state n is bit
+  31 - n. In the names a ROUND is a whole match and a SET one round of it.
+- **What a fighter is doing** is a number at 0x4C of the record (0 MOTION, 1 KAMAE, 2 SYAGAMI,
+  ... 10 DOWN, 11 RISE, 12 NAGE, 13 NAGERARE, 14 YARARE, 15 GUARD; D_7A958).
+- **Flags** of a fighter:
+
+| At | Name | Bits |
+|---|---|---|
+| 0x0 | rob_flag | 31 mot_end, 30 left_look, 29 fix_hara, 28 ypos_chk_pass, 27 compel, 26 lost, 25 mirror, 24 init_end, 23 pl_syagami, 22 can_ukemi, 21 next_mirror, 20 mot_change, 19 mk_change_req, 18 land, 17 wall_hit, 16 rob_calc, 15 ring_out, 13 mot_next_null, 12 attack_last, 11 super_ko_ok, 10 kao_init, 7 gyang_disp, 6 smooth_before, 5 smooth_after, 4 rise_cancel, 3 stage_coli, 2 self_down_pose, 1 hadaka, 0 event |
+| 0x6C | mot_kind | 31 change, 30 begin, 29 follow, 28 syagami, 27 air, 26 move, 25 turn, 24 trans, 23 attack, 22 kamae, 21 walk, 20 mvback, 19 jump, 18 guard, 17 down, 16 rise, 15 down_pose, 14 yarare, 13 nage, 12 nagerare, 11 dturn, 10 mirror, 9 ride_on, 8 back, 7 gacha, 6 sakadachi, 4 yoke, 3 run, 2 sp_kamae, 1 kaeseru, 0 nagerenai |
+| 0x70 | mot_kind2 | 29 replay, 28 short_replay, 27 bone, 26 cut_follow2, 25 zibaku, 24 zibaku_ok, 22 stand_wall, 21 guard_ok, 20 joint_kata_rev, 19 tsukami, 18 tsukamare, 17 tsukami_move, 16 g_atk, 15 rot_attack, 14 dash, 13 z_move, 12 ukemi, 11 zanzou_cont, 10 muteki, 9 rev_nagekaeshi, 8 hanashi, 5 escape, 4 sankaku, 3 super_ko, 2 kabe_shift |
+| 0x74 | en_flag | 31 from_behind, 30 not_look_me, 29 run, 28 look_right, 27 kamae_mirror, 26 utsubuse_down, 25 leg_near_down, 24 down_attack, 23 ahead |
+| 0x78, 0x7C | en_nage_flag, en_touch_nage_flag | 31 nagereru, 30 syagami, 29 right, 28 sy_right, 27 left, 26 sy_left, 25 uranage, 24 usy_nage, 23 nagereru2, 22 rev, 21 head_ao, 20 head_utu, 19 leg_ao, 18 leg_utu, 15 air, 14 air_ura, 13 airz, 12 airz_ura, 11 combo, 10 combo_ura, 9 tsukami, 8 tsukami_ura, 7 near_wall_front, 6 near_wall_back, 5 near_wall_left, 4 near_wall_right, 3 kabe_nagereru, 2 kabe_sy_nagereru, 1 kabe_ura_nagereru |
+| 0xE8 | atk_res | 20 down_point, 19 air, 18 syagami, 17 yoke, 15 nage_miss, 14 nage_kaesi, 13 nage_hit, 12 kaesi, 11 guard_hazusi, 10 guard_3_4, 9 guard_half, 8 s_counter, 7 at_self_down, 6 point, 5 tender, 4 get_finish, 3 get_down, 2 counter, 1 hit, 0 guard |
+| 0xEFC | sankaku | 20 STOP, 19 UKEMI, 18 CHECK, 17 TOUCH, 16 HIT, 15 SANKAKU, 14 IREB, 13 IREF, 12 ATTACK, 11 RUN, 10 MVBACK, 9 MVFRONT, 8 KANAAMI, 3 DOWN, 2 UP, 1 BACK, 0 FRONT |
+
+`tools/flagnames.py` follows these words through the registers of the assembly and writes the
+names next to the tests. The names are Japanese in Latin letters. Their meanings here are ours,
+from the words and from what the code does:
+
+| Name | Meaning | Name | Meaning |
+|---|---|---|---|
+| syagami | crouch | kamae | stance |
+| nage | throw | nagerare | being thrown |
+| yarare | being hit | yoke | dodge |
+| ukemi | breaking a fall | muteki | invulnerable |
+| hadaka | without armour | down_pose | lying still |
+| utsubuse | face down | sakadachi | handstand |
+| zibaku | self-destruction | tsukami, tsukamare | grabbing, being grabbed |
+| gacha | mashing the buttons | kaeshi | reversal |
+| kaeseru | can be reversed | nagerenai | can't be thrown |
+| hazusi | escape | hanashi | letting go |
+| kabe | wall | kanaami | fence |
+| sankaku | jump off the fence | zanzou | after-image |
+| hiku | stepping back | fumikomi | stepping in |
+| furimuki | turning round | hosei | correction |
+| heran | doesn't go down | kao | face |
+| kata | shoulder | mune | chest |
+| kosi | hip | ude | arm |
+| te | hand | momo | thigh |
+| hiza | knee | sune | shin |
+| asi | foot | buki | weapon |
 
 ## 3. Dreamcast (SH-4)
 
@@ -511,15 +619,16 @@ the hand work after it (WAVES.md, "Wave 4" and "After wave 4"). Every C function
 matches: game code 1,108 / 1,108, libc 8 / 8, checked by a clean build of all 1,069
 files. Data from source: 11,385 bytes.
 
+Done 2026-12-19: the hand-written assembly (1,143 routines) and the boot code as kept source
+with names and comments, and all tables and texts as typed source (WAVES.md, "After the C:
+assembly, tables and text"). Nothing but the 2D graphics comes from the original image now.
+
 Next, in no fixed order:
-1. One set of structures and names. Each file has its own `Player`, `Obj` and so on
+1. One set of structures and names. Each C file has its own `Player`, `Obj` and so on
    with the fields it uses; they agree in their offsets and can become shared headers
-   in `include/`. `src/game/f3f874.c` sets up nearly every field of `Player`.
-2. The constant tables of the C half. Between 0x92C34 and 0xB4350 only what a function
-   owns itself is in the sources (0x299D of 0x2171C bytes); the tables between, the
-   largest at 0xA2628-0xB0E98 and 0x92D8C-0xA09B0, need C definitions.
-3. Source files as in the original, by their constant pools and by the order of the
-   functions.
-4. The hand-written assembly (984 routines, 199,880 bytes) as kept `.s` source with
-   names and comments.
-5. The older revision (`fvipers2o`) against this one: which functions changed.
+   in `include/`. `src/game/f3f874.c` sets up nearly every field of `Player`. The 1,124
+   C functions and most data still have their address for a name.
+2. Source files as in the original, by their constant pools and by the order of the
+   functions. `config/fvipers2/shared.txt` lists constants that functions of one such
+   file shared.
+3. The older revision (`fvipers2o`) against this one: which functions changed.

@@ -10,7 +10,7 @@ extern void F_341EC(void);
 extern void F_32448(void);
 extern void F_32208(void);
 extern void F_348E8(void);
-extern void F_20408(char *, short *, int, int, int, int);
+extern void draw_text(char *, short *, int, int, int, int);
 
 void F_326AC(void)
 {
@@ -25,11 +25,11 @@ void F_326AC(void)
     F_33590();
     F_341EC();
     if (D_580C18 == 1)
-        F_20408("ONE PROCESSOR DETECTED", D_30EDCC, 4, 3, 0, 0);
+        draw_text("ONE PROCESSOR DETECTED", D_30EDCC, 4, 3, 0, 0);
     else if (D_580C18 == 2)
-        F_20408("TWO PROCESSORS DETECTED", D_30EDCC, 4, 3, 0, 0);
+        draw_text("TWO PROCESSORS DETECTED", D_30EDCC, 4, 3, 0, 0);
     else
-        F_20408("INVALID CONFIG DETECTED", D_30EDCC, 4, 3, 0, 0);
+        draw_text("INVALID CONFIG DETECTED", D_30EDCC, 4, 3, 0, 0);
     F_32448();
     F_32208();
     F_348E8();

@@ -1,0 +1,434 @@
+/* FUNC 0x24168 0x53C */
+/* DATA 0x125294 */
+# What the stage effects share
+#
+# Three helpers: one turns a direction into the two angles of a model, one builds the word that
+# gives the next models their colour and texture, and one prepares the tables that are read from
+# the graphics ROM.
+
+    .include "asm.inc"
+    .include "model3.inc"
+
+    .text
+
+# Computes the texture coordinates of r5 points of a mirror. r3 = their normals, r4 = their
+# places, both turned by the current matrix; f12 to f14 = the camera. The direction from the
+# camera to the point is reflected at the normal; x and y of it, for a length of 1, times 512 and
+# plus 512 go to r6 as two words.
+func    reflection_tex_coords
+    enter
+    mfctr   r0
+    stw     r0, 4(r1)
+    stw     r16, 8(r1)
+    stw     r17, 0xC(r1)
+    push    r18, r19, r20, r21
+    addi    r16, r3, -4
+    addi    r17, r6, 0
+    addi    r20, r4, -4
+    mtctr   r5
+    addi    r1, r1, -16
+    li      r21, 4
+.L_241B0:
+    lfsu    f1, 4(r16)
+    lfsu    f2, 4(r16)
+    lfsu    f3, 4(r16)
+    bl      mtx_mul_vec
+    fmr     f16, f1
+    fmr     f17, f2
+    fmr     f18, f3
+    lfsu    f1, 4(r20)
+    lfsu    f2, 4(r20)
+    lfsu    f3, 4(r20)
+    bl      mtx_mul_point
+    fsubs   f6, f1, f12
+    fsubs   f7, f2, f13
+    fsubs   f8, f3, f14
+    fmuls   f1, f6, f16
+    fmadds  f1, f7, f17, f1
+    fmadds  f1, f8, f18, f1
+    fadds   f1, f1, f1
+    fmsubs  f16, f16, f1, f6
+    fmsubs  f17, f17, f1, f7
+    fmsubs  f18, f18, f1, f8
+    fmuls   f1, f16, f16
+    fmadds  f1, f17, f17, f1
+    fmadds  f1, f18, f18, f1
+    bl      inv_sqrt
+    getf    f3, D_125294                    # 512.0
+    fmuls   f2, f2, f3
+    fmuls   f16, f16, f2
+    fmuls   f17, f17, f2
+    fadds   f16, f16, f3
+    fadds   f17, f17, f3
+    fctiw   f16, f16
+    fctiw   f17, f17
+    stfiwx  f16, 0, r17
+    stfiwx  f17, r21, r17
+    addi    r17, r17, 8
+    bdnz    .L_241B0
+    addi    r1, r1, 16
+    pop     r18, r19, r20, r21
+    lwz     r17, 0xC(r1)
+    lwz     r16, 8(r1)
+    lwz     r0, 4(r1)
+    mtctr   r0
+    return
+
+# Says where the textures of the next model lie: r3 and r4 are added to their x and y in steps of
+# 32, r5 is the half of the texture memory. Kept in D_581288, with bit 15 so that it counts.
+# Nothing calls it: the other routines do the same in place.
+func    set_texture_offset
+    getw    r2, D_581288
+    rlwimi  r2, r3, 7, 0x3F80
+    rlwimi  r2, r4, 0, 0x7F
+    rlwimi  r2, r5, 14, 0x4000
+    ori     r0, r2, 0x8000
+    putw    r0, D_581288
+    blr
+
+# Kind 3 of the RAM objects: moves the texture over a model. From the polygons in the CROM (0x30)
+# it takes the fourth word of each head, with the low 6 bits from 0x98 of the record, and the
+# fourth word of each point, the texture coordinates, with 0x9C and 0x9E added, and writes them
+# into the copy in RAM (0x34).
+func    ramobj_put_moved_texture
+    mflr    r2
+    bl      save_regs
+    mr      r16, r3
+    lhz     r3, 0x28(r16)
+    or.     r3, r3, r3
+    beq     .L_24340
+    li      r3, 1
+    bl      crom_bank
+    lhz     r23, 0x98(r16)
+    lhz     r17, 0x9C(r16)
+    lhz     r18, 0x9E(r16)
+    lwz     r26, 0x34(r16)
+    lwz     r27, 0x30(r16)
+    lwz     r29, 0x44(r16)
+    addi    r29, r29, -2
+.L_242E0:
+    lhau    r25, 2(r29)
+    or.     r9, r25, r25
+    blt     .L_24340
+    beq-    .L_242E0
+    li      r10, 12
+    lwbrx   r3, r10, r27
+    rlwimi  r3, r23, 0, 0x3F
+    stwbrx  r3, r10, r26
+    addi    r26, r26, 28
+    addi    r27, r27, 28
+    mtctr   r25
+    li      r10, 12
+.L_24310:
+    lhzu    r22, 2(r29)
+    lwbrx   r4, r10, r27
+    rlwinm  r5, r4, 0, 0xFFFF
+    srwi    r4, r4, 16
+    add     r4, r4, r17
+    add     r5, r5, r18
+    rlwimi  r5, r4, 16, 0xFFFF0000
+    stwbrx  r5, r10, r26
+    addi    r26, r26, 16
+    addi    r27, r27, 16
+    bdnz    .L_24310
+    b       .L_242E0
+.L_24340:
+    li      r3, 3
+    bl      crom_bank
+    bl      restore_regs
+    mtlr    r2
+    blr
+
+table   D_24354
+    # jumps of the main state machine
+    .4byte  lbl_AC74                        # 0 WARNING_INT
+    .4byte  lbl_AD14                        # 1 WARNING_DSP
+    .4byte  lbl_AD40                        # 2 ADV_INT
+    .4byte  lbl_B00C                        # 3 ADV_DSP
+    .4byte  lbl_B7F8                        # 4 SEL_INT
+    .4byte  lbl_BA74                        # 5 SEL_DSP
+    .4byte  lbl_BC3C                        # 6 GAME_INT
+    .4byte  lbl_BC70                        # 7 GAME_DSP
+    .4byte  post_match_main_states                          # 8 CONTINUE_INT
+    .4byte  lbl_DDF8                        # 9 CONTINUE_DSP
+    .4byte  lbl_DFF0                        # 10 INTRUDE_INT
+    .4byte  lbl_E120                        # 11 INTRUDE_DSP
+    .4byte  lbl_E15C                        # 12 ENDING_INT
+    .4byte  lbl_E270                        # 13 ENDING_DSP
+    .4byte  lbl_E278                        # 14 NAME_INT
+    .4byte  lbl_E2CC                        # 15 NAME_DSP
+    .4byte  lbl_E418                        # 16 RANKING_INT
+    .4byte  lbl_E418                        # 17 RANKING_DSP
+    .4byte  lbl_E2F0                        # 18 OVER_INT
+    .4byte  lbl_E3B0                        # 19 OVER_DSP
+    .4byte  lbl_E4BC                        # 20 TEST_INT
+    .4byte  lbl_E6BC                        # 21 TEST_DSP
+    .4byte  lbl_E418                        # 22 RESULT_INT
+    .4byte  lbl_E49C                        # 23 RESULT_DSP
+
+entry   D_243B4
+    # jumps of a fight's states
+    .4byte  lbl_BD2C                        # 0 ROUND_MASK_INT
+    .4byte  lbl_BEAC                        # 1 ROUND_MASK_IN
+    .4byte  lbl_BF00                        # 2 ROUND_MASK_DSP
+    .4byte  lbl_BF48                        # 3 ROUND_MASK_OUT
+    .4byte  lbl_BF68                        # 4 ROUND_INT
+    .4byte  lbl_C030                        # 5 ROUND_DSP
+    .4byte  lbl_C048                        # 6 SET_INT
+    .4byte  lbl_C368                        # 7 SET_INT_POSE
+    .4byte  lbl_C3EC                        # 8 SET_DSP
+    .4byte  lbl_C48C                        # 9 READY_INT
+    .4byte  lbl_C4E8                        # 10 READY_DSP
+    .4byte  lbl_C510                        # 11 FIGHT_INT
+    .4byte  lbl_C5C4                        # 12 FIGHT_DSP
+    .4byte  lbl_C694                        # 13 JUDGE
+    .4byte  lbl_CF8C                        # 14 JUDGE_DSP
+    .4byte  fight_states_after_round                          # 15 REPLAY_INT
+    .4byte  lbl_D8E4                        # 16 REPLAY_DSP
+    .4byte  lbl_D98C                        # 17 VIC_INT
+    .4byte  lbl_DB04                        # 18 VIC_DSP
+    .4byte  lbl_DB48                        # 19 NEXT_PROG_SEL
+
+entry   D_24404
+    # jumps of the character selection's states
+    .4byte  lbl_BADC                        # 0 SEL_START
+    .4byte  lbl_BB10                        # 1 SELECT
+    .4byte  lbl_BBB4                        # 2 STAGE_SEL_INT
+    .4byte  lbl_BBB4                        # 3 STAGE_SEL_DSP
+    .4byte  lbl_BBB8                        # 4 DECIDE_INT
+    .4byte  lbl_BC1C                        # 5 DECIDE_DSP
+
+entry   D_2441C
+    # jumps of the attract mode's states
+    .4byte  lbl_B1A0                        # 0 DONT_RECYCLE_INT
+    .4byte  lbl_B1B8                        # 1 DONT_RECYCLE_DSP
+    .4byte  lbl_B1C8                        # 2 ADV_SEGA_INT
+    .4byte  lbl_B2F4                        # 3 ADV_SEGA_DSP
+    .4byte  lbl_B314                        # 4 FV2_TITLE_INT
+    .4byte  lbl_B410                        # 5 FV2_TITLE_DSP
+    .4byte  lbl_B4DC                        # 6 ADV_RATING_INT
+    .4byte  lbl_B510                        # 7 ADV_RATING_DSP
+    .4byte  lbl_B594                        # 8 ADV_REPLAY_WAIT
+    .4byte  lbl_B5C4                        # 9 ADV_REPLAY_INT
+    .4byte  lbl_B764                        # 10 ADV_REPLAY_DSP
+    .4byte  lbl_B7C8                        # 11 ADV_DEMO_DSP
+
+entry   D_2444C
+    # its other states, C functions: the ending and the name entry
+    .4byte  F_725D0
+    .4byte  F_7271C
+    .4byte  F_727B8
+    .4byte  F_728C8
+    .4byte  F_72958
+    .4byte  F_72AA4
+    .4byte  F_72AF8
+    .4byte  F_69714
+    .4byte  F_697B0
+    .4byte  F_69BCC
+
+entry   D_24474
+    # its last states: the picture after a super knock-out
+    .4byte  sko_replay_wait
+    .4byte  sko_set_image_stage
+    .4byte  sko_waza_wait
+    .4byte  sko_trans_wait
+    .4byte  sko_image_disp
+    .4byte  sko_reset_stage
+    .4byte  sko_trans_wait2
+    .4byte  sko_image_stage_end
+
+entry   D_24494
+    # names of the states
+    .4byte  D_8CA97                         # "WARNING_INT"
+    .4byte  D_8CAA3                         # "WARNING_DSP"
+    .4byte  D_8CAAF                         # "ADV_INT"
+    .4byte  D_8CAB7                         # "ADV_DSP"
+    .4byte  D_8CABF                         # "SEL_INT"
+    .4byte  D_8CAC7                         # "SEL_DSP"
+    .4byte  D_8CACF                         # "GAME_INT"
+    .4byte  D_8CAD8                         # "GAME_DSP"
+    .4byte  D_8CAE1                         # "CONTINUE_INT"
+    .4byte  D_8CAEE                         # "CONTINUE_DSP"
+    .4byte  D_8CAFB                         # "INTRUDE_INT"
+    .4byte  D_8CB07                         # "INTRUDE_DSP"
+    .4byte  D_8CB13                         # "ENDING_INT"
+    .4byte  D_8CB1E                         # "ENDING_DSP"
+    .4byte  D_8CB29                         # "NAME_INT"
+    .4byte  D_8CB32                         # "NAME_DSP"
+    .4byte  D_8CB3B                         # "RANKING_INT"
+    .4byte  D_8CB47                         # "RANKING_DSP"
+    .4byte  D_8CB53                         # "OVER_INT"
+    .4byte  D_8CB5C                         # "OVER_DSP"
+    .4byte  D_8CB65                         # "TEST_INT"
+    .4byte  D_8CB6E                         # "TEST_DSP"
+    .4byte  D_8CB77                         # "RESULT_INT"
+    .4byte  D_8CB82                         # "RESULT_DSP"
+
+entry   D_244F4
+    .4byte  D_8CB8D                         # "ROUND_MASK_INT"
+    .4byte  D_8CB9C                         # "ROUND_MASK_IN"
+    .4byte  D_8CBAA                         # "ROUND_MASK_DSP"
+    .4byte  D_8CBB9                         # "ROUND_MASK_OUT"
+    .4byte  D_8CBC8                         # "ROUND_INT"
+    .4byte  D_8CBD2                         # "ROUND_DSP"
+    .4byte  D_8CBDC                         # "SET_INT"
+    .4byte  D_8CBE4                         # "SET_INT_POSE"
+    .4byte  D_8CBF1                         # "SET_DSP"
+    .4byte  D_8CBF9                         # "READY_INT"
+    .4byte  D_8CC03                         # "READY_DSP"
+    .4byte  D_8CC0D                         # "FIGHT_INT"
+    .4byte  D_8CC17                         # "FIGHT_DSP"
+    .4byte  D_8CC21                         # "JUDGE"
+    .4byte  D_8CC27                         # "JUDGE_DSP"
+    .4byte  D_8CC31                         # "REPLAY_INT"
+    .4byte  D_8CC3C                         # "REPLAY_DSP"
+    .4byte  D_8CC47                         # "VIC_INT"
+    .4byte  D_8CC4F                         # "VIC_DSP"
+    .4byte  D_8CC57                         # "NEXT_PROG_SEL"
+
+entry   D_24544
+    .4byte  D_8CC65                         # "SEL_START"
+    .4byte  D_8CC6F                         # "SELECT"
+    .4byte  D_8CC76                         # "STAGE_SEL_INT"
+    .4byte  D_8CC84                         # "STAGE_SEL_DSP"
+    .4byte  D_8CC92                         # "DECIDE_INT"
+    .4byte  D_8CC9D                         # "DECIDE_DSP"
+
+entry   D_2455C
+    .4byte  D_8CCA8                         # "DONT_RECYCLE_INT"
+    .4byte  D_8CCB9                         # "DONT_RECYCLE_DSP"
+    .4byte  D_8CCCA                         # "ADV_SEGA_INT"
+    .4byte  D_8CCD7                         # "ADV_SEGA_DSP"
+    .4byte  D_8CCE4                         # "FV2_TITLE_INT"
+    .4byte  D_8CCF2                         # "FV2_TITLE_DSP"
+    .4byte  D_8CD00                         # "ADV_RATING_INT"
+    .4byte  D_8CD0F                         # "ADV_RATING_DSP"
+    .4byte  D_8CD1E                         # "ADV_REPLAY_WAIT"
+    .4byte  D_8CD2E                         # "ADV_REPLAY_INT"
+    .4byte  D_8CD3D                         # "ADV_REPLAY_DSP"
+    .4byte  D_8CD4C                         # "ADV_DEMO_DSP"
+    .4byte  D_8CD59                         # "ending_trans_init"
+    .4byte  D_8CD6B                         # "ending_trans_wait"
+    .4byte  D_8CD7D                         # "ending_replay_init"
+    .4byte  D_8CD90                         # "ending_replay_ctrl"
+    .4byte  D_8CDA3                         # "ending_replay_next"
+    .4byte  D_8CDB6                         # "ending_final_mask1"
+    .4byte  D_8CDC9                         # "ending_final_mask2"
+    .4byte  D_8CDDC                         # "NAME_ENTRY_INIT"
+    .4byte  D_8CDEC                         # "NAME_ENTRY_CTRL"
+    .4byte  D_8CDFC                         # "NAME_ENTRY_DISP"
+    .4byte  D_8CE0C                         # "SKO_REPLAY_WAIT"
+    .4byte  D_8CE1C                         # "SKO_SET_IMAGE_STAGE"
+    .4byte  D_8CE30                         # "SKO_WAZA_WAIT"
+    .4byte  D_8CE3E                         # "SKO_TRANS_WAIT"
+    .4byte  D_8CE4D                         # "SKO_IMAGE_DISP"
+    .4byte  D_8CE5C                         # "SKO_RESET_STAGE"
+    .4byte  D_8CE6C                         # "SKO_TRANS_WAIT2"
+    .4byte  D_8CE7C                         # "SKO_IMAGE_STAGE_END"
+
+entry   D_245D4
+    # jumps of the test mode's screens
+    .4byte  test_mode_states                          # 0
+    .4byte  lbl_EA24                        # 1
+    .4byte  lbl_EA48                        # 2
+    .4byte  lbl_EAC8                        # 3
+    .4byte  test_mode_video_states                          # 4
+    .4byte  lbl_ED4C                        # 5
+    .4byte  test_mode_screens                          # 6
+    .4byte  test_mode_screens                          # 7
+    .4byte  lbl_EFD0                        # 8
+    .4byte  lbl_EFEC                        # 9
+    .4byte  lbl_F5DC                        # 10
+    .4byte  lbl_F600                        # 11
+    .4byte  lbl_EFF4                        # 12
+    .4byte  lbl_F024                        # 13
+    .4byte  lbl_F084                        # 14
+    .4byte  lbl_F0A8                        # 15
+    .4byte  lbl_F260                        # 16
+    .4byte  lbl_F2A4                        # 17
+    .4byte  lbl_F0B0                        # 18
+    .4byte  lbl_F0D4                        # 19
+    .4byte  lbl_F1C0                        # 20
+    .4byte  lbl_F1F4                        # 21
+    .4byte  lbl_F1FC                        # 22
+    .4byte  lbl_F220                        # 23
+    .4byte  lbl_F228                        # 24
+    .4byte  lbl_F258                        # 25
+    .4byte  lbl_F608                        # 26
+    .4byte  lbl_F610                        # 27
+    .4byte  lbl_F618                        # 28
+    .4byte  lbl_F620                        # 29
+    .4byte  lbl_F628                        # 30
+    .4byte  lbl_F64C                        # 31
+    .4byte  lbl_F678                        # 32
+    .4byte  lbl_F764                        # 33
+    .4byte  lbl_F780                        # 34
+    .4byte  lbl_F818                        # 35
+    .4byte  lbl_F9C0                        # 36
+    .4byte  lbl_FA94                        # 37
+    .4byte  lbl_10168                       # 38
+    .4byte  lbl_101E8                       # 39
+    .4byte  lbl_1028C                       # 40
+    .4byte  lbl_1034C                       # 41
+    .4byte  lbl_10350                       # 42
+    .4byte  lbl_1040C                       # 43
+    .4byte  lbl_10410                       # 44
+    .4byte  lbl_104D0                       # 45
+    .4byte  lbl_104D4                       # 46
+    .4byte  lbl_104D4                       # 47
+    .4byte  lbl_104D8                       # 48
+    .4byte  lbl_104F8                       # 49
+    .4byte  lbl_10610                       # 50
+    .4byte  lbl_1063C                       # 51
+
+# ---- constants and tables --------------------------------------------------------------
+
+    .data
+
+entry   D_125294
+    .float  512.0
+
+# KUMA: 32 places of the body: x, y, z, radius and the part (48 for each).
+entry   D_125298
+    .float  0.125, 0.0, 0.085, 0.14; .2byte  48, 0
+    .float  0.125, 0.0, -0.085, 0.14; .2byte  48, 0
+    .float  0.0, 0.0, 0.09, 0.115; .2byte  144, 0
+    .float  0.0, 0.0, 0.0, 0.11; .2byte  240, 0
+    .float  0.14, 0.0, 0.0, 0.075; .2byte  240, 0
+    .float  0.03, 0.0, 0.0, 0.08; .2byte  288, 0
+    .float  0.18, 0.0, 0.0, 0.06; .2byte  288, 0
+    .float  0.06, 0.0, 0.0, 0.07; .2byte  336, 0
+    .float  0.0, 0.0, 0.0, 0.11; .2byte  432, 0
+    .float  0.14, 0.0, 0.0, 0.075; .2byte  432, 0
+    .float  0.03, 0.0, 0.0, 0.08; .2byte  480, 0
+    .float  0.18, 0.0, 0.0, 0.06; .2byte  480, 0
+    .float  0.06, 0.0, 0.0, 0.07; .2byte  528, 0
+    .float  0.01, 0.0, 0.0, 0.11; .2byte  576, 0
+    .float  0.0, 0.0, 0.0, 0.115; .2byte  672, 0
+    .float  0.185, 0.0, 0.0, 0.1; .2byte  720, 0
+    .float  0.37, 0.0, 0.0, 0.09; .2byte  720, 0
+    .float  0.155, 0.0, 0.0, 0.085; .2byte  768, 0
+    .float  0.32, 0.0, 0.0, 0.08; .2byte  768, 0
+    .float  0.0, -0.06, 0.0, 0.085; .2byte  816, 0
+    .float  0.0, 0.0, 0.04, 0.06; .2byte  864, 0
+    .float  0.0, 0.0, 0.0, 0.115; .2byte  912, 0
+    .float  0.185, 0.0, 0.0, 0.1; .2byte  960, 0
+    .float  0.37, 0.0, 0.0, 0.09; .2byte  960, 0
+    .float  0.155, 0.0, 0.0, 0.085; .2byte  1008, 0
+    .float  0.32, 0.0, 0.0, 0.08; .2byte  1008, 0
+    .float  0.0, -0.06, 0.0, 0.085; .2byte  1056, 0
+    .float  0.0, 0.0, 0.04, 0.06; .2byte  1104, 0
+    .float  0.04, 0.32, 0.0, 0.001; .2byte  1152, 0
+    .float  0.08, 0.65, 0.0, 0.001; .2byte  1152, 0
+    .float  0.04, 0.32, 0.0, 0.001; .2byte  1248, 0
+    .float  0.08, 0.65, 0.0, 0.001; .2byte  1248, 0
+    .4byte  0, 1496
+
+entry   D_125520
+    .4byte  452
+
+# The state of the polygon library: how many words it has (113); behind it 0x2C270 and the same size
+# in bytes.
+# Used by pmg_pop_state.
+entry   D_125524
+    .4byte  113, 0x2C270, 452

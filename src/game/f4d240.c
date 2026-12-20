@@ -52,7 +52,7 @@ extern int F_42E60(unsigned short);
 extern void F_43BD8(int, int);
 extern void F_43E84(short);
 extern int F_4B270(float);
-extern void F_21454(int), F_7510(int), F_21388(int);
+extern void note_sound_for_replay(int), sound_play_game(int), play_char_sound_noted(int);
 
 void F_4D240(void)
 {
@@ -109,13 +109,13 @@ void F_4D240(void)
         w = g->wE88;
         if (w == 0)
             w = *D_58FD90->pC;
-        F_21454(w);
-        F_7510(w);
+        note_sound_for_replay(w);
+        sound_play_game(w);
         g->bBA++;
     case 1:
         if (g->s5E < g->s1A36)
             break;
-        F_21388(0);
+        play_char_sound_noted(0);
         g->b6054 = 0;
         g->bBA++;
     case 2:

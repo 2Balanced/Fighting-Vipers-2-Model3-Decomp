@@ -1,5 +1,6 @@
 /* FUNC 0x483B0 0x1AC */
 /* RODATA 0xA17B0 */
+/* DATA 0x274994 */
 typedef struct {
     int w0;                        /* 0x0 */
     char pad4[0x54 - 4];
@@ -31,8 +32,10 @@ register Obj *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_274994, D_274998;
 extern void F_4855C(Player *, Pair *, float);
+
+float D_274994 = 0.012;
+float D_274998 = 0.05;
 
 void F_483B0(void)
 {

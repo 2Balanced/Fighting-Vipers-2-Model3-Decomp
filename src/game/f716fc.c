@@ -1,4 +1,5 @@
 /* FUNC 0x716FC 0x100 */
+/* RODATA 0xB4150 */
 extern unsigned char D_58145A, D_58145C, D_58145F, D_581460;
 extern int D_58142C, D_58FD90, D_58FD94;
 extern unsigned char D_58FD9F;
@@ -15,10 +16,15 @@ typedef struct {
 
 extern Struct75 *D_75120, *D_7511C;
 extern Struct8D *D_8D118[];
-extern unsigned char D_B414F[];
 
 extern void F_712AC(void);
 extern void F_44138(int);
+
+const unsigned char D_B4150[] = {
+    1, 10, 5, 7, 11, 4, 6, 2, 0, 3, 8, 9, 1, 10, 5, 7, 11, 4, 6, 2, 0, 3, 8, 9, 14, 9, 1, 9,
+    10, 9, 5, 9, 7, 9, 11, 9, 4, 9, 6, 9, 2, 9, 0, 9, 3, 9, 8, 9, 13, 12, 9, 9, 9, 9, 9, 9, 9,
+    9, 9, 9, 0, 0, 0, 0,
+};
 
 void F_716FC(void)
 {
@@ -35,7 +41,7 @@ void F_716FC(void)
     D_58FD90 = (int)&D_8D118[D_581460];
     D_58FD94 = D_8D118[D_581460]->field;
 
-    p->b = (idx <= 0x3A) ? D_B414F[idx] : 9;
+    p->b = (idx <= 0x3A) ? D_B4150[idx - 1] : 9;
     F_712AC();
 
     if (D_58145C == 1 || D_58145F == 2)

@@ -1,10 +1,10 @@
 /* FUNC 0x57264 0xAC */
 extern void F_678AC();
-extern void F_6784();
+extern void pmg_draw_node_matrix();
 extern void F_67834(void);
-extern void F_1FC0(void);
-extern void F_213C(void);
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_identity(void);
+extern void mtx_pop(void);
 
 typedef struct {
     char pad[8];
@@ -26,10 +26,10 @@ void F_57264(Cfg *c)
 
     F_678AC(2);
     F_67834();
-    F_1FC0();
-    F_213C();
+    mtx_push();
+    mtx_identity();
     for (i = 0; i < 11; i++)
         if (D_407368[idx][i].value)
-            F_6784(D_4065A8[idx][i]);
-    F_201C();
+            pmg_draw_node_matrix(D_4065A8[idx][i]);
+    mtx_pop();
 }

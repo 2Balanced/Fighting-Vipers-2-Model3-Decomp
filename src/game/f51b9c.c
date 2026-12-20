@@ -16,41 +16,41 @@ typedef struct Node {
 } Node;
 
 extern short D_580DD8, D_580DF4;
-extern void F_1FC0(void), F_201C(void);
-extern void F_20D4(float *);
-extern void F_2610(float, float, float);
+extern void mtx_push(void), mtx_pop(void);
+extern void mtx_store(float *);
+extern void mtx_translate(float, float, float);
 extern void F_51D88(Node *, float);
-extern void F_81F4(short), F_8238(short);
+extern void mtx_turn_y(short), mtx_turn_z(short);
 
 void F_51B9C(Node *n, Joint *j, float t)
 {
     Joint *q;
 
-    F_1FC0();
+    mtx_push();
     F_51D88(n, t);
-    F_20D4(n->p74);
-    F_1FC0();
+    mtx_store(n->p74);
+    mtx_push();
     q = &j[1];
     n = n->p78;
-    F_2610(q->x, q->y, q->z);
-    F_81F4(n->s6E = D_580DF4);
-    F_20D4(n->p74);
+    mtx_translate(q->x, q->y, q->z);
+    mtx_turn_y(n->s6E = D_580DF4);
+    mtx_store(n->p74);
     n = n->pA0;
-    F_201C();
-    F_1FC0();
+    mtx_pop();
+    mtx_push();
     q = &j[2];
     n = n->p7C;
-    F_2610(q->x, q->y, q->z);
-    F_8238(n->s70 = D_580DD8);
-    F_20D4(n->p74);
+    mtx_translate(q->x, q->y, q->z);
+    mtx_turn_z(n->s70 = D_580DD8);
+    mtx_store(n->p74);
     n = n->pA0;
-    F_201C();
-    F_1FC0();
+    mtx_pop();
+    mtx_push();
     q = &j[3];
     n = n->p80;
-    F_2610(q->x, q->y, q->z);
+    mtx_translate(q->x, q->y, q->z);
     F_51D88(n, t);
-    F_20D4(n->p74);
-    F_201C();
-    F_201C();
+    mtx_store(n->p74);
+    mtx_pop();
+    mtx_pop();
 }

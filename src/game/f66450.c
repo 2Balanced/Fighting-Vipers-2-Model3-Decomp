@@ -11,36 +11,36 @@ extern short D_5813F4, D_5813F6;
 extern float D_580D58;
 extern int D_581738;
 extern int D_B1C48[], D_B1C5C[];
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_21C0(float *);
-extern void F_827C(float), F_82CC(float), F_8188(float);
-extern void F_81F4(short);
-extern void F_6B3C(int);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_mul(float *);
+extern void mtx_scale_x(float), mtx_scale_z(float), mtx_move_z(float);
+extern void mtx_turn_y(short);
+extern void pmg_draw_model(int);
 
 void F_66450(void)
 {
     unsigned char i;
     unsigned short a;
 
-    F_1FC0();
-    F_213C();
-    F_827C(D_580D58);
-    F_82CC(D_580D58);
-    F_21C0(g->f6DB8);
+    mtx_push();
+    mtx_identity();
+    mtx_scale_x(D_580D58);
+    mtx_scale_z(D_580D58);
+    mtx_mul(g->f6DB8);
     a = D_5813F6 + 0x4000;
     if (D_5813F4 + 0x4000 > 0x8000)
-        F_81F4(0x8000);
+        mtx_turn_y(0x8000);
     for (i = 0; i < 4; i++) {
         if (!(D_581738 & D_B1C5C[i]) & (a < 0x8000)) {
-            F_1FC0();
-            F_8188(-6.0f);
-            F_6B3C(0x773);
+            mtx_push();
+            mtx_move_z(-6.0f);
+            pmg_draw_model(0x773);
             if (!(D_581738 & D_B1C48[i]) & (a > 0x4000))
-                F_6B3C(0x825);
-            F_201C();
+                pmg_draw_model(0x825);
+            mtx_pop();
         }
-        F_81F4(0x4000);
+        mtx_turn_y(0x4000);
         a -= 0x4000;
     }
-    F_201C();
+    mtx_pop();
 }

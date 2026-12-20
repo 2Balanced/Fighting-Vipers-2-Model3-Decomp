@@ -1,5 +1,6 @@
 /* FUNC 0x647A0 0x510 */
 /* RODATA 0xB1CB8 */
+/* DATA 0x2797BC */
 typedef struct {
     float x, y, z;
 } Vec;
@@ -18,15 +19,20 @@ typedef struct {
 
 extern const float D_B1BB4[];
 extern const int D_B1C20[], D_B1C34[], D_B1C48[], D_B1C5C[], D_B1C70[], D_B1C84[], D_B1C98[];
-extern const float D_2797BC[];
 extern unsigned char D_58FD9F, D_58145A, D_581895, D_2797A8;
 extern int D_581738;
 extern float D_580D58, D_5813F8, D_581400, D_2797A4;
 extern Cam *D_7515C, *D_75124;
-extern void F_1FC0(void), F_201C(void), F_653BC(void);
-extern void F_2078(float *);
-extern void F_8DA4(Vec *, float, float, float);
+extern void mtx_push(void), mtx_pop(void), F_653BC(void);
+extern void mtx_load(float *);
+extern void mtx_vec_to(Vec *, float, float, float);
 extern void F_67408(int, float *, unsigned char *);
+
+/* The eight corners of a box, seen from the middle of its floor. */
+float D_2797BC[] = {
+    -1.0, 0, -1.0, -1.0, 0, 1.0, 1.0, 0, 1.0, 1.0, 0, -1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0,
+    1.0, 1.0, 1.0, 1.0, 1.0, -1.0,
+};
 
 void F_647A0(void)
 {
@@ -43,19 +49,19 @@ void F_647A0(void)
     D_580D58 = D_5813F8 / 6.0;
     cx = cam->f10;
     cz = cam->f18;
-    F_1FC0();
+    mtx_push();
     if (D_58145A == 3 && D_7515C->bE2 == 3 && D_581895 != 0)
-        F_2078(D_7515C->m11C);
+        mtx_load(D_7515C->m11C);
     else
-        F_2078(cam->mEC);
-    F_8DA4(&d, 0, 0, -1.0f);
+        mtx_load(cam->mEC);
+    mtx_vec_to(&d, 0, 0, -1.0f);
     for (i = 0; i < 8; i++) {
         p[i * 3] = D_2797BC[i * 3] * D_5813F8;
         p[i * 3 + 1] = D_2797BC[i * 3 + 1] * D_581400;
         p[i * 3 + 2] = D_2797BC[i * 3 + 2] * D_5813F8;
     }
     F_67408(8, p, out);
-    F_201C();
+    mtx_pop();
     for (i = 0; i < 4; i++) {
         z = D_580D58 * v[i][1] * D_B1BB4[D_58FD9F] - cz;
         z += D_2797A4;

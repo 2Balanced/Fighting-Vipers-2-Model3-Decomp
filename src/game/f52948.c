@@ -19,32 +19,32 @@ typedef struct Node {
     struct Node *next;                  /* 0x78 */
 } Node;
 
-extern void F_1FC0(void);
-extern void F_2610(float, float, float);
-extern void F_8238(unsigned short);
-extern void F_81F4(unsigned short);
-extern void F_81B0(unsigned short);
-extern void F_20D4(int);
-extern void F_201C(void);
+extern void mtx_push(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_z(unsigned short);
+extern void mtx_turn_y(unsigned short);
+extern void mtx_turn_x(unsigned short);
+extern void mtx_store(int);
+extern void mtx_pop(void);
 
 void F_52948(Node *node, S2 *s2)
 {
     Sub *v;
 
-    F_1FC0();
+    mtx_push();
     v = &s2->a;
-    F_2610(v->x, v->y, v->z);
-    F_2610(node->f60, node->f64, node->f68);
-    F_8238(node->s70);
-    F_81F4(node->s6E);
-    F_81B0(node->s6C);
-    F_20D4(node->i74);
+    mtx_translate(v->x, v->y, v->z);
+    mtx_translate(node->f60, node->f64, node->f68);
+    mtx_turn_z(node->s70);
+    mtx_turn_y(node->s6E);
+    mtx_turn_x(node->s6C);
+    mtx_store(node->i74);
     v = &s2->b;
     node = node->next;
-    F_2610(v->x, v->y, v->z);
-    F_8238(node->s70);
-    F_81F4(node->s6E);
-    F_81B0(node->s6C);
-    F_20D4(node->i74);
-    F_201C();
+    mtx_translate(v->x, v->y, v->z);
+    mtx_turn_z(node->s70);
+    mtx_turn_y(node->s6E);
+    mtx_turn_x(node->s6C);
+    mtx_store(node->i74);
+    mtx_pop();
 }

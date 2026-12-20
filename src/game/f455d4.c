@@ -1,5 +1,6 @@
 /* FUNC 0x455D4 0x6F0 */
 /* RODATA 0xA1660 */
+/* DATA 0x27493C */
 /* Hit tests between the two players: each body part is a sphere (position and radius), and every
    pair of parts that overlaps sets a bit in the 32x32 table of its kind. The functions are in one
    file because they share one .rodata section: F_45BDC's double 0.0 is aligned to 8 bytes from the
@@ -51,17 +52,20 @@ register Obj *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_27493C, D_274940, D_274944;
 extern Player *D_7511C, *D_75120;
 extern unsigned char D_580F00;
 
-extern void F_1FC0(void), F_201C(void);
-extern float F_2F20(float, float, float);
+extern void mtx_push(void), mtx_pop(void);
+extern float rsqrt_step2(float, float, float);
 extern void F_46164(void);
 extern void F_473E4(Vec *, Vec *);
 extern void F_45714(Vec *, Vec *, unsigned int *);
 extern void F_45A48(int);
 extern void F_45B48(Player *, Player *);
+
+float D_27493C = 1.5;
+float D_274940 = 1.5;
+float D_274944 = 1.3;
 
 void F_455D4(void)
 {
@@ -113,7 +117,7 @@ void F_45714(Vec *a, Vec *b, unsigned int *out)
     if (cur->w0 & 2)
         return;
     best = 0;
-    F_1FC0();
+    mtx_push();
     p = a;
     r = g->fBBC;
     bit = 0x80000000;
@@ -144,7 +148,7 @@ void F_45714(Vec *a, Vec *b, unsigned int *out)
                     e = ra + rb;
                     e = e * e;
                     if (e > d) {
-                        e = ra + rb - F_2F20(d, 0.5f, 1.5f) * d;
+                        e = ra + rb - rsqrt_step2(d, 0.5f, 1.5f) * d;
                         hit |= bit2;
                         if (e > best && !(ma & bit) && !(mb & bit2))
                             best = e;
@@ -163,7 +167,7 @@ void F_45714(Vec *a, Vec *b, unsigned int *out)
     cur->f78 += best;
     if (n != 0)
         cur->w94 = 6;
-    F_201C();
+    mtx_pop();
 }
 
 /* Turns g's table n round: g2's table gets, for each of its parts, the parts of g that touch it. */

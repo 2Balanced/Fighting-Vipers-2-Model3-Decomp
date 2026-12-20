@@ -16,10 +16,10 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern float D_274FF0;
-extern float F_2E64(float);
-extern void F_1FC0(void), F_213C(void), F_201C(void);
-extern void F_81F4(short);
-extern void F_8DA4(Vec *, float, float, float);
+extern float rsqrt_fast(float);
+extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
+extern void mtx_turn_y(short);
+extern void mtx_vec_to(Vec *, float, float, float);
 
 void F_55278(void)
 {
@@ -34,15 +34,15 @@ void F_55278(void)
     dx = b->x - a->x;
     dy = b->y - a->y;
     dz = b->z - a->z;
-    k = F_2E64(dx * dx + dy * dy + dz * dz);
+    k = rsqrt_fast(dx * dx + dy * dy + dz * dz);
     dx *= k;
     dy *= k;
     dz *= k;
-    F_1FC0();
-    F_213C();
-    F_81F4(g->s1AE);
-    F_8DA4(&v, dx, dy, dz);
-    F_201C();
+    mtx_push();
+    mtx_identity();
+    mtx_turn_y(g->s1AE);
+    mtx_vec_to(&v, dx, dy, dz);
+    mtx_pop();
     g->f5DA8 = v.x;
     g->f5DAC = v.y;
     g->f5DB0 = v.z;

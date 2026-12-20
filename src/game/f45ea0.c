@@ -37,8 +37,8 @@ typedef struct {
 
 register Obj *cur asm("r12");
 
-extern void F_144AC(Player *, Player *, unsigned char, unsigned char);
-extern void F_14664(Player *, Player *, unsigned char, unsigned char);
+extern void calc_hit_frame_counts(Player *, Player *, unsigned char, unsigned char);
+extern void calc_profit_hit(Player *, Player *, unsigned char, unsigned char);
 
 int F_45EA0(Player *p, Player *q)
 {
@@ -72,8 +72,8 @@ int F_45EA0(Player *p, Player *q)
     if ((k == 5 || k == 9) && d > 0x6000 && p->s1A6A == 0)
         return 0;
     if (p->s5E >= p->s1A2C) {
-        F_144AC(p, q, p->b1A75, p->b1A70);
-        F_14664(p, q, 0, p->b1A70);
+        calc_hit_frame_counts(p, q, p->b1A75, p->b1A70);
+        calc_profit_hit(p, q, 0, p->b1A70);
         if (p->s5E == p->s1A2C)
             m = q->wE6C;
         else

@@ -14,18 +14,18 @@ typedef struct {
 
 register Globals *g asm("r14");
 
-extern void F_1FC0(void);
+extern void mtx_push(void);
 extern void F_51D88(Obj *, float);
-extern void F_201C(void);
+extern void mtx_pop(void);
 
 void F_53D58(Obj *o, int mode, float v)
 {
     register float a asm("61"), b asm("62"), c asm("63");
 
-    F_1FC0();
+    mtx_push();
     F_51D88(o, v);
     o = o->next;
-    F_1FC0();
+    mtx_push();
     F_51D88(o, v);
     if (g->w0 & 0x2000000)
         g->x = -a;
@@ -33,6 +33,6 @@ void F_53D58(Obj *o, int mode, float v)
         g->x = a;
     g->y = b;
     g->z = c;
-    F_201C();
-    F_201C();
+    mtx_pop();
+    mtx_pop();
 }

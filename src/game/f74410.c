@@ -9,7 +9,7 @@ extern unsigned char D_58FD9B;
 extern Err D_798000[];
 extern unsigned char D_30EDCC[];
 extern void F_3B498(void);
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int F_3DD5C(char *, const char *, ...);
 
 void F_74410(void)
@@ -20,20 +20,20 @@ void F_74410(void)
     int i;
 
     F_3B498();
-    F_20408("BUNDARY SCAN TEST", D_30EDCC, 0x17, 3, 0, 0);
+    draw_text("BUNDARY SCAN TEST", D_30EDCC, 0x17, 3, 0, 0);
     F_3DD5C(buf, "TOTAL ERRORS %d", D_580C34);
-    F_20408(buf, D_30EDCC, 0x18, 7, 0, 0);
+    draw_text(buf, D_30EDCC, 0x18, 7, 0, 0);
     for (i = 0; i <= 0x1F && n > 0; i++, n--) {
         F_3DD5C(buf, "%2d             %5d             %1x", e->w0, e->w4, e->w8);
-        F_20408(buf, D_30EDCC, 0xE, i + 0xB, 0, 0);
+        draw_text(buf, D_30EDCC, 0xE, i + 0xB, 0, 0);
     }
     if (n > 0) {
-        F_20408("PATTERN NUMBER   BIT POSITION   VALUE RECEIVED", D_30EDCC, 8, 9, 0, 0);
-        F_20408("PRESS TEST BUTTON TO CONTINUE", D_30EDCC, 0x13, 0x2C, 0, 0);
+        draw_text("PATTERN NUMBER   BIT POSITION   VALUE RECEIVED", D_30EDCC, 8, 9, 0, 0);
+        draw_text("PRESS TEST BUTTON TO CONTINUE", D_30EDCC, 0x13, 0x2C, 0, 0);
         if (D_580EB4 & 0x80010104)
             D_580E98 += i;
     } else {
-        F_20408("PRESS TEST BUTTON TO EXIT    ", D_30EDCC, 0x13, 0x2C, 0, 0);
+        draw_text("PRESS TEST BUTTON TO EXIT    ", D_30EDCC, 0x13, 0x2C, 0, 0);
         if (D_580EB4 & 0x80010104)
             D_58FD9B = 0;
     }

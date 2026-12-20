@@ -13,9 +13,9 @@ typedef struct {
 register Globals *g asm("r14");
 
 extern float fabsf(float);
-extern float F_878C(float, float);
-extern short F_2AA4(float, float);
-extern short F_8848(float, float, float, float);
+extern float length2(float, float);
+extern short atan2_angle(float, float);
+extern short angle_between(float, float, float, float);
 extern unsigned char D_58FD9F;
 extern unsigned short D_5813F4, D_5813F6;
 
@@ -23,13 +23,13 @@ void F_717FC(void)
 {
     switch (D_58FD9F) {
     case 3:
-        g->s6E18 = F_2AA4(F_878C(g->f94, g->f9C), 3.0f);
-        g->s6E1A = F_8848(g->f94, g->f9C, 0.0f, 0.0f);
+        g->s6E18 = atan2_angle(length2(g->f94, g->f9C), 3.0f);
+        g->s6E1A = angle_between(g->f94, g->f9C, 0.0f, 0.0f);
         break;
     case 10:
     case 11:
-        g->s6E18 = F_2AA4(F_878C(fabsf(g->f94), fabsf(g->f9C)), 5.0f);
-        g->s6E1A = F_8848(0.0f, 0.0f, g->f94, g->f9C);
+        g->s6E18 = atan2_angle(length2(fabsf(g->f94), fabsf(g->f9C)), 5.0f);
+        g->s6E1A = angle_between(0.0f, 0.0f, g->f94, g->f9C);
         break;
     default:
         g->s6E18 = D_5813F4;

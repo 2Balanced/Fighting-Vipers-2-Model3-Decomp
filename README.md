@@ -4,8 +4,9 @@
 
 A matching decompilation of the arcade game *Fighting Vipers 2* for the Sega Model 3,
 revision A (26 March 1998). The C in `src/` goes through the compiler of 1996, rebuilt
-from its source, and comes out as exactly the game's machine code. Every build puts the
-whole program back together and checks it against the original, byte for byte.
+from its source, and comes out as exactly the game's machine code. What was assembly in the
+original is assembly here too, with names and comments. Every build puts the whole program
+back together and checks it against the original, byte for byte.
 
 <a href="https://2balanced.github.io/Fighting-Vipers-2-Model3-Decomp/">
   <picture>
@@ -21,14 +22,15 @@ up to date.
 
 [map]: https://2balanced.github.io/Fighting-Vipers-2-Model3-Decomp/
 
-All compiled C of the game matches: 1,108 game functions and the 8 of the C library
-(2026-12-19). The hand-written assembly and nearly all data still come from the original
-image, so building needs your own dump. This repository contains no game files.
+The whole program is source now (2026-12-19): the compiled C (1,124 functions of the game
+and the 8 of the C library), the hand-written assembly (1,143 routines), and the tables and
+texts. The 2D graphics still come from the original image, so building needs your own dump.
+This repository contains no game files.
 
 | Read | About |
 |---|---|
 | [MATCHING.md](MATCHING.md) | What the 1996 compiler does with C, and which C gives which machine code |
-| [WAVES.md](WAVES.md) | How the functions were decompiled: drafts by a local AI model, the rest by Claude, the compiler as judge |
+| [WAVES.md](WAVES.md) | How the work went: drafts by a local AI model, the rest by Claude, the compiler as judge |
 | [RESEARCH.md](RESEARCH.md) | How the compiler was found and rebuilt, the Model 3 program and the Dreamcast version |
 
 ## Setup
@@ -71,21 +73,28 @@ It prints `OK: ... byte-identical to the original` and the progress table, in a 
 seconds (36 seconds when every file has to be compiled), and updates `docs/progress/`.
 `py -3.14 -I tools/progress.py` prints the table of the last build again.
 
-Every byte of the image comes from one of three places, laid out by a generated
-linker script so each piece sits at its original address:
+A generated linker script puts every piece at its original address. The pieces are:
 
-1. **Source files in `src/`**: C compiled with the 1996 cc1, or hand-kept `.s`.
+1. **Source files in `src/`**: C compiled with the 1996 cc1, and assembly (`.s`).
    Each file says where it goes, in comments:
    `/* FUNC 0xADDR 0xSIZE */` for its code and `/* RODATA 0xADDR */` for its
    constants (also `DATA`, `SDATA`, `SBSS`, `BSS`). A file marked
    `/* NONMATCHING */` is compiled but left out of the image.
-2. **Generated assembly** for every code unit no source file covers yet,
-   written from the original image to `build/fvipers2/asm/<category>/<name>.s`.
-   It has labels for branch targets, jump tables written as label differences,
-   strings as `.ascii`, and each line's address and original word in a comment.
-   Every instruction was checked to assemble back to the same word.
-3. **Original data** (`.incbin` from the image) wherever no source file has
-   placed its own.
+2. **The original image**, for the 2D graphics.
+
+A name for a place inside the program has to be defined by a source file; the build stops if
+only the linker script would know it. So nothing in the sources depends on where a piece
+stands, and a changed game could be laid out anew. The one exception: a few tables hold the
+addresses of 2D pictures as numbers. Where functions that are separate files here shared a
+constant in the original, such as a text, `config/fvipers2/shared.txt` says in which file it
+stands.
+
+What no source file covers, say because you took one out to change it, comes from the
+original too: data as it is, code as assembly the build writes to
+`build/fvipers2/asm/<category>/<name>.s`. There every routine of the game has a listing,
+with labels for branch targets, jump tables written as label differences, strings as
+`.ascii`, and each line's address and original word in a comment. Every instruction was
+checked to assemble back to the same word.
 
 ## Layout
 
@@ -94,10 +103,15 @@ linker script so each piece sits at its original address:
 | `config/fvipers2/regions.txt` | The address map: every byte in one region, with kind (code/data), language (asm/C) and progress category |
 | `config/fvipers2/symbols.txt` | Units and names: `func` and `data` symbols split the code into units; `label` names a place inside one. Rename, split or merge here |
 | `config/fvipers2/categories.txt` | Category names, in report order |
-| `src/` | Decompiled source, one function per file (several where they share a constant pool): `src/game/`, `src/libc/` |
-| `include/` | Headers |
+| `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
+| `config/fvipers2/shared.txt` | Constants that several files use, and which file holds each |
+| `src/game/`, `src/libc/` | The C: one function per file (several where they share a constant pool), with its tables |
+| `src/asm/`, `src/boot/` | The hand-written assembly, by subject. `src/asm/effects/` has a file for each effect of the stages |
+| `src/data/` | Tables, texts and variables: the moves, the fighters' commands, the stages, the debug windows |
+| `include/` | `ppc.h` for the C; the macros the assembly and the tables are written with (`asm.inc`, `model3.inc`, `move.inc`, `command.inc`, `window.inc`, `sound.inc`); `motions.inc`, the names of the 3,003 motions |
 | `docs/` | The interactive map; `docs/progress/` is written by the build |
-| `tools/build.py` | The build; `asmgen.py` writes the asm, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
+| `tools/build.py` | The build; `asmgen.py` writes the listings, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
+| `tools/asmsrc.py`, `tools/flagnames.py` | Turned the listings into the files of `src/asm/`: macros for the fixed sequences, names for hardware and data; the game's own names for flags and states |
 | `tools/wave.py`, `tools/wsl_cc1_server.py` | Batches: local-model drafts checked by cc1, and `--check` for finished files ([WAVES.md](WAVES.md)) |
 | `tools/match.py`, `tools/score.py` | One file at a time: compile, side-by-side diff, score |
 | `tools/side.py` | The original's listing next to ours, lined up, per function of a file |
@@ -116,8 +130,8 @@ Each region of `regions.txt` belongs to one category:
 | Category | Address ranges | Code | Data |
 |---|---|---|---|
 | `boot`: exception vectors, reset stub, low constants | 0x0-0x1540 | 5,376 B, 20 vector stubs | 64 B |
-| `asm`: hand-written assembly | 0x1540-0x32208 | 199,880 B, 984 routines | - |
-| `game`: compiled C | 0x32208-0x74B80, without libc | 266,408 B, 1,108 functions | - |
+| `asm`: hand-written assembly | 0x1540-0x32208 | 199,880 B, 1,143 routines | - |
+| `game`: compiled C | 0x32208-0x74B80, without libc | 266,408 B, 1,124 functions | - |
 | `libc`: C library (printf family) | 0x3DD2C-0x3F5FC, data 0xA12D8-0xA13D8 | 6,352 B, 8 functions | 256 B |
 | `data`: tables and text | 0x74B80-0x12F284 and 0x274248-0x293A9E, without libc | - | 892,506 B |
 
@@ -128,32 +142,40 @@ them out.
 What counts as done:
 
 - **Code:** bytes of units built from a file in `src/` whose output equals the
-  original. Generated asm does not count. That holds for the hand-written
-  assembly too: a routine counts once it lives in `src/` as kept source.
+  original. A listing the build writes does not count. The hand-written assembly
+  counts as kept source in `src/`: with names, macros and comments.
 - **Functions:** the same, counted in `func` units.
-- **Data:** bytes placed by a source file (a C file's `.rodata` and so on).
-  Copied original bytes do not count.
+- **Data:** bytes placed by a source file, with the alignment between two of them.
+  Tables count when they are written with their types: numbers, names of what they point
+  to, texts. Copied original bytes do not count.
 
-Most tables have no source yet. The C half's `.rodata` (constants and string literals)
-runs from about 0x92C34 to 0xB4350: each C function's block follows the previous
-function's, with the libc block (0xA12D8-0xA13D8) in the middle. `tools/wave.py` finds
-that range from the code (addresses only one function uses, rising with the function
-address). What is known about the rest is in [RESEARCH.md](RESEARCH.md), section 2. When
-another area is identified, give it its own region line and category: the tracker shows
-the older snapshots with the new rows too.
+The C half's constants and strings run from 0x92C34 to 0xB4350, each function's block
+after the previous function's, with the libc block (0xA12D8-0xA13D8) in the middle. Its
+variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
+
+## Names
+
+Functions and data are named by address (`F_3A0AC`, `D_591D14`) until somebody knows what they
+are for. The assembly routines all have names. A few of them are the original's: the program
+holds lists that pair names with routines, such as the tasks' (`src/data/tasks.s`), and messages
+that name themselves. The others are ours. To rename something, change it in
+`config/fvipers2/symbols.txt` and in the sources that use it.
 
 ## Decompiling a function
+
+This is how each C file was made, and how to make another version of one:
 
 1. Read its generated asm, e.g. `build/fvipers2/asm/game/F_3A0AC.s`.
 2. Write `src/game/f3a0ac.c` with `/* FUNC 0x3A0AC 0x54 */` (and `RODATA` if it
    has constants). Name the function as `symbols.txt` does (`F_3A0AC`, or the
-   name given there). Other functions and data can be referred to as
-   `F_<hex>` / `D_<hex>`; they resolve to that address.
+   name given there). Call other functions and data by the names their own sources
+   give them. The build tells you when no source defines one.
 3. `py -3.14 -I tools/match.py src/game/f3a0ac.c` for a side-by-side diff
    (`-v` shows the full listing even when it matches).
-4. `py -3.14 -I tools/build.py` must still say OK; the table then counts it. Commit the
-   updated `docs/progress/` together with the file.
-5. A draft that does not match yet can stay in `src/` with `/* NONMATCHING */`.
+4. `py -3.14 -I tools/build.py` must still say OK. Commit the updated `docs/progress/`
+   together with the file.
+5. A draft that does not match yet can stay in `src/` with `/* NONMATCHING */`; the build then
+   takes the original's code for it.
 
 Functions whose constants share one `.rodata` pool were one source file in the
 original, and only match in one file here: its `FUNC` line spans them all and
@@ -177,13 +199,14 @@ Leaf functions that only a pointer reaches can still sit inside the unit before
 them. When a C file's code ends inside a unit, the build names the address where
 a `func` line is needed.
 
-A unit holds two routines when part of it is not reached from its own entry;
-`wave.py` leaves those out until they are split. Each split so far starts right
-after a `blr` or unconditional branch, so the compiler (which drops unreachable
-code) must have emitted it as a function of its own: 11 split before wave 2
-(reached through tables), 16 before wave 3 (3 through tables in the asm half,
-13 with no reference anywhere in the image; 7 of the 16 are empty functions, a
-lone `blr` each). The `symbols.txt` lines say which.
+A unit holds two routines when part of it is not reached from its own entry. In the C half
+each split starts right after a `blr` or unconditional branch, so the compiler (which drops
+unreachable code) must have emitted it as a function of its own: 11 split before wave 2
+(reached through tables), 16 before wave 3 (3 through tables in the asm half, 13 with no
+reference anywhere in the image; 7 of the 16 are empty functions, a lone `blr` each).
+Another 16 were functions of their own in the C files already and got their own lines in
+the end. The assembly half was split when it was written out, from 984 units to 1,143
+routines. The `symbols.txt` lines say how each one was found.
 
 ## Licence
 

@@ -1,0 +1,1270 @@
+/* FUNC 0xEF0C 0x18F8 */
+/* DATA 0x110BCC */
+# Test mode: menus
+#
+# The other screens of the test mode. test_mode_screens has the states from 6 on, two for each
+# screen: one prepares it, the next runs it in every frame. The routines after it work out the
+# brightness curve and the greys of a test picture.
+
+    .include "asm.inc"
+    .include "model3.inc"
+    .include "sound.inc"
+
+    .text
+
+# Last step of the test of the video memory: the same as cpu_test_end.
+func    video_test_end
+    enter
+    getw    r3, D_580EB4
+    btst    r3, 2
+    bne     .L_EF30
+    btst    r3, 31
+    beq     .L_EF48
+.L_EF30:
+    li      r3, 0
+    putb    r3, D_58FDB6
+    setb    D_58FD9B, 0
+.L_EF48:
+    return
+
+# The test mode's states 6 to 51 (D_58FD9B; the jumps are in D_245D4). 6 and 7 test the chips of
+# the board and wait for the test button. The others go in pairs: one prepares a screen and steps
+# on, the next runs it in every frame. 8 is the input test, 10 the output test, 12 the sound test,
+# 14 the C.R.T. test, 16 the clock, 18 the game and 20 the coin assignments, 22 the bookkeeping,
+# 24 the VS diagram, 26 clears the backup data, 28 initializes everything. The menu leads no
+# further. 30 clears the bookkeeping on the test button, 32 lets the fighters move, 34 plays the
+# motion D_581430, 36 shows the model D_58147C, 38 chooses the stage, and 48 changes bits of a
+# register in the graphics chips. 40 to 45 only place the fighters.
+func    test_mode_screens
+    bl      save_regs
+    bl      show_board_test
+    print   D_8829A, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+.L_EF8C:
+    getw    r17, D_580EB0
+    btst    r17, 2
+    bne-    .L_EF8C
+    btst    r17, 31
+    bne-    .L_EF8C
+.L_EFA4:
+    getw    r17, D_580EB0
+    btst    r17, 2
+    bne     .L_EFBC
+    btst    r17, 31
+    beq-    .L_EFA4
+.L_EFBC:
+    setb    D_58FD9B, 0
+    bl      restore_regs
+    b       lbl_E6F4
+    # state 8: clears the screen, draws the lines of the input test
+entry   lbl_EFD0                            # test state 8
+    bl      F_6D7E0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 9: input test, ON or OFF for every button
+entry   lbl_EFEC                            # test state 9
+    bl      F_6D864
+    b       lbl_E6F4
+    # state 12: silence, D_5814D6 = 0
+entry   lbl_EFF4                            # test state 12
+    li32    r3, sd_ALL_SOUND_OFF
+    bl      sound_play_game
+    seth    D_5814D6, 0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 13: sound test
+entry   lbl_F024                            # test state 13
+    getw    r3, D_580EA0
+    btst    r3, 3
+    bne     .L_F05C
+    btst    r3, 30
+    bne     .L_F05C
+    getw    r3, D_580EA4
+    btst    r3, 2
+    bne     .L_F068
+    btst    r3, 31
+    bne     .L_F068
+    btst    r3, 4
+    bne     .L_F068
+.L_F05C:
+    bl      F_6C04C
+    bl      sound_test_step
+    b       lbl_E6F4
+.L_F068:
+    li32    r3, sd_ALL_SOUND_OFF
+    bl      sound_play_game
+    setb    D_58FD9B, 0
+    b       lbl_E6F4
+    # state 14: D_581688 = 0
+entry   lbl_F084                            # test state 14
+    setb    D_581688, 0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 15: C.R.T. test
+entry   lbl_F0A8                            # test state 15
+    bl      F_6D95C
+    b       lbl_E6F4
+    # state 18: the cursor D_581465 stands on line 14
+entry   lbl_F0B0                            # test state 18
+    setb    D_581465, 14
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 19: game assignments: moves the cursor, changes the value of a line
+entry   lbl_F0D4                            # test state 19
+    getb    r16, D_581465
+    bl      F_6CCA4
+    getw    r17, D_580EA4
+    btst    r17, 13
+    bne     .L_F17C
+    btst    r17, 21
+    bne     .L_F17C
+    btst    r17, 10
+    bne     .L_F17C
+    btst    r17, 18
+    bne     .L_F17C
+    btst    r17, 12
+    bne     .L_F190
+    btst    r17, 20
+    bne     .L_F190
+    btst    r17, 9
+    bne     .L_F190
+    btst    r17, 17
+    bne     .L_F190
+    btst    r17, 3
+    bne     .L_F190
+    btst    r17, 30
+    bne     .L_F190
+    btst    r17, 2
+    bne     .L_F1A4
+    btst    r17, 31
+    bne     .L_F1A4
+    btst    r17, 8
+    bne     .L_F1A4
+    btst    r17, 16
+    bne     .L_F1A4
+    btst    r17, 14
+    bne     .L_F1A4
+    btst    r17, 22
+    bne     .L_F1A4
+    btst    r17, 15
+    bne     .L_F1AC
+    btst    r17, 23
+    bne     .L_F1AC
+    b       .L_F1B4
+.L_F17C:
+    addi    r16, r16, -1
+    cmpwi   r16, 0
+    bge     .L_F1B4
+    li      r16, 14
+    b       .L_F1B4
+.L_F190:
+    addi    r16, r16, 1
+    cmpwi   r16, 14
+    ble     .L_F1B4
+    li      r16, 0
+    b       .L_F1B4
+.L_F1A4:
+    li      r3, 1
+    b       .L_F1B0
+.L_F1AC:
+    li      r3, 0
+.L_F1B0:
+    bl      F_6CF74
+.L_F1B4:
+    putb    r16, D_581465
+    b       lbl_E6F4
+    # state 20: prepares the coin assignments (F_6DD74)
+entry   lbl_F1C0                            # test state 20
+    setb    D_581688, 0
+    setb    D_581689, 5
+    addb    D_58FD9B, 1
+    bl      F_6DD74
+    b       lbl_E6F4
+    # state 21: coin assignments
+entry   lbl_F1F4                            # test state 21
+    bl      F_6DF30
+    b       lbl_E6F4
+    # state 22: D_581588 = 0
+entry   lbl_F1FC                            # test state 22
+    setb    D_581588, 0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 23: bookkeeping
+entry   lbl_F220                            # test state 23
+    bl      F_6E8B8
+    b       lbl_E6F4
+    # state 24: D_581588 = 0, D_581688 = 13
+entry   lbl_F228                            # test state 24
+    setb    D_581588, 0
+    setb    D_581688, 13
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 25: VS diagram
+entry   lbl_F258                            # test state 25
+    bl      F_70360
+    b       lbl_E6F4
+    # state 16: prepares the clock
+entry   lbl_F260                            # test state 16
+    setb    D_58FD9C, 92
+    li      r3, 3
+    putb    r3, D_58158A
+    putb    r3, D_58158B
+    setb    D_581588, 0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 17: shows and sets the clock
+entry   lbl_F2A4                            # test state 17
+    getw    r3, D_580EA4
+    getb    r4, D_581588
+    cmplwi  r4, 1
+    cmplwi  cr1, r4, 2
+    cmplwi  cr2, r4, 3
+    beq     .L_F33C
+    beq     cr1, .L_F4DC
+    beq     cr2, .L_F4DC
+    getb    r5, D_58158A
+    li32    r2, 0x80000104
+    and.    r0, r2, r3
+    bne     .L_F320
+    li      r4, 1
+    li32    r2, 0x40001008
+    and.    r0, r2, r3
+    bne     .L_F304
+    li      r4, -1
+    btst    r3, 13
+    beq     lbl_E6F4
+.L_F304:
+    putb    r5, D_58158B
+    add     r5, r5, r4
+    andi.   r5, r5, 0x3
+    putb    r5, D_58158A
+    b       lbl_E6F4
+.L_F320:
+    cmplwi  r5, 0
+    cmplwi  cr1, r5, 1
+    cmplwi  cr2, r5, 2
+    beq     .L_F528
+    beq     cr1, .L_F594
+    beq     cr2, .L_F5B0
+    b       .L_F5CC
+.L_F33C:
+    getb    r6, D_58158A
+    btst    r3, 4
+    bne     .L_F4F0
+    li      r8, 1
+    li32    r2, 0x40001008
+    and.    r0, r2, r3
+    bne     .L_F3B4
+    li      r8, -1
+    btst    r3, 13
+    bne     .L_F3B4
+    getw    r4, D_580EA0
+    li32    r2, 0x40000008
+    and.    r0, r2, r4
+    bne     .L_F3A0
+    li32    r2, 0x80004104
+    and.    r0, r2, r3
+    bne     .L_F464
+    andi.   r0, r3, 0x8400
+    bne     .L_F444
+    b       lbl_E6F4
+.L_F3A0:
+    li32    r2, 0x80000004
+    and.    r0, r2, r3
+    bne     .L_F4F0
+    b       lbl_E6F4
+.L_F3B4:
+    addr    r9, D_58158C
+    lbzx    r3, r6, r9
+    addr    r7, D_10F08
+    slwi    r5, r6, 2
+    lwzx    r4, r5, r7
+    cmplwi  r6, 2
+    bne     .L_F404
+    getb    r7, D_58158D
+    lbzx    r4, r4, r7
+    cmplwi  r7, 2
+    bne     .L_F408
+    getb    r7, D_58158C
+    andi.   r7, r7, 0x3
+    bne     .L_F408
+    addi    r4, r4, 1
+    b       .L_F408
+.L_F404:
+    lbz     r4, 0(r4)
+.L_F408:
+    addr    r7, D_10F20
+    lwzx    r5, r5, r7
+    lbz     r5, 0(r5)
+    add     r3, r3, r8
+    cmpw    cr1, r3, r4
+    cmpw    r3, r5
+    addi    r8, r5, -1
+    subf    r8, r4, r8
+    bgt     cr1, .L_F438
+    neg     r8, r8
+    bge     .L_F43C
+.L_F438:
+    add     r3, r3, r8
+.L_F43C:
+    stbx    r3, r6, r9
+    b       lbl_E6F4
+.L_F444:
+    putb    r6, D_58158B
+    cmpwi   r6, 0
+    addi    r6, r6, -1
+    ble     .L_F4F0
+    putb    r6, D_58158A
+    b       lbl_E6F4
+.L_F464:
+    putb    r6, D_58158B
+    cmplwi  r6, 5
+    addi    r6, r6, 1
+    bge     .L_F4A4
+    putb    r6, D_58158A
+    addr    r3, D_10F20
+    slwi    r4, r6, 2
+    lwzx    r3, r3, r4
+    lbz     r3, 0(r3)
+    addr    r4, D_58158C
+    stbx    r3, r4, r6
+    b       lbl_E6F4
+.L_F4A4:
+    getb    r3, D_58158C
+    getb    r4, D_58158D
+    getb    r5, D_58158E
+    getb    r6, D_58158F
+    getb    r7, D_581590
+    getb    r8, D_581591
+    bl      clock_set
+    b       .L_F4F0
+.L_F4DC:
+    li32    r2, 0x80000104
+    and.    r0, r2, r3
+    bne     .L_F4F0
+    b       lbl_E6F4
+.L_F4F0:
+    getb    r3, D_581588
+    addi    r3, r3, -1
+    putb    r3, D_58158A
+    putb    r3, D_58158B
+    setb    D_581588, 0
+    setb    D_58FD9C, 92
+    b       lbl_E6F4
+.L_F528:
+    li      r3, 90
+    li      r4, 1
+    li      r5, 0
+    putb    r3, D_58158C
+    putb    r4, D_58158D
+    putb    r4, D_58158E
+    putb    r5, D_58158F
+    putb    r5, D_581590
+    putb    r5, D_581591
+    li      r3, 0
+    putb    r3, D_58158A
+    putb    r3, D_58158B
+    setb    D_581588, 1
+    setb    D_58FD9C, 94
+    b       lbl_E6F4
+.L_F594:
+    setb    D_581588, 2
+    setb    D_58FD9C, 96
+    b       lbl_E6F4
+.L_F5B0:
+    setb    D_581588, 3
+    setb    D_58FD9C, 98
+    b       lbl_E6F4
+.L_F5CC:
+    setb    D_58FD9B, 0
+    b       lbl_E6F4
+    # state 10: D_581688 = 0
+entry   lbl_F5DC                            # test state 10
+    setb    D_581688, 0
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 11: output test
+entry   lbl_F600                            # test state 11
+    bl      F_6DA40
+    b       lbl_E6F4
+    # state 26: F_6F910 goes on to state 27
+entry   lbl_F608                            # test state 26
+    bl      F_6F910
+    b       lbl_E6F4
+    # state 27: asks, then clears the backup data
+entry   lbl_F610                            # test state 27
+    bl      F_6F960
+    b       lbl_E6F4
+    # state 28: F_6F938 goes on to state 29
+entry   lbl_F618                            # test state 28
+    bl      F_6F938
+    b       lbl_E6F4
+    # state 29: asks, then initializes everything
+entry   lbl_F620                            # test state 29
+    bl      F_6FAEC
+    b       lbl_E6F4
+entry   lbl_F628                            # test state 30
+    setb    D_58FD9C, 108
+    addb    D_58FD9B, 1
+    b       lbl_E6F4
+    # state 31: clears the bookkeeping on the test button
+entry   lbl_F64C                            # test state 31
+    getw    r3, D_580EA4
+    li32    r2, 0x80000104
+    and.    r0, r2, r3
+    beq     lbl_E6F4
+    bl      clear_bookkeeping
+    setb    D_58FD9B, 0
+    b       lbl_E6F4
+    # state 32: places the fighters, starts control and collision
+entry   lbl_F678                            # test state 32
+    getw    r14, D_7511C
+    li      r3, 0
+    getf    f1, D_110BCC                    # -1.0
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li      r4, 0x4000
+    bl      F_440A0
+    getw    r14, D_75120
+    li      r3, 1
+    lfs     f1, FLT_1(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li32    r4, 0xC000
+    bl      F_440A0
+    getw    r3, D_75108
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    getw    r3, D_7510C
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    putb    r4, D_58145A
+    getw    r3, D_7515C
+    li      r4, 5
+    stb     r4, 0xE2(r3)
+    setb    D_58FD9C, 50
+    obj_start D_75118, control
+    obj_start D_75124, F_44BD4
+    bl      effects_restart
+    addb    D_58FD9B, 1
+entry   lbl_F764                            # test state 33
+    getw    r3, D_5813F0
+    lis     r4, 0x3000
+    andc    r3, r3, r4
+    putw    r3, D_5813F0
+    b       lbl_E6F4
+    # state 34: places the fighters, stops control
+entry   lbl_F780                            # test state 34
+    obj_off D_75118
+    getw    r14, D_7511C
+    li      r3, 0
+    getf    f1, D_110BD0                    # -1.0
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li      r4, 0x4000
+    bl      F_440A0
+    getw    r14, D_75120
+    li      r3, 1
+    lfs     f1, FLT_1(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li32    r4, 0xC000
+    bl      F_440A0
+    getw    r3, D_75108
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    putb    r4, D_58145A
+    setb    D_58FD9C, 52
+    addb    D_58FD9B, 1
+    # state 35: chooses the motion D_581430 and plays it
+entry   lbl_F818                            # test state 35
+    getw    r14, D_7511C
+    getw    r16, D_581430
+    getw    r17, D_580EA4
+    getw    r18, D_580EA0
+    getw    r19, 0xFF980000
+    btst    r18, 5
+    bne     .L_F914
+    btst    r17, 13
+    bne     .L_F860
+    btst    r18, 10
+    beq     .L_F874
+    btst    r18, 13
+    beq     .L_F874
+.L_F860:
+    addi    r16, r16, 1
+    cmpw    r16, r19
+    ble     .L_F914
+    li      r16, 0
+    b       .L_F914
+.L_F874:
+    btst    r17, 12
+    bne     .L_F88C
+    btst    r18, 10
+    beq     .L_F8A0
+    btst    r18, 12
+    beq     .L_F8A0
+.L_F88C:
+    addi    r16, r16, -1
+    cmpwi   r16, 0
+    bge     .L_F914
+    mr      r16, r19
+    b       .L_F914
+.L_F8A0:
+    btst    r17, 14
+    beq     .L_F8BC
+    addi    r16, r16, 100
+    cmpw    r16, r19
+    ble     .L_F914
+    li      r16, 0
+    b       .L_F914
+.L_F8BC:
+    btst    r17, 15
+    beq     .L_F8D8
+    addi    r16, r16, -100
+    cmpwi   r16, 0
+    bge     .L_F914
+    mr      r16, r19
+    b       .L_F914
+.L_F8D8:
+    btst    r17, 8
+    beq     .L_F8E8
+    stw     r16, 0x48(r14)
+    b       .L_F914
+.L_F8E8:
+    btst    r17, 9
+    beq     .L_F914
+    getf    f12, D_110BD4                   # -1.0
+    lfs     f13, FLT_0(0)
+    stfs    f12, 0x10(r14)
+    stfs    f13, 0x14(r14)
+    stfs    f13, 0x18(r14)
+    geth    r19, 0xC000
+    sth     r19, 0xC(r14)
+.L_F914:
+    putw    r16, D_581430
+    lhz     r3, 0x5E(r14)
+    lhz     r4, 0x1A28(r14)
+    cmplw   r3, r4
+    blt     .L_F944
+    lfs     f1, 0x94(r14)
+    lfs     f2, 0x9C(r14)
+    stfs    f1, 0x10(r14)
+    stfs    f2, 0x18(r14)
+    lis     r0, 0x100
+    stw     r0, 0x48(r14)
+.L_F944:
+    getw    r14, D_7511C
+    li      r3, 0
+    li      r4, 15
+    btst    r18, 10
+    beq     .L_F96C
+    getw    r14, D_75120
+    li      r3, 16
+    li      r4, 31
+.L_F96C:
+    lbz     r19, 0xB8(r14)
+    btst    r17, 20
+    bne     .L_F994
+    btst    r17, 21
+    beq     .L_F9BC
+    addi    r19, r19, 1
+    cmpw    r19, r4
+    ble     .L_F9A4
+    mr      r19, r3
+    b       .L_F9A4
+.L_F994:
+    addi    r19, r19, -1
+    cmpw    r19, r3
+    bge     .L_F9A4
+    mr      r19, r4
+.L_F9A4:
+    stb     r19, 0xB8(r14)
+    addb    D_58FD9B, -1
+.L_F9BC:
+    b       lbl_E6F4
+entry   lbl_F9C0                            # test state 36
+    obj_off D_75118
+    obj_off D_75124
+    obj_off D_7511C
+    obj_off D_75120
+    lfs     f12, FLT_0(0)
+    putf    f12, D_581468
+    putf    f12, D_58146C
+    lfs     f12, FLT_TENTH(0)
+    putf    f12, D_581728
+    getf    f12, D_110BD8                   # 2.0
+    putf    f12, D_581470
+    li      r16, 0
+    puth    r16, D_581490
+    puth    r16, D_581492
+    puth    r16, D_581494
+    putw    r16, D_58147C
+    putb    r16, D_581726
+    putb    r16, D_581725
+    setb    D_58FD9C, 54
+    addb    D_58FD9B, 1
+    # state 37: shows the model D_58147C, moved and turned by the buttons
+entry   lbl_FA94                            # test state 37
+    getw    r16, D_58147C
+    getw    r17, D_580EA4
+    getw    r18, D_580EA0
+    getf    f12, D_581468
+    getf    f13, D_58146C
+    getf    f14, D_581470
+    geth    r20, D_581490
+    geth    r21, D_581492
+    geth    r22, D_581494
+    getb    r3, D_581725
+    cmpwi   r3, 0
+    beq     .L_FB20
+    cmpwi   r3, 15
+    bge     .L_FB38
+    btst    r17, 10
+    beq     .L_FB28
+    getb    r4, D_581727
+    addi    r4, r4, 1
+    cmpwi   r4, 4
+    blt     .L_FB14
+    li      r4, 0
+.L_FB14:
+    putb    r4, D_581727
+    b       .L_FB38
+.L_FB20:
+    btst    r17, 10
+    beq     .L_FB44
+.L_FB28:
+    addi    r3, r3, 1
+    putb    r3, D_581725
+    b       .L_FB44
+.L_FB38:
+    li      r3, 0
+    putb    r3, D_581725
+.L_FB44:
+    getb    r3, D_581727
+    mulli   r3, r3, 4
+    addr    r4, D_8CECC
+    lfsx    f1, r4, r3
+    putf    f1, D_581728
+    btst    r18, 8
+    beq     .L_FB9C
+    btst    r18, 9
+    beq     .L_FB9C
+    btst    r18, 4
+    beq     .L_FB9C
+    lfs     f12, FLT_0(0)
+    getf    f14, D_110BDC                   # 2.0
+    li      r20, 0
+    fmr     f13, f12
+    mr      r21, r20
+    mr      r22, r20
+    b       .L_FDF0
+.L_FB9C:
+    btst    r18, 16
+    beq     .L_FBCC
+    btst    r18, 17
+    beq     .L_FBCC
+    btst    r17, 23
+    bne     .L_FBC4
+    btst    r18, 18
+    beq     .L_FBCC
+    btst    r18, 23
+    beq     .L_FBCC
+.L_FBC4:
+    addi    r22, r22, 256
+    b       .L_FDF0
+.L_FBCC:
+    btst    r18, 16
+    beq     .L_FBFC
+    btst    r18, 17
+    beq     .L_FBFC
+    btst    r17, 22
+    bne     .L_FBF4
+    btst    r18, 18
+    beq     .L_FBFC
+    btst    r18, 22
+    beq     .L_FBFC
+.L_FBF4:
+    addi    r22, r22, -256
+    b       .L_FDF0
+.L_FBFC:
+    btst    r17, 20
+    bne     .L_FC14
+    btst    r18, 18
+    beq     .L_FC1C
+    btst    r18, 20
+    beq     .L_FC1C
+.L_FC14:
+    addi    r20, r20, 256
+    b       .L_FDF0
+.L_FC1C:
+    btst    r17, 21
+    bne     .L_FC34
+    btst    r18, 18
+    beq     .L_FC3C
+    btst    r18, 21
+    beq     .L_FC3C
+.L_FC34:
+    addi    r20, r20, -256
+    b       .L_FDF0
+.L_FC3C:
+    btst    r17, 22
+    bne     .L_FC54
+    btst    r18, 18
+    beq     .L_FC5C
+    btst    r18, 22
+    beq     .L_FC5C
+.L_FC54:
+    addi    r21, r21, 256
+    b       .L_FDF0
+.L_FC5C:
+    btst    r17, 23
+    bne     .L_FC74
+    btst    r18, 18
+    beq     .L_FC7C
+    btst    r18, 23
+    beq     .L_FC7C
+.L_FC74:
+    addi    r21, r21, -256
+    b       .L_FDF0
+.L_FC7C:
+    btst    r18, 8
+    beq     .L_FCAC
+    btst    r18, 9
+    beq     .L_FCAC
+    btst    r17, 13
+    bne     .L_FCA4
+    btst    r18, 10
+    beq     .L_FCAC
+    btst    r18, 13
+    beq     .L_FCAC
+.L_FCA4:
+    fadd    f14, f14, f1
+    b       .L_FDF0
+.L_FCAC:
+    btst    r18, 8
+    beq     .L_FCDC
+    btst    r18, 9
+    beq     .L_FCDC
+    btst    r17, 12
+    bne     .L_FCD4
+    btst    r18, 10
+    beq     .L_FCDC
+    btst    r18, 12
+    beq     .L_FCDC
+.L_FCD4:
+    fsub    f14, f14, f1
+    b       .L_FDF0
+.L_FCDC:
+    btst    r17, 14
+    bne     .L_FCF4
+    btst    r18, 10
+    beq     .L_FCFC
+    btst    r18, 14
+    beq     .L_FCFC
+.L_FCF4:
+    fadd    f12, f12, f1
+    b       .L_FDF0
+.L_FCFC:
+    btst    r17, 15
+    bne     .L_FD14
+    btst    r18, 10
+    beq     .L_FD1C
+    btst    r18, 15
+    beq     .L_FD1C
+.L_FD14:
+    fsub    f12, f12, f1
+    b       .L_FDF0
+.L_FD1C:
+    btst    r18, 8
+    beq     .L_FD68
+    btst    r17, 13
+    bne     .L_FD3C
+    btst    r18, 10
+    beq     .L_FD68
+    btst    r18, 13
+    beq     .L_FD68
+.L_FD3C:
+    addi    r16, r16, 1
+    cmpwi   r16, 9
+    bne     .L_FD4C
+    addi    r16, r16, 1
+.L_FD4C:
+    li32    r19, 0xFFDC5000
+    lwz     r19, 0(r19)
+    cmpw    r16, r19
+    ble     .L_FDF0
+    li      r16, 0
+    b       .L_FDF0
+.L_FD68:
+    btst    r18, 8
+    beq     .L_FDB4
+    btst    r17, 12
+    bne     .L_FD88
+    btst    r18, 10
+    beq     .L_FDB4
+    btst    r18, 12
+    beq     .L_FDB4
+.L_FD88:
+    addi    r16, r16, -1
+    cmpwi   r16, 9
+    bne     .L_FD98
+    addi    r16, r16, -1
+.L_FD98:
+    li      r19, 0
+    cmpw    r16, r19
+    bge     .L_FDF0
+    li32    r16, 0xFFDC5000
+    lwz     r16, 0(r16)
+    b       .L_FDF0
+.L_FDB4:
+    btst    r17, 13
+    bne     .L_FDCC
+    btst    r18, 10
+    beq     .L_FDD4
+    btst    r18, 13
+    beq     .L_FDD4
+.L_FDCC:
+    fadd    f13, f13, f1
+    b       .L_FDF0
+.L_FDD4:
+    btst    r17, 12
+    bne     .L_FDEC
+    btst    r18, 10
+    beq     .L_FDF0
+    btst    r18, 12
+    beq     .L_FDF0
+.L_FDEC:
+    fsub    f13, f13, f1
+.L_FDF0:
+    putw    r16, D_58147C
+    putf    f12, D_581468
+    putf    f13, D_58146C
+    putf    f14, D_581470
+    puth    r20, D_581490
+    puth    r21, D_581492
+    puth    r22, D_581494
+    bl      mtx_push
+    bl      pmg_push_state
+    bl      mtx_identity
+    flag_on D_5810C0, 27
+    flag_on D_5810C0, 25
+    addr    r3, D_581160
+    bl      mtx_store
+    li      r3, 3
+    flag_on D_5810C0, 29
+    putw    r3, D_5810C4
+    pmg_node
+    bl      mtx_identity
+    bl      mtx_push
+    getf    f12, D_581468
+    getf    f13, D_58146C
+    getf    f14, D_581470
+    fmr     f1, f12
+    fmr     f2, f13
+    fmr     f3, f14
+    bl      mtx_translate
+    geth    r17, D_581492
+    addi    r3, r17, 0
+    bl      mtx_rot_y
+    geth    r17, D_581490
+    addi    r3, r17, 0
+    bl      mtx_rot_x
+    geth    r17, D_581494
+    addi    r3, r17, 0
+    bl      mtx_rot_z
+    getw    r16, D_58147C
+    addi    r3, r16, 0
+    bl      pmg_draw_model
+    bl      mtx_pop
+    bl      pmg_pop_state
+    bl      mtx_pop
+    getf    f1, D_581728
+    bl      save_regs
+    addi    r1, r1, -16
+    addr    r3, D_882B4                     # "SPD: %8f"
+    li      r4, 2
+    li      r5, 5
+    bl      F_3B9AC
+    addi    r1, r1, 16
+    print   D_882BD, 2, 4                   # "speed change(1p:G double click)"
+    bl      restore_regs
+    addi    r1, r1, -16
+    addr    r3, D_882DD                     # "OBJECT NO.: %4d"
+    addi    r4, r16, 0
+    li      r5, 2
+    li      r6, 2
+    bl      F_3B920
+    addi    r1, r1, 16
+    print   D_882ED, 35, 2                  # "obj change  (1p: P+U, P+D)"
+    print   D_88308, 35, 3                  # "xpos        (1p: L  , R  )"
+    print   D_88323, 35, 4                  # "ypos        (1p: U  , D  )"
+    print   D_8833E, 35, 5                  # "zpos        (1p:PK+U,PK+D)"
+    print   D_88359, 35, 6                  # "xang        (2p: U  , D  )"
+    print   D_88374, 35, 7                  # "yang        (2p: L  , R  )"
+    print   D_8838F, 35, 8                  # "zang        (2p:PK+L,PK+R)"
+    print   D_883AA, 35, 9                  # "speed up pos(1p: G       )"
+    print   D_883C5, 35, 10                 # "speed up ang(2p: G       )"
+    print   D_883E0, 35, 11                 # "pos ang clr (1p: PK+S    )"
+    b       lbl_E6F4
+entry   lbl_10168                           # test state 38
+    obj_off D_75118
+    obj_off D_75124
+    obj_off D_7511C
+    obj_off D_75120
+    getb    r3, D_58FD9F
+    putb    r3, D_58FDA2
+    setb    D_58FD9C, 56
+    addb    D_58FD9B, 1
+    # state 39: chooses the stage
+entry   lbl_101E8                           # test state 39
+    enter
+    stw     r31, 4(r1)
+    stw     r30, 8(r1)
+    stw     r29, 0xC(r1)
+    getb    r31, D_58FDA2
+    getw    r30, D_580EA4
+    li      r29, 28
+    btst    r30, 14
+    bne     .L_10224
+    btst    r30, 13
+    beq     .L_10228
+.L_10224:
+    addi    r31, r31, 1
+.L_10228:
+    btst    r30, 15
+    bne     .L_10238
+    btst    r30, 12
+    beq     .L_1023C
+.L_10238:
+    addi    r31, r31, -1
+.L_1023C:
+    cmpwi   r31, 0
+    cmpwi   cr1, r31, 27
+    blt     .L_10250
+    neg     r29, r29
+    ble     cr1, .L_10254
+.L_10250:
+    add     r31, r31, r29
+.L_10254:
+    putb    r31, D_58FDA2
+    andi.   r0, r30, 0x300
+    beq     .L_10270
+    putb    r31, D_58FD9F
+    bl      load_stage_record
+.L_10270:
+    lwz     r29, 0xC(r1)
+    lwz     r30, 8(r1)
+    lwz     r31, 4(r1)
+    leave
+    b       lbl_E6F4
+entry   lbl_1028C                           # test state 40
+    obj_off D_75118
+    obj_off D_75124
+    getw    r14, D_7511C
+    li      r3, 0
+    getf    f1, D_110BE0                    # -1.0
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li      r4, 0x4000
+    bl      F_440A0
+    getw    r14, D_75120
+    li      r3, 1
+    lfs     f1, FLT_1(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li32    r4, 0xC000
+    bl      F_440A0
+    getw    r3, D_75108
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    getw    r3, D_7510C
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    putb    r4, D_58145A
+    setb    D_58FD9C, 58
+    addb    D_58FD9B, 1
+entry   lbl_1034C                           # test state 41
+    b       lbl_E6F4
+entry   lbl_10350                           # test state 42
+    obj_off D_75118
+    obj_off D_75124
+    getw    r14, D_7511C
+    li      r3, 0
+    getf    f1, D_110BE4                    # -1.0
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li      r4, 0x4000
+    bl      F_440A0
+    getw    r14, D_75120
+    li      r3, 1
+    lfs     f1, FLT_1(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li32    r4, 0xC000
+    bl      F_440A0
+    getw    r3, D_75108
+    getw    r4, D_75108
+    li      r5, 0
+    stw     r5, 0(r3)
+    stw     r5, 0(r4)
+    stb     r5, 0x56(r3)
+    stb     r5, 0x56(r4)
+    putb    r5, D_58145A
+    setb    D_58FD9C, 60
+    addb    D_58FD9B, 1
+entry   lbl_1040C                           # test state 43
+    b       lbl_E6F4
+entry   lbl_10410                           # test state 44
+    obj_off D_75118
+    obj_off D_75124
+    getw    r14, D_7511C
+    li      r3, 0
+    getf    f1, D_110BE8                    # -1.0
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li      r4, 0x4000
+    bl      F_440A0
+    getw    r14, D_75120
+    li      r3, 1
+    lfs     f1, FLT_1(0)
+    lfs     f2, FLT_0(0)
+    lfs     f3, FLT_0(0)
+    li32    r4, 0xC000
+    bl      F_440A0
+    getw    r3, D_75108
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    getw    r3, D_7510C
+    li      r4, 0
+    stw     r4, 0(r3)
+    stb     r4, 0x56(r3)
+    putb    r4, D_58145A
+    setb    D_58FD9C, 64
+    addb    D_58FD9B, 1
+entry   lbl_104D0                           # test state 45
+    b       lbl_E6F4
+entry   lbl_104D4                           # test state 46, test state 47
+    blr
+entry   lbl_104D8                           # test state 48
+    setb    D_58FD9C, 68
+    addb    D_58FD9B, 1
+    # state 49: changes bits of D_580E78 and sends them to the graphics chips (F_32648)
+entry   lbl_104F8                           # test state 49
+    enter
+    stw     r31, 4(r1)
+    stw     r30, 8(r1)
+    stw     r29, 0xC(r1)
+    push    r28
+    getw    r31, D_580EA4
+    getw    r28, D_580EA0
+    getw    r29, D_580E78
+    li      r30, 0
+    btst    r31, 16
+    beq     .L_10544
+    xori    r29, r29, 0x10
+    li      r30, 1
+.L_10544:
+    btst    r31, 17
+    beq     .L_10554
+    xori    r29, r29, 0x20
+    li      r30, 1
+.L_10554:
+    btst    r31, 18
+    beq     .L_10564
+    xori    r29, r29, 0x40
+    li      r30, 1
+.L_10564:
+    btst    r31, 21
+    beq     .L_10574
+    xori    r29, r29, 0x80
+    li      r30, 1
+.L_10574:
+    btst    r31, 20
+    beq     .L_10584
+    xori    r29, r29, 0x100
+    li      r30, 1
+.L_10584:
+    btst    r31, 22
+    beq     .L_10594
+    xori    r29, r29, 0x200
+    li      r30, 1
+.L_10594:
+    btst    r31, 23
+    beq     .L_105A4
+    xori    r29, r29, 0x400
+    li      r30, 1
+.L_105A4:
+    btst    r31, 8
+    beq     .L_105B8
+    addi    r3, r29, 0x2000
+    rlwimi  r29, r3, 0, 0x7E000
+    li      r30, 1
+.L_105B8:
+    btst    r31, 9
+    beq     .L_105CC
+    addi    r3, r29, -0x2000
+    rlwimi  r29, r3, 0, 0x7E000
+    li      r30, 1
+.L_105CC:
+    cmpwi   r30, 0
+    beq     .L_105E4
+    mr      r3, r29
+    ccall   F_32648
+.L_105E4:
+    putw    r29, D_580E78
+    pop     r28
+    lwz     r29, 0xC(r1)
+    lwz     r30, 8(r1)
+    lwz     r31, 4(r1)
+    leave
+    b       lbl_E6F4
+entry   lbl_10610                           # test state 50
+    li      r3, 0
+    putb    r3, D_581502
+    setb    D_58FD9C, 70
+    addb    D_58FD9B, 1
+entry   lbl_1063C                           # test state 51
+    pushm   16
+    enter
+    leave
+    popm    16
+    b       lbl_E6F4
+
+# Copies 256 levels from r3 into the brightness curve D_92C34, beginning with entry 1 on both
+# sides, and sets the level that build_grey_palette adds (D_581503) to 0. Nothing calls it.
+func    copy_brightness_curve
+    addr    r4, D_92C34
+    li      r6, 256
+.L_10674:
+    lbzu    r5, 1(r3)
+    stbu    r5, 1(r4)
+    addic.  r6, r6, -1
+    bne-    .L_10674
+    li      r3, 0
+    putb    r3, D_581503
+    blr
+
+# Fills in the curve D_92C34, 256 bytes, between its 17 corners (D_8CEDC) and builds the colours
+# of the test screen from it. Nothing calls it.
+func    build_brightness_curve
+    pushm   16
+    enter
+    addr    r31, D_8CEDC
+    li      r30, 0
+    li      r29, 16
+.L_106B8:
+    lbzx    r3, r30, r31
+    addi    r30, r30, 1
+    lbzx    r4, r30, r31
+    bl      fill_curve_between
+    addic.  r29, r29, -1
+    bne-    .L_106B8
+    bl      build_grey_palette
+    leave
+    popm    16
+    blr
+
+# Builds 256 greys from the brightness curve D_92C34 and hands them to F_32334. D_581503 lifts the
+# dark ones: a level becomes level * (256 - D_581503) / 256 + D_581503, at most 255.
+func    build_grey_palette
+    pushm   16
+    enter
+    addi    r1, r1, -0x400
+    mr      r28, r1
+    addi    r31, r1, -4
+    li      r30, 256
+    addr    r29, D_92C34-1
+    getb    r27, D_581503
+    subfic  r26, r27, 256
+.L_10724:
+    lbzu    r3, 1(r29)
+    mullw   r3, r3, r26
+    rlwinm  r3, r3, 24, 0xFF
+    add     r3, r3, r27
+    cmpwi   r3, 0
+    bge     .L_10744
+    li      r3, 0
+    b       .L_10750
+.L_10744:
+    cmpwi   r3, 255
+    ble     .L_10750
+    li      r3, 255
+.L_10750:
+    rlwimi  r3, r3, 8, 0xFF00
+    rlwimi  r3, r3, 8, 0xFF0000
+    stwu    r3, 4(r31)
+    addic.  r30, r30, -1
+    bne-    .L_10724
+    mr      r3, r28
+    ccall   F_32334
+    addi    r1, r1, 0x400
+    leave
+    popm    16
+    blr
+
+# Fills in the brightness curve D_92C34 evenly between the entries r3 and r4, which stay as they
+# are. The levels stay within 0 to 255.
+func    fill_curve_between
+    pushm   16
+    mr      r30, r3
+    mr      r29, r4
+    addr    r31, D_92C34
+    lbzx    r24, r30, r31
+    lbzx    r23, r29, r31
+    subf    r27, r24, r23
+    subf    r26, r30, r29
+    addi    r28, r30, 1
+.L_107BC:
+    subf    r25, r30, r28
+    mullw   r25, r25, r27
+    divw    r25, r25, r26
+    add     r25, r25, r24
+    cmpwi   r25, 0
+    bge     .L_107DC
+    li      r25, 0
+    b       .L_107E8
+.L_107DC:
+    cmpwi   r25, 255
+    ble     .L_107E8
+    li      r25, 255
+.L_107E8:
+    stbx    r25, r28, r31
+    addi    r28, r28, 1
+    cmpw    r28, r29
+    blt-    .L_107BC
+    popm    16
+    blr
+
+# ---- constants and tables --------------------------------------------------------------
+
+    .data
+
+entry   D_110BCC
+    .float  -1.0
+
+entry   D_110BD0
+    .float  -1.0
+
+entry   D_110BD4
+    .float  -1.0
+
+entry   D_110BD8
+    .float  2.0
+
+entry   D_110BDC
+    .float  2.0
+
+entry   D_110BE0
+    .float  -1.0
+
+entry   D_110BE4
+    .float  -1.0
+
+entry   D_110BE8
+    .float  -1.0

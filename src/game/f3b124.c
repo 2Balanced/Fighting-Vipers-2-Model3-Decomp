@@ -29,8 +29,8 @@ extern unsigned char D_30EDCC[];
 extern char D_A1190[];
 extern int F_3DD5C(char *, const char *, ...);
 extern void F_3ACC8(char *, unsigned int);
-extern void F_1E50(char *, char *, int);
-extern void F_20408(char *, unsigned char *, int, int, int, int);
+extern void str_ncopy(char *, char *, int);
+extern void draw_text(char *, unsigned char *, int, int, int, int);
 
 void F_3B124(Win *p, int a, char *s)
 {
@@ -48,8 +48,8 @@ void F_3B124(Win *p, int a, char *s)
         F_3DD5C(s + 2, D_A1190, D_8CEF0[i].name);
         F_3DD5C(buf, " %s %6X %4X %6X %6X", t, D_8CEF0[i].wC, D_8CEF0[i].w10, o->w28, o->w2C);
         F_3ACC8(s, p->w);
-        F_1E50(s + 0xA, buf, p->w);
+        str_ncopy(s + 0xA, buf, p->w);
         F_3ACC8(s, p->w);
-        F_20408(s + 1, D_30EDCC, p->x + 1, p->y + 4 + i, 0, 0);
+        draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 4 + i, 0, 0);
     }
 }

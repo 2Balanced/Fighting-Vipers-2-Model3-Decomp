@@ -34,15 +34,15 @@ extern int D_58FD54;
 extern Pad D_3179CC[];
 extern const Ent D_B2230[];
 extern void F_69DB8(void), F_69FC8(void);
-extern void F_5648(void), F_56BC(void);
+extern void pmg_push_state(void), pmg_pop_state(void);
 extern void F_679DC(float, float, float);
 extern void F_679C0(float);
 extern void F_67A08(float, float);
 extern void F_678AC(int), F_67834(void);
-extern void F_1FC0(void), F_201C(void), F_213C(void);
-extern void F_2610(float, float, float);
-extern void F_81F4(short);
-extern void F_6B3C(int);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_y(short);
+extern void pmg_draw_model(int);
 
 void F_69714(void)
 {
@@ -151,33 +151,33 @@ void F_69BCC(void)
 {
     unsigned char i;
 
-    F_5648();
+    pmg_push_state();
     F_679DC(0, 0, -1.0f);
     F_679C0(1.0f);
     F_67A08(0, 1.0f);
     F_678AC(3);
     F_67834();
-    F_1FC0();
+    mtx_push();
     i = 0;
     if (D_580B70 <= 0.0)
         D_580B70 += 0.01;
     while (i <= D_580B48) {
-        F_213C();
+        mtx_identity();
         switch (i) {
         case 0:
-            F_2610(D_580B70 - 1.0, 1.0f, 0);
+            mtx_translate(D_580B70 - 1.0, 1.0f, 0);
             break;
         case 1:
-            F_2610(D_580B70 + 0.0, 1.0f, 0);
+            mtx_translate(D_580B70 + 0.0, 1.0f, 0);
             break;
         case 2:
-            F_2610(D_580B70 + 1.0, 1.0f, 0);
+            mtx_translate(D_580B70 + 1.0, 1.0f, 0);
             break;
         }
-        F_81F4(-0x8000);
-        F_6B3C(D_B2230[D_580B4C[i]].a);
+        mtx_turn_y(-0x8000);
+        pmg_draw_model(D_B2230[D_580B4C[i]].a);
         i++;
     }
-    F_201C();
-    F_56BC();
+    mtx_pop();
+    pmg_pop_state();
 }

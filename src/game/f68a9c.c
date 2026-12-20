@@ -20,8 +20,8 @@ typedef struct {
     Ent e[24];                     /* 0x6338 */
 } G;
 
-extern int F_2AA4(float, float);
-extern float F_2718(int), F_2720(int);
+extern int atan2_angle(float, float);
+extern float cos_angle(int), sin_angle(int);
 
 void F_68A9C(Obj *p, G *q)
 {
@@ -41,9 +41,9 @@ void F_68A9C(Obj *p, G *q)
             dx = x - e->x;
             dz = z - e->z;
             if (dx * dx + dz * dz < rr) {
-                a = F_2AA4(dx, dz);
-                dx = r * F_2718(a);
-                dz = r * F_2720(a);
+                a = atan2_angle(dx, dz);
+                dx = r * cos_angle(a);
+                dz = r * sin_angle(a);
                 dx *= 0.1;
                 dz *= 0.1;
                 x += dx;

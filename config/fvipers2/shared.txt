@@ -1,0 +1,36 @@
+# Constants that more than one C file uses.
+#
+# The compiler keeps a constant that several functions of a source file use, such as a text or the
+# first values of an array, only once. Here every function has a file of its own. So all but the
+# first one call the constant by a name, and this list says where it is. It also shows which
+# functions were in one file originally.
+#
+# name     its file                section  offset  what it is
+D_A1190    src/game/f3afb8.c       .rodata  0x0     "%s"
+D_B104C    src/game/f5a3c4.c       .rodata  0x74    "%1d"
+D_B1050    src/game/f5a3c4.c       .rodata  0x78    "/"
+D_B106C    src/game/f5a3c4.c       .rodata  0x94    "%d"
+D_B1148    src/game/f5c870.c       .rodata  0x0     twelve pictures
+D_B1178    src/game/f5c870.c       .rodata  0x30    twelve pictures
+D_B1CD8    src/game/f647a0.c       .rodata  0x20    the corners of four sides
+D_B2A84    src/data/test_menu.c    .rodata  0x124   "OUTPUT TEST"
+D_B2D10    src/game/f6d604.c       .rodata  0x28    "AND PRESS TEST BUTTON"
+D_B3D20    src/data/bookkeeping.c  .rodata  0x968   ""
+D_B3E38    src/game/f6ee50.c       .rodata  0x20    "%6d"
+D_B3E3C    src/game/f6ee50.c       .rodata  0x24    "%4dD %2dH %2dM %2dS"
+D_B3EC8    src/data/backup_clear.c .rodata  0x28    "AND PRESS TEST BUTTON"
+D_B3EE0    src/data/backup_clear.c .rodata  0x40    "PRESS SERVICE BUTTON TO SELECT"
+D_B3F00    src/data/backup_clear.c .rodata  0x60    "NO (CANCEL)"
+D_B3F74    src/game/f6f960.c       .rodata  0x0     "COMPLETED"
+D_B4298    src/game/f74410.c       .rodata  0x0     "BUNDARY SCAN TEST"
+D_B42AC    src/game/f74410.c       .rodata  0x14    "TOTAL ERRORS %d"
+D_B42BC    src/game/f74410.c       .rodata  0x24    "%2d             %5d   ..."
+D_B42E0    src/game/f74410.c       .rodata  0x48    "PATTERN NUMBER   BIT P..."
+
+# Numbers that F_348E8 loads like addresses: the error it reports. They must have been names too.
+D_15       = 0x15
+D_16       = 0x16
+D_17       = 0x17
+D_18       = 0x18
+D_19       = 0x19
+D_1A       = 0x1A

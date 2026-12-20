@@ -1,18 +1,25 @@
 /* FUNC 0x52A10 0x88 */
+/* DATA 0x274D9C */
 typedef struct {
     char pad[0x14];
     int count;                      /* 0x14 */
     char pad2[0x2378 - 0x18];
-    int a;                          /* 0x2378 */
-    int b;                          /* 0x237C */
+    void *a;                        /* 0x2378 */
+    void *b;                        /* 0x237C */
 } Obj;
 
 extern Obj *D_274D94[];
-extern int D_274D9C[];
-extern int D_274DA4[];
 extern Obj *D_274DB4[];
 extern int D_274DD4[];
 extern void F_546BC(void);
+
+extern char D_334EBC[];
+extern char D_329E60[];
+extern char D_329D18[];
+extern char D_3281EC[];
+
+void *D_274D9C[] = {D_334EBC, D_329E60};
+void *D_274DA4[] = {D_329D18, D_3281EC};
 
 void F_52A10(void)
 {

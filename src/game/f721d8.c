@@ -1,15 +1,15 @@
 /* FUNC 0x721D8 0x150 */
 extern unsigned char D_5814A9, D_581592, D_580D7C, D_580F08, D_580F09, D_58145F;
 extern int D_5813F0, D_580EA0, D_580EA4;
-extern unsigned char F_39EC(int, int, int);
-extern void F_7568();
+extern unsigned char credit_take(int, int, int);
+extern void sound_queue();
 
 void F_721D8(unsigned char n)
 {
     unsigned char old;
 
-    if (F_39EC(n, 0, 0) != 0) {
-        F_7568(0xA02E24);
+    if (credit_take(n, 0, 0) != 0) {
+        sound_queue(0xA02E24);
         old = D_5814A9;
         D_5814A9 = n;
         D_581592 = old;

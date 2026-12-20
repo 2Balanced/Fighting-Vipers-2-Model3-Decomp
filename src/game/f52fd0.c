@@ -1,7 +1,7 @@
 /* FUNC 0x52FD0 0x118 */
 /* RODATA 0xA24F8 */
-extern short F_293C(float);
-extern short F_2AA4(float, float);
+extern short asin_angle(float);
+extern short atan2_angle(float, float);
 
 void F_52FD0(short *out)
 {
@@ -15,14 +15,14 @@ void F_52FD0(short *out)
 
     if ((float)__builtin_fabs(f22) >= 0.9999998807907104) {
         out[0] = 0;
-        out[1] = F_293C(-f22);
+        out[1] = asin_angle(-f22);
         if (-f22 > 0.0)
-            out[2] = F_2AA4(f24, f27);
+            out[2] = atan2_angle(f24, f27);
         else
-            out[2] = -F_2AA4(f24, f27);
+            out[2] = -atan2_angle(f24, f27);
     } else {
-        out[0] = F_2AA4(f28, f25);
-        out[1] = F_293C(-f22);
-        out[2] = F_2AA4(f20, f21);
+        out[0] = atan2_angle(f28, f25);
+        out[1] = asin_angle(-f22);
+        out[2] = atan2_angle(f20, f21);
     }
 }

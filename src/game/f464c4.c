@@ -1,5 +1,6 @@
 /* FUNC 0x464C4 0x2E4 */
 /* RODATA 0xA16A0 */
+/* DATA 0x27491C */
 typedef struct {
     char pad0[0x44];
     float f44, f48;                /* 0x44 */
@@ -36,10 +37,14 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern unsigned char D_A1A28[];
-extern float D_27491C, D_274920, D_274924, D_274A00;
+extern float D_274A00;
 extern int D_27496C, D_274970, D_274978, D_274984, D_274990;
-extern int F_2AA4(float, float);
-extern float F_2718(int), F_2720(int);
+extern int atan2_angle(float, float);
+extern float cos_angle(int), sin_angle(int);
+
+float D_27491C = 1.5;
+float D_274920 = 0.23;
+float D_274924 = 0.7;
 
 void F_464C4(void)
 {
@@ -67,10 +72,10 @@ void F_464C4(void)
     g2->wEB4 = g2->wE9C & D_A1A28[(g2->s1AE >> 12) & 0xF];
     x = g->f94 - g2->f94;
     z = g->f9C - g2->f9C;
-    ang = F_2AA4(-z, x);
-    x = F_2720(ang);
+    ang = atan2_angle(-z, x);
+    x = sin_angle(ang);
     state = 1;
-    z = -F_2718(ang);
+    z = -cos_angle(ang);
     cur->sD2 = ang;
     if (one) {
         if ((all & 0x80000) || ((all & 0x8000000) && g->f90 > D_274920)) {
@@ -121,6 +126,6 @@ void F_464C4(void)
         cur->f44 = cur->f54;
         cur->f48 = cur->f58;
         cur->bD6 = 1;
-        cur->sD0 = F_2AA4(-cur->f48, cur->f44);
+        cur->sD0 = atan2_angle(-cur->f48, cur->f44);
     }
 }

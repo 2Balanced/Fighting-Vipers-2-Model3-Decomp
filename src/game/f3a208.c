@@ -1,4 +1,5 @@
 /* FUNC 0x3A208 0x80 */
+/* DATA 0x274364 */
 typedef struct {
     char pad[4];
     int field4;
@@ -10,7 +11,8 @@ extern void F_3AB6C(Obj *, int, void *);
 extern void F_3A288(Obj *, int);
 extern void F_3ADF8(Obj *, int);
 extern Obj *D_79F58[];
-extern int D_274364;
+
+int D_274364 = 0xF0F0F0F;
 
 void F_3A208(Obj *o)
 {

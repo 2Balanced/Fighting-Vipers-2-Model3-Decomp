@@ -41,7 +41,7 @@ extern G *D_580DF8, *D_580DE8;
 extern Cam *D_7515C;
 extern int *D_75130;
 extern void F_440A0(signed char type, float x, float y, float z, short f_c);
-extern void F_3F874(void), F_1809C(void), F_5E64C(void), F_73764(void);
+extern void F_3F874(void), load_stage_record(void), F_5E64C(void), F_73764(void);
 extern void F_73614(Setup *, G *), F_73654(Setup *, G *), F_73B38(Setup *), F_73330(Setup *);
 
 void F_730E4(void)
@@ -100,7 +100,7 @@ void F_730E4(void)
     D_580DB0 = q->h1C;
     D_581A08 = q->w30;
     D_58FD9F = q->b27;
-    F_1809C();
+    load_stage_record();
     D_5813FC = q->f28;
     F_73B38(q);
     F_73330(q);
