@@ -1,9 +1,10 @@
 /* FUNC 0x57228 0x3C */
-extern int F_57264();
+extern int player_draw_trails();
 extern int D_7511C, D_75120;
 
-void F_57228(void)
+/* Draws the trails of both fighters. */
+void draw_trails(void)
 {
-    F_57264(D_7511C);
-    F_57264(D_75120);
+    player_draw_trails(D_7511C);
+    player_draw_trails(D_75120);
 }

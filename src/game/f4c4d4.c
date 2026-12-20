@@ -1,112 +1,28 @@
 /* FUNC 0x4C4D4 0x634 */
 /* RODATA 0xA1D08 */
-typedef struct {
-    unsigned char b0;
-    char pad1[3];
-    float f4, f8, fC;              /* 0x4 */
-} Cmd;
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0xC - 4];
-    unsigned short hC;             /* 0xC */
-    char padE[2];
-    float f10, f14, f18;           /* 0x10 */
-    float f1C, f20, f24;           /* 0x1C */
-    char pad28[0x4C - 0x28];
-    union {
-        int w;
-        struct {
-            unsigned char b4C, b4D;
-            unsigned short h4E;
-        } s;
-    } u4C;                         /* 0x4C */
-    int w50;                       /* 0x50 */
-    char pad54[4];
-    float f58;                     /* 0x58 */
-    unsigned short h5C;            /* 0x5C */
-    short s5E;                     /* 0x5E */
-    char pad60[0x66 - 0x60];
-    short s66;                     /* 0x66 */
-    char pad68[0x6C - 0x68];
-    int w6C;                       /* 0x6C */
-    char pad70[0x94 - 0x70];
-    float f94, f98, f9C;           /* 0x94 */
-    char padA0[0xA8 - 0xA0];
-    float fA8;                     /* 0xA8 */
-    char padAC[0xAE - 0xAC];
-    short sAE;                     /* 0xAE */
-    char padB0[0xBA - 0xB0];
-    unsigned char bBA;             /* 0xBA */
-    char padBB[0xD8 - 0xBB];
-    int wD8;                       /* 0xD8 */
-    char padDC[0x108 - 0xDC];
-    float f108, f10C, f110, f114, f118, f11C, f120; /* 0x108 */
-    char pad124[0x1BA - 0x124];
-    unsigned char b1BA;            /* 0x1BA */
-    char pad1BB[0xEFB - 0x1BB];
-    unsigned char bEFB;            /* 0xEFB */
-    char padEFC[0x19E0 - 0xEFC];
-    int w19E0;                     /* 0x19E0 */
-    char pad19E4[0x1A28 - 0x19E4];
-    short s1A28;                   /* 0x1A28 */
-    unsigned short h1A2A;          /* 0x1A2A */
-    short s1A2C, s1A2E, s1A30, s1A32, s1A34, s1A36; /* 0x1A2C */
-    char pad1A38[0x1A4C - 0x1A38];
-    short s1A4C;                   /* 0x1A4C */
-    char pad1A4E[0x1A6C - 0x1A4E];
-    short s1A6C;                   /* 0x1A6C */
-    char pad1A6E[2];
-    signed char b1A70;             /* 0x1A70 */
-    char pad1A71[0x1AB4 - 0x1A71];
-    float f1AB4, f1AB8, f1ABC;     /* 0x1AB4 */
-    char pad1AC0[0x1ACC - 0x1AC0];
-    float f1ACC, f1AD0, f1AD4;     /* 0x1ACC */
-    float f1AD8, f1ADC, f1AE0;     /* 0x1AD8 */
-    char pad1AE4[4];
-    int w1AE8;                     /* 0x1AE8 */
-    char pad1AEC[0x1AF4 - 0x1AEC];
-    int w1AF4;                     /* 0x1AF4 */
-    char pad1AF8[0x1B0C - 0x1AF8];
-    unsigned short h1B0C;          /* 0x1B0C */
-    char pad1B0E[0x2330 - 0x1B0E];
-    int w2330;                     /* 0x2330 */
-    char pad2334[0x604A - 0x2334];
-    short s604A;                   /* 0x604A */
-    char pad604C[0x6052 - 0x604C];
-    unsigned char b6052;           /* 0x6052 */
-    char pad6053[0x61E8 - 0x6053];
-    float f61E8, f61EC, f61F0;     /* 0x61E8 */
-} Player;
-
-typedef struct {
-    char pad0[0xA4];
-    float fA4;                     /* 0xA4 */
-} Cam;
-
-typedef struct {
-    float x, z;
-} Vec2;
+#include "camera.h"
+#include "move.h"
+#include "player.h"
 
 register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Cam *D_7515C;
+extern Camera *D_7515C;
 extern float D_5817F4;
-extern Vec2 D_58172C;
-extern int F_42E60(unsigned short);
-extern void F_43BD8(int, int);
+extern Vec3 D_58172C;
+extern int set_motion_hurt(unsigned short);
+extern void player_take_off(int, int);
 extern void player_hits_wall(void);
-extern Cmd *F_411CC(unsigned short, unsigned char);
+extern OffsetCmd *find_move_command(unsigned short, unsigned char);
 extern void rotate_2d_to_scratch(float, float, int);
-extern void F_43E84(short);
-extern void *F_43CBC(unsigned char);
+extern void player_take_damage(short);
+extern void *find_follow_up(unsigned char);
 
 /* Go 60 % of the way only; when the player is already in place, take over
    the opponent's speed and stop here.
-   The test around this in F_4C4D4 has the same code on both sides. It is
-   needed because the original still had the value of D_5817F4 in use when it
+   The test around this in act_thrown_kind has the same code on both sides. It
+   is needed because the original still had the value of D_5817F4 in use when it
    got here: that changes which registers the block before gets. The two sides
    are merged again after that, and the test goes with them, so what it was
    can no longer be read from the code; the one below is a stand-in. */
@@ -114,50 +30,51 @@ extern void *F_43CBC(unsigned char);
     x *= 0.6;                     \
     y *= 0.6;                     \
     z *= 0.6;                     \
-    if (g->w0 & 0x20000000) {     \
-        g->f1C = g2->f1AD8;       \
-        g->f20 = g2->f1ADC;       \
-        g->f24 = g2->f1AE0;       \
-        g->f10 = g->f10 + x;      \
-        g->f14 = y + g2->f1AB8;   \
-        g->f18 = g->f18 + z;      \
+    if (g->flag & 0x20000000) {     \
+        g->spd.x = g2->old_spd.x;       \
+        g->spd.y = g2->old_spd.y;       \
+        g->spd.z = g2->old_spd.z;       \
+        g->pos.x = g->pos.x + x;      \
+        g->pos.y = y + g2->old_pos.y;   \
+        g->pos.z = g->pos.z + z;      \
         return;                   \
     }                             \
-    g->s5E = g->s1A36;            \
-    g->f58 = g->s1A36;            \
-    g->w6C &= ~0x40080000;        \
+    g->mot_coma = g->jump_land;            \
+    g->mot_comaf = g->jump_land;            \
+    g->mot_kind &= ~0x40080000;        \
 }
 
-void F_4C4D4(unsigned char no)
+/* The fighter who is thrown; no as in act_throw_kind. */
+void act_thrown_kind(unsigned char no)
 {
-    int f = g->w6C;
+    int f = g->mot_kind;
 
-    switch (g->bBA) {
+    switch (g->step) {
     case 0:
-        g->w2330 = 0;
-        F_42E60(g->u4C.s.h4E);
+        g->throwing = 0;
+        set_motion_hurt(g->action.h[1]);
         switch (no) {
         case 1:
-            g->bEFB = 0;
-            F_43BD8(g->w0, g->w6C);
+            g->wall_stop = 0;
+            player_take_off(g->flag, g->mot_kind);
             break;
         case 2:
-            g->f1C = 0;
-            g->f20 = 0;
-            g->f24 = 0;
+            g->spd.x = 0;
+            g->spd.y = 0;
+            g->spd.z = 0;
         case 0:
         case 3:
         case 4:
-            g->f1C = 0;
-            g->f20 = 0;
-            g->f24 = 0;
-            g->f108 = 0;
-            g->f10C = 0;
-            g->f110 = 0;
+            g->spd.x = 0;
+            g->spd.y = 0;
+            g->spd.z = 0;
+            g->acc.x = 0;
+            g->acc.y = 0;
+            g->acc.z = 0;
             break;
         }
-        g->bBA = 1;
-        g->w0 |= 0x8000000;
+        g->step = 1;
+        g->flag |= 0x8000000;
         break;
     case 1:
         switch (no) {
@@ -165,44 +82,44 @@ void F_4C4D4(unsigned char no)
         case 2:
         case 3:
         case 4:
-            if (g->s5E < g->s1A36) {
+            if (g->mot_coma < g->jump_land) {
                 if (f & 0x8000000)
                     player_hits_wall();
-                if (!(g2->w1AE8 & 0x2000) && (f & 0x1000) && g->s5E <= g->s1A4C) {
-                    g->w50 = 0x1000000;
-                    g->w0 &= ~0x8000000;
-                    if (g->w19E0 & 0x800) {
-                        g->s1A6C = 0x8000;
+                if (!(g2->last_mot_kind & 0x2000) && (f & 0x1000) && g->mot_coma <= g->escape_until) {
+                    g->command_first.w = 0x1000000;
+                    g->flag &= ~0x8000000;
+                    if (g->motd_kind & 0x800) {
+                        g->mov_yang = 0x8000;
                         f |= 0x2000000;
                     } else {
                         f &= ~0x2000000;
                     }
-                    g->w6C = f;
+                    g->mot_kind = f;
                 }
                 return;
             }
-            g->bBA = 2;
-            g->w0 &= ~0x10000000;
+            g->step = 2;
+            g->flag &= ~0x10000000;
             break;
         case 1:
             {
-                Cmd *p = F_411CC(g->h5C, 0x13);
-                float x = g2->f1ACC;
-                float z = g2->f1AD4;
+                OffsetCmd *p = find_move_command(g->mot_num, 0x13);
+                float x = g2->old_origin.x;
+                float z = g2->old_origin.z;
                 float y;
                 int a, b;
 
                 if (p != 0) {
-                    x += p->f4;
-                    z += p->fC;
+                    x += p->pos.x;
+                    z += p->pos.z;
                 }
-                rotate_2d_to_scratch(x, z, g2->h1B0C);
-                x = g2->f1AB4 - D_58172C.x;
-                z = g2->f1ABC - D_58172C.z;
-                rotate_2d_to_scratch(g->f61E8, g->f61F0, g->hC);
-                x = x - (g->f10 - D_58172C.x);
-                y = g->f61EC - g2->f1AD0;
-                z = z - (g->f18 - D_58172C.z);
+                rotate_2d_to_scratch(x, z, g2->last_yang);
+                x = g2->old_pos.x - D_58172C.x;
+                z = g2->old_pos.z - D_58172C.y;
+                rotate_2d_to_scratch(g->mot_origin.x, g->mot_origin.z, (unsigned short)g->yang);
+                x = x - (g->pos.x - D_58172C.x);
+                y = g->mot_origin.y - g2->old_origin.y;
+                z = z - (g->pos.z - D_58172C.y);
                 x *= D_5817F4;
                 y *= D_5817F4;
                 z *= D_5817F4;
@@ -213,30 +130,30 @@ void F_4C4D4(unsigned char no)
                         EASE_IN();
                     }
                 }
-                a = g->w0;
-                b = g2->w1AF4;
+                a = g->flag;
+                b = g2->last_flag;
                 if ((a | b) & 0x20000000) {
                     if (a & b & 0x20000000) {
-                        g->f1C = g2->f1AD8;
-                        g->f20 = g2->f1ADC;
-                        g->f24 = g2->f1AE0;
-                        g->f10 = g->f10 + x;
-                        g->f14 = y + g2->f1AB8;
-                        g->f18 = g->f18 + z;
+                        g->spd.x = g2->old_spd.x;
+                        g->spd.y = g2->old_spd.y;
+                        g->spd.z = g2->old_spd.z;
+                        g->pos.x = g->pos.x + x;
+                        g->pos.y = y + g2->old_pos.y;
+                        g->pos.z = g->pos.z + z;
                         return;
                     }
                     if (!(a & 0x20000000)) {
-                        g->bBA = 2;
-                        g->s5E = g->s1A36;
-                        g->f58 = g->s1A36;
-                        g->w6C &= ~0x80000;
+                        g->step = 2;
+                        g->mot_coma = g->jump_land;
+                        g->mot_comaf = g->jump_land;
+                        g->mot_kind &= ~0x80000;
                     }
                 } else {
-                    g->f10 = g2->f1AB4;
-                    g->f14 = g2->f1AB8 - g2->fA8 + g->fA8;
-                    g->f18 = g2->f1ABC;
-                    g->hC = g2->h1B0C;
-                    g->bBA = 2;
+                    g->pos.x = g2->old_pos.x;
+                    g->pos.y = g2->old_pos.y - g2->ypos_adjust + g->ypos_adjust;
+                    g->pos.z = g2->old_pos.z;
+                    g->yang = g2->last_yang;
+                    g->step = 2;
                 }
             }
             break;
@@ -245,88 +162,88 @@ void F_4C4D4(unsigned char no)
         {
             short n;
 
-            if (g->wD8 != 0)
-                g->b6052 = 1;
+            if (g->get_on != 0)
+                g->was_down = 1;
             if (no != 1) {
-                if (g->w0 & 0x20000000) {
-                    g->f58 = g->s1A36;
-                    g->s5E = g->s1A36;
+                if (g->flag & 0x20000000) {
+                    g->mot_comaf = g->jump_land;
+                    g->mot_coma = g->jump_land;
                     return;
                 }
             } else {
-                g->f1C = 0;
-                g->f24 = 0;
-                g2->f1C = 0;
-                g2->f24 = 0;
+                g->spd.x = 0;
+                g->spd.z = 0;
+                g2->spd.x = 0;
+                g2->spd.z = 0;
             }
             f &= ~0x8000000;
-            if (g->w19E0 & 0x20000) {
+            if (g->motd_kind & 0x20000) {
                 f |= 0x20000;
-                g->f14 = 0;
+                g->pos.y = 0;
             }
-            g->w6C = f;
-            n = g->b1A70;
+            g->mot_kind = f;
+            n = (signed char)g->motd_damage;
             if (f & 0x20000) {
-                unsigned char m = g->s604A + n;
+                unsigned char m = g->down_extra + n;
 
-                g->s604A = 0;
+                g->down_extra = 0;
                 m -= m >> 2;
-                g->sAE = m;
+                g->down_counter = m;
             } else {
-                g->sAE = 0;
-                g->s604A = 0;
+                g->down_counter = 0;
+                g->down_extra = 0;
             }
             if (n == 0) {
                 if (!(f & 0x20000)) {
-                    g->bBA = 3;
+                    g->step = 3;
                     return;
                 }
             } else {
-                F_43E84(n);
-                D_7515C->fA4 = 0.15f;
+                player_take_damage(n);
+                D_7515C->shake_y = 0.15f;
                 if (!(f & 0x20000)) {
-                    if (g->s66 > 0) {
-                        g->u4C.w = 0;
-                        g->w0 &= ~0x8000000;
-                    } else if (F_43CBC(3) != 0) {
-                        g->b1BA = 3;
-                        g->bBA = 3;
+                    if (g->energy > 0) {
+                        g->action.w = 0;
+                        g->flag &= ~0x8000000;
+                    } else if (find_follow_up(3) != 0) {
+                        g->follow_kind = 3;
+                        g->step = 3;
                     } else {
-                        g->w50 = 0xA000371;
+                        g->command_first.w = 0xA000371;
                     }
                     return;
                 }
             }
-            g->bBA = 3;
+            g->step = 3;
         }
     case 3:
         {
             int e;
 
             if (f & 0x20000)
-                e = g->s1A28;
+                e = g->motd_leng;
             else
-                e = g->s1A30;
-            if (g->s5E >= e) {
+                e = g->motd_follow2;
+            if (g->mot_coma >= e) {
                 int h;
 
-                g->w2330 = 0;
+                g->throwing = 0;
                 if (f & 0x20000) {
-                    g->w50 = 0xB000000;
-                } else if (no == 4 && (h = g->h1A2A) != 0) {
+                    g->command_first.w = 0xB000000;
+                } else if (no == 4 && (h = (unsigned short)g->next_move) != 0) {
                     if (h != 0x7FFF) {
-                        g->f114 = g->f10;
-                        g->f118 = g->f18;
-                        g->f11C = g->f94;
-                        g->f120 = g->f9C;
-                        g->u4C.s.b4D = 0;
-                        g->u4C.s.b4C = 0x29;
-                        g->u4C.s.h4E = h;
-                        g->bBA = 2;
+                        g->throw_x = g->pos.x;
+                        g->throw_z = g->pos.z;
+                        g->throw_gx = g->gpos.x;
+                        g->throw_gz = g->gpos.z;
+                        g->action.b[1] = 0;
+                        g->action.b[0] = 0x29;
+                        g->action.h[1] = h;
+                        g->step = 2;
                     }
                 } else {
-                    g->u4C.w = 0;
-                    g->w0 &= ~0x8000000;
+                    g->action.w = 0;
+                    g->flag &= ~0x8000000;
                 }
             }
         }

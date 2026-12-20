@@ -1,5 +1,8 @@
 /* FUNC 0x4176C 0xC */
-void F_4176C(int a, int b, int *out)
+#include "move.h"
+
+/* Event 0: the end of the list. */
+void event_end(int a, int b, Event **p)
 {
-    *out = 0;
+    *p = 0;
 }

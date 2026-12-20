@@ -1,7 +1,8 @@
 /* FUNC 0x6387C 0x20 */
-extern void F_62FB8(void);
+extern void cpu_end_mode(void);
 
-void F_6387C(void)
+/* Mode 0 (no_act). */
+void cpu_mode_none(void)
 {
-    F_62FB8();
+    cpu_end_mode();
 }

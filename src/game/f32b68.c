@@ -1,23 +1,20 @@
 /* FUNC 0x32B68 0x7C */
-typedef struct {
-    int n;                  /* 0x0 */
-    char pad[0x14C];
-} Buf;                      /* 0x150 */
 
 extern int D_580BEC;
 extern char D_580C6C[];
-extern void F_335A0();
+extern void jtag_scan();
 extern void wait_vblank(void);
 
-void F_32B68(void)
+/* Ends the mode for loading models and textures and waits five frames. */
+void real3d_loading_off(void)
 {
-    Buf a;
-    Buf b;
-    Buf c;
+    int a[0x54];
+    int b[0x54];
+    int c[0x54];
 
-    a.n = 0;
-    c.n = 0xC;
-    F_335A0(&b, &a, &c, D_580BEC + 0x20, 0, 0, 8, 5, D_580C6C);
+    a[0] = 0;
+    c[0] = 0xC;
+    jtag_scan(b, a, c, D_580BEC + 0x20, 0, 0, 8, 5, D_580C6C);
     wait_vblank();
     wait_vblank();
     wait_vblank();

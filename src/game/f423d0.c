@@ -1,35 +1,21 @@
 /* FUNC 0x423D0 0x4C */
-typedef struct {
-    char pad[3];
-    unsigned char type;         /* 0x3 */
-    unsigned short a;           /* 0x4 */
-    unsigned short b;           /* 0x6 */
-    int c;                      /* 0x8 */
-} Item;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x70];
-    int flags;                  /* 0x70 */
-    char pad1[0xE88 - 0x74];
-    int e88;                    /* 0xE88 */
-    char pad2[0xEEA - 0xE8C];
-    unsigned short eea;         /* 0xEEA */
-    unsigned short eec;         /* 0xEEC */
-} G;
+register Player *g asm("r14");
 
-register G *g asm("r14");
-
-void F_423D0(int a, int b, Item **pp)
+/* Event 40: whether the wall stops the fighter, with the move, the damage and the sound for it. */
+void event_wall_hit(int a, int b, WallEvent **pp)
 {
-    Item *p = *pp;
+    WallEvent *p = *pp;
 
-    if (p->type == 1)
-        g->flags |= 4;
+    if (p->head.n == 1)
+        g->mot_kind2 |= 4;
     else
-        g->flags &= ~4;
-    g->eec = p->a;
-    g->eea = p->b;
-    g->e88 = p->c;
+        g->mot_kind2 &= ~4;
+    g->wall_move = p->move;
+    g->wall_damage = p->damage;
+    g->wall_sound = p->sound;
     p++;
     *pp = p;
 }

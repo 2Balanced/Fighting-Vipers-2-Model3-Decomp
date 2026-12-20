@@ -2,7 +2,8 @@
 extern unsigned char credit_take(unsigned char, int, int);
 extern unsigned int D_5813F0;
 
-void F_72328(unsigned char a)
+/* Takes a credit for going on after a match between two. */
+void credit_continue_vs(unsigned char a)
 {
     if (credit_take(a, 0, 1)) {
         if (a == 1)

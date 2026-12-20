@@ -8,7 +8,8 @@ extern unsigned char D_2924FC;
    or start twice, left or start. */
 int D_2924E4[] = {32784, 32784, 32784, 16400, 16400, 32784};
 
-void F_6D5AC(void)
+/* The buttons that unlock the option COUNTRY, one after another. */
+void country_code_step(void)
 {
     if (D_580EA4 & D_2924E4[D_580D74])
         D_580D74++;

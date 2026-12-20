@@ -1,9 +1,9 @@
 /* FUNC 0x56430 0xB0 */
-/* Builds a hardware word from b and the number a: b keeps its upper part and the two size fields
-   (w at bits 14-16, h at 17-19), and half of a is split into two coordinates whose field widths
-   depend on those sizes. Bit 20 says whether a is even. `one` is a variable: as a literal it is
-   loaded after the first shift count. */
-unsigned int F_56430(int a, unsigned int b)
+/* The header word that puts a texture on page a of the texture memory. b keeps its upper part and
+   the two fields for the size (w at bits 14-16, h at 17-19); half of a is split into two
+   coordinates whose width depends on that size, and bit 20 says whether a is even. `one` is a
+   variable: as a literal it is loaded after the first shift count. */
+unsigned int texture_page_word(int a, unsigned int b)
 {
     int x, w, h, one, m, k, t, m2, k2, t2;
     unsigned int r;

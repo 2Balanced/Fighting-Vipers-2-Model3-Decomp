@@ -1,15 +1,14 @@
 /* FUNC 0x41778 0x1C */
-typedef struct {
-    char pad[0x6C];
-    unsigned int flags;   /* 0x6C */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-void F_41778(int a, int b, int *p)
+/* Event 1: turns the motion over, left for right. */
+void event_flip_mirror(int a, int b, Event **p)
 {
-    int v = *p;
+    Event *v = *p;
 
-    g->flags ^= 0x400;
-    *p = v + 4;
+    g->mot_kind ^= 0x400;
+    *p = v + 1;
 }

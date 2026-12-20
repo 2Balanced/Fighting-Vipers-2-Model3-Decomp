@@ -1,29 +1,21 @@
 /* FUNC 0x419E8 0x6C */
-typedef struct {
-    char pad[3];
-    unsigned char c;
-} Rec;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x604A];
-    unsigned short score;              /* 0x604A */
-    char pad2[0x6056 - 0x604C];
-    unsigned char counter;             /* 0x6056 */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern void player_take_damage(unsigned char);
 
-extern void F_43E84(unsigned char);
-
-void F_419E8(int a, int b, Rec **pp)
+/* Event 8: takes energy from the fighter. */
+void event_hurt(int a, int b, Event **pp)
 {
-    Rec *p = *pp;
+    Event *p = *pp;
     unsigned char c;
 
-    g->counter++;
-    c = p->c;
-    g->score += c;
+    g->event_hurts++;
+    c = p->n;
+    g->down_extra += c;
     p++;
-    F_43E84(c);
+    player_take_damage(c);
     *pp = p;
 }

@@ -1,19 +1,17 @@
 /* FUNC 0x3F858 0x1C */
-typedef struct {
-    char pad[0x44];
-    void *link;
-} Node;
+#include "player.h"
 
-extern Node *D_7511C;
-extern Node *D_75120;
+extern Player *D_7511C;
+extern Player *D_75120;
 
-register Node *p14 asm("r14");
-register Node *p15 asm("r15");
+register Player *p14 asm("r14");
+register Player *p15 asm("r15");
 
-void F_3F858(void)
+/* Puts the two fighters' records into r14 and r15 and tells each its opponent. */
+void players_init(void)
 {
     p14 = D_7511C;
     p15 = D_75120;
-    p14->link = p15;
-    p15->link = p14;
+    p14->enemy = p15;
+    p15->enemy = p14;
 }

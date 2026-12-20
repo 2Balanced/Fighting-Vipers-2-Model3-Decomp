@@ -1,7 +1,8 @@
 /* FUNC 0x748D4 0xC0 */
-extern void F_74750(int);
+extern void billboard_write(int);
 
-void F_748D4(int a, int b)
+/* Shows the number of wins of a side. */
+void billboard_show_wins(int a, int b)
 {
     int c, d;
 
@@ -20,6 +21,6 @@ void F_748D4(int a, int b)
         else
             d += 0x60;
     }
-    F_74750(c);
-    F_74750(d);
+    billboard_write(c);
+    billboard_write(d);
 }

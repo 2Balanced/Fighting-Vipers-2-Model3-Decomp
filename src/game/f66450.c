@@ -1,11 +1,8 @@
 /* FUNC 0x66450 0x15C */
 /* RODATA 0xB1E88 */
-typedef struct {
-    char pad0[0x6DB8];
-    float f6DB8[12];               /* 0x6DB8 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
 extern short D_5813F4, D_5813F6;
 extern float D_580D58;
@@ -17,7 +14,8 @@ extern void mtx_scale_x(float), mtx_scale_z(float), mtx_move_z(float);
 extern void mtx_turn_y(short);
 extern void pmg_draw_model(int);
 
-void F_66450(void)
+/* The shadows of the walls that still stand, by where the light comes from. */
+void arena_draw_wall_shadows(void)
 {
     unsigned char i;
     unsigned short a;
@@ -26,7 +24,7 @@ void F_66450(void)
     mtx_identity();
     mtx_scale_x(D_580D58);
     mtx_scale_z(D_580D58);
-    mtx_mul(g->f6DB8);
+    mtx_mul(g->shadow_mtx[0]);
     a = D_5813F6 + 0x4000;
     if (D_5813F4 + 0x4000 > 0x8000)
         mtx_turn_y(0x8000);

@@ -6,7 +6,7 @@
     py -3.14 -I tools/side.py -a FILE.c                     every line
     py -3.14 -I tools/side.py -q FILE.c ...                 only the verdicts
 
-Each function is compared at the address in its name (F_4F880), so a file that holds several
+Each function is compared at its address in symbols.txt, so a file that holds several
 functions shows which one is off, even when an earlier one has the wrong length. .rodata and
 .data are compared too. `match.py` checks a file as a whole, `wave.py --check` many files of
 one function each.
@@ -21,6 +21,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fv2  # noqa: E402
 import wave  # noqa: E402
+
+
+def address(ctx, name):
+    """Where a name of symbols.txt, or one made from an address (F_4F880), lies; else None."""
+    m = re.fullmatch(r"[DF]_([0-9A-F]+)", name)
+    return ctx.names.get(name, int(m.group(1), 16) if m else None)
 
 
 def compile_file(ctx, cc, path):
@@ -40,6 +46,9 @@ def compile_file(ctx, cc, path):
     text = index[".text"]
     starts = sorted((y["value"], y["name"]) for y in syms if y["shndx"] == text and y["bind"] == 1)
     ends = [v for v, _ in starts[1:]] + [len(secs[text]["data"])]
+    unknown = [n for _, n in starts if address(ctx, n) is None]
+    if unknown:
+        return f"not in symbols.txt: {', '.join(unknown)}", None
     placed = {}                                     # section index -> address
     for name in (".rodata", ".data"):
         i = index.get(name)
@@ -53,13 +62,12 @@ def compile_file(ctx, cc, path):
     def text_addr(off):
         for (v, n), e in zip(starts, ends):
             if v <= off < e:
-                return int(n[2:], 16) + off - v
+                return address(ctx, n) + off - v
 
     def value(k):
         y = syms[k]
         if y["shndx"] == 0:
-            m = re.fullmatch(r"[DF]_([0-9A-F]+)", y["name"])
-            return int(m.group(1), 16) if m else src.syms.get(y["name"]) or ctx.names[y["name"]]
+            return src.syms.get(y["name"]) or ctx.names.get(y["name"]) or address(ctx, y["name"])
         if y["shndx"] == text:
             return text_addr(y["value"])
         if y["shndx"] in placed:
@@ -68,7 +76,7 @@ def compile_file(ctx, cc, path):
 
     out = []
     for (v, n), e in zip(starts, ends):
-        a = int(n[2:], 16)
+        a = address(ctx, n)
         buf = bytearray(secs[text]["data"][v:e])
         wave.apply_relocs(buf, a, [(o - v, t, k, add) for o, t, k, add in relocs.get(text, []) if v <= o < e], value)
         u = ctx.by_start.get(a)
@@ -134,7 +142,7 @@ def main():
             want = ctx.img[start:end]
             n = len(want) // 4
             same = sum(got[4 * i:4 * i + 4] == want[4 * i:4 * i + 4] for i in range(min(n, len(got) // 4)))
-            res.append(f"F_{start:X} " + ("MATCH" if got == want else f"{same}/{n}"
+            res.append(f"{ctx.code_name(start)} " + ("MATCH" if got == want else f"{same}/{n}"
                                           + ("" if len(got) == len(want) else f" ({len(got) // 4} long)")))
         bad += any(got != ctx.img[s:e] for s, e, got in out) or "DIFFERS" in verdict
         print(f"== {os.path.basename(path)}: {', '.join(res)}{verdict}")

@@ -1,7 +1,8 @@
 /* FUNC 0x4CB08 0x24 */
-extern int F_4BF94(int);
+extern int act_throw_kind(int);
 
-int F_4CB08(void)
+/* Action 12 (NAGE): throwing. */
+int act_throw(void)
 {
-    return F_4BF94(0);
+    return act_throw_kind(0);
 }

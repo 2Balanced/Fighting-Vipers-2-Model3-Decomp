@@ -1,12 +1,10 @@
 /* FUNC 0x6D418 0x18 */
-typedef struct {
-    char pad[0x32];
-    unsigned char flag;   /* 0x32 */
-} D_120520_T;
+#include "book.h"
 
-extern D_120520_T D_120520;
+extern Settings D_120520;
 
-void F_6D418(void)
+/* The option at 0x32, which is on no page. Nothing calls it. */
+void toggle_option_32(void)
 {
-    D_120520.flag ^= 1;
+    D_120520.b32 ^= 1;
 }

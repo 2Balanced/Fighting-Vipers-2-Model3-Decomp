@@ -1,6 +1,9 @@
 /* FUNC 0x67B80 0x14 */
-void F_67B80(int *a, int b)
+#include "task.h"
+
+/* Starts a task with this routine. */
+void task_start(Task *task, void (*routine)(void))
 {
-    a[0] |= 1;
-    a[1] = b;
+    task->flag |= 1;
+    task->routine = routine;
 }

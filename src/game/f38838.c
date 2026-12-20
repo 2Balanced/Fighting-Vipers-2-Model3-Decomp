@@ -1,4 +1,5 @@
 /* FUNC 0x38838 0x4 */
-void F_38838(void)
+/* Main mode ENDING_DSP: nothing. */
+void game_disp_ending(void)
 {
 }

@@ -1,31 +1,27 @@
 /* FUNC 0x4067C 0x6C */
-typedef struct {
-    char pad[0x50];
-    int f50;                /* 0x50 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-register G *h asm("r15");
+register Player *g asm("r14");
+register Player *h asm("r15");
 
-extern void F_410BC(void);
-extern void F_406E8(void);
+extern void player_take_request(void);
+extern void players_match_throws(void);
 
-/* Runs F_410BC for the object in r14 and then, swapped into r14, for the one
-   in r15; then F_406E8 for the first, and clears f50 in both. The globals are
-   set again after the last call (a call may change them): those two copies
-   are what the bytes have. */
-void F_4067C(void)
+/* Both fighters take up the commands that wait for them; then the throws between them are settled.
+   The globals are set again after the last call (a call may change them): those two copies are what
+   the bytes have. */
+void players_decide(void)
 {
-    G *a = g;
-    G *b = h;
+    Player *a = g;
+    Player *b = h;
 
-    F_410BC();
+    player_take_request();
     g = b;
-    F_410BC();
+    player_take_request();
     g = a;
-    F_406E8();
+    players_match_throws();
     g = a;
-    g->f50 = 0;
+    g->command_first.w = 0;
     h = b;
-    h->f50 = 0;
+    h->command_first.w = 0;
 }

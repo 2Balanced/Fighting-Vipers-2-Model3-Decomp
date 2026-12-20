@@ -3,10 +3,12 @@
 extern unsigned int D_580A28, D_58FD54;
 extern float D_5810FC, D_581134, D_581158;
 extern float D_580A2C, D_580A30, D_580A34, D_580A38, D_580A3C, D_580A40;
-extern void F_679C0();
-extern void F_67A08();
+extern void light_set_direct();
+extern void light_set_ambient();
 
-void F_61F44(void)
+/* Takes the light in 64 frames to what it is behind the pages of the attract mode: 1.0 direct and
+   0.3 all around. */
+void adv_dim_light(void)
 {
     if (D_580A28 == 0)
         return;
@@ -21,10 +23,10 @@ void F_61F44(void)
         D_580A2C += D_580A38;
         D_580A30 += D_580A3C;
         D_580A34 += D_580A40;
-        F_679C0(D_580A2C);
-        F_67A08(D_580A30, D_580A34);
+        light_set_direct(D_580A2C);
+        light_set_ambient(D_580A30, D_580A34);
     } else if (D_58FD54 < D_580A28) {
-        F_679C0(1.0);
-        F_67A08(0.3, 0.3);
+        light_set_direct(1.0);
+        light_set_ambient(0.3, 0.3);
     }
 }

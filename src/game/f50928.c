@@ -1,111 +1,98 @@
 /* FUNC 0x50928 0x414 */
 /* RODATA 0xA2380 */
 /* DATA 0x274A10 */
-typedef struct {
-    float f0;                      /* 0x0 */
-    unsigned int w4;               /* 0x4 */
-    short s8, sA;                  /* 0x8 */
-} Arg;
-
-typedef struct {
-    unsigned short *len;           /* 0x0 */
-    char pad4[0x18 - 0x4];
-} Mot;                             /* 0x18 */
-
-typedef struct {
-    char pad0[0x58];
-    float f58;                     /* 0x58 */
-    char pad5C[0x5E - 0x5C];
-    short s5E;                     /* 0x5E */
-} Player;
+#include "player.h"
+#include "skeleton.h"
 
 register Player *g asm("r14");
 
-extern Mot D_FF980008[];
+extern MotionData D_FF980008[];
 extern int D_274A14, D_3179D0, D_3179D4;
 extern float D_274A18;
-extern void F_41444(void), F_53484(void);
-extern void F_507F0(Arg *);
+extern void player_run_motion(void), player_make_pose(void);
+extern void mot_test_start(MotionTest *);
 
 unsigned int D_274A10 = 0;
 
-void F_50928(Arg *a, Arg *b, void (*fn)(void))
+/* The window MOT_TEST for one fighter: the motion runs once, over and over, by hand or slowly, or
+   all motions follow each other (D_274A10). */
+void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
 {
-    Mot *m = &D_FF980008[a->w4];
+    MotionData *m = &D_FF980008[a->motion];
 
-    a->sA = *m[-1].len;
+    a->length = *m[-1].length;
     switch (D_274A10) {
     case 0:
         if (D_3179D4 & 0x40) {
             fn();
-            F_507F0(a);
-        } else if (a->f0 < a->s8) {
-            a->f0 += 1.0;
-            g->f58 = a->f0;
-            g->s5E = a->f0;
-            F_41444();
-            F_53484();
+            mot_test_start(a);
+        } else if (a->frame < a->last) {
+            a->frame += 1.0;
+            g->mot_comaf = a->frame;
+            g->mot_coma = a->frame;
+            player_run_motion();
+            player_make_pose();
         }
         break;
     case 1:
         if (D_3179D4 & 0x40) {
             fn();
-            F_507F0(a);
-        } else if (a->f0 <= a->s8) {
-            a->f0 += 1.0;
-            g->f58 = a->f0;
-            g->s5E = a->f0;
-            F_41444();
-            F_53484();
-        } else if (D_274A14 == 0 || b->f0 >= b->s8 || b->f0 == 1.0) {
+            mot_test_start(a);
+        } else if (a->frame <= a->last) {
+            a->frame += 1.0;
+            g->mot_comaf = a->frame;
+            g->mot_coma = a->frame;
+            player_run_motion();
+            player_make_pose();
+        } else if (D_274A14 == 0 || b->frame >= b->last || b->frame == 1.0) {
             fn();
-            F_507F0(a);
+            mot_test_start(a);
         }
         break;
     case 2:
         if (D_3179D0 & 0x40) {
-            a->f0 += 1.0;
-            g->f58 = a->f0;
-            g->s5E = a->f0;
+            a->frame += 1.0;
+            g->mot_comaf = a->frame;
+            g->mot_coma = a->frame;
         }
-        if (a->f0 <= a->s8) {
-            F_41444();
-            F_53484();
-        } else if (D_274A14 == 0 || b->f0 > b->s8 || b->f0 == 1.0) {
+        if (a->frame <= a->last) {
+            player_run_motion();
+            player_make_pose();
+        } else if (D_274A14 == 0 || b->frame > b->last || b->frame == 1.0) {
             fn();
-            F_507F0(a);
+            mot_test_start(a);
         }
         break;
     case 3:
         if (D_3179D4 & 0x40) {
             fn();
-            F_507F0(a);
-        } else if (a->f0 <= a->s8) {
-            a->f0 += D_274A18;
-            g->f58 = a->f0;
-            g->s5E = a->f0;
-            F_41444();
-            F_53484();
-        } else if (D_274A14 == 0 || b->f0 > b->s8 || b->f0 == 1.0) {
+            mot_test_start(a);
+        } else if (a->frame <= a->last) {
+            a->frame += D_274A18;
+            g->mot_comaf = a->frame;
+            g->mot_coma = a->frame;
+            player_run_motion();
+            player_make_pose();
+        } else if (D_274A14 == 0 || b->frame > b->last || b->frame == 1.0) {
             fn();
-            F_507F0(a);
+            mot_test_start(a);
         }
         break;
     case 4:
         if (D_3179D4 & 0x40) {
             fn();
-            F_507F0(a);
-        } else if (a->f0 <= a->sA) {
-            a->f0 += 1.0;
-            g->f58 = a->f0;
-            g->s5E = a->f0;
-            F_41444();
-            F_53484();
-        } else if (D_274A14 == 0 || b->f0 > b->sA || b->f0 == 1.0) {
+            mot_test_start(a);
+        } else if (a->frame <= a->length) {
+            a->frame += 1.0;
+            g->mot_comaf = a->frame;
+            g->mot_coma = a->frame;
+            player_run_motion();
+            player_make_pose();
+        } else if (D_274A14 == 0 || b->frame > b->length || b->frame == 1.0) {
             fn();
-            if (a->w4 > 1)
-                a->w4--;
-            F_507F0(a);
+            if (a->motion > 1)
+                a->motion--;
+            mot_test_start(a);
         }
         break;
     }

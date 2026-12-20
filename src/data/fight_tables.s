@@ -53,7 +53,7 @@ entry   D_74CA8
 entry   D_74CC0
     .float  0.0, 0.0, 1.0, 0.0, 1.0, 0.0
 
-# Models F_1B744 draws by turns, 32 of them, then 32 numbers that belong to them.
+# Models cam_test_marker draws by turns, 32 of them, then 32 numbers that belong to them.
 # Used by cam_test_marker.
 entry   D_74CD8
     .2byte  4756, 4682, 4683, 4756, 4756, 4697, 4756, 4756, 4618, 4714, 4756, 4756
@@ -129,7 +129,7 @@ entry   D_750D8
     .2byte  16384, 0, 0, 255, 0, -256, -256, 0, 0, 0, -256, -1
     .2byte  -256, 0, 0, 0
 
-# 1 where the strength of the blow (the attacker's byte 0x1A76) is of the hard kind.
+# 1 where the strength of the blow (the attacker's field strength) is of the hard kind.
 # Used by apply_attack_hit.
 entry   D_750F8
     .byte   0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0

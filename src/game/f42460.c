@@ -1,13 +1,14 @@
 /* FUNC 0x42460 0x2C */
-typedef struct {
-    unsigned int bits;
-} Bitset;
-register Bitset *bs asm("r14");
+#include "move.h"
+#include "player.h"
 
-void F_42460(int a, int b, unsigned char **pp)
+register Player *g asm("r14");
+
+/* Event 43: sets a bit of the flag word. */
+void event_flag(int a, int b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
 
-    bs->bits |= 1 << (31 - p[3]);
-    *pp = p + 4;
+    g->flag |= 1 << (31 - p->n);
+    *pp = p + 1;
 }

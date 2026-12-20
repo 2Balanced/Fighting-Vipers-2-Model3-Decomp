@@ -1,15 +1,14 @@
 /* FUNC 0x487E4 0x30 */
-typedef struct {
-    char pad[0x1A6];
-    short a;   /* 0x1A6 */
-    short b;   /* 0x1A8 */
-} G;
-register G *g asm("r14");
+#include "player.h"
 
-extern void F_4865C(void);
+register Player *g asm("r14");
 
-void F_487E4(void)
+extern void start_action(void);
+
+/* Start of action 24 (YOKE), unless the number of the attack dodged last equals the fighter's own
+   count of attacks. */
+void start_dodge(void)
 {
-    if (g->b != g->a)
-        F_4865C();
+    if (g->dodged_no != g->attack_no)
+        start_action();
 }

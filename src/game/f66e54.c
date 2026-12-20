@@ -4,7 +4,8 @@ extern int D_581738;
 extern unsigned char D_2797A8;
 extern void pmg_draw_model(int);
 
-void F_66E54(void)
+/* Three walls of the building around the ring of the stage STORE, until they are knocked down. */
+void store_draw_pieces(void)
 {
     int flags = D_581950;
 

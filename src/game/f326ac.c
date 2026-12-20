@@ -5,14 +5,15 @@ extern int D_798000;
 extern int *D_580C38;
 extern unsigned char D_580C18;
 extern short D_30EDCC[];
-extern void F_33590(void);
-extern void F_341EC(void);
-extern void F_32448(void);
-extern void F_32208(void);
-extern void F_348E8(void);
+extern void jtag_init(void);
+extern void jtag_find_chips(void);
+extern void real3d_reset(void);
+extern void gamma_load_default(void);
+extern void jtag_check_chips(void);
 extern void draw_text(char *, short *, int, int, int, int);
 
-void F_326AC(void)
+/* Finds the graphics chips, shows how many processors the board has and resets them. */
+void real3d_init(void)
 {
     int i;
 
@@ -22,15 +23,15 @@ void F_326AC(void)
         D_300000[i] = 0;
     }
     D_580C38 = &D_798000;
-    F_33590();
-    F_341EC();
+    jtag_init();
+    jtag_find_chips();
     if (D_580C18 == 1)
         draw_text("ONE PROCESSOR DETECTED", D_30EDCC, 4, 3, 0, 0);
     else if (D_580C18 == 2)
         draw_text("TWO PROCESSORS DETECTED", D_30EDCC, 4, 3, 0, 0);
     else
         draw_text("INVALID CONFIG DETECTED", D_30EDCC, 4, 3, 0, 0);
-    F_32448();
-    F_32208();
-    F_348E8();
+    real3d_reset();
+    gamma_load_default();
+    jtag_check_chips();
 }

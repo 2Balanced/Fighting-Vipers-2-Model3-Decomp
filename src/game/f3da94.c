@@ -1,7 +1,8 @@
 /* FUNC 0x3DA94 0xB8 */
 extern void load_tileset_colors(int, int);
 
-void F_3DA94(void)
+/* Loads the colours of the film. */
+void load_demo_colors(void)
 {
     load_tileset_colors(0x21, 0xA);
     load_tileset_colors(0x23, 0xB);

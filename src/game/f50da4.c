@@ -1,13 +1,11 @@
 /* FUNC 0x50DA4 0x18 */
-typedef struct {
-    char pad[0xE2];
-    unsigned char b;    /* 0xE2 */
-} T;
+#include "camera.h"
 
-extern T *D_7515C;
+extern Camera *D_7515C;
 extern unsigned char D_580CB9;
 
-void F_50DA4(void)
+/* Closes the window CAMERA_TEST: the camera goes on in the mode it had. */
+void camera_test_close(void)
 {
-    D_7515C->b = D_580CB9;
+    D_7515C->cam_mode = D_580CB9;
 }

@@ -2,7 +2,8 @@
 /* RODATA 0xA2508 */
 extern float sqrt_fast(float);
 
-void F_53190(int p, float *q, float *r, float a, float b, float c)
+/* The cosine and sine of the angle between two bones of length a and b whose ends are c apart. */
+void two_bone_angle(int p, float *q, float *r, float a, float b, float c)
 {
     float t;
 

@@ -1,23 +1,17 @@
 /* FUNC 0x53A8C 0x44 */
-typedef struct {
-    char pad0[0x237C];
-    int f237c;                      /* 0x237C */
-    char pad2380[0x5FB8 - 0x2380];
-    unsigned short f5fb8;           /* 0x5FB8 */
-} G;
+#include "player.h"
+#include "skeleton.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-typedef struct { char b[0x18]; } E;
+extern MotionData D_FF980008[];
+extern void motion_unpack_keys(int, int, int, MotionData *);
 
-extern E D_FF980008[];
-extern void F_53E08(int, int, int, E *);
-
-/* The table is named through a local pointer: with the array itself the
-   compiler folds the -1 into its address. */
-void F_53A8C(void)
+/* Unpacks the keys for the weapon's two bones. The table is named through a local pointer: with the
+   array itself the compiler folds the -1 into its address. */
+void weapon_unpack_motion(void)
 {
-    E *e = D_FF980008;
+    MotionData *e = D_FF980008;
 
-    F_53E08(0x21, 2, g->f237c, &e[g->f5fb8 - 1]);
+    motion_unpack_keys(0x21, 2, (int)g->weapon_nodes, &e[g->weapon_motion - 1]);
 }

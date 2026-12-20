@@ -75,7 +75,7 @@ func    draw_fighter
     stw     r19, 4(r1)
     stw     r20, 8(r1)
     lwz     r3, 0x88(r14)
-    bl      F_43FDC
+    bl      player_set_models
     bl      mtx_push
     addr    r3, D_11F024
     lwz     r3, 0x28(r3)
@@ -175,16 +175,16 @@ func    draw_fighter
     addi    r17, r17, 48
     addic.  r20, r20, -1
     bne     .L_1266C
-    bl      F_6B638
-    bl      F_73970
+    bl      player_draw_worn
+    bl      demo_draw_fighter_things
     lha     r3, 0x60A0(r14)
     cmpwi   r3, -1
     beq     .L_127A0
-    bl      F_6B14C
+    bl      player_draw_extra
 .L_127A0:
     bl      joint_draw
     bl      osage_draw_fighter
-    bl      F_58E14
+    bl      player_draw_cloth
     getw    r2, D_581288
     li      r0, 0
     rlwimi  r2, r0, 7, 0x3F80
@@ -213,12 +213,12 @@ func    draw_fighter
     bne     .L_12840
 .L_12824:
     li      r3, 0
-    bl      F_69178
-    bl      F_693E8
+    bl      armor_draw_pieces
+    bl      armor_draw_burst
     addi    r3, r14, 0x6DB8
     bl      mtx_load
     li      r3, 1
-    bl      F_69178
+    bl      armor_draw_pieces
 .L_12840:
     bl      mtx_pop
     lwz     r20, 8(r1)
@@ -347,7 +347,7 @@ func    draw_body_balls
     return
 
 # Draws the 24 pieces of armour that can come off, each at its place and turn, or with r3 not 0
-# their shadows. Nothing calls it: the game uses F_69178, which does the same.
+# their shadows. Nothing calls it: the game uses armor_draw_pieces, which does the same.
 func    draw_armour_pieces
     enter
     mfctr   r0
@@ -370,7 +370,7 @@ func    draw_armour_pieces
     lwz     r19, 0x5C(r16)
     lfs     f1, 0x30(r16)
     lfs     f2, 0x38(r16)
-    bl      F_44860
+    bl      ground_height
     fmadds  f29, f23, f1, f29
     fmadds  f30, f24, f1, f30
     fmadds  f31, f25, f1, f31
@@ -468,7 +468,7 @@ func    draw_fighter_shadow
     bl      mtx_mul
     fmr     f1, f29
     fmr     f2, f31
-    bl      F_44860
+    bl      ground_height
     fmr     f12, f1
     bl      mtx_identity
     lfs     f1, FLT_0(0)
@@ -513,7 +513,7 @@ func    make_shadow_matrices
     stw     r16, 4(r1)
     stw     r17, 8(r1)
     pushf   f12
-    bl      F_717FC
+    bl      player_shadow_angles
     getf    f1, D_110C2C                    # 0.002
     addi    r3, r14, 0x6DB8
     bl      make_shadow_matrix

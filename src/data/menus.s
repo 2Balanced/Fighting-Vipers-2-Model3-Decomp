@@ -83,7 +83,7 @@ entry   D_115EC0
 
 # The lines of window 2, EVENT_TIME.
 entry   D_115EF4
-    calls   D_88D40, F_504D4                                    # event_max_init()
+    calls   D_88D40, event_max_init                             # event_max_init()
     words   D_88D51                                             # EVENT     ?    NOW  AVG  MAX
     line    D_88D6E, 0, D_8CEF0, 0, 0, 0, 0, BYTE, 4, DECIMAL, 4
 
@@ -122,15 +122,15 @@ entry   D_1161F0
 entry   D_116224
     ranged  D_88DCD, D_580CA8, HALF, DECIMAL, 1, 0, 512         # *zanzou_end
     ranged_name D_88DD9, D_580CAD, BYTE, D_7A898, 9, 0, 10      # *zanzou_unit
-    calls   D_88DE6, F_448FC                                    # zanzou_debug()
+    calls   D_88DE6, zanzou_debug                               # zanzou_debug()
     ranged_real D_88DF5, D_2748A0, REAL, 0.001, -100.0, 100.0   # *root_x
     ranged_real D_88DFD, D_2748A4, REAL, 0.001, -100.0, 100.0   # *root_y
     ranged_real D_88E05, D_2748A8, REAL, 0.001, -100.0, 100.0   # *root_z
-    calls   D_88E0D, F_448FC                                    # zanzou_debug()
+    calls   D_88E0D, zanzou_debug                               # zanzou_debug()
     ranged_real D_88E1C, D_2748AC, REAL, 0.001, -100.0, 100.0   # *leaf_x
     ranged_real D_88E24, D_2748B0, REAL, 0.001, -100.0, 100.0   # *leaf_y
     ranged_real D_88E2C, D_2748B4, REAL, 0.001, -100.0, 100.0   # *leaf_z
-    calls   D_88E34, F_448FC                                    # zanzou_debug()
+    calls   D_88E34, zanzou_debug                               # zanzou_debug()
 
 entry   D_116384
     window  D_88DC6, 0, 0, 0, 0, 0, 0, D_116224, 6, 11, 10, 4, 36, 5, 16
@@ -253,7 +253,7 @@ entry   D_116AB4
     ranged_name D_892ED, 0x3C, BYTE+OBJ, D_7A0DC, 1, 0, 1       # *PLAY KUHN
     ranged_name D_892F8, 0x3D, BYTE+OBJ, D_7A0DC, 1, 0, 1       # *PLAY DELSOL
     flag    D_89305, 0x28, WORD+OBJ, 22                         # *NEGATIVE CLAMP
-    calls   D_89315, F_32C4C                                    # load_dbase_()
+    calls   D_89315, load_dbase                                 # load_dbase_()
     words   D_89323
     ranged  D_89324, D_27489C, HALF, HEX, 0xB6, 0, 16380        # *REVISE LIMIT
     ranged_real D_89332, D_2749F8, REAL, 0.001, 0.001, 2.0      # *RECALC DIST
@@ -276,7 +276,7 @@ entry   D_116AB4
     ranged_real D_893CF, D_115738, REAL, 1.0, 5.0, 1000.0       # *FLOAT STEP
 
 entry   D_117334
-    window  D_890DB, D_11F024, 0, F_4FCE8, F_4FD84, 0, 0, D_116AB4, 10, 68, 0, 23, 26, 12, 16
+    window  D_890DB, D_11F024, 0, config_note_players, config_step, 0, 0, D_116AB4, 10, 68, 0, 23, 26, 12, 16
 
 # The lines of window 11, ROB0_INFO.
 entry   D_117368
@@ -771,7 +771,7 @@ entry   D_119E44
     real    D_8A0E7, D_274958, REAL                             # MAX  0
     real    D_8A0EE, D_27495C, REAL                             # MAX  1
     real    D_8A0F5, D_274960, REAL                             # MAX  2
-    calls   D_8A0FC, F_482AC                                    # calc_deb_sink_max_clear()
+    calls   D_8A0FC, calc_deb_sink_max_clear                    # calc_deb_sink_max_clear()
     number  D_8A116, 0xC0, WORD+OBJ, HEX8                       # BREAK
     named   D_8A11C, D_70139C, WORD, D_27499C, 9                # NEAR2    0
     named   D_8A127, D_701398, WORD, D_27499C, 9                # NEAR     0
@@ -877,7 +877,7 @@ entry   D_11A8D0
     number  D_8A445, 0x70, HALF+THROUGH, HEX8, 0x80             # *Z ANG
 
 entry   D_11A9D0
-    window  D_8A3FE, D_274A40, 0, 0, F_502FC, 0, 0, D_11A8D0, 53, 8, 8, 1, 25, 8, 14
+    window  D_8A3FE, D_274A40, 0, 0, recalc_info_0_step, 0, 0, D_11A8D0, 53, 8, 8, 1, 25, 8, 14
 
 # The lines of window 54, RECALC_INFO_1.
 entry   D_11AA04
@@ -891,7 +891,7 @@ entry   D_11AA04
     number  D_8A48E, 0x70, HALF+THROUGH, HEX8                   # Z ANG
 
 entry   D_11AB04
-    window  D_8A44C, D_274A48, 0, 0, F_50320, 0, 0, D_11AA04, 54, 8, 35, 1, 25, 8, 14
+    window  D_8A44C, D_274A48, 0, 0, recalc_info_1_step, 0, 0, D_11AA04, 54, 8, 35, 1, 25, 8, 14
 
 # The lines of window 55, RECALC_INFO_B0.
 entry   D_11AB38
@@ -904,7 +904,7 @@ entry   D_11AB38
     number  D_8A4CD, 0x70, HALF+THROUGH, HEX8                   # Z ANG
 
 entry   D_11AC18
-    window  D_8A494, D_274A50, 0, 0, F_50344, 0, 0, D_11AB38, 55, 7, 8, 12, 25, 7, 14
+    window  D_8A494, D_274A50, 0, 0, recalc_info_b0_step, 0, 0, D_11AB38, 55, 7, 8, 12, 25, 7, 14
 
 # The lines of window 56, RECALC_INFO_B1.
 entry   D_11AC4C
@@ -917,7 +917,7 @@ entry   D_11AC4C
     number  D_8A50C, 0x70, HALF+THROUGH, HEX8                   # Z ANG
 
 entry   D_11AD2C
-    window  D_8A4D3, D_274A58, 0, 0, F_50368, 0, 0, D_11AC4C, 56, 7, 35, 12, 25, 7, 14
+    window  D_8A4D3, D_274A58, 0, 0, recalc_info_b1_step, 0, 0, D_11AC4C, 56, 7, 35, 12, 25, 7, 14
 
 # The lines of window 57, MIRROR_INFO.
 entry   D_11AD60
@@ -927,7 +927,7 @@ entry   D_11AD60
     ranged_name D_8A532, 0xC, WORD+THROUGH, D_274CC4, 1, 0, 3   # *Z ROT
 
 entry   D_11ADE0
-    window  D_8A512, D_274A64, 0, 0, F_5038C, 0, 0, D_11AD60, 57, 4, 35, 36, 25, 4, 14
+    window  D_8A512, D_274A64, 0, 0, mirror_info_step, 0, 0, D_11AD60, 57, 4, 35, 36, 25, 4, 14
 
 # The lines of window 58, MIRROR_INFO2.
 entry   D_11AE14
@@ -935,7 +935,7 @@ entry   D_11AE14
     ranged_name D_8A54C, 8, WORD+THROUGH, D_274CD4, 1, 0, 7     # *MODE
 
 entry   D_11AE54
-    window  D_8A539, D_274A6C, 0, 0, F_503B0, 0, 0, D_11AE14, 58, 2, 35, 36, 25, 4, 14
+    window  D_8A539, D_274A6C, 0, 0, mirror_info2_step, 0, 0, D_11AE14, 58, 2, 35, 36, 25, 4, 14
 
 # The lines of window 59, MIRROR_INFO3.
 entry   D_11AE88
@@ -944,7 +944,7 @@ entry   D_11AE88
     ranged_name D_8A56B, D_274FD4, WORD, D_274CD4, 1, 0, 7      # *BUKI
 
 entry   D_11AEE8
-    window  D_8A552, D_274A74, 0, 0, F_503D4, 0, 0, D_11AE88, 59, 3, 35, 36, 25, 4, 14
+    window  D_8A552, D_274A74, 0, 0, mirror_info3_step, 0, 0, D_11AE88, 59, 3, 35, 36, 25, 4, 14
 
 # The lines of window 60, CAMERA_INFO.
 entry   D_11AF1C
@@ -974,7 +974,7 @@ entry   D_11B0D0
     number  D_8A60F, 0xC, HALF+OBJ, HEX                         # yang
 
 entry   D_11B190
-    window  D_8A5E5, D_71B200, 0, F_50D84, camera_move, 0, F_50DA4, D_11B0D0, 61, 6, 1, 36, 24, 6, 13
+    window  D_8A5E5, D_71B200, 0, camera_test_open, camera_move, 0, camera_test_close, D_11B0D0, 61, 6, 1, 36, 24, 6, 13
 
 # The lines of window 62, STAGE_TEST.
 entry   D_11B1C4
@@ -1001,7 +1001,7 @@ entry   D_11B1C4
     opens   D_8A6CB, 63                                         # <STAGE_TEST2>
 
 entry   D_11B464
-    window  D_8A614, D_58FD90, 0, 0, F_500D8, 0, 0, D_11B1C4, 62, 21, 0, 20, 31, 20, 18
+    window  D_8A614, D_58FD90, 0, 0, stage_test_step, 0, 0, D_11B1C4, 62, 21, 0, 20, 31, 20, 18
 
 # The lines of window 63, STAGE_TEST2.
 entry   D_11B498
@@ -1026,7 +1026,7 @@ entry   D_11B498
     opens   D_8A7CF, 66                                         # <ROB_LIGHT>
 
 entry   D_11B6F8
-    window  D_8A6D9, D_58FD90, 0, F_4FEF8, F_5012C, 0, F_4FFDC, D_11B498, 63, 19, 0, 20, 31, 20, 20
+    window  D_8A6D9, D_58FD90, 0, stage_test_save_light, stage_test2_step, 0, stage_test_restore_light, D_11B498, 63, 19, 0, 20, 31, 20, 20
 
 # The lines of window 64, EFC_TOBI.
 entry   D_11B72C
@@ -1135,7 +1135,7 @@ entry   D_11C1DC
     window  D_8AACE, D_707500, 67, 0, 0, 0, 0, D_11C1DC, 68, 0, 36, 20, 24, 12, 12
 
 entry   D_11C210
-    window  D_8AAD9, 0, 0, F_4FEA0, F_4F6EC, F_4F730, 0, D_11C210, 69, 0, 30, 25, 23, 8, 16
+    window  D_8AAD9, 0, 0, cell_test_open, cell_test_step, cell_test_draw, 0, D_11C210, 69, 0, 30, 25, 23, 8, 16
 
 # The lines of window 70, TEXTURE_TEST.
 entry   D_11C244
@@ -1144,11 +1144,11 @@ entry   D_11C244
     ranged_real D_8AAFC, D_581470, REAL, 0.1, -1000.0, 1000.0   # *zpos
     ranged  D_8AB02, D_11575C, WORD, DECIMAL, 1, -1, 1          # *buf
     ranged  D_8AB07, D_115758, WORD, DECIMAL, 1, 0, 255         # *tex_num
-    calls   D_8AB10, F_4F66C                                    # send_texture()
+    calls   D_8AB10, send_texture                               # send_texture()
     number  D_8AB1F, D_2750B8, WORD, HEX                        # tex_send_flag
 
 entry   D_11C324
-    window  D_8AAE3, 0, 0, F_4F61C, draw_model_1204, 0, F_4F608, D_11C244, 70, 7, 33, 13, 22, 7, 12
+    window  D_8AAE3, 0, 0, texture_test_open, draw_texture_sheet, 0, model_test_close, D_11C244, 70, 7, 33, 13, 22, 7, 12
 
 # The lines of window 71, VROM_TEXTURE_TEST.
 entry   D_11C358
@@ -1158,10 +1158,10 @@ entry   D_11C358
     ranged  D_8AB51, D_115758, WORD, DECIMAL, 1, 0, 255         # *tex_num
     ranged  D_8AB5A, D_11575C, WORD, DECIMAL, 1, 0, 255         # *map_num
     ranged  D_8AB63, D_115754, WORD, DECIMAL, 1, 0, 255         # *loc_num
-    calls   D_8AB6C, F_4F6A4                                    # send_vrom_texture()
+    calls   D_8AB6C, send_vrom_texture                          # send_vrom_texture()
 
 entry   D_11C438
-    window  D_8AB2D, 0, 0, F_4F61C, draw_model_1204, 0, F_4F608, D_11C358, 71, 7, 33, 13, 22, 7, 12
+    window  D_8AB2D, 0, 0, texture_test_open, draw_texture_sheet, 0, model_test_close, D_11C358, 71, 7, 33, 13, 22, 7, 12
 
 # The lines of window 72, POLYGON_TEST.
 entry   D_11C46C
@@ -1171,7 +1171,7 @@ entry   D_11C46C
     line    D_8AB9F, 0, 0, D_115754, 1, D_7AACC, D_580C78, WORD, 2, DECIMAL, 0 # *pol_num
 
 entry   D_11C4EC
-    window  D_8AB80, 0, 0, F_4F5C4, F_56BF0, 0, F_4F608, D_11C46C, 72, 4, 0, 12, 22, 5, 12
+    window  D_8AB80, 0, 0, polygon_test_open, polygon_test_step, 0, model_test_close, D_11C46C, 72, 4, 0, 12, 22, 5, 12
 
 # The lines of window 73, RAMOBJ_TEST.
 entry   D_11C520
@@ -1181,10 +1181,10 @@ entry   D_11C540
     window  D_8ABA8, D_71B000, 0, 0, 0, 0, 0, D_11C520, 73, 1, 20, 20, 22, 5, 12
 
 entry   D_11C574
-    window  D_8ABC4, 0, 0, F_4F838, F_4F880, F_4FAA0, 0, D_11C574, 74, 0, 20, 20, 32, 24, 12
+    window  D_8ABC4, 0, 0, scroll_test_open, scroll_test_step, scroll_test_draw, 0, D_11C574, 74, 0, 20, 20, 32, 24, 12
 
 entry   D_11C5A8
-    window  D_8ABD0, 0, 0, F_4F6DC, F_4F6EC, F_4F730, F_4FEA0, D_11C5A8, 75, 0, 40, 20, 21, 8, 16
+    window  D_8ABD0, 0, 0, cell_info_reset, cell_test_step, cell_test_draw, cell_test_open, D_11C5A8, 75, 0, 40, 20, 21, 8, 16
 
 # The lines of window 76, SOUND.
 entry   D_11C5DC
@@ -1412,7 +1412,7 @@ entry   D_11DA98
     real    D_8B2AB, 0xC, REAL+OBJ                              # FRAME
 
 entry   D_11DC58
-    window  D_8B25A, D_3179EC, 0, F_505B8, F_50868, 0, F_50D3C, D_11DA98, 87, 14, 1, 1, 26, 16, 16
+    window  D_8B25A, D_3179EC, 0, mot_test_open, mot_test_step, 0, mot_test_close, D_11DA98, 87, 14, 1, 1, 26, 16, 16
 
 # The lines of window 88, MOT_INFO.
 entry   D_11DC8C
@@ -1550,7 +1550,7 @@ entry   D_11E870
     number  D_8B672, 0x1E, HALF+THROUGH, DECIMAL                # mot_coma
 
 entry   D_11EAB0
-    window  D_8B5E8, D_580E20, 0, 0, F_743C4, 0, 0, D_11E870, 93, 18, 35, 0, 25, 16, 14
+    window  D_8B5E8, D_580E20, 0, 0, heli_info_step, 0, 0, D_11E870, 93, 18, 35, 0, 25, 16, 14
 
 # The lines of window 94, OSAGE.
 entry   D_11EAE4
@@ -1605,4 +1605,4 @@ entry   D_11EF8C
     number  D_8B774, D_58FDB8, BYTE, DECIMAL                    # continue
 
 entry   D_11EFEC
-    window  D_8B75C, D_700500, 0, F_4FEA0, F_4FE8C, 0, 0, D_11EF8C, 96, 3, 30, 5, 26, 14, 12
+    window  D_8B75C, D_700500, 0, cell_test_open, sample_step, 0, 0, D_11EF8C, 96, 3, 30, 5, 26, 14, 12

@@ -8,11 +8,11 @@
 #
 # start_move (431F4) reads the first two parts, run_events (416E4) the third. src/data/moves.s
 # is written in it. The names say what the routines do with the numbers; where that is not
-# known, the comment gives the place in the record (offset in hex) the number goes to.
+# known, the comment gives the field of the record (struct Player in player.h) the number goes to.
 # Bits are counted from the left, bit 0 is the highest of a word. Angles: 0x10000 is a full turn.
 
-# Head. \status goes to 6C, \more to 70. Stances: 0 standing, 3 crouching, 4 lying, 0x80 is
-# added for the other foot in front, 0x7F is none of them.
+# Head. \status goes to mot_kind, \more to mot_kind2. Stances: 0 standing, 1 walking
+# forward, 2 walking back, 3 guarding, 4 lying; 0x80 is added when crouching; 0x7F is none of them.
     .macro  move status, from, to, more=0
     .4byte  \status
     .2byte  \from, \to
@@ -31,8 +31,9 @@
     .byte   8, 0, 0, 0
     .endm
 
-# Motion \n of the list in the data ROM; 0x7FFB to 0x7FFE: one of four the fighter's record holds.
-    .macro  motion n
+# The move that follows by itself when the motion is over: 0x7FFF is the same again, and 0x7FFE, 0x7FFD,
+# 0x7FFC and 0x7FFB are the fighter's own for standing, crouching, guarding and both of the last.
+    .macro  next_move n
     .byte   1, 0
     .2byte  \n
     .endm
@@ -43,32 +44,40 @@
     .2byte  \first, \last, \total
     .endm
 
-# A jump: takes off at frame \up, lands from \down on, goes on at frame \after once landed, and
-# needs at least \least frames in the air; height, extra weight, and a factor for being hit.
-    .macro  jump up, down, after, least, height, weight=0, factor=0, flag=0
+# A jump: takes off at frame \off, stays at frame \hold as long as it is in the air and goes on at
+# \land; \height is where the centre of gravity stands on landing, \weight is added to the pull of
+# the earth, \factor is how much of a blow's push upwards counts. \zero is never read; the last of
+# the five numbers could be a frame from which the next move can start, but it is always 0.
+    .macro  jump zero, off, hold, land, height, weight=0, factor=0, flag=0
     .byte   3, \flag
-    .2byte  \up, \down, \after, \least, 0
+    .2byte  \zero, \off, \hold, \land, 0
     .float  \height, \weight, \factor
     .endm
 
-# An attack: \kind picks the reaction (1A74), \type how it is guarded and what it does (1A75),
-# damage, \stun the frames the hit gives both (1A5E), angle of the push, \mask 19E8, strength
-# class (1A76); \a to \d go to 1A71, 1A80, 1A81 and 1A82.
-    .macro  attack kind, type, damage, stun, angle, mask, strength=0, a=0, b=0, c=0, d=0
-    .byte   4, \kind, \type, \damage
-    .2byte  \stun, \angle
+# An attack: \unit is what strikes and picks the reaction (attk_unit), \point how it is guarded and
+# where it hits (attk_point): 0 high punch, 7 high kick, 1 middle, 3 from a jump, 2 low, 5 low slide
+# or sweep, 6 low jab, 4 at one who lies, 8 grip of a throw, 9 the same at one who crouches or lies.
+# Then damage, \how bits for the time it holds the other one (stun), angle of the push, \mask for
+# attk_bits, strength (a line of D_74E30). \sound is a list of sounds of its own (D_ED3D8). The last
+# three are frames the other one is held, if not worked out from the rest: by a blow that is guarded,
+# one that hits, and one that hits a fighter who is attacking.
+    .macro  attack unit, point, damage, how, angle, mask, strength=0, sound=0, guarded=0, hit=0, counter=0
+    .byte   4, \unit, \point, \damage
+    .2byte  \how, \angle
     .4byte  \mask
-    .byte   \a, \strength, \b, \c, \d, 0, 0, 0
+    .byte   \sound, \strength, \guarded, \hit, \counter, 0, 0, 0
     .endm
 
-# A throw: damage, the opponent's move, the angle; \low and \high go to 1A89 and 1A88.
+# A throw: damage, the opponent's move, the angle; a throw to one side takes both there between the
+# frames \low and \high.
     .macro  throw damage, foe_move, angle=0, low=0, high=0
     .byte   5, \damage, \low, \high
     .2byte  \foe_move, \angle
     .endm
 
-# The motion begins at frame \frame, the body turned by \angle; the third number is never read.
-    .macro  start_at frame, angle=0, unused=0
+# The frame in which one who is thrown or knocked down hits the ground (jump_land); the damage of a
+# throw is taken then. The motion turns the body by \angle. The third number is never read.
+    .macro  lands_at frame, angle=0, unused=0
     .byte   6, 0
     .2byte  \frame, \angle, \unused
     .endm
@@ -79,61 +88,76 @@
     .2byte  \angle
     .endm
 
-# Move by itself: speeds, weight as in jump.
-    .macro  carry x, y, weight, flag=0, unused=0
-    .byte   9, 0, \flag, \unused
+# A leap at the opponent: where to come down, seen from them (\x on the line between the two, \y
+# beside it), the weight as in jump, and the number of frames in the air.
+    .macro  leap x, y, weight, frames=0, unused=0
+    .byte   9, 0, \frames, \unused
     .float  \x, \y, \weight
     .endm
 
-# A choice between moves: the record only keeps the address of the first of them.
-    .macro  choice a, b, c=0
-    .byte   10, 0, 0, \a
-    .2byte  \b, \c
+# A move that can follow on this one: what has to happen for it (\kind: 1 the blow hits, 2 it is guarded,
+# 4 it hits as a counter, 3 the throw leaves the opponent without energy; find_follow_up looks for it),
+# from which frame on, and the move. The record keeps the address of the first of these lines.
+    .macro  choice kind, frame, move=0
+    .byte   10, 0, 0, \kind
+    .2byte  \frame, \move
     .endm
 
-# Status bits that are set while the move runs (19EC), a second word (19F4) and a number (1A40).
-    .macro  state bits, more=0, n=0
+# What kind of blow it is, by bits: 0xA00000 a punch, 0x100000 a low one, 0x84000 an elbow, 0x440000
+# and 0x28000 kicks, 0x10000 and 0x1000 low ones, 0xC00 a knee; 0x80000000 from the right side of
+# the body. set_foe_blow_kind hands them to the opponent, but no command script asks for them. With
+# 0x40000000 a hit becomes a throw, and \more is what the opponent does then. With 0x4000000 the
+# fighter can be thrown all through the attack.
+    .macro  blow_kind bits, more=0, n=0
     .byte   11, 0
     .2byte  \n
     .4byte  \bits, \more
     .endm
 
-    .macro  parts a, b, c
-    .byte   12, \a, \b, \c
+# The move can be broken off with another from frame \first to \last; its motion is played back to
+# frame \back for that.
+    .macro  cancel last, back, first
+    .byte   12, \last, \back, \first
     .endm
 
-# Damage by the distance to the opponent: \at_far from \far on, \at_near up to \near, and \at_middle
-# at \middle if there is one.
-    .macro  damage_by_distance at_far, far, near, at_middle=0, middle=0
-    .byte   14, 0, \at_far, \at_middle
-    .float  \far, \near, \middle
+# Damage by the distance to the opponent: the attack's own at the distance \from, \damage at \to, and
+# a straight line between the two, over \middle_damage at \middle if there is one.
+    .macro  damage_by_distance damage, from, to, middle_damage=0, middle=0
+    .byte   14, 0, \damage, \middle_damage
+    .float  \from, \to, \middle
     .endm
 
-# The opponent can answer with move \n up to frame \until; \flags says how (1A00).
-    .macro  answer n, until, b, flags=0
+# The opponent can answer the throw with move \n, which begins in frame \frame; \until is the last frame
+# to ask for it (\frame, if that is earlier). \flags says how (answer_flags).
+    .macro  answer n, frame, until, flags=0
     .byte   18, 0
     .2byte  \n
     .4byte  \flags
-    .2byte  \until, \b
+    .2byte  \frame, \until
     .endm
 
-    .macro  landing a, b, c, n=0
-    .byte   20, \n
-    .2byte  \a, \b, \c
+# The fighter can break the fall: after frame \from, and more than \least frames before the ground;
+# still in the air if at least \in_air frames are left, else on the ground. It costs \damage.
+    .macro  break_fall from, least, in_air, damage=0
+    .byte   20, \damage
+    .2byte  \from, \least, \in_air
     .endm
 
-    .macro  score n
+# Getting up can be broken off with a punch or a kick from frame \n on.
+    .macro  rise_cancel n
     .byte   21, 0
     .2byte  \n
     .endm
 
-# 1A56, 1A58, 1A5C and 1A5A, each used once and then cleared.
-    .macro  limits a, b, c, d
+# Goes on with \move between the frames \first and \last once the buttons have been pressed \presses
+# times.
+    .macro  mash first, last, move, presses
     .byte   24, 0, 0, 0
-    .2byte  \a, \b, \c, \d
+    .2byte  \first, \last, \move, \presses
     .endm
 
-    .macro  pace n
+# How much larger the balls of the part that strikes are: 1.0, 1.2, 1.5, 0.8 or 0.5 times.
+    .macro  attack_size n
     .byte   26, \n, 0, 0
     .endm
 
@@ -143,30 +167,36 @@
     .2byte  \from, \least, \to, \most
     .endm
 
-# Entry \n of the fighter's list of fixed poses.
-    .macro  pose n
+# The fighter's weapon is moved by a motion of its own.
+    .macro  weapon_motion n
     .byte   28, 0
     .2byte  \n
     .endm
 
-# Kinds the game goes over without doing anything.
+# The next three do nothing when the move starts; other routines look for them with
+# find_move_command.
+# In the move of a fighter who has been hit: the angle they fly off at, and a factor for how far.
+    .macro  thrown_off angle, factor
+    .byte   17, 0
+    .2byte  \angle
+    .float  \factor
+    .endm
+
+# In the move of a fighter who is thrown: where they stand, seen from the one who throws.
+    .macro  throw_offset x, y, z
+    .byte   19, 0, 0, 0
+    .float  \x, \y, \z
+    .endm
+
+# In an attack: the throw that follows if it hits.
+    .macro  throw_on_hit n
+    .byte   22, 0
+    .2byte  \n
+    .endm
+
+# Kinds nothing looks at.
     .macro  unused15 a
     .byte   15, 0, 0, \a
-    .endm
-
-    .macro  unused17 a, b
-    .byte   17, 0, \a, 0
-    .4byte  \b
-    .endm
-
-    .macro  unused19 a
-    .byte   19, 0, 0, 0
-    .4byte  0, 0, \a
-    .endm
-
-    .macro  unused22 a
-    .byte   22, 0
-    .2byte  \a
     .endm
 
     .macro  unused23 a, b
@@ -199,7 +229,7 @@
     ev      \at, 9, \n
     .endm
 
-# Status bits (6C).
+# Status bits (mot_kind).
     .macro  at_status at, bit
     ev      \at, 5, \bit
     .endm
@@ -208,11 +238,12 @@
     ev      \at, 6, \bit
     .endm
 
-    .macro  at_flip_status21 at
+# Turns the motion over, left for right.
+    .macro  at_flip_mirror at
     ev      \at, 1
     .endm
 
-# Bits of the second status word (70).
+# Bits of the second status word (mot_kind2).
     .macro  at_state at, bit
     ev      \at, 25, \bit
     .endm
@@ -221,12 +252,13 @@
     ev      \at, 26, \bit
     .endm
 
-    .macro  at_state27 at, on
+# The fighter can jump off the wall, or no longer.
+    .macro  at_wall_jump at, on
     ev      \at, 41, \on
     .endm
 
-# Down for good: no energy left, action 11 is asked for.
-    .macro  at_defeat at
+# The fighter has come to lie on the ground; action 11 (RISE) takes over.
+    .macro  at_lie_down at
     ev      \at, 2
     .endm
 
@@ -239,18 +271,20 @@
     ev      \at, 52, \n
     .endm
 
-    .macro  at_energy at, n
+# How long the fighter has to lie on the ground when the attack has missed.
+    .macro  at_down_time at, n
     ev      \at, 18
     .2byte  \n, 0
     .endm
 
-# Thrown off: angle, speed over the floor, speed upwards.
+# Thrown off: angle, speed over the floor, and for how many frames they rise.
     .macro  at_push at, angle, speed, up
     ev      \at, 3
     .2byte  0, \angle
     .float  \speed, \up
     .endm
 
+# From here on the motion turns the body by \angle, like turned.
     .macro  at_turn at, angle
     ev      \at, 21
     .2byte  \angle, 0
@@ -261,7 +295,7 @@
     ev      \at, 16, \n
     .endm
 
-# A hand (1 the one, 0 the other) goes over to shape \shape in \frames frames.
+# A hand (1 the one, 0 the other) takes shape \shape. Nothing reads \frames.
     .macro  at_hand at, hand, shape, frames
     ev      \at, 17
     .byte   \hand, \shape
@@ -269,72 +303,83 @@
     .4byte  0
     .endm
 
-# Bits for the effects of the fighter and the stage (5E3C), and a number for them (5E40).
+# Effects for the running move (effect_bits), by bits: 2 a cloud of dust from a hard fall, 3 and 4 a
+# row of them behind a slide, 5 the films of SANMAN's armour, 6 and 7 those of EMI's, 8 the laser of
+# EMI's bear; 16 and 17 the feet, 18 and 19 the hands leave flashes behind, for \n frames. Bit 0
+# starts the dust anew; nothing asks for bit 1.
     .macro  at_effect at, bits, n=0
     ev      \at, 35, (\bits) >> 16
     .2byte  (\bits) & 0xFFFF
     .byte   \n, 0
     .endm
 
-# An effect at part \part of the body.
+# A burst at part \part of the body, for a blow inside a throw (effect 13).
     .macro  at_part_effect at, part
     ev      \at, 37, \part
     .endm
 
+# The same by bits: 1 the glow on a hand or foot (effect 4), 2 the burst. All five have 1.
     .macro  at_part_effects at, bits, part
     ev      \at, 45, \bits
     .byte   \part, 0, 0, 0
     .endm
 
-# A spark (56D78): its kind, the part of the body, a number, and two places.
-    .macro  at_spark at, kind, part, n, x=0, y=0, z=0, x2=0, y2=0, z2=0
-    ev      \at, 49, \kind
-    .byte   \part, 0
-    .2byte  \n
+# The trail of weapon or limb \n, for a number of frames, and the places of its two edges on their
+# bones. \unread is always 255.
+    .macro  at_trail at, n, unread, frames, x=0, y=0, z=0, x2=0, y2=0, z2=0
+    ev      \at, 49, \n
+    .byte   \unread, 0
+    .2byte  \frames
     .float  \x, \y, \z, \x2, \y2, \z2
     .endm
 
-# Part of the body moves by another motion: on or off, \kind which.
-    .macro  at_blend at, on, kind=0
+# The fighter takes up the weapon, or puts it back. \where: the part of the motion it moves with from
+# then on, 18 or 16 for the weapon's own bones (the first two, the other two), else 8 for a hand or 4
+# for a foot, and 2 more for the right one.
+    .macro  at_weapon at, on, where=0
     ev      \at, 39, \on
-    .byte   \kind, 0, 0, 0
+    .byte   \where, 0, 0, 0
     .endm
 
-    .macro  at_follow at, on, a, b, c=0
+# Whether the wall stops the fighter, and what happens then: the move, the damage and the sound.
+    .macro  at_wall_hit at, on, move, damage, sound=0
     ev      \at, 40, \on
-    .2byte  \a, \b
-    .4byte  \c
+    .2byte  \move, \damage
+    .4byte  \sound
     .endm
 
-# Slow motion: \n, frames (0: up to 15 before the end), flags.
-    .macro  at_slow at, n, frames, flags
+# The camera of a throw: its number, frames (0: up to 15 before the end), flags.
+    .macro  at_throw_camera at, n, frames, flags
     ev      \at, 46, \n
     .2byte  \frames, \flags
     .endm
 
-    .macro  at_light at, value
+# Shakes the camera up and down.
+    .macro  at_shake at, value
     ev      \at, 15
     .float  \value
     .endm
 
-    .macro  at_no_shadow at, off
-    ev      \at, 14, \off
+# Whether the fighter keeps turning towards the opponent, and the bits of turn_flag one by one: 31 no
+# turning, 30 not moved sideways by coli_sidestep.
+    .macro  at_turning at, on
+    ev      \at, 14, \on
     .endm
 
-# Bits of 5DF8 and of 6060.
-    .macro  at_5df8 at, bit
+    .macro  at_turn_flag at, bit
     ev      \at, 47, \bit
     .endm
 
-    .macro  at_no_5df8 at, bit
+    .macro  at_no_turn_flag at, bit
     ev      \at, 48, \bit
     .endm
 
-    .macro  at_6060 at, bit
+# The wheels: four bits for each of the two (tire_flag).
+    .macro  at_wheels at, bit
     ev      \at, 50, \bit
     .endm
 
-    .macro  at_no_6060 at, bit
+    .macro  at_no_wheels at, bit
     ev      \at, 51, \bit
     .endm
 

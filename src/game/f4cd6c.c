@@ -1,7 +1,8 @@
 /* FUNC 0x4CD6C 0x24 */
-extern int F_4C4D4(int);
+extern int act_thrown_kind(int);
 
-int F_4CD6C(void)
+/* Action 39 (AIRZ_NAGERARE): being thrown by somebody who jumps. */
+int act_airz_thrown(void)
 {
-    return F_4C4D4(2);
+    return act_thrown_kind(2);
 }

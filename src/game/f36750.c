@@ -1,15 +1,19 @@
 /* FUNC 0x36750 0xAC8 */
 /* RODATA 0xA0CD4 */
 /* DATA 0x2742C0 */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC;
 extern char *D_1104A8;
 extern int D_300000[], D_300144[];
 extern int next_test_value(char *, char *);
-extern int F_33D68(unsigned char, int, int *);
-extern void F_335A0();
-extern int F_33BB8();
+extern int jtag_mode_word(unsigned char, int, int *);
+extern void jtag_scan();
+extern int jtag_scan_compare();
 extern void old_number_text(char *, unsigned int);
 extern void str_append(char *, char *);
 extern void str_copy(char *, int);
@@ -19,7 +23,8 @@ extern char *strcpy(char *, const char *);
 /* The menu for the video memory, ended by 0. */
 char *D_2742C0[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
-void F_36750(int *m, int mode)
+/* The test of the video memory. */
+void test_video_memory(int *m, int mode)
 {
     int out[4], in[4];
     char num[16];
@@ -40,18 +45,19 @@ void F_36750(int *m, int mode)
         if (k != 0)
             break;
         title = "VM Quick Test";
-        F_33D68(0x77, 0x10000, m);
+        jtag_mode_word(0x77, 0x10000, m);
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a | 0x200000;
-            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
         }
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
             in[0] = a;
-            r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-DRAM B0");
+            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                  "EARTH VM-DRAM B0");
             if (r == 1) {
                 test = "Walk 1's-DRAM B0";
                 break;
@@ -60,15 +66,16 @@ void F_36750(int *m, int mode)
         if (r != 1) {
             for (a = 1; a <= 0x7FFFF; a <<= 1) {
                 in[0] = a | 0x300000;
-                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                 in[0] = a;
-                F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
             }
             for (a = 1; a <= 0x7FFFF; a <<= 1) {
                 in[0] = a | 0x100000;
-                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                 in[0] = a;
-                r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-DRAM B1");
+                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                      "EARTH VM-DRAM B1");
                 if (r == 1) {
                     test = "Walk 1's-DRAM B1";
                     break;
@@ -77,15 +84,16 @@ void F_36750(int *m, int mode)
             if (r != 1) {
                 for (a = 1; a <= 0x3F; a <<= 1) {
                     in[0] = a | 0x600000;
-                    F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                    jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                     in[0] = a;
-                    F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                    jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                 }
                 for (a = 1; a <= 0x3F; a <<= 1) {
                     in[0] = a | 0x400000;
-                    F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                    jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                     in[0] = a;
-                    r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-SRAM LSBs");
+                    r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                          "EARTH VM-SRAM LSBs");
                     if (r == 1) {
                         test = "Walk 1's-SRAM LSBs";
                         break;
@@ -94,15 +102,16 @@ void F_36750(int *m, int mode)
                 if (r != 1) {
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = a | 0x600200;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                         in[0] = a;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                     }
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = a | 0x400200;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                         in[0] = a;
-                        r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-SRAM MSBs");
+                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                              "EARTH VM-SRAM MSBs");
                         if (r == 1) {
                             test = "Walk 1's-SRAM MSBs";
                             break;
@@ -111,15 +120,16 @@ void F_36750(int *m, int mode)
                     if (r != 1) {
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x200000;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = ~a & 0x7FFFF;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = ~a & 0x7FFFF;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = ~a & 0x7FFFF;
-                            r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-DRAM B0");
+                            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                                  "EARTH VM-DRAM B0");
                             if (r == 1) {
                                 test = "Walk 0's-DRAM B0";
                                 break;
@@ -127,14 +137,15 @@ void F_36750(int *m, int mode)
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x300000;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = (~a & 0x7FFFF) | 0x100000;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x100000;
-                            F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                            r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-DRAM B1");
+                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                                  "EARTH VM-DRAM B1");
                             if (r == 1) {
                                 test = "Walk 0's-DRAM B1";
                                 break;
@@ -143,14 +154,15 @@ void F_36750(int *m, int mode)
                         if (r != 1) {
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x600000;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                                 in[0] = (~a & 0x3F) | 0x400000;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x400000;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                                r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-SRAM LSBs");
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                                      "EARTH VM-SRAM LSBs");
                                 if (r == 1) {
                                     test = "Walk 0's-SRAM LSBs";
                                     break;
@@ -158,14 +170,15 @@ void F_36750(int *m, int mode)
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x600200;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
                                 in[0] = (~a & 0x3F) | 0x400200;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x400200;
-                                F_335A0(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                                r = F_33BB8(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in, "EARTH VM-SRAM MSBs");
+                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                                      "EARTH VM-SRAM MSBs");
                                 if (r == 1) {
                                     test = "Walk 0's-SRAM MSBs";
                                     break;

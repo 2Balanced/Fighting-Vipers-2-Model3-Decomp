@@ -197,7 +197,7 @@ func    fx36_run_texture_film
     li      r3, 2
     lhz     r4, 8(r12)
     li      r5, 159
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r3, D_5819FC
     btst    r3, 0
     beq     .L_30B1C

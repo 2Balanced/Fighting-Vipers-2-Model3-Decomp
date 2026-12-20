@@ -1,13 +1,14 @@
 /* FUNC 0x74890 0x44 */
-extern void F_74750(int);
+extern void billboard_write(int);
 
-void F_74890(int x)
+/* Lets the lamps of one side or both blink. */
+void billboard_lamp_fast(int x)
 {
     if (x == 0) {
-        F_74750(0x93);
+        billboard_write(0x93);
     } else {
         if (x != 1)
-            F_74750(0x93);
-        F_74750(0x9b);
+            billboard_write(0x93);
+        billboard_write(0x9b);
     }
 }

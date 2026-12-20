@@ -1,15 +1,19 @@
 /* FUNC 0x36100 0x650 */
 /* RODATA 0xA0BC8 */
 /* DATA 0x2742B4 */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC;
 extern char *D_1104A4;
 extern int D_300000[], D_300144[];
 extern int next_test_value(char *, char *);
-extern int F_33D68(unsigned char, int, int *);
-extern void F_335A0();
-extern int F_33BB8();
+extern int jtag_mode_word(unsigned char, int, int *);
+extern void jtag_scan();
+extern int jtag_scan_compare();
 extern void old_number_text(char *, unsigned int);
 extern void str_append(char *, char *);
 extern void str_copy(char *, int);
@@ -19,7 +23,8 @@ extern char *strcpy(char *, const char *);
 /* The menu for the depth buffer, ended by 0. */
 char *D_2742B4[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
-void F_36100(int *m, int mode)
+/* The test of the depth buffer. */
+void test_depth_buffer(int *m, int mode)
 {
     int out[4], in[4];
     char num[16];
@@ -39,18 +44,19 @@ void F_36100(int *m, int mode)
         if (k != 0)
             break;
         title = "DBM Quick Test";
-        F_33D68(0x77, 0x8000, m);
+        jtag_mode_word(0x77, 0x8000, m);
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a | 0x100000;
-            F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
         }
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a;
-            r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in, "EARTH DBM-DRAM (walk 1's)");
+            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                                  "EARTH DBM-DRAM (walk 1's)");
             if (r == 1) {
                 test = "Walk 1's-DRAM";
                 break;
@@ -58,16 +64,17 @@ void F_36100(int *m, int mode)
         }
         for (a = 1; a <= 0x3F; a <<= 1) {
             in[0] = a | 0x300000;
-            F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a | 0x200000;
-            F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
         }
         if (r != 1) {
             for (a = 1; a <= 0x3F; a <<= 1) {
                 in[0] = a | 0x200000;
-                F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
                 in[0] = a | 0x200000;
-                r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in, "EARTH DBM-SRAM (walk 1's)");
+                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                                      "EARTH DBM-SRAM (walk 1's)");
                 if (r == 1) {
                     test = "Walk 1's-SRAM";
                     break;
@@ -76,18 +83,19 @@ void F_36100(int *m, int mode)
             if (r != 1) {
                 for (i = 0; i <= 0x1FF; i++) {
                     in[0] = (i << 10) | 0x100000;
-                    F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                    jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
                     for (b = 1; b <= 0x27F; b <<= 1) {
                         in[0] = (~i << 10) & ~b;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
                     }
                 }
                 for (i = 0; i <= 0x1FF; i++) {
                     in[0] = i << 10;
-                    F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                    jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
                     for (b = 1; b <= 0x27F; b <<= 1) {
                         in[0] = (~i << 10) & ~b;
-                        r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in, "EARTH DBM-DRAM (walk 0's)");
+                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                                              "EARTH DBM-DRAM (walk 0's)");
                         if (r == 1) {
                             test = "Walk 0's-DRAM";
                             break;
@@ -97,14 +105,15 @@ void F_36100(int *m, int mode)
                 if (r != 1) {
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = (~a & 0x3F) | 0x300000;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
                         in[0] = (~a & 0x3F) | 0x200000;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
                     }
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = (~a & 0x3F) | 0x200000;
-                        F_335A0(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
-                        r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in, "EARTH DBM-SRAM (walk 0's)");
+                        jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                                              "EARTH DBM-SRAM (walk 0's)");
                         if (r == 1) {
                             test = "Walk 0's-SRAM";
                             break;

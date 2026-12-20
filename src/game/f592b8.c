@@ -1,8 +1,5 @@
 /* FUNC 0x592B8 0xC8 */
-typedef struct {
-    char pad[8];
-    signed char idx;                /* 0x8 */
-} Obj;
+#include "player.h"
 
 extern void mtx_push(void);
 extern void mtx_load(char *);
@@ -13,20 +10,21 @@ extern char D_471C48[];
 extern char D_471CA0[];
 extern char D_471CE8[];
 
-void F_592B8(Obj *o)
+/* SANMAN's two pieces, which follow two bones. */
+void player_draw_sanman_cloth(Player *o)
 {
-    int i = o->idx * 0xA00;
+    int i = o->no * 0xA00;
     char *q;
     char *p;
 
     mtx_push();
     mtx_load((char *)o + 0x63C8);
     mtx_store(D_471CA0 + i);
-    ramobj_add(D_471C48 + o->idx * 0xA00);
+    ramobj_add(D_471C48 + o->no * 0xA00);
     mtx_load((char *)o + 0x6368);
     q = D_471CE8;
     p = q + i;
     mtx_store(p + 0x58);
-    ramobj_add(q + o->idx * 0xA00);
+    ramobj_add(q + o->no * 0xA00);
     mtx_pop();
 }

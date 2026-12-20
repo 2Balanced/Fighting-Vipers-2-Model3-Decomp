@@ -1,18 +1,20 @@
 /* FUNC 0x404D8 0x50 */
-typedef struct { char pad[0]; } Globals;
-register Globals *g asm("r14");
-register Globals *h asm("r15");
-extern void F_40528(void);
+#include "player.h"
 
-void F_404D8(void)
+register Player *g asm("r14");
+register Player *h asm("r15");
+extern void player_save_last_frame(void);
+
+/* Keeps the values of this frame for both fighters. */
+void players_save_last_frame(void)
 {
-    Globals *t;
+    Player *t;
 
     t = g;
-    F_40528();
+    player_save_last_frame();
     g = h;
     h = t;
-    F_40528();
+    player_save_last_frame();
     h = g;
     g = t;
 }

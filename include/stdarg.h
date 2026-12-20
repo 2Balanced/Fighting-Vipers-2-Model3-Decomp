@@ -3,7 +3,7 @@
    The layout of va_list is the one the PowerPC SVR4 ABI defines (the field
    names are the ABI's). va_start fills it in the order the compiler's own
    header of the time did, which is the order the original stores it in
-   (F_3DD5C: gpr, fpr, register save area, overflow area). It works through
+   (sprintf: gpr, fpr, register save area, overflow area). It works through
    cc1's builtins; __builtin_args_info (N) reads field N of the compiler's
    argument state: 0 = words of GP registers used by the named arguments,
    1 = next free FP register (33 = f1), 4 = offset of the register save area. */
@@ -32,7 +32,7 @@ typedef struct __va_list_tag {
 /* va_arg, for the types the game uses: words (int, long, pointer) and double.
    A double comes from the next free FP register, a word from the next free GP
    register; when those are used up, from the stack. The four arms stand in
-   this order in the original (F_3E9F0): the overflow arm is written twice,
+   this order in the original (vsprintf): the overflow arm is written twice,
    and the first copy also marks the GP registers as used up.
    __builtin_classify_type is 8 for floating-point types. */
 #define va_arg(AP, TYPE)                                                    \

@@ -19,8 +19,8 @@ perl -ni -e 'print unless /^#undef JUMP_TABLES_IN_TEXT_SECTION/' config/rs6000/s
 grep -q '#undef JUMP_TABLES_IN_TEXT_SECTION' config/rs6000/sysv4.h && { echo "sega: sysv4.h not patched" >&2; exit 1; }
 
 # BIGGEST_ALIGNMENT stays as in the source, ((TARGET_EABI) ? 64 : 128): spilled values
-# and stack arrays get 16-byte homes (F_530E8, F_5EBBC, F_3E930 ...). Until 2026-12-19
-# this script forced 64, because of a wrong reading of FV2 0x37AE0 (a 264-byte buffer;
+# and stack arrays get 16-byte homes (mtx_turn_to, glow_name_colors, exponent ...). Until
+# 2026-12-19 this script forced 64, because of a wrong reading of FV2 0x37AE0 (a 264-byte buffer;
 # it is 256). SEGA_BIGGEST=64 brings that build back.
 if [ -n "$SEGA_BIGGEST" ]; then
   perl -pi -e 's/^#define BIGGEST_ALIGNMENT \(\(TARGET_EABI\) \? 64 : 128\)$/#define BIGGEST_ALIGNMENT '$SEGA_BIGGEST'/' config/rs6000/sysv4.h

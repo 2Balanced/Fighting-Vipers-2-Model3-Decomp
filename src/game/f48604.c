@@ -1,17 +1,16 @@
 /* FUNC 0x48604 0x58 */
-typedef struct { void (*fn)(void); int arg; } Ent;
-typedef struct {
-    char pad[0x48];
-    union { unsigned char b; int w; } t;   /* 0x48 */
-} G;
-register G *g asm("r14");
-extern Ent D_A17D0[];
+#include "moves.h"
+#include "player.h"
 
-void F_48604(void)
+register Player *g asm("r14");
+extern const Action D_A17D0[];
+
+/* Starts the action that command asks for. */
+void player_start_action(void)
 {
-    if (g->t.b < 0x34) {
-        if (g->t.w != 0)
-            D_A17D0[g->t.b].fn();
-        g->t.w = 0;
+    if (g->command.b[0] < 0x34) {
+        if (g->command.w != 0)
+            D_A17D0[g->command.b[0]].start();
+        g->command.w = 0;
     }
 }

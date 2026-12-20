@@ -3,8 +3,8 @@
 #
 # The boot ROM copies the program to address 0 and goes to the vector at 0x100 (boot/vectors.s),
 # which goes on to startup: it makes the processor and the board ready, with the routines that
-# follow, and ends in F_38BB8, the C part. Some of them are used later, too, above all crom_bank,
-# which selects the part of the CROM that can be read.
+# follow, and ends in game_main, the C part. Some of them are used later, too, above all
+# crom_bank, which selects the part of the CROM that can be read.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -14,7 +14,7 @@
 # The start of the program: the stack, address translation, the PCI bus, the registers of the
 # board, the serial port, the caches. Clears the RAM, except for the two words that are to outlive
 # it. Notes the version of the tile generator, looks for the SCSI chip and the DMA unit, selects
-# no bank of the CROM and goes on in F_38BB8, the C part.
+# no bank of the CROM and goes on in game_main, the C part.
 func    startup
     addr    r1, D_7FCFC0
     bl      mmu_init
@@ -34,7 +34,7 @@ func    startup
     li      r3, 0
     putw    r3, D_580E78
     putw    r3, D_580CA4
-    b       F_38BB8
+    b       game_main
 
 # Empties the instruction cache and switches it on.
 func    icache_on

@@ -1,22 +1,20 @@
 /* FUNC 0x540C4 0x210 */
 /* RODATA 0xA2570 */
-typedef struct {
-    float t;                       /* 0x0 */
-    float x, y, z;                 /* 0x4 */
-} Vec;                             /* 0x10 */
+#include "skeleton.h"
 
 extern unsigned short *D_580D08, *D_580D00;
 extern unsigned char *D_580D0C;
 extern unsigned short D_580D04;
-extern Vec *F_52D78(int count);
-extern void F_542D4(int n, Vec *v);
+extern Key *keys_take(int count);
+extern void key_unpack(int n, Key *v);
 
-void F_540C4(int *cnt, Vec **out, int on)
+/* Unpacks one curve: which values each key has, then its times. */
+void curve_unpack(int *cnt, Key **out, int on)
 {
     int kind[400];
     int i, n, m;
     int *p;
-    Vec *v;
+    Key *v;
 
     if (on != 0) {
         int k, a, b;
@@ -24,7 +22,7 @@ void F_540C4(int *cnt, Vec **out, int on)
         n = *D_580D08++;
         m = n + 2;
         *cnt = m;
-        *out = F_52D78(m);
+        *out = keys_take(m);
         p = kind;
         v = *out;
         if (m > 400) {
@@ -44,15 +42,15 @@ void F_540C4(int *cnt, Vec **out, int on)
         }
         v->t = 0;
         p = kind;
-        F_542D4(*p, v);
+        key_unpack(*p, v);
         p++;
         v++;
         for (i = 0; i < n; i++, p++, v++) {
             v->t = *D_580D00++ * (1.0 / 30.0);
-            F_542D4(*p, v);
+            key_unpack(*p, v);
         }
         v->t = (D_580D04 - 1) * (1.0 / 30.0);
-        F_542D4(*p, v);
+        key_unpack(*p, v);
     } else {
         *out = 0;
     }

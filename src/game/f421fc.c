@@ -1,20 +1,14 @@
 /* FUNC 0x421FC 0x18 */
-typedef struct {
-    char pad[0x604A];
-    unsigned short v;
-} G;
-register G *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[4];
-    unsigned short v;
-    char pad2[2];
-} Rec;
+register Player *g asm("r14");
 
-void F_421FC(int a, int b, Rec **pp)
+/* Event 32: how many frames longer the fighter stays down. */
+void event_down_extra(int a, int b, ShortEvent **pp)
 {
-    Rec *r = *pp;
+    ShortEvent *r = *pp;
 
-    g->v = r->v;
+    g->down_extra = r->a;
     *pp = r + 1;
 }

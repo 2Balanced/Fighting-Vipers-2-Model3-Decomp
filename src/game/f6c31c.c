@@ -1,34 +1,23 @@
 /* FUNC 0x6C31C 0x254 */
 /* RODATA 0xB2700 */
-typedef struct {
-    float x, y, z;
-} Vec;
-
-typedef struct {
-    float x, y;
-} Vec2;
-
-typedef struct {
-    char pad0[0xE2];
-    unsigned char bE2;             /* 0xE2 */
-    char padE3[0xEC - 0xE3];
-    float mEC[12];                 /* 0xEC */
-    float m11C[12];                /* 0x11C */
-} Cam;
+#include "camera.h"
 
 extern unsigned int D_5810D8;
-extern Cam *D_7515C;
+extern Camera *D_7515C;
 extern unsigned char D_58145A, D_581895, D_58FD9F;
 extern float D_292440[];
-extern Vec2 D_483310[], D_483314[];
+extern Vec2 D_483310[];
+extern Vec2 D_483314[];
 extern float tan_angle(int);
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *);
-extern void mtx_point_to(Vec *, float, float, float);
+extern void mtx_point_to(Vec3 *, float, float, float);
 
-void F_6C31C(float a, float b, int n, int (*out)[7])
+/* Which corners of the 6 x 6 squares around the ring lie outside the view. A corner counts as in view
+   up to b times the width of the picture from its middle; a is the width of all squares. */
+void ground_find_visible(float a, float b, int n, int (*out)[7])
 {
-    Vec v;
+    Vec3 v;
     float one = 1.0f;
     float step = a / n;
     float scale = tan_angle(D_5810D8 >> 1) * b * 2.0;
@@ -36,9 +25,9 @@ void F_6C31C(float a, float b, int n, int (*out)[7])
     int i, j, f;
 
     mtx_push();
-    mtx_load(D_7515C->mEC);
-    if (D_58145A == 3 && D_7515C->bE2 == 3 && D_581895 != 0)
-        mtx_load(D_7515C->m11C);
+    mtx_load(D_7515C->view);
+    if (D_58145A == 3 && D_7515C->cam_mode == 3 && D_581895 != 0)
+        mtx_load(D_7515C->view2);
     z = -a / 2.0f;
     for (i = 0; i < 7; i++) {
         x = -a / 2.0f;

@@ -1,47 +1,30 @@
 /* FUNC 0x396F4 0xA8 */
-typedef struct {
-    char pad0[0x04];
-    int val;               /* 0x04 */
-    void (*fn)(void);      /* 0x08 */
-    char pad1[0x12];
-    unsigned char type;    /* 0x1e */
-} Entry;
+#include "window.h"
 
-typedef struct {
-    char pad0[0x04];
-    int next;              /* 0x04 */
-    char pad1[0x14];
-    Entry *entries;        /* 0x1c */
-    char pad2[0x06];
-    unsigned short count;  /* 0x26 */
-    char pad3[0x04];
-    unsigned char b2c;     /* 0x2c */
-    unsigned char b2d;     /* 0x2d */
-} Obj;
+extern Window *D_79F58[];
+extern int window_open(int, int);
 
-extern Obj *D_79F58[];
-extern int F_3979C(int, int);
-
-void F_396F4(int idx)
+/* Opens the window behind the chosen line, or calls the line's routine. */
+void window_pick_line(int idx)
 {
-    Obj *a, *b;
-    Entry *e;
+    Window *a, *b;
+    WindowLine *e;
     int n, v;
 
     if (idx == -1)
         return;
     a = D_79F58[idx];
-    if (a->next != 0)
-        b = D_79F58[a->next];
+    if (a->lines_of != 0)
+        b = D_79F58[a->lines_of];
     else
         b = a;
     n = b->count;
-    e = b->entries + (a->b2d + a->b2c);
-    v = e->val;
+    e = b->lines + (a->chosen + a->top);
+    v = e->window;
     if (n == 0)
         return;
     if (v != 0)
-        F_3979C(idx, v);
-    else if (e->fn != 0 && e->type == 0x10)
-        e->fn();
+        window_open(idx, v);
+    else if (e->names != 0 && e->shown == 0x10)
+        ((void (*)())e->names)();
 }

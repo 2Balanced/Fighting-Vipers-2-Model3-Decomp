@@ -1,14 +1,18 @@
 /* FUNC 0x37218 0x580 */
 /* RODATA 0xA0E1C */
 /* DATA 0x2742CC */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC;
 extern int D_300000[], D_300144[], D_300288[];
 extern int next_test_value(char *, char *);
-extern int F_33D68(unsigned char, int, int *);
-extern void F_335A0();
-extern int F_33BB8();
+extern int jtag_mode_word(unsigned char, int, int *);
+extern void jtag_scan();
+extern int jtag_scan_compare();
 extern void old_number_text(char *, unsigned int);
 extern void str_append(char *, char *);
 extern void str_copy(char *, char *);
@@ -18,7 +22,8 @@ extern char *strcpy(char *, const char *);
 /* The menu of the test, ended by 0. */
 char *D_2742CC[] = {"Quick Test (walk 1's/0's)", "Full Test", "Simple Test", 0};
 
-int F_37218(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
+/* The test of one of the four texture memories. */
+int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
             int *m, char *pos, int mode)
 {
     int out[4], in[4];
@@ -47,23 +52,23 @@ int F_37218(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
             k = next_test_value(title, D_2742CC);
         if (k == 0) {
             name = "Quick Test";
-            F_33D68(0x77, size, m);
+            jtag_mode_word(0x77, size, m);
             strcpy(line, "Walk 1's:");
             str_append(line, pos);
             for (a = 2; a < lim >> 1; a <<= 1) {
                 if (a == 0x800)
                     continue;
                 in[0] = a | bit;
-                F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                 in[0] = a;
-                F_335A0(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
             }
             for (a = 2; a < lim >> 1; a <<= 1) {
                 if (a == 0x800)
                     continue;
                 in[0] = a;
-                F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
-                r = F_33BB8(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
                 if (r == 1) {
                     test = "Walk 1's";
                     if (mode != 0)
@@ -79,17 +84,17 @@ int F_37218(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
                     if (a == 0x800)
                         continue;
                     in[0] = (~a | bit) & mask;
-                    F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    F_335A0(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                    jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
                 }
                 for (a = 2; a < lim >> 1; a <<= 1) {
                     if (a == 0x800)
                         continue;
                     in[0] = ~a & ~bit & mask;
-                    F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    r = F_33BB8(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                    r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
                     if (r == 1) {
                         test = "Walk 0's";
                         if (mode != 0)

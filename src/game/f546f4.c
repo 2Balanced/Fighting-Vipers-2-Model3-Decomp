@@ -1,5 +1,6 @@
 /* FUNC 0x546F4 0x24 */
-void F_546F4(float *src, float *dst)
+/* Copies 28 matrices. */
+void copy_pose(float *src, float *dst)
 {
     unsigned int i;
 

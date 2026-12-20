@@ -6,7 +6,8 @@ extern int D_F110003C;
 extern char D_3111CC[];
 extern char D_F1000000[];
 
-void F_3D5DC(void)
+/* Gets the tile layers ready for a picture that fills the screen. */
+void tilemap_show_crom_picture(void)
 {
     D_274654 = 0xF00;
     fill_word_block(D_3111CC, 0x800, 0);

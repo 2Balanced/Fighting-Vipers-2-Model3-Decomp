@@ -15,16 +15,16 @@
 
     .text
 
-# What a blow does that has hit: r14 struck, r15 is struck. KAESHI leads to F_4F4D4 instead, and
-# one in YOKE isn't hit. The strength comes from 0x1A70 and the table for the kind of blow
-# (D_74E30). Whether it is blocked depends on the opponent's guard, the level of the blow (0x1A75)
-# and its flags at 0x19E8: the opponent gets GUARD, or half of it goes through (guard_half), or
-# the guard breaks (guard_hazusi, YARARE). Otherwise it hits. If the opponent was striking, or in
-# a guard shift, it is a counter and half the strength of that blow is added; after it (s_counter)
-# an eighth. The opponent gets YARARE, or DOWN when in the air, on the ground or hit too hard. The
-# push (0xF8 to 0x100) follows from strength, weight (0xA0) and kind, and F_43E84 takes the
-# energy. If nothing would be left, get_finish is set; a blow no stronger than D_58143C leaves one
-# point instead.
+# What a blow does that has hit: r14 has dealt it, r15 is hit. KAESHI leads to start_answer_throw
+# instead, and one in YOKE isn't hit. The strength comes from 0x1A70 and the table for the kind of
+# blow (D_74E30). Whether it is blocked depends on the opponent's guard, the level of the blow
+# (0x1A75) and its flags at 0x19E8: the opponent gets GUARD, or half of it goes through
+# (guard_half), or the guard breaks (guard_hazusi, YARARE). Otherwise it hits. If the opponent was
+# striking, or in a guard shift, it is a counter and half the strength of that blow is added;
+# after it (s_counter) an eighth. The opponent gets YARARE, or DOWN when in the air, on the ground
+# or hit too hard. The push (0xF8 to 0x100) follows from strength, weight (0xA0) and kind, and
+# player_take_damage takes the energy. If nothing would be left, get_finish is set; a blow no
+# stronger than D_58143C would leave one point instead, but that is always 0.
 func    apply_attack_hit
     mflr    r2
     bl      save_regs
@@ -42,7 +42,7 @@ func    apply_attack_hit
     lbz     r3, 0x4C(r15)
     cmpwi   r3, 20                          # KAESHI
     bne     .L_136F4
-    bl      F_4F4D4
+    bl      start_answer_throw
     b       .L_144A0
 .L_136F4:
     lhz     r3, 0xEE8(r15)
@@ -263,7 +263,7 @@ func    apply_attack_hit
     lwz     r3, 0x19F4(r14)
     stw     r3, 0x50(r15)
     li      r4, 5
-    bl      F_411CC
+    bl      find_move_command
     lhz     r4, 4(r3)
     addis   r4, r4, 0xD00
     stw     r4, 0x50(r14)                   # NAGERARE
@@ -811,7 +811,7 @@ func    apply_attack_hit
     sth     r4, 0xEEE(r15)
     lhz     r3, 0x52(r15)
     li      r4, 17
-    bl      F_411CC
+    bl      find_move_command
     cmplwi  r3, 0
     beq     .L_14270
     lhz     r25, 2(r3)
@@ -962,7 +962,7 @@ entry   lbl_14464
     mr      r14, r15
     mr      r15, r0
     mr      r3, r28
-    bl      F_43E84
+    bl      player_take_damage
     mr      r0, r14
     mr      r14, r15
     mr      r15, r0

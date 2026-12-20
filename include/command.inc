@@ -7,8 +7,8 @@
 # before. A step that does not fit goes back to the last open "try" and on at its address; with
 # none left there is no move.
 #
-# Offsets are places in the fighter's record. Bits are counted from the left, bit 0 is the
-# highest of a word.
+# Offsets are places in the fighter's record, struct Player in player.h; names in brackets are its
+# fields. Bits are counted from the left, bit 0 is the highest of a word.
 
 # Stick and buttons. FORWARD and BACK go by the side the fighter looks to.
     .set    PUNCH,   0x001
@@ -56,19 +56,21 @@
     .2byte  \action, \n
     .endm
 
-# The same for a move that has a left and a right form: the action is turned round with the fighter.
+# The same for action 29 (UKEMI), whose direction is in the request: forward and back are exchanged if
+# the opponent is behind. It also clears the bit compel.
     .macro  do_move_side n, action=0
     op1     0x60
     .2byte  \action, \n
     .endm
 
-# The same, and forget the follow-up (233C).
+# The same, and forget the follow-up (follow_script).
     .macro  do_move_forget n, action=0
     op1     0x61
     .2byte  \action, \n
     .endm
 
-# In the air only, and only if there is time enough left before landing. \flags goes to 80.
+# In the air only, and only if there is time enough left before landing. \flags goes to
+# command_arg.
     .macro  do_move_in_air n, action, flags
     op1     0x33
     .2byte  \action, \n
@@ -76,41 +78,42 @@
     .endm
 
 # The same, but only if the hit comes before the fighter is back on the ground: the second number
-# of the move's "frames" (the frame its hit ends) must not be above the time left in the air, the
-# half word at 0xAC.
+# of the move's "frames" (the frame its hit ends) must not be above the time left in the air
+# (land_time).
     .macro  do_move_on_landing n, action, flags
     op1     0x62
     .2byte  \action, \n
     .4byte  \flags
     .endm
 
-# Start a move and set the word at 80.
+# Start a move and set command_arg.
     .macro  do_move_flags n, action, flags
     op1     0x69
     .2byte  \action, \n
     .4byte  \flags
     .endm
 
-# A grip: move \n, the opponent's move \foe, and flags for 232C.
-    .macro  do_grip n, action, foe, foe_action, flags
+# A throw: the reach \n (action 47, NAGE_READY) and \next, the throw that follows if it succeeds
+# (command_then). \flags are the throws that will do (ready_throws, bits of en_nage_flag).
+    .macro  do_throw n, action, next, next_action, flags
     op1     0x68
     .2byte  \action, \n
-    .2byte  \foe_action, \foe
+    .2byte  \next_action, \next
     .4byte  \flags
     .endm
 
-# Only the second half of a grip (5DF4).
-    .macro  do_grip_foe foe, foe_action=0
+# What follows once the guard shift that runs has caught a blow (command_then).
+    .macro  do_after_shift n, action=0
     op1     0x66
-    .2byte  \foe_action, \foe
+    .2byte  \action, \n
     .endm
 
-# Action 45 with the rest of the request as it is.
+# Action 45 (NAGE_CANCEL), with the rest of the request as it is.
     .macro  do_action_45
     op1     0x64
     .endm
 
-# Answer the opponent's grip with the move asked for (1A44).
+# Action 23 (NAGEKAESHI): answer the opponent's throw with the move that it names (answer_move).
     .macro  do_answer
     op1     0x38
     .endm
@@ -151,13 +154,14 @@
     .4byte  \forward, \back, \neither
     .endm
 
-# Start from the frame noted in 231C (0) or 231D (1).
+# How far back the search may go: to the frame noted in look_buttons (0) or look_stick (1).
     .macro  from_frame which
     op1     0x22, \which
     .endm
 
-# What was held when the running move was started (2318).
-    .macro  held_at_start buttons
+# The stick in the present frame, however far back the search has got (buttons in player.h). Only UP,
+# DOWN and 0 can fit: the routine puts the bit for FORWARD or BACK into the wrong one of the two values.
+    .macro  held_now buttons
     op1     0x6F, 0, \buttons
     .endm
 
@@ -179,6 +183,7 @@
     .4byte  \to
     .endm
 
+# The same under another number.
     .macro  try57 to
     op1     0x57
     .4byte  \to
@@ -217,16 +222,21 @@
     op1     0x13
     .endm
 
-# What follows move \n ... : script \to from frame \frame on.
-    .macro  follow n, frame, to
+# What can follow on the move that is started next: if its attack hits (\when 1), if it is guarded
+# (2) or in both cases (3), script \to goes before the fighter's own for \frames frames. With \when
+# 0 it does so at once.
+    .macro  follow when, frames, to
     op1     0x23
-    .2byte  \n, \frame
+    .2byte  \when, \frames
     .4byte  \to
     .endm
 
-    .macro  follow_grip n, flags
+# The same for a throw (throw_chance). The routine stores the number of frames as a word, so it lands
+# in throw_chance itself and leaves 0 in chance_time: the time starts at once. The hit does nothing for
+# it: it looks at the upper half word of \when (chance_on), which is always 0.
+    .macro  follow_throw when, frames
     op1     0x5C
-    .4byte  \n, \flags
+    .4byte  \when, \frames
     .endm
 
 # ---- a value ----------------------------------------------------------------------------------
@@ -278,14 +288,16 @@
     .4byte  \mask, \to
     .endm
 
-# One more in the byte at \offset; half of the damage is added to 6074 (a row of hits).
+# One guard attack more in a row of them: counts it in the byte at \offset (ga_cnt) and adds half of
+# its damage to ga_damage.
     .macro  count_hit offset
     op1     0x6C, 0, \offset
     .endm
 
 # ---- conditions ---------------------------------------------------------------------------------
 
-# Bits of the fighter's words: flags (0), mode (74), status (6C), the running action (4C), ...
+# Bits of the fighter's words: flag, en_flag (mode), mot_kind (status), the running action, answer,
+# en_nage_flag (throw: those that are possible now), action_arg, sankaku_stat (noted).
     .macro  if_flag bit
     op1     0x24, \bit
     .endm
@@ -318,23 +330,23 @@
     op1     0x2E, \bit
     .endm
 
-    .macro  if_124 bit
+    .macro  if_answer bit
     op1     0x35, \bit
     .endm
 
-    .macro  if_no_124 bit
+    .macro  if_no_answer bit
     op1     0x36, \bit
     .endm
 
-    .macro  if_78 bit
+    .macro  if_throw bit
     op1     0x55, \bit
     .endm
 
-    .macro  if_84 bit
+    .macro  if_action_arg bit
     op1     0x6A, \bit
     .endm
 
-    .macro  if_no_84 bit
+    .macro  if_no_action_arg bit
     op1     0x6B, \bit
     .endm
 
@@ -350,13 +362,13 @@
     op1     0x5B, \bit
     .endm
 
-    .macro  if_no_f44 mask
+    .macro  if_no_armor_flag mask
     op1     0x6E
     .4byte  \mask
     .endm
 
-# Bit 29 of the word at 124 becomes bit 0.
-    .macro  take_124
+# If bit 2 of answer is set, sets bit 0, which makes set_answer_info leave it as it is from then on.
+    .macro  keep_answer
     op1     0x37
     .endm
 

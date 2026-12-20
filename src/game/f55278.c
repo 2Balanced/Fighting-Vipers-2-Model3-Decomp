@@ -1,16 +1,5 @@
 /* FUNC 0x55278 0x108 */
-typedef struct {
-    float x, y, z;
-} Vec;
-
-typedef struct {
-    char pad0[0x1AE];
-    unsigned short s1AE;           /* 0x1AE */
-    char pad1B0[0xDBC - 0x1B0];
-    Vec *pDBC;                     /* 0xDBC */
-    char padDC0[0x5DA8 - 0xDC0];
-    float f5DA8, f5DAC, f5DB0;     /* 0x5DA8 */
-} Player;
+#include "player.h"
 
 register Player *g asm("r14");
 register Player *g2 asm("r15");
@@ -19,17 +8,19 @@ extern float D_274FF0;
 extern float rsqrt_fast(float);
 extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
 extern void mtx_turn_y(short);
-extern void mtx_vec_to(Vec *, float, float, float);
+extern void mtx_vec_to(Vec3 *, float, float, float);
 
-void F_55278(void)
+/* Another way to turn the head to the opponent's: puts the direction to it, seen from the way the
+   body faces, into kao. Nothing calls it. */
+void player_look_at_foe_2(void)
 {
-    Vec v;
-    Vec *p, *a, *b;
+    Vec3 v;
+    Vec3 *p, *a, *b;
     float dx, dy, dz, k;
 
-    p = g->pDBC;
+    p = g->points;
     a = &p[2];
-    p = g2->pDBC;
+    p = g2->points;
     b = &p[2];
     dx = b->x - a->x;
     dy = b->y - a->y;
@@ -40,17 +31,18 @@ void F_55278(void)
     dz *= k;
     mtx_push();
     mtx_identity();
-    mtx_turn_y(g->s1AE);
+    mtx_turn_y(g->gyang);
     mtx_vec_to(&v, dx, dy, dz);
     mtx_pop();
-    g->f5DA8 = v.x;
-    g->f5DAC = v.y;
-    g->f5DB0 = v.z;
+    g->kao.x = v.x;
+    g->kao.y = v.y;
+    g->kao.z = v.z;
 }
 
-void F_55350(void)
+/* Lets the head go back. Nothing calls it. */
+void player_look_back(void)
 {
-    g->f5DA8 *= D_274FF0;
-    g->f5DAC *= D_274FF0;
-    g->f5DB0 *= D_274FF0;
+    g->kao.x *= D_274FF0;
+    g->kao.y *= D_274FF0;
+    g->kao.z *= D_274FF0;
 }

@@ -4,7 +4,9 @@ extern void mtx_push(void);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
 
-void F_66DAC(void)
+/* The columns outside the ring of the stage ROOM_00, some of them broken: a model at two of the walls
+   and one at each corner, when the camera sees them. */
+void room_00_draw_surroundings(void)
 {
     mtx_push();
     if (D_581738 < 0)

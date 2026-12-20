@@ -1,6 +1,7 @@
 /* FUNC 0x3DE14 0xDC */
 /* RODATA 0xA1318 */
-double F_3DE14(double x, double *ip)
+/* Splits a number into its whole and its fractional part. */
+double modf(double x, double *ip)
 {
     double t, y;
 

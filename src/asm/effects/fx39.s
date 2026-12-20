@@ -57,7 +57,7 @@ func    fx39_run_films
     li      r3, 0
     lhz     r4, 0(r12)
     li      r5, 141
-    bl      F_5633C
+    bl      texture_send_vrom
     lhz     r4, 2(r12)
     cmpwi   r4, 47
     ble     .L_314DC
@@ -67,7 +67,7 @@ func    fx39_run_films
     li      r3, 0
     lhz     r4, 2(r12)
     li      r5, 143
-    bl      F_5633C
+    bl      texture_send_vrom
     lhz     r4, 4(r12)
     cmpwi   r4, 47
     ble     .L_31500
@@ -77,7 +77,7 @@ func    fx39_run_films
     li      r3, 0
     lhz     r4, 4(r12)
     li      r5, 157
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r5, D_591D14
     btst    r5, 26                          # game stopped
     bne     .L_31558

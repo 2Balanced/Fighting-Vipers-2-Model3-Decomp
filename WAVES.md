@@ -1,7 +1,7 @@
 # How the work went
 
 Most of this file is about the C, which came first. The assembly, the tables and the text
-followed; the last section is about them.
+followed, and then names for the C functions; the last two sections are about them.
 
 Small functions were drafted by a language model running on a local PC, in four waves of
 growing size. Everything the model missed was then worked out one function at a time by
@@ -86,7 +86,7 @@ All 274 single-routine C functions of 0x40 bytes or less (272 game, 2 libc).
 | Matched by the model after two diffs | 13 |
 | **Model total** | **241 (88%)** |
 | Missed by the model, matched by hand | 30 |
-| Missed, no C matches with this cc1 | 3 (F_52F28, F_52F60, F_52F98) |
+| Missed, no C matches with this cc1 | 3 (mtx_turn_x_rad, mtx_turn_y_rad, mtx_turn_z_rad) |
 
 414 model calls; 62 minutes at 3 in parallel; median 20 s a call; 1.0M tokens
 out, 96% of it reasoning. By size: 0x00-0x0F 19/19, 0x10-0x1F 48/50,
@@ -149,9 +149,10 @@ where the model went wrong: the compare an
 a float in them across a call); every file was checked again under them.
 
 Twelve functions seemed blocked by the compiler: seven had a frame that was too
-small (F_6C004, F_52E7C, F_52ED0, F_52E24, F_595A8, F_5CC4C, F_5E4AC), five
-stored constants to the stack in another order (F_32648, F_32B00, F_32B68,
-F_32BE4, F_32C4C). Neither was a gap, see "After wave 4".
+small (curve_line, mtx_turn_y_sc, mtx_turn_z_sc, mtx_turn_x_sc, draw_shape_cylinder_y,
+flicker_course_colors, flicker_ending_colors), five stored constants to the stack in
+another order (real3d_set_video_mode, real3d_loading_on, real3d_loading_off,
+real3d_loading_off_now, load_dbase). Neither was a gap, see "After wave 4".
 
 ## Wave 3 (2026-12-18)
 
@@ -206,7 +207,7 @@ retry feedback gained notes, each written where the model went wrong:
   only is not set after the join), and stack arguments above the frame are
   named.
 - A `.rodata` address whose first word points into the image is shown as a
-  table of words (F_5EBBC's pointer table had read as an empty string); a
+  table of words (glow_name_colors's pointer table had read as an empty string); a
   diff whose loads and stores differ only in their displacement from one base
   register says the struct padding is off; a `.rodata` difference shows the
   original's words as the short decimals they were written as.
@@ -220,9 +221,9 @@ compiler had a `BIGGEST_ALIGNMENT` of 128, see "After wave 4".
 One source file can hold several functions. The original compiler gave each
 source file one constant pool, so a function whose constants follow another
 function's only matches in one file with it: `src/game/f71994.c` holds
-F_71994 and F_71A40 (`FUNC 0x71994 0x198`, one `RODATA` line for the shared
-pool), and `wave.py` counts every unit inside a file's FUNC range as done.
-F_45BDC had to wait for the functions between 0x455D4 and itself
+light_swing_by_time and light_pulse (`FUNC 0x71994 0x198`, one `RODATA` line for the
+shared pool), and `wave.py` counts every unit inside a file's FUNC range as done.
+player_part_factors had to wait for the functions between 0x455D4 and itself
 (`src/game/f455d4.c` holds all seven now).
 
 Afterwards `src/` holds 804 files (763 in the image, 41 `NONMATCHING`) and the
@@ -275,7 +276,7 @@ mistakes:
 - **The frame that was too small** (36 functions): the stock compiler source has
   `BIGGEST_ALIGNMENT` 128. Our patch for this project had set it to 64 after a
   wrong reading of one function. Without the patch all 36 match.
-- **The "scheduler gap"** (5 functions): F_335A0 takes nine arguments, and the ninth
+- **The "scheduler gap"** (5 functions): jtag_scan takes nine arguments, and the ninth
   goes to the stack. The C had passed eight.
 
 New default flag: `-G0` (the original keeps small objects out of `.sdata`).
@@ -378,3 +379,98 @@ The descriptions are another matter: no compiler checks them. Scripts compared t
 fighters, addresses and numbers they name with the code of the routine, and the model reviewed them
 as described above. Mistakes may well be left. Where a description and the code disagree, the code
 is right.
+
+## Names and shared structures (2026-12-20)
+
+After that the C functions were the part that was hard to read: 1,132 names made of addresses, and
+957 declarations of structures in 584 files, each with just the fields its function uses. The image
+was built after every step and stayed byte-identical.
+
+**The structures first.** 112 of them are now in 22 headers in `include/`, which 598 of the 1,061
+files in `src/game/` use; the 16 that only one function needs stayed in their files. The largest is
+`Player`, the record of a fighter: 0x7000 bytes, with 438 fields that the C uses. Not everything
+could move. The code changes with the type of a field (a signed half word is loaded by another
+instruction than an unsigned one), with the prototypes of the functions called, and with which of
+the records in r12, r14 and r15 a file declares. So the prototypes and the register variables are
+still in each C file.
+
+**Then the names.** 1,109 functions have a name and a comment. They rest on
+
+- the program's own words: its debug windows name fields, flags and states, its list of tasks names
+  routines, and every motion has a name. A routine that starts a motion often says by that what it
+  is for;
+- the assembly routines around them, which had names and comments already. Some of those turned out
+  wrong on the way and were corrected too;
+- the pictures and the 3D models. In the code they are only numbers, so a script drew them from
+  the ROMs.
+
+23 functions have no name: 15 are empty, three send numbers to the graphics board, and five set a
+number of a display node whose meaning is unknown.
+
+### How names and comments were checked
+
+The build shows that the code hasn't changed, not that a comment is right. So every function was
+read a second time against its comment, and scripts listed what can be compared:
+
+| What | How much | Wrong or inexact |
+|---|---|---|
+| Functions picked at random, read in full | 214, in seven rounds | 11 |
+| All the others, read again | 877 | 11 |
+| Functions that draw, beside their pictures | about 70 | 5 |
+| Functions and tables with 3D models, beside the models | about 280 models | 8 |
+| Tests of a flag or state, beside the program's name for it | 185 functions | 6 |
+| Events and commands of the moves, beside the moves that use them | 83, twice | 5, then 4 |
+| Macros of the command scripts, beside the interpreter | about 60 | 5 |
+| Modes of the computer player, beside the buttons they press | 15 | 5 comments, 13 notes |
+| What a function writes, beside what its comment says | 505 functions | 2 |
+| Variables that a comment names but the function doesn't have | 1,127 functions | 8 |
+| Comments that name the opponent where the code doesn't use that record, or the reverse | 31 | 1 |
+| Fields of the headers, beside their uses | 422 | 8 |
+| Notes on tables that C functions read | 145 | 7 |
+| Numbers in comments, and "Nothing calls it" | 275 and 89 functions | none |
+| New slips and variables listed in RESEARCH.md, beside the code | 6 and 27 | 1 and 2 |
+| Width of each access the assembly makes to a fighter's record, beside the header's type | 1,383 | none |
+| Review by the local model | 125 requests | 39 |
+
+The same mistakes came back again and again:
+
+- **A purpose guessed from the function alone.** A guard shift "pushes the guard away"; it parries a
+  blow. A fighter "in the air" was one who had been hit, "walks" was a dash.
+- **Something drawn that nobody had looked at.** "Panels" on a wall are chains, the "lid" of EMI's
+  bear is its head, and "what goes with the walls" of a stage is their shadows.
+- **The wrong way round.** Before and after a key, near and far, the fighter and the opponent, the
+  walls in front of the camera and those behind it.
+- **A word that sounds exact.** A field called `y` held how far outside the picture something still
+  counts as in view; the "size of a square" was that of all six.
+- **A number whose use is somewhere else.** One command of the moves was said to start a motion
+  later. It only writes a frame into the record. What the frame is for showed when the moves were
+  asked what else happens in it: in 197 of 316 it is the sound of a falling body. The fighter hits
+  the ground there.
+
+### What the assembly knows about the fields
+
+At first 80 fields of `Player` had their offset for a name, because hardly any C function reads
+them. Where they are read, it is in the assembly, and there an offset is a bare number. So a script
+listed the 188 offsets that the comments of the assembly mention beside the names in the header, and
+what had been noted while the assembly got its names was checked against the code. 41 fields got a
+name that way. The other 39 have none, but a comment says why.
+
+That also showed a mistake in the first pass. Three events of the moves had been renamed to
+`at_unread…`, because no C function reads the fields they set. Eight effects do, among them the
+dust, the flashes behind hands and feet, and the films on armour. The events have their old names
+again (`at_effect`, `at_part_effect`, `at_part_effects`). A comment may only say that nothing reads
+a field once the assembly has been searched for its offset.
+
+### The local model as a reviewer
+
+This time it wrote nothing. It got the functions in groups, with their comments, notes on the fields
+and tables they use and the names of the bits, and one question: which statements does the code
+contradict? That took 125 requests, 2.5 million tokens and two hours.
+
+It reported 161 findings. 39 of them led to a correction, several in functions that had been read
+twice. The best one is a slip of the original: a down attack aims at the fighter's own place
+instead of the opponent's (`start_down_attack`; RESEARCH.md, "Slips of the original program"). Once
+the function was right and the note on what it calls was wrong: `dma_copy` counts words, not bytes.
+In the rest it had misread the code, argued with itself, or didn't know what the code can't show: it
+took the fighters' names for portraits, and a timer that runs down for one that runs up. Each
+finding took a look at the code, but seldom more than a minute, so the review was worth it.

@@ -1,13 +1,13 @@
 /* FUNC 0x5BA8C 0x64 */
 extern unsigned char D_58FD98;
 extern void *D_7511C, *D_75120;
-extern void F_3C6AC(void);
-extern void F_3D164(void *, void *);
+extern void load_fight_tiles(void);
+extern void load_fighter_name_tiles(void *, void *);
 
-/* In modes 6 and 7: F_3C6AC, then F_3D164 with the two pointers read before
-   the test. A switch with the two cases is two compares (> 7, < 6); an
-   && of the same tests folds into one range check. */
-void F_5BA8C(void)
+/* Loads the tiles of the fight in its two main modes, 6 and 7. Called between two frames. A switch
+   with the two cases is two compares (> 7, < 6); an && of the same tests folds into one range
+   check. */
+void send_fight_tiles(void)
 {
     void *a = D_7511C;
     void *b = D_75120;
@@ -15,8 +15,8 @@ void F_5BA8C(void)
     switch (D_58FD98) {
     case 6:
     case 7:
-        F_3C6AC();
-        F_3D164(a, b);
+        load_fight_tiles();
+        load_fighter_name_tiles(a, b);
         break;
     }
 }

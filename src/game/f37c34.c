@@ -1,19 +1,20 @@
 /* FUNC 0x37C34 0x84 */
 /* RODATA 0xA0EF8 */
-extern double F_37B78(double *, double);
+extern double math_modf(double *, double);
 
-double F_37C34(double x)
+/* The next whole number below. */
+double math_floor(double x)
 {
     double local[2];
     double result;
 
     local[0] = x;
     if (x < 0.0) {
-        result = F_37B78(local, -x);
+        result = math_modf(local, -x);
         if (result != 0.0)
             local[0] += 1.0;
         return -local[0];
     }
-    F_37B78(local, x);
+    math_modf(local, x);
     return local[0];
 }

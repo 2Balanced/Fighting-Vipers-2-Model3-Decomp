@@ -1,33 +1,22 @@
 /* FUNC 0x5B388 0xD0 */
 /* RODATA 0xB1078 */
 /* DATA 0x279632 */
-typedef struct {
-    char pad0[0xA];
-    short a;                          /* 0xA */
-    short b;                          /* 0xC */
-    char padC[0x10 - 0xE];
-    float c;                          /* 0x10 */
-    float d;                          /* 0x14 */
-    float e;                          /* 0x18 */
-    char pad1C[0xE2 - 0x1C];
-    unsigned char f;                  /* 0xE2 */
-    char padE3[0x29A - 0xE3];
-    short g;                          /* 0x29A */
-} Obj;
+#include "camera.h"
 
-extern Obj *D_7515C;
+extern Camera *D_7515C;
 extern short D_5813F6, D_5813F4;
 extern float D_581134, D_5810FC, D_581158;
 extern int D_5810C0;
-extern void F_5024C(int, int, int);
+extern void set_light_angles(int, int, int);
 
 unsigned char D_279632 = 0;
-/* F_596A8 clears these, nothing reads them. */
+/* fight_status_reset clears these, nothing reads them. */
 unsigned char D_279633 = 0, D_279634 = 0, D_279635 = 0, D_279636 = 0;
 
-void F_5B388(void)
+/* Camera and light for looking at a model at the origin. Nothing calls it. */
+void set_view_for_model(void)
 {
-    Obj *o = D_7515C;
+    Camera *o = D_7515C;
     float c, d, e, f1, f2, f3;
 
     c = 0.0f;
@@ -37,18 +26,18 @@ void F_5B388(void)
     f2 = 1.0f;
     f3 = 0.8f;
     D_279632 = 0;
-    o->d = d;
-    o->e = e;
-    o->a = 0;
-    o->b = 0;
-    o->g = 0x2000;
-    o->f = 0;
+    o->pos.y = d;
+    o->pos.z = e;
+    o->xang = 0;
+    o->yang = 0;
+    o->view_ang = 0x2000;
+    o->cam_mode = 0;
     D_5813F6 = 0x4000;
     D_5813F4 = 0x4000;
     D_581134 = f3;
-    o->c = c;
+    o->pos.x = c;
     D_5810FC = f1;
     D_581158 = f2;
-    F_5024C(-0x4000, -0x4000, 0);
+    set_light_angles(-0x4000, -0x4000, 0);
     D_5810C0 |= 0x7000000;
 }

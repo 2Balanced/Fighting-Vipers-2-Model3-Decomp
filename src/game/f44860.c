@@ -2,7 +2,8 @@
 /* RODATA 0xA1598 */
 extern float D_5813F8, D_5813FC;
 
-float F_44860(float x, float y)
+/* The height of the ground at (x, y): 0, or lower outside the ring. */
+float ground_height(float x, float y)
 {
     float v = D_5813F8 + 0.05;
 

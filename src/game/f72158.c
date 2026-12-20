@@ -3,7 +3,8 @@ extern unsigned char credit_take(unsigned char, int, int);
 extern unsigned char D_5814A9, D_581592;
 extern unsigned int D_5813F0;
 
-void F_72158(unsigned char key)
+/* Takes a credit for going on. D_5814A9 is the player who began, went on or won last. */
+void credit_continue(unsigned char key)
 {
     if (credit_take(key, 0, 1)) {
         unsigned char old = D_5814A9;

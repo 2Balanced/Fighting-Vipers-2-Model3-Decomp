@@ -1,14 +1,12 @@
 /* RODATA 0xB1A38 */
+#include "stage.h"
+
 /* Floor, walls and corners of the arenas
 
-   By the number of the stage; the stages without a fight have none. F_647A0 works out each
-   frame which walls the camera sees, from which side, and keeps it in D_581738. The tables of
-   bits say where; they have the first wall once more at their end, so that the walls can be
-   taken in pairs. */
-
-typedef struct {
-    short floor, post, floor2;     /* models, -1 none */
-} Floor;
+   By the number of the stage; the stages without a fight have none. arena_find_visible_walls
+   works out each frame which walls the camera sees, from which side, and keeps it in
+   D_581738. The tables of bits say where; they have the first wall once more at their end, so
+   that the walls can be taken in pairs. */
 
 /* The models of the floor, of the post in a corner and of a second floor. */
 const Floor D_B1A38[] = {
@@ -93,10 +91,10 @@ const int D_B1C5C[] = {0x8000000, 0x4000000, 0x2000000, 0x1000000, 0x8000000};
 /* The same bits in the order of D_B1C98. */
 const int D_B1C70[] = {0x8000000, 0x1000000, 0x2000000, 0x4000000, 0x8000000};
 
-/* The wall is seen from outside. */
+/* The wall is seen from outside, or not at all. */
 const int D_B1C84[] = {0x800000, 0x400000, 0x200000, 0x100000, 0x800000};
 
-/* The bits for broken walls in the word at 0xC0 of D_75124. */
+/* The bits for broken walls in wall_break of the record of the collision task (D_75124). */
 const int D_B1C98[] = {1, 2, 4, 8};
 
 /* By stage, 1: a wall that is seen from outside is turned round, so that its face shows. */

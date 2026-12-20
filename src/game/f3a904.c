@@ -1,7 +1,8 @@
 /* FUNC 0x3A904 0x48 */
-extern int F_3A94C(char *, int *, unsigned int);
+extern int value_get_int(char *, int *, unsigned int);
 
-int F_3A904(char *p, int *q, unsigned int type, unsigned int bit)
+/* Bit number bit (0 is the highest) of the value at p. */
+int value_get_bit(char *p, int *q, unsigned int type, unsigned int bit)
 {
-    return (F_3A94C(p, q, type) >> (31 - bit)) & 1;
+    return (value_get_int(p, q, type) >> (31 - bit)) & 1;
 }

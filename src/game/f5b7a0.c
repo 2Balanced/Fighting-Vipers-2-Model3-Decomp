@@ -15,7 +15,8 @@ Colour D_277424[] = {
     0x0000, 0x0000, 0x0000,
 };
 
-void F_5B7A0(void)
+/* The usual colours of the energy bars: the energy is green. */
+void load_energy_bar_colors(void)
 {
     copy_tile_colors(D_277424, 5, 0, 0x50);
     copy_tile_colors(D_277424, 6, 0, 0x50);

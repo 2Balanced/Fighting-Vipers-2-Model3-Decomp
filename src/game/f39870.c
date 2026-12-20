@@ -1,33 +1,31 @@
 /* FUNC 0x39870 0x120 */
-typedef struct Win {
-    char pad0[0x2E];
-    unsigned char b2E, b2F, b30;   /* 0x2E */
-} Win;
+#include "window.h"
 
-extern Win *D_79F58[];
+extern Window *D_79F58[];
 extern unsigned int D_11F020;
-extern int F_3A0AC(void);
+extern int windows_count_open(void);
 
-void F_39870(void)
+/* Brings the lowest window to the front; all others go one down. */
+void windows_turn_pile(void)
 {
-    unsigned int n = F_3A0AC();
+    unsigned int n = windows_count_open();
     unsigned int i, j;
-    Win *o;
+    Window *o;
 
     for (j = 0; j < D_11F020; j++)
-        D_79F58[j]->b30 = 0;
+        D_79F58[j]->moved = 0;
     for (i = 1; i <= n; i++) {
         for (j = 0; j < D_11F020; j++) {
             o = D_79F58[j];
-            if (o->b30 == 0 && o->b2F == i) {
+            if (o->moved == 0 && o->order == i) {
                 if (i == 1) {
-                    o->b2E = 2;
-                    o->b2F = n;
-                    o->b30 = 1;
+                    o->state = 2;
+                    o->order = n;
+                    o->moved = 1;
                 } else {
-                    o->b2E = 1;
-                    o->b2F = i - 1;
-                    o->b30 = 1;
+                    o->state = 1;
+                    o->order = i - 1;
+                    o->moved = 1;
                 }
                 break;
             }

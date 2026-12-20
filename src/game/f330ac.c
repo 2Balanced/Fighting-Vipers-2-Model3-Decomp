@@ -1,7 +1,8 @@
 /* FUNC 0x330AC 0x24 */
-extern int F_32F60(int, int);
+extern int database_load(int, int);
 
-int F_330AC(int x)
+/* Loads the nodes of a file of models. */
+int database_load_nodes(int x)
 {
-    return F_32F60(x, 1);
+    return database_load(x, 1);
 }

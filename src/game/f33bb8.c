@@ -1,14 +1,15 @@
 /* FUNC 0x33BB8 0xB0 */
 extern int D_580BEC;
-extern void F_335A0();
+extern void jtag_scan();
 
-int F_33BB8(unsigned int *bits, int b, int c, int n, int e, int f, int g, int h, int i,
+/* Does a scan and says whether what comes out differs from what is expected. */
+int jtag_scan_compare(unsigned int *bits, int b, int c, int n, int e, int f, int g, int h, int i,
             unsigned int *other)
 {
     unsigned int k, count, s, w;
     int diff;
 
-    F_335A0(bits, b, c, n, e, f, g, h, i);
+    jtag_scan(bits, b, c, n, e, f, g, h, i);
     count = n - D_580BEC;
     diff = 0;
     for (k = 0; k < count; k++) {

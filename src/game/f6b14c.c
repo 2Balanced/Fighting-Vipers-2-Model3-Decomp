@@ -1,30 +1,28 @@
 /* FUNC 0x6B14C 0x68 */
-typedef struct {
-    char pad[0xB8];
-    unsigned char t;                /* 0xB8 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-extern void F_6B4C0(void);
-extern void F_6B544(void);
-extern void F_6B43C(void);
-extern void F_6B20C(void);
+extern void draw_grace_chest(void);
+extern void draw_jane_chest(void);
+extern void draw_honey_chest(void);
+extern void draw_emi_bear(void);
 
-void F_6B14C(void)
+/* The models only some fighters have: chests that move, and EMI's bear. */
+void player_draw_extra(void)
 {
-    switch (g->t) {
+    switch (g->chara) {
     case 0:
-        F_6B4C0();
+        draw_grace_chest();
         break;
     case 6:
-        F_6B43C();
+        draw_honey_chest();
         break;
     case 5:
-        F_6B544();
+        draw_jane_chest();
         break;
     case 11:
-        F_6B20C();
+        draw_emi_bear();
         break;
     }
 }

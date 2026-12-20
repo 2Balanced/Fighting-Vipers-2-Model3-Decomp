@@ -1,14 +1,12 @@
 /* FUNC 0x50D84 0x20 */
-typedef struct {
-    char pad[0xE2];
-    unsigned char flag;   /* 0xE2 */
-} S;
+#include "camera.h"
 
-extern S *D_7515C;
+extern Camera *D_7515C;
 extern unsigned char D_580CB9;
 
-void F_50D84(void)
+/* Opens the window CAMERA_TEST: keeps the camera's mode and stops it. */
+void camera_test_open(void)
 {
-    D_580CB9 = D_7515C->flag;
-    D_7515C->flag = 0;
+    D_580CB9 = D_7515C->cam_mode;
+    D_7515C->cam_mode = 0;
 }

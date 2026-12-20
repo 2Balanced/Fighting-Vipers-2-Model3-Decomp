@@ -1,48 +1,30 @@
 /* FUNC 0x41B70 0x1D0 */
-typedef struct {
-    char pad0[3];
-    unsigned char b3;              /* 0x3 */
-    unsigned short h4, h6, h8;     /* 0x4 */
-    char padA[2];
-} Cmd;                             /* 0xC */
-
-typedef struct {
-    unsigned char b0, b1, b2, b3;
-    int w4, w8, wC, w10, w14, w18, w1C;
-} Rec;                             /* 0x20 */
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0x1BA - 4];
-    unsigned char b1BA;            /* 0x1BA */
-    char pad1BB[0x19F0 - 0x1BB];
-    int w19F0;                     /* 0x19F0 */
-    char pad19F4[0x1B18 - 0x19F4];
-    Rec a1B18[0x40];               /* 0x1B18 */
-    char pad2318[2];
-    signed char b231A, b231B, b231C, b231D, b231E; /* 0x231A */
-} Player;
+#include "move.h"
+#include "player.h"
 
 register Player *g asm("r14");
 
-void F_41B70(int a, int b, Cmd **pp)
+/* Event 11: is to go on with another move if the buttons were pressed since the noted frame. The
+   loop never goes back to an earlier frame: without a press in the present one it has no end. No
+   move has this event. */
+void event_next_on_buttons(int a, int b, ButtonsEvent **pp)
 {
-    Rec t;
-    signed char i = g->b231A;
-    signed char j = g->b231C;
-    Cmd *c = *pp;
+    Input t;
+    signed char i = g->input_no;
+    signed char j = g->look_buttons;
+    ButtonsEvent *c = *pp;
     unsigned char v = 0;
     int hit = 0;
-    unsigned short m = c->h6;
+    unsigned short m = c->pressed;
     unsigned short n;
     unsigned char k;
     unsigned short x, y;
 
     while (i != j) {
         i &= 0x3F;
-        t = g->a1B18[i];
-        n = t.b2 & 0xF;
-        v = t.b0;
+        t = g->inputs[i];
+        n = t.pressed & 0xF;
+        v = t.held;
         if ((n & m) == m) {
             hit = 1;
             break;
@@ -53,9 +35,9 @@ void F_41B70(int a, int b, Cmd **pp)
     if (hit) {
         hit = 0;
         v &= 0xF0;
-        k = c->b3;
-        n = c->h4;
-        if (g->w0 & 0x40000000) {
+        k = c->head.n;
+        n = c->held;
+        if (g->flag & 0x40000000) {
             x = 0x80;
             y = 0x40;
         } else {
@@ -83,9 +65,9 @@ void F_41B70(int a, int b, Cmd **pp)
                 hit = 1;
         }
         if (hit) {
-            g->b1BA = 0x1F;
-            g->w19F0 = c->h8;
-            g->b231E = g->b231D = g->b231B = (i + 1) & 0x3F;
+            g->follow_kind = 0x1F;
+            g->follow_move = c->move;
+            g->look_guard = g->look_stick = g->input_seen = (i + 1) & 0x3F;
         }
     }
     *pp = ++c;

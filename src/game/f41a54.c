@@ -1,10 +1,6 @@
 /* FUNC 0x41A54 0x10C */
-typedef struct {
-    char pad0[8];
-    signed char b8;                /* 0x8 */
-    char pad9[0xB8 - 9];
-    unsigned char bB8;             /* 0xB8 */
-} Player;
+#include "move.h"
+#include "player.h"
 
 register Player *g asm("r14");
 
@@ -13,29 +9,30 @@ extern unsigned char D_120557;
 extern int D_58FD4C;
 extern void sound_play_game(int);
 
-void F_41A54(short a, short b, unsigned char **pp)
+/* Event 9: plays a voice of the fighter. */
+void event_voice(short a, short b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
     int n;
 
     if (a == b && !(D_58FD4C & 0xC0000)) {
-        if (p[3] == 0x15) {
+        if (p->n == 0x15) {
             n = 0xBD5000;
-            if (g->b8 == 0)
+            if (g->no == 0)
                 n = 0xBC5000;
             sound_play_game(n);
         } else {
             if (D_120557 == 3)
-                n = D_ED9C0[p[3]][g->bB8];
+                n = D_ED9C0[p->n][g->chara];
             else
-                n = D_ED480[p[3]][g->bB8];
+                n = D_ED480[p->n][g->chara];
             if (n != 0) {
-                if (g->b8 != 0)
-                    n += D_120D60[g->bB8];
+                if (g->no != 0)
+                    n += D_120D60[g->chara];
                 sound_play_game(n);
             }
         }
     }
-    p += 4;
+    p++;
     *pp = p;
 }

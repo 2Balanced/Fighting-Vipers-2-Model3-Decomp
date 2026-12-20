@@ -211,7 +211,7 @@ func    fx26_update_moving_fx
     li      r3, 9
     lhz     r4, 2(r16)
     lbz     r5, 1(r16)
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r6, D_591D14
     btst    r6, 26                          # game stopped
     bne     .L_2C670

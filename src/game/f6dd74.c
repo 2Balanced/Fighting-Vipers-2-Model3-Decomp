@@ -4,7 +4,8 @@ extern unsigned char D_580D7A, D_580D7B, D_580D7C, D_580D7D, D_580D7E;
 extern unsigned char D_580D7F, D_580D80, D_580D82, D_580D83;
 extern char D_120520[];
 
-void F_6DD74(void)
+/* Takes the coin settings out of the saved options. */
+void coin_settings_load(void)
 {
     D_580D82 = 4;
     D_580D7C = D_120520[4];

@@ -1,5 +1,6 @@
 /* FUNC 0x43AC0 0x8 */
-char *F_43AC0(char *p)
+/* Command 25: nothing. */
+char *move_unused_25(char *p)
 {
     return p + 8;
 }

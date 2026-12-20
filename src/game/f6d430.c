@@ -1,7 +1,8 @@
 /* FUNC 0x6D430 0x64 */
 extern signed char D_120557;
 
-signed char F_6D430(signed char x)
+/* COUNTRY: one of four, the next one or the one before. */
+signed char change_country(signed char x)
 {
     signed char v = D_120557;
 

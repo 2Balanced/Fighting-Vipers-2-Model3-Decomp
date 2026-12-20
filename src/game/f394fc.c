@@ -1,105 +1,81 @@
 /* FUNC 0x394FC 0x194 */
 /* DATA 0x2743B4 */
-typedef struct {
-    int w0, w4, w8;
-} Req;
+#include "pad.h"
+#include "window.h"
 
-typedef struct {
-    char pad0[0x2E];
-    unsigned char b2E;             /* 0x2E */
-} Win;
-
-typedef struct Ent Ent;
-
-extern Win *D_79F58[];
+extern Window *D_79F58[];
 extern int D_274384, D_274388, D_27438C, D_274390, D_274394, D_274398;
-extern int F_3A100(void);
-extern void F_39FA0(), F_3A030(), F_3A084();
-extern int F_39EFC(int, int, int *, int *, void (*)());
-extern int F_39690(int, int, Ent *, unsigned int);
+extern int window_get_front(void);
+extern void window_close_front(), window_take_keys(), window_open_main();
+extern int window_double_press(int, int, int *, int *, void (*)());
+extern int window_call_by_keys(int, int, KeyCall *, unsigned int);
 
-typedef struct {
-    int n0;
-    void *p4;
-} Rec_2743B4;
-typedef struct {
-    int n0;
-    void *p4;
-} Rec_2743C4;
-typedef struct {
-    int n0;
-    void *p4;
-} Rec_2743D4;
-typedef struct {
-    int n0;
-    void *p4;
-} Rec_2743F4;
+extern void windows_turn_pile();
+extern void window_pick_line();
+extern void window_line_up();
+extern void window_line_down();
+extern void window_move_up();
+extern void window_move_down();
+extern void window_move_left();
+extern void window_move_right();
+extern void window_value_up_fast();
+extern void window_value_down_fast();
+extern void window_value_up();
+extern void window_value_down();
 
-extern void F_39870();
-extern void F_396F4();
-extern void F_39990();
-extern void F_399E0();
-extern void F_39D84();
-extern void F_39DDC();
-extern void F_39E40();
-extern void F_39E98();
-extern void F_39A84();
-extern void F_39AD4();
-extern void F_39A5C();
-extern void F_39AAC();
-
-Rec_2743B4 D_2743B4[] = {
-    {16, F_39870},
-    {64, F_396F4},
+KeyCall D_2743B4[] = {
+    {16, windows_turn_pile},
+    {64, window_pick_line},
 };
 
-Rec_2743C4 D_2743C4[] = {
-    {512, F_39990},
-    {256, F_399E0},
+KeyCall D_2743C4[] = {
+    {512, window_line_up},
+    {256, window_line_down},
 };
 
-Rec_2743D4 D_2743D4[] = {
-    {640, F_39D84},
-    {384, F_39DDC},
-    {2176, F_39E40},
-    {1152, F_39E98},
+KeyCall D_2743D4[] = {
+    {640, window_move_up},
+    {384, window_move_down},
+    {2176, window_move_left},
+    {1152, window_move_right},
 };
 
-Rec_2743F4 D_2743F4[] = {
-    {1184, F_39A84},
-    {2208, F_39AD4},
-    {1056, F_39A5C},
-    {2080, F_39AAC},
+KeyCall D_2743F4[] = {
+    {1184, window_value_up_fast},
+    {2208, window_value_down_fast},
+    {1056, window_value_up},
+    {2080, window_value_down},
 };
 
-void F_394FC(Req *p)
+/* Does what a player's buttons ask of the windows. */
+void windows_keys(Pad *p)
 {
-    int n = F_3A100();
+    int n = window_get_front();
     int m;
 
     if (n >= 0) {
-        if (p->w8 & 2)
-            D_79F58[n]->b2E = 1;
-        if (F_39EFC(p->w8, 0x20, &D_27438C, &D_274390, F_39FA0) != 0)
+        if (p->pressed & 2)
+            D_79F58[n]->state = 1;
+        if (window_double_press(p->pressed, 0x20, &D_27438C, &D_274390, window_close_front) != 0)
             return;
     } else {
-        if (F_39EFC(p->w8, 0x10, &D_274394, &D_274398, F_3A084) != 0)
+        if (window_double_press(p->pressed, 0x10, &D_274394, &D_274398, window_open_main) != 0)
             return;
-        F_39EFC(p->w8, 0x40, &D_274384, &D_274388, F_3A030);
+        window_double_press(p->pressed, 0x40, &D_274384, &D_274388, window_take_keys);
         return;
     }
-    if (F_39690(n, p->w8, D_2743B4, 2) != 0)
+    if (window_call_by_keys(n, p->pressed, D_2743B4, 2) != 0)
         return;
-    if (p->w0 & 0x20) {
-        m = p->w4;
+    if (p->held & 0x20) {
+        m = p->repeated;
         m |= 0x20;
-        if (p->w0 & 0x80)
+        if (p->held & 0x80)
             m |= 0x80;
-        if (F_39690(n, m, D_2743F4, 4) != 0)
+        if (window_call_by_keys(n, m, D_2743F4, 4) != 0)
             return;
     }
-    if (p->w0 & 0x80)
-        F_39690(n, p->w4 | 0x80, D_2743D4, 4);
+    if (p->held & 0x80)
+        window_call_by_keys(n, p->repeated | 0x80, D_2743D4, 4);
     else
-        F_39690(n, p->w4, D_2743C4, 2);
+        window_call_by_keys(n, p->repeated, D_2743C4, 2);
 }

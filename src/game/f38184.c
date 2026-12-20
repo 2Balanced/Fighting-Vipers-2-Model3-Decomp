@@ -4,7 +4,8 @@ extern unsigned char D_120557;
 extern unsigned char D_30EDCC[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 
-void F_38184(void)
+/* Main mode WARNING_DSP: the warning that the game is for Japan only. */
+void game_disp_warning(void)
 {
     if (D_120557 == 0) {
         draw_text("          W  A  R  N  I  N  G", D_30EDCC, 0xA, 0xA, 0, 0);

@@ -1,4 +1,6 @@
 /* RODATA 0xB2230 */
+#include "letter.h"
+
 /* The letters for entering a name
 
    There are two versions of that screen: D_B2230 has the letters as models that turn, D_B22B0
@@ -6,17 +8,9 @@
    goes back one letter, "@" ends the entry. */
 
 typedef unsigned short Glyph;
-typedef struct {
-    short model;
-    Glyph letter;
-} Turning;
-typedef struct {
-    int large, small;              /* addresses of the pictures */
-    Glyph letter;
-} Letter;
 
 /* The models of the letters that turn, in the order of D_B22B0. */
-const Turning D_B2230[] = {
+const TurningLetter D_B2230[] = {
     {-1, ' '},
     {4632, 'A'},
     {4817, 'B'},

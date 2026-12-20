@@ -1,87 +1,63 @@
 /* FUNC 0x491F0 0xEC */
-typedef struct {
-    unsigned short f0;             /* 0x0 */
-    unsigned short f2;             /* 0x2 */
-    unsigned short f4;             /* 0x4 */
-    char pad6[0x1A];
-    unsigned short f20;            /* 0x20 */
-    char pad22[0x12];
-    unsigned short f34;            /* 0x34 */
-    char pad36[0xAA];
-    unsigned short fE0;            /* 0xE0 */
-} Obj;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    int a0;                        /* 0x0 */
-    char pad4[0x5C - 0x4];
-    unsigned short h5C;            /* 0x5C */
-    char pad5E[0x6C - 0x5E];
-    int w6C;                       /* 0x6C */
-    char pad70[0x8C - 0x70];
-    Obj *p8C;                      /* 0x8C */
-    char pad90[0x19E0 - 0x90];
-    int w19E0;                     /* 0x19E0 */
-    char pad19E4[0x1A2A - 0x19E4];
-    short s1A2A;                   /* 0x1A2A */
-    char pad1A2C[0x1A38 - 0x1A2C];
-    unsigned short h1A38;          /* 0x1A38 */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern void set_motion_turn_phase(unsigned short n);
+extern void set_motion_keep_phase(unsigned short n);
+extern int set_motion(unsigned short x);
 
-extern void F_4913C(unsigned short n);
-extern void F_49098(unsigned short n);
-extern int F_42E38(unsigned short x);
-
-void F_491F0(void)
+/* Action 1 (KAMAE): standing, or the way back to it. */
+void act_stand(void)
 {
-    int a = g->w6C;
-    int b = g->w19E0;
-    Obj *s = g->p8C;
+    int a = g->mot_kind;
+    int b = g->motd_kind;
+    MoveList *s = g->moves;
     unsigned short v;
 
     if (a & 4) {
-        if (g->a0 >= 0)
+        if (g->flag >= 0)
             return;
-        F_42E38(s->fE0);
+        set_motion(s->bike);
         return;
     }
     if (a & 0x10000000) {
-        v = s->f4;
-        if (g->h1A38 & 0x80)
-            F_42E38(v);
+        v = s->rise;
+        if (g->stance_from & 0x80)
+            set_motion(v);
         else
-            F_4913C(v);
+            set_motion_turn_phase(v);
         return;
     }
     if (a & 0x400000)
         return;
-    if (g->a0 & 0x2000) {
-        F_42E38(s->f0);
+    if (g->flag & 0x2000) {
+        set_motion(s->stand);
         return;
     }
-    v = s->f4;
-    if (g->h5C == v)
+    v = s->rise;
+    if (g->mot_num == v)
         return;
-    if (g->h1A38 & 0x80) {
+    if (g->stance_from & 0x80) {
         if (b & 0x800000)
-            v = s->f0;
-        F_49098(v);
+            v = s->stand;
+        set_motion_keep_phase(v);
         return;
     }
     if ((b & 0x840000) == 0x40000) {
-        v = s->f34;
+        v = s->guard_end;
         if (a & 0x40000000)
-            F_4913C(v);
+            set_motion_turn_phase(v);
         else
-            F_42E38(v);
+            set_motion(v);
         return;
     }
     if (a & 0x20000000) {
         if (!(a & 8))
             return;
-        if (g->s1A2A != 0)
+        if (g->next_move != 0)
             return;
     }
-    F_42E38(s->f0);
+    set_motion(s->stand);
 }

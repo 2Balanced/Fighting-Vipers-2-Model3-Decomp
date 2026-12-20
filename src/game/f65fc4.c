@@ -7,7 +7,8 @@ extern void mtx_scale_z(float);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
 
-void F_65FC4(void)
+/* The pillars at the corners of the stage STORE, when the camera sees them. */
+void store_draw_corners(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);

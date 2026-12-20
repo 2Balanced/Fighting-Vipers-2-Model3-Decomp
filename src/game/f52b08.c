@@ -1,85 +1,74 @@
 /* FUNC 0x52B08 0x1EC */
-typedef struct {
-    char pad0[0x74];
-    float *m;                      /* 0x74 */
-    char pad78[0xA4 - 0x78];
-} Node;                            /* 0xA4 */
-
-typedef struct {
-    Node node[64];
-} Skel;
-
-typedef struct {
-    char pad0[0x6338];
-    float m6338[2][28][12];        /* 0x6338 */
-} Player;
+#include "player.h"
+#include "skeleton.h"
 
 register Player *g asm("r14");
 
-void F_52B08(Skel *p, int n)
+/* Tells every bone where its matrix goes: set n of the fighter's 28 matrices. */
+void skeleton_set_matrices(Node *p, int n)
 {
-    p->node[0].m = 0;
-    p->node[1].m = g->m6338[n][0];
-    p->node[2].m = 0;
-    p->node[3].m = 0;
-    p->node[4].m = 0;
-    p->node[5].m = g->m6338[n][1];
-    p->node[6].m = g->m6338[n][2];
-    p->node[7].m = 0;
-    p->node[8].m = 0;
-    p->node[9].m = 0;
-    p->node[10].m = g->m6338[n][3];
-    p->node[11].m = g->m6338[n][8];
-    p->node[12].m = 0;
-    p->node[13].m = 0;
-    p->node[14].m = 0;
-    p->node[15].m = 0;
-    p->node[16].m = 0;
-    p->node[17].m = g->m6338[n][11];
-    p->node[18].m = g->m6338[n][26];
-    p->node[19].m = g->m6338[n][27];
-    p->node[20].m = g->m6338[n][10];
-    p->node[21].m = 0;
-    p->node[22].m = 0;
-    p->node[23].m = 0;
-    p->node[24].m = 0;
-    p->node[25].m = g->m6338[n][9];
-    p->node[26].m = g->m6338[n][4];
-    p->node[27].m = 0;
-    p->node[28].m = 0;
-    p->node[29].m = 0;
-    p->node[30].m = 0;
-    p->node[31].m = 0;
-    p->node[32].m = g->m6338[n][7];
-    p->node[33].m = g->m6338[n][24];
-    p->node[34].m = g->m6338[n][25];
-    p->node[35].m = g->m6338[n][6];
-    p->node[36].m = 0;
-    p->node[37].m = 0;
-    p->node[38].m = 0;
-    p->node[39].m = 0;
-    p->node[40].m = g->m6338[n][5];
-    p->node[41].m = g->m6338[n][12];
-    p->node[42].m = 0;
-    p->node[43].m = 0;
-    p->node[44].m = 0;
-    p->node[45].m = g->m6338[n][19];
-    p->node[46].m = 0;
-    p->node[47].m = 0;
-    p->node[48].m = 0;
-    p->node[49].m = 0;
-    p->node[50].m = g->m6338[n][22];
-    p->node[51].m = g->m6338[n][23];
-    p->node[52].m = g->m6338[n][21];
-    p->node[53].m = g->m6338[n][20];
-    p->node[54].m = g->m6338[n][14];
-    p->node[55].m = 0;
-    p->node[56].m = 0;
-    p->node[57].m = 0;
-    p->node[58].m = 0;
-    p->node[59].m = g->m6338[n][17];
-    p->node[60].m = g->m6338[n][18];
-    p->node[61].m = g->m6338[n][16];
-    p->node[62].m = g->m6338[n][15];
-    p->node[63].m = g->m6338[n][13];
+    p->mtx = 0;
+    p[1].mtx = g->mtx[n][0];
+    p[2].mtx = 0;
+    p[3].mtx = 0;
+    p[4].mtx = 0;
+    p[5].mtx = g->mtx[n][1];
+    p[6].mtx = g->mtx[n][2];
+    p[7].mtx = 0;
+    p[8].mtx = 0;
+    p[9].mtx = 0;
+    p[10].mtx = g->mtx[n][3];
+    p[11].mtx = g->mtx[n][8];
+    p[12].mtx = 0;
+    p[13].mtx = 0;
+    p[14].mtx = 0;
+    p[15].mtx = 0;
+    p[16].mtx = 0;
+    p[17].mtx = g->mtx[n][11];
+    p[18].mtx = g->mtx[n][26];
+    p[19].mtx = g->mtx[n][27];
+    p[20].mtx = g->mtx[n][10];
+    p[21].mtx = 0;
+    p[22].mtx = 0;
+    p[23].mtx = 0;
+    p[24].mtx = 0;
+    p[25].mtx = g->mtx[n][9];
+    p[26].mtx = g->mtx[n][4];
+    p[27].mtx = 0;
+    p[28].mtx = 0;
+    p[29].mtx = 0;
+    p[30].mtx = 0;
+    p[31].mtx = 0;
+    p[32].mtx = g->mtx[n][7];
+    p[33].mtx = g->mtx[n][24];
+    p[34].mtx = g->mtx[n][25];
+    p[35].mtx = g->mtx[n][6];
+    p[36].mtx = 0;
+    p[37].mtx = 0;
+    p[38].mtx = 0;
+    p[39].mtx = 0;
+    p[40].mtx = g->mtx[n][5];
+    p[41].mtx = g->mtx[n][12];
+    p[42].mtx = 0;
+    p[43].mtx = 0;
+    p[44].mtx = 0;
+    p[45].mtx = g->mtx[n][19];
+    p[46].mtx = 0;
+    p[47].mtx = 0;
+    p[48].mtx = 0;
+    p[49].mtx = 0;
+    p[50].mtx = g->mtx[n][22];
+    p[51].mtx = g->mtx[n][23];
+    p[52].mtx = g->mtx[n][21];
+    p[53].mtx = g->mtx[n][20];
+    p[54].mtx = g->mtx[n][14];
+    p[55].mtx = 0;
+    p[56].mtx = 0;
+    p[57].mtx = 0;
+    p[58].mtx = 0;
+    p[59].mtx = g->mtx[n][17];
+    p[60].mtx = g->mtx[n][18];
+    p[61].mtx = g->mtx[n][16];
+    p[62].mtx = g->mtx[n][15];
+    p[63].mtx = g->mtx[n][13];
 }

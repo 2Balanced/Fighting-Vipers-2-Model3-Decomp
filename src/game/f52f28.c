@@ -3,7 +3,7 @@
 extern void mtx_rot_x(int);
 
 /* Rotation by an angle in radians; the library takes 0x10000 to a turn. */
-void F_52F28(float a)
+void mtx_turn_x_rad(float a)
 {
     mtx_rot_x(a * (32768.0 / 3.1415925f));
 }

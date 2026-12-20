@@ -1,7 +1,8 @@
 /* FUNC 0x6D294 0x64 */
 extern signed char D_12054E;
 
-void F_6D294(signed char a)
+/* DIFFICULTY: one of five, the next one or the one before. */
+void change_difficulty(signed char a)
 {
     signed char v = D_12054E;
 

@@ -3,7 +3,8 @@
 extern short D_30EDCC[];
 extern void fill_word_block(void *, int, int);
 
-void F_3B498(void)
+/* Fills the text layer with spaces. */
+void clear_text_layer(void)
 {
     fill_word_block(D_30EDCC, 0x800, 0x200020);
 }

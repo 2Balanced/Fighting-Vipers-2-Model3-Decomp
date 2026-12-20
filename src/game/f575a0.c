@@ -1,17 +1,15 @@
 /* FUNC 0x575A0 0x34 */
-typedef struct {
-    char pad[4];
-    void (*fn)(void);
-} Obj;
+#include "task.h"
 
-register Obj *cur asm("r12");
+register Task *cur asm("r12");
 
 extern int D_75120;
-extern void F_575D4(int);
-extern void F_57CBC(void);
+extern void player_load_cloth(int);
+extern void cloth1_step(void);
 
-void F_575A0(void)
+/* The task "cloth1", first call: the cloth of the second fighter. */
+void cloth1(void)
 {
-    F_575D4(D_75120);
-    cur->fn = F_57CBC;
+    player_load_cloth(D_75120);
+    cur->routine = cloth1_step;
 }

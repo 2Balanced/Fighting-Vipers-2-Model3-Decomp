@@ -1,9 +1,9 @@
 /* RODATA 0xB4100 */
 /* The course against the computer
 
-   F_71300 takes the next match from here: the stage and the opponent. The second way is for a
-   player who has won the last match with more than half of the life ahead of the opponent, or
-   with a super K.O. BM waits at the end, KUHN is hidden before him. */
+   course_choose_match takes the next match from here: the stage and the opponent. The second
+   way is for a player who has won the last match with more than half of the life ahead of the
+   opponent, or with a super K.O. BM waits at the end, and KUHN is hidden just before. */
 
 /* By the number of the match: the stage and the opponent, first the usual way, then the other one.
    The last two pairs are never taken. */

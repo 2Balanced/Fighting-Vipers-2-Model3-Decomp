@@ -1,27 +1,21 @@
 /* FUNC 0x48814 0x5C */
-typedef struct {
-    char pad0[0x4C];
-    unsigned char type;              /* 0x4C */
-    char pad1[0x6C - 0x4D];
-    int state;                       /* 0x6C */
-    int flags;                       /* 0x70 */
-    int mode;                        /* 0x74 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-extern void F_4865C(void);
+register Player *g asm("r14");
+extern void start_action(void);
 
-void F_48814(void)
+/* Start of actions 2 to 6: crouching and walking. */
+void start_walk(void)
 {
-    unsigned char t = g->type;
+    unsigned char t = g->action.b[0];
 
-    if (g->mode & 0x20000000) {
+    if (g->en_flag & 0x20000000) {
         if (t == 0x10)
             return;
     }
     if (t == 0x18)
         return;
-    if (g->state < 0 && (g->flags & 0x2000))
+    if (g->mot_kind < 0 && (g->mot_kind2 & 0x2000))
         return;
-    F_4865C();
+    start_action();
 }

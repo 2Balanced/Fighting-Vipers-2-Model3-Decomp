@@ -3,7 +3,9 @@ extern unsigned int D_591D14;
 extern unsigned char D_580F00;
 extern int D_274378, D_27437C;
 
-void F_39450(void)
+/* Notes whether the debug windows take keys (bit of D_591D14) and whether they show (two switches
+   of the board). */
+void windows_check_switches(void)
 {
     if (D_591D14 & 0x20000000)
         D_274378 = 1;

@@ -5,8 +5,8 @@ extern void copy_tile_colors(unsigned short *, int, int, int);
 extern unsigned char D_279654;
 extern int D_5819F8;
 
-/* Colours of tiles, the first of eight steps: eight colours, eight empty ones and eight more, each
-   15 bits. F_5EB2C goes up the steps and back down. */
+/* Colours of tiles, 15 bits each, the first of eight steps: eight colours that are the same in all
+   steps, nine empty ones and seven that change. glow_rank_colors goes up the steps and back down. */
 unsigned short D_2794A4[] = {
     0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA,
@@ -55,7 +55,8 @@ unsigned short D_2795F4[] = {
     0x20A5, 0x1000,
 };
 
-void F_5EB2C(void)
+/* The letters of the rank glow. */
+void glow_rank_colors(void)
 {
     unsigned short *tbl[14] = {
         D_2794A4, D_2794D4, D_279504, D_279534,

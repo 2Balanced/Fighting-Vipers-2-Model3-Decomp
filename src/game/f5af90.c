@@ -1,7 +1,8 @@
 /* FUNC 0x5AF90 0x30 */
-extern void F_3BA30(int, int, int, int);
+extern void draw_picture(int, int, int, int);
 
-void F_5AF90(void)
+/* Covers the screen with the viper and the words FIGHTING VIPERS 2 while a match is prepared. */
+void draw_round_mask(void)
 {
-    F_3BA30(0x5E, 0, 0, 0);
+    draw_picture(0x5E, 0, 0, 0);
 }

@@ -1,11 +1,12 @@
 /* FUNC 0x3328C 0x50 */
-extern void F_32B00(void *);
-extern int F_33188();
-extern int F_32B68();
+extern void real3d_loading_on(void *);
+extern int load_texture_list();
+extern int real3d_loading_off();
 
-void F_3328C(void *p)
+/* Loads a list of textures of kind 0. Nothing calls it. */
+void load_texture_list_0(void *p)
 {
-    F_32B00(p);
-    F_33188(p, 0);
-    F_32B68();
+    real3d_loading_on(p);
+    load_texture_list(p, 0);
+    real3d_loading_off();
 }

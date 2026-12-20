@@ -1,14 +1,17 @@
 /* FUNC 0x58B2C 0x88 */
-extern void mtx_unpoint_to(float *);
-extern int F_58C3C(float *, float *, float, float, float, float, float);
-extern void mtx_point_to(float *, float, float, float);
+#include "cloth.h"
 
-int F_58B2C(float *a, float *b)
+extern void mtx_unpoint_to(Vec3 *);
+extern int push_out_of_capsule(Shape *, Vec3 *, float, float, float, float, float);
+extern void mtx_point_to(Vec3 *, float, float, float);
+
+/* Moves a point out of a cylinder along x. */
+int push_out_of_cylinder_x(Shape *a, Vec3 *b)
 {
     int n;
 
     mtx_unpoint_to(b);
-    n = F_58C3C(a, b, b[1], b[2], b[0], a[1], a[2]);
-    mtx_point_to(b, b[2], b[0], b[1]);
+    n = push_out_of_capsule(a, b, b->y, b->z, b->x, a->y, a->z);
+    mtx_point_to(b, b->z, b->x, b->y);
     return n;
 }

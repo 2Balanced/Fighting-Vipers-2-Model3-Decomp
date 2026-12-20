@@ -1,9 +1,10 @@
 /* FUNC 0x73FF0 0x88 */
 extern short D_580DF4, D_29290A, D_580DD8, D_29290C;
 extern int *D_274DB4[];
-extern void F_74078(int *);
+extern void object_draw(int *);
 
-void F_73FF0(void)
+/* Moves and draws the moving objects of the stage. */
+void stage_draw_objects(void)
 {
     int i;
     int *p;
@@ -13,6 +14,6 @@ void F_73FF0(void)
     for (i = 0; i < 8; i++) {
         p = D_274DB4[i];
         if (*p != 0)
-            F_74078(p);
+            object_draw(p);
     }
 }

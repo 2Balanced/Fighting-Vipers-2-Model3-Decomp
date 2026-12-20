@@ -1,89 +1,87 @@
 /* FUNC 0x416E4 0x88 */
 /* DATA 0x2747C4 */
-typedef struct Node {
-    short key;
-    unsigned char type;
-    struct Node *next;
-} Node;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x128];
-    Node *next;
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern void event_end();
+extern void event_flip_mirror();
+extern void event_lie_down();
+extern void event_push();
+extern void event_sound();
+extern void event_status();
+extern void event_no_status();
+extern void event_flip_status();
+extern void event_hurt();
+extern void event_voice();
+extern void event_unused_10();
+extern void event_next_on_buttons();
+extern void event_unused_12();
+extern void event_no_status_foe();
+extern void event_turning();
+extern void event_shake();
+extern void event_face();
+extern void event_hand();
+extern void event_down_time();
+extern void event_unused_19();
+extern void event_unused_20();
+extern void event_turn();
+extern void event_unused_22();
+extern void event_run_to_foe();
+extern void event_stop();
+extern void event_status2();
+extern void event_no_status2();
+extern void event_unused_27();
+extern void event_unused_28();
+extern void event_unused_29();
+extern void event_unused_30();
+extern void event_turn_round_body();
+extern void event_down_extra();
+extern void event_unused_33();
+extern void event_unused_34();
+extern void event_effect();
+extern void event_unused_36();
+extern void event_part_effect();
+extern void event_unused_38();
+extern void event_weapon();
+extern void event_wall_hit();
+extern void event_wall_jump();
+extern void event_unused_42();
+extern void event_flag();
+extern void event_no_flag();
+extern void event_part_effects();
+extern void event_throw_camera();
+extern void event_turn_flag();
+extern void event_no_turn_flag();
+extern void event_trail();
+extern void event_wheels();
+extern void event_no_wheels();
+extern void event_recover();
+extern void event_voice_if();
 
-extern void F_4176C();
-extern void F_41778();
-extern void F_41794();
-extern void F_417B8();
-extern void F_418B0();
-extern void F_41964();
-extern void F_41990();
-extern void F_419BC();
-extern void F_419E8();
-extern void F_41A54();
-extern void F_41B60();
-extern void F_41B70();
-extern void F_41D40();
-extern void F_41D50();
-extern void F_41D7C();
-extern void F_41DB0();
-extern void F_41DE0();
-extern void F_41E28();
-extern void F_41ECC();
-extern void F_41F04();
-extern void F_41F14();
-extern void F_41F24();
-extern void F_41F60();
-extern void F_41F70();
-extern void F_42060();
-extern void F_42084();
-extern void F_420B0();
-extern void F_420DC();
-extern void F_420EC();
-extern void F_420FC();
-extern void F_4210C();
-extern void F_4211C();
-extern void F_421FC();
-extern void F_42214();
-extern void F_42224();
-extern void F_42228();
-extern void F_4225C();
-extern void F_4226C();
-extern void F_42290();
-extern void F_422A0();
-extern void F_423D0();
-extern void F_4241C();
-extern void F_42450();
-extern void F_42460();
-extern void F_4248C();
-extern void F_424B8();
-extern void F_424E0();
-extern void F_425B8();
-extern void F_425E4();
-extern void F_42610();
-extern void F_42670();
-extern void F_4269C();
-extern void F_426C8();
-extern void F_426FC();
-
-/* The commands in a motion's list, such as sounds and trails, by their number. F_416E4 carries out
-   those whose frame has come. */
-void (*D_2747C4[])(int, int, Node **) = {
-    F_4176C, F_41778, F_41794, F_417B8, F_418B0, F_41964, F_41990, F_419BC, F_419E8, F_41A54,
-    F_41B60, F_41B70, F_41D40, F_41D50, F_41D7C, F_41DB0, F_41DE0, F_41E28, F_41ECC, F_41F04,
-    F_41F14, F_41F24, F_41F60, F_41F70, F_42060, F_42084, F_420B0, F_420DC, F_420EC, F_420FC,
-    F_4210C, F_4211C, F_421FC, F_42214, F_42224, F_42228, F_4225C, F_4226C, F_42290, F_422A0,
-    F_423D0, F_4241C, F_42450, F_42460, F_4248C, F_424B8, F_424E0, F_425B8, F_425E4, F_42610,
-    F_42670, F_4269C, F_426C8, F_426FC,
+/* The commands in a motion's list, such as sounds and trails, by their number. run_events carries
+   out those whose frame has come. */
+void (*D_2747C4[])(int, int, Event **) = {
+    event_end, event_flip_mirror, event_lie_down, event_push, event_sound, event_status, event_no_status,
+    event_flip_status, event_hurt, event_voice,
+    event_unused_10, event_next_on_buttons, event_unused_12, event_no_status_foe, event_turning, event_shake,
+    event_face, event_hand, event_down_time, event_unused_19,
+    event_unused_20, event_turn, event_unused_22, event_run_to_foe, event_stop, event_status2,
+    event_no_status2, event_unused_27, event_unused_28, event_unused_29,
+    event_unused_30, event_turn_round_body, event_down_extra, event_unused_33, event_unused_34,
+    event_effect, event_unused_36, event_part_effect, event_unused_38, event_weapon,
+    event_wall_hit, event_wall_jump, event_unused_42, event_flag, event_no_flag, event_part_effects,
+    event_throw_camera, event_turn_flag, event_no_turn_flag, event_trail,
+    event_wheels, event_no_wheels, event_recover, event_voice_if,
 };
 
-void F_416E4(short k)
+/* Runs the events of a move whose frame has come. */
+void run_events(short k)
 {
-    Node *p = g->next;
+    Event *p = g->next_event;
 
-    while (p != 0 && k >= p->key)
-        D_2747C4[p->type](k, p->key, &p);
-    g->next = p;
+    while (p != 0 && k >= p->at)
+        D_2747C4[p->kind](k, p->at, &p);
+    g->next_event = p;
 }

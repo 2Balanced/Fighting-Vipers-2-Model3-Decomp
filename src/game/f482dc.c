@@ -1,18 +1,17 @@
 /* FUNC 0x482DC 0xD4 */
-typedef struct {
-    char pad[0xDBC];
-    float *p;
-} G;
+#include "player.h"
 
-register G *g14 asm("r14");
-register G *g15 asm("r15");
+register Player *g14 asm("r14");
+register Player *g15 asm("r15");
 
-void F_482DC(float *v)
+/* Keeps in v how far from the middle of the arena, along x or z, a point of the two bodies has ever
+   come, for the debug windows. */
+void note_max_distance(float *v)
 {
     float *p;
     int i;
 
-    p = g14->p;
+    p = g14->points;
     for (i = 0; i < 28; i++, p += 3) {
         float a, c, na, nc;
 
@@ -25,7 +24,7 @@ void F_482DC(float *v)
         if (na > *v) *v = na;
         if (nc > *v) *v = nc;
     }
-    p = g15->p;
+    p = g15->points;
     for (i = 0; i < 28; i++, p += 3) {
         float a, c, na, nc;
 

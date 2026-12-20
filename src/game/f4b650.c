@@ -1,127 +1,69 @@
 /* FUNC 0x4B650 0x5A8 */
 /* RODATA 0xA1CA0 */
-typedef struct {
-    char pad0[0x70];
-    unsigned char b70;             /* 0x70 */
-    char pad71[0xA6 - 0x71];
-    unsigned short hA6, hA8, hAA, hAC, hAE, hB0, hB2, hB4, hB6, hB8, hBA, hBC, hBE, hC0; /* 0xA6 */
-} Chara;
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0x14 - 4];
-    float f14, f18, f1C, f20, f24; /* 0x14 */
-    char pad28[0x4C - 0x28];
-    union {
-        int w;
-        unsigned char b[4];
-    } u4C;                         /* 0x4C */
-    int w50;                       /* 0x50 */
-    char pad54[0x5E - 0x54];
-    short s5E;                     /* 0x5E */
-    char pad60[0x6C - 0x60];
-    int w6C, w70, w74;             /* 0x6C */
-    char pad78[0x84 - 0x78];
-    int w84;                       /* 0x84 */
-    Chara *p88, *p8C;              /* 0x88 */
-    char pad90[0xA8 - 0x90];
-    float fA8;                     /* 0xA8 */
-    short sAC, sAE;                /* 0xAC */
-    char padB0[0xBA - 0xB0];
-    unsigned char bBA;             /* 0xBA */
-    char padBB[0xF8 - 0xBB];
-    float fF8, fFC, f100;          /* 0xF8 */
-    char pad104[0x1AC - 0x104];
-    short s1AC;                    /* 0x1AC */
-    char pad1AE[0x1B9 - 0x1AE];
-    unsigned char b1B9;            /* 0x1B9 */
-    char pad1BA[0xEFC - 0x1BA];
-    int wEFC;                      /* 0xEFC */
-    char padF00[0xF2A - 0xF00];
-    unsigned char bF2A;            /* 0xF2A */
-    char padF2B[0x1A30 - 0xF2B];
-    short s1A30, s1A32;            /* 0x1A30 */
-    char pad1A34[0x1A52 - 0x1A34];
-    short s1A52;                   /* 0x1A52 */
-    char pad1A54[0x1B04 - 0x1A54];
-    unsigned char b1B04;           /* 0x1B04 */
-    char pad1B05[3];
-    short s1B08;                   /* 0x1B08 */
-    char pad1B0A[0x1B16 - 0x1B0A];
-    unsigned char b1B16;           /* 0x1B16 */
-    char pad1B17[0x6052 - 0x1B17];
-    unsigned char b6052, b6053, b6054; /* 0x6052 */
-    char pad6055[0x605C - 0x6055];
-    int w605C;                     /* 0x605C */
-} Player;
-
-typedef struct {
-    char pad0[0xC];
-    unsigned short sC;             /* 0xC */
-} Obj;
-
-typedef struct {
-    float x, y;
-} Vec2;
+#include "camera.h"
+#include "moves.h"
+#include "player.h"
 
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Obj *D_7515C;
+extern Camera *D_7515C;
 extern Vec2 D_58172C;
 extern void rotate_2d_to_scratch(float, float, int);
 extern void play_char_sound_noted(int);
-extern int F_42E60(unsigned short);
-extern void F_43BD8(int, int), F_43C1C(int, int);
-extern void F_4BBF8(void);
+extern int set_motion_hurt(unsigned short);
+extern void player_take_off(int, int), player_touch_down(int, int);
+extern void take_landing_damage(void);
 
-void F_4B650(void)
+/* Action 29 (UKEMI): catches the fall in the air or on the ground. Upper half of the number: the
+   direction. */
+void act_air_recovery(void)
 {
-    int f = g->u4C.w;
-    Chara *p, *q;
+    int f = g->action.w;
+    MoveList *p, *q;
     int m;
     unsigned short no, k0, n1, n2, t;
     float x, y, z, up, down, add, dx, dz;
 
-    switch (g->bBA) {
+    switch (g->step) {
     case 0:
-        if (g->b1B04 == 0xA && g->s1B08 < g->s1A32) {
-            float a = g->fF8, b = g->fFC, c = g->f100;
+        if (g->last_action.b[0] == 0xA && g->last_mot_coma < g->jump_off) {
+            float a = g->blow_spd.x, b = g->blow_spd.y, c = g->blow_spd.z;
 
-            g->f1C = a;
-            g->f20 = b;
-            g->f24 = c;
+            g->spd.x = a;
+            g->spd.y = b;
+            g->spd.z = c;
         }
-        p = g->p8C;
-        g->w0 |= 0x8000000;
-        if (g->sAC < g->s1A52 || (!(g->w0 & 0x10000000) && g->f14 < 1.4)) {
-            g->bBA = 3;
-            g->u4C.w |= 0x400000;
+        p = g->moves;
+        g->flag |= 0x8000000;
+        if (g->land_time < g->fall_in_air || (!(g->flag & 0x10000000) && g->pos.y < 1.4)) {
+            g->step = 3;
+            g->action.w |= 0x400000;
             break;
         }
-        if (g->w605C == 1)
-            k0 = p->hAA + 0x4000;
+        if (g->recovery_kind == 1)
+            k0 = p->fall_air[2] + 0x4000;
         else
-            k0 = p->hA6 + 0x4000;
-        F_4BBF8();
-        if (g->w0 & 0x4000000)
+            k0 = p->fall_air[0] + 0x4000;
+        take_landing_damage();
+        if (g->flag & 0x4000000)
             break;
-        g->sAE = 0;
-        F_42E60(k0);
-        g->bBA = 1;
+        g->down_counter = 0;
+        set_motion_hurt(k0);
+        g->step = 1;
     case 1:
-        if (g->s5E < g->s1A32)
+        if (g->mot_coma < g->jump_off)
             break;
-        if (g->sAC > g->s1A52) {
-            if (g2->b1B16 != 5) {
+        if (g->land_time > g->fall_in_air) {
+            if (g2->last_strength != 5) {
                 if (f & 0x20000) {
-                    float a = g->f1C * 2, b = g->f24 * 2;
+                    float a = g->spd.x * 2, b = g->spd.z * 2;
 
-                    g->f1C = a;
-                    g->f24 = b;
+                    g->spd.x = a;
+                    g->spd.z = b;
                 } else if (f & 0x10000) {
-                    g->f1C = 0;
-                    g->f24 = 0;
+                    g->spd.x = 0;
+                    g->spd.z = 0;
                 }
             }
             if (f & 0x100000) {
@@ -134,18 +76,18 @@ void F_4B650(void)
                 dz = 0;
                 dx = 0;
             }
-            rotate_2d_to_scratch(dx, dz, D_7515C->sC);
+            rotate_2d_to_scratch(dx, dz, (unsigned short)D_7515C->yang);
             dx = D_58172C.x;
             dz = D_58172C.y;
-            y = g->f20;
-            x = g->f1C - dx;
-            z = g->f24 + dz;
-            g->f1C = x;
-            g->f24 = z;
+            y = g->spd.y;
+            x = g->spd.x - dx;
+            z = g->spd.z + dz;
+            g->spd.x = x;
+            g->spd.z = z;
             if (f & 0x40000) {
                 up = 0.375f;
                 down = 2.5f;
-                if (g->w605C == 1)
+                if (g->recovery_kind == 1)
                     add = -0.02f;
                 else
                     add = 0;
@@ -153,7 +95,7 @@ void F_4B650(void)
                 if (f & 0x80000) {
                     up = 2.5f;
                     down = 0.75f;
-                    if (g->w605C == 1)
+                    if (g->recovery_kind == 1)
                         add = 0.03f;
                     else
                         add = 0.05f;
@@ -162,7 +104,7 @@ void F_4B650(void)
                     up = 1.25f;
                     add = 0.02f;
                 }
-                if (g->f14 < 1.7)
+                if (g->pos.y < 1.7)
                     add += 0.02;
             }
             if (y >= 0)
@@ -172,64 +114,64 @@ void F_4B650(void)
             y += add;
             if (y > 0.1)
                 y = 0.1f;
-            g->f20 = y;
+            g->spd.y = y;
         }
-        F_43BD8(g->w0, g->w6C);
-        g->bBA = 2;
+        player_take_off(g->flag, g->mot_kind);
+        g->step = 2;
         break;
     case 2:
-        if (g->w0 & 0x20000000) {
-            if (g->s5E < g->s1AC)
+        if (g->flag & 0x20000000) {
+            if (g->mot_coma < g->recovery_frame)
                 break;
-            g->bBA = 1;
-            g->u4C.b[0] = 7;
-            g->u4C.b[1] = 0;
-            g->w84 = 0;
-            g->bF2A = 0;
-            g->wEFC = 0xC0000;
-            g->w0 &= ~0x8000000;
-            g->w6C &= 0x7FFFFFFF;
-            g->w6C |= 0x80000;
-            g->b1B9 = g->p88->b70;
+            g->step = 1;
+            g->action.b[0] = 7;
+            g->action.b[1] = 0;
+            g->action_arg = 0;
+            g->sankaku_step = 0;
+            g->sankaku_stat = 0xC0000;
+            g->flag &= ~0x8000000;
+            g->mot_kind &= 0x7FFFFFFF;
+            g->mot_kind |= 0x80000;
+            g->air_time = g->chara_data->jump_time;
         } else {
-            g->b6052 = 1;
-            F_43C1C(g->w0, g->w6C);
+            g->was_down = 1;
+            player_touch_down(g->flag, g->mot_kind);
             play_char_sound_noted(1);
-            g->bBA = 4;
+            g->step = 4;
         }
         break;
     case 3:
         no = 0;
-        if (g->sAC > 0)
+        if (g->land_time > 0)
             break;
-        m = g->u4C.w;
-        q = g->p8C;
-        g->b6054 = 0;
-        g->sAE = 0;
+        m = g->action.w;
+        q = g->moves;
+        g->down_combo_cnt = 0;
+        g->down_counter = 0;
         if (m & 0x10000) {
-            if (g->w74 & 0x80000000)
-                no = q->hBA;
+            if (g->en_flag & 0x80000000)
+                no = q->fall2_f;
             else
-                no = q->hB0;
+                no = q->fall_f;
         } else if (m & 0x20000) {
-            if (g->w74 & 0x80000000)
-                no = q->hBC;
+            if (g->en_flag & 0x80000000)
+                no = q->fall2_b;
             else
-                no = q->hB2;
+                no = q->fall_b;
         } else if (m & 0xC0000) {
-            if (g->w74 & 0x80000000) {
-                n1 = q->hC0;
-                n2 = q->hBE;
+            if (g->en_flag & 0x80000000) {
+                n1 = q->fall2_r;
+                n2 = q->fall2_l;
             } else {
-                n1 = q->hB4;
-                n2 = q->hB6;
+                n1 = q->fall_l;
+                n2 = q->fall_r;
             }
-            if (g->w0 & 0x40000000) {
+            if (g->flag & 0x40000000) {
                 t = n1;
                 n1 = n2;
                 n2 = t;
             }
-            if (g->w0 & 0x200000) {
+            if (g->flag & 0x200000) {
                 t = n1;
                 n1 = n2;
                 n2 = t;
@@ -239,29 +181,29 @@ void F_4B650(void)
             else if (m & 0x40000)
                 no = n2;
         } else {
-            if (g->w74 & 0x80000000)
-                no = q->hB8;
+            if (g->en_flag & 0x80000000)
+                no = q->fall2;
             else
-                no = q->hAE;
+                no = q->fall;
         }
-        F_4BBF8();
-        if (g->w0 & 0x4000000) {
-            g->w50 = 0xB000000;
-            g->w6C |= 0x20000;
-            g->f14 = 0;
+        take_landing_damage();
+        if (g->flag & 0x4000000) {
+            g->command_first.w = 0xB000000;
+            g->mot_kind |= 0x20000;
+            g->pos.y = 0;
         } else {
-            F_42E60(no);
-            g->bBA = 4;
-            g->f14 = g->fA8;
+            set_motion_hurt(no);
+            g->step = 4;
+            g->pos.y = g->ypos_adjust;
         }
         break;
     case 4:
-        if (g->s5E < g->s1A30)
+        if (g->mot_coma < g->motd_follow2)
             break;
-        g->w50 = 0x1000000;
-        g->w0 &= ~0x8000000;
-        g->w6C &= 0x7FFFFFFF;
-        g->w70 &= ~0x1000;
+        g->command_first.w = 0x1000000;
+        g->flag &= ~0x8000000;
+        g->mot_kind &= 0x7FFFFFFF;
+        g->mot_kind2 &= ~0x1000;
         break;
     }
 }

@@ -153,8 +153,8 @@ func    irq_tile_01
 
 # Interrupt 0x02 of the tile generator, once a frame: sets the decrementer (D_580E58), writes the
 # outputs, reads the buttons and the status of the Real3D board, sees to coins, coin counters and
-# book-keeping (F_6FF80), and sends the tile maps (irq_time_end). Then it runs the hook D_580E3C,
-# if there is one, and counts the frame in D_580E5C and D_5819F8.
+# book-keeping (count_frame), and sends the tile maps (irq_time_end). Then it runs the hook
+# D_580E3C, if there is one, and counts the frame in D_580E5C and D_5819F8.
 func    irq_frame
     getw    r3, D_580E58
     mtspr   DEC, r3
@@ -166,7 +166,7 @@ func    irq_frame
     bl      read_video_status
     bl      coin_frame
     bl      coin_counter_pulse
-    bl      F_6FF80
+    bl      count_frame
     bl      irq_time_end
     getw    r2, D_580E3C
     cmpwi   r2, 0
@@ -300,7 +300,7 @@ func    measure_frame
     mftb    r17
     subf    r18, r16, r17
     li      r3, 2
-    ccall   F_33518
+    ccall   real3d_flush
     bl      read_video_status
     getb    r16, D_58134E
 .L_4108:

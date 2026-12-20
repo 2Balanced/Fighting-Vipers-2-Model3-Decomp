@@ -7,7 +7,8 @@ extern int D_580DF0, D_580DF8, D_580DE8, D_580E20;
 extern int D_7511C, D_75120, D_274DB4;
 extern char D_293754[];
 
-void F_72DA0(void)
+/* Sets the film of the attract mode back to its start. */
+void demo_init(void)
 {
     D_580DFC = 0;
     D_580DCC = 0;

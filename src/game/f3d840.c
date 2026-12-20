@@ -1,7 +1,8 @@
 /* FUNC 0x3D840 0x4C */
 extern void load_tileset_at(int, int);
 
-void F_3D840(void)
+/* Loads the tile sets for entering a name, tiles and colours. Nothing calls it. */
+void load_tiles_name(void)
 {
     load_tileset_at(0x48, 0xa);
     load_tileset_at(0x4d, 0x15);

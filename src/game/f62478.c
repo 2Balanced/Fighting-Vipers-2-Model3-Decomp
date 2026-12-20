@@ -1,58 +1,39 @@
 /* FUNC 0x62478 0xB4 */
-typedef struct {
-    char pad[0x54];
-    int w54;                              /* 0x54 */
-    char pad1[0x60 - 0x58];
-    int w60;                              /* 0x60 */
-    char pad2[0x91 - 0x64];
-    unsigned char b91;                    /* 0x91 */
-    char pad3[0x96 - 0x92];
-    unsigned char b96;                    /* 0x96 */
-    signed char b97;                      /* 0x97 */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xB8];
-    unsigned char bB8;                    /* 0xB8 */
-    char pad1[0x2318 - 0xB9];
-    unsigned char b2318;                  /* 0x2318 */
-} Globals;
-
-register Obj *cur asm("r12");
-register Globals *g asm("r14");
+register Cpu *cur asm("r12");
+register Player *g asm("r14");
 
 extern unsigned int D_591D14;
-extern void F_6252C(void), F_626BC(void), F_62B40(void), F_62C28(void);
-extern void F_62ED4(void), F_6457C(void);
-extern unsigned char F_64780(unsigned char);
-extern void F_64504(unsigned short, void *);
-typedef struct {
-    unsigned short **tab;          /* 0x0 */
-    int n;                         /* 0x4 */
-} Set;
+extern void cpu_set_level(void), cpu_look(void), cpu_count_down(void), cpu_set_rates(void);
+extern void cpu_run_mode(void), cpu_run_sequence(void);
+extern unsigned char cpu_mirror_buttons(unsigned char);
+extern void cpu_start_sequence(unsigned short, void *);
 
-extern Set D_846F8[];
+extern CpuList D_846F8[];
 
-void F_62478(void)
+/* One frame of a computer player: look, choose, press buttons; or the sequence under test. */
+void cpu_step(void)
 {
     unsigned short *e;
 
     if (D_591D14 & 0x4000000)
         return;
-    if (cur->b96 != 0) {
-        F_626BC();
-        if ((cur->w60 & 1) && cur->b97 && !(cur->w54 & 1)) {
-            unsigned short **t = D_846F8[g->bB8].tab;
-            e = t[cur->b97];
-            F_64504(*e, e);
+    if (cur->waza_chk_flag != 0) {
+        cpu_look();
+        if ((cur->csw_flag & 1) && cur->waza_chk_no && !(cur->cpu_flag & 1)) {
+            unsigned short **t = D_846F8[g->chara].list;
+            e = t[cur->waza_chk_no];
+            cpu_start_sequence(*e, e);
         }
-        F_6457C();
-        g->b2318 = F_64780(cur->b91);
+        cpu_run_sequence();
+        g->buttons = cpu_mirror_buttons(cur->csw_level);
     } else {
-        F_6252C();
-        F_626BC();
-        F_62B40();
-        F_62C28();
-        F_62ED4();
+        cpu_set_level();
+        cpu_look();
+        cpu_count_down();
+        cpu_set_rates();
+        cpu_run_mode();
     }
 }

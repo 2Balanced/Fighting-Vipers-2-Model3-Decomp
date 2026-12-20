@@ -1,18 +1,15 @@
 /* FUNC 0x54BBC 0x60 */
 /* RODATA 0xA25B8 */
-typedef struct {
-    int flags;                      /* 0x0 */
-    char pad[0x238C - 0x4];
-    float x;                        /* 0x238C */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
 extern unsigned char D_58FDAF, D_58FDB0;
-extern void F_54C1C(G *, float);
+extern void blend_pose(Player *, float);
 
-void F_54BBC(void)
+/* Mixes this frame's pose with the stance that follows. */
+void fade_to_step(void)
 {
-    if (!(D_58FDAF | D_58FDB0) && (g->flags & 0x20))
-        F_54C1C(g, 1.0 - g->x);
+    if (!(D_58FDAF | D_58FDB0) && (g->flag & 0x20))
+        blend_pose(g, 1.0 - g->fade_to);
 }

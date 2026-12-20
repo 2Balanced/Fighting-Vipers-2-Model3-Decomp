@@ -1,97 +1,71 @@
 /* FUNC 0x4D958 0x2A0 */
 /* RODATA 0xA1DC0 */
-typedef struct {
-    char pad0[6];
-    unsigned short h6, h8;         /* 0x6 */
-    char padA[0x36 - 0xA];
-    unsigned short h36, h38, h3A, h3C, h3E, h40; /* 0x36 */
-    char pad42[0x5A - 0x42];
-    unsigned short h5A, h5C, h5E, h60; /* 0x5A */
-    char pad62[0xE2 - 0x62];
-    unsigned short hE2, hE4, hE6, hE8, hEA; /* 0xE2 */
-} Moves;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    unsigned int w0;               /* 0x0 */
-    char pad4[0x4C - 4];
-    unsigned int w4C;              /* 0x4C */
-    char pad50[0x58 - 0x50];
-    float f58;                     /* 0x58 */
-    char pad5C[2];
-    short s5E;                     /* 0x5E */
-    char pad60[0x6C - 0x60];
-    unsigned int w6C, w70, w74;    /* 0x6C */
-    char pad78[0x8C - 0x78];
-    Moves *p8C;                    /* 0x8C */
-    char pad90[0xBA - 0x90];
-    unsigned char bBA;             /* 0xBA */
-    char padBB[0x1A28 - 0xBB];
-    short s1A28;                   /* 0x1A28 */
-    char pad1A2A[0x1A30 - 0x1A2A];
-    short s1A30;                   /* 0x1A30 */
-} G;
+register Player *g asm("r14");
 
-register G *g asm("r14");
+extern void set_motion(unsigned short);
+extern unsigned char motion_is_between(short, short);
+extern void step_goes_on(unsigned char, unsigned char);
 
-extern void F_42E38(unsigned short);
-extern unsigned char F_4DDB4(short, short);
-extern void F_4DBF8(unsigned char, unsigned char);
-
-void F_4D958(void)
+/* Action 50 (MOVE): steps and runs, standing and crouching; the lower half of the number's second
+   byte says which. */
+void act_step(void)
 {
-    unsigned int w = g->w4C;
-    Moves *p = g->p8C;
-    unsigned char kind = ((unsigned char *)&g->w4C)[1] & 0xF;
+    unsigned int w = g->action.u;
+    MoveList *p = g->moves;
+    unsigned char kind = ((unsigned char *)&g->action.u)[1] & 0xF;
     unsigned char b21 = (w >> 21) & 1;
     int hit = (w >> 20) & 1;
     int b20 = hit;
     unsigned char b22 = (w >> 22) & 1;
-    int back = (g->w6C >> 2) & 1;
+    int back = (g->mot_kind >> 2) & 1;
     unsigned short n;
 
-    switch (g->bBA) {
+    switch (g->step) {
     case 0:
         n = 0;
         switch (kind) {
         case 1:
             if (back) {
                 if (b21)
-                    n = p->hE6;
+                    n = p->bike_dash_f;
                 else
-                    n = p->hE2;
+                    n = p->bike_hop_f;
                 if (b20) {
-                    if (g->w74 & 0x20000000) {
-                        n = p->hEA;
+                    if (g->en_flag & 0x20000000) {
+                        n = p->bike_run;
                     } else {
-                        g->w4C = 0x32810000;
-                        F_42E38(p->hE2);
-                        g->bBA = 1;
+                        g->action.u = 0x32810000;
+                        set_motion(p->bike_hop_f);
+                        g->step = 1;
                         return;
                     }
                 }
             } else {
                 if (b21)
-                    n = p->h38;
-                else if (g->w0 & 0x800000)
-                    n = p->h6;
+                    n = p->step_f;
+                else if (g->flag & 0x800000)
+                    n = p->rise_walk_f;
                 else
-                    n = p->h36;
+                    n = p->walk_step_f;
                 if (b22) {
-                    if (F_4DDB4(g->s1A30, g->s1A28) != 0) {
+                    if (motion_is_between(g->motd_follow2, g->motd_leng) != 0) {
                         w &= ~0x400000;
-                        g->w4C = w;
+                        g->action.u = w;
                     } else {
-                        if (g->s5E < g->s1A28)
+                        if (g->mot_coma < g->motd_leng)
                             return;
-                        g->w4C = 0;
+                        g->action.u = 0;
                     }
                 }
                 if (b20) {
-                    if (g->w74 & 0x20000000) {
-                        n = p->h5A;
+                    if (g->en_flag & 0x20000000) {
+                        n = p->run_start;
                     } else {
-                        g->w4C = 0x32810000;
-                        n = p->h36;
+                        g->action.u = 0x32810000;
+                        n = p->walk_step_f;
                     }
                 }
             }
@@ -99,52 +73,52 @@ void F_4D958(void)
         case 3:
             if (back) {
                 if (b21)
-                    n = p->hE8;
-                else if (g->w0 & 0x800000)
-                    n = p->h8;
+                    n = p->bike_dash_b;
+                else if (g->flag & 0x800000)
+                    n = p->rise_walk_b;
                 else
-                    n = p->hE4;
+                    n = p->bike_hop_b;
             } else {
                 if (b21)
-                    n = p->h3C;
+                    n = p->step_b;
                 else
-                    n = p->h3A;
+                    n = p->walk_step_b;
                 if (b22) {
-                    if (F_4DDB4(g->s1A30, g->s1A28) != 0) {
+                    if (motion_is_between(g->motd_follow2, g->motd_leng) != 0) {
                         w &= ~0x400000;
-                        g->w4C = w;
+                        g->action.u = w;
                     }
-                    if (g->s5E < g->s1A28)
+                    if (g->mot_coma < g->motd_leng)
                         return;
-                    g->w4C = 0;
+                    g->action.u = 0;
                 }
                 if (b20)
-                    n = p->h60;
+                    n = p->run_back_start;
             }
             break;
         case 5:
-            n = p->h3E;
+            n = p->crouch_step_f;
             break;
         case 6:
-            n = p->h40;
+            n = p->crouch_step_b;
             break;
         }
         if (n != 0) {
-            F_42E38(n);
-            g->bBA = 1;
+            set_motion(n);
+            g->step = 1;
         }
         if (b21 && b20) {
-            g->s5E = 10;
-            g->f58 = 10.0f;
+            g->mot_coma = 10;
+            g->mot_comaf = 10.0f;
         }
         break;
     case 1:
         switch (kind) {
         case 1:
-            F_4DBF8(1, b20);
+            step_goes_on(1, b20);
             break;
         case 3:
-            F_4DBF8(0, b20);
+            step_goes_on(0, b20);
             break;
         }
         break;

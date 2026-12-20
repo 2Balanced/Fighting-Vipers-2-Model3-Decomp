@@ -1,60 +1,19 @@
 /* FUNC 0x41444 0x2A0 */
 /* RODATA 0xA1530 */
-typedef struct {
-    float x, z;
-} Vec2;
+#include "player.h"
 
-typedef struct {
-    unsigned int w0;               /* 0x0 */
-    char pad4[0xC - 4];
-    unsigned short hC;             /* 0xC */
-    char padE[2];
-    float f10, f14, f18;           /* 0x10 */
-    char pad1C[0x58 - 0x1C];
-    float f58;                     /* 0x58 */
-    char pad5C[2];
-    short s5E;                     /* 0x5E */
-    char pad60[0x6C - 0x60];
-    unsigned int w6C;              /* 0x6C */
-    unsigned int w70;              /* 0x70 */
-    char pad74[0x94 - 0x74];
-    float f94, f98, f9C;           /* 0x94 */
-    char padA0[0xBB - 0xA0];
-    unsigned char bBB;             /* 0xBB */
-    char padBC[0x128 - 0xBC];
-    int w128, w12C;                /* 0x128 */
-    char pad130[0xEF8 - 0x130];
-    unsigned short hEF8;           /* 0xEF8 */
-    char padEFA[0x19E0 - 0xEFA];
-    int w19E0;                     /* 0x19E0 */
-    char pad19E4[0x1A28 - 0x19E4];
-    short s1A28;                   /* 0x1A28 */
-    unsigned short h1A2A;          /* 0x1A2A */
-    short s1A2C, s1A2E, s1A30;     /* 0x1A2C */
-    char pad1A32[0x1A42 - 0x1A32];
-    short s1A42;                   /* 0x1A42 */
-    char pad1A44[0x2338 - 0x1A44];
-    int w2338;                     /* 0x2338 */
-    char pad233C[0x2352 - 0x233C];
-    short s2352;                   /* 0x2352 */
-    char pad2354[0x2378 - 0x2354];
-    void *p2378;                   /* 0x2378 */
-    char pad237C[0x5E04 - 0x237C];
-    int w5E04;                     /* 0x5E04 */
-    char pad5E08[0x61E8 - 0x5E08];
-    float f61E8, f61EC, f61F0;     /* 0x61E8 */
-} G;
-
-register G *g asm("r14");
+register Player *g asm("r14");
 
 extern unsigned int D_58FD4C, D_58FD50;
 
-extern void F_42E38(unsigned short);
-extern void F_53D58(void *, float);
-extern void F_416E4(short);
+extern void set_motion(unsigned short);
+extern void motion_get_origin(void *, float);
+extern void run_events(short);
 extern void rotate_2d_to(float, float, unsigned short, Vec2 *);
 
-void F_41444(void)
+/* One frame of the running motion: goes on with the next move at its end, finds where the body is,
+   goes through the phases of the move and runs its events. */
+void player_run_motion(void)
 {
     Vec2 v;
     unsigned int f, h;
@@ -63,56 +22,56 @@ void F_41444(void)
     unsigned char st;
     float x, z;
 
-    if (g->s5E > g->s1A28) {
-        unsigned short n = g->h1A2A;
+    if (g->mot_coma > g->motd_leng) {
+        unsigned short n = g->next_move;
 
         if (n == 0) {
-            g->w6C &= 0x7FFFFFFF;
-            g->w6C &= ~0x80000;
+            g->mot_kind &= 0x7FFFFFFF;
+            g->mot_kind &= ~0x80000;
             return;
         }
         if (n == 0x7FFF) {
-            g->s5E = 1;
-            g->w128 = g->w12C;
-            g->f58 = 1.0f;
+            g->mot_coma = 1;
+            g->next_event = g->events;
+            g->mot_comaf = 1.0f;
         } else {
-            g->w2338 = 0;
-            F_42E38(n);
+            g->script = 0;
+            set_motion(n);
         }
     }
-    F_53D58(g->p2378, g->f58 * (1.0 / 30.0));
-    st = g->bBB;
-    f = g->w6C;
-    t = g->s5E;
+    motion_get_origin(g->nodes, g->mot_comaf * (1.0 / 30.0));
+    st = g->phase;
+    f = g->mot_kind;
+    t = g->mot_coma;
     switch (st) {
     case 1:
-        if (t < g->s1A2C)
+        if (t < g->motd_main)
             break;
         f &= ~0x40000000;
-        g->bBB = ++st;
+        g->phase = ++st;
     case 2:
-        if (t < g->s1A2E)
+        if (t < g->motd_follow1)
             break;
         if (f & 0x2000)
             f &= ~0x800000;
         else
             f &= ~0x808000;
         f |= 0x20000000;
-        g->bBB = ++st;
-        g->w5E04 = 0;
-        g->s2352 = 0;
+        g->phase = ++st;
+        g->chance_on = 0;
+        g->hit_script_on = 0;
     case 3:
-        if ((f & 0x8080000) && g->s1A42 > 0) {
-            if (t >= g->s1A42)
+        if ((f & 0x8080000) && g->free_frame > 0) {
+            if (t >= g->free_frame)
                 f &= 0x7FFFFFFF;
         }
         {
-            int e = g->s1A30;
+            int e = g->motd_follow2;
 
             if (e != -1 && t >= e) {
-                g->bBB = ++st;
+                g->phase = ++st;
                 f &= ~0x80080000;
-                g->w70 &= ~0x4000;
+                g->mot_kind2 &= ~0x4000;
             }
         }
         break;
@@ -120,30 +79,30 @@ void F_41444(void)
     case 4:
         break;
     }
-    g->w6C = f;
-    F_416E4(t);
-    h = g->w6C;
-    m = g->w19E0;
+    g->mot_kind = f;
+    run_events(t);
+    h = g->mot_kind;
+    m = g->motd_kind;
     if (h & 0x800) {
         h &= ~0x800;
         if ((D_58FD4C & 0xC0000) == 0 && (D_58FD50 & 0x18000) == 0) {
-            g->hC ^= 0x8000;
-            g->hEF8 = g->hC;
+            g->yang ^= 0x8000;
+            g->no_revise = g->yang;
         }
     }
     if (m & 0x1000000)
         h |= 0x4000000;
     if (h & 0x1000000) {
-        rotate_2d_to(g->f61E8, g->f61F0, g->hC, &v);
-        x = g->f94 - v.x;
-        z = g->f9C - v.z;
+        rotate_2d_to(g->mot_origin.x, g->mot_origin.z, g->yang, &v);
+        x = g->gpos.x - v.x;
+        z = g->gpos.z - v.y;
         h &= ~0x1000000;
-        g->f10 = x;
-        g->f18 = z;
+        g->pos.x = x;
+        g->pos.z = z;
     }
-    if (g->w0 & 0x80000) {
+    if (g->flag & 0x80000) {
         h |= 0x80000000;
-        g->w0 &= ~0x80000;
+        g->flag &= ~0x80000;
     }
-    g->w6C = h;
+    g->mot_kind = h;
 }

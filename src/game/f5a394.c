@@ -1,7 +1,8 @@
 /* FUNC 0x5A394 0x30 */
-extern int F_3BA30(int, int, int, int);
+extern int draw_picture(int, int, int, int);
 
-int F_5A394(void)
+/* Draws GAME OVER. */
+int draw_game_over(void)
 {
-    return F_3BA30(0x2e, 0xc, 0x19, 0);
+    return draw_picture(0x2e, 0xc, 0x19, 0);
 }

@@ -38,16 +38,17 @@ ORIG_SHA1 = "53bfd49c8af322ed13fa61b870f5a1c3b4ca1e47"
 CC1_TAG = os.environ.get("FV2_CC1_TAG", "gcc-960510-sega")    # a build under /root/fv2gcc/build/
 # FV2's build keeps f12, f13 and f20-f31 out of allocation (cc1 numbers fN = 32 + N).
 FIXED_FPRS = [12, 13] + list(range(20, 32))
-# f14-f19 do not survive calls either (found in wave 2, F_52E7C): the original keeps float
-# values that live across a call in stack slots, or saves their register around the call
-# (caller-saves, part of -O2: F_483B0, F_464C4), never in f14-f19. F_45714 even saves f19
-# itself around a call.
+# f14-f19 do not survive calls either (found in wave 2, mtx_turn_y_sc): the original keeps
+# float values that live across a call in stack slots, or saves their register around the call
+# (caller-saves, part of -O2: coli_sidestep, coli_set_direction), never in f14-f19.
+# coli_test_bodies even saves f19 itself around a call.
 CALL_USED_FPRS = list(range(14, 20))
 # r12 is the game's global register variable for the current object (`register int
 # *cur asm("r12")`). It is kept out of allocation by that declaration, not by a flag: the
-# original files that include the header with it never use r12, while F_73970, which does
-# not, matches only with r12 free. The sources here declare only the registers they use, so
-# the flag stands in for the header; a file that needs r12 gives its own FLAGS line.
+# original files that include the header with it never use r12, while f73970.c
+# (demo_draw_fighter_things), which does not, matches only with r12 free. The sources here
+# declare only the registers they use, so the flag stands in for the header; a file that
+# needs r12 gives its own FLAGS line.
 FIXED_GPRS = [12]
 # No small-data sections: the original keeps objects of up to 8 bytes in line with the large
 # ones in .data and .rodata (0x292504 and 0xB2F20, f6e0e8.c); without -G0 this cc1 moves them

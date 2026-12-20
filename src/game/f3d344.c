@@ -1,7 +1,8 @@
 /* FUNC 0x3D344 0x4C */
 extern void load_tileset_at(int, int);
 
-void F_3D344(void)
+/* Loads the tile sets that SUPER K.O. has replaced, tiles and colours. Nothing calls it. */
+void load_tiles_after_super_ko(void)
 {
     load_tileset_at(0x43, 0x2E);
     load_tileset_at(0x59, 0x2F);

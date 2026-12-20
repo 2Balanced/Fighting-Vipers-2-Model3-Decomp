@@ -4,7 +4,8 @@
 extern int D_3003CC[];
 extern int D_580C78;
 
-void F_32DEC(unsigned int *p, unsigned int n)
+/* Notes the table of the models' addresses (D_3003CC). */
+void database_read_models(unsigned int *p, unsigned int n)
 {
     unsigned int i;
 

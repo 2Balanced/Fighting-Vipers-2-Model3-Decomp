@@ -1,8 +1,9 @@
 /* FUNC 0x63114 0x2C */
-extern void F_62F50(int, int);
+extern void cpu_set_mode(int, int);
 
-void F_63114(int x)
+/* Chooses mode 1 (furimuki) when the opponent is behind. */
+void cpu_try_turn(int x)
 {
     if (x & 0x40)
-        F_62F50(x, 1);
+        cpu_set_mode(x, 1);
 }

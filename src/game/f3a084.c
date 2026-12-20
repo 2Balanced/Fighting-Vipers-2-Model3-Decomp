@@ -1,7 +1,8 @@
 /* FUNC 0x3A084 0x28 */
-extern int F_3979C(int, int);
+extern int window_open(int, int);
 
-int F_3A084(void)
+/* Opens the main menu. */
+int window_open_main(void)
 {
-    return F_3979C(-1, 0);
+    return window_open(-1, 0);
 }

@@ -1,15 +1,16 @@
 /* FUNC 0x382EC 0x40 */
 extern int D_274634;
 extern unsigned int D_58FD5C;
-extern void F_3B5E4(void);
-extern void F_3CEB4(void);
-extern void F_3D648(void);
+extern void clear_layers_0_2(void);
+extern void load_adv_tiles(void);
+extern void tilemap_set_tile_0_empty(void);
 
-void F_382EC(void)
+/* Main mode ADV_INT. */
+void game_disp_adv_int(void)
 {
     D_274634 = 1;
-    F_3B5E4();
+    clear_layers_0_2();
     D_58FD5C = 0x2000;
-    F_3CEB4();
-    F_3D648();
+    load_adv_tiles();
+    tilemap_set_tile_0_empty();
 }

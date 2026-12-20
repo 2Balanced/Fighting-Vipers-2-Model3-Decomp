@@ -4,7 +4,8 @@ extern signed char D_279670[2];
 extern int D_279688[2];
 extern unsigned int D_279694[2];
 
-int F_60584(void)
+/* Both chose the same fighter: one of them gets the other costume. Returns whose changed. */
+int entry_split_costumes(void)
 {
     signed char old[2] = { D_279670[0], D_279670[1] };
     int r = 0;

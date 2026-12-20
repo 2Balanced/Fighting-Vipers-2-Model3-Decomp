@@ -1,13 +1,16 @@
 /* FUNC 0x556A8 0x34 */
-register void *g asm("r14");
+#include "player.h"
 
-extern void *D_7511C, *D_75120;
-extern void F_556DC(void);
+register Player *g asm("r14");
 
-void F_556A8(void)
+extern Player *D_7511C, *D_75120;
+extern void player_clear_give_way(void);
+
+/* Sets head, chest, hands and feet of both fighters back. */
+void players_clear_give_way(void)
 {
     g = D_7511C;
-    F_556DC();
+    player_clear_give_way();
     g = D_75120;
-    F_556DC();
+    player_clear_give_way();
 }

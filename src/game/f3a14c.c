@@ -1,21 +1,19 @@
 /* FUNC 0x3A14C 0x68 */
-typedef struct {
-    char pad[0x2F];
-    unsigned char level;   /* 0x2F */
-} Obj;
+#include "window.h"
 
 extern int D_11F020;
-extern Obj *D_79F58[];
+extern Window *D_79F58[];
 
-int F_3A14C(void)
+/* The number of the uppermost window, or -1. */
+int window_get_top(void)
 {
     int i;
     int best = 0;
     int idx = 0;
 
     for (i = 0; i < D_11F020; i++)
-        if (best < D_79F58[i]->level) {
-            best = D_79F58[i]->level;
+        if (best < D_79F58[i]->order) {
+            best = D_79F58[i]->order;
             idx = i;
         }
     return best ? idx : -1;

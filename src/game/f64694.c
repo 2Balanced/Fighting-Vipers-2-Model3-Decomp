@@ -1,21 +1,13 @@
 /* FUNC 0x64694 0xC8 */
-typedef struct {
-    char pad0[0x60];
-    int w60;                       /* 0x60 */
-    short *p64;                    /* 0x64 */
-    short h68;                     /* 0x68 */
-    char pad6A[0x6E - 0x6A];
-    short h6E;                     /* 0x6E */
-    char pad70[0x92 - 0x70];
-    unsigned char b92;             /* 0x92 */
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
 extern unsigned char *D_83188[];
 extern unsigned char *D_83C38[];
 
-void F_64694(signed char i, unsigned char *out)
+/* Reads a step of the sequence; at its end goes on to the next of the list. */
+void cpu_read_step(signed char i, unsigned char *out)
 {
     unsigned char a, b;
     short v;
@@ -23,31 +15,31 @@ void F_64694(signed char i, unsigned char *out)
     short *p;
 
     if (i > 15) {
-        cur->w60 |= 8;
+        cur->csw_flag |= 8;
         return;
     }
-    n = cur->h68;
+    n = cur->waza_no;
     a = D_83188[n][i];
     b = D_83C38[n][i];
     if (a == 0xFF || b == 0) {
-        if (!(cur->w60 & 0x10)) {
-            cur->w60 |= 8;
+        if (!(cur->csw_flag & 0x10)) {
+            cur->csw_flag |= 8;
             return;
         }
-        cur->h6E++;
-        cur->b92 = 0;
-        cur->w60 |= 0x20;
-        if (cur->h6E > 3) {
-            cur->w60 |= 8;
+        cur->csw_ptr++;
+        cur->csw_point = 0;
+        cur->csw_flag |= 0x20;
+        if (cur->csw_ptr > 3) {
+            cur->csw_flag |= 8;
             return;
         }
-        p = cur->p64;
-        v = p[cur->h6E];
+        p = cur->csw_tbl;
+        v = p[cur->csw_ptr];
         if (v == 0) {
-            cur->w60 |= 8;
+            cur->csw_flag |= 8;
             return;
         }
-        cur->h68 = v;
+        cur->waza_no = v;
         a = 0;
         b = 1;
     }

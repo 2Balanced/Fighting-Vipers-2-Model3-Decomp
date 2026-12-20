@@ -1,5 +1,6 @@
 /* FUNC 0x4F334 0x88 */
-int F_4F334(int a, int b, int c, short d, short e)
+/* Whether the opponent stands sideways to the fighter, for the throws from the side. */
+int throw_side(int a, int b, int c, short d, short e)
 {
     short v;
 

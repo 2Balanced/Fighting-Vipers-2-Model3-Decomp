@@ -4,9 +4,9 @@
 
    The debug windows COLI_SUB and COLI_MOVE show most of these values. Their names there: OVER
    CTR and OVER RATIO, HANG HEIGHT and HANG WIDTH (where a flying fighter hangs on top of a
-   wall), MAX 0 to 2, REMAIN CTR. The texts say what F_464C4 found when it worked out the
-   direction in which the two push each other: too close together (NOCALC LIM), one of them on
-   the ground (NOCALC GRD), a throw (NAGE) or a jump (JUMP). */
+   wall), MAX 0 to 2, REMAIN CTR. The texts say what coli_set_direction found when it worked
+   out the direction in which the two push each other: too close together (NOCALC LIM), one of
+   them on the ground (NOCALC GRD), a throw (NAGE) or a jump (JUMP). */
 
 int D_274948 = 15;
 

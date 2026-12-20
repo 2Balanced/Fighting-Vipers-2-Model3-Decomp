@@ -1,8 +1,8 @@
 /* FUNC 0x420FC 0x10 */
-/* The only load-add-store increment in the game built in r11 with addi; the
-   58 others (F_420EC, F_4210C next door) use r0 and addic. A register variable
-   on r11 reproduces it. */
-void F_420FC(void *a, void *b, char **c)
+/* Event 29: nothing, only goes on to the next one. The only load-add-store increment in the game
+   built in r11 with addi; the 58 others (event_unused_28, event_unused_30 next door) use r0 and
+   addic. A register variable on r11 reproduces it. */
+void event_unused_29(void *a, void *b, char **c)
 {
     register char *p asm("r11");
 

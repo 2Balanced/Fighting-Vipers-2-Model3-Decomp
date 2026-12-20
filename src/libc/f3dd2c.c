@@ -1,6 +1,6 @@
 /* FUNC 0x3DD2C 0x30 */
-/* strlen */
-int F_3DD2C(const char *s)
+/* The length of a text: strlen under a name of its own. */
+int str_length(const char *s)
 {
     int n = 0;
 

@@ -1,24 +1,17 @@
 /* FUNC 0x589C4 0xE0 */
-/* Pushes the point v out to the surface of the sphere s when it is inside;
-   returns 1 if it moved it. */
-typedef struct {
-    float x, y, z;                 /* 0x0 */
-    float r;                       /* 0xC */
-} Sphere;
+#include "cloth.h"
+#include "vec.h"
 
-typedef struct {
-    float x, y, z;
-} Vec;
-
-extern void mtx_unpoint_to(Vec *);
-extern void mtx_point_to(Vec *, float, float, float);
+extern void mtx_unpoint_to(Vec3 *);
+extern void mtx_point_to(Vec3 *, float, float, float);
 extern float rsqrt_fast(float);
 
-int F_589C4(Sphere *s, Vec *v)
+/* Moves a point out of a ball. Returns whether it was inside. */
+int push_out_of_ball(Shape *s, Vec3 *v)
 {
     float x, y, z, dx, dy, dz, d2, r, k;
     int hit;
-    Vec unused;                    /* only its place in the frame is left */
+    Vec3 unused;                    /* only its place in the frame is left */
 
     mtx_unpoint_to(v);
     x = v->x;

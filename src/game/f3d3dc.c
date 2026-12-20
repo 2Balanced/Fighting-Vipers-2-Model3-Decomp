@@ -3,7 +3,8 @@ extern void load_tileset_colors(int, int);
 extern void load_tile_colors(void *, int);
 extern char D_274414[];
 
-void F_3D3DC(void)
+/* Loads the colours of the tiles that SUPER K.O. has replaced. */
+void load_after_super_ko_colors(void)
 {
     load_tileset_colors(0x43, 0x2E);
     load_tileset_colors(0x59, 0x2F);

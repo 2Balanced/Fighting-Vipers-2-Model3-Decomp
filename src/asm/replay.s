@@ -603,19 +603,19 @@ func    replay_show_frame
     stw     r8, 0x44(r12)
     getw    r14, D_7511C
     getw    r15, D_75120
-    bl      F_56F1C
-    bl      F_6882C
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_clear_trails
+    bl      armor_reset_pieces
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_56F1C
-    bl      F_6882C
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_clear_trails
+    bl      armor_reset_pieces
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     lwz     r15, 8(r1)
     lwz     r14, 4(r1)
     return
@@ -647,15 +647,15 @@ func    short_replay_play
     getw    r14, D_7511C
     getw    r15, D_75120
     push    r8, r9, r10
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     pop     r8, r9, r10
     addi    r8, r8, 1
     li      r2, 319
@@ -750,10 +750,10 @@ func    short_replay_play
     getb    r3, D_581452
     cmpwi   r3, 3
     beq     .L_1F3A0
-    obj_start D_75124, F_44D08
+    obj_start D_75124, coli_step
     obj_start D_75118, control
-    obj_start D_75110, F_62390
-    obj_start D_75114, F_62404
+    obj_start D_75110, cpu0_step
+    obj_start D_75114, cpu1_step
     lwz     r15, 8(r1)
     lwz     r14, 4(r1)
     return
@@ -849,26 +849,26 @@ func    replay
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_56F1C
-    bl      F_6882C
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_clear_trails
+    bl      armor_reset_pieces
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_56F1C
-    bl      F_6882C
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_clear_trails
+    bl      armor_reset_pieces
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
     getw    r12, D_75124
-    bl      F_4543C
-    bl      F_45678
-    bl      F_46A2C
+    bl      coli_next_tables
+    bl      coli_bodies_replay
+    bl      coli_walls_replay
     getw    r12, D_75128
     addr    r3, replay_play_frame
     stw     r3, 4(r12)
@@ -967,9 +967,9 @@ func    replay_play_frame
     stw     r3, 0x44(r12)
     getw    r14, D_7511C
     getw    r15, D_75120
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     lwz     r3, 0(r12)
     btst    r3, 1
     beq     .L_1F728
@@ -978,16 +978,16 @@ func    replay_play_frame
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_41444
-    bl      F_683B0
-    bl      F_48118
+    bl      player_run_motion
+    bl      armor_pieces_step
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
     getw    r12, D_75124
-    bl      F_4543C
-    bl      F_45678
-    bl      F_46A2C
+    bl      coli_next_tables
+    bl      coli_bodies_replay
+    bl      coli_walls_replay
     getw    r12, D_75128
     lwz     r3, 0(r12)
     btst    r3, 1
@@ -1024,8 +1024,8 @@ func    replay_play_frame
 # Takes one fighter's state from the 180 bytes at r10 of the recording: flags without event,
 # motion and frame, place, speed, direction, action, energy and so on; a second place goes to r9,
 # and the two sounds of the frame are played. A motion that is new or at its first frame is
-# started, and so it is in the first three frames; then it is shown (F_53484). Without a motion
-# nothing more happens.
+# started, and so it is in the first three frames; then it is shown (player_make_pose). Without a
+# motion nothing more happens.
 func    replay_load_player_state
     enter
     stw     r14, 4(r1)
@@ -1141,11 +1141,11 @@ func    replay_load_player_state
     bne     .L_1F9EC
 .L_1F9DC:
     lhz     r3, 0x5C(r14)
-    bl      F_431F4
-    bl      F_53424
+    bl      start_move
+    bl      player_start_motion
     b       .L_1F9EC
 .L_1F9EC:
-    bl      F_53484
+    bl      player_make_pose
 .L_1F9F0:
     pop     r8, r9, r10
     lwz     r15, 8(r1)
@@ -1306,21 +1306,21 @@ func    replay_advance_frame
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_53424
-    bl      F_41444
-    bl      F_48118
+    bl      player_start_motion
+    bl      player_run_motion
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
-    bl      F_53424
-    bl      F_41444
-    bl      F_48118
+    bl      player_start_motion
+    bl      player_run_motion
+    bl      player_make_points
     mr      r0, r15
     mr      r15, r14
     mr      r14, r0
     getw    r12, D_75124
-    bl      F_4543C
-    bl      F_45678
+    bl      coli_next_tables
+    bl      coli_bodies_replay
     pop     r14, r15, r12
     pop     r10, r9
     return

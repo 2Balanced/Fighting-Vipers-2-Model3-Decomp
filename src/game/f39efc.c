@@ -1,5 +1,6 @@
 /* FUNC 0x39EFC 0xA4 */
-int F_39EFC(unsigned int a, unsigned int b, int *state, unsigned int *count, void (*fn)(void))
+/* Calls fn when a button is pressed twice within 30 frames. */
+int window_double_press(unsigned int a, unsigned int b, int *state, unsigned int *count, void (*fn)(void))
 {
     if (*state == 0) {
         if (a & b) {

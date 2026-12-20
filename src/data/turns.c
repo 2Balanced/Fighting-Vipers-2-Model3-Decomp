@@ -1,22 +1,16 @@
 /* RODATA 0xA1408 */
+#include "moves.h"
+
 /* How a fighter turns
 
-   F_42B78 turns a fighter to the opponent, or to another direction, in one of ten ways. Angles
-   count 65,536 to a full turn. */
+   player_turn_by_rule turns a fighter to the opponent, or to another direction, in one of ten
+   ways. Angles count 65,536 to a full turn. */
 
-typedef struct {
-    short h0, h2, h4;
-} Turn;
 typedef unsigned short Motion;     /* number of a motion, include/motions.inc */
-typedef struct {
-    float speed;
-    short frame;
-    Motion motion;
-} WallJump;
 
 /* The ten ways: the most it turns in a frame, the largest difference, and what happens beyond
    that: 0 the fighter turns the back, 1 it does not turn, 2 there is no limit. */
-const Turn D_A1408[] = {
+const TurnRule D_A1408[] = {
     {910, 24570},
     {364, 10920, 1},
     {728, 10920, 1},

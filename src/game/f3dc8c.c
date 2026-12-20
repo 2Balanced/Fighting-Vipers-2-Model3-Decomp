@@ -2,7 +2,8 @@
 extern void load_tileset_colors(int, int);
 extern unsigned char D_120557;
 
-void F_3DC8C(void)
+/* Loads the colours of the rankings and of the pages that explain. */
+void load_adv_page_colors(void)
 {
     load_tileset_colors(0x1E, 0xE);
     load_tileset_colors(0x1F, 0x12);

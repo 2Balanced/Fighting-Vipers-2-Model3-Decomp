@@ -1,6 +1,8 @@
 /* FUNC 0x411CC 0x84 */
 /* RODATA 0xA13EC */
-extern unsigned char *D_B4368[];
+#include "move.h"
+
+extern MoveHead *D_B4368[];
 extern unsigned short D_FF980002;
 
 /* How many bytes each command in the data of a motion takes (D_274750 has their routines). The
@@ -10,7 +12,8 @@ const unsigned char D_A13EC[] = {
     0,
 };
 
-unsigned char *F_411CC(unsigned short a, unsigned char b)
+/* Looks in the data of move a for command b. Returns its place, or 0. */
+unsigned char *find_move_command(unsigned short a, unsigned char b)
 {
     unsigned int i = (a - 1) & 0x1FFF;
     unsigned char *p;
@@ -18,8 +21,8 @@ unsigned char *F_411CC(unsigned short a, unsigned char b)
 
     if (i >= D_FF980002)
         return 0;
-    p = D_B4368[i];
-    p += 0xc;
+    p = (unsigned char *)D_B4368[i];
+    p += sizeof(MoveHead);
     for (;;) {
         c = *p;
         if (c == b)

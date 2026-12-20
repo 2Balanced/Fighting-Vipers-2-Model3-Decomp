@@ -247,7 +247,7 @@ func    camera_draw_view
 .L_192D0:
     bl      fade_to_white
     bl      fade_from_white
-    bl      F_5CA28
+    bl      picture_fade_step
     bl      camera_draw_wipe
     getw    r3, D_58FD4C
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
@@ -261,7 +261,7 @@ func    camera_draw_view
     getb    r3, D_58FD98
     cmpwi   r3, 5                           # SEL_DSP
     bne     .L_1931C
-    bl      F_5FE38
+    bl      draw_select
 .L_1931C:
     getb    r3, D_58FDA3
     cmpwi   r3, 4
@@ -298,7 +298,7 @@ func    camera_draw_view
     bl      camera_draw_player_1
     setb    D_581895, 0
     bl      camera_draw_stage
-    bl      F_57228
+    bl      draw_trails
     lhz     r3, 0x416(r12)
     flag_on D_5810C0, 28
     flag_off D_5810C0, 30
@@ -341,7 +341,7 @@ func    camera_draw_view
     bl      camera_draw_player_2
     setb    D_581895, 1
     bl      camera_draw_stage
-    bl      F_57228
+    bl      draw_trails
     b       .L_198E4
 .L_195A4:
     lfs     f1, FLT_0(0)
@@ -357,7 +357,7 @@ func    camera_draw_view
     bl      camera_draw_effects
     bl      camera_draw_player_1
     bl      camera_draw_player_2
-    bl      F_57228
+    bl      draw_trails
     lhz     r3, 0x416(r12)
     flag_on D_5810C0, 28
     flag_off D_5810C0, 30
@@ -426,7 +426,7 @@ func    camera_draw_view
     bl      camera_draw_player_2
 .L_19848:
     bl      camera_draw_stage
-    bl      F_57228
+    bl      draw_trails
     b       .L_198E4
 .L_19854:
     lfs     f1, FLT_0(0)
@@ -443,7 +443,7 @@ func    camera_draw_view
     bl      camera_draw_player_1
     bl      camera_draw_player_2
     bl      camera_draw_stage
-    bl      F_57228
+    bl      draw_trails
 .L_198E4:
     return
 
@@ -471,7 +471,8 @@ func    camera_draw_effects
     return
 
 # Draws player 1: with priority 1, or 2 from READY to JUDGE and in the winner's pose, unless the
-# fighter is out of the ring or at a wall.
+# fighter is out of the ring or at a wall. The word at 0xEFB is a slip of the original: wall_stop is a
+# byte, so the bit tested here is one of sankaku_stat, the field behind it.
 func    camera_draw_player_1
     enter
     getw    r14, D_7511C
@@ -570,12 +571,12 @@ func    camera_draw_stage
     cmpwi   r3, 2                           # adv_demo_main
     bne     .L_19CCC
 .L_19C50:
-    bl      F_61F44
+    bl      adv_dim_light
 .L_19C54:
     getw    r3, D_591D14
     btst    r3, 26                          # game stopped
     bne     .L_19C68
-    bl      F_71B2C
+    bl      light_flash_step
 .L_19C68:
     getb    r3, D_58FDA7
     cmpwi   r3, 0
@@ -1371,10 +1372,10 @@ table   D_1AD2C
     .4byte  cam_demo
     .4byte  cam_nage_init
     .4byte  cam_nage
-    .4byte  F_6B0EC
-    .4byte  F_6B144
-    .4byte  F_6AFE4
-    .4byte  F_6B058
+    .4byte  cam_result_init
+    .4byte  cam_result
+    .4byte  cam_name_init
+    .4byte  cam_name
     .4byte  cam_proto1_init
     .4byte  cam_proto1
     .4byte  cam_proto2_init
@@ -1667,42 +1668,42 @@ func    cam_test
     fmr     f1, f12
     li      r4, 2
     li      r5, 7
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
     addr    r3, D_888C4                     # "ypos  %8f"
     fmr     f1, f13
     li      r4, 2
     li      r5, 8
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
     addr    r3, D_888CE                     # "zpos  %8f"
     fmr     f1, f14
     li      r4, 2
     li      r5, 9
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
     addr    r3, D_888D8                     # "ixpos %8f"
     fmr     f1, f15
     li      r4, 2
     li      r5, 10
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
     addr    r3, D_888E2                     # "iypos %8f"
     fmr     f1, f16
     li      r4, 2
     li      r5, 11
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
     addr    r3, D_888EC                     # "izpos %8f"
     fmr     f1, f17
     li      r4, 2
     li      r5, 12
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     print   D_888F6, 2, 3                   # "camera test mode"
     print   D_88907, 2, 4                   # "speed change(1p:G double click)"
@@ -1711,7 +1712,7 @@ func    cam_test
     addr    r3, D_88927                     # "SPD: %8f"
     li      r4, 2
     li      r5, 5
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     print   D_88930, 35, 3                  # "xpos        (1p: L  , R  )"
     print   D_8894B, 35, 4                  # "ypos        (1p: U  , D  )"
@@ -1810,7 +1811,7 @@ func    load_stage_light
     mr      r3, r5
     mr      r4, r6
     li      r5, 0
-    bl      F_5024C
+    bl      set_light_angles
     lis     r3, 0x700
     getw    r4, D_5810C0
     or      r4, r4, r3
@@ -3500,10 +3501,10 @@ func    camera_track_sample
     addi    r3, r3, 4
     cmpwi   r5, 0
     beq     .L_1D2D0
-    bl      F_6BA9C
+    bl      camera_track_smooth
     b       .L_1D2D4
 .L_1D2D0:
-    bl      F_6BCDC
+    bl      camera_track_linear
 .L_1D2D4:
     getw    r3, D_7515C
     lfs     f12, 0x3CC(r3)
@@ -3549,10 +3550,10 @@ func    cam_adv_replay
     addi    r3, r3, 4
     cmpwi   r5, 0
     beq     .L_1D3A0
-    bl      F_6BA9C
+    bl      camera_track_smooth
     b       .L_1D3A4
 .L_1D3A0:
-    bl      F_6BCDC
+    bl      camera_track_linear
 .L_1D3A4:
     lhz     r3, 0x3EC(r12)
     addi    r3, r3, 1

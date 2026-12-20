@@ -1,23 +1,18 @@
 /* FUNC 0x41D7C 0x34 */
-typedef struct {
-    char pad[3];
-    unsigned char flag;   /* 0x03 */
-} Item;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x5DF8];
-    unsigned int field;   /* 0x5DF8 */
-} G;
-register G *g asm("r14");
+register Player *g asm("r14");
 
-void F_41D7C(int a, int b, Item **pp)
+/* Event 14: whether the fighter keeps turning towards the opponent. */
+void event_turning(int a, int b, Event **pp)
 {
-    Item *it = *pp;
+    Event *it = *pp;
 
-    if (it->flag == 0)
-        g->field |= 1;
+    if (it->n == 0)
+        g->turn_flag |= 1;
     else
-        g->field &= ~1;
+        g->turn_flag &= ~1;
     it = it + 1;
     *pp = it;
 }

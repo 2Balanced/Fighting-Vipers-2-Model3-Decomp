@@ -2,7 +2,8 @@
 extern int *D_75108, *D_7510C;
 extern unsigned char D_58145A;
 
-void F_603D4(void)
+/* Notes who plays: 1 the first player, 2 the second, 3 both. */
+void note_who_plays(void)
 {
     int v = *D_75108;
 

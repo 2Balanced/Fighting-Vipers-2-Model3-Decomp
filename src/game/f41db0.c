@@ -1,14 +1,17 @@
 /* FUNC 0x41DB0 0x30 */
-typedef struct { short tag; float val; } Rec;
-extern float *D_7515C;
+#include "camera.h"
+#include "move.h"
 
-void F_41DB0(short a, short b, Rec **pp)
+extern Camera *D_7515C;
+
+/* Event 15: shakes the camera up and down. */
+void event_shake(short a, short b, ShakeEvent **pp)
 {
-    Rec *p = *pp;
+    ShakeEvent *p = *pp;
 
     if (a == b) {
-        float v = p->val;
-        D_7515C[0x29] = v;
+        float v = p->value;
+        D_7515C->shake_y = v;
     }
     p++;
     *pp = p;

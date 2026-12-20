@@ -4,7 +4,8 @@ extern void load_tile_colors(char *, int);
 extern unsigned char D_120557;
 extern char D_274414[];
 
-void F_3CD98(void)
+/* Loads the tile sets of the attract mode, tiles and colours. */
+void load_tiles_adv(void)
 {
     int v;
 

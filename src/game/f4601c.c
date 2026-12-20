@@ -1,51 +1,46 @@
 /* FUNC 0x4601C 0xC8 */
-typedef struct {
-    char pad0[0x1A2C];
-    unsigned short s1A2C;          /* 0x1A2C */
-    char pad1A2E[0x1A70 - 0x1A2E];
-    unsigned char b1A70;           /* 0x1A70 */
-    char pad1A71[0x1A75 - 0x1A71];
-    unsigned char b1A75;           /* 0x1A75 */
-} Player;
+#include "player.h"
 
 register Player *p1 asm("r14");
 register Player *p2 asm("r15");
 
-extern void F_460E4(void);
-extern void F_46124(void);
+extern void hit_player_1(void);
+extern void hit_player_0(void);
 
-void F_4601C(int a, int b)
+/* Of two attacks that hit in the same frame the one with more damage counts; if they are equal, one
+   from a jump (attack point 3), then the faster one; else both. */
+void coli_settle_hits(int a, int b)
 {
     if (a && b) {
-        unsigned char x = p1->b1A70;
-        unsigned char y = p2->b1A70;
+        unsigned char x = p1->motd_damage;
+        unsigned char y = p2->motd_damage;
         if (x > y)
-            F_460E4();
+            hit_player_1();
         else if (x < y)
-            F_46124();
+            hit_player_0();
         else {
-            unsigned char u = p1->b1A75;
-            unsigned char v = p2->b1A75;
+            unsigned char u = p1->attk_point;
+            unsigned char v = p2->attk_point;
             if (u == 3 && v != 3)
-                F_460E4();
+                hit_player_1();
             else if (u != 3 && v == 3)
-                F_46124();
+                hit_player_0();
             else {
-                unsigned short s = p1->s1A2C;
-                unsigned short t = p2->s1A2C;
+                unsigned short s = p1->motd_main;
+                unsigned short t = p2->motd_main;
                 if (s < t)
-                    F_460E4();
+                    hit_player_1();
                 else if (s > t)
-                    F_46124();
+                    hit_player_0();
                 else {
-                    F_460E4();
-                    F_46124();
+                    hit_player_1();
+                    hit_player_0();
                 }
             }
         }
     } else if (a) {
-        F_460E4();
+        hit_player_1();
     } else if (b) {
-        F_46124();
+        hit_player_0();
     }
 }

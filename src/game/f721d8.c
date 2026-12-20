@@ -4,7 +4,8 @@ extern int D_5813F0, D_580EA0, D_580EA4;
 extern unsigned char credit_take(int, int, int);
 extern void sound_queue();
 
-void F_721D8(unsigned char n)
+/* Takes a credit for a new game; with punch, kick and guard held it is the survival mode. */
+void credit_begin(unsigned char n)
 {
     unsigned char old;
 

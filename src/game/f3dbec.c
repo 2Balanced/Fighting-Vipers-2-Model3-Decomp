@@ -2,7 +2,8 @@
 extern void load_tileset_tiles(int, int);
 extern unsigned char D_120557;
 
-void F_3DBEC(void)
+/* Loads the tiles of the rankings and of the pages that explain. */
+void load_adv_page_tiles(void)
 {
     load_tileset_tiles(0x1E, 0xE);
     load_tileset_tiles(0x1F, 0x12);

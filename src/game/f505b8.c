@@ -1,11 +1,12 @@
 /* FUNC 0x505B8 0x28 */
-extern void F_70EA8(void);
-extern void F_505E0(void);
-extern void F_5061C(void);
+extern void foe_info_reset(void);
+extern void mot_test_init_0(void);
+extern void mot_test_init_1(void);
 
-void F_505B8(void)
+/* Opens the window MOT_TEST: places both fighters and gives them the last motion of the list. */
+void mot_test_open(void)
 {
-    F_70EA8();
-    F_505E0();
-    F_5061C();
+    foe_info_reset();
+    mot_test_init_0();
+    mot_test_init_1();
 }

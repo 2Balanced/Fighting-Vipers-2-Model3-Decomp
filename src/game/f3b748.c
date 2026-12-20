@@ -13,7 +13,8 @@ unsigned char D_274685 = 0;
 unsigned char D_274686 = 0;
 unsigned char D_274687 = 0;
 
-void F_3B748(void)
+/* Packs the scroll and the switches of the four layers into the words for their registers. */
+void tilemap_pack_scroll(void)
 {
     D_274660 = (D_274670 << 16) | (D_274672 & 0x1FF) | (D_274680 << 31) | (D_274684 << 15);
     D_274664 = (D_274674 << 16) | (D_274676 & 0x1FF) | (D_274681 << 31) | (D_274685 << 15);

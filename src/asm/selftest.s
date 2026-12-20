@@ -45,7 +45,7 @@ func    test_rom
     lbz     r3, 0(r16)
     lbz     r4, 1(r16)
     lwz     r5, 4(r16)
-    bl      F_6DC74
+    bl      test_print
     lbz     r18, 2(r16)
     cmpwi   r18, 255
     beq     .L_1614
@@ -80,7 +80,7 @@ func    test_rom
     mr      r19, r3
     li      r5, 28
     lbz     r6, 1(r16)
-    bl      F_6DCEC
+    bl      test_print_sum
     mr      r3, r19
     pop     r16, r17, r18, r19
     return
@@ -206,7 +206,7 @@ func    test_ram
     lbz     r3, 0(r16)
     lbz     r4, 1(r16)
     lwz     r5, 4(r16)
-    bl      F_6DC74
+    bl      test_print
     lwz     r3, 8(r16)
     lwz     r4, 0xC(r16)
     lwz     r5, 0x10(r16)
@@ -242,7 +242,7 @@ func    test_ram
 .L_1924:
     li      r3, 50
     lbz     r4, 1(r16)
-    bl      F_6DC74
+    bl      test_print
     pop     r16
     return
 
@@ -300,37 +300,38 @@ func    input_test_old
     pop     r16, r17, r18, r19
     return
 
-# Checks the video ROMs (F_37798): their sums against the right ones at 0xFFFFFFC0, with the names
-# D_110434. Where the test once asked what to do it takes the answers from the start of D_1104BC.
+# Checks the video ROMs (test_rom_checksums): their sums against the right ones at 0xFFFFFFC0,
+# with the names D_110434. Where the test once asked what to do it takes the answers from the
+# start of D_1104BC.
 func    test_vroms
     enter
     li      r3, 0
     putw    r3, D_580E98
     li32    r3, -64
     addr    r4, D_110434
-    ccall   F_37798
+    ccall   test_rom_checksums
     return
 
 # Tests the memories of the graphics board one after another: the culling memory, polygons, depth
-# buffers, video memory, textures (F_34ECC). What was a menu takes its answers from D_1104BC now,
-# from the third on.
+# buffers, video memory, textures (memory_test_menu). What was a menu takes its answers from
+# D_1104BC now, from the third on.
 func    test_memories
     enter
     li      r3, 2
     putw    r3, D_580E98
-    ccall   F_34ECC
+    ccall   memory_test_menu
     return
 
-# The boundary scan test: works the test port of the graphics chips (F_33E68) and writes the
-# headings (F_74608), then a line for each difference found (F_746C8; D_580C34 has their number,
-# the list begins at D_798000), and after the last one clears row 44.
+# The boundary scan test: works the test port of the graphics chips (jtag_self_test) and writes
+# the headings (draw_scan_errors_head), then a line for each difference found (draw_scan_error;
+# D_580C34 has their number, the list begins at D_798000), and after the last one clears row 44.
 func    show_board_test
     enter
     li      r3, 0
     putw    r3, D_580E98
     bl      wait_vblank
-    ccall   F_33E68
-    bl      F_74608
+    ccall   jtag_self_test
+    bl      draw_scan_errors_head
     getw    r16, D_580C34
     cmpwi   r16, 0
     beq     .L_1B54
@@ -339,7 +340,7 @@ func    show_board_test
     lwzu    r3, 4(r17)
     lwzu    r4, 4(r17)
     lwzu    r5, 4(r17)
-    bl      F_746C8
+    bl      draw_scan_error
     addic.  r16, r16, -1
     bne-    .L_1B10
     print   D_874E0, 19, 44                 # "                             "
@@ -427,21 +428,21 @@ func    show_error
     mr      r18, r5
     cmpwi   r16, 0
     beq     .L_1CFC
-    bl      F_3B498
+    bl      clear_text_layer
     cmpwi   r16, 1
     bne     .L_1CF4
     b       .L_1CF4
 .L_1CF4:
     bl      wait_button
-    bl      F_3B498
+    bl      clear_text_layer
 .L_1CFC:
     pop     r16, r17, r18
     return
 
-# Clears the text layer (F_3B498). Nothing calls it.
+# Clears the text layer (clear_text_layer). Nothing calls it.
 func    selftest_clear_text
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     return
 
 # Puts r5 and a 0 at D_580E94, which nothing reads.

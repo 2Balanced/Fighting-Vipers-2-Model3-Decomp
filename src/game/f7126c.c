@@ -1,8 +1,9 @@
 /* FUNC 0x7126C 0x40 */
 extern unsigned char D_58FD9F;
-extern int F_7111C(void);
+extern int random_stage(void);
 
-void F_7126C(void)
+/* Picks the stage of a match at random. */
+void choose_random_stage(void)
 {
-    D_58FD9F = F_7111C();
+    D_58FD9F = random_stage();
 }

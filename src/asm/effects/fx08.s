@@ -545,7 +545,7 @@ func    fx08_stop_slow_piece
 
 # Returns in f2 how high the ground is below the piece at r31. In AC_CARRIER beyond z = -15.7 or
 # 26, and in STORE beyond x = -19, it is -90, so that the piece falls out of sight, and gets a 1
-# at 0xC of its entry r17. Elsewhere F_44860 knows the height.
+# at 0xC of its entry r17. Elsewhere ground_height knows the height.
 func    fx08_ground_height
     enter
     bl      mtx_push
@@ -590,7 +590,7 @@ func    fx08_ground_height
     lfs     f2, 0x38(r31)
     lfs     f3, 0x3C(r31)
     fmr     f2, f3
-    bl      F_44860
+    bl      ground_height
     fmr     f2, f1
 .L_28360:
     bl      mtx_pop

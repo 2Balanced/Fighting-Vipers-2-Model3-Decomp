@@ -1,12 +1,10 @@
 /* FUNC 0x6E788 0x68 */
 extern signed char D_580D7C;
 
-/* Adds a to *p and wraps it into 1..lim, lim being 27, or 15 while
-   D_580D7C is set: at 0 or below it becomes lim, above lim it becomes 1.
-   The limit is an if statement: the compiler turns it into masks, and its
-   jump on !D_580D7C is what makes the != 0 mask go through abs (extsb,
-   srawi, xor, subf); a ?: gives the == 0 mask (addic, subfe) instead. */
-void F_6E788(signed char a, signed char *p)
+/* COIN/CREDIT SETTING: 1 to 27, with individual chutes to 15. The limit is an if statement: the
+   compiler turns it into masks, and its jump on !D_580D7C is what makes the != 0 mask go through
+   abs (extsb, srawi, xor, subf); a ?: gives the == 0 mask (addic, subfe) instead. */
+void change_coin_setting(signed char a, signed char *p)
 {
     int lim;
 

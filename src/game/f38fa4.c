@@ -13,18 +13,19 @@ extern void F_3B440(void);
 extern void read_inputs(void);
 extern void update_debug_switches(void);
 extern void check_test_button(void);
-extern void F_71D3C(void);
+extern void start_buttons_step(void);
 extern void save_regs(void);
 extern void main_state_step(void);
 extern void restore_regs(void);
 extern void pmg_begin_frame(void);
-extern void F_39128(void);
+extern void tasks_run(void);
 extern void load_colors(void);
-extern void F_392C0(void);
-extern void F_55D5C(void);
+extern void windows_step(void);
+extern void texture_loader_run(void);
 extern void pmg_end_frame(void);
 
-void F_38FA4(void)
+/* One frame: the inputs, the main state, the tasks, the debug windows and the display list. */
+void game_frame(void)
 {
     unsigned int t;
 
@@ -42,7 +43,7 @@ void F_38FA4(void)
     }
     update_debug_switches();
     check_test_button();
-    F_71D3C();
+    start_buttons_step();
     if ((D_58FD4C & 0xC00) && D_58FD99 < 0x20) {
         save_regs();
         main_state_step();
@@ -52,10 +53,10 @@ void F_38FA4(void)
         save_regs();
         main_state_step();
         restore_regs();
-        F_39128();
+        tasks_run();
         load_colors();
-        F_392C0();
-        F_55D5C();
+        windows_step();
+        texture_loader_run();
         pmg_end_frame();
     }
 }

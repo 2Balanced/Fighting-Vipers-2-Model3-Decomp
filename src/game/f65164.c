@@ -7,10 +7,12 @@ extern const int D_B1C20[], D_B1C5C[], D_B1C84[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_scale_x(float), mtx_scale_z(float), mtx_turn_y(short);
 extern void mtx_translate(float, float, float);
-extern void F_6560C(unsigned char i);
+extern void wall_chains_swing(unsigned char i);
 extern void pmg_draw_model(int);
 
-void F_65164(void)
+/* The chains on the walls of the stage ROOM_00, three in a row and each in three pieces, as long as
+   the wall stands and is in view. They swing after a fighter has hit the wall. */
+void room_00_draw_chains(void)
 {
     float pts[9][3] = {
         { -4.0f, 2.7f, -6.0f }, { -4.0f, 1.7f, -6.0f }, { -4.0f, 0.7f, -6.0f },
@@ -30,7 +32,7 @@ void F_65164(void)
                     mtx_scale_z(D_580D58);
                     mtx_turn_y(ang[i]);
                     mtx_translate(pts[j][0], pts[j][1], pts[j][2]);
-                    F_6560C(i);
+                    wall_chains_swing(i);
                     pmg_draw_model(0x643);
                 }
             }
@@ -48,7 +50,7 @@ void F_65164(void)
                         mtx_turn_y(0x8000);
                     }
                     mtx_translate(pts[j][0], pts[j][1], pts[j][2]);
-                    F_6560C(i);
+                    wall_chains_swing(i);
                     pmg_draw_model(0x643);
                 }
             }

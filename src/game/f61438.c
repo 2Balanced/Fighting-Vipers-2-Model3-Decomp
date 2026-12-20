@@ -1,12 +1,6 @@
 /* FUNC 0x61438 0x290 */
 /* RODATA 0xB17E8 */
-typedef struct {
-    unsigned int time;             /* 0x0 */
-    unsigned char b4;              /* 0x4 */
-    unsigned char chr;             /* 0x5 */
-    char pad6[2];
-    char name[4];                  /* 0x8 */
-} Rank;                            /* 0xC */
+#include "book.h"
 
 extern Rank D_11F668[];
 extern char D_27969C[], D_2796A0[], D_2796A4[], D_2796A8[];
@@ -14,11 +8,12 @@ extern char *D_2796B0[];
 extern short D_2796F0[];
 extern unsigned int D_580A24;
 extern char D_580A40[];
-extern void F_3BB44();
-extern void F_3C470();
-extern int F_3DD5C(char *, const char *, ...);
+extern void draw_picture_clipped();
+extern void draw_big_text_clipped();
+extern int sprintf(char *, const char *, ...);
 
-void F_61438(unsigned char page)
+/* RANKING: five of the ten best times. */
+void draw_time_ranking(unsigned char page)
 {
     int n = page ? 5 : 0;
     Rank *r = &D_11F668[n];
@@ -44,8 +39,8 @@ void F_61438(unsigned char page)
             break;
         }
         t = r->time;
-        chr = r->chr;
-        name = r->name;
+        chr = r->chara;
+        name = ((char *)r->name);
         if (t >= 6000 * 64) {
             min = 99;
             sec = 59;
@@ -65,9 +60,9 @@ void F_61438(unsigned char page)
         } else if (D_580A24 < 320) {
             D_2796F0[i] -= 2;
         }
-        F_3BB44(0xA6, D_2796F0[i], y, 0);
-        F_3DD5C(D_580A40, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name, D_2796B0[chr]);
-        F_3C470(D_580A40, D_2796F0[i] + 3, y + 1, 3);
+        draw_picture_clipped(0xA6, D_2796F0[i], y, 0);
+        sprintf(D_580A40, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name, D_2796B0[chr]);
+        draw_big_text_clipped(D_580A40, D_2796F0[i] + 3, y + 1, 3);
         r++;
         rank++;
     }

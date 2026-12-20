@@ -1,14 +1,12 @@
 /* FUNC 0x4DDB4 0x28 */
-typedef struct {
-    char pad0[0x5E];
-    short f5e;              /* 0x5E */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-int F_4DDB4(short a, short b)
+/* Whether the motion is between frames a and b. */
+int motion_is_between(short a, short b)
 {
-    int v = g->f5e;         /* int, not short: a short local makes it branch-free */
+    int v = g->mot_coma;         /* int, not short: a short local makes it branch-free */
 
     return v > a && v < b;
 }

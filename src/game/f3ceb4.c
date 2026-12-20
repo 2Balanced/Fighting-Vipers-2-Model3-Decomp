@@ -2,7 +2,8 @@
 extern void load_tileset_tiles(int, int);
 extern unsigned char D_120557;
 
-void F_3CEB4(void)
+/* Loads the tiles of the attract mode. */
+void load_adv_tiles(void)
 {
     int v;
 

@@ -3,8 +3,8 @@
 #
 # In the list of effects of WESTERN, AC_CARRIER, ROOM_00, GREAT_BM, STORE, HANGAR, CAPSULE and
 # MUSEUM. The explosion when a fighter who was thrown out of the ring strikes something behind the
-# fence. F_57310 sets the flag stage_coli for it. A film of 14 pictures, each shown four frames,
-# on four models in turn.
+# fence. player_meet_obstacles sets the flag stage_coli for it. A film of 14 pictures, each shown
+# four frames, on four models in turn.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -104,7 +104,7 @@ func    fx19_step
     li      r3, 9
     lhz     r4, 2(r29)
     li      r5, 141
-    bl      F_5633C
+    bl      texture_send_vrom
     lhz     r3, 2(r29)
     getw    r6, D_591D14
     btst    r6, 26                          # game stopped

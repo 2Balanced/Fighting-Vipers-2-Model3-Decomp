@@ -1,13 +1,14 @@
 /* FUNC 0x38784 0x44 */
-extern void F_5A3C4(void);
-extern void F_5E968(void);
+extern void draw_continue(void);
+extern void draw_viper_rank(void);
 extern unsigned char D_2742E4;
 
-void F_38784(void)
+/* Main mode CONTINUE_DSP. */
+void game_disp_continue(void)
 {
-    F_5A3C4();
+    draw_continue();
     if (D_2742E4 == 0) {
-        F_5E968();
+        draw_viper_rank();
         D_2742E4 = 1;
     }
 }

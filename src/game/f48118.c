@@ -1,22 +1,17 @@
 /* FUNC 0x48118 0x38 */
-typedef struct {
-    char pad0[0xDBC];
-    int fdbc;               /* 0xDBC */
-    int fdc0;               /* 0xDC0 */
-    char pad1[0x6338 - 0xDC4];
-    int f6338;              /* 0x6338 */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-extern void transform_32_points(int *, int);
+extern void transform_32_points(float (*)[12], Vec3 *);
 
-/* Swap fdbc and fdc0 (the temporary holds fdbc, not fdc0). */
-void F_48118(void)
+/* Keeps the points of the body as the last ones and makes the new ones from the matrices. The
+   temporary holds points, not old_points. */
+void player_make_points(void)
 {
-    int t = g->fdbc;
+    Vec3 *t = g->points;
 
-    g->fdbc = g->fdc0;
-    g->fdc0 = t;
-    transform_32_points(&g->f6338, g->fdbc);
+    g->points = g->old_points;
+    g->old_points = t;
+    transform_32_points(g->mtx[0], g->points);
 }

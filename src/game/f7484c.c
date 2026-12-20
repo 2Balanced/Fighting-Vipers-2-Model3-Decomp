@@ -1,13 +1,14 @@
 /* FUNC 0x7484C 0x44 */
-extern void F_74750(int);
+extern void billboard_write(int);
 
-void F_7484C(int type)
+/* Switches the lamps of one side or both on. Nothing calls it. */
+void billboard_lamp_on(int type)
 {
     if (type == 0)
-        F_74750(0x90);
+        billboard_write(0x90);
     else {
         if (type != 1)
-            F_74750(0x90);
-        F_74750(0x98);
+            billboard_write(0x90);
+        billboard_write(0x98);
     }
 }

@@ -1,7 +1,8 @@
 /* FUNC 0x74730 0x20 */
-extern int F_74778(void);
+extern int billboard_reset(void);
 
-int F_74730(void)
+/* Clears the billboard when the program starts. */
+int billboard_init(void)
 {
-    return F_74778();
+    return billboard_reset();
 }

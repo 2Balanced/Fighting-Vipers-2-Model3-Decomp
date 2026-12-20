@@ -1,14 +1,9 @@
 /* FUNC 0x6C004 0x48 */
-typedef struct {
-    float t;        /* 0x0 */
-    float in;       /* 0x4 */
-    float out;      /* 0x8 */
-    float v;        /* 0xC */
-} Key;
+#include "skeleton.h"
 
 /* Linear interpolation at t between the key before k and k (the Key of
-   F_55938). */
-float F_6C004(Key *k, float t)
+   curve_hermite). */
+float curve_line(Key *k, float t)
 {
     float xs[2], ws[2];
     float s, d;

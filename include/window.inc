@@ -1,6 +1,6 @@
 # The debug windows: what each line of a window shows, and the windows themselves.
-# src/data/menus.s is written with these macros. F_3A288 draws a window, F_3A4DC a line and
-# F_39AFC changes the value of the line that is chosen.
+# src/data/menus.s is written with these macros. window_draw draws a window, window_draw_line a
+# line and window_change_value changes the value of the line that is chosen.
 
 # How a value is stored: its size, and where its place counts from.
     .set    BYTE, 0
@@ -76,7 +76,8 @@
 
 # Shows a value as a word of a list. "mode" says how: 1 takes the list itself, 2 the address where
 # the list's address is; add 8 to set the word to the right. 3 shows the names of all 32 bits of
-# the value (F_3AE48), 4 the tasks (F_3AFB8, or F_3B124 when the type is not BYTE).
+# the value (window_draw_bits), 4 the tasks (window_draw_task_times, or window_draw_task_list when
+# the type is not BYTE).
     .macro  named text, place, type, list, mode
     line    \text, 0, \list, \place, 0, 0, 0, \type, \mode, NAME, \mode
     .endm

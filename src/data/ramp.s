@@ -9,7 +9,7 @@
 
 # The curve as it is when the program starts: every level as it comes in. build_brightness_curve puts
 # another one here.
-# Used by copy_brightness_curve, build_grey_palette, fill_curve_between, F_32208.
+# Used by copy_brightness_curve, build_grey_palette, fill_curve_between, gamma_load_default.
 entry   D_92C34
     .byte   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
     .byte   16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31

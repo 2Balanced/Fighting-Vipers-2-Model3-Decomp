@@ -1,7 +1,8 @@
 /* FUNC 0x3D52C 0x58 */
 extern void load_tileset_tiles(int, int);
 
-void F_3D52C(void)
+/* Loads the tiles of the ending. */
+void load_ending_tiles(void)
 {
     load_tileset_tiles(0x20, 2);
     load_tileset_tiles(0x16, 3);

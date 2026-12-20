@@ -1,35 +1,41 @@
 /* FUNC 0x355CC 0x110 */
 /* RODATA 0xA0A44 */
 /* DATA 0x274284 */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC, D_110498;
 extern int D_300288[], D_580C6C[];
 extern unsigned int next_test_value(char *, char *);
-extern void F_35090(int, int, int, int, int, int, int, int, int, int *, int, int);
+extern void test_memory_walk(int, int, int, int, int, int, int, int, int, int *, int, int);
 extern void wait_vblank(void);
-extern void F_33554(int, int, int, void *, int);
-extern int F_33518(int);
+extern void real3d_send_to(int, int, int, void *, int);
+extern int real3d_flush(int);
 
 /* The menu for the culling memory, ended by 0. */
 char *D_274284[] = {"Normal Memory Tests", "Refresh Test", "Clear Memory", 0};
 
-void F_355CC(void)
+/* The tests of the culling memory. "Refresh Test" does nothing. */
+void test_culling_memory(void)
 {
     unsigned int i;
 
     for (;;) {
         switch (next_test_value("Culling Memory Main Menu", D_274284)) {
         case 0:
-            F_35090(0x80000, D_580BEC + 0x14, 0, 0, 0x12, D_580BEC + 0x20, 0, 0, 0x13, D_580C6C, D_110498, 0);
+            test_memory_walk(0x80000, D_580BEC + 0x14, 0, 0, 0x12, D_580BEC + 0x20, 0, 0, 0x13, D_580C6C,
+                             D_110498, 0);
             break;
         case 1:
             break;
         case 2:
             wait_vblank();
             for (i = 0; i < 0x80000; i += 0x400)
-                F_33554(2, 3, i, D_300288, 0x400);
-            F_33518(2);
+                real3d_send_to(2, 3, i, D_300288, 0x400);
+            real3d_flush(2);
             break;
         default:
             return;

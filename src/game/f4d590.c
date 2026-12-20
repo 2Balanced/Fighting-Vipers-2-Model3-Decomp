@@ -1,7 +1,8 @@
 /* FUNC 0x4D590 0x24 */
-extern int F_4D5B4(int);
+extern int cancel_throw(int);
 
-int F_4D590(void)
+/* Action 46 (NAGERARE_CANCEL): the throw comes to nothing, for the one who was to be thrown. */
+int act_thrown_cancel(void)
 {
-    return F_4D5B4(1);
+    return cancel_throw(1);
 }

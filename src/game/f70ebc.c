@@ -1,15 +1,13 @@
 /* FUNC 0x70EBC 0xE4 */
-typedef struct {
-    char pad0[0x3C];
-    unsigned char b3C;             /* 0x3C */
-    unsigned char b3D;             /* 0x3D */
-} S11F024;
+#include "book.h"
 
-extern S11F024 D_11F024;
+extern Bookkeeping D_11F024;
 extern unsigned char D_48371A[16];
 extern unsigned int D_580E28;
 
-void F_70EBC(unsigned char a)
+/* Lets the fighters come up again, all but 9, 12 and 15. KUHN and DELSOL (13 and 14) may do so only
+   now and then, and once they have been found; if a is 1, DELSOL even before that and KUHN never. */
+void random_fighters_reset(unsigned char a)
 {
     unsigned char *p = D_48371A;
     int i;
@@ -22,13 +20,13 @@ void F_70EBC(unsigned char a)
             *p = 1;
             break;
         case 14:
-            if ((a == 1 || D_11F024.b3D != 0) && !(D_580E28 & 3))
+            if ((a == 1 || D_11F024.delsol_found != 0) && !(D_580E28 & 3))
                 *p = 0;
             else
                 *p = 1;
             break;
         case 13:
-            if (a == 0 && D_11F024.b3C != 0 && !(D_580E28 & 7))
+            if (a == 0 && D_11F024.kuhn_found != 0 && !(D_580E28 & 7))
                 *p = 0;
             else
                 *p = 1;

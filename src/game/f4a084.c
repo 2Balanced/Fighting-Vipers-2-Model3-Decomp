@@ -1,193 +1,115 @@
 /* FUNC 0x4A084 0x874 */
 /* RODATA 0xA1B90 */
-typedef struct {
-    char pad0[0x36];
-    unsigned short h36;            /* 0x36 */
-    char pad38[0x4C - 0x38];
-    unsigned short h4C;            /* 0x4C */
-    char pad4E[0x5A - 0x4E];
-    unsigned short h5A, h5C, h5E;  /* 0x5A */
-} Chara;
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0xC - 0x4];
-    short sC;                      /* 0xC */
-    char padE[2];
-    float f10, f14, f18, f1C, f20, f24; /* 0x10 */
-    char pad28[0x4C - 0x28];
-    union {
-        int w;
-        unsigned short h[2];
-    } u4C;                         /* 0x4C */
-    char pad50[0x58 - 0x50];
-    float f58;                     /* 0x58 */
-    unsigned short h5C;            /* 0x5C */
-    short s5E;                     /* 0x5E */
-    char pad60[0x6C - 0x60];
-    int w6C, w70, w74;             /* 0x6C */
-    char pad78[0x84 - 0x78];
-    int w84;                       /* 0x84 */
-    char pad88[0x8C - 0x88];
-    Chara *p8C;                    /* 0x8C */
-    float f90, f94, f98, f9C;      /* 0x90 */
-    char padA0[0xAC - 0xA0];
-    short sAC;                     /* 0xAC */
-    char padAE[0xB4 - 0xAE];
-    unsigned short hB4;            /* 0xB4 */
-    char padB6[0xBA - 0xB6];
-    unsigned char bBA;             /* 0xBA */
-    char padBB[0xF4 - 0xBB];
-    float fF4, fF8, fFC, f100;     /* 0xF4 */
-    char pad104[0x108 - 0x104];
-    float f108, f10C, f110;        /* 0x108 */
-    char pad114[0x130 - 0x114];
-    float f130, f134, f138;        /* 0x130 */
-    char pad13C[0x16C - 0x13C];
-    float f16C;                    /* 0x16C */
-    char pad170[0x1A2 - 0x170];
-    short s1A2;                    /* 0x1A2 */
-    char pad1A4[0x1A8 - 0x1A4];
-    short s1A8;                    /* 0x1A8 */
-    char pad1AA[0x1B0 - 0x1AA];
-    float f1B0, f1B4;              /* 0x1B0 */
-    char pad1B8[0x1B9 - 0x1B8];
-    unsigned char b1B9;            /* 0x1B9 */
-    char pad1BA[0xE90 - 0x1BA];
-    int wE90;                      /* 0xE90 */
-    char padE94[0xEFC - 0xE94];
-    int wEFC;                      /* 0xEFC */
-    char padF00[0xF2A - 0xF00];
-    unsigned char bF2A;            /* 0xF2A */
-    char padF2B[0x1A04 - 0xF2B];
-    float f1A04, f1A08;            /* 0x1A04 */
-    char pad1A0C[0x1A18 - 0x1A0C];
-    float f1A18, f1A1C;            /* 0x1A18 */
-    char pad1A20[0x1A28 - 0x1A20];
-    short s1A28;                   /* 0x1A28 */
-    char pad1A2A[0x1A30 - 0x1A2A];
-    short s1A30, s1A32;            /* 0x1A30 */
-    char pad1A34[0x1A7A - 0x1A34];
-    unsigned char b1A7A;           /* 0x1A7A */
-    char pad1A7B[0x1A8C - 0x1A7B];
-    float f1A8C;                   /* 0x1A8C */
-    char pad1A90[0x1AA8 - 0x1A90];
-    short s1AA8;                   /* 0x1AA8 */
-    char pad1AAA[0x1AB4 - 0x1AAA];
-    float f1AB4, f1AB8, f1ABC;     /* 0x1AB4 */
-    char pad1AC0[0x1AE8 - 0x1AC0];
-    int w1AE8;                     /* 0x1AE8 */
-    char pad1AEC[0x1B12 - 0x1AEC];
-    short s1B12;                   /* 0x1B12 */
-    char pad1B14[0x5DF8 - 0x1B14];
-    int w5DF8;                     /* 0x5DF8 */
-} Player;
+#include "moves.h"
+#include "player.h"
 
 register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern float D_5813E8, D_5813F8, D_581400, D_5817F4;
-extern int F_42E38(unsigned short);
-extern void F_43BD8(int, int), sound_play_game(int), play_char_sound_noted(int);
-extern void F_491F0(void), F_4A8F8(void);
+extern int set_motion(unsigned short);
+extern void player_take_off(int, int), sound_play_game(int), play_char_sound_noted(int);
+extern void act_stand(void), jump_off_wall(void);
 extern float dist2(float, float, float, float);
 extern void sincos_angle_to(int, float *);
 extern float cos_angle(int), sin_angle(int);
 
-void F_4A084(void)
+/* Action 16 (RUN): running, until the opponent or a wall is near. */
+void act_run(void)
 {
-    Chara *p = g->p8C;
-    int w = g->w74;
+    MoveList *p = g->moves;
+    int w = g->en_flag;
     int f, k, n = 8;
 
-    switch (g->bBA) {
+    switch (g->step) {
     case 0:
-        F_42E38(p->h36);
-        g->bBA = 1;
+        set_motion(p->walk_step_f);
+        g->step = 1;
         break;
     case 1:
-        if (g->s5E < n)
+        if (g->mot_coma < n)
             break;
         if (!(w & 0x20000000)) {
-            g->u4C.w = 0x3000000;
+            g->action.w = 0x3000000;
             break;
         }
-        F_42E38(p->h5A);
-        g->f58 = 10.0f;
-        g->s5E = 10;
-        g->bBA = 2;
+        set_motion(p->run_start);
+        g->mot_comaf = 10.0f;
+        g->mot_coma = 10;
+        g->step = 2;
     case 2:
-        f = g->w0;
-        k = g->w6C;
-        if (g->wE90 != 0 && (short)__builtin_abs(g->sC) <= 0x3000) {
-            g->u4C.w = 0x3000000;
-            F_42E38(p->h4C);
+        f = g->flag;
+        k = g->mot_kind;
+        if (g->touch != 0 && (short)__builtin_abs(g->yang) <= 0x3000) {
+            g->action.w = 0x3000000;
+            set_motion(p->walk_f);
         } else if (!(w & 0x20000000)) {
-            g->u4C.w = 0x3000000;
+            g->action.w = 0x3000000;
         } else if (f < 0) {
             if (f & 0x2000000)
-                F_42E38(p->h5C);
+                set_motion(p->run);
             else if (k & 0x8000000)
-                F_42E38(p->h5E);
+                set_motion(p->run2);
             else
-                F_42E38(p->h5E);
+                set_motion(p->run2);
         }
         break;
     }
 }
 
-void F_4A1A4(void)
+/* Actions 17 to 19: lasts as long as the motion. */
+void act_wait_for_end(void)
 {
-    if (g->s5E < g->s1A28)
+    if (g->mot_coma < g->motd_leng)
         return;
-    g->u4C.w = 0;
+    g->action.w = 0;
 }
 
-void F_4A1C0(void)
+/* Action 24 (YOKE): dodging, as long as the opponent's attack lasts. */
+void act_dodge(void)
 {
-    switch (g->bBA) {
+    switch (g->step) {
     case 0:
-        g->s1A8 = g2->s1B12;
-        g->bBA = 1;
+        g->dodged_no = g2->last_attack_no;
+        g->step = 1;
     case 1:
-        if ((g2->w1AE8 & 0x800000) && g2->s1B12 == g->s1A8) {
-            g->s5E = g->s1AA8;
-            g->f58 = g->f1A8C;
+        if ((g2->last_mot_kind & 0x800000) && g2->last_attack_no == g->dodged_no) {
+            g->mot_coma = g->old_mot_coma;
+            g->mot_comaf = g->old_mot_comaf;
         } else {
-            g->u4C.w = 0x1000000;
-            F_491F0();
+            g->action.w = 0x1000000;
+            act_stand();
         }
         break;
     }
 }
 
-/* Movement state: case 0 works out the speed for the move (towards the
-   nearest wall, along a target point, or straight ahead), case 1 keeps
-   closing in on the target.  `h` is one variable with two uses (z distance
-   and tolerance), and sound_play_game is called in both arms of an `if`: both can
-   only be seen in the original's scheduling and register numbers. */
-void F_4A240(void)
+/* Action 7 (JUMP). Step 0 works out the speed (towards the nearest wall, to a target, or straight
+   ahead), step 1 keeps closing in on the target. `h` is one variable with two uses (z distance and
+   tolerance), and sound_play_game is called in both arms of an `if`: both can only be seen in the
+   original's scheduling and register numbers. */
+void act_jump(void)
 {
-    unsigned char st = g->bBA;
-    int f = g->w84;
-    int w = g->u4C.w;
+    unsigned char st = g->step;
+    int f = g->action_arg;
+    int w = g->action.w;
     float h;
 
     switch (st) {
     case 0: {
         unsigned short no;
 
-        if (g->s5E < g->s1A32)
+        if (g->mot_coma < g->jump_off)
             return;
-        g->bF2A = 0;
-        no = g->u4C.h[1];
-        g->w6C &= ~0x40000000;
-        g->f108 = g->f10C = g->f110 = 0;
-        g->fF8 = g->fFC = g->f100 = 0;
-        g->f1B0 = !(f & 0x28000000) ? g->f1B4 : D_5813E8;
-        if (no != 0 && no != g->h5C)
-            F_42E38(no);
+        g->sankaku_step = 0;
+        no = g->action.h[1];
+        g->mot_kind &= ~0x40000000;
+        g->acc.x = g->acc.y = g->acc.z = 0;
+        g->blow_spd.x = g->blow_spd.y = g->blow_spd.z = 0;
+        g->gravity = !(f & 0x28000000) ? g->own_gravity : D_5813E8;
+        if (no != 0 && no != g->mot_num)
+            set_motion(no);
         if (f & 0x800000) {
             float pt[4][2];
             float d[4];
@@ -195,16 +117,16 @@ void F_4A240(void)
             float v = (float)(D_581400 + 0.8) * 2 / 40.0f;
             unsigned char i, k;
 
-            g->w5DF8 = 4;
-            g->f1B0 = g->f1B4;
-            g->f20 = D_5813E8 * 0.25 * 40.0 + v;
-            x = g->f10;
-            z = g->f18;
+            g->turn_flag = 4;
+            g->gravity = g->own_gravity;
+            g->spd.y = D_5813E8 * 0.25 * 40.0 + v;
+            x = g->pos.x;
+            z = g->pos.z;
             lim = D_5813F8;
             pt[0][1] = pt[3][0] = -lim;
             pt[2][1] = pt[1][0] = lim;
-            pt[0][0] = pt[2][0] = g2->f1AB4;
-            pt[1][1] = pt[3][1] = g2->f1ABC;
+            pt[0][0] = pt[2][0] = g2->old_pos.x;
+            pt[1][1] = pt[3][1] = g2->old_pos.z;
             d[0] = dist2(x, z, pt[0][0], pt[0][1]);
             d[1] = dist2(x, z, pt[1][0], pt[1][1]);
             d[2] = dist2(x, z, pt[2][0], pt[2][1]);
@@ -217,32 +139,32 @@ void F_4A240(void)
                     min = d[i];
                 }
             }
-            g->f1C = (pt[k][0] - x) / 30.0;
-            g->f24 = (pt[k][1] - z) / 30.0;
-            g->b1A7A = k;
+            g->spd.x = (pt[k][0] - x) / 30.0;
+            g->spd.z = (pt[k][1] - z) / 30.0;
+            g->wall_no = k;
         } else {
-            float t = g->b1B9;
-            float v = g->f1B0 * g->f1A08;
+            float t = g->air_time;
+            float v = g->gravity * g->jump_weight;
 
-            v -= g->f10C;
+            v -= g->acc.y;
             v *= t * 0.5 + 0.5;
-            v += (g->f1A04 - g->f98) / t;
-            g->sAC = g->b1B9;
-            g->f20 = v;
+            v += (g->land_height - g->gpos.y) / t;
+            g->land_time = g->air_time;
+            g->spd.y = v;
             if (f & 0x8000000) {
                 float m[2];
-                float x = g->f130, z = g->f138;
-                float a = g->f1A18, b = g->f1A1C;
+                float x = g->target.x, z = g->target.z;
+                float a = g->leap_x, b = g->leap_y;
                 float cx, cz, dx, r, d;
 
-                sincos_angle_to(g->hB4, m);
+                sincos_angle_to(g->en_dir_yang, m);
                 z -= a * m[1] - b * m[0];
                 x -= -a * m[0] + b * m[1];
-                cx = g->f94;
-                cz = g->f9C;
+                cx = g->gpos.x;
+                cz = g->gpos.z;
                 dx = x - cx;
                 h = z - cz;
-                r = g->f16C;
+                r = g->jump_reach;
                 d = dx * dx + h * h;
                 if (d > r * r) {
                     asm ("frsqrte %0,%1" : "=f" (d) : "f" (d));
@@ -250,10 +172,10 @@ void F_4A240(void)
                     x = dx * r + cx;
                     z = h * r + cz;
                 }
-                g->f130 = x;
-                g->f138 = z;
+                g->target.x = x;
+                g->target.z = z;
             } else {
-                float s = g->fF4;
+                float s = g->jump_dir;
                 float lim = t * 0.05;
                 unsigned short ang;
 
@@ -278,8 +200,8 @@ void F_4A240(void)
 
                     v = 0;
                     h = 0.4f;
-                    r = g->f90;
-                    if (g->w74 < 0) {
+                    r = g->en_dist;
+                    if (g->en_flag < 0) {
                         v = r;
                         if (v >= 0)
                             v = -v;
@@ -297,13 +219,13 @@ void F_4A240(void)
                     }
                 }
                 s *= lim / t;
-                ang = g->sC;
-                g->f1C = s * sin_angle(ang);
-                g->f24 = -s * cos_angle(ang);
+                ang = g->yang;
+                g->spd.x = s * sin_angle(ang);
+                g->spd.z = -s * cos_angle(ang);
             }
         }
-        F_43BD8(g->w0, g->w6C);
-        g->bBA = st + 1;
+        player_take_off(g->flag, g->mot_kind);
+        g->step = st + 1;
         if (f & 0x8000000)
             sound_play_game(0xA02E06);
         else
@@ -311,53 +233,53 @@ void F_4A240(void)
         break;
     }
     case 1:
-        if ((f & 0x10000000) && g->sAC <= g->s1A2) {
+        if ((f & 0x10000000) && g->land_time <= g->land_lead) {
             f &= ~0x10000000;
-            g->w84 = f;
-            if (g->h5C != g->u4C.h[1])
-                F_42E38(w);
+            g->action_arg = f;
+            if (g->mot_num != g->action.h[1])
+                set_motion(w);
         }
         if (f & 0x8000000) {
-            unsigned short n = g->sAC;
+            unsigned short n = g->land_time;
 
             if (n != 0) {
                 float k = n;
                 float x, z, dx, dz;
 
-                x = g->f10;
+                x = g->pos.x;
                 k = 1.0f / k;
                 k *= D_5817F4;
-                dx = g->f130;
-                dx -= g->f94;
-                dz = g->f138;
-                dz -= g->f9C;
+                dx = g->target.x;
+                dx -= g->gpos.x;
+                dz = g->target.z;
+                dz -= g->gpos.z;
                 dx *= k;
                 dz *= k;
                 x += dx;
-                z = g->f18;
+                z = g->pos.z;
                 z += dz;
-                g->f10 = x;
-                g->f18 = z;
+                g->pos.x = x;
+                g->pos.z = z;
             }
         }
-        if (g->w0 & 0x20000000) {
-            F_4A8F8();
+        if (g->flag & 0x20000000) {
+            jump_off_wall();
         } else {
             if (f & 0x20000000)
                 play_char_sound_noted(2);
             else
                 play_char_sound_noted(1);
-            g->wEFC = 0;
-            g->bF2A = 0;
-            g->u4C.w = 0;
-            g->f1C = 0;
-            g->f20 = 0;
-            g->f24 = 0;
-            g->f108 = 0;
-            g->f10C = 0;
-            g->f110 = 0;
-            if (g->s5E < g->s1A30)
-                g->w6C |= 0x80000000;
+            g->sankaku_stat = 0;
+            g->sankaku_step = 0;
+            g->action.w = 0;
+            g->spd.x = 0;
+            g->spd.y = 0;
+            g->spd.z = 0;
+            g->acc.x = 0;
+            g->acc.y = 0;
+            g->acc.z = 0;
+            if (g->mot_coma < g->motd_follow2)
+                g->mot_kind |= 0x80000000;
         }
         break;
     }

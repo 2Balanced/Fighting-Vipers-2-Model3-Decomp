@@ -1,26 +1,25 @@
 /* FUNC 0x66068 0x3E8 */
 /* RODATA 0xB1E38 */
-typedef struct {
-    char pad0[0xE2];
-    unsigned char bE2;             /* 0xE2 */
-} Obj;
+#include "camera.h"
 
-extern Obj *D_7515C;
+extern Camera *D_7515C;
 extern unsigned char D_2797A8;
 extern int D_581738, D_581950;
 extern void mtx_push(void), mtx_pop(void), pmg_push_state(void), pmg_pop_state(void);
 extern void mtx_translate(float, float, float), mtx_set_translate(float, float, float);
 extern void mtx_turn_y(short);
 extern void pmg_draw_model(int);
-extern void F_679C0(float), F_67A08(float, float);
+extern void light_set_direct(float), light_set_ambient(float, float);
 
-void F_66068(void)
+/* The six helicopters around the ring of the stage HANGAR, whole or, once a fighter was thrown into
+   them, broken in two. */
+void hangar_draw_pieces(void)
 {
     float lx, ly, lz;
 
     pmg_push_state();
-    F_679C0(1.0f);
-    F_67A08(1.0f, 1.0f);
+    light_set_direct(1.0f);
+    light_set_ambient(1.0f, 1.0f);
     lx = 0.4697f;
     ly = -0.4839f;
     lz = 0.7205f;
@@ -44,7 +43,7 @@ void F_66068(void)
             mtx_translate(0, 0, -6.4f);
             pmg_draw_model(0x701);
             mtx_pop();
-        } else if (D_7515C->bE2 != 3) {
+        } else if (D_7515C->cam_mode != 3) {
             pmg_draw_model(0x6BF);
         }
         if (D_581950 & 4) {
@@ -55,7 +54,7 @@ void F_66068(void)
             mtx_translate(0, 0, -6.4f);
             pmg_draw_model(0x701);
             mtx_pop();
-        } else if (D_7515C->bE2 != 3) {
+        } else if (D_7515C->cam_mode != 3) {
             pmg_draw_model(0x6BC);
         }
     }
@@ -70,7 +69,7 @@ void F_66068(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->bE2 != 3) {
+    } else if (D_7515C->cam_mode != 3) {
         pmg_draw_model(0x6BD);
     }
     if (D_581950 & 0x10) {
@@ -81,7 +80,7 @@ void F_66068(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->bE2 != 3) {
+    } else if (D_7515C->cam_mode != 3) {
         pmg_draw_model(0x6C0);
     }
     if (D_581950 & 0x20) {
@@ -92,7 +91,7 @@ void F_66068(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->bE2 != 3) {
+    } else if (D_7515C->cam_mode != 3) {
         pmg_draw_model(0x6C1);
     }
     pmg_pop_state();

@@ -1,26 +1,20 @@
 /* FUNC 0x48FF4 0x5C */
-typedef struct {
-    int a;
-    void (*fn)(void);
-} Ent;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x4C];
-    union { unsigned char b; int w; } t;   /* 0x4C */
-} G;
+register Player *g asm("r14");
+extern const Action D_A17D0[];
 
-register G *g asm("r14");
-extern Ent D_A17D0[];
-
-void F_48FF4(void)
+/* One frame of the action that runs. */
+void player_run_action(void)
 {
-    Ent *e;
+    const Action *e;
 
-    if (g->t.b < 0x34) {
-        if (g->t.w != 0) {
-            e = &D_A17D0[g->t.b];
-            if (e->fn != 0)
-                e->fn();
+    if (g->action.b[0] < 0x34) {
+        if (g->action.w != 0) {
+            e = &D_A17D0[g->action.b[0]];
+            if (e->frame != 0)
+                e->frame();
         }
     }
 }

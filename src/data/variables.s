@@ -42,7 +42,8 @@ entry   D_11F1A5
 entry   D_11F1A8
     .space  1216
 
-# Used by bookkeep_load_rankings, bookkeep_save_rankings, init_bookkeep, F_61438, F_6A02C, F_6A26C and 1 more.
+# Used by bookkeep_load_rankings, bookkeep_save_rankings, init_bookkeep, draw_time_ranking,
+# name_cube_save, ranking_make_place and 1 more.
 entry   D_11F668
     .space  108
 
@@ -52,15 +53,17 @@ entry   D_11F6D4
 entry   D_11F6D8
     .space  8
 
-# Used by F_616C8, F_69574, F_6A02C, F_6A974.
+# Used by draw_best_times, name_entry_check, name_cube_save, name_entry_save.
 entry   D_11F6E0
     .space  128
 
-# Used by F_5CDC4, F_61C70, F_69574, F_6A02C, F_6A974.
+# Used by draw_survival_result, draw_survival_records, name_entry_check, name_cube_save,
+# name_entry_save.
 entry   D_11F760
     .space  128
 
-# Used by bookkeep_load_vs_diagram, bookkeep_save_vs_diagram, init_bookkeep, F_701C8, F_70360.
+# Used by bookkeep_load_vs_diagram, bookkeep_save_vs_diagram, init_bookkeep, count_vs_result,
+# draw_vs_diagram.
 entry   D_11F7E0
     .space  3392
 
@@ -208,7 +211,7 @@ entry   D_120D24
 
 # What is added to the number of a cry for player 2: the fighter's second voice. KUHN and KUMA have
 # only one.
-# Used by F_41A54, F_426FC.
+# Used by event_voice, event_voice_if.
 entry   D_120D60
     .4byte  256, 256, 256, 256, 256, 256, 256, 256
     .4byte  256, 256, 256, 256, 0, 0, 256, 0

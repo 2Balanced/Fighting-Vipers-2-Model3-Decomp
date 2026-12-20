@@ -1,44 +1,35 @@
 /* FUNC 0x683B0 0xAC */
-typedef struct {
-    char pad[0x54];
-    int flag;                    /* 0x54 */
-    char pad2[0x70 - 0x58];
-} Rec;
+#include "player.h"
 
-typedef struct {
-    char pad[0xF44];
-    int field_F44;               /* 0xF44 */
-    Rec array[24];               /* 0xF48 */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
-
-extern void F_6845C(void);
+extern void armor_throw_pieces(void);
 extern void sound_play_game(int);
-extern void F_68A54(Rec *);
-extern void F_68BF8(Rec *);
-extern void F_68F10(Rec *);
-extern void F_6900C(Rec *, signed char);
+extern void armor_piece_meet_fighters(ArmorPiece *);
+extern void armor_piece_move(ArmorPiece *);
+extern void armor_piece_turn(ArmorPiece *);
+extern void armor_piece_matrix(ArmorPiece *, signed char);
 
-void F_683B0(void)
+/* One frame of the pieces that fly or lie around. */
+void armor_pieces_step(void)
 {
     signed char count;
     signed char i;
-    Rec *p;
+    ArmorPiece *p;
 
     count = 0;
-    if (g->field_F44 & 0x30) {
-        F_6845C();
+    if (g->armor_flag & 0x30) {
+        armor_throw_pieces();
         sound_play_game(0xA02E01);
     }
-    p = &g->array[0];
+    p = &g->pieces[0];
     i = 23;
     do {
         if (p->flag & 1) {
-            F_68A54(p);
-            F_68BF8(p);
-            F_68F10(p);
-            F_6900C(p, count);
+            armor_piece_meet_fighters(p);
+            armor_piece_move(p);
+            armor_piece_turn(p);
+            armor_piece_matrix(p, count);
             count++;
         }
         p++;

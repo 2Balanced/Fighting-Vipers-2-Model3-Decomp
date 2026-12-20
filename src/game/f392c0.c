@@ -1,13 +1,13 @@
 /* FUNC 0x392C0 0x78 */
 /* DATA 0x2743A8 */
 extern void read_pads(void);
-extern void F_3F6F4(void);
-extern void F_39450(void);
-extern void F_394A8(void);
-extern void F_394FC(char *);
-extern int F_3A100(void);
-extern int F_3A0AC(void);
-extern int F_3A14C(void);
+extern void pads_step(void);
+extern void windows_check_switches(void);
+extern void windows_call_front(void);
+extern void windows_keys(char *);
+extern int window_get_front(void);
+extern int windows_count_open(void);
+extern int window_get_top(void);
 extern int D_274378;
 extern char D_3179CC[], D_3179DC[];
 
@@ -15,17 +15,18 @@ int D_2743A8 = 0;
 int D_2743AC = 0;
 int D_2743B0 = -1;
 
-void F_392C0(void)
+/* The debug windows of a frame: the keys of both players and the front window's routine. */
+void windows_step(void)
 {
     read_pads();
-    F_3F6F4();
-    F_39450();
+    pads_step();
+    windows_check_switches();
     if (D_274378 != 0) {
-        F_394A8();
-        F_394FC(D_3179CC);
-        F_394FC(D_3179DC);
-        D_2743AC = F_3A100();
-        D_2743A8 = F_3A0AC();
-        D_2743B0 = F_3A14C();
+        windows_call_front();
+        windows_keys(D_3179CC);
+        windows_keys(D_3179DC);
+        D_2743AC = window_get_front();
+        D_2743A8 = windows_count_open();
+        D_2743B0 = window_get_top();
     }
 }

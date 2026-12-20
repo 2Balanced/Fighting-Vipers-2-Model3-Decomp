@@ -1,22 +1,16 @@
 /* FUNC 0x48DE4 0x34 */
-typedef struct {
-    char pad0[0x48];
-    union {
-        int w;
-        struct { unsigned short hi, lo; } h;
-    } t;                    /* 0x48 (F_48604 reads its first byte) */
-    int f4c;                /* 0x4C */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-extern void F_42E38(int);
+extern void set_motion(int);
 
-void F_48DE4(void)
+/* Start of actions 21, 32 and 35: the action's own move. */
+void start_move_action(void)
 {
-    unsigned short n = g->t.h.lo;
+    unsigned short n = g->command.h[1];
 
-    g->f4c = g->t.w;
+    g->action.w = g->command.w;
     if (n)
-        F_42E38(n);
+        set_motion(n);
 }

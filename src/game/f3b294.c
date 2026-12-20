@@ -1,26 +1,27 @@
 /* FUNC 0x3B294 0x74 */
-extern void F_3B6E4(void);
-extern void F_3B85C(int);
-extern void F_3B448(void);
-extern void F_3B658(void);
-extern void F_3B6B4(void);
-extern void F_3B8EC(void);
-extern void F_3B308(void);
+extern void tilemap_reset_scroll(void);
+extern void layer_reset_line_scroll(int);
+extern void tilemap_load_tiles(void);
+extern void clear_screen(void);
+extern void tilemap_fill_masks(void);
+extern void tilemap_set_normal(void);
+extern void tilemap_send(void);
 extern int D_274644, D_274654, D_F1180008;
 
-void F_3B294(void)
+/* Sets up the two-dimensional layers and clears them. */
+void tilemap_init(void)
 {
     D_274644 = 0xEF;
     D_F1180008 = 0xEF;
     D_274654 = 0x300;
-    F_3B6E4();
-    F_3B85C(0);
-    F_3B85C(1);
-    F_3B85C(2);
-    F_3B85C(3);
-    F_3B448();
-    F_3B658();
-    F_3B6B4();
-    F_3B8EC();
-    F_3B308();
+    tilemap_reset_scroll();
+    layer_reset_line_scroll(0);
+    layer_reset_line_scroll(1);
+    layer_reset_line_scroll(2);
+    layer_reset_line_scroll(3);
+    tilemap_load_tiles();
+    clear_screen();
+    tilemap_fill_masks();
+    tilemap_set_normal();
+    tilemap_send();
 }

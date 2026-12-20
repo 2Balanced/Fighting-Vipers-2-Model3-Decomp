@@ -1,17 +1,15 @@
 /* FUNC 0x39D84 0x58 */
-typedef struct {
-    char pad[0x29];
-    unsigned char n;   /* 0x29 */
-} Obj;
+#include "window.h"
 
-extern Obj *D_79F58[];
-extern void F_3B498(int);
+extern Window *D_79F58[];
+extern void clear_text_layer(int);
 
-void F_39D84(int x)
+/* Moves a window up. */
+void window_move_up(int x)
 {
     if (x != -1) {
-        F_3B498(x);
-        if (D_79F58[x]->n != 0)
-            D_79F58[x]->n--;
+        clear_text_layer(x);
+        if (D_79F58[x]->y != 0)
+            D_79F58[x]->y--;
     }
 }

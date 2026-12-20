@@ -1,8 +1,9 @@
 /* FUNC 0x5B188 0xD4 */
 extern unsigned char D_58145A, D_581457, D_58145C, D_58145F;
-extern void F_3BA30(int, short, short, short);
+extern void draw_picture(int, short, short, short);
 
-void F_5B188(void)
+/* WINNER between two players, else YOU WIN or YOU LOSE. */
+void draw_winner(void)
 {
     int v;
 
@@ -19,7 +20,7 @@ void F_5B188(void)
     }
     if (v == 0x30) {
         if (D_58145C != 8 || D_58145F != 0)
-            F_3BA30(0x30, 7, 0x25, 0);
+            draw_picture(0x30, 7, 0x25, 0);
     } else
-        F_3BA30(v, 7, 0x25, 0);
+        draw_picture(v, 7, 0x25, 0);
 }

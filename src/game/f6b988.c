@@ -1,39 +1,19 @@
 /* FUNC 0x6B988 0x68 */
-typedef struct {
-    char pad[0x74];
-    short angle;            /* 0x74 */
-} Sub;
+#include "player.h"
 
-typedef struct {
-    char pad[0x28];
-    float x;                /* 0x28 */
-    float z;                /* 0x2C */
-} Pt;
+register Player *g asm("r14");
 
-typedef struct {
-    char pad0[0x5E44];
-    Sub sub;                /* 0x5E44 */
-    char pad1[0x5FAC - 0x5EBA];
-    int flags;              /* 0x5FAC */
-    char pad2[0x6668 - 0x5FB0];
-    Pt a;                   /* 0x6668 */
-    char pad3[0x6758 - 0x6698];
-    Pt b;                   /* 0x6758 */
-} G;
+extern int atan2_angle(float, float);
 
-register G *g asm("r14");
-
-extern int atan2_angle(float, float);    /* asm; an angle from two coordinates */
-
-/* With flag 0x20 set, points sub's angle away from b as seen from a (the angle
-   of a - b turned half way round). The first test, r14 != -0x5E45, is the
-   sub pointer compared with -1. */
-void F_6B988(void)
+/* The pedals of CHARLIE's bike, its third part, turn with the line from one foot to the other while
+   the bike has a motion of its own. The first test, r14 != -0x5E45, is the address of worn compared
+   with -1. */
+void player_turn_pedals(void)
 {
-    Pt *a = &g->a;
-    Pt *b = &g->b;
-    Sub *s = &g->sub;
+    float *a = g->mtx[0][17];
+    float *b = g->mtx[0][22];
+    PartModel *s = &g->worn;
 
-    if (s != (Sub *)-1 && (g->flags & 0x20))
-        s->angle = 0x8000 - atan2_angle(a->x - b->x, a->z - b->z);
+    if (s != (PartModel *)-1 && (g->weapon_flag & 0x20))
+        s[2].held_yang = 0x8000 - atan2_angle(a[10] - b[10], a[11] - b[11]);
 }

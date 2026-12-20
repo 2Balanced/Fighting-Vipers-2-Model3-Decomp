@@ -1,26 +1,17 @@
 /* FUNC 0x4CF18 0x4C */
-typedef struct {
-    char pad[0x7C];
-    int n;                          /* 0x7C */
-} G14;
+#include "player.h"
 
-typedef struct {
-    char pad[0x1AE8];
-    int a;                          /* 0x1AE8 */
-    char pad2[0x1AF4 - 0x1AEC];
-    int b;                          /* 0x1AF4 */
-} G15;
+register Player *g asm("r14");
+register Player *h asm("r15");
 
-register G14 *g asm("r14");
-register G15 *h asm("r15");
+extern void try_touch_throw(void);
+extern void end_touch_throw(void);
 
-extern void F_4CE54(void);
-extern void F_4CE18(void);
-
-void F_4CF18(void)
+/* Action 32 (NAGE_TOUCH): an attack that becomes a throw when it hits. */
+void act_touch_throw(void)
 {
-    if (g->n < 0 && !(h->a & 0x20000) && !(h->b & 0x4000000))
-        F_4CE54();
+    if (g->en_tnge_flag < 0 && !(h->last_mot_kind & 0x20000) && !(h->last_flag & 0x4000000))
+        try_touch_throw();
     else
-        F_4CE18();
+        end_touch_throw();
 }

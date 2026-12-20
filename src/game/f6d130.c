@@ -2,7 +2,8 @@
 extern signed char D_12054D;
 extern unsigned char D_120554;
 
-void F_6D130(signed char dir)
+/* MATCH COUNT(VS): 2 to 5 rounds. No super K.O. with two. */
+void change_match_count_vs(signed char dir)
 {
     signed char v = D_12054D;
 

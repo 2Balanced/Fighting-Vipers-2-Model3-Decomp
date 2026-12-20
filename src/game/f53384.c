@@ -1,24 +1,19 @@
 /* FUNC 0x53384 0xA0 */
-typedef struct {
-    char pad0[0x2378];
-    int f2378;                      /* 0x2378 */
-    char pad237C[0x2384 - 0x237C];
-    int f2384;                      /* 0x2384 */
-} G;
+#include "player.h"
+#include "skeleton.h"
 
-register G *g asm("r14");
-
-typedef struct { char b[0x18]; } E;
+register Player *g asm("r14");
 
 extern char D_30E074[], D_30E078[], D_30E07C[];
-extern E D_FF980008[];
-extern void F_53E08(int, int, int, E *);
+extern MotionData D_FF980008[];
+extern void motion_unpack_keys(int, int, int, MotionData *);
 extern int stopwatch1_read();
 extern int stopwatch1_start();
 
-void F_53384(int n)
+/* Unpacks the keys of motion n for all bones. */
+void motion_unpack(int n)
 {
-    g->f2384 = 0;
+    g->keys_used = 0;
     stopwatch1_read(D_30E074);
     stopwatch1_start();
     stopwatch1_read(D_30E078);
@@ -26,9 +21,9 @@ void F_53384(int n)
     {
         /* named through a local pointer here, so the table address is
            built at the point of use and the -1 stays in the index */
-        E *e = D_FF980008;
+        MotionData *e = D_FF980008;
 
-        F_53E08(0, 0x40, g->f2378, &e[n - 1]);
+        motion_unpack_keys(0, 0x40, (int)g->nodes, &e[n - 1]);
     }
     stopwatch1_read(D_30E07C);
     stopwatch1_start();

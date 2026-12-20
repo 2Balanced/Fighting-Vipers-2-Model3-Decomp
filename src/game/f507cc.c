@@ -1,21 +1,16 @@
 /* FUNC 0x507CC 0x24 */
 /* RODATA 0xA2374 */
-typedef struct {
-    char pad[0xC];
-    short a;        /* 0xC */
-    float b;        /* 0x10 */
-    char pad2[4];
-    float c;        /* 0x18 */
-} Obj;
+#include "player.h"
 
-register Obj *g asm("r14");
-register Obj *cur asm("r12");
+register Player *g asm("r14");
+register Player *cur asm("r12");
 
-void F_507CC(float x, Obj *o, short y)
+/* Puts a fighter at x with the angle y. */
+void mot_test_place(float x, Player *o, short y)
 {
     g = o;
-    g->b = x;
-    g->a = y;
+    g->pos.x = x;
+    g->yang = y;
     cur = g;
-    g->c = 0.0f;
+    g->pos.z = 0.0f;
 }

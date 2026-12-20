@@ -3,7 +3,9 @@ extern int D_274964;
 extern float D_5813F8;
 extern float D_274958, D_27495C, D_274960;
 
-void F_482AC(void)
+/* The entry calc_deb_sink_max_clear of the debug windows: sets the largest distances ever measured
+   back to that of the walls. */
+void calc_deb_sink_max_clear(void)
 {
     D_274964 = 0;
     D_274958 = D_5813F8;

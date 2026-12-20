@@ -57,12 +57,12 @@ func    test_mode_screens
     b       lbl_E6F4
     # state 8: clears the screen, draws the lines of the input test
 entry   lbl_EFD0                            # test state 8
-    bl      F_6D7E0
+    bl      draw_input_test
     addb    D_58FD9B, 1
     b       lbl_E6F4
     # state 9: input test, ON or OFF for every button
 entry   lbl_EFEC                            # test state 9
-    bl      F_6D864
+    bl      draw_input_states
     b       lbl_E6F4
     # state 12: silence, D_5814D6 = 0
 entry   lbl_EFF4                            # test state 12
@@ -86,7 +86,7 @@ entry   lbl_F024                            # test state 13
     btst    r3, 4
     bne     .L_F068
 .L_F05C:
-    bl      F_6C04C
+    bl      draw_sound_test
     bl      sound_test_step
     b       lbl_E6F4
 .L_F068:
@@ -101,7 +101,7 @@ entry   lbl_F084                            # test state 14
     b       lbl_E6F4
     # state 15: C.R.T. test
 entry   lbl_F0A8                            # test state 15
-    bl      F_6D95C
+    bl      draw_crt_test
     b       lbl_E6F4
     # state 18: the cursor D_581465 stands on line 14
 entry   lbl_F0B0                            # test state 18
@@ -111,7 +111,7 @@ entry   lbl_F0B0                            # test state 18
     # state 19: game assignments: moves the cursor, changes the value of a line
 entry   lbl_F0D4                            # test state 19
     getb    r16, D_581465
-    bl      F_6CCA4
+    bl      draw_game_assignments
     getw    r17, D_580EA4
     btst    r17, 13
     bne     .L_F17C
@@ -168,20 +168,20 @@ entry   lbl_F0D4                            # test state 19
 .L_F1AC:
     li      r3, 0
 .L_F1B0:
-    bl      F_6CF74
+    bl      game_assignment_change
 .L_F1B4:
     putb    r16, D_581465
     b       lbl_E6F4
-    # state 20: prepares the coin assignments (F_6DD74)
+    # state 20: prepares the coin assignments (coin_settings_load)
 entry   lbl_F1C0                            # test state 20
     setb    D_581688, 0
     setb    D_581689, 5
     addb    D_58FD9B, 1
-    bl      F_6DD74
+    bl      coin_settings_load
     b       lbl_E6F4
     # state 21: coin assignments
 entry   lbl_F1F4                            # test state 21
-    bl      F_6DF30
+    bl      coin_settings_input
     b       lbl_E6F4
     # state 22: D_581588 = 0
 entry   lbl_F1FC                            # test state 22
@@ -190,7 +190,7 @@ entry   lbl_F1FC                            # test state 22
     b       lbl_E6F4
     # state 23: bookkeeping
 entry   lbl_F220                            # test state 23
-    bl      F_6E8B8
+    bl      draw_bookkeeping
     b       lbl_E6F4
     # state 24: D_581588 = 0, D_581688 = 13
 entry   lbl_F228                            # test state 24
@@ -200,7 +200,7 @@ entry   lbl_F228                            # test state 24
     b       lbl_E6F4
     # state 25: VS diagram
 entry   lbl_F258                            # test state 25
-    bl      F_70360
+    bl      draw_vs_diagram
     b       lbl_E6F4
     # state 16: prepares the clock
 entry   lbl_F260                            # test state 16
@@ -384,23 +384,23 @@ entry   lbl_F5DC                            # test state 10
     b       lbl_E6F4
     # state 11: output test
 entry   lbl_F600                            # test state 11
-    bl      F_6DA40
+    bl      billboard_test
     b       lbl_E6F4
-    # state 26: F_6F910 goes on to state 27
+    # state 26: open_bookkeeping_clear goes on to state 27
 entry   lbl_F608                            # test state 26
-    bl      F_6F910
+    bl      open_bookkeeping_clear
     b       lbl_E6F4
     # state 27: asks, then clears the backup data
 entry   lbl_F610                            # test state 27
-    bl      F_6F960
+    bl      draw_bookkeeping_clear
     b       lbl_E6F4
-    # state 28: F_6F938 goes on to state 29
+    # state 28: open_all_initialize goes on to state 29
 entry   lbl_F618                            # test state 28
-    bl      F_6F938
+    bl      open_all_initialize
     b       lbl_E6F4
     # state 29: asks, then initializes everything
 entry   lbl_F620                            # test state 29
-    bl      F_6FAEC
+    bl      draw_all_initialize
     b       lbl_E6F4
 entry   lbl_F628                            # test state 30
     setb    D_58FD9C, 108
@@ -423,14 +423,14 @@ entry   lbl_F678                            # test state 32
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
-    bl      F_440A0
+    bl      player_place
     getw    r14, D_75120
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
-    bl      F_440A0
+    bl      player_place
     getw    r3, D_75108
     li      r4, 0
     stw     r4, 0(r3)
@@ -445,7 +445,7 @@ entry   lbl_F678                            # test state 32
     stb     r4, 0xE2(r3)
     setb    D_58FD9C, 50
     obj_start D_75118, control
-    obj_start D_75124, F_44BD4
+    obj_start D_75124, coli
     bl      effects_restart
     addb    D_58FD9B, 1
 entry   lbl_F764                            # test state 33
@@ -463,14 +463,14 @@ entry   lbl_F780                            # test state 34
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
-    bl      F_440A0
+    bl      player_place
     getw    r14, D_75120
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
-    bl      F_440A0
+    bl      player_place
     getw    r3, D_75108
     li      r4, 0
     stw     r4, 0(r3)
@@ -887,7 +887,7 @@ entry   lbl_FA94                            # test state 37
     addr    r3, D_882B4                     # "SPD: %8f"
     li      r4, 2
     li      r5, 5
-    bl      F_3B9AC
+    bl      print_float
     addi    r1, r1, 16
     print   D_882BD, 2, 4                   # "speed change(1p:G double click)"
     bl      restore_regs
@@ -896,7 +896,7 @@ entry   lbl_FA94                            # test state 37
     addi    r4, r16, 0
     li      r5, 2
     li      r6, 2
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     print   D_882ED, 35, 2                  # "obj change  (1p: P+U, P+D)"
     print   D_88308, 35, 3                  # "xpos        (1p: L  , R  )"
@@ -969,14 +969,14 @@ entry   lbl_1028C                           # test state 40
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
-    bl      F_440A0
+    bl      player_place
     getw    r14, D_75120
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
-    bl      F_440A0
+    bl      player_place
     getw    r3, D_75108
     li      r4, 0
     stw     r4, 0(r3)
@@ -999,14 +999,14 @@ entry   lbl_10350                           # test state 42
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
-    bl      F_440A0
+    bl      player_place
     getw    r14, D_75120
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
-    bl      F_440A0
+    bl      player_place
     getw    r3, D_75108
     getw    r4, D_75108
     li      r5, 0
@@ -1028,14 +1028,14 @@ entry   lbl_10410                           # test state 44
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
-    bl      F_440A0
+    bl      player_place
     getw    r14, D_75120
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
-    bl      F_440A0
+    bl      player_place
     getw    r3, D_75108
     li      r4, 0
     stw     r4, 0(r3)
@@ -1054,7 +1054,8 @@ entry   lbl_104D4                           # test state 46, test state 47
 entry   lbl_104D8                           # test state 48
     setb    D_58FD9C, 68
     addb    D_58FD9B, 1
-    # state 49: changes bits of D_580E78 and sends them to the graphics chips (F_32648)
+    # state 49: changes bits of D_580E78 and sends them to the graphics chips
+    # (real3d_set_video_mode)
 entry   lbl_104F8                           # test state 49
     enter
     stw     r31, 4(r1)
@@ -1115,7 +1116,7 @@ entry   lbl_104F8                           # test state 49
     cmpwi   r30, 0
     beq     .L_105E4
     mr      r3, r29
-    ccall   F_32648
+    ccall   real3d_set_video_mode
 .L_105E4:
     putw    r29, D_580E78
     pop     r28
@@ -1170,8 +1171,8 @@ func    build_brightness_curve
     popm    16
     blr
 
-# Builds 256 greys from the brightness curve D_92C34 and hands them to F_32334. D_581503 lifts the
-# dark ones: a level becomes level * (256 - D_581503) / 256 + D_581503, at most 255.
+# Builds 256 greys from the brightness curve D_92C34 and hands them to gamma_load. D_581503 lifts
+# the dark ones: a level becomes level * (256 - D_581503) / 256 + D_581503, at most 255.
 func    build_grey_palette
     pushm   16
     enter
@@ -1202,7 +1203,7 @@ func    build_grey_palette
     addic.  r30, r30, -1
     bne-    .L_10724
     mr      r3, r28
-    ccall   F_32334
+    ccall   gamma_load
     addi    r1, r1, 0x400
     leave
     popm    16

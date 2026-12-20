@@ -1,51 +1,34 @@
 /* FUNC 0x54C1C 0x438 */
 /* RODATA 0xA25C0 */
-typedef struct {
-    char pad0[0x24];
-    float f24;                     /* 0x24 */
-    char pad28[0x2C - 0x28];
-    float f2C;                     /* 0x2C */
-} Ent;                             /* 0x30 */
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0x6C - 0x4];
-    int w6C;                       /* 0x6C */
-    char pad70[0x2390 - 0x70];
-    Ent a2390[28];                 /* 0x2390 */
-    char pad28D0[0x6338 - 0x28D0];
-    Ent a6338[28];                 /* 0x6338 */
-} Obj;
-
-typedef struct {
-    float x, y, z;                 /* 0x0 */
-} Vec;
+#include "player.h"
 
 extern float sqrt_fast(float);
-extern void F_54CDC(float *, float *, float *, float, float, float);
+extern void blend_matrix(float *, float *, float *, float, float, float);
 
-void F_54C1C(Obj *o, float s)
+/* Mixes the fighter's matrices with the kept ones: the share s of the new. */
+void blend_pose(Player *o, float s)
 {
-    Ent *p, *q;
+    float (*p)[12], (*q)[12];
     float a, b;
     unsigned int i;
 
-    q = o->a2390;
-    p = o->a6338;
-    if ((o->w6C & 0x4000000) && (o->w0 & 0x20)) {
-        a = p->f24;
-        b = p->f2C;
+    q = o->fade_mtx;
+    p = o->mtx[0];
+    if ((o->mot_kind & 0x4000000) && (o->flag & 0x20)) {
+        a = (*p)[9];
+        b = (*p)[11];
     } else {
         b = 0.0f;
         a = 0.0f;
     }
     for (i = 0; i < 28; i++, p++, q++)
-        F_54CDC((float *)p, (float *)p, (float *)q, s, a, b);
+        blend_matrix(*p, *p, *q, s, a, b);
 }
 
-void F_54CDC(float *out, float *a, float *b, float t, float dx, float dz)
+/* Mixes two matrices and makes the axes of the result square again. */
+void blend_matrix(float *out, float *a, float *b, float t, float dx, float dz)
 {
-    Vec v, d, w, c;
+    Vec3 v, d, w, c;
     float s, len, k;
 
     s = 1.0 - t;

@@ -1,12 +1,12 @@
 /* FUNC 0x43A78 0x10 */
-typedef struct {
-    char pad[0x1A54];
-    unsigned short val;
-} G;
-register G *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-unsigned short *F_43A78(unsigned short *p)
+register Player *g asm("r14");
+
+/* Command 21: from when on getting up can be broken off with a punch or a kick. */
+MoveCmd *move_rise_cancel(MoveCmd *p)
 {
-    g->val = p[1];
-    return p + 2;
+    g->rise_cancel = p->n;
+    return p + 1;
 }

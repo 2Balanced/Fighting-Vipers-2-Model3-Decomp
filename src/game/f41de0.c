@@ -1,24 +1,21 @@
 /* FUNC 0x41DE0 0x48 */
-typedef struct {
-    char pad[0x6078];
-    signed char b;                          /* 0x6078 */
-    char pad2[0x607C - 0x6079];
-    unsigned char c;                        /* 0x607C */
-    unsigned char d;                        /* 0x607D */
-} Globals;
-register Globals *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-void F_41DE0(int a, int b, char **p)
+register Player *g asm("r14");
+
+/* Event 16: changes the face. */
+void event_face(int a, int b, Event **p)
 {
-    char *q = *p;
+    Event *q = *p;
 
-    g->b = q[3];
-    if (g->b > 4)
-        g->b = 0;
-    if (g->b != 0) {
-        g->d = 0;
-        g->c = 0;
+    g->eyes = q->n;
+    if ((signed char)g->eyes > 4)
+        g->eyes = 0;
+    if ((signed char)g->eyes != 0) {
+        g->blink_time = 0;
+        g->blink_flag = 0;
     }
-    q += 4;
+    q++;
     *p = q;
 }

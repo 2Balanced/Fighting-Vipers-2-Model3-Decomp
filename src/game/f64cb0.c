@@ -1,12 +1,8 @@
 /* FUNC 0x64CB0 0xC4 */
 /* RODATA 0xB1CF8 */
-typedef struct {
-    short v;      /* 0x0 */
-    short a;      /* 0x2 */
-    short b;      /* 0x4 */
-} Rec;
+#include "stage.h"
 
-extern Rec D_B1A38[];
+extern Floor D_B1A38[];
 extern unsigned char D_58FD9F;
 extern float D_580D58;
 
@@ -17,9 +13,10 @@ extern void mtx_scale_z(float);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
 
-void F_64CB0(void)
+/* Draws the floor. */
+void arena_draw_floor(void)
 {
-    if (D_B1A38[D_58FD9F].v >= 0) {
+    if (D_B1A38[D_58FD9F].floor >= 0) {
         mtx_push();
         switch (D_58FD9F) {
         case 1:
@@ -32,7 +29,7 @@ void F_64CB0(void)
         }
         mtx_scale_x(D_580D58);
         mtx_scale_z(D_580D58);
-        pmg_draw_model(D_B1A38[D_58FD9F].v);
+        pmg_draw_model(D_B1A38[D_58FD9F].floor);
         mtx_pop();
     }
 }

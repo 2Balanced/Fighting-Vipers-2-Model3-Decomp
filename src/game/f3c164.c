@@ -1,24 +1,21 @@
 /* FUNC 0x3C164 0x9C */
-typedef struct {
-    char pad[0x1F0];
-    short *font;        /* 0x1F0: font sheet, 4-byte header */
-    int pal;            /* 0x1F4: palette index */
-} TextCtl;
+#include "picture.h"
 
-extern TextCtl D_FFDE0004;
+extern Picture D_FFDE0004[];
 extern short D_30EDCC[];        /* text map, 64 cells per row */
 extern short D_3131CC[];        /* palette table */
 
-void F_3C164(short c, short x, short y)
+/* Puts digit c of picture 62, three tiles wide and two high. */
+void draw_digit_3x2(short c, short x, short y)
 {
     short *dst, *src, *d, *s;
     int pal;
     int i, j;
 
-    src = D_FFDE0004.font;
+    src = (short *)D_FFDE0004[62].map;
     src += 2;
     dst = &D_30EDCC[y * 64 + x];
-    pal = D_3131CC[D_FFDE0004.pal] * 16;
+    pal = D_3131CC[D_FFDE0004[62].set] * 16;
     src += c * 3;
     for (j = 0; j < 2; j++) {
         d = dst;

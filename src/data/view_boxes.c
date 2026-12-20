@@ -1,14 +1,12 @@
 /* DATA 0x27988C */
+#include "vec.h"
+
 /* Boxes around nine large models of the stage TOWER
 
-   F_67274 draws a model only when a corner of its box can be seen. */
-
-typedef struct {
-    float x, y, z;
-} Vec;
+   tower_draw_parts draws a model only when a corner of its box can be seen. */
 
 /* The eight corners of each box. */
-Vec D_27988C[][8] = {
+Vec3 D_27988C[][8] = {
     {{-204.73, -872.6, -232.03}, {-204.73, -872.6, 204.73}, {-204.73, 150.09, -232.03},
         {-204.73, 150.09, 204.73}, {224.12, -872.6, -232.03}, {224.12, -872.6, 204.73},
         {224.12, 150.09, -232.03}, {224.12, 150.09, 204.73}},

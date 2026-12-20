@@ -1,8 +1,9 @@
 /* FUNC 0x63754 0x2C */
-extern void F_62F50(int, int);
+extern void cpu_set_mode(int, int);
 
-void F_63754(int x)
+/* Chooses mode 13 (gacha) while shaking the stick helps. */
+void cpu_try_shake(int x)
 {
     if (x & 0x40000)
-        F_62F50(x, 13);
+        cpu_set_mode(x, 13);
 }

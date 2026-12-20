@@ -2,7 +2,8 @@
 extern int D_2750B8;
 extern unsigned char D_580E08;
 
-void F_730C4(void)
+/* Film: waits for the textures. */
+void demo_wait(void)
 {
     if (D_2750B8 != 0)
         return;

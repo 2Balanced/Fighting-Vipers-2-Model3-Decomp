@@ -1,16 +1,20 @@
 /* FUNC 0x35BE0 0x520 */
 /* RODATA 0xA0B2C */
 /* DATA 0x2742A4 */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC;
 extern char *D_1104A0;
 extern int D_580BF8[], D_300000[], D_300144[];
 extern int next_test_value(char *, char *);
-extern int F_33D68(unsigned char, int, int *);
+extern int jtag_mode_word(unsigned char, int, int *);
 extern void wait_time(int, int);
-extern void F_335A0();
-extern int F_33BB8();
+extern void jtag_scan();
+extern int jtag_scan_compare();
 extern void old_number_text(char *, unsigned int);
 extern void str_append(char *, char *);
 extern void str_copy(char *, int);
@@ -20,7 +24,8 @@ extern char *strcpy(char *, const char *);
 /* The menu for the polygon FIFO, ended by 0. */
 char *D_2742A4[] = {"Quick Test (walk 1's/0's)", "Full Test", "Refresh Test", 0};
 
-void F_35BE0(int mode)
+/* The test of the polygon FIFO. */
+void test_polygon_fifo(int mode)
 {
     char num[16];
     char text[0x80];
@@ -41,44 +46,46 @@ void F_35BE0(int mode)
             break;
         title = "Poly FIFO Quick Test";
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
-            F_33D68(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, D_580BF8);
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
-            F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-            F_33D68(0x77, 0x38000, D_580BF8);
-            F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
+            jtag_mode_word(0x77, 0x38000, D_580BF8);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
         }
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
-            F_33D68(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, D_580BF8);
             in[0] = a + 1;
-            F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
             in[0] = a;
-            F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-            F_33D68(0x77, 0x28000, D_580BF8);
-            r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in, "Venus Poly FIFO");
+            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
+            jtag_mode_word(0x77, 0x28000, D_580BF8);
+            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in,
+                                  "Venus Poly FIFO");
             if (r == 1) {
                 test = "Walk 1's";
                 break;
             }
         }
         if (r != 1) {
-            F_33D68(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, D_580BF8);
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
-                F_33D68(0x77, 0x38010, D_580BF8);
+                jtag_mode_word(0x77, 0x38010, D_580BF8);
                 in[0] = ~a;
-                F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
-                F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-                F_33D68(0x77, 0x38000, D_580BF8);
-                F_335A0(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
+                jtag_mode_word(0x77, 0x38000, D_580BF8);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
             }
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
-                F_33D68(0x77, 0x38010, D_580BF8);
+                jtag_mode_word(0x77, 0x38010, D_580BF8);
                 in[0] = ~a + 1;
-                F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
                 in[0] = ~a;
-                F_335A0(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-                F_33D68(0x77, 0x28000, D_580BF8);
-                r = F_33BB8(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in, "Venus Poly FIFO");
+                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
+                jtag_mode_word(0x77, 0x28000, D_580BF8);
+                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in,
+                                      "Venus Poly FIFO");
             if (r == 1) {
                 test = "Walk 0's";
                 break;

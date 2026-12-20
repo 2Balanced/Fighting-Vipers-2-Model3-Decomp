@@ -2,7 +2,8 @@
 extern unsigned char D_279651;
 extern void load_tileset_colors(int, int);
 
-void F_5E59C(void)
+/* Loads the colours of the ending, one tile set each time. */
+void load_ending_colors_step(void)
 {
     switch (D_279651) {
     case 0: load_tileset_colors(0x20, 2); break;

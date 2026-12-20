@@ -2,7 +2,8 @@
 extern unsigned char D_58145A, D_58145C, D_58FD9F;
 extern int D_11F024[];
 
-void F_6FF28(void)
+/* Bookkeeping: somebody goes on after a defeat. */
+void count_continue(void)
 {
     int *p;
     int idx;

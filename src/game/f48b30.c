@@ -1,28 +1,18 @@
 /* FUNC 0x48B30 0x58 */
-typedef struct {
-    char pad[0x4C];
-    int cur;                         /* 0x4C */
-    char pad2[0x84 - 0x50];
-    int other;                       /* 0x84 */
-    char pad3[0x1A2 - 0x88];
-    unsigned short kind;             /* 0x1A2 */
-} G;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[8];
-    unsigned short v;
-} Rec;
+register Player *g asm("r14");
 
-register G *g asm("r14");
+extern JumpCmd *find_move_command(unsigned short a, unsigned char b);
 
-extern Rec *F_411CC(unsigned short a, unsigned char b);
-
-void F_48B30(int a, int b)
+/* Notes the move that follows during the jump and when it can start. */
+void jump_set_next(int a, int b)
 {
-    Rec *r;
+    JumpCmd *r;
 
-    if ((r = F_411CC(a, 3)) != 0)
-        g->kind = r->v;
-    g->cur = a;
-    g->other = b;
+    if ((r = find_move_command(a, 3)) != 0)
+        g->land_lead = r->land;
+    g->action.w = a;
+    g->action_arg = b;
 }

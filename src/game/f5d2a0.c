@@ -1,9 +1,6 @@
 /* FUNC 0x5D2A0 0x3C0 */
 /* RODATA 0xB11E0 */
-typedef struct {
-    char pad0[0xF44];
-    unsigned int wF44;             /* 0xF44 */
-} Player;
+#include "player.h"
 
 extern char D_276E24[], D_276E54[], D_276E84[], D_276EB4[], D_276EE4[], D_276F14[];
 extern char D_276F44[], D_276F74[], D_276FA4[], D_276FD4[], D_277004[], D_277034[];
@@ -21,7 +18,8 @@ extern short D_279628;
 
 extern void copy_tile_colors(char *, int, int, int);
 
-void F_5D2A0(void)
+/* The halves of the body figure glow where the armour is loose or gone. */
+void glow_armor_colors(void)
 {
     char *a[30] = {
         D_276E24, D_276E84, D_276EE4, D_276F44, D_276FA4, D_277004,
@@ -55,10 +53,10 @@ void F_5D2A0(void)
     int n;
 
     p = D_7511C;
-    if (p->wF44 & 4)
+    if (p->armor_flag & 4)
         n = 2;
     else
-        n = p->wF44 & 1;
+        n = p->armor_flag & 1;
     switch (n) {
     case 1:
         copy_tile_colors(a[D_279628], 1, 0, 0x14);
@@ -69,10 +67,10 @@ void F_5D2A0(void)
         copy_tile_colors(c[D_279628], 2, 0, 0x14);
         break;
     }
-    if (p->wF44 & 8)
+    if (p->armor_flag & 8)
         n = 2;
     else
-        n = (p->wF44 >> 1) & 1;
+        n = (p->armor_flag >> 1) & 1;
     switch (n) {
     case 1:
         copy_tile_colors(b[D_279628], 1, 1, 0x14);
@@ -84,10 +82,10 @@ void F_5D2A0(void)
         break;
     }
     p = D_75120;
-    if (p->wF44 & 4)
+    if (p->armor_flag & 4)
         n = 2;
     else
-        n = p->wF44 & 1;
+        n = p->armor_flag & 1;
     switch (n) {
     case 1:
         copy_tile_colors(a[D_279628], 3, 0, 0x14);
@@ -98,10 +96,10 @@ void F_5D2A0(void)
         copy_tile_colors(c[D_279628], 4, 0, 0x14);
         break;
     }
-    if (p->wF44 & 8)
+    if (p->armor_flag & 8)
         n = 2;
     else
-        n = (p->wF44 >> 1) & 1;
+        n = (p->armor_flag >> 1) & 1;
     switch (n) {
     case 1:
         copy_tile_colors(b[D_279628], 3, 1, 0x14);
@@ -117,7 +115,8 @@ void F_5D2A0(void)
         D_279628 = 0;
 }
 
-int F_5D640(short n)
+/* The step after n of the thirty in which the body figure glows. Nothing calls it. */
+int next_armor_color(short n)
 {
     n++;
     if (n >= 0x1E)

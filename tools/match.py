@@ -7,8 +7,8 @@ Each source file holds directives in comments:
     /* RODATA 0xA0EE0 */         where the file's .rodata (float constants,
                                  switch tables if any) sits in the original
     /* FLAGS -O2 -mcpu=603 */    cc1 flags (default: DEFAULT_FLAGS below)
-External symbols named D_<hex> / F_<hex> resolve to that address; others can be
-given with /* SYM name 0xaddr */.
+External symbols named D_<hex> / F_<hex> resolve to that address, others to the one in
+symbols.txt or in /* SYM name 0xaddr */.
 
 usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] <file.c|pattern>...
        e.g. src/game/*.c   (default TAG: gcc-960510-sega)

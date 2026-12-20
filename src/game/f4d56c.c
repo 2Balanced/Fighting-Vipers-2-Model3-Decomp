@@ -1,7 +1,8 @@
 /* FUNC 0x4D56C 0x24 */
-extern int F_4D5B4(int);
+extern int cancel_throw(int);
 
-int F_4D56C(void)
+/* Action 45 (NAGE_CANCEL): a throw that comes to nothing. */
+int act_throw_cancel(void)
 {
-    return F_4D5B4(0);
+    return cancel_throw(0);
 }

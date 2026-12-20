@@ -1,14 +1,14 @@
 /* FUNC 0x41990 0x2C */
-typedef struct {
-    char pad[0x6C];
-    unsigned int mask;    /* 0x6C */
-} G;
-register G *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-void F_41990(int a, int b, char **pp)
+register Player *g asm("r14");
+
+/* Event 6: clears a bit of the status. */
+void event_no_status(int a, int b, Event **pp)
 {
-    char *p = *pp;
+    Event *p = *pp;
 
-    g->mask &= ~(1 << (31 - (unsigned char)p[3]));
-    *pp = p + 4;
+    g->mot_kind &= ~(1 << (31 - p->n));
+    *pp = p + 1;
 }

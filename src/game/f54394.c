@@ -1,5 +1,6 @@
 /* FUNC 0x54394 0x88 */
-void F_54394(float *a, float *b, unsigned char flags)
+/* Exchanges the places of two bones; flags says which values change their sign. */
+void mirror_swap_places(float *a, float *b, unsigned char flags)
 {
     float t, u;
 

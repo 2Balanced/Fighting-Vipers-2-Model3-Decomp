@@ -1,72 +1,52 @@
 /* FUNC 0x4967C 0xCC */
-typedef struct {
-    char pad0[0x2];
-    unsigned short f2;             /* 0x2 */
-    char pad4[0xA - 0x4];
-    unsigned short fA;             /* 0xA */
-    char padC[0xE - 0xC];
-    unsigned short fE;             /* 0xE */
-    char pad10[0x56 - 0x10];
-    unsigned short f56;            /* 0x56 */
-    unsigned short f58;            /* 0x58 */
-} Obj;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    int a0;                        /* 0x0 */
-    char pad4[0x6C - 0x4];
-    int w6C;                       /* 0x6C */
-    char pad70[0x8C - 0x70];
-    Obj *p8C;                      /* 0x8C */
-    char pad90[0x19E0 - 0x90];
-    int w19E0;                     /* 0x19E0 */
-    char pad19E4[0x1A38 - 0x19E4];
-    unsigned short h1A38;          /* 0x1A38 */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern void set_motion_turn_phase(unsigned short n);
+extern int set_motion(unsigned short n);
+extern void set_motion_keep_phase(unsigned short n);
+extern void player_hurry_motion(void);
 
-extern void F_4913C(unsigned short n);
-extern int F_42E38(unsigned short n);
-extern void F_49098(unsigned short n);
-extern void F_492DC(void);
-
-void F_4967C(void)
+/* Action 6 (SY_BWALK): walking back while crouching. */
+void act_crouch_walk_back(void)
 {
-    int a = g->w6C;
-    int b = g->w19E0;
-    Obj *s = g->p8C;
+    int a = g->mot_kind;
+    int b = g->motd_kind;
+    MoveList *s = g->moves;
     unsigned short v;
 
     if (!(a & 0x10000000)) {
-        v = s->fE;
-        if (g->h1A38 & 0x80)
-            F_4913C(v);
+        v = s->duck_walk_b;
+        if (g->stance_from & 0x80)
+            set_motion_turn_phase(v);
         else
-            F_42E38(v);
-        F_492DC();
+            set_motion(v);
+        player_hurry_motion();
     } else {
         if ((a & 0x300000) != 0x300000) {
-            v = s->f56;
-            if (g->a0 < 0 || (g->h1A38 & 0x80))
-                F_42E38(v);
+            v = s->crouch_walk_b_start;
+            if (g->flag < 0 || (g->stance_from & 0x80))
+                set_motion(v);
             else {
-                v = s->fE;
+                v = s->duck_walk_b;
                 if (b & 0x800000)
-                    F_42E38(v);
+                    set_motion(v);
                 else {
-                    F_49098(v);
-                    F_492DC();
+                    set_motion_keep_phase(v);
+                    player_hurry_motion();
                 }
             }
         } else {
-            if (g->a0 < 0) {
+            if (g->flag < 0) {
                 if (a & 0x40000000)
-                    F_42E38(s->f56);
+                    set_motion(s->crouch_walk_b_start);
                 else
-                    F_42E38(s->f58);
+                    set_motion(s->crouch_walk_b);
             } else {
-                if (!(g->h1A38 & 0x80))
-                    F_492DC();
+                if (!(g->stance_from & 0x80))
+                    player_hurry_motion();
             }
         }
     }

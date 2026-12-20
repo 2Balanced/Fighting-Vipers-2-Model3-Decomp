@@ -1,15 +1,14 @@
 /* FUNC 0x425B8 0x2C */
-typedef struct {
-    char pad[0x5DF8];
-    unsigned int flags;
-} Glo;
+#include "move.h"
+#include "player.h"
 
-register Glo *g asm("r14");
+register Player *g asm("r14");
 
-void F_425B8(int a, int b, unsigned char **pp)
+/* Event 47: sets a bit of the flags for turning towards the opponent. */
+void event_turn_flag(int a, int b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
 
-    g->flags |= 1 << (31 - p[3]);
-    *pp = p + 4;
+    g->turn_flag |= 1 << (31 - p->n);
+    *pp = p + 1;
 }

@@ -1,14 +1,13 @@
 /* FUNC 0x380F4 0x10 */
-typedef struct {
-    char pad[4];
-    void (*fn)(void);   /* 0x4 */
-} Obj;
+#include "task.h"
 
-register Obj *cur asm("r12");
+register Task *cur asm("r12");
 
-extern void F_38104(void);
+extern void game_disp_step(void);
 
-void F_380F4(void)
+/* First call of the task "game_disp", which puts the two-dimensional pictures of the screen
+   together. */
+void game_disp(void)
 {
-    cur->fn = F_38104;
+    cur->routine = game_disp_step;
 }

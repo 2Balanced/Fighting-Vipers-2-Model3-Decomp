@@ -1,11 +1,8 @@
 /* FUNC 0x5B6E4 0xBC */
 /* DATA 0x2774C4 */
-typedef struct {
-    char pad[0xF44];
-    int flags;                      /* 0xF44 */
-} Obj;
+#include "player.h"
 
-extern Obj *D_7511C, *D_75120;
+extern Player *D_7511C, *D_75120;
 extern void copy_tile_colors(void *, int, int, int);
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
@@ -32,16 +29,17 @@ Colour D_277564[] = {
     0x0000, 0x0000, 0x0000,
 };
 
-void F_5B6E4(void)
+/* The energy bar turns yellow when half of the armour is gone and red when all of it is. */
+void load_lost_armor_colors(void)
 {
     int v;
 
-    v = D_7511C->flags & 0xC;
+    v = D_7511C->armor_flag & 0xC;
     if (v)
         copy_tile_colors(D_2774C4, 5, 0, 0x50);
     if (v == 0xC)
         copy_tile_colors(D_277564, 5, 0, 0x50);
-    v = D_75120->flags & 0xC;
+    v = D_75120->armor_flag & 0xC;
     if (v)
         copy_tile_colors(D_2774C4, 6, 0, 0x50);
     if (v == 0xC)

@@ -1,31 +1,29 @@
 /* FUNC 0x60798 0x59C */
 /* RODATA 0xB1728 */
 /* DATA 0x279690 */
-/* Blinking messages on the free side of the character select: insert coin / press start, credits, wins. */
-typedef struct {
-    char pad0[0x180];
-    unsigned char wins[2];         /* 0x180 */
-} Book;
+#include "book.h"
 
 extern unsigned short D_273FD8[], D_273F30[], D_27414C[], D_2741A0[], D_27402C[], D_274080[], D_273F84[];
-extern Book D_11F024;
+extern Bookkeeping D_11F024;
 extern int D_5819F8;
 extern unsigned char D_58FDAA, D_580D7C, D_120557, D_580D75;
 extern signed char D_580D7A;
 extern const signed char D_B30D4[];
-extern void F_3BC18();
-extern void F_3BE94(short, short, short, short, short);
-extern void F_3C384(char *, short, short, short);
-extern int F_3DD5C(char *, const char *, ...);
+extern void draw_tiles();
+extern void erase_tiles(short, short, short, short, short);
+extern void draw_big_text(char *, short, short, short);
+extern int sprintf(char *, const char *, ...);
 
 unsigned char D_279690 = 0;
 
-void F_60798(void)
+/* The blinking messages on the free side during the choice: INSERT COIN(S), PRESS START BUTTON,
+   credits or wins. */
+void draw_select_credits(void)
 {
     unsigned short x[2] = { 6, 0x24 };
     unsigned short x2[2] = { 6, 0x24 };
     char buf[4];
-    unsigned char win[2] = { D_11F024.wins[0], D_11F024.wins[1] };
+    unsigned char win[2] = { D_11F024.left[0], D_11F024.left[1] };
     unsigned short *spr[7] = { D_273FD8, D_273F30, D_27414C, D_2741A0, D_27402C, D_274080, D_273F84 };
     int k = 0;
     int s;
@@ -98,26 +96,26 @@ void F_60798(void)
             }
         }
         if ((D_5819F8 & 0x1F) <= 0x18) {
-            F_3BC18(spr[k], 0x2F, x[side], 0x2D, 0);
+            draw_tiles(spr[k], 0x2F, x[side], 0x2D, 0);
             if (k == 1) {
-                F_3DD5C(buf, "%d", win[0]);
-                F_3C384(buf, x2[side] + 0x10, 0x2D, 4);
+                sprintf(buf, "%d", win[0]);
+                draw_big_text(buf, x2[side] + 0x10, 0x2D, 4);
                 if (D_580D7A > 1) {
                     if (D_120557 != 1) {
-                        F_3DD5C(buf, "%s", "/");
-                        F_3C384(buf, x2[side] + 0x11, 0x2D, 4);
-                        F_3DD5C(buf, "%d", D_580D7A);
-                        F_3C384(buf, x2[side] + 0x12, 0x2D, 4);
+                        sprintf(buf, "%s", "/");
+                        draw_big_text(buf, x2[side] + 0x11, 0x2D, 4);
+                        sprintf(buf, "%d", D_580D7A);
+                        draw_big_text(buf, x2[side] + 0x12, 0x2D, 4);
                     } else {
-                        F_3DD5C(buf, "%s", "/");
-                        F_3C384(buf, x2[side] + 0x12, 0x2D, 4);
-                        F_3DD5C(buf, "%d", D_580D7A);
-                        F_3C384(buf, x2[side] + 0x13, 0x2D, 4);
+                        sprintf(buf, "%s", "/");
+                        draw_big_text(buf, x2[side] + 0x12, 0x2D, 4);
+                        sprintf(buf, "%d", D_580D7A);
+                        draw_big_text(buf, x2[side] + 0x13, 0x2D, 4);
                     }
                 }
             }
         } else {
-            F_3BE94(0x14, 2, x[side], 0x2D, 0);
+            erase_tiles(0x14, 2, x[side], 0x2D, 0);
         }
     } else {
         if (win[side] == 0) {
@@ -168,26 +166,26 @@ void F_60798(void)
             }
         }
         if ((D_5819F8 & 0x1F) <= 0x18) {
-            F_3BC18(spr[k], 0x2F, x[side], 0x2D, 0);
+            draw_tiles(spr[k], 0x2F, x[side], 0x2D, 0);
             if (k == 1) {
-                F_3DD5C(buf, "%d", win[side]);
-                F_3C384(buf, x2[side] + 0x10, 0x2D, 4);
+                sprintf(buf, "%d", win[side]);
+                draw_big_text(buf, x2[side] + 0x10, 0x2D, 4);
                 if (D_580D7A > 1) {
                     if (D_120557 != 1) {
-                        F_3DD5C(buf, "%s", "/");
-                        F_3C384(buf, x2[side] + 0x11, 0x2D, 4);
-                        F_3DD5C(buf, "%d", D_580D7A);
-                        F_3C384(buf, x2[side] + 0x12, 0x2D, 4);
+                        sprintf(buf, "%s", "/");
+                        draw_big_text(buf, x2[side] + 0x11, 0x2D, 4);
+                        sprintf(buf, "%d", D_580D7A);
+                        draw_big_text(buf, x2[side] + 0x12, 0x2D, 4);
                     } else {
-                        F_3DD5C(buf, "%s", "/");
-                        F_3C384(buf, x2[side] + 0x12, 0x2D, 4);
-                        F_3DD5C(buf, "%d", D_580D7A);
-                        F_3C384(buf, x2[side] + 0x13, 0x2D, 4);
+                        sprintf(buf, "%s", "/");
+                        draw_big_text(buf, x2[side] + 0x12, 0x2D, 4);
+                        sprintf(buf, "%d", D_580D7A);
+                        draw_big_text(buf, x2[side] + 0x13, 0x2D, 4);
                     }
                 }
             }
         } else {
-            F_3BE94(0x14, 2, x[side], 0x2D, 0);
+            erase_tiles(0x14, 2, x[side], 0x2D, 0);
         }
     }
 }

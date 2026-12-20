@@ -1,18 +1,16 @@
 /* FUNC 0x4BBF8 0x34 */
-typedef struct {
-    char pad0[0x1A8A];
-    signed char f1a8a;      /* 0x1A8A */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
 /* Takes a signed char: with an int parameter the extsb lands in r3. */
-extern void F_43E84(signed char);
+extern void player_take_damage(signed char);
 
-void F_4BBF8(void)
+/* Takes the damage that this way of landing costs. */
+void take_landing_damage(void)
 {
-    signed char v = g->f1a8a;
+    signed char v = g->fall_damage;
 
     if (v)
-        F_43E84(v);
+        player_take_damage(v);
 }

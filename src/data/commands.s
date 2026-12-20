@@ -10,7 +10,6 @@
 
     .section .rodata
 
-
 # BAHN and KUMA
 entry   D_EE0C4
     case 1, .L_EE2CC
@@ -391,7 +390,7 @@ entry   D_EE0C4
     do_move_forget M_CAN_KICK, 0x1A00
 .L_EE970:
     or_else .L_EE9F8
-      if_78 22
+      if_throw 22
       try .L_EE9A4
         held UP
         then .L_EE998
@@ -420,23 +419,23 @@ entry   D_EE0C4
       do_move M_TACKLE_N
 .L_EEA0C:
     try .L_EEA20
-      if_78 6
+      if_throw 6
       do_move M_ATOM_N, 0xC80
 .L_EEA20:
     try .L_EEA34
-      if_78 7
+      if_throw 7
       do_move M_ATOM_SY_N, 0xC80
 .L_EEA34:
     try .L_EEA84
       try .L_EEA64
-        if_78 2
+        if_throw 2
         try .L_EEA5C
           if_flag 1
           do_move M_SARHA_RYK_NA, 0xC08
 .L_EEA5C:
         do_move M_DMY_SARHA_RYK_NA, 0xC08
 .L_EEA64:
-      if_78 4
+      if_throw 4
       try .L_EEA7C
         if_flag 1
         do_move M_L_KOKOKO_N, 0xC04
@@ -456,7 +455,7 @@ entry   D_EE0C4
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_HUMMER_C_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_HUMMER_C_N, 0xC00, 0x40000000
 .L_EEAD0:
     try .L_EEB04
       within 31
@@ -466,40 +465,40 @@ entry   D_EE0C4
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DAIDEN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DAIDEN_N, 0xC00, 0x80000000
 .L_EEB04:
     try .L_EEB20
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SINKU_NAGE, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SINKU_NAGE, 0xC00, 0x80000000
 .L_EEB20:
     try .L_EEB5C
       within 6
       pressed FORWARD
       try .L_EEB4C
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_PACHIKI_KABE_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_PACHIKI_KABE_N, 0x1E01, 0x8
 .L_EEB4C:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_PACHIKI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_PACHIKI_N, 0xC00, 0x80000000
 .L_EEB5C:
     try .L_EEB78
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
 .L_EEB78:
     try .L_EEB8C
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_EEB8C:
     try .L_EEC24
       try .L_EEBB0
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_EEBB0:
       try .L_EEBCC
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_EEBCC:
       then .L_EEBE4
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_EP_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_EP_N, 0xC00, 0x80000000
 .L_EEBE4:
       is 5
       load_w 0x2330
@@ -524,7 +523,7 @@ entry   D_EE0C4
       held BACK
       held 0
       try .L_EEC60
-        if_78 24
+        if_throw 24
         do_move M_TETSUZAN_B
 .L_EEC60:
       do_move M_TETSUZAN
@@ -632,7 +631,7 @@ entry   D_EE0C4
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_EEEB4
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_EEEB4:
       do_move M_HAZUSI_A2
@@ -668,45 +667,45 @@ entry   D_EE0C4
           if_no_flag 6
           try .L_EEF7C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_EEF7C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_EEF84:
         try .L_EEF98
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_EEF98:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_EEFA0:
       try .L_EEFC8
         if_no_flag 6
         try .L_EEFC0
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_EEFC0:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_EEFC8:
       try .L_EEFDC
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_EEFDC:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_EEFE4:
       try .L_EEFF8
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_EEFF8:
       try .L_EF00C
         held BACK
-        do_grip_foe M_GA_UPPER
+        do_after_shift M_GA_UPPER
 .L_EF00C:
-      do_grip_foe M_GA_HIJI
+      do_after_shift M_GA_HIJI
 .L_EF014:
       try .L_EF028
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_EF028:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_EF030:
     no_move
 .L_EF034:
@@ -934,23 +933,23 @@ entry   D_EE0C4
     do_move_side 0, 0x1D40
 .L_EF488:
     try .L_EF49C
-      if_124 6
+      if_answer 6
       goto .L_EF4AC
 .L_EF49C:
     no_move
 .L_EF4A0:
     try .L_EF5D8
-      if_124 5
+      if_answer 5
 .L_EF4AC:
       or_else .L_EF5D4
-        if_no_124 0
+        if_no_answer 0
         try .L_EF4DC
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_EF4DC:
         try .L_EF504
@@ -959,15 +958,15 @@ entry   D_EE0C4
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_EF504:
         try .L_EF520
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_EF520:
         try .L_EF544
@@ -975,8 +974,8 @@ entry   D_EE0C4
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_EF544:
         try .L_EF56C
@@ -985,34 +984,34 @@ entry   D_EE0C4
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_EF56C:
         try .L_EF588
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_EF588:
         try .L_EF5A4
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_EF5A4:
         try .L_EF5C0
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_EF5C0:
         try .L_EF5D4
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_EF5D4:
       no_move
@@ -1218,7 +1217,7 @@ entry   D_EF5DC
       do_move M_BM_TA_PU10
 .L_EFB10:
     then .L_EFB2C
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_BM_TA_PU10
 .L_EFB2C:
     case 1, .L_EFB98
@@ -1416,7 +1415,7 @@ entry   D_EF5DC
     do_move M_HIKI_MDKI01
 .L_EFF80:
     or_else .L_F0008
-      if_78 22
+      if_throw 22
       try .L_EFFB4
         held UP
         then .L_EFFA8
@@ -1445,23 +1444,23 @@ entry   D_EF5DC
       do_move M_TACKLE_N
 .L_F001C:
     try .L_F0030
-      if_78 6
+      if_throw 6
       do_move M_GMS_N, 0xC80
 .L_F0030:
     try .L_F0044
-      if_78 7
+      if_throw 7
       do_move M_GMS_SYA_N, 0xC80
 .L_F0044:
     try .L_F0094
       try .L_F0074
-        if_78 2
+        if_throw 2
         try .L_F006C
           if_flag 1
           do_move M_R_KAKAE_N, 0xC08
 .L_F006C:
         do_move M_DMY_R_KAKAE_N, 0xC08
 .L_F0074:
-      if_78 4
+      if_throw 4
       try .L_F008C
         if_flag 1
         do_move M_L_LLL_N, 0xC04
@@ -1481,11 +1480,11 @@ entry   D_EF5DC
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
 .L_F00E0:
     try .L_F00FC
       button_held BIT_DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DMY_BRA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DMY_BRA_N, 0xC00, 0x80000000
 .L_F00FC:
     try .L_F0130
       within 24
@@ -1495,7 +1494,7 @@ entry   D_EF5DC
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
 .L_F0130:
     try .L_F0164
       within 40
@@ -1505,7 +1504,7 @@ entry   D_EF5DC
       held FORWARD + DOWN
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BUNNAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BUNNAGE_N, 0xC00, 0x80000000
 .L_F0164:
     try .L_F0198
       within 40
@@ -1515,23 +1514,23 @@ entry   D_EF5DC
       held BACK + DOWN
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DMY_WIND_BRK_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DMY_WIND_BRK_N, 0xC00, 0x80000000
 .L_F0198:
     try .L_F01AC
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F01AC:
     try .L_F0200
       button_free BIT_DOWN
       try .L_F01D4
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F01D4:
       try .L_F01F0
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_F01F0:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ATAMA_BM_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ATAMA_BM_N, 0xC00, 0x80000000
 .L_F0200:
     or_else .L_F0214
       if_status 28
@@ -1554,7 +1553,7 @@ entry   D_EF5DC
       goto .L_EFD78
 .L_F0264:
     try .L_F028C
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -1699,45 +1698,45 @@ entry   D_EF5DC
           if_no_flag 6
           try .L_F05BC
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F05BC:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F05C4:
         try .L_F05D8
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F05D8:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F05E0:
       try .L_F0608
         if_no_flag 6
         try .L_F0600
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F0600:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F0608:
       try .L_F061C
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F061C:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F0624:
       try .L_F0638
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_F0638:
       try .L_F064C
         held BACK
-        do_grip_foe M_GA_URAKEN_MID
+        do_after_shift M_GA_URAKEN_MID
 .L_F064C:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_F0654:
       try .L_F0668
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F0668:
-      do_grip_foe M_GA_SKICK
+      do_after_shift M_GA_SKICK
 .L_F0670:
     no_move
 .L_F0674:
@@ -1972,23 +1971,23 @@ entry   D_EF5DC
     do_move_side 0, 0x1D40
 .L_F0AF0:
     try .L_F0B04
-      if_124 6
+      if_answer 6
       goto .L_F0B14
 .L_F0B04:
     no_move
 .L_F0B08:
     try .L_F0C40
-      if_124 5
+      if_answer 5
 .L_F0B14:
       or_else .L_F0C3C
-        if_no_124 0
+        if_no_answer 0
         try .L_F0B44
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F0B44:
         try .L_F0B6C
@@ -1997,15 +1996,15 @@ entry   D_EF5DC
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F0B6C:
         try .L_F0B88
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F0B88:
         try .L_F0BAC
@@ -2013,8 +2012,8 @@ entry   D_EF5DC
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F0BAC:
         try .L_F0BD4
@@ -2023,34 +2022,34 @@ entry   D_EF5DC
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F0BD4:
         try .L_F0BF0
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F0BF0:
         try .L_F0C0C
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F0C0C:
         try .L_F0C28
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F0C28:
         try .L_F0C3C
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F0C3C:
       no_move
@@ -2425,7 +2424,7 @@ entry   D_F0C44
     do_move_forget M_CAN_KICK, 0x1A00
 .L_F1510:
     or_else .L_F1598
-      if_78 22
+      if_throw 22
       try .L_F1544
         held UP
         then .L_F1538
@@ -2454,23 +2453,23 @@ entry   D_F0C44
       do_move M_TACKLE_N
 .L_F15AC:
     try .L_F15C0
-      if_78 6
+      if_throw 6
       do_move M_ATOM_N, 0xC80
 .L_F15C0:
     try .L_F15D4
-      if_78 7
+      if_throw 7
       do_move M_ATOM_SY_N, 0xC80
 .L_F15D4:
     try .L_F1624
       try .L_F1604
-        if_78 2
+        if_throw 2
         try .L_F15FC
           if_flag 1
           do_move M_SARHA_RYK_NA, 0xC08
 .L_F15FC:
         do_move M_DMY_SARHA_RYK_NA, 0xC08
 .L_F1604:
-      if_78 4
+      if_throw 4
       try .L_F161C
         if_flag 1
         do_move M_SARHA_LYK_NA, 0xC04
@@ -2490,7 +2489,7 @@ entry   D_F0C44
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_HIZAGERI3_N_WA, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_HIZAGERI3_N_WA, 0xC00, 0x40000000
 .L_F1670:
     try .L_F169C
       within 32
@@ -2498,7 +2497,7 @@ entry   D_F0C44
       allow UP, 255
       held UP
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TA_EBI_NAGE, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TA_EBI_NAGE, 0xC00, 0x80000000
 .L_F169C:
     try .L_F16CC
       within 31
@@ -2507,31 +2506,31 @@ entry   D_F0C44
       held BACK + DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BA_02_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BA_02_N, 0xC00, 0x80000000
 .L_F16CC:
     try .L_F16EC
       within 6
       pressed FORWARD
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_JEF_INO_3P_NA, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_JEF_INO_3P_NA, 0xC00, 0x80000000
 .L_F16EC:
     try .L_F1708
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
 .L_F1708:
     try .L_F171C
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F171C:
     try .L_F176C
       try .L_F1740
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F1740:
       try .L_F175C
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_F175C:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_N, 0xC00, 0x80000000
 .L_F176C:
     no_move
 .L_F1770:
@@ -2753,7 +2752,7 @@ entry   D_F0C44
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_F1CB4
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_F1CB4:
       do_move M_HAZUSI_A2
@@ -2789,45 +2788,45 @@ entry   D_F0C44
           if_no_flag 6
           try .L_F1D7C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F1D7C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F1D84:
         try .L_F1D98
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F1D98:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F1DA0:
       try .L_F1DC8
         if_no_flag 6
         try .L_F1DC0
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F1DC0:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F1DC8:
       try .L_F1DDC
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F1DDC:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F1DE4:
       try .L_F1DF8
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_F1DF8:
       try .L_F1E0C
         held BACK
-        do_grip_foe M_GA_UPPER
+        do_after_shift M_GA_UPPER
 .L_F1E0C:
-      do_grip_foe M_GA_HIJI
+      do_after_shift M_GA_HIJI
 .L_F1E14:
       try .L_F1E28
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F1E28:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_F1E30:
     no_move
 .L_F1E34:
@@ -2883,7 +2882,7 @@ entry   D_F0C44
 .L_F1F14:
     try .L_F1F30
       if_action_bit 15
-      do_grip M_SARA_FACNEK_MISS, 0x2F00, M_SARA_FACNEK_NA, 0xC00, 0x80000000
+      do_throw M_SARA_FACNEK_MISS, 0x2F00, M_SARA_FACNEK_NA, 0xC00, 0x80000000
 .L_F1F30:
     try .L_F1F48
       if_mode 7
@@ -3081,23 +3080,23 @@ entry   D_F0C44
     do_move_side 0, 0x1D40
 .L_F230C:
     try .L_F2320
-      if_124 6
+      if_answer 6
       goto .L_F2330
 .L_F2320:
     no_move
 .L_F2324:
     try .L_F245C
-      if_124 5
+      if_answer 5
 .L_F2330:
       or_else .L_F2458
-        if_no_124 0
+        if_no_answer 0
         try .L_F2360
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F2360:
         try .L_F2388
@@ -3106,15 +3105,15 @@ entry   D_F0C44
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F2388:
         try .L_F23A4
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F23A4:
         try .L_F23C8
@@ -3122,8 +3121,8 @@ entry   D_F0C44
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F23C8:
         try .L_F23F0
@@ -3132,34 +3131,34 @@ entry   D_F0C44
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F23F0:
         try .L_F240C
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F240C:
         try .L_F2428
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F2428:
         try .L_F2444
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F2444:
         try .L_F2458
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F2458:
       no_move
@@ -3233,7 +3232,7 @@ entry   D_F2460
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_F2924
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE1
 .L_F26E8:
     by_stick .L_F26F8, .L_F2724, .L_F282C
@@ -3319,23 +3318,23 @@ entry   D_F2460
     try .L_F28B4
       nearer_than 1.3
       then .L_F2924
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_F28B4:
     try .L_F28DC
       held FORWARD
       then .L_F2924
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE2
 .L_F28DC:
     try .L_F2908
       farther_than 2.0
       then .L_F2924
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE2
 .L_F2908:
     then .L_F2924
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_GRE1
 .L_F2924:
     case 1, .L_F29CC
@@ -3595,7 +3594,7 @@ entry   D_F2460
     do_move_forget M_CAN_KICK, 0x1A00
 .L_F2EF0:
     or_else .L_F2F78
-      if_78 22
+      if_throw 22
       try .L_F2F24
         held UP
         then .L_F2F18
@@ -3624,23 +3623,23 @@ entry   D_F2460
       do_move M_TACKLE_N
 .L_F2F8C:
     try .L_F2FA0
-      if_78 6
+      if_throw 6
       do_move M_HASE_N, 0xC80
 .L_F2FA0:
     try .L_F2FB4
-      if_78 7
+      if_throw 7
       do_move M_HASE_SYA_N, 0xC80
 .L_F2FB4:
     try .L_F3004
       try .L_F2FE4
-        if_78 2
+        if_throw 2
         try .L_F2FDC
           if_flag 1
           do_move M_R_FLANKEN_N, 0xC08
 .L_F2FDC:
         do_move M_DMY_R_FLANKEN_N, 0xC08
 .L_F2FE4:
-      if_78 4
+      if_throw 4
       try .L_F2FFC
         if_flag 1
         do_move M_L_FLANKEN_N, 0xC04
@@ -3660,7 +3659,7 @@ entry   D_F2460
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, 19320, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, 19320, 0xC00, 0x40000000
 .L_F3050:
     try .L_F307C
       within 24
@@ -3668,18 +3667,18 @@ entry   D_F2460
       allow FORWARD, 255
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ARM_BREAK_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ARM_BREAK_N, 0xC00, 0x80000000
 .L_F307C:
     try .L_F30A4
       within 24
       held BACK
       allow BACK + DOWN, 6
       held DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SUKUI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SUKUI_N, 0xC00, 0x80000000
 .L_F30A4:
     try .L_F30C0
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SEXY_BRONCO_SP_NA, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SEXY_BRONCO_SP_NA, 0xC00, 0x80000000
 .L_F30C0:
     try .L_F30EC
       within 24
@@ -3687,7 +3686,7 @@ entry   D_F2460
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_G_TRD_N_EP, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_G_TRD_N_EP, 0xC00, 0x80000000
 .L_F30EC:
     try .L_F311C
       within 31
@@ -3696,22 +3695,22 @@ entry   D_F2460
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_G_LEGS_N_EP, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_G_LEGS_N_EP, 0xC00, 0x80000000
 .L_F311C:
     try .L_F3130
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F3130:
     try .L_F3180
       try .L_F3154
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F3154:
       try .L_F3170
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_DROP_WAL_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_DROP_WAL_N, 0x1E01, 0x8
 .L_F3170:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ATTA_GU_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ATTA_GU_N, 0xC00, 0x80000000
 .L_F3180:
     or_else .L_F3194
       if_status 28
@@ -3772,7 +3771,7 @@ entry   D_F2460
       do_move M_SKATE_KI_01
 .L_F32CC:
     try .L_F3370
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -3950,7 +3949,7 @@ entry   D_F2460
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_F3708
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_F3708:
       do_move M_HAZUSI_A2
@@ -3986,37 +3985,37 @@ entry   D_F2460
           if_no_flag 6
           try .L_F37D0
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F37D0:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F37D8:
         try .L_F37EC
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F37EC:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F37F4:
       try .L_F381C
         if_no_flag 6
         try .L_F3814
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F3814:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F381C:
       try .L_F3830
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F3830:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F3838:
-      do_grip_foe M_GRA_BINTA
+      do_after_shift M_GRA_BINTA
 .L_F3840:
       try .L_F3854
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F3854:
-      do_grip_foe M_TA_UP_KICK03
+      do_after_shift M_TA_UP_KICK03
 .L_F385C:
     no_move
 .L_F3860:
@@ -4279,23 +4278,23 @@ entry   D_F2460
     do_move_side 0, 0x1D40
 .L_F3D6C:
     try .L_F3D80
-      if_124 6
+      if_answer 6
       goto .L_F3D90
 .L_F3D80:
     no_move
 .L_F3D84:
     try .L_F3EBC
-      if_124 5
+      if_answer 5
 .L_F3D90:
       or_else .L_F3EB8
-        if_no_124 0
+        if_no_answer 0
         try .L_F3DC0
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F3DC0:
         try .L_F3DE8
@@ -4304,15 +4303,15 @@ entry   D_F2460
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F3DE8:
         try .L_F3E04
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F3E04:
         try .L_F3E28
@@ -4320,8 +4319,8 @@ entry   D_F2460
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F3E28:
         try .L_F3E50
@@ -4330,34 +4329,34 @@ entry   D_F2460
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F3E50:
         try .L_F3E6C
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F3E6C:
         try .L_F3E88
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F3E88:
         try .L_F3EA4
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F3EA4:
         try .L_F3EB8
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F3EB8:
       no_move
@@ -4888,7 +4887,7 @@ entry   D_F3EC0
     do_move_forget M_CAN_PK, 0x1A00
 .L_F4B4C:
     or_else .L_F4BD4
-      if_78 22
+      if_throw 22
       try .L_F4B80
         held UP
         then .L_F4B74
@@ -4917,10 +4916,10 @@ entry   D_F3EC0
       do_move M_TACKLE_N
 .L_F4BE8:
     try .L_F4C1C
-      if_78 6
+      if_throw 6
       try .L_F4C10
-        if_78 24
-        if_78 30
+        if_throw 24
+        if_throw 30
         held BACK
         do_move M_HIZA_KAKU_KABE_N, 0x1E01
 .L_F4C10:
@@ -4928,23 +4927,23 @@ entry   D_F3EC0
       do_move M_HIZA_KAKU_N, 0xC80
 .L_F4C1C:
     try .L_F4C30
-      if_78 6
+      if_throw 6
       do_move M_HASE_N, 0xC80
 .L_F4C30:
     try .L_F4C44
-      if_78 7
+      if_throw 7
       do_move M_HASE_SYA_N, 0xC80
 .L_F4C44:
     try .L_F4C94
       try .L_F4C74
-        if_78 2
+        if_throw 2
         try .L_F4C6C
           if_flag 1
           do_move M_R_FLANKEN_N, 0xC08
 .L_F4C6C:
         do_move M_DMY_R_FLANKEN_N, 0xC08
 .L_F4C74:
-      if_78 4
+      if_throw 4
       try .L_F4C8C
         if_flag 1
         do_move M_L_FLANKEN_N, 0xC04
@@ -4964,7 +4963,7 @@ entry   D_F3EC0
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_SY_LFNAGE_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_SY_LFNAGE_N, 0xC00, 0x40000000
 .L_F4CE0:
     try .L_F4D0C
       within 24
@@ -4972,12 +4971,12 @@ entry   D_F3EC0
       allow BACK + DOWN, 8
       held DOWN
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_MOFL_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_MOFL_N, 0xC00, 0x80000000
 .L_F4D0C:
     try .L_F4D2C
       within 6
       pressed DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_KUGURI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_KUGURI_N, 0xC00, 0x80000000
 .L_F4D2C:
     try .L_F4D5C
       within 24
@@ -4986,7 +4985,7 @@ entry   D_F3EC0
       held BACK + DOWN
       allow BACK + DOWN, 10
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DOSUN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DOSUN_N, 0xC00, 0x80000000
 .L_F4D5C:
     try .L_F4D8C
       within 31
@@ -4995,26 +4994,26 @@ entry   D_F3EC0
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HO_TURN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HO_TURN_N, 0xC00, 0x80000000
 .L_F4D8C:
     try .L_F4DA8
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HANAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HANAGE_N, 0xC00, 0x80000000
 .L_F4DA8:
     try .L_F4DBC
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F4DBC:
     try .L_F4E0C
       try .L_F4DE0
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F4DE0:
       try .L_F4DFC
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_WAL_FLANKEN_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_WAL_FLANKEN_N, 0x1E01, 0x8
 .L_F4DFC:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HANAGE_S_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HANAGE_S_N, 0xC00, 0x80000000
 .L_F4E0C:
     no_move
 .L_F4E10:
@@ -5167,7 +5166,7 @@ entry   D_F3EC0
     goto .L_F5240
 .L_F5194:
     try .L_F5214
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -5222,7 +5221,7 @@ entry   D_F3EC0
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_F52C8
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_F52C8:
       do_move M_HAZUSI_A2
@@ -5258,37 +5257,37 @@ entry   D_F3EC0
           if_no_flag 6
           try .L_F5390
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F5390:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F5398:
         try .L_F53AC
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F53AC:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F53B4:
       try .L_F53DC
         if_no_flag 6
         try .L_F53D4
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F53D4:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F53DC:
       try .L_F53F0
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F53F0:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F53F8:
-      do_grip_foe M_GRA_BINTA
+      do_after_shift M_GRA_BINTA
 .L_F5400:
       try .L_F5414
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F5414:
-      do_grip_foe M_TA_UP_KICK03
+      do_after_shift M_TA_UP_KICK03
 .L_F541C:
     no_move
 .L_F5420:
@@ -5340,7 +5339,7 @@ entry   D_F3EC0
     try .L_F5554
       if_action_bit 15
       then .L_F5510
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_LF_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_LF_N, 0xC00, 0x80000000
 .L_F5510:
       case 6, .L_F5524
       look_again .L_F5510
@@ -5415,12 +5414,12 @@ entry   D_F3EC0
         if_noted 23
         do_move_flags M_JU_BKI_SYO_BIRD, 0x700, 0x2000000
 .L_F56A8:
-      if_84 8
+      if_action_arg 8
       do_move_flags M_JU_BKI_SYO_BIRD, 0x700, 0x400000
 .L_F56B8:
     try .L_F56EC
       held UP
-      if_no_84 8
+      if_no_action_arg 8
       try .L_F56E0
         if_not_noted 22
         do_move_flags 17843, 0x700, 0x1000000
@@ -5486,7 +5485,7 @@ entry   D_F3EC0
             do_move M_DMY_HAZUSI_AIR, 0x700
 .L_F5814:
           try .L_F582C
-            if_78 16
+            if_throw 16
             held BACK
             do_move 17018, 0x2200
 .L_F582C:
@@ -5568,23 +5567,23 @@ entry   D_F3EC0
     do_move_side 0, 0x1D40
 .L_F5994:
     try .L_F59A8
-      if_124 6
+      if_answer 6
       goto .L_F59B8
 .L_F59A8:
     no_move
 .L_F59AC:
     try .L_F5AE4
-      if_124 5
+      if_answer 5
 .L_F59B8:
       or_else .L_F5AE0
-        if_no_124 0
+        if_no_answer 0
         try .L_F59E8
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F59E8:
         try .L_F5A10
@@ -5593,15 +5592,15 @@ entry   D_F3EC0
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F5A10:
         try .L_F5A2C
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F5A2C:
         try .L_F5A50
@@ -5609,8 +5608,8 @@ entry   D_F3EC0
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F5A50:
         try .L_F5A78
@@ -5619,34 +5618,34 @@ entry   D_F3EC0
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F5A78:
         try .L_F5A94
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F5A94:
         try .L_F5AB0
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F5AB0:
         try .L_F5ACC
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F5ACC:
         try .L_F5AE0
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F5AE0:
       no_move
@@ -5721,7 +5720,7 @@ entry   D_F5AE8
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_F6384
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE1
 .L_F5D7C:
     by_stick .L_F5D8C, .L_F6130, .L_F6270
@@ -5979,23 +5978,23 @@ entry   D_F5AE8
     try .L_F6314
       nearer_than 1.3
       then .L_F6384
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_F6314:
     try .L_F633C
       held FORWARD
       then .L_F6384
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE2
 .L_F633C:
     try .L_F6368
       farther_than 2.0
       then .L_F6384
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_GRE2
 .L_F6368:
     then .L_F6384
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_GRE1
 .L_F6384:
     case 1, .L_F6404
@@ -6026,10 +6025,10 @@ entry   D_F5AE8
     look_again .L_F641C
 
     try .L_F6468
-      if_78 24
+      if_throw 24
       wait_frame 0x1A2E
       before_frame 0x1A2E
-      do_grip M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
 .L_F6468:
     no_move
 .L_F646C:
@@ -6060,7 +6059,7 @@ entry   D_F5AE8
       held FORWARD
       wait_frame 0x1A2E, 14
       before_frame 0x1A2E, 14
-      do_grip M_HIZA_NSTART, 0x2F01, M_COM_HIZA_N, 0xC00, 0x80000000
+      do_throw M_HIZA_NSTART, 0x2F01, M_COM_HIZA_N, 0xC00, 0x80000000
 .L_F651C:
     wait_frame 0x1A2E
     before_frame 0x1A2E
@@ -6162,7 +6161,7 @@ entry   D_F5AE8
     do_move_forget M_CAN_KICK, 0x1A00
 .L_F6738:
     or_else .L_F67C0
-      if_78 22
+      if_throw 22
       try .L_F676C
         held UP
         then .L_F6760
@@ -6191,33 +6190,33 @@ entry   D_F5AE8
       do_move M_TACKLE_N
 .L_F67D4:
     try .L_F67EC
-      if_78 6
+      if_throw 6
       held BACK
       do_move M_TIGERS_N, 0xC80
 .L_F67EC:
     try .L_F6804
-      if_78 7
+      if_throw 7
       held BACK
       do_move M_TIGERS_SY_N, 0xC80
 .L_F6804:
     try .L_F6818
-      if_78 6
+      if_throw 6
       do_move M_KUBIORI_N, 0xC80
 .L_F6818:
     try .L_F682C
-      if_78 7
+      if_throw 7
       do_move M_KUBIORI_SY_N, 0xC80
 .L_F682C:
     try .L_F687C
       try .L_F685C
-        if_78 2
+        if_throw 2
         try .L_F6854
           if_flag 1
           do_move M_R_WIND_BRK_N, 0xC08
 .L_F6854:
         do_move M_DMY_R_WIND_BRK_N, 0xC08
 .L_F685C:
-      if_78 4
+      if_throw 4
       try .L_F6874
         if_flag 1
         do_move M_L_KOKOKO_N, 0xC04
@@ -6237,7 +6236,7 @@ entry   D_F5AE8
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
 .L_F68C8:
     try .L_F68F4
       within 24
@@ -6245,7 +6244,7 @@ entry   D_F5AE8
       allow FORWARD, 255
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BRA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BRA_N, 0xC00, 0x80000000
 .L_F68F4:
     try .L_F6920
       within 24
@@ -6253,7 +6252,7 @@ entry   D_F5AE8
       allow FORWARD + DOWN, 8
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_FUS_JU_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_FUS_JU_N, 0xC00, 0x80000000
 .L_F6920:
     try .L_F694C
       within 24
@@ -6261,7 +6260,7 @@ entry   D_F5AE8
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_YOKOHIZA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_YOKOHIZA_N, 0xC00, 0x80000000
 .L_F694C:
     try .L_F697C
       within 31
@@ -6270,23 +6269,23 @@ entry   D_F5AE8
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_J_HIN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_J_HIN_N, 0xC00, 0x80000000
 .L_F697C:
     try .L_F6990
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F6990:
     try .L_F6A78
       try .L_F69B4
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F69B4:
       try .L_F69D0
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_GALI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_GALI_N, 0x1E01, 0x8
 .L_F69D0:
       then .L_F69E8
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_CURINCH_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_CURINCH_N, 0xC00, 0x80000000
 .L_F69E8:
       case 1, .L_F6A08
       case 2, .L_F6A40
@@ -6353,7 +6352,7 @@ entry   D_F5AE8
     goto .L_F6BB8
 .L_F6B38:
     try .L_F6BB8
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -6382,7 +6381,7 @@ entry   D_F5AE8
       held BACK + DOWN
       held BACK
       then .L_F6BF0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI2_NN, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI2_NN, 0xC00, 0x80000000
 .L_F6BF0:
       case 2, .L_F6C04
       look_again .L_F6BF0
@@ -6410,11 +6409,11 @@ entry   D_F5AE8
     try .L_F6CDC
       button_free BIT_DOWN
       try .L_F6C94
-        if_78 24
+        if_throw 24
         then .L_F6CA4
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI_N, 0x1E01, 0x8
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI_N, 0x1E01, 0x8
 .L_F6C94:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI_NN, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZAKERI_NN, 0xC00, 0x80000000
 .L_F6CA4:
       case 6, .L_F6CB8
       look_again .L_F6CA4
@@ -6446,7 +6445,7 @@ entry   D_F5AE8
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_F6D4C
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_F6D4C:
       do_move M_HAZUSI_A2
@@ -6482,45 +6481,45 @@ entry   D_F5AE8
           if_no_flag 6
           try .L_F6E14
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F6E14:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F6E1C:
         try .L_F6E30
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F6E30:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F6E38:
       try .L_F6E60
         if_no_flag 6
         try .L_F6E58
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F6E58:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F6E60:
       try .L_F6E74
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F6E74:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F6E7C:
       try .L_F6E90
         held FORWARD
-        do_grip_foe M_GA_HATAKI
+        do_after_shift M_GA_HATAKI
 .L_F6E90:
       try .L_F6EA4
         held BACK
-        do_grip_foe M_GA_YT_MPU
+        do_after_shift M_GA_YT_MPU
 .L_F6EA4:
-      do_grip_foe M_GA_STRAIGHT
+      do_after_shift M_GA_STRAIGHT
 .L_F6EAC:
       try .L_F6EC0
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F6EC0:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_F6EC8:
     no_move
 .L_F6ECC:
@@ -6759,23 +6758,23 @@ entry   D_F5AE8
     do_move_side 0, 0x1D40
 .L_F735C:
     try .L_F7370
-      if_124 6
+      if_answer 6
       goto .L_F7380
 .L_F7370:
     no_move
 .L_F7374:
     try .L_F74AC
-      if_124 5
+      if_answer 5
 .L_F7380:
       or_else .L_F74A8
-        if_no_124 0
+        if_no_answer 0
         try .L_F73B0
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F73B0:
         try .L_F73D8
@@ -6784,15 +6783,15 @@ entry   D_F5AE8
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F73D8:
         try .L_F73F4
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F73F4:
         try .L_F7418
@@ -6800,8 +6799,8 @@ entry   D_F5AE8
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F7418:
         try .L_F7440
@@ -6810,34 +6809,34 @@ entry   D_F5AE8
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F7440:
         try .L_F745C
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F745C:
         try .L_F7478
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F7478:
         try .L_F7494
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F7494:
         try .L_F74A8
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F74A8:
       no_move
@@ -7255,7 +7254,7 @@ entry   D_F74B0
     do_move M_BARRY_KICK
 .L_F7EF8:
     or_else .L_F7F80
-      if_78 22
+      if_throw 22
       try .L_F7F2C
         held UP
         then .L_F7F20
@@ -7284,23 +7283,23 @@ entry   D_F74B0
       do_move M_TACKLE_N
 .L_F7F94:
     try .L_F7FA8
-      if_78 6
+      if_throw 6
       do_move M_CAMEL_04_N, 0xC80
 .L_F7FA8:
     try .L_F7FBC
-      if_78 7
+      if_throw 7
       do_move M_CAMEL_SY_N, 0xC80
 .L_F7FBC:
     try .L_F800C
       try .L_F7FEC
-        if_78 2
+        if_throw 2
         try .L_F7FE4
           if_flag 1
           do_move M_R_MAKI_NAGE_N, 0xC08
 .L_F7FE4:
         do_move M_DMY_R_MAKI_NAGE_N, 0xC08
 .L_F7FEC:
-      if_78 4
+      if_throw 4
       try .L_F8004
         if_flag 1
         do_move M_L_MAKI_NAGE_N, 0xC04
@@ -7320,7 +7319,7 @@ entry   D_F74B0
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_CR_FLY_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_CR_FLY_N, 0xC00, 0x40000000
 .L_F8058:
     try .L_F8084
       within 32
@@ -7328,7 +7327,7 @@ entry   D_F74B0
       allow UP, 255
       held UP
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_AIRPLANE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_AIRPLANE_N, 0xC00, 0x80000000
 .L_F8084:
     try .L_F80B8
       within 40
@@ -7338,7 +7337,7 @@ entry   D_F74B0
       held BACK + DOWN
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SCREW_BUSTER_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SCREW_BUSTER_N, 0xC00, 0x80000000
 .L_F80B8:
     try .L_F8130
       within 40
@@ -7349,7 +7348,7 @@ entry   D_F74B0
       held FORWARD
       held 0
       then .L_F80F4
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIP_BOMB_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIP_BOMB_N, 0xC00, 0x80000000
 .L_F80F4:
       is 5
       load_w 0x2330
@@ -7364,30 +7363,30 @@ entry   D_F74B0
 .L_F8130:
     try .L_F814C
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_KOTENAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_KOTENAGE_N, 0xC00, 0x80000000
 .L_F814C:
     try .L_F816C
       within 6
       pressed DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SCREW_DDT_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SCREW_DDT_N, 0xC00, 0x80000000
 .L_F816C:
     try .L_F8188
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HANAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HANAGE_N, 0xC00, 0x80000000
 .L_F8188:
     try .L_F819C
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F819C:
     try .L_F81B8
-      if_78 25
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+      if_throw 25
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_F81B8:
     try .L_F81D4
-      if_78 24
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZ_HIZ_HAMMER_N, 0x1E01, 0x8
+      if_throw 24
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZ_HIZ_HAMMER_N, 0x1E01, 0x8
 .L_F81D4:
-    do_grip M_PG_NG_MIS_00, 0x2F00, M_TECHNO_KABE_NAGE_N, 0xC00, 0x80000000
+    do_throw M_PG_NG_MIS_00, 0x2F00, M_TECHNO_KABE_NAGE_N, 0xC00, 0x80000000
 .L_F81E4:
     or_else .L_F81F8
       if_mode 0
@@ -7398,7 +7397,7 @@ entry   D_F74B0
       do_move M_KUMA_LASER_EP
 .L_F820C:
     try .L_F8224
-      if_78 25
+      if_throw 25
       held BACK
       do_move M_KABE_NIGHTS
 .L_F8224:
@@ -7457,7 +7456,7 @@ entry   D_F74B0
     goto .L_F83E0
 .L_F8360:
     try .L_F83E0
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -7503,7 +7502,7 @@ entry   D_F74B0
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_F8468
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_F8468:
       do_move M_HAZUSI_A2
@@ -7539,37 +7538,37 @@ entry   D_F74B0
           if_no_flag 6
           try .L_F8530
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_F8530:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F8538:
         try .L_F854C
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_F854C:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_F8554:
       try .L_F857C
         if_no_flag 6
         try .L_F8574
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_F8574:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F857C:
       try .L_F8590
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_F8590:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_F8598:
-      do_grip_foe M_GRA_BINTA
+      do_after_shift M_GRA_BINTA
 .L_F85A0:
       try .L_F85B4
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_F85B4:
-      do_grip_foe M_TA_UP_KICK03
+      do_after_shift M_TA_UP_KICK03
 .L_F85BC:
     no_move
 .L_F85C0:
@@ -7729,7 +7728,7 @@ entry   D_F74B0
         if_noted 23
         do_move_flags M_KABE_KARA_ATK, 0x700, 0x2000000
 .L_F891C:
-      if_84 8
+      if_action_arg 8
       do_move_flags M_KABE_KARA_ATK, 0x700, 0x400000
 .L_F892C:
     try .L_F895C
@@ -7799,7 +7798,7 @@ entry   D_F74B0
             do_move M_DMY_HAZUSI_AIR, 0x700
 .L_F8A84:
           try .L_F8A9C
-            if_78 16
+            if_throw 16
             held BACK
             do_move 17018, 0x2200
 .L_F8A9C:
@@ -8021,23 +8020,23 @@ entry   D_F74B0
     do_move_side 0, 0x1D40
 .L_F8F1C:
     try .L_F8F30
-      if_124 6
+      if_answer 6
       goto .L_F8F40
 .L_F8F30:
     no_move
 .L_F8F34:
     try .L_F906C
-      if_124 5
+      if_answer 5
 .L_F8F40:
       or_else .L_F9068
-        if_no_124 0
+        if_no_answer 0
         try .L_F8F70
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_F8F70:
         try .L_F8F98
@@ -8046,15 +8045,15 @@ entry   D_F74B0
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_F8F98:
         try .L_F8FB4
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_F8FB4:
         try .L_F8FD8
@@ -8062,8 +8061,8 @@ entry   D_F74B0
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_F8FD8:
         try .L_F9000
@@ -8072,34 +8071,34 @@ entry   D_F74B0
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_F9000:
         try .L_F901C
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_F901C:
         try .L_F9038
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_F9038:
         try .L_F9054
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_F9054:
         try .L_F9068
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_F9068:
       no_move
@@ -8173,7 +8172,7 @@ entry   D_F9070
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_F9580
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_01
 .L_F92FC:
     by_stick .L_F930C, .L_F93D0, .L_F94A0
@@ -8272,23 +8271,23 @@ entry   D_F9070
     try .L_F9510
       nearer_than 1.3
       then .L_F9580
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_F9510:
     try .L_F9538
       held FORWARD
       then .L_F9580
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_F9538:
     try .L_F9564
       farther_than 2.0
       then .L_F9580
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_F9564:
     then .L_F9580
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_01
 .L_F9580:
     case 1, .L_F95EC
@@ -8432,7 +8431,7 @@ entry   D_F9070
     do_move M_HIKI_MDKI01
 .L_F98A8:
     or_else .L_F9930
-      if_78 22
+      if_throw 22
       try .L_F98DC
         held UP
         then .L_F98D0
@@ -8469,31 +8468,31 @@ entry   D_F9070
       held BACK + DOWN
       held BACK
       held 0
-      do_grip M_DWN_TSUKAMI, 0x2F01, M_D_FACE_N, 0xC00, 0x80000
+      do_throw M_DWN_TSUKAMI, 0x2F01, M_D_FACE_N, 0xC00, 0x80000
 .L_F997C:
     try .L_F9994
-      if_78 6
+      if_throw 6
       held BACK
       do_move M_B_HIZA_04_N, 0xC80
 .L_F9994:
     try .L_F99A8
-      if_78 6
+      if_throw 6
       do_move M_GMS_N, 0xC80
 .L_F99A8:
     try .L_F99BC
-      if_78 7
+      if_throw 7
       do_move M_GMS_SYA_N, 0xC80
 .L_F99BC:
     try .L_F9A0C
       try .L_F99EC
-        if_78 2
+        if_throw 2
         try .L_F99E4
           if_flag 1
           do_move M_R_KAKAE_N, 0xC08
 .L_F99E4:
         do_move M_DMY_R_KAKAE_N, 0xC08
 .L_F99EC:
-      if_78 4
+      if_throw 4
       try .L_F9A04
         if_flag 1
         do_move M_L_LLL_N, 0xC04
@@ -8512,7 +8511,7 @@ entry   D_F9070
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
 .L_F9A54:
     try .L_F9A8C
       within 28
@@ -8523,7 +8522,7 @@ entry   D_F9070
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, 19195, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, 19195, 0xC00, 0x40000000
 .L_F9A8C:
     try .L_F9ABC
       within 20
@@ -8532,7 +8531,7 @@ entry   D_F9070
       held DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_PNUT_CRASH_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_PNUT_CRASH_N, 0xC00, 0x80000000
 .L_F9ABC:
     try .L_F9AF0
       within 40
@@ -8542,7 +8541,7 @@ entry   D_F9070
       held FORWARD + DOWN
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_WIND_BRK_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_WIND_BRK_N, 0xC00, 0x80000000
 .L_F9AF0:
     try .L_F9BB0
       within 24
@@ -8550,9 +8549,9 @@ entry   D_F9070
       allow BACK, 255
       held BACK
       held 0
-      if_78 24
+      if_throw 24
       then .L_F9B28
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DIVERS_SUPLEX_N, 0x1E01, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DIVERS_SUPLEX_N, 0x1E01, 0x8
 .L_F9B28:
       is 5
       load_w 0x2330
@@ -8587,43 +8586,43 @@ entry   D_F9070
       within 20
       held 0
       pressed DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_J_BRAIN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_J_BRAIN_N, 0xC00, 0x80000000
 .L_F9BDC:
     try .L_F9BF8
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DEATH_F_04_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DEATH_F_04_N, 0xC00, 0x80000000
 .L_F9BF8:
     try .L_F9C14
       button_held BIT_DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_V_BRAIN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_V_BRAIN_N, 0xC00, 0x80000000
 .L_F9C14:
     try .L_F9C30
       button_held BIT_FORWARD
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_WHIP_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_WHIP_N, 0xC00, 0x80000000
 .L_F9C30:
     try .L_F9C68
       button_held BIT_BACK
       try .L_F9C58
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BWALL_FACE_N, 0x1E02, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BWALL_FACE_N, 0x1E02, 0x8
 .L_F9C58:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_FACE_S_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_FACE_S_N, 0xC00, 0x80000000
 .L_F9C68:
     try .L_F9C7C
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_F9C7C:
     try .L_F9CD0
       button_free BIT_DOWN
       try .L_F9CA4
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_WALL_BACK3_N, 0x1E02, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_WALL_BACK3_N, 0x1E02, 0x8
 .L_F9CA4:
       try .L_F9CC0
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_F9CC0:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ATAMA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ATAMA_N, 0xC00, 0x80000000
 .L_F9CD0:
     or_else .L_F9CE4
       if_status 28
@@ -8730,7 +8729,7 @@ entry   D_F9070
       do_move M_NERYO_SUIK_HIK_HIK
 .L_F9F3C:
     try .L_F9F64
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -8793,7 +8792,7 @@ entry   D_F9070
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_FA09C
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_FA09C:
       do_move M_HAZUSI_A2
@@ -8829,41 +8828,41 @@ entry   D_F9070
           if_no_flag 6
           try .L_FA164
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_FA164:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FA16C:
         try .L_FA180
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FA180:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_FA188:
       try .L_FA1B0
         if_no_flag 6
         try .L_FA1A8
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_FA1A8:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FA1B0:
       try .L_FA1C4
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FA1C4:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_FA1CC:
       try .L_FA1E0
         held BACK
-        do_grip_foe M_GA_UPPER
+        do_after_shift M_GA_UPPER
 .L_FA1E0:
-      do_grip_foe M_GA_STRAIGHT
+      do_after_shift M_GA_STRAIGHT
 .L_FA1E8:
       try .L_FA1FC
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_FA1FC:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_FA204:
     no_move
 .L_FA208:
@@ -9046,7 +9045,7 @@ entry   D_F9070
             do_move M_DMY_HAZUSI_AIR, 0x700
 .L_FA5A8:
           try .L_FA5C0
-            if_78 16
+            if_throw 16
             held BACK
             do_move 16956, 0x2200
 .L_FA5C0:
@@ -9128,31 +9127,31 @@ entry   D_F9070
     do_move_side 0, 0x1D40
 .L_FA728:
     try .L_FA73C
-      if_124 6
+      if_answer 6
       goto .L_FA74C
 .L_FA73C:
     no_move
 .L_FA740:
     try .L_FA898
-      if_124 5
+      if_answer 5
 .L_FA74C:
-      if_no_124 0
+      if_no_answer 0
       try .L_FA76C
         held 0
-        take_124
-        if_124 4
-        if_124 30
+        keep_answer
+        if_answer 4
+        if_answer 30
         do_answer
 .L_FA76C:
       or_else .L_FA894
-        if_no_124 0
+        if_no_answer 0
         try .L_FA79C
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_FA79C:
         try .L_FA7C4
@@ -9161,15 +9160,15 @@ entry   D_F9070
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_FA7C4:
         try .L_FA7E0
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_FA7E0:
         try .L_FA804
@@ -9177,8 +9176,8 @@ entry   D_F9070
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_FA804:
         try .L_FA82C
@@ -9187,34 +9186,34 @@ entry   D_F9070
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_FA82C:
         try .L_FA848
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_FA848:
         try .L_FA864
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_FA864:
         try .L_FA880
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_FA880:
         try .L_FA894
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_FA894:
       no_move
@@ -9289,7 +9288,7 @@ entry   D_FA89C
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_FAE54
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_01
 .L_FAB30:
     by_stick .L_FAB40, .L_FACAC, .L_FADC0
@@ -9439,7 +9438,7 @@ entry   D_FA89C
       do_move M_ST_UPPER_DEF
 .L_FAE38:
     then .L_FAE54
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PKY_PU00
 .L_FAE54:
     case 1, .L_FAF0C
@@ -9525,10 +9524,10 @@ entry   D_FA89C
     do_move M_TA_ROLL_NERI
 
     try .L_FB084
-      if_78 24
+      if_throw 24
       wait_frame 0x1A2E
       before_frame 0x1A2E
-      do_grip M_PG_NG_MIS_00, 0x2F01, M_KABENAGEN_N, 0xC00, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F01, M_KABENAGEN_N, 0xC00, 0x8
 .L_FB084:
     no_move
 .L_FB088:
@@ -9693,7 +9692,7 @@ entry   D_FA89C
     do_move M_TA_SKI_HI_DK
 .L_FB3E4:
     or_else .L_FB46C
-      if_78 22
+      if_throw 22
       try .L_FB418
         held UP
         then .L_FB40C
@@ -9722,23 +9721,23 @@ entry   D_FA89C
       do_move M_PKY_RUN_BOAD
 .L_FB480:
     try .L_FB494
-      if_78 6
+      if_throw 6
       do_move M_HASE_N, 0xC80
 .L_FB494:
     try .L_FB4A8
-      if_78 7
+      if_throw 7
       do_move M_HASE_SYA_N, 0xC80
 .L_FB4A8:
     try .L_FB4F8
       try .L_FB4D8
-        if_78 2
+        if_throw 2
         try .L_FB4D0
           if_flag 1
           do_move M_SARHA_RYK_NA, 0xC08
 .L_FB4D0:
         do_move M_DMY_SARHA_RYK_NA, 0xC08
 .L_FB4D8:
-      if_78 4
+      if_throw 4
       try .L_FB4F0
         if_flag 1
         do_move M_SARHA_LYK_NA, 0xC04
@@ -9758,13 +9757,13 @@ entry   D_FA89C
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
 .L_FB544:
     try .L_FB5B4
       within 6
       pressed DOWN
       then .L_FB56C
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_KUGURI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_KUGURI_N, 0xC00, 0x80000000
 .L_FB56C:
       case 2, .L_FB580
       look_again .L_FB56C
@@ -9785,7 +9784,7 @@ entry   D_FA89C
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SUR_NG_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SUR_NG_N, 0xC00, 0x80000000
 .L_FB5E0:
     try .L_FB60C
       within 20
@@ -9793,7 +9792,7 @@ entry   D_FA89C
       allow FORWARD, 255
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SAKA_HIZA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SAKA_HIZA_N, 0xC00, 0x80000000
 .L_FB60C:
     try .L_FB63C
       within 31
@@ -9802,21 +9801,21 @@ entry   D_FA89C
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_P_RIDE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_P_RIDE_N, 0xC00, 0x80000000
 .L_FB63C:
     try .L_FB650
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_FB650:
     try .L_FB66C
-      if_78 25
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+      if_throw 25
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_FB66C:
     try .L_FB688
-      if_78 24
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_FWALL_DDT_N, 0x1E01, 0x8
+      if_throw 24
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_FWALL_DDT_N, 0x1E01, 0x8
 .L_FB688:
-    do_grip M_PG_NG_MIS_00, 0x2F00, M_TENAG_N, 0xC00, 0x80000000
+    do_throw M_PG_NG_MIS_00, 0x2F00, M_TENAG_N, 0xC00, 0x80000000
 .L_FB698:
     or_else .L_FB6AC
       if_status 28
@@ -9954,8 +9953,8 @@ entry   D_FA89C
       held FORWARD
       allow BACK, 255
       held BACK
-      if_78 24
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZAW_N, 0x1E01, 0x8
+      if_throw 24
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZAW_N, 0x1E01, 0x8
 .L_FB9E4:
     try .L_FBA94
       within 10
@@ -9996,7 +9995,7 @@ entry   D_FA89C
       do_move M_ST_HIZA_KI_B
 .L_FBAB4:
     try .L_FBB58
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -10046,7 +10045,7 @@ entry   D_FA89C
       no_move
 .L_FBBD4:
     try .L_FBBEC
-      if_78 25
+      if_throw 25
       held BACK
       do_move M_FLYX_N
 .L_FBBEC:
@@ -10086,7 +10085,7 @@ entry   D_FA89C
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_FBCB4
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_FBCB4:
       do_move M_HAZUSI_A2
@@ -10122,37 +10121,37 @@ entry   D_FA89C
           if_no_flag 6
           try .L_FBD7C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_FBD7C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FBD84:
         try .L_FBD98
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FBD98:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_FBDA0:
       try .L_FBDC8
         if_no_flag 6
         try .L_FBDC0
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_FBDC0:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FBDC8:
       try .L_FBDDC
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FBDDC:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_FBDE4:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_FBDEC:
       try .L_FBE00
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_FBE00:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_FBE08:
     no_move
 .L_FBE0C:
@@ -10233,12 +10232,12 @@ entry   D_FA89C
         if_noted 23
         do_move_flags M_KABE_KARA_ATK, 0x700, 0x2000000
 .L_FBF8C:
-      if_84 8
+      if_action_arg 8
       do_move_flags M_KABE_KARA_ATK, 0x700, 0x400000
 .L_FBF9C:
     try .L_FBFD0
       held UP
-      if_no_84 8
+      if_no_action_arg 8
       try .L_FBFC4
         if_not_noted 22
         do_move_flags 17843, 0x700, 0x1000000
@@ -10304,7 +10303,7 @@ entry   D_FA89C
             do_move M_DMY_HAZUSI_AIR, 0x700
 .L_FC0F8:
           try .L_FC110
-            if_78 16
+            if_throw 16
             held BACK
             do_move 16523, 0x2200
 .L_FC110:
@@ -10391,23 +10390,23 @@ entry   D_FA89C
     do_move_side 0, 0x1D40
 .L_FC290:
     try .L_FC2A4
-      if_124 6
+      if_answer 6
       goto .L_FC2B4
 .L_FC2A4:
     no_move
 .L_FC2A8:
     try .L_FC3E0
-      if_124 5
+      if_answer 5
 .L_FC2B4:
       or_else .L_FC3DC
-        if_no_124 0
+        if_no_answer 0
         try .L_FC2E4
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_FC2E4:
         try .L_FC30C
@@ -10416,15 +10415,15 @@ entry   D_FA89C
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_FC30C:
         try .L_FC328
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_FC328:
         try .L_FC34C
@@ -10432,8 +10431,8 @@ entry   D_FA89C
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_FC34C:
         try .L_FC374
@@ -10442,34 +10441,34 @@ entry   D_FA89C
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_FC374:
         try .L_FC390
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_FC390:
         try .L_FC3AC
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_FC3AC:
         try .L_FC3C8
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_FC3C8:
         try .L_FC3DC
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_FC3DC:
       no_move
@@ -10543,7 +10542,7 @@ entry   D_FC3E4
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_FCA08
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_01
 .L_FC66C:
     by_stick .L_FC67C, .L_FC7EC, .L_FC900
@@ -10695,23 +10694,23 @@ entry   D_FC3E4
     try .L_FC998
       nearer_than 1.3
       then .L_FCA08
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_FC998:
     try .L_FC9C0
       held FORWARD
       then .L_FCA08
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_FC9C0:
     try .L_FC9EC
       farther_than 2.0
       then .L_FCA08
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_FC9EC:
     then .L_FCA08
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_01
 .L_FCA08:
     case 1, .L_FCA54
@@ -10735,10 +10734,10 @@ entry   D_FC3E4
     no_move
 
     try .L_FCAB4
-      if_78 24
+      if_throw 24
       wait_frame 0x1A2E
       before_frame 0x1A2E
-      do_grip M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
 .L_FCAB4:
     no_move
 .L_FCAB8:
@@ -10894,7 +10893,7 @@ entry   D_FC3E4
     do_move_forget M_CAN_KICK, 0x1A00
 .L_FCDE8:
     or_else .L_FCE70
-      if_78 22
+      if_throw 22
       try .L_FCE1C
         held UP
         then .L_FCE10
@@ -10923,15 +10922,15 @@ entry   D_FC3E4
       do_move M_TACKLE_N
 .L_FCE84:
     try .L_FCE98
-      if_78 6
+      if_throw 6
       do_move M_RAXEL_TORALE_N_EP, 0xC80
 .L_FCE98:
     try .L_FCEAC
-      if_78 7
+      if_throw 7
       do_move M_DMY_RAXEL_TORALE_N_EP, 0xC80
 .L_FCEAC:
     try .L_FCED4
-      if_78 2
+      if_throw 2
       try .L_FCECC
         if_flag 1
         do_move M_R_KUBIKUBI_N, 0xC08
@@ -10939,7 +10938,7 @@ entry   D_FC3E4
       do_move M_DMY_R_KUBIKUBI_N, 0xC08
 .L_FCED4:
     try .L_FCEFC
-      if_78 4
+      if_throw 4
       try .L_FCEF4
         if_flag 1
         do_move M_L_HIJI_N, 0xC04
@@ -10959,7 +10958,7 @@ entry   D_FC3E4
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, 19231, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, 19231, 0xC00, 0x40000000
 .L_FCF48:
     try .L_FCF74
       within 16
@@ -10967,7 +10966,7 @@ entry   D_FC3E4
       held 0
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SUR_NG_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SUR_NG_N, 0xC00, 0x80000000
 .L_FCF74:
     try .L_FCFA0
       within 32
@@ -10975,7 +10974,7 @@ entry   D_FC3E4
       allow UP, 255
       held UP
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_LUNER_PRESSURE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_LUNER_PRESSURE_N, 0xC00, 0x80000000
 .L_FCFA0:
     try .L_FD06C
       within 40
@@ -10986,7 +10985,7 @@ entry   D_FC3E4
       held BACK
       held 0
       then .L_FCFDC
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_V_ROMERO_A_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_V_ROMERO_A_N, 0xC00, 0x80000000
 .L_FCFDC:
       is 5
       load_w 0x2330
@@ -11020,7 +11019,7 @@ entry   D_FC3E4
       held FORWARD
       allow BACK, 255
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SUR_OLI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SUR_OLI_N, 0xC00, 0x80000000
 .L_FD094:
     try .L_FD0C4
       within 31
@@ -11029,7 +11028,7 @@ entry   D_FC3E4
       allow BACK + DOWN, 4
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_J_URA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_J_URA_N, 0xC00, 0x80000000
 .L_FD0C4:
     try .L_FD0F4
       within 31
@@ -11038,21 +11037,21 @@ entry   D_FC3E4
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_RAX_GUT_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_RAX_GUT_N, 0xC00, 0x80000000
 .L_FD0F4:
     try .L_FD108
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_FD108:
     try .L_FD1BC
       try .L_FD12C
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_FD12C:
       try .L_FD1AC
-        if_78 24
+        if_throw 24
         then .L_FD150
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_ORA_N, 0x1E01, 0x8
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_ORA_N, 0x1E01, 0x8
 .L_FD150:
         is 5
         load_w 0x2330
@@ -11070,7 +11069,7 @@ entry   D_FC3E4
 .L_FD1A8:
         no_move
 .L_FD1AC:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_THFB_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_THFB_N, 0xC00, 0x80000000
 .L_FD1BC:
     or_else .L_FD1D0
       if_status 28
@@ -11122,7 +11121,7 @@ entry   D_FC3E4
       do_move M_HINGIS4_EP
 .L_FD2AC:
     try .L_FD2C4
-      if_78 25
+      if_throw 25
       held BACK + DOWN
       do_move M_WALL_GUITER
 .L_FD2C4:
@@ -11295,7 +11294,7 @@ entry   D_FC3E4
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_FD6B4
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_FD6B4:
       do_move M_HAZUSI_A2
@@ -11331,41 +11330,41 @@ entry   D_FC3E4
           if_no_flag 6
           try .L_FD77C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_FD77C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FD784:
         try .L_FD798
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FD798:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_FD7A0:
       try .L_FD7C8
         if_no_flag 6
         try .L_FD7C0
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_FD7C0:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FD7C8:
       try .L_FD7DC
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FD7DC:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_FD7E4:
       try .L_FD7F8
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_FD7F8:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_FD800:
       try .L_FD814
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_FD814:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_FD81C:
     no_move
 .L_FD820:
@@ -11501,12 +11500,12 @@ entry   D_FC3E4
           if_noted 23
           do_move_flags M_KABE_MOON, 0x700, 0x2000000
 .L_FDAB0:
-        if_84 8
+        if_action_arg 8
         do_move_flags M_KABE_MOON, 0x700, 0x400000
 .L_FDAC0:
       try .L_FDAF4
         held UP
-        if_no_84 8
+        if_no_action_arg 8
         try .L_FDAE8
           if_not_noted 22
           do_move_flags 17843, 0x700, 0x1000000
@@ -11619,23 +11618,23 @@ entry   D_FC3E4
     do_move_side 0, 0x1D40
 .L_FDD00:
     try .L_FDD14
-      if_124 6
+      if_answer 6
       goto .L_FDD24
 .L_FDD14:
     no_move
 .L_FDD18:
     try .L_FDE50
-      if_124 5
+      if_answer 5
 .L_FDD24:
       or_else .L_FDE4C
-        if_no_124 0
+        if_no_answer 0
         try .L_FDD54
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_FDD54:
         try .L_FDD7C
@@ -11644,15 +11643,15 @@ entry   D_FC3E4
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_FDD7C:
         try .L_FDD98
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_FDD98:
         try .L_FDDBC
@@ -11660,8 +11659,8 @@ entry   D_FC3E4
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_FDDBC:
         try .L_FDDE4
@@ -11670,34 +11669,34 @@ entry   D_FC3E4
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_FDDE4:
         try .L_FDE00
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_FDE00:
         try .L_FDE1C
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_FDE1C:
         try .L_FDE38
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_FDE38:
         try .L_FDE4C
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_FDE4C:
       no_move
@@ -11776,7 +11775,7 @@ entry   D_FDE54
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_FE4F8
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_01
 .L_FE104:
     by_stick .L_FE114, .L_FE37C, .L_FE418
@@ -11913,7 +11912,7 @@ entry   D_FDE54
       button_free BIT_DOWN
       held BACK
       then .L_FE4F8
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_FE418:
     try .L_FE434
@@ -11933,23 +11932,23 @@ entry   D_FDE54
     try .L_FE488
       nearer_than 1.3
       then .L_FE4F8
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_FE488:
     try .L_FE4B0
       held FORWARD
       then .L_FE4F8
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_FE4B0:
     try .L_FE4DC
       farther_than 2.0
       then .L_FE4F8
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_FE4DC:
     then .L_FE4F8
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_01
 .L_FE4F8:
     case 1, .L_FE548
@@ -11990,10 +11989,10 @@ entry   D_FDE54
     look_again .L_FE5C0
 
     try .L_FE60C
-      if_78 24
+      if_throw 24
       wait_frame 0x1A2E
       before_frame 0x1A2E
-      do_grip M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F01, M_KOSURI_2_N, 0xC00, 0x8
 .L_FE60C:
     no_move
 .L_FE610:
@@ -12112,7 +12111,7 @@ entry   D_FDE54
     do_move_forget M_CAN_TOE_KICK, 0x1A00
 .L_FE870:
     or_else .L_FE8F8
-      if_78 22
+      if_throw 22
       try .L_FE8A4
         held UP
         then .L_FE898
@@ -12141,23 +12140,23 @@ entry   D_FDE54
       do_move M_RUN_BODY_ATTACK
 .L_FE90C:
     try .L_FE920
-      if_78 6
+      if_throw 6
       do_move M_BACK_DROP_N, 0xC80
 .L_FE920:
     try .L_FE934
-      if_78 7
+      if_throw 7
       do_move M_BACK_DROP_SHA_N, 0xC80
 .L_FE934:
     try .L_FE984
       try .L_FE964
-        if_78 2
+        if_throw 2
         try .L_FE95C
           if_flag 1
           do_move M_R_KAKAE_N, 0xC08
 .L_FE95C:
         do_move M_DMY_R_KAKAE_N, 0xC08
 .L_FE964:
-      if_78 4
+      if_throw 4
       try .L_FE97C
         if_flag 1
         do_move M_L_SUIHEY_N, 0xC04
@@ -12175,7 +12174,7 @@ entry   D_FDE54
       held FORWARD
       held 0
       then .L_FE9CC
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SABAORI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SABAORI_N, 0xC00, 0x80000000
 .L_FE9CC:
       is 5
       load_w 0x2330
@@ -12220,11 +12219,11 @@ entry   D_FDE54
 .L_FEA9C:
     try .L_FEAC8
       within 16
-      if_78 24
+      if_throw 24
       held FORWARD
       allow BACK, 255
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_PBOM_WAL1_N, 0x1E01, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_PBOM_WAL1_N, 0x1E01, 0x8
 .L_FEAC8:
     try .L_FEB00
       within 28
@@ -12235,7 +12234,7 @@ entry   D_FDE54
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_PILE_SY_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_PILE_SY_N, 0xC00, 0x40000000
 .L_FEB00:
     try .L_FEB50
       if_mode 7
@@ -12247,9 +12246,9 @@ entry   D_FDE54
       held BACK
       try .L_FEB40
         if_no_foe_status 23
-        do_grip M_JAS_NSTART, 0x2F01, M_JAS_NAGE_DOWN, 0xC00, 0x80000
+        do_throw M_JAS_NSTART, 0x2F01, M_JAS_NAGE_DOWN, 0xC00, 0x80000
 .L_FEB40:
-      do_grip M_JAS_NSTART, 0x2F01, M_TOM_NAGE2_06_N, 0xC00, 0x40000
+      do_throw M_JAS_NSTART, 0x2F01, M_TOM_NAGE2_06_N, 0xC00, 0x40000
 .L_FEB50:
     try .L_FEB84
       held FORWARD
@@ -12259,7 +12258,7 @@ entry   D_FDE54
       held BACK + DOWN
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_JAS_IWA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_JAS_IWA_N, 0xC00, 0x80000000
 .L_FEB84:
     try .L_FEBD4
       if_mode 7
@@ -12271,9 +12270,9 @@ entry   D_FDE54
       held FORWARD
       try .L_FEBC4
         if_no_foe_status 23
-        do_grip M_TOM_NSTART, 0x2F01, M_TOM_FB_N, 0xC80, 0x200000
+        do_throw M_TOM_NSTART, 0x2F01, M_TOM_FB_N, 0xC80, 0x200000
 .L_FEBC4:
-      do_grip M_TOM_NSTART, 0x2F01, M_TOM_FB_05_N, 0xC00, 0x100000
+      do_throw M_TOM_NSTART, 0x2F01, M_TOM_FB_05_N, 0xC00, 0x100000
 .L_FEBD4:
     try .L_FEC04
       within 31
@@ -12282,11 +12281,11 @@ entry   D_FDE54
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SAN_DIVE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SAN_DIVE_N, 0xC00, 0x80000000
 .L_FEC04:
     try .L_FEC20
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BACK_BST_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BACK_BST_N, 0xC00, 0x80000000
 .L_FEC20:
     try .L_FEC5C
       within 31
@@ -12297,7 +12296,7 @@ entry   D_FDE54
       held BACK
       held 0
       then .L_FEC94
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TOM_NAGE_02_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TOM_NAGE_02_N, 0xC00, 0x80000000
 .L_FEC5C:
     try .L_FEF84
       within 31
@@ -12307,7 +12306,7 @@ entry   D_FDE54
       held FORWARD + DOWN
       held FORWARD
       then .L_FEC94
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TOM_NAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TOM_NAGE_N, 0xC00, 0x80000000
 .L_FEC94:
       is 5
       load_w 0x2330
@@ -12457,27 +12456,27 @@ entry   D_FDE54
 .L_FEF84:
     try .L_FEFA4
       button_held BIT_DOWN
-      if_78 24
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_GANMEN_SY_F_NA, 0x1E01, 0x4
+      if_throw 24
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_GANMEN_SY_F_NA, 0x1E01, 0x4
 .L_FEFA4:
     try .L_FEFB8
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_FEFB8:
     try .L_FEFD4
       held FORWARD
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BOWL_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BOWL_N, 0xC00, 0x80000000
 .L_FEFD4:
     try .L_FF024
       try .L_FEFF8
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_FEFF8:
       try .L_FF014
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_FF014:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BOWL_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BOWL_N, 0xC00, 0x80000000
 .L_FF024:
     no_move
 .L_FF028:
@@ -12580,7 +12579,7 @@ entry   D_FDE54
     goto .L_FF298
 .L_FF270:
     try .L_FF298
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -12619,7 +12618,7 @@ entry   D_FDE54
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_FF344
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_FF344:
       do_move M_HAZUSI_A2
@@ -12655,37 +12654,37 @@ entry   D_FDE54
           if_no_flag 6
           try .L_FF40C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_FF40C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FF414:
         try .L_FF428
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_FF428:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_FF430:
       try .L_FF458
         if_no_flag 6
         try .L_FF450
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_FF450:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FF458:
       try .L_FF46C
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_FF46C:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_FF474:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_FF47C:
       try .L_FF490
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_FF490:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_FF498:
     no_move
 .L_FF49C:
@@ -12907,23 +12906,23 @@ entry   D_FDE54
     do_move_side 0, 0x1D40
 .L_FF8C8:
     try .L_FF8DC
-      if_124 6
+      if_answer 6
       goto .L_FF8EC
 .L_FF8DC:
     no_move
 .L_FF8E0:
     try .L_FFA18
-      if_124 5
+      if_answer 5
 .L_FF8EC:
       or_else .L_FFA14
-        if_no_124 0
+        if_no_answer 0
         try .L_FF91C
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_FF91C:
         try .L_FF944
@@ -12932,15 +12931,15 @@ entry   D_FDE54
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_FF944:
         try .L_FF960
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_FF960:
         try .L_FF984
@@ -12948,8 +12947,8 @@ entry   D_FDE54
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_FF984:
         try .L_FF9AC
@@ -12958,34 +12957,34 @@ entry   D_FDE54
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_FF9AC:
         try .L_FF9C8
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_FF9C8:
         try .L_FF9E4
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_FF9E4:
         try .L_FFA00
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_FFA00:
         try .L_FFA14
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_FFA14:
       no_move
@@ -13510,7 +13509,7 @@ entry   D_FFA1C
     no_move
 .L_1006A0:
     or_else .L_100728
-      if_78 22
+      if_throw 22
       try .L_1006D4
         held UP
         then .L_1006C8
@@ -13539,23 +13538,23 @@ entry   D_FFA1C
       do_move M_TACKLE_N
 .L_10073C:
     try .L_100750
-      if_78 6
+      if_throw 6
       do_move M_HASE_N, 0xC80
 .L_100750:
     try .L_100764
-      if_78 7
+      if_throw 7
       do_move M_HASE_SYA_N, 0xC80
 .L_100764:
     try .L_1007B4
       try .L_100794
-        if_78 2
+        if_throw 2
         try .L_10078C
           if_flag 1
           do_move M_R_WAKI_N, 0xC08
 .L_10078C:
         do_move M_DMY_R_WAKI_N, 0xC08
 .L_100794:
-      if_78 4
+      if_throw 4
       try .L_1007AC
         if_flag 1
         do_move M_L_SIHO_N, 0xC04
@@ -13575,7 +13574,7 @@ entry   D_FFA1C
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_DEF_SY_NAGE_N, 0xC00, 0x40000000
 .L_100800:
     try .L_100830
       within 31
@@ -13584,7 +13583,7 @@ entry   D_FFA1C
       allow FORWARD + DOWN, 4
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ARM_DRIVE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ARM_DRIVE_N, 0xC00, 0x80000000
 .L_100830:
     try .L_10085C
       within 24
@@ -13592,7 +13591,7 @@ entry   D_FFA1C
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_JUDO_OG_NA, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_JUDO_OG_NA, 0xC00, 0x80000000
 .L_10085C:
     try .L_100890
       within 40
@@ -13602,7 +13601,7 @@ entry   D_FFA1C
       held FORWARD + DOWN
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BUNNAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BUNNAGE_N, 0xC00, 0x80000000
 .L_100890:
     try .L_1008BC
       within 24
@@ -13610,32 +13609,32 @@ entry   D_FFA1C
       allow FORWARD, 255
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TA_NG_IP_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TA_NG_IP_N, 0xC00, 0x80000000
 .L_1008BC:
     try .L_1008E4
       within 10
       held BACK + DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TOMOENA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TOMOENA_N, 0xC00, 0x80000000
 .L_1008E4:
     try .L_100900
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TAIOTOSHI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TAIOTOSHI_N, 0xC00, 0x80000000
 .L_100900:
     try .L_100914
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_100914:
     try .L_100930
-      if_78 25
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+      if_throw 25
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_100930:
     try .L_10094C
-      if_78 24
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_WAL_ELB_N, 0x1E01, 0x8
+      if_throw 24
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_WAL_ELB_N, 0x1E01, 0x8
 .L_10094C:
-    do_grip M_PG_NG_MIS_00, 0x2F00, M_TKO_FURI_N, 0xC00, 0x80000000
+    do_throw M_PG_NG_MIS_00, 0x2F00, M_TKO_FURI_N, 0xC00, 0x80000000
 .L_10095C:
     or_else .L_100970
       if_status 28
@@ -13675,11 +13674,11 @@ entry   D_FFA1C
 .L_100A20:
     try .L_100A4C
       within 16
-      if_78 24
+      if_throw 24
       held FORWARD
       allow BACK, 255
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_HIZAW_N, 0x1E01, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_HIZAW_N, 0x1E01, 0x8
 .L_100A4C:
     try .L_100A88
       held FORWARD + DOWN
@@ -13694,7 +13693,7 @@ entry   D_FFA1C
     goto .L_100AF4
 .L_100A90:
     try .L_100AB8
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -13851,7 +13850,7 @@ entry   D_FFA1C
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_100E44
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_100E44:
       do_move M_HAZUSI_A2
@@ -13887,41 +13886,41 @@ entry   D_FFA1C
           if_no_flag 6
           try .L_100F0C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_100F0C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_100F14:
         try .L_100F28
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_100F28:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_100F30:
       try .L_100F58
         if_no_flag 6
         try .L_100F50
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_100F50:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_100F58:
       try .L_100F6C
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_100F6C:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_100F74:
       try .L_100F88
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_100F88:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_100F90:
       try .L_100FA4
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_100FA4:
-      do_grip_foe M_GA_SKICK
+      do_after_shift M_GA_SKICK
 .L_100FAC:
     no_move
 .L_100FB0:
@@ -14151,23 +14150,23 @@ entry   D_FFA1C
     do_move_side 0, 0x1D40
 .L_101404:
     try .L_101418
-      if_124 6
+      if_answer 6
       goto .L_101428
 .L_101418:
     no_move
 .L_10141C:
     try .L_101554
-      if_124 5
+      if_answer 5
 .L_101428:
       or_else .L_101550
-        if_no_124 0
+        if_no_answer 0
         try .L_101458
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_101458:
         try .L_101480
@@ -14176,15 +14175,15 @@ entry   D_FFA1C
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_101480:
         try .L_10149C
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_10149C:
         try .L_1014C0
@@ -14192,8 +14191,8 @@ entry   D_FFA1C
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_1014C0:
         try .L_1014E8
@@ -14202,34 +14201,34 @@ entry   D_FFA1C
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_1014E8:
         try .L_101504
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_101504:
         try .L_101520
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_101520:
         try .L_10153C
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_10153C:
         try .L_101550
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_101550:
       no_move
@@ -14658,7 +14657,7 @@ entry   D_101558
     do_move M_CHA_KK
 .L_101FC4:
     or_else .L_10204C
-      if_78 22
+      if_throw 22
       try .L_101FF8
         held UP
         then .L_101FEC
@@ -14687,23 +14686,23 @@ entry   D_101558
       do_move M_TACKLE_N
 .L_102060:
     try .L_102074
-      if_78 6
+      if_throw 6
       do_move M_HASE_N, 0xC80
 .L_102074:
     try .L_102088
-      if_78 7
+      if_throw 7
       do_move M_HASE_SYA_N, 0xC80
 .L_102088:
     try .L_1020D8
       try .L_1020B8
-        if_78 2
+        if_throw 2
         try .L_1020B0
           if_flag 1
           do_move M_R_KUBIKUBI_N, 0xC08
 .L_1020B0:
         do_move M_DMY_R_KUBIKUBI_N, 0xC08
 .L_1020B8:
-      if_78 4
+      if_throw 4
       try .L_1020D0
         if_flag 1
         do_move M_L_HIJI_N, 0xC04
@@ -14724,7 +14723,7 @@ entry   D_101558
       allow FORWARD + DOWN, 4
       held 0
       then .L_10212C
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_CR_FLY_N, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_CR_FLY_N, 0xC00, 0x40000000
 .L_10212C:
       is 7
       load_w 0x2330
@@ -14741,17 +14740,17 @@ entry   D_101558
       held FORWARD + DOWN
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_CHARRY_TOMOE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_CHARRY_TOMOE_N, 0xC00, 0x80000000
 .L_10218C:
     try .L_1021AC
       within 6
       pressed BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TURN_BOM_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TURN_BOM_N, 0xC00, 0x80000000
 .L_1021AC:
     try .L_1021CC
       within 6
       pressed DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ROLL_DDT_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ROLL_DDT_N, 0xC00, 0x80000000
 .L_1021CC:
     try .L_1021FC
       within 20
@@ -14760,21 +14759,21 @@ entry   D_101558
       held DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BRAIN_BOM_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BRAIN_BOM_N, 0xC00, 0x80000000
 .L_1021FC:
     try .L_102210
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_102210:
     try .L_10222C
-      if_78 25
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_B_TSUBUSI_N, 0x1E02, 0x8
+      if_throw 25
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_B_TSUBUSI_N, 0x1E02, 0x8
 .L_10222C:
     try .L_102248
-      if_78 24
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_SHOL_WAL_N, 0x1E01, 0x8
+      if_throw 24
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_SHOL_WAL_N, 0x1E01, 0x8
 .L_102248:
-    do_grip M_PG_NG_MIS_00, 0x2F00, M_TENAG_N, 0xC00, 0x80000000
+    do_throw M_PG_NG_MIS_00, 0x2F00, M_TENAG_N, 0xC00, 0x80000000
 .L_102258:
     or_else .L_10226C
       if_status 28
@@ -14885,7 +14884,7 @@ entry   D_101558
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_1024B4
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_1024B4:
       do_move M_HAZUSI_A2
@@ -14921,37 +14920,37 @@ entry   D_101558
           if_no_flag 6
           try .L_10257C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_10257C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_102584:
         try .L_102598
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_102598:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_1025A0:
       try .L_1025C8
         if_no_flag 6
         try .L_1025C0
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_1025C0:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_1025C8:
       try .L_1025DC
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_1025DC:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_1025E4:
-      do_grip_foe M_GA_UPPER
+      do_after_shift M_GA_UPPER
 .L_1025EC:
       try .L_102600
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_102600:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_102608:
     no_move
 .L_10260C:
@@ -15109,7 +15108,7 @@ entry   D_101558
         do_move M_DMY_HAZUSI_AIR, 0x700
 .L_102914:
       try .L_10292C
-        if_78 16
+        if_throw 16
         held BACK
         do_move 18111, 0x2200
 .L_10292C:
@@ -15185,8 +15184,8 @@ entry   D_101558
     do_move M_BIKE_ATTACK
 .L_102A90:
     try .L_102AA8
-      if_78 24
-      if_78 28
+      if_throw 24
+      if_throw 28
       do_move M_CHA_WALL_N, 0xC00
 .L_102AA8:
     do_move M_B_L_JUMP
@@ -15353,23 +15352,23 @@ entry   D_101558
     do_move_side 0, 0x1D40
 .L_102DE8:
     try .L_102DFC
-      if_124 6
+      if_answer 6
       goto .L_102E0C
 .L_102DFC:
     no_move
 .L_102E00:
     try .L_102F38
-      if_124 5
+      if_answer 5
 .L_102E0C:
       or_else .L_102F34
-        if_no_124 0
+        if_no_answer 0
         try .L_102E3C
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_102E3C:
         try .L_102E64
@@ -15378,15 +15377,15 @@ entry   D_101558
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_102E64:
         try .L_102E80
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_102E80:
         try .L_102EA4
@@ -15394,8 +15393,8 @@ entry   D_101558
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_102EA4:
         try .L_102ECC
@@ -15404,34 +15403,34 @@ entry   D_101558
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_102ECC:
         try .L_102EE8
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_102EE8:
         try .L_102F04
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_102F04:
         try .L_102F20
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_102F20:
         try .L_102F34
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_102F34:
       no_move
@@ -15505,7 +15504,7 @@ entry   D_102F3C
       wait_frame 0x1A2E
       before_frame 0x1A2E
       then .L_103598
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_01
 .L_1031C8:
     by_stick .L_1031D8, .L_103348, .L_1034B8
@@ -15577,7 +15576,7 @@ entry   D_102F3C
     goto .L_1034B8
 .L_103348:
     try .L_1033E8
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -15662,23 +15661,23 @@ entry   D_102F3C
     try .L_103528
       nearer_than 1.3
       then .L_103598
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_00
 .L_103528:
     try .L_103550
       held FORWARD
       then .L_103598
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_103550:
     try .L_10357C
       farther_than 2.0
       then .L_103598
-      follow_grip 0x1, 0x2C
+      follow_throw 0x1, 0x2C
       do_move M_TA_PUNCH_02
 .L_10357C:
     then .L_103598
-    follow_grip 0x1, 0x2C
+    follow_throw 0x1, 0x2C
     do_move M_TA_PUNCH_01
 .L_103598:
     case 1, .L_103604
@@ -15842,7 +15841,7 @@ entry   D_102F3C
     do_move M_HIKI_MDKI01
 .L_103928:
     or_else .L_1039B0
-      if_78 22
+      if_throw 22
       try .L_10395C
         held UP
         then .L_103950
@@ -15879,31 +15878,31 @@ entry   D_102F3C
       held BACK + DOWN
       held BACK
       held 0
-      do_grip M_DWN_TSUKAMI, 0x2F01, M_D_FACE_N, 0xC00, 0x80000
+      do_throw M_DWN_TSUKAMI, 0x2F01, M_D_FACE_N, 0xC00, 0x80000
 .L_1039FC:
     try .L_103A14
-      if_78 6
+      if_throw 6
       held BACK
       do_move M_B_HIZA_04_N, 0xC80
 .L_103A14:
     try .L_103A28
-      if_78 6
+      if_throw 6
       do_move M_GMS_N, 0xC80
 .L_103A28:
     try .L_103A3C
-      if_78 7
+      if_throw 7
       do_move M_GMS_SYA_N, 0xC80
 .L_103A3C:
     try .L_103A8C
       try .L_103A6C
-        if_78 2
+        if_throw 2
         try .L_103A64
           if_flag 1
           do_move M_R_MAKI_NAGE_N, 0xC08
 .L_103A64:
         do_move M_DMY_R_MAKI_NAGE_N, 0xC08
 .L_103A6C:
-      if_78 4
+      if_throw 4
       try .L_103A84
         if_flag 1
         do_move M_L_MAKI_NAGE_N, 0xC04
@@ -15922,7 +15921,7 @@ entry   D_102F3C
       allow BACK, 255
       held BACK
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BM_NAGE_N, 0xC00, 0x80000000
 .L_103AD4:
     try .L_103B0C
       within 28
@@ -15933,7 +15932,7 @@ entry   D_102F3C
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, 17786, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, 17786, 0xC00, 0x40000000
 .L_103B0C:
     try .L_103BD8
       within 40
@@ -15944,7 +15943,7 @@ entry   D_102F3C
       held BACK
       held 0
       then .L_103B48
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_V_ROMERO_A_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_V_ROMERO_A_N, 0xC00, 0x80000000
 .L_103B48:
       is 5
       load_w 0x2330
@@ -15980,7 +15979,7 @@ entry   D_102F3C
       held DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_PNUT_CRASH_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_PNUT_CRASH_N, 0xC00, 0x80000000
 .L_103C08:
     try .L_103C3C
       within 40
@@ -15990,7 +15989,7 @@ entry   D_102F3C
       held FORWARD + DOWN
       held FORWARD
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_WIND_BRK_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_WIND_BRK_N, 0xC00, 0x80000000
 .L_103C3C:
     try .L_103CFC
       within 24
@@ -15998,9 +15997,9 @@ entry   D_102F3C
       allow BACK, 255
       held BACK
       held 0
-      if_78 24
+      if_throw 24
       then .L_103C74
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DIVERS_SUPLEX_N, 0x1E01, 0x8
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DIVERS_SUPLEX_N, 0x1E01, 0x8
 .L_103C74:
       is 5
       load_w 0x2330
@@ -16035,43 +16034,43 @@ entry   D_102F3C
       within 20
       held 0
       pressed DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_J_BRAIN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_J_BRAIN_N, 0xC00, 0x80000000
 .L_103D28:
     try .L_103D44
       held BACK + DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_DEATH_F_04_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_DEATH_F_04_N, 0xC00, 0x80000000
 .L_103D44:
     try .L_103D60
       button_held BIT_DOWN
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_V_BRAIN_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_V_BRAIN_N, 0xC00, 0x80000000
 .L_103D60:
     try .L_103D7C
       button_held BIT_FORWARD
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_WHIP_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_WHIP_N, 0xC00, 0x80000000
 .L_103D7C:
     try .L_103DB4
       button_held BIT_BACK
       try .L_103DA4
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BWALL_FACE_N, 0x1E02, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BWALL_FACE_N, 0x1E02, 0x8
 .L_103DA4:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_FACE_S_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_FACE_S_N, 0xC00, 0x80000000
 .L_103DB4:
     try .L_103DC8
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_103DC8:
     try .L_103E1C
       button_free BIT_DOWN
       try .L_103DF0
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_WALL_BACK3_N, 0x1E02, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_WALL_BACK3_N, 0x1E02, 0x8
 .L_103DF0:
       try .L_103E0C
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KABE_HEAD_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KABE_HEAD_N, 0x1E01, 0x8
 .L_103E0C:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_ATAMA_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_ATAMA_N, 0xC00, 0x80000000
 .L_103E1C:
     or_else .L_103E30
       if_status 28
@@ -16178,7 +16177,7 @@ entry   D_102F3C
       do_move M_NERYO_SUIK_HIK_HIK
 .L_104088:
     try .L_1040B0
-      if_78 25
+      if_throw 25
       within 8
       pressed BACK
       within 16
@@ -16191,7 +16190,7 @@ entry   D_102F3C
       do_move M_MAWA_LK
 .L_1040C4:
     try .L_1040DC
-      if_78 25
+      if_throw 25
       held BACK
       do_move M_FLYX_N
 .L_1040DC:
@@ -16220,7 +16219,7 @@ entry   D_102F3C
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_104164
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_104164:
       do_move M_HAZUSI_A2
@@ -16256,41 +16255,41 @@ entry   D_102F3C
           if_no_flag 6
           try .L_10422C
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_10422C:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_104234:
         try .L_104248
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_104248:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_104250:
       try .L_104278
         if_no_flag 6
         try .L_104270
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_104270:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_104278:
       try .L_10428C
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_10428C:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_104294:
       try .L_1042A8
         held BACK
-        do_grip_foe M_GA_UPPER
+        do_after_shift M_GA_UPPER
 .L_1042A8:
-      do_grip_foe M_GA_STRAIGHT
+      do_after_shift M_GA_STRAIGHT
 .L_1042B0:
       try .L_1042C4
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_1042C4:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_1042CC:
     no_move
 .L_1042D0:
@@ -16478,7 +16477,7 @@ entry   D_102F3C
             do_move M_DMY_HAZUSI_AIR, 0x700
 .L_10468C:
           try .L_1046A4
-            if_78 16
+            if_throw 16
             held BACK
             do_move 16956, 0x2200
 .L_1046A4:
@@ -16560,31 +16559,31 @@ entry   D_102F3C
     do_move_side 0, 0x1D40
 .L_10480C:
     try .L_104820
-      if_124 6
+      if_answer 6
       goto .L_104830
 .L_104820:
     no_move
 .L_104824:
     try .L_10497C
-      if_124 5
+      if_answer 5
 .L_104830:
-      if_no_124 0
+      if_no_answer 0
       try .L_104850
         held 0
-        take_124
-        if_124 4
-        if_124 30
+        keep_answer
+        if_answer 4
+        if_answer 30
         do_answer
 .L_104850:
       or_else .L_104978
-        if_no_124 0
+        if_no_answer 0
         try .L_104880
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_104880:
         try .L_1048A8
@@ -16593,15 +16592,15 @@ entry   D_102F3C
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_1048A8:
         try .L_1048C4
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_1048C4:
         try .L_1048E8
@@ -16609,8 +16608,8 @@ entry   D_102F3C
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_1048E8:
         try .L_104910
@@ -16619,34 +16618,34 @@ entry   D_102F3C
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_104910:
         try .L_10492C
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_10492C:
         try .L_104948
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_104948:
         try .L_104964
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_104964:
         try .L_104978
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_104978:
       no_move
@@ -17016,7 +17015,7 @@ entry   D_104980
     do_move_forget M_CAN_KICK, 0x1A00
 .L_105218:
     or_else .L_1052A0
-      if_78 22
+      if_throw 22
       try .L_10524C
         held UP
         then .L_105240
@@ -17045,23 +17044,23 @@ entry   D_104980
       do_move M_TACKLE_N
 .L_1052B4:
     try .L_1052C8
-      if_78 6
+      if_throw 6
       do_move M_ATOM_N, 0xC80
 .L_1052C8:
     try .L_1052DC
-      if_78 7
+      if_throw 7
       do_move M_ATOM_SY_N, 0xC80
 .L_1052DC:
     try .L_10532C
       try .L_10530C
-        if_78 2
+        if_throw 2
         try .L_105304
           if_flag 1
           do_move M_SARHA_RYK_NA, 0xC08
 .L_105304:
         do_move M_DMY_SARHA_RYK_NA, 0xC08
 .L_10530C:
-      if_78 4
+      if_throw 4
       try .L_105324
         if_flag 1
         do_move M_SARHA_LYK_NA, 0xC04
@@ -17081,7 +17080,7 @@ entry   D_104980
       held FORWARD + DOWN
       allow FORWARD + DOWN, 4
       held 0
-      do_grip M_PKG_NG_MIS_00, 0x2F00, M_HIZAGERI3_N_WA, 0xC00, 0x40000000
+      do_throw M_PKG_NG_MIS_00, 0x2F00, M_HIZAGERI3_N_WA, 0xC00, 0x40000000
 .L_105378:
     try .L_1053A4
       within 32
@@ -17089,7 +17088,7 @@ entry   D_104980
       allow UP, 255
       held UP
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TA_EBI_NAGE, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TA_EBI_NAGE, 0xC00, 0x80000000
 .L_1053A4:
     try .L_1053D4
       within 31
@@ -17098,31 +17097,31 @@ entry   D_104980
       held BACK + DOWN
       allow BACK + DOWN, 4
       held 0
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BA_02_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BA_02_N, 0xC00, 0x80000000
 .L_1053D4:
     try .L_1053F4
       within 6
       pressed FORWARD
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_JEF_INO_3P_NA, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_JEF_INO_3P_NA, 0xC00, 0x80000000
 .L_1053F4:
     try .L_105410
       held BACK
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_TSST_N, 0xC00, 0x80000000
 .L_105410:
     try .L_105424
-      if_78 22
+      if_throw 22
       do_move M_CATCH_OFF_NA, 0xC00
 .L_105424:
     try .L_105474
       try .L_105448
-        if_78 25
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
+        if_throw 25
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_BUTUKE_N, 0xC00, 0x8
 .L_105448:
       try .L_105464
-        if_78 24
-        do_grip M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
+        if_throw 24
+        do_throw M_PG_NG_MIS_00, 0x2F00, M_KOSURI_N, 0x1E01, 0x8
 .L_105464:
-      do_grip M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_N, 0xC00, 0x80000000
+      do_throw M_PG_NG_MIS_00, 0x2F00, M_BAN_FURI_N, 0xC00, 0x80000000
 .L_105474:
     no_move
 .L_105478:
@@ -17295,7 +17294,7 @@ entry   D_104980
       allow FORWARD + DOWN, 255
       held FORWARD
       try .L_10586C
-        if_no_f44 0xC
+        if_no_armor_flag 0xC
         do_move M_HAZUSI_A
 .L_10586C:
       do_move M_HAZUSI_A2
@@ -17331,45 +17330,45 @@ entry   D_104980
           if_no_flag 6
           try .L_105934
             button_held BIT_UP
-            do_grip_foe M_YOKE_L30_EP, 0x2
+            do_after_shift M_YOKE_L30_EP, 0x2
 .L_105934:
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_10593C:
         try .L_105950
           button_held BIT_UP
-          do_grip_foe M_YOKE_R30_EP, 0x2
+          do_after_shift M_YOKE_R30_EP, 0x2
 .L_105950:
-        do_grip_foe M_YOKE_L30_EP, 0x2
+        do_after_shift M_YOKE_L30_EP, 0x2
 .L_105958:
       try .L_105980
         if_no_flag 6
         try .L_105978
           button_held BIT_DOWN
-          do_grip_foe M_YOKE_L30_EP, 0x2
+          do_after_shift M_YOKE_L30_EP, 0x2
 .L_105978:
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_105980:
       try .L_105994
         button_held BIT_DOWN
-        do_grip_foe M_YOKE_R30_EP, 0x2
+        do_after_shift M_YOKE_R30_EP, 0x2
 .L_105994:
-      do_grip_foe M_YOKE_L30_EP, 0x2
+      do_after_shift M_YOKE_L30_EP, 0x2
 .L_10599C:
       try .L_1059B0
         held FORWARD
-        do_grip_foe M_GA_STRAIGHT
+        do_after_shift M_GA_STRAIGHT
 .L_1059B0:
       try .L_1059C4
         held BACK
-        do_grip_foe M_GA_UPPER
+        do_after_shift M_GA_UPPER
 .L_1059C4:
-      do_grip_foe M_GA_HIJI
+      do_after_shift M_GA_HIJI
 .L_1059CC:
       try .L_1059E0
         held DOWN
-        do_grip_foe M_GA_SKI_LOW
+        do_after_shift M_GA_SKI_LOW
 .L_1059E0:
-      do_grip_foe M_GA_HIZA_MID
+      do_after_shift M_GA_HIZA_MID
 .L_1059E8:
     no_move
 .L_1059EC:
@@ -17425,7 +17424,7 @@ entry   D_104980
 .L_105ACC:
     try .L_105AE8
       if_action_bit 15
-      do_grip M_DMY_SARA_FACNEK_MISS, 0x2F00, M_DMY_SARA_FACNEK_NA, 0xC00, 0x80000000
+      do_throw M_DMY_SARA_FACNEK_MISS, 0x2F00, M_DMY_SARA_FACNEK_NA, 0xC00, 0x80000000
 .L_105AE8:
     try .L_105B00
       if_mode 7
@@ -17623,23 +17622,23 @@ entry   D_104980
     do_move_side 0, 0x1D40
 .L_105EC4:
     try .L_105ED8
-      if_124 6
+      if_answer 6
       goto .L_105EE8
 .L_105ED8:
     no_move
 .L_105EDC:
     try .L_106014
-      if_124 5
+      if_answer 5
 .L_105EE8:
       or_else .L_106010
-        if_no_124 0
+        if_no_answer 0
         try .L_105F18
           within 10
           held FORWARD + DOWN
           allow FORWARD + DOWN, 4
           held 0
-          take_124
-          if_124 14
+          keep_answer
+          if_answer 14
           do_answer
 .L_105F18:
         try .L_105F40
@@ -17648,15 +17647,15 @@ entry   D_104980
           held FORWARD + UP
           allow FORWARD + UP, 4
           held 0
-          take_124
-          if_124 15
+          keep_answer
+          if_answer 15
           do_answer
 .L_105F40:
         try .L_105F5C
           within 6
           pressed FORWARD
-          take_124
-          if_124 18
+          keep_answer
+          if_answer 18
           do_answer
 .L_105F5C:
         try .L_105F80
@@ -17664,8 +17663,8 @@ entry   D_104980
           held BACK + DOWN
           allow BACK + DOWN, 4
           held 0
-          take_124
-          if_124 12
+          keep_answer
+          if_answer 12
           do_answer
 .L_105F80:
         try .L_105FA8
@@ -17674,34 +17673,34 @@ entry   D_104980
           held BACK + UP
           allow BACK + UP, 4
           held 0
-          take_124
-          if_124 13
+          keep_answer
+          if_answer 13
           do_answer
 .L_105FA8:
         try .L_105FC4
           within 6
           pressed BACK
-          take_124
-          if_124 19
+          keep_answer
+          if_answer 19
           do_answer
 .L_105FC4:
         try .L_105FE0
           within 6
           pressed UP
-          take_124
-          if_124 16
+          keep_answer
+          if_answer 16
           do_answer
 .L_105FE0:
         try .L_105FFC
           within 6
           pressed DOWN
-          take_124
-          if_124 17
+          keep_answer
+          if_answer 17
           do_answer
 .L_105FFC:
         try .L_106010
-          held_at_start 0
-          if_124 30
+          held_now 0
+          if_answer 30
           do_answer
 .L_106010:
       no_move

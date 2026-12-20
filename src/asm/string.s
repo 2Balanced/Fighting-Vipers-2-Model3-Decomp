@@ -133,7 +133,8 @@ func    wait_button
 .L_1F80:
     return
 
-# Returns the next word of list D_1104BC; D_580E98 counts.
+# Returns the next word of list D_1104BC; D_580E98 counts. It gets the title (r3) and the lines (r4)
+# of a menu, but shows neither.
 func    next_test_value
     getw    r3, D_580E98
     slwi    r5, r3, 2

@@ -1,4 +1,5 @@
 /* FUNC 0x6B144 0x4 */
-void F_6B144(void)
+/* Camera mode RESULT: the camera stays where it is. */
+void cam_result(void)
 {
 }

@@ -1,15 +1,14 @@
 /* FUNC 0x42670 0x2C */
-typedef struct {
-    char pad[0x6060];
-    unsigned int mask;
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-void F_42670(int a, int b, unsigned char **pp)
+/* Event 50: sets a bit for the wheels. */
+void event_wheels(int a, int b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
 
-    g->mask |= 1 << (0x1F - p[3]);
-    *pp = p + 4;
+    g->tire_flag |= 1 << (0x1F - p->n);
+    *pp = p + 1;
 }

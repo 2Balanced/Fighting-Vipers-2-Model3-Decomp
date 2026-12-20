@@ -1,14 +1,10 @@
 /* FUNC 0x45CC4 0x3C */
-typedef struct {
-    char pad[0xABC];
-    float a[32];    /* 0xABC */
-    float b[32];    /* 0xB3C */
-    float c[32];    /* 0xBBC */
-} Mix;
+#include "player.h"
 
-void F_45CC4(Mix *m)
+/* The radius of each part of the body: the fighter's own times the factor for the moment. */
+void player_part_radii(Player *m)
 {
-    float *a = m->a, *b = m->b, *c = m->c;
+    float *a = m->ball_scale, *b = m->ball_ground, *c = m->ball_radius;
     int i;
 
     for (i = 0; i < 32; i++)

@@ -1,7 +1,8 @@
 /* FUNC 0x39A5C 0x28 */
-extern int F_39AFC(int, int, int);
+extern int window_change_value(int, int, int);
 
-int F_39A5C(int x)
+/* Raises the value of the chosen line by one step. */
+int window_value_up(int x)
 {
-    return F_39AFC(x, 0, 1);
+    return window_change_value(x, 0, 1);
 }

@@ -1,19 +1,6 @@
 /* FUNC 0x74248 0x110 */
 /* RODATA 0xB428C */
-typedef struct {
-    short h0, h2;                  /* 0x0 */
-    float f4;                      /* 0x4 */
-} Rec;
-
-typedef struct {
-    char pad0[0x10];
-    Rec *p10;                      /* 0x10 */
-} Arg;
-
-typedef struct {
-    float f0;                      /* 0x0 */
-    short h4, h6;                  /* 0x4 */
-} Def;
+#include "scene.h"
 
 extern unsigned char D_580DCC;
 extern unsigned char D_580F00;
@@ -26,17 +13,18 @@ extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
 extern void mtx_turn_y(short), mtx_turn_x(short);
 extern void mtx_vec_to(void *, float, float, float);
 
-void F_74248(Arg *a)
+/* Film: the light of the scene. */
+void demo_set_light(Scene *a)
 {
-    Rec *r = &a->p10[D_580DCC];
+    Light *r = &a->lights[D_580DCC];
 
     mtx_push();
     mtx_identity();
     if (!(D_580F00 & 1)) {
         D_580DD4 = D_5817E8;
-        D_580E14 = r->f4;
-        mtx_turn_y(D_580DD0 = r->h2);
-        mtx_turn_x(D_580DCE = r->h0);
+        D_580E14 = r->strength;
+        mtx_turn_y(D_580DD0 = r->turn_y);
+        mtx_turn_x(D_580DCE = r->turn_x);
     } else {
         D_580DD4 = D_5817E8;
         D_580E14 = D_292900;

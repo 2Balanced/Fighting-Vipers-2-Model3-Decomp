@@ -1,22 +1,16 @@
 /* FUNC 0x56F1C 0x30 */
-typedef struct {
-    int value;
-    char pad[0x34C];
-} Element;
+#include "player.h"
+#include "trail.h"
 
-typedef struct {
-    char pad[8];
-    signed char index;
-} Context;
+register Player *g asm("r14");
+extern Trail D_407368[][11];
 
-register Context *g asm("r14");
-extern Element D_407368[][11];
-
-void F_56F1C(void)
+/* Ends all trails of a fighter. */
+void player_clear_trails(void)
 {
-    int idx = g->index;
+    int idx = g->no;
     int i;
 
     for (i = 10; i >= 0; i--)
-        D_407368[idx][i].value = 0;
+        D_407368[idx][i].on = 0;
 }

@@ -1,8 +1,8 @@
 /* DATA 0x274640 */
 /* State of the tile generator
 
-   What the 2D layers show: a copy of the registers with their places and colours, which F_3B748
-   puts together from the halves below. */
+   What the 2D layers show: a copy of the registers with their places and colours, which
+   tilemap_pack_scroll puts together from the halves below. */
 
 int D_274640 = 0;
 

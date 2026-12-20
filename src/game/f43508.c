@@ -1,25 +1,24 @@
 /* FUNC 0x43508 0x58 */
-typedef struct {
-    char pad0[0x8C];
-    unsigned short *p;          /* 0x8C */
-    char pad1[0x1A2A - 0x90];
-    unsigned short out;         /* 0x1A2A */
-} G;
+#include "move.h"
+#include "moves.h"
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-void *F_43508(void *arg)
+/* Command 1: the move that follows by itself: a number, one of four of the fighter's own moves, or the
+   same again (0x7FFF). */
+MoveCmd *move_next(MoveCmd *c)
 {
-    unsigned short *p = g->p;
-    unsigned short v = *(unsigned short *)((char *)arg + 2);
+    MoveList *p = g->moves;
+    unsigned short v = c->n;
 
     switch (v) {
-    case 0x7ffe: v = p[0]; break;
-    case 0x7ffd: v = p[1]; break;
-    case 0x7ffc: v = p[0x17]; break;
-    case 0x7ffb: v = p[0xF]; break;
+    case 0x7ffe: v = p->stand; break;
+    case 0x7ffd: v = p->crouch; break;
+    case 0x7ffc: v = p->guard; break;
+    case 0x7ffb: v = p->guard_crouch; break;
     }
 
-    g->out = v;
-    return (char *)arg + 4;
+    g->next_move = v;
+    return c + 1;
 }

@@ -1,7 +1,8 @@
 /* FUNC 0x33088 0x24 */
-extern int F_32F60(int, int);
+extern int database_load(int, int);
 
-int F_33088(int a)
+/* Loads the tables of a file of models. */
+int database_load_tables(int a)
 {
-    return F_32F60(a, 0);
+    return database_load(a, 0);
 }

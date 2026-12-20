@@ -6,8 +6,8 @@ extern unsigned char D_27963F;
 extern unsigned int D_58FD54;
 extern void load_tile_colors(char *, int);
 
-/* As F_5CC4C, with 2 for load_tile_colors's second argument. */
-void F_5E4AC(void)
+/* The same as flicker_course_colors for the ending, with another place for the colours. */
+void flicker_ending_colors(void)
 {
     char *tbl[2] = { D_277EA4, D_2780A4 };
 

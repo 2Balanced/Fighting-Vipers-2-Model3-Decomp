@@ -1,14 +1,11 @@
 /* FUNC 0x71218 0x54 */
-typedef struct {
-    char pad[0xB8];
-    unsigned char a;   /* 0xB8 */
-    unsigned char b;   /* 0xB9 */
-} Obj;
+#include "player.h"
 
-extern int F_70FA0(int);
+extern int random_fighter(int);
 
-void F_71218(Obj *o, unsigned char b)
+/* Chooses one of the two fighters for the fight of the attract mode. */
+void adv_choose_fighter(Player *o, unsigned char b)
 {
-    o->a = F_70FA0(0);
-    o->b = b;
+    o->chara = random_fighter(0);
+    o->color = b;
 }

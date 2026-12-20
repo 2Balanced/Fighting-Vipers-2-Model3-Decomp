@@ -2,12 +2,14 @@
 #include "ppc.h"
 
 extern int D_580C7C, D_580C84;
-extern void F_32DC0(char *);
-extern void F_32DEC(unsigned int *, unsigned int);
-extern void F_32E30(int *, unsigned int);
-extern void F_32E68(int *, int *, unsigned int);
+extern void database_read_header(char *);
+extern void database_read_models(unsigned int *, unsigned int);
+extern void database_read_lods(int *, unsigned int);
+extern void database_copy(int *, int *, unsigned int);
 
-void F_32F60(int *p, int kind)
+/* Loads a file of blocks (address, length, words): kind 0 takes the tables, below address 0x80000,
+   kind 1 the nodes of the models, from 0x100000 on. Both go to the culling memory. */
+void database_load(int *p, int kind)
 {
     unsigned int a;
     unsigned int n;
@@ -18,15 +20,15 @@ void F_32F60(int *p, int kind)
         if (kind == 0 && (unsigned int)a < 0x80000) {
             a -= 0x10;
             if (a == 0)
-                F_32DC0((char *)p);
+                database_read_header((char *)p);
             if (a == D_580C7C)
-                F_32DEC((unsigned int *)p, n);
+                database_read_models((unsigned int *)p, n);
             if (a == D_580C84)
-                F_32E30(p, n);
-            F_32E68((int *)(a | 0x8E000000), p, n);
+                database_read_lods(p, n);
+            database_copy((int *)(a | 0x8E000000), p, n);
         } else if (kind == 1 && (unsigned int)a >= 0x100000) {
             a |= 0x8C000000;
-            F_32E68((int *)a, p, n);
+            database_copy((int *)a, p, n);
         }
         p += n;
     }

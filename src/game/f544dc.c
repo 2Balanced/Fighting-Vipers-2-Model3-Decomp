@@ -1,9 +1,9 @@
 /* FUNC 0x544DC 0x68 */
-/* For three values: per mode in m[i], negate v[i] (1), turn it into
-   -v[i] - 0x8000 (2) or clear it (3). The empty case 0 is real: it makes the
-   compare tree start at 1 (its own test jumps to the end and is deleted);
-   with only cases 1-3 the tree is rooted at 2. */
-void F_544DC(unsigned short *q, int *p)
+/* Mirrors three angles of a bone in the middle of the body, each by its mode: 1 changes the sign, 2
+   turns it to the other side (-v - 0x8000), 3 clears it. The empty case 0 is real: it makes the
+   compare tree start at 1 (its own test jumps to the end and is deleted); with only cases 1-3 the
+   tree is rooted at 2. */
+void mirror_middle(unsigned short *q, int *p)
 {
     int i;
 

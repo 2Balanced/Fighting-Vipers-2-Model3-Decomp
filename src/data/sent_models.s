@@ -1,14 +1,16 @@
 /* RODATA 0x82C00 */
-# A moving picture
+# Models in the memory of the graphics board
 #
-# 450 pictures, each a model, shown one a frame by F_67168.
+# What send_listed_models sends there once, at the end of the first page (WARNING_DSP): the models
+# with the highest numbers, among them the fighters' shadows and those far away in TOWER and
+# BUILDING.
 
     .include "asm.inc"
 
     .section .rodata
 
-# Models 4848 to 5297, one for each frame, ended by -1.
-# Used by F_67168.
+# Models 4848 to 5063 and 5244 to 5297, ended by -1.
+# Used by send_listed_models.
 entry   D_82C00
     .2byte  4848, 4849, 4850, 4851, 4852, 4853, 4854, 4855, 4856, 4857, 4858, 4859
     .2byte  4860, 4861, 4862, 4863, 4864, 4865, 4866, 4867, 4868, 4869, 4870, 4871

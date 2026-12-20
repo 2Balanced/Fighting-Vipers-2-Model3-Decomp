@@ -1,24 +1,21 @@
 /* FUNC 0x45D00 0x6C */
-typedef struct {
-    char pad[0xE80];
-    void *f0E80;                    /* 0xE80 */
-    void *f0E84;                    /* 0xE84 */
-} G;
+#include "player.h"
 
-register G *g14 asm("r14");
-register G *g15 asm("r15");
+register Player *g14 asm("r14");
+register Player *g15 asm("r15");
 
-extern void *F_45D6C(void *, void *);
-extern void *F_45EA0(void *, void *);
-extern void F_45B14(void);
-extern void F_4601C(void *, void *);
+extern void *player_is_out_of_reach(void *, void *);
+extern void *player_attack_hits(void *, void *);
+extern void coli_struck_parts(void);
+extern void coli_settle_hits(void *, void *);
 
-void F_45D00(void)
+/* Decides whether the attacks of this frame hit, and whose counts if both do. */
+void coli_hits(void)
 {
-    g14->f0E80 = F_45D6C(g14, g15);
-    g15->f0E80 = F_45D6C(g15, g14);
-    g14->f0E84 = F_45EA0(g14, g15);
-    g15->f0E84 = F_45EA0(g15, g14);
-    F_45B14();
-    F_4601C(g14->f0E84, g15->f0E84);
+    g14->no_coli = player_is_out_of_reach(g14, g15);
+    g15->no_coli = player_is_out_of_reach(g15, g14);
+    g14->hits = player_attack_hits(g14, g15);
+    g15->hits = player_attack_hits(g15, g14);
+    coli_struck_parts();
+    coli_settle_hits(g14->hits, g15->hits);
 }

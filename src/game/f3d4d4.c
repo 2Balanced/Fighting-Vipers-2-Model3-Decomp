@@ -1,7 +1,8 @@
 /* FUNC 0x3D4D4 0x58 */
 extern void load_tileset_at(int, int);
 
-void F_3D4D4(void)
+/* Loads the tiles and colours of the ending. Nothing calls it. */
+void load_tiles_ending(void)
 {
     load_tileset_at(0x20, 2);
     load_tileset_at(0x16, 3);

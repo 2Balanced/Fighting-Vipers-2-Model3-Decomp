@@ -1,25 +1,16 @@
 /* FUNC 0x42228 0x34 */
-typedef struct {
-    char pad0[0x5E3C];
-    int f5e3c;              /* 0x5E3C */
-    short f5e40;            /* 0x5E40 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-typedef struct {
-    char pad0[3];
-    unsigned char hi;       /* 0x03 */
-    unsigned short lo;      /* 0x04 */
-    unsigned char tag;      /* 0x06 */
-    char pad1;
-} Rec;
-
-void F_42228(void *a, void *b, Rec **c)
+/* Event 35: asks for effects, by bits (at_effect in move.inc), and says for how many frames feet and
+   hands leave flashes behind. */
+void event_effect(void *a, void *b, BitsEvent **c)
 {
-    Rec *p = *c;
+    BitsEvent *p = *c;
 
-    g->f5e3c |= p->lo + ((int)p->hi << 16);
-    g->f5e40 = p->tag;
+    g->effect_bits |= p->low + ((int)p->head.n << 16);
+    g->effect_time = p->frames;
     *c = p + 1;
 }

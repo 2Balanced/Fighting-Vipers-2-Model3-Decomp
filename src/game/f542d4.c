@@ -1,15 +1,12 @@
 /* FUNC 0x542D4 0xC0 */
 /* RODATA 0xA2588 */
-typedef struct {
-    char pad[4];
-    float x;                       /* 0x4 */
-    float y;                       /* 0x8 */
-    float z;                       /* 0xC */
-} Vec;
+#include "skeleton.h"
 
 extern float *D_580CF4;
 
-void F_542D4(int n, Vec *v)
+/* Reads the numbers of one key: none, the value, one slope for both sides and the value, or both
+   slopes and the value. */
+void key_unpack(int n, Key *v)
 {
     float x, y, z;
 
@@ -33,7 +30,7 @@ void F_542D4(int n, Vec *v)
         z = *D_580CF4++;
         break;
     }
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    v->in = x;
+    v->out = y;
+    v->v = z;
 }

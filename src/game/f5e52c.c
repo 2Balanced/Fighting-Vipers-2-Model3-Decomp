@@ -6,7 +6,8 @@ extern int D_274634, D_58FD54;
 unsigned char D_279650 = 0;
 unsigned char D_279651 = 0;
 
-void F_5E52C(void)
+/* Has the colours of the ending loaded before it starts. */
+void wait_ending_colors(void)
 {
     if (D_279650 == 0) {
         D_274634 = 1;

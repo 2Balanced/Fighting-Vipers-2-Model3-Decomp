@@ -3,7 +3,8 @@ register int a asm("r14");
 register int b asm("r15");
 extern int D_580DE8, D_580DF8;
 
-void F_73764(void)
+/* Film: the fighter loaded ahead is now the one shown. */
+void demo_swap_fighters(void)
 {
     int t;
 

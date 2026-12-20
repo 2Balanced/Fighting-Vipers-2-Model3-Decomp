@@ -1,15 +1,13 @@
 /* FUNC 0x48678 0x28 */
-extern void F_42E38(void);
+#include "player.h"
 
-typedef struct {
-    char pad[0x48];
-    int a;      /* 0x48 */
-    int b;      /* 0x4C */
-} G;
-register G *g asm("r14");
+extern void set_motion(void);
 
-void F_48678(void)
+register Player *g asm("r14");
+
+/* Starts an action with a move at once; r3 has its number. */
+void start_action_with_move(void)
 {
-    F_42E38();
-    g->b = g->a;
+    set_motion();
+    g->action.w = g->command.w;
 }

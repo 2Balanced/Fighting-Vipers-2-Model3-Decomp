@@ -1,7 +1,8 @@
 /* FUNC 0x3D9DC 0xB8 */
 extern void load_tileset_tiles(int, int);
 
-void F_3D9DC(void)
+/* Loads the tiles of the film. */
+void load_demo_tiles(void)
 {
     load_tileset_tiles(0x21, 0xA);
     load_tileset_tiles(0x23, 0xB);

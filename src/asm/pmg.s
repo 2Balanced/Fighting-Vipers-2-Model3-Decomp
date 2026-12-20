@@ -348,7 +348,7 @@ func    pmg_end_frame
     bl      dma_run
     bl      dma_wait
     li      r3, 2
-    ccall   F_33518
+    ccall   real3d_flush
     getw    r3, D_580FA4
     li32    r4, 0x800740
     cmpw    r3, r4

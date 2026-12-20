@@ -1,33 +1,24 @@
 /* FUNC 0x701C8 0x198 */
-typedef struct {
-    int w0, w4, w8, wC;            /* 0x0 */
-    int w10;                       /* 0x10 */
-    int a14[16];                   /* 0x14 */
-    int a54[16];                   /* 0x54 */
-    int a94[16];                   /* 0x94 */
-} Stat;                            /* 0xD4 */
-
-typedef struct {
-    char pad0[0xB8];
-    unsigned char bB8;             /* 0xB8 */
-} Player;
+#include "book.h"
+#include "player.h"
 
 extern Player *D_7511C, *D_75120;
-extern Stat D_11F7E0[];
+extern Fights D_11F7E0[];
 extern unsigned char D_581452, D_581453, D_120554;
 extern void bookkeep_save_vs_diagram(void);
 
-void F_701C8(void)
+/* VS DIAGRAM: who fought whom, who won and how. */
+void count_vs_result(void)
 {
-    unsigned char a = D_7511C->bB8;
-    unsigned char b = D_75120->bB8;
+    unsigned char a = D_7511C->chara;
+    unsigned char b = D_75120->chara;
     int w, l;
 
-    D_11F7E0[a].a14[b]++;
-    D_11F7E0[b].a14[a]++;
+    D_11F7E0[a].fights[b]++;
+    D_11F7E0[b].fights[a]++;
     if (D_581453 == 2) {
-        D_11F7E0[a].w10++;
-        D_11F7E0[b].w10++;
+        D_11F7E0[a].draws++;
+        D_11F7E0[b].draws++;
     } else {
         if (D_581453 == 0) {
             w = a;
@@ -36,23 +27,23 @@ void F_701C8(void)
             w = b;
             l = a;
         }
-        D_11F7E0[w].a54[l]++;
-        D_11F7E0[l].a94[w]++;
+        D_11F7E0[w].won[l]++;
+        D_11F7E0[l].lost[w]++;
         switch (D_581452) {
         case 0:
-            (D_11F7E0 + w)->w0 = D_11F7E0[w].w0 + 1;
+            (D_11F7E0 + w)->wins_ko = D_11F7E0[w].wins_ko + 1;
             break;
         case 2:
-            D_11F7E0[w].wC++;
+            D_11F7E0[w].wins_time++;
             break;
         case 3:
             if (D_120554 != 0)
-                D_11F7E0[w].w8++;
+                D_11F7E0[w].wins_sko2++;
             else
-                D_11F7E0[w].w4++;
+                D_11F7E0[w].wins_sko1++;
             break;
         default:
-            (D_11F7E0 + w)->w0 = D_11F7E0[w].w0 + 1;
+            (D_11F7E0 + w)->wins_ko = D_11F7E0[w].wins_ko + 1;
             break;
         }
     }

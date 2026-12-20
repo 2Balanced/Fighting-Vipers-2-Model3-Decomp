@@ -8,9 +8,10 @@ extern unsigned char D_120558;
 extern unsigned int D_581438;
 extern unsigned char D_581691, D_581693;
 
-extern void F_72018(void);
+extern void start_button_take(void);
 
-void F_71DDC(void)
+/* During a game: the other player may join. */
+void start_button_join(void)
 {
     unsigned int a = *D_7511C | *D_75120;
     unsigned int f = D_5813F0;
@@ -33,5 +34,5 @@ void F_71DDC(void)
         if (!((*D_75108 | *D_7510C) & 2))
             return;
     }
-    F_72018();
+    start_button_take();
 }

@@ -3,8 +3,8 @@
 #
 # The chip decodes what it is sent, with a key. The game asks it once, at the start, to decode a
 # block that must give the copyright text. If that is wrong, bit 0 of D_5813F0 is set, and nothing
-# happens at first; but then the main loop (F_39128), during half of the time, pushes a matrix in
-# every frame that it never takes back, until the matrix stack runs into other data.
+# happens at first; but then the main loop (tasks_run), during half of the time, pushes a matrix
+# in every frame that it never takes back, until the matrix stack runs into other data.
 
     .include "asm.inc"
     .include "model3.inc"

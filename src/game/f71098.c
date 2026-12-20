@@ -1,16 +1,13 @@
 /* FUNC 0x71098 0x84 */
-typedef struct {
-    char pad[0x3C];
-    unsigned char b3c;     /* 0x3C */
-} S_11F024;
+#include "book.h"
 
-extern S_11F024 D_11F024;
+extern Bookkeeping D_11F024;
 extern unsigned char D_4836FF[];
 extern int D_580E28;
 
-/* Fills D_4836FF[0..26]: 1 for entries 0 and 13-26, 0 for the rest; entry 4
-   is 0 only while D_11F024.b3c is set and D_580E28 is a multiple of 8. */
-void F_71098(void)
+/* All stages may come up again: 1 marks the ones that may not. Stage 4 is free only now and then,
+   and only once KUHN has been found. */
+void random_stages_reset(void)
 {
     int i;
     unsigned char *p = D_4836FF;
@@ -23,7 +20,7 @@ void F_71098(void)
             *p = 1;
             break;
         case 4:
-            if (D_11F024.b3c != 0 && (D_580E28 & 7) == 0)
+            if (D_11F024.kuhn_found != 0 && (D_580E28 & 7) == 0)
                 *p = 0;
             else
                 *p = 1;

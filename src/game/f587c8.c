@@ -1,7 +1,8 @@
 /* FUNC 0x587C8 0xBC */
 extern float rsqrt_fast(float);
 
-float F_587C8(float *out, float x, float y, float z,
+/* Moves a point towards another until they are at most r apart. */
+float keep_within(float *out, float x, float y, float z,
               float cx, float cy, float cz, float r)
 {
     float dx = x - cx;

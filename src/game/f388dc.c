@@ -1,9 +1,10 @@
 /* FUNC 0x388DC 0x24 */
-extern void F_5A394(void);
-extern void F_5E968(void);
+extern void draw_game_over(void);
+extern void draw_viper_rank(void);
 
-void F_388DC(void)
+/* Main mode OVER_DSP. */
+void game_disp_over(void)
 {
-    F_5A394();
-    F_5E968();
+    draw_game_over();
+    draw_viper_rank();
 }

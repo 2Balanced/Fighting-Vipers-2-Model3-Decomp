@@ -127,7 +127,7 @@ func    fx27_draw_light
     bl      mtx_push
     lfs     f1, 0x94(r14)
     lfs     f2, 0x9C(r14)
-    bl      F_44860
+    bl      ground_height
     lfs     f29, 0x94(r14)
     fmr     f30, f1
     lfs     f31, 0x9C(r14)

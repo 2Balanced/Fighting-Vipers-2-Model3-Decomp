@@ -1,27 +1,26 @@
 /* FUNC 0x621B0 0x6C */
-typedef struct {
-    char pad[4];
-    void (*fn)(void);   /* 0x4 */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-register Obj *cur asm("r12");
-register int g asm("r14");
-register int h asm("r15");
+register Cpu *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-extern int D_75120, D_7511C;
-extern void F_6221C(void);
-extern void F_62404(void);
+extern Player *D_75120, *D_7511C;
+extern void cpu_init(void);
+extern void cpu1_step(void);
 
-void F_621B0(void)
+/* The task "cpu1", first call: the computer plays the second fighter. */
+void cpu1(void)
 {
-    int og, oh;
+    Player *og, *oh;
 
     og = g;
     g = D_75120;
-    oh = h;
-    h = D_7511C;
-    F_6221C();
+    oh = g2;
+    g2 = D_7511C;
+    cpu_init();
     g = og;
-    h = oh;
-    cur->fn = F_62404;
+    g2 = oh;
+    cur->routine = cpu1_step;
 }

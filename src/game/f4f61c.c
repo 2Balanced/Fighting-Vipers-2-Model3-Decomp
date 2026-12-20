@@ -1,39 +1,14 @@
 /* FUNC 0x4F61C 0xC30 */
 /* RODATA 0xA22F8 */
 /* DATA 0x274A30 */
+#include "pad.h"
+#include "picture.h"
+#include "player.h"
+#include "window.h"
+
 /* Test mode viewers (characters, pictures) and the saving and restoring of the lights. One source
-   file in the original: F_5012C's constants follow F_4FAA0's string in one .rodata pool that is
-   8-aligned from F_4F61C's first constant at 0xA22F8. */
-typedef struct {
-    float x, y, z;
-} Vec;                             /* 0xC */
-
-typedef struct {
-    char pad0[0x10];
-    Vec pos;                       /* 0x10 */
-    char pad1C[0xB8 - 0x1C];
-    unsigned char bB8, bB9;        /* 0xB8 */
-    char padBA[0x1AE - 0xBA];
-    short s1AE;                    /* 0x1AE */
-} Player;
-
-typedef struct {
-    char pad0[0x28];
-    unsigned char x, y, w, h;      /* 0x28 */
-} Win;
-
-typedef struct {
-    int held, pressed;             /* 0x0 */
-} Pad;
-
-typedef struct {
-    short w, h;                    /* 0x0: the character numbers follow */
-} Img;
-
-typedef struct {
-    Img *img;                      /* 0x0 */
-    int pal;                       /* 0x4 */
-} Pic;                             /* 0x8 */
+   file in the original: stage_test2_step's constants follow scroll_test_draw's string in one
+   .rodata pool that is 8-aligned from texture_test_open's first constant at 0xA22F8. */
 
 typedef void (*Fn)(void);
 
@@ -46,14 +21,14 @@ extern float D_581468, D_58146C, D_581470;
 extern int D_115754, D_115758, D_11575C, D_115760;
 extern Pad D_3179CC;
 extern int *D_FFDE0000;                 /* number of pictures */
-extern Pic D_FFDE0004[];
+extern Picture D_FFDE0004[];
 extern int D_FFDE0008[][2];              /* the same table from its first palette number on */
 extern short D_3131CC[];
 extern unsigned short D_30EDCC[];
 extern Player *D_7511C, *D_75120;
 extern unsigned char D_580CB8, D_580CBA, D_580CE0, D_580CE8;
 extern short D_580CC2, D_580CD2;
-extern Vec D_317A04, D_317A10;
+extern Vec3 D_317A04, D_317A10;
 extern unsigned char D_58FD9F;
 extern Fn D_8D118[];
 extern Fn D_58FD90;
@@ -70,23 +45,24 @@ extern unsigned char D_580CD4, D_580CC0, D_580CBB;
 /* ... and the values set in the test menu */
 extern int D_580EC0, D_580EC4, D_580EC8, D_580ECC, D_580ED0, D_580ED4, D_580ED8, D_580EDC;
 
-extern int F_3DD5C(char *, const char *, ...);
+extern int sprintf(char *, const char *, ...);
 extern void draw_text(char *, unsigned short *, int, int, int, int);
 extern void load_tileset();
-extern int F_55A3C(int, int, int, int);
-extern int F_5633C(int, int, int);
-extern void F_440A0(signed char, float, float, float, short);
-extern void F_3F874(void);
-extern void F_44138(unsigned char);
-extern void stage_restart(void), stage_start_round(void), load_stage_record(void), draw_model_1288(void);
-extern void F_5024C(unsigned short, unsigned short, int);
+extern int texture_load(int, int, int, int);
+extern int texture_send_vrom(int, int, int);
+extern void player_place(signed char, float, float, float, short);
+extern void player(void);
+extern void player_load_textures(unsigned char);
+extern void stage_restart(void), stage_start_round(void), load_stage_record(void), draw_light_arrow(void);
+extern void set_light_angles(unsigned short, unsigned short, int);
 
 int D_274A30 = 0;
 int D_274A34 = 0;
 int D_274A38 = 0;
 int D_274A3C = 0;
 
-void F_4F61C(void)
+/* Opens the windows TEXTURE_TEST and VROM_TEXTURE_TEST: a model shows the texture. */
+void texture_test_open(void)
 {
     D_71B200 |= 0x8000;
     D_581468 = 0.0f;
@@ -94,22 +70,26 @@ void F_4F61C(void)
     D_581470 = -12.0f;
 }
 
-void F_4F66C(void)
+/* The entry send_texture of the window TEXTURE_TEST. */
+void send_texture(void)
 {
-    F_55A3C(D_115758, 0, 0, D_11575C);
+    texture_load(D_115758, 0, 0, D_11575C);
 }
 
-int F_4F6A4(void)
+/* The entry send_vrom_texture of the window VROM_TEXTURE_TEST. */
+int send_vrom_texture(void)
 {
-    return F_5633C(D_115758, D_11575C, D_115754);
+    return texture_send_vrom(D_115758, D_11575C, D_115754);
 }
 
-void F_4F6DC(void)
+/* Sets the window cell_info back to the first characters. */
+void cell_info_reset(void)
 {
     D_274A30 = 0;
 }
 
-void F_4F6EC(void)
+/* Scrolls through the characters with the stick. */
+void cell_test_step(void)
 {
     int v = D_3179CC.held;
 
@@ -122,7 +102,7 @@ void F_4F6EC(void)
 }
 
 /* Character viewer: 16 characters a line, each line headed by its first number. */
-void F_4F730(Win *p)
+void cell_test_draw(Window *p)
 {
     char buf[16];
     int n = D_274A30 << 4;
@@ -133,7 +113,7 @@ void F_4F730(Win *p)
     pos += p->x;
     dst = &D_30EDCC[pos];
     for (i = 0; i < p->h; i++, dst += 64) {
-        F_3DD5C(buf, "%04x", n & 0xFFFF);
+        sprintf(buf, "%04x", n & 0xFFFF);
         draw_text(buf, D_30EDCC, p->x + 1, p->y + i + 2, 0, 0);
         q = dst + 5;
         for (j = 0; j < 16; j++)
@@ -141,7 +121,8 @@ void F_4F730(Win *p)
     }
 }
 
-void F_4F838(void)
+/* Opens the window SCROLL_TEST with the first picture. */
+void scroll_test_open(void)
 {
     D_274A34 = 0;
     D_274A38 = 0;
@@ -150,7 +131,7 @@ void F_4F838(void)
 }
 
 /* Picture viewer, input: the stick scrolls, with the button held it picks the picture. */
-void F_4F880(Win *v)
+void scroll_test_step(Window *v)
 {
     int n, w, h;
 
@@ -166,14 +147,14 @@ void F_4F880(Win *v)
     }
     n = *D_FFDE0000;
     if (D_3179CC.held & 0x20) {
-        if (D_3179CC.pressed & 0xF00) {
-            if (D_3179CC.pressed & 0x200)
+        if (D_3179CC.repeated & 0xF00) {
+            if (D_3179CC.repeated & 0x200)
                 D_274A34 += 10;
-            if (D_3179CC.pressed & 0x100)
+            if (D_3179CC.repeated & 0x100)
                 D_274A34 -= 10;
-            if (D_3179CC.pressed & 0x800)
+            if (D_3179CC.repeated & 0x800)
                 D_274A34--;
-            if (D_3179CC.pressed & 0x400)
+            if (D_3179CC.repeated & 0x400)
                 D_274A34++;
             if (D_274A34 >= n)
                 D_274A34 = 0;
@@ -182,8 +163,8 @@ void F_4F880(Win *v)
             load_tileset(D_FFDE0008[D_274A34][0], 0x200);
         }
     }
-    w = D_FFDE0004[D_274A34].img->w;
-    h = D_FFDE0004[D_274A34].img->h;
+    w = ((short *)D_FFDE0004[D_274A34].map)[0];
+    h = ((short *)D_FFDE0004[D_274A34].map)[1];
     if (D_274A38 < 0)
         D_274A38 = 0;
     if (D_274A3C < 0)
@@ -199,7 +180,7 @@ void F_4F880(Win *v)
 }
 
 /* Picture viewer, output: the part of the picture that fits the window, the rest blank. */
-void F_4FAA0(Win *p)
+void scroll_test_draw(Window *p)
 {
     char buf[16];
     int pos;
@@ -211,10 +192,10 @@ void F_4FAA0(Win *p)
     pos = (p->y + 2) * 64 + 1;
     pos += p->x;
     dst = D_30EDCC + pos;
-    pal = D_3131CC[D_FFDE0004[D_274A34].pal] << 4;
-    F_3DD5C(buf, "%02d", D_274A34);
+    pal = D_3131CC[D_FFDE0004[D_274A34].set] << 4;
+    sprintf(buf, "%02d", D_274A34);
     draw_text(buf, D_30EDCC, p->x + 0x19, p->y + 1, 0, 0);
-    src = (unsigned short *)D_FFDE0004[D_274A34].img;
+    src = (unsigned short *)D_FFDE0004[D_274A34].map;
     n = *src++;
     ih = *src++;
     h = ih < p->h ? ih : p->h;
@@ -239,56 +220,59 @@ void F_4FAA0(Win *p)
 }
 
 /* Remembers both players' character, colour, place and angle. */
-void F_4FCE8(void)
+void config_note_players(void)
 {
-    D_580CB8 = D_7511C->bB8;
-    D_580CE0 = D_7511C->bB9;
-    D_580CC2 = D_7511C->s1AE;
+    D_580CB8 = D_7511C->chara;
+    D_580CE0 = D_7511C->color;
+    D_580CC2 = D_7511C->gyang;
     D_317A10.x = D_7511C->pos.x;
     D_317A10.y = D_7511C->pos.y;
     D_317A10.z = D_7511C->pos.z;
 
-    D_580CBA = D_75120->bB8;
-    D_580CE8 = D_75120->bB9;
-    D_580CD2 = D_75120->s1AE;
+    D_580CBA = D_75120->chara;
+    D_580CE8 = D_75120->color;
+    D_580CD2 = D_75120->gyang;
     D_317A04.x = D_75120->pos.x;
     D_317A04.y = D_75120->pos.y;
     D_317A04.z = D_75120->pos.z;
 }
 
 /* Sets a player up again whose character or colour is no longer the remembered one. */
-void F_4FD84(void)
+void config_step(void)
 {
-    if (D_580CB8 != D_7511C->bB8 || D_580CE0 != D_7511C->bB9) {
-        F_440A0(0, D_317A10.x, D_317A10.y, D_317A10.z, D_580CC2);
+    if (D_580CB8 != D_7511C->chara || D_580CE0 != D_7511C->color) {
+        player_place(0, D_317A10.x, D_317A10.y, D_317A10.z, D_580CC2);
         g = D_7511C;
         g2 = D_75120;
         cur = D_7511C;
-        F_3F874();
-        F_44138(0);
+        player();
+        player_load_textures(0);
     }
-    if (D_580CBA != D_75120->bB8 || D_580CE8 != D_75120->bB9) {
-        F_440A0(1, D_317A04.x, D_317A04.y, D_317A04.z, D_580CD2);
+    if (D_580CBA != D_75120->chara || D_580CE8 != D_75120->color) {
+        player_place(1, D_317A04.x, D_317A04.y, D_317A04.z, D_580CD2);
         g = D_75120;
         g2 = D_7511C;
         cur = D_75120;
-        F_3F874();
-        F_44138(1);
+        player();
+        player_load_textures(1);
     }
-    F_4FCE8();
+    config_note_players();
 }
 
-void F_4FE8C(void)
+/* The window SAMPLE counts the frames. */
+void sample_step(void)
 {
     D_274A30++;
 }
 
-void F_4FEA0(void)
+/* Opens the windows CELL_TEST and SAMPLE: the first characters. */
+void cell_test_open(void)
 {
     D_274A30 = 0;
 }
 
-void F_4FEB0(void)
+/* Starts the stage that the window STAGE_TEST shows. */
+void stage_test_change(void)
 {
     D_58FD90 = D_8D118[D_58FD9F];
     stage_restart();
@@ -297,7 +281,7 @@ void F_4FEB0(void)
 }
 
 /* Copies the lights in use. */
-void F_4FEF8(void)
+void stage_test_save_light(void)
 {
     D_580CD0 = D_5813F4;
     D_580CC8 = D_5813F6;
@@ -316,7 +300,7 @@ void F_4FEF8(void)
 }
 
 /* Puts the copy back. D_5810FC and D_581134 come back swapped: that is how the original has it. */
-void F_4FFDC(void)
+void stage_test_restore_light(void)
 {
     D_5813F4 = D_580CD0;
     D_5813F6 = D_580CC8;
@@ -335,16 +319,17 @@ void F_4FFDC(void)
     D_5810C0 |= D_115760;
 }
 
-void F_500D8(void)
+/* One frame of the window STAGE_TEST: takes over another stage or another light. */
+void stage_test_step(void)
 {
-    F_5024C(D_5813F4, D_5813F6, 0);
+    set_light_angles(D_5813F4, D_5813F6, 0);
     D_5810C0 |= D_115760;
-    F_4FEB0();
-    draw_model_1288();
+    stage_test_change();
+    draw_light_arrow();
 }
 
-/* Takes the lights from the values set in the test menu. */
-void F_5012C(void)
+/* One frame of the window STAGE_TEST2, which sets the lights itself. */
+void stage_test2_step(void)
 {
     D_5810FC = (float)D_580EC8 / 255.0f;
     D_581134 = (float)D_580ECC / 255.0f;
@@ -354,5 +339,5 @@ void F_5012C(void)
     D_581140 = D_580ED4;
     D_581144 = D_580ED8;
     D_581148 = D_580EDC;
-    F_500D8();
+    stage_test_step();
 }

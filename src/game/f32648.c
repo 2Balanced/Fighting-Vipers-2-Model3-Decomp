@@ -2,13 +2,14 @@
 extern int D_580BEC;
 extern int D_580C08;
 extern int D_300144[];
-extern void F_335A0();
+extern void jtag_scan();
 
-void F_32648(int x)
+/* Writes x to the mode word of the video chip. */
+void real3d_set_video_mode(int x)
 {
     int out[2];
     int v[1];
 
     v[0] = x | 0x4000000;
-    F_335A0(out, v, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08);
+    jtag_scan(out, v, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08);
 }

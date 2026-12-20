@@ -1,53 +1,38 @@
 /* FUNC 0x6457C 0x104 */
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x54];
-    int w54;                       /* 0x54 */
-    char pad58[8];
-    int w60;                       /* 0x60 */
-    char pad64[4];
-    short h68;                     /* 0x68 */
-    char pad6A[0x91 - 0x6A];
-    unsigned char b91;             /* 0x91 */
-    signed char b92; /* 0x92 */
-    unsigned char b93;             /* 0x93 */
-} Obj;
-
-typedef struct {
-    char pad0[0xB8];
-    unsigned char bB8;             /* 0xB8 */
-} Player;
-
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 register Player *g asm("r14");
 
-extern void F_64694(int, unsigned char *);
-extern void F_64680(unsigned char, signed char);
-extern void F_64548(void);
+extern void cpu_read_step(int, unsigned char *);
+extern void cpu_press(unsigned char, signed char);
+extern void cpu_stop_sequence(void);
 
-void F_6457C(void)
+/* One frame of the sequence: holds the buttons of a step for its time, then takes the next. */
+void cpu_run_sequence(void)
 {
-    int f = cur->w60;
-    unsigned char a = cur->b91;
-    signed char b = cur->b92;
-    unsigned char c = cur->b93;
+    int f = cur->csw_flag;
+    unsigned char a = cur->csw_level;
+    signed char b = cur->csw_point;
+    unsigned char c = cur->csw_timer;
     unsigned char out[2];
     short t;
     int n;
 
     if (!(f & 6)) {
-        F_64548();
+        cpu_stop_sequence();
         return;
     }
     if (f & 0x20) {
-        if (g->bB8 == 0xC) {
-            if (cur->b91 != 0) {
-                F_64680(0, 1);
+        if (g->chara == 0xC) {
+            if (cur->csw_level != 0) {
+                cpu_press(0, 1);
                 return;
             }
         } else {
-            if (cur->w54 & 1) {
-                F_64680(0, 1);
+            if (cur->cpu_flag & 1) {
+                cpu_press(0, 1);
                 return;
             }
         }
@@ -58,22 +43,22 @@ void F_6457C(void)
         n = b;
         f &= ~2;
         f |= 4;
-        t = cur->h68;
-        cur->w60 = f;
+        t = cur->waza_no;
+        cur->csw_flag = f;
         if (t == 0 || t > 0x2AB)
-            cur->h68 = 1;
+            cur->waza_no = 1;
     } else {
         if (c != 0) {
-            F_64680(a, c);
+            cpu_press(a, c);
             return;
         }
         n = b + 1;
-        cur->b92 = n;
+        cur->csw_point = n;
     }
-    F_64694(n, out);
-    if (cur->w60 & 8) {
-        F_64548();
+    cpu_read_step(n, out);
+    if (cur->csw_flag & 8) {
+        cpu_stop_sequence();
         return;
     }
-    F_64680(out[0], out[1]);
+    cpu_press(out[0], out[1]);
 }

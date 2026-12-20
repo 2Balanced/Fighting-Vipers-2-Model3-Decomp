@@ -1,21 +1,19 @@
 /* FUNC 0x6E0E8 0x604 */
 /* RODATA 0xB2D94 */
 /* DATA 0x292504 */
-typedef struct {
-    signed char x, y;              /* 0x0 */
-    char *s;                       /* 0x4 */
-} Line;
+#include "text.h"
 
 extern unsigned char D_30EDCC[];
 extern signed char D_580D75, D_580D76, D_580D77, D_580D7C, D_580D7D, D_580D7E, D_580D80, D_580D82, D_580D83;
-extern void F_3B498(void);
+extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
-extern int F_3DD5C(char *, const char *, ...);
-extern void F_6E6EC(int, int), F_6E714(int, int), F_6E788(int, int), F_6E7F0(int, int), F_6E80C(int, int);
-extern void F_6E82C(int, int), F_6E874(int, int);
+extern int sprintf(char *, const char *, ...);
+extern void change_chute_type(int, int), change_credits_to_start(int, int), change_coin_setting(int, int),
+    open_manual_setting(int, int), close_coin_settings(int, int);
+extern void change_manual_value(int, int), close_manual_setting(int, int);
 
 /* headings */
-static const Line top[3] = {
+static const TextLine top[3] = {
     {0x17, 0x3, "COIN ASSIGNMENTS"},
     {0x13, 0x24, "SELECT WITH SERVICE BUTTON"},
     {0x13, 0x26, "  AND PRESS TEST BUTTON"},
@@ -23,7 +21,7 @@ static const Line top[3] = {
 /* the cursor */
 char D_292504[] = "\x1C";
 /* the coin setting's page */
-Line D_292508[8] = {
+TextLine D_292508[8] = {
     {0x11, 0x6, "COIN CHUTE TYPE"},
     {0x11, 0x8, "CREDIT TO START      CREDIT"},
     {0x11, 0xA, "CREDIT TO CONTINUE   CREDIT"},
@@ -34,7 +32,7 @@ Line D_292508[8] = {
     {0x11, 0x1E, "EXIT"},
 };
 /* the manual setting's page */
-Line D_292548[5] = {
+TextLine D_292548[5] = {
     {0x11, 0x8, "COIN TO CREDIT"},
     {0x11, 0xC, "BONUS ADDER"},
     {0x11, 0x10, "COIN CHUTE #1 MULTIPLIER"},
@@ -42,11 +40,13 @@ Line D_292548[5] = {
     {0x11, 0x1E, "EXIT"},
 };
 /* what a press changes, and the value it changes, per line of each page */
-void (*D_292570[5])(int, int) = {F_6E6EC, F_6E714, F_6E788, F_6E7F0, F_6E80C};
+void (*D_292570[5])(int, int) = {change_chute_type, change_credits_to_start, change_coin_setting,
+    open_manual_setting, close_coin_settings};
 signed char *D_292584[5] = {&D_580D7C, &D_580D7E, &D_580D75, &D_580D77, 0};
-void (*D_292598[5])(int, int) = {F_6E82C, F_6E82C, F_6E82C, F_6E82C, F_6E874};
+void (*D_292598[5])(int, int) = {change_manual_value, change_manual_value, change_manual_value,
+    change_manual_value, close_manual_setting};
 signed char *D_2925AC[5] = {&D_580D83, &D_580D76, &D_580D80, &D_580D7D, 0};
-static const Line chute[2] = {
+static const TextLine chute[2] = {
     {0x23, 0x6, "  COMMON  "},
     {0x23, 0x6, "INDIVIDUAL"},
 };
@@ -109,7 +109,7 @@ signed char D_292614[28][2][6] = {
     {{1, 18, -1, -1, -1, -1}, {1, 18, -1, -1, -1, -1}},
 };
 signed char D_292764[2] = {0x10, 0x16};
-/* the second chute's setting when both chutes share one counter */
+/* the settings there are when the chutes are INDIVIDUAL: both count like the first one */
 const signed char D_B30D4[16] = {0, 1, 2, 3, 4, 5, 0xB, 0xC, 0xF, 0x11, 0x12, 0x13, 0x15, 0x17, 0x19, 0x1B};
 char *D_292768[10] = {
     "1 COIN  1 CREDIT",
@@ -148,28 +148,29 @@ char *D_2927B8[10] = {
     "1 COIN COUNTS AS 9 COINS",
 };
 
-void F_6E0E8(void)
+/* Draws the page COIN ASSIGNMENTS or its second page, MANUAL SETTING. */
+void draw_coin_settings(void)
 {
     char a[4], b[4];
     unsigned char i;
 
-    F_3B498();
+    clear_text_layer();
     for (i = 0; i < 3; i++)
-        draw_text(top[i].s, D_30EDCC, top[i].x, top[i].y, 0, 0);
+        draw_text(top[i].text, D_30EDCC, top[i].x, top[i].y, 0, 0);
     if (D_580D77 == 0) {
         draw_text(D_292504, D_30EDCC, 0xF, pageY[D_580D82], 0, 0);
         for (i = 0; i < 8; i++)
-            draw_text(D_292508[i].s, D_30EDCC, D_292508[i].x, D_292508[i].y, 0, 0);
+            draw_text(D_292508[i].text, D_30EDCC, D_292508[i].x, D_292508[i].y, 0, 0);
         for (i = 0; i < 5; i++) {
             signed char k, j, n, m, *p;
 
             switch (i) {
             case 0:
-                draw_text(chute[D_580D7C].s, D_30EDCC, chute[D_580D7C].x, chute[D_580D7C].y, 0, 0);
+                draw_text(chute[D_580D7C].text, D_30EDCC, chute[D_580D7C].x, chute[D_580D7C].y, 0, 0);
                 break;
             case 1:
-                F_3DD5C(a, "%d", D_B2F07[D_580D7E][0]);
-                F_3DD5C(b, "%d", D_B2F07[D_580D7E][1]);
+                sprintf(a, "%d", D_B2F07[D_580D7E][0]);
+                sprintf(b, "%d", D_B2F07[D_580D7E][1]);
                 draw_text(a, D_30EDCC, 0x24, 8, 0, 0);
                 draw_text(b, D_30EDCC, 0x24, 0xA, 0, 0);
                 break;
@@ -183,7 +184,7 @@ void F_6E0E8(void)
                 if (k == 0) {
                     draw_text("  ", D_30EDCC, 0x25, 0xC, 0, 0);
                 } else {
-                    F_3DD5C(a, "%d", k);
+                    sprintf(a, "%d", k);
                     draw_text(a, D_30EDCC, 0x26, 0xC, 0, 0);
                 }
                 for (j = 0; j <= (signed char)(D_580D7C ^ 1); j++) {
@@ -203,7 +204,7 @@ void F_6E0E8(void)
         draw_text("MANUAL SETTING", D_30EDCC, 0x18, 5, 0, 0);
         draw_text(D_292504, D_30EDCC, 0xF, manualY[D_580D82], 0, 0);
         for (i = 0; i < 5; i++) {
-            draw_text(D_292548[i].s, D_30EDCC, D_292548[i].x, D_292548[i].y, 0, 0);
+            draw_text(D_292548[i].text, D_30EDCC, D_292548[i].x, D_292548[i].y, 0, 0);
             switch (i) {
             case 0:
                 draw_text(D_292768[D_580D83], D_30EDCC, 0x20, 8, 0, 0);

@@ -1,10 +1,11 @@
 /* FUNC 0x643C8 0x2C */
-extern void *F_64504(int, int);
-extern void F_62FB8(void *);
+extern void *cpu_start_sequence(int, int);
+extern void cpu_end_mode(void *);
 
-void F_643C8(void)
+/* Mode 14 (revise): a short guard turns it to the opponent. */
+void cpu_mode_face(void)
 {
-    void *p = F_64504(0x170, 0);
+    void *p = cpu_start_sequence(0x170, 0);
 
-    F_62FB8(p);
+    cpu_end_mode(p);
 }

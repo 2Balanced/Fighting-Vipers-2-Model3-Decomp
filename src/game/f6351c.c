@@ -1,38 +1,17 @@
 /* FUNC 0x6351C 0xE0 */
 /* RODATA 0xB19D8 */
-typedef struct {
-    char pad0[0x54];
-    int w54;                          /* 0x54 */
-    char pad1[0x82 - 0x58];
-    short s82;                        /* 0x82 */
-    char pad2[0x88 - 0x84];
-    unsigned short s88;               /* 0x88 */
-    char pad3[0xAA - 0x8A];
-    unsigned char bAA;                /* 0xAA */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x90];
-    float f90;                        /* 0x90 */
-    char pad1[0xB8 - 0x94];
-    unsigned char bB8;                /* 0xB8 */
-} Global14;
+register Cpu *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-typedef struct {
-    char pad0[0x6C];
-    int w6C;                          /* 0x6C */
-    char pad1[0x5FAC - 0x70];
-    int w5FAC;                        /* 0x5FAC */
-} Global15;
+extern unsigned char cpu_random(void);
+extern int cpu_set_mode(int, int);
 
-register Obj *cur asm("r12");
-register Global14 *g asm("r14");
-register Global15 *g2 asm("r15");
-
-extern unsigned char F_6475C(void);
-extern int F_62F50(int, int);
-
-int F_6351C(int flags)
+/* Chooses mode 9 (guard) when an attack is coming, by chance. */
+int cpu_try_guard(int flags)
 {
     float f;
     unsigned char v;
@@ -43,18 +22,18 @@ int F_6351C(int flags)
         return flags;
     if (flags & 0x21020)
         return flags;
-    f = g->f90;
+    f = g->en_dist;
     if (f > 3.0)
         return flags;
-    if (g->bB8 != 0xC && f > 2.4 && !(g2->w5FAC & 1) && !(g2->w6C & 8))
+    if (g->chara != 0xC && f > 2.4 && !(g2->weapon_flag & 1) && !(g2->mot_kind & 8))
         return flags;
-    v = F_6475C();
-    if (v < cur->bAA)
-        flags = F_62F50(flags, 9);
-    else if (g->bB8 != 0xC) {
+    v = cpu_random();
+    if (v < cur->rate.guard)
+        flags = cpu_set_mode(flags, 9);
+    else if (g->chara != 0xC) {
         flags &= ~0x8000;
-        cur->w54 = flags;
-        cur->s82 = cur->s88;
+        cur->cpu_flag = flags;
+        cur->guard_wait = cur->level_wait.guard;
     }
     return flags;
 }

@@ -1,36 +1,23 @@
 /* FUNC 0x637F8 0x84 */
-typedef struct {
-    char pad[0xAC];
-    unsigned char bAC;
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x6C];
-    int f6C;
-    char pad2[0x19E0 - 0x70];
-    int f19E0;
-} G14;
+register Cpu *cur asm("r12");
+register Player *g14 asm("r14");
+register Player *g15 asm("r15");
 
-typedef struct {
-    char pad[0x6C];
-    int f6C;
-} G15;
+extern int cpu_random(void);
+extern int cpu_set_mode(int, int);
 
-register Obj *cur asm("r12");
-register G14 *g14 asm("r14");
-register G15 *g15 asm("r15");
-
-extern int F_6475C(void);
-extern int F_62F50(int, int);
-
-int F_637F8(int v)
+/* Chooses mode 15 (ga_kaeshi) after a guard attack of its own, by chance. */
+int cpu_try_guard_attack(int v)
 {
     if (!(v & 0x2000000))
         return v;
-    if (!(g15->f6C & 2) && (g14->f6C & 0x20000000) &&
-        (g14->f19E0 & 0x840000) == 0x840000) {
-        if ((unsigned char)F_6475C() < cur->bAC)
-            v = F_62F50(v, 15);
+    if (!(g15->mot_kind & 2) && (g14->mot_kind & 0x20000000) &&
+        (g14->motd_kind & 0x840000) == 0x840000) {
+        if ((unsigned char)cpu_random() < cur->rate.kaeshi)
+            v = cpu_set_mode(v, 15);
     }
     return v;
 }

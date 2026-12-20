@@ -56,7 +56,7 @@ func    fatal_error
     addr    r3, D_87E28                     # "ERROR : (%02x)  "
     li      r5, 4
     li      r6, 30
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     addi    r1, r1, -16
     li      r3, 16

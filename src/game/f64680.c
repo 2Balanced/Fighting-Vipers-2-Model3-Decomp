@@ -1,15 +1,11 @@
 /* FUNC 0x64680 0x14 */
-typedef struct {
-    char pad[0x91];
-    unsigned char a;   /* 0x91 */
-    char pad2;         /* 0x92 */
-    unsigned char b;   /* 0x93 */
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
-void F_64680(unsigned char a, signed char b)
+/* Sets the buttons the computer player holds and for how many frames. */
+void cpu_press(unsigned char a, signed char b)
 {
-    cur->a = a;
-    cur->b = b - 1;
+    cur->csw_level = a;
+    cur->csw_timer = b - 1;
 }

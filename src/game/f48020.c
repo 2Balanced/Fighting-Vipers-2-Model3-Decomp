@@ -1,15 +1,14 @@
 /* FUNC 0x48020 0x2C */
-typedef struct {
-    int dummy;
-} Globals;
+#include "player.h"
 
-register Globals *g14 asm("r14");
-register Globals *g15 asm("r15");
+register Player *g14 asm("r14");
+register Player *g15 asm("r15");
 
-extern void F_4804C(Globals *);
+extern void player_move_matrices(Player *);
 
-void F_48020(void)
+/* Moves both fighters' matrices by the way they were pushed. */
+void coli_move_matrices(void)
 {
-    F_4804C(g14);
-    F_4804C(g15);
+    player_move_matrices(g14);
+    player_move_matrices(g15);
 }

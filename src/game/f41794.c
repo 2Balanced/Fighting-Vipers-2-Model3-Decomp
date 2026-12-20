@@ -1,21 +1,16 @@
 /* FUNC 0x41794 0x24 */
-typedef struct {
-    char pad[0x50];
-    int f50;        /* 0x50 */
-    char pad2[0x5A];
-    short fAE;      /* 0xAE */
-    char pad3[0x5F9A];
-    short f604A;    /* 0x604A */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-void F_41794(int a, int b, int **p)
+/* Event 2: the fighter has come to lie on the ground; action 11 (RISE) takes over. */
+void event_lie_down(int a, int b, Event **p)
 {
-    int v = *p;
+    Event *v = *p;
 
-    g->f50 = 0x0B000000;
-    g->fAE = 0;
-    g->f604A = 0;
-    *p = v + 4;
+    g->command_first.w = 0x0B000000;
+    g->down_counter = 0;
+    g->down_extra = 0;
+    *p = v + 1;
 }

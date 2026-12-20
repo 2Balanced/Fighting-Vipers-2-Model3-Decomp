@@ -1,7 +1,8 @@
 /* FUNC 0x3C7DC 0x130 */
 extern void load_tileset_colors(int, int);
 
-void F_3C7DC(void)
+/* Loads the colours of the status display. */
+void load_fight_colors(void)
 {
     load_tileset_colors(0x45, 1);
     load_tileset_colors(0x46, 3);

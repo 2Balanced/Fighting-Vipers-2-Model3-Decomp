@@ -2,7 +2,8 @@
 extern unsigned char D_30EDCC[];
 extern void pmg_draw_model(int);
 
-void F_6C900(short *t, int (*m)[7], int x0, int y0)
+/* Draws the pieces of the ground in view, and shows them as letters. Nothing calls it. */
+void ground_draw_visible_debug(short *t, int (*m)[7], int x0, int y0)
 {
     int i, j, pos;
     short *q;

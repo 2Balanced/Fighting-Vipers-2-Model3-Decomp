@@ -8,7 +8,8 @@ extern void mtx_vec_to(float *, float, float, float);
 extern void mtx_pop(void);
 extern float D_581100, D_581104, D_581108;
 
-void F_5024C(short a, short b)
+/* Sets the direction of the light by two angles. */
+void set_light_angles(short a, short b)
 {
     float out[3];
 

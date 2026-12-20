@@ -13,7 +13,8 @@ int *D_274688[] = {D_30E94C, D_30E14C, D_310DCC, D_30E54C};
 /* Where they lie in the tile memory. */
 int D_274698[] = {0xF10F6000, 0xF10F6400, 0xF10F6800, 0xF10F6C00};
 
-void F_3B85C(int i)
+/* Resets the line scroll of layer i, in memory and in the tile chip. */
+void layer_reset_line_scroll(int i)
 {
     fill_word_block(D_274688[i], 0x100, 0x80008000);
     copy_word_block_bswap(D_274698[i], D_274688[i], 0x100);

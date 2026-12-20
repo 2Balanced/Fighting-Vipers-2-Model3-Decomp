@@ -1,29 +1,10 @@
 /* FUNC 0x46164 0x360 */
 /* RODATA 0xA1688 */
 /* DATA 0x2748E0 */
-typedef struct {
-    char pad0[0x44];
-    float f44, f48;                /* 0x44 */
-    char pad4C[0x6C - 0x4C];
-    float f6C, f70, f74;           /* 0x6C */
-    char pad78[0x84 - 0x78];
-    int w84;                       /* 0x84 */
-    char pad88[0xC4 - 0x88];
-    int wC4;                       /* 0xC4 */
-    char padC8[0xD7 - 0xC8];
-    unsigned char bD7;             /* 0xD7 */
-} Obj;
+#include "coli.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x6C];
-    int w6C, w70;                  /* 0x6C */
-    char pad74[0x90 - 0x74];
-    float f90;                     /* 0x90 */
-    char pad94[0xDD8 - 0x94];
-    float fDD8, fDDC, fDE0;        /* 0xDD8 */
-} Player;
-
-register Obj *cur asm("r12");
+register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
@@ -43,32 +24,33 @@ float D_274910 = 0.7;
 float D_274914 = 0.6;
 float D_274918 = 0.3;
 
-void F_46164(void)
+/* Shares out the push between two bodies that overlap, by what both are doing. */
+void coli_share_push(void)
 {
     float zero = 0;
     float k, v, p, q, d;
     int a, b, both, any, n;
 
-    k = cur->f74;
+    k = cur->coli_sink_e;
     if (k == zero)
         return;
-    a = g->w6C;
-    b = g2->w6C;
+    a = g->mot_kind;
+    b = g2->mot_kind;
     both = a & b;
     any = a | b;
-    if (!((g->w70 | g2->w70) & 0x100) && (any & 0x3000)) {
+    if (!((g->mot_kind2 | g2->mot_kind2) & 0x100) && (any & 0x3000)) {
         if ((any & 0x3000) == 0x3000)
-            cur->wC4 = 0xC;
+            cur->nage_timer = 0xC;
         return;
     }
-    n = cur->w84;
-    if (cur->wC4 > 0) {
+    n = cur->coli_count_e;
+    if (cur->nage_timer > 0) {
         if (any & 0x8000000) {
-            cur->wC4 = 0;
+            cur->nage_timer = 0;
         } else if (!(both & 0x20000)) {
-            cur->wC4 = 0;
+            cur->nage_timer = 0;
         } else {
-            cur->wC4--;
+            cur->nage_timer--;
             v = 0.05f;
         }
     } else if (n > 15) {
@@ -91,14 +73,14 @@ void F_46164(void)
                 q = D_27490C;
                 p = zero;
             }
-            cur->f6C = zero;
-            cur->f70 = zero;
-            g->fDD8 = zero;
-            g->fDE0 = zero;
-            g2->fDD8 = zero;
-            g2->fDE0 = zero;
-            g->fDDC = p * k;
-            g2->fDDC = q * k;
+            cur->ref_ratio[0] = zero;
+            cur->ref_ratio[1] = zero;
+            g->coli_move.x = zero;
+            g->coli_move.z = zero;
+            g2->coli_move.x = zero;
+            g2->coli_move.z = zero;
+            g->coli_move.y = p * k;
+            g2->coli_move.y = q * k;
             return;
         }
         if ((a & 0x200) && (b & 0x8000)) {
@@ -119,8 +101,8 @@ void F_46164(void)
             p *= D_274904;
         }
     } else if (any & 0x800000) {
-        if (g->f90 < D_274914 && !((a ^ b) & 0x8080000)) {
-            cur->bD7++;
+        if (g->en_dist < D_274914 && !((a ^ b) & 0x8080000)) {
+            cur->nosink++;
             q = D_274910;
             p = q;
         } else if (both & 0x800000) {
@@ -134,21 +116,21 @@ void F_46164(void)
             p *= D_2748F4;
         }
     }
-    if (g->f90 < D_274918 && !(any & 0x8080000)) {
+    if (g->en_dist < D_274918 && !(any & 0x8080000)) {
         d = D_274918 * 0.5;
-        cur->f6C = 0.9999f;
-        cur->f70 = -0.9999f;
-        g->fDD8 = cur->f44 * d;
-        g->fDE0 = cur->f48 * d;
-        g2->fDD8 = -cur->f44 * d;
-        g2->fDE0 = -cur->f48 * d;
+        cur->ref_ratio[0] = 0.9999f;
+        cur->ref_ratio[1] = -0.9999f;
+        g->coli_move.x = cur->dir_gx * d;
+        g->coli_move.z = cur->dir_gz * d;
+        g2->coli_move.x = -cur->dir_gx * d;
+        g2->coli_move.z = -cur->dir_gz * d;
         return;
     }
-    cur->f6C = p;
-    cur->f70 = q;
-    g->fDD8 = cur->f44 * p * k;
-    g->fDE0 = cur->f48 * p * k;
+    cur->ref_ratio[0] = p;
+    cur->ref_ratio[1] = q;
+    g->coli_move.x = cur->dir_gx * p * k;
+    g->coli_move.z = cur->dir_gz * p * k;
     q = -q;
-    g2->fDD8 = cur->f44 * q * k;
-    g2->fDE0 = cur->f48 * q * k;
+    g2->coli_move.x = cur->dir_gx * q * k;
+    g2->coli_move.z = cur->dir_gz * q * k;
 }

@@ -27,7 +27,7 @@ D_B42AC    src/game/f74410.c       .rodata  0x14    "TOTAL ERRORS %d"
 D_B42BC    src/game/f74410.c       .rodata  0x24    "%2d             %5d   ..."
 D_B42E0    src/game/f74410.c       .rodata  0x48    "PATTERN NUMBER   BIT P..."
 
-# Numbers that F_348E8 loads like addresses: the error it reports. They must have been names too.
+# Numbers that jtag_check_chips loads like addresses: the error it reports. They must have been names too.
 D_15       = 0x15
 D_16       = 0x16
 D_17       = 0x17

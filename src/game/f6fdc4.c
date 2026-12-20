@@ -1,13 +1,11 @@
 /* FUNC 0x6FDC4 0x64 */
-typedef struct {
-    char pad[0x340];
-    int counts[32];   /* 0x340 */
-} Rec;
+#include "book.h"
 
 extern unsigned char D_58145A, D_58145F, D_58145C, D_58FD9F;
-extern Rec D_11F024;
+extern Bookkeeping D_11F024;
 
-void F_6FDC4(void)
+/* Bookkeeping: a stage is played against the computer. */
+void count_stage(void)
 {
     int idx;
 
@@ -19,5 +17,5 @@ void F_6FDC4(void)
         idx = 0x1F;
     else
         idx = D_58FD9F;
-    D_11F024.counts[idx]++;
+    D_11F024.stages[idx]++;
 }

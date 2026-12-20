@@ -1,7 +1,8 @@
 /* FUNC 0x4CB2C 0x24 */
-extern int F_4C4D4(int);
+extern int act_thrown_kind(int);
 
-int F_4CB2C(void)
+/* Action 13 (NAGERARE): being thrown. */
+int act_thrown(void)
 {
-    return F_4C4D4(0);
+    return act_thrown_kind(0);
 }

@@ -1,27 +1,11 @@
 /* FUNC 0x654B0 0x790 */
 /* RODATA 0xB1D80 */
-typedef struct {
-    float x, y, z;
-} Vec;
+#include "camera.h"
+#include "player.h"
 
 typedef struct {
     unsigned char v[4][4];
 } Sides;
-
-typedef struct {
-    char pad0[0x10];
-    float x, y, z;                 /* 0x10 */
-    char pad1C[0xE2 - 0x1C];
-    unsigned char bE2;             /* 0xE2 */
-    char padE3[0xEC - 0xE3];
-    float mEC[12];                 /* 0xEC */
-    float m11C[12];                /* 0x11C */
-} Cam;
-
-typedef struct {
-    char pad0[0xEAC];
-    int wEAC;                      /* 0xEAC */
-} Player;
 
 typedef struct {
     int v[4];
@@ -31,18 +15,22 @@ extern const Sides D_B1CD8;
 extern float D_580D58;
 extern unsigned char D_2797A8, D_58145A, D_581895;
 extern int D_581738, D_5819F8;
-extern Cam *D_7515C;
+extern Camera *D_7515C;
 extern Player *D_7511C, *D_75120;
 extern unsigned char D_2797B8[], D_2797B4[];
 extern short D_2797AA[];
-extern void mtx_push(void), mtx_pop(void), mtx_identity(void), pmg_push_state(void), pmg_pop_state(void), F_67834(void);
+extern void mtx_push(void), mtx_pop(void), mtx_identity(void), pmg_push_state(void), pmg_pop_state(void),
+    pmg_new_node(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
 extern void mtx_translate(float, float, float);
-extern void pmg_draw_model(int), F_678AC(int), mtx_turn_z(short), mtx_turn_y(short), mtx_turn_x(short);
+extern void pmg_draw_model(int), view_set_priority(int), mtx_turn_z(short), mtx_turn_y(short),
+    mtx_turn_x(short);
 extern void mtx_load(float *);
-extern void F_67408(int, Vec *, unsigned char *);
+extern void points_outside_view(int, Vec3 *, unsigned char *);
 
-void F_654B0(void)
+/* The frames outside two walls of the stage FURNACE as long as these stand, a hook on its cable at
+   the third, and a big fan far away, which turns. */
+void furnace_draw_surroundings(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);
@@ -57,7 +45,7 @@ void F_654B0(void)
             pmg_draw_model(0x671);
         }
         if (D_581738 & 0x20000000) {
-            if (D_7515C->bE2 != 3) {
+            if (D_7515C->cam_mode != 3) {
                 mtx_identity();
                 pmg_draw_model(0x62F);
             }
@@ -71,7 +59,7 @@ void F_654B0(void)
             pmg_draw_model(0x63E);
             pmg_draw_model(0x671);
         }
-        if (D_7515C->bE2 != 3) {
+        if (D_7515C->cam_mode != 3) {
             mtx_identity();
             pmg_draw_model(0x62F);
         }
@@ -85,19 +73,20 @@ void F_654B0(void)
 
 static const Keys start_keys = { { 1, 8, 4, 2 } };
 
-void F_6560C(unsigned char i)
+/* Turns a piece of the chains on wall i while they swing after a fighter has hit the wall. */
+void wall_chains_swing(unsigned char i)
 {
     Keys key;
     unsigned short lim[4] = { 0, 0, 0, 0 };
     Player *p = D_7511C;
 
     key = start_keys;
-    if (p->wEAC & key.v[i]) {
+    if (p->walls_hit & key.v[i]) {
         D_2797B8[i] = 1;
         lim[i] = 0x2000;
     }
     p = D_75120;
-    if (p->wEAC & key.v[i]) {
+    if (p->walls_hit & key.v[i]) {
         D_2797B8[i] = 1;
         lim[i] = 0x2000;
     }
@@ -119,15 +108,17 @@ void F_6560C(unsigned char i)
         D_2797B8[i] = 0;
 }
 
-void F_657F0(void)
+/* Two small blocks, model 0x5D4, at the ends of each side of the stage CAPSULE. Where the camera
+   doesn't see the wall from inside, they get a display node of their own, with priority 2. */
+void capsule_draw_sides(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);
     mtx_scale_z(D_580D58);
     if ((D_2797A8 | (D_581738 & 0x80000000)) == 0) {
         pmg_push_state();
-        F_678AC(2);
-        F_67834();
+        view_set_priority(2);
+        pmg_new_node();
         pmg_draw_model(0x5D4);
         pmg_pop_state();
     } else
@@ -135,8 +126,8 @@ void F_657F0(void)
     mtx_turn_y(0x4000);
     if ((D_2797A8 | (D_581738 & 0x40000000)) == 0) {
         pmg_push_state();
-        F_678AC(2);
-        F_67834();
+        view_set_priority(2);
+        pmg_new_node();
         pmg_draw_model(0x5D4);
         pmg_pop_state();
     } else
@@ -144,8 +135,8 @@ void F_657F0(void)
     mtx_turn_y(0x4000);
     if ((D_2797A8 | (D_581738 & 0x20000000)) == 0) {
         pmg_push_state();
-        F_678AC(2);
-        F_67834();
+        view_set_priority(2);
+        pmg_new_node();
         pmg_draw_model(0x5D4);
         pmg_pop_state();
     } else
@@ -153,8 +144,8 @@ void F_657F0(void)
     mtx_turn_y(0x4000);
     if ((D_2797A8 | (D_581738 & 0x10000000)) == 0) {
         pmg_push_state();
-        F_678AC(2);
-        F_67834();
+        view_set_priority(2);
+        pmg_new_node();
         pmg_draw_model(0x5D4);
         pmg_pop_state();
     } else
@@ -162,10 +153,11 @@ void F_657F0(void)
     mtx_pop();
 }
 
-/* Draws the sides of the cage that face the camera and are in view. */
-void F_65968(void)
+/* The four walls around the stage CAPSULE, each with a door: those that turn their inner side to the
+   camera and are in view. */
+void capsule_draw_surroundings(void)
 {
-    Vec p[8];
+    Vec3 p[8];
     float v[24] = {
         -1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, -1.0f,
         -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f
@@ -174,23 +166,23 @@ void F_65968(void)
     Sides s = D_B1CD8;
     unsigned char out[8];
     short no[4] = { 0x5D0, 0x5D3, 0x5D2, 0x5D1 };
-    Cam *c = D_7515C;
-    float x = c->x;
-    float z = c->z;
+    Camera *c = D_7515C;
+    float x = c->pos.x;
+    float z = c->pos.z;
     float dx, dz;
     int i;
 
     mtx_push();
-    if (D_58145A == 3 && c->bE2 == 3 && D_581895 != 0)
-        mtx_load(c->m11C);
+    if (D_58145A == 3 && c->cam_mode == 3 && D_581895 != 0)
+        mtx_load(c->view2);
     else
-        mtx_load(c->mEC);
+        mtx_load(c->view);
     for (i = 0; i < 8; i++) {
         p[i].x = v[i * 3] * 12.0;
         p[i].y = v[i * 3 + 1] * 5.0;
         p[i].z = v[i * 3 + 2] * 12.0;
     }
-    F_67408(8, p, out);
+    points_outside_view(8, p, out);
     mtx_pop();
     for (i = 0; i < 4; i++) {
         dx = n[i * 2] * 12.0 - x;

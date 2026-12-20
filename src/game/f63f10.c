@@ -1,22 +1,20 @@
 /* FUNC 0x63F10 0x48 */
-typedef struct {
-    char pad[0x90];
-    unsigned char active;   /* 0x90 */
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
-extern void F_64548(void);
-extern void F_64504(int, int);
-extern void F_62FB8(void);
+extern void cpu_stop_sequence(void);
+extern void cpu_start_sequence(int, int);
+extern void cpu_end_mode(void);
 
-void F_63F10(void)
+/* Mode 8 (cancel): breaks off its own attack and guards. */
+void cpu_mode_cancel(void)
 {
-    if (cur->active == 0) {
-        F_64548();
-        cur->active = 1;
+    if (cur->step == 0) {
+        cpu_stop_sequence();
+        cur->step = 1;
     } else {
-        F_64504(0x170, 0);
-        F_62FB8();
+        cpu_start_sequence(0x170, 0);
+        cpu_end_mode();
     }
 }

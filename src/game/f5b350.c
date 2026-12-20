@@ -1,8 +1,9 @@
 /* FUNC 0x5B350 0x38 */
-extern void F_3BC18(void *, int, int, int, int);
+extern void draw_tiles(void *, int, int, int, int);
 extern char D_26BBC4[];
 
-void F_5B350(void)
+/* The SEGA logo at the start of the attract mode. */
+void draw_sega_logo(void)
 {
-    F_3BC18(D_26BBC4, 3, 0, 0, 2);
+    draw_tiles(D_26BBC4, 3, 0, 0, 2);
 }

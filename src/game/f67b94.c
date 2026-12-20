@@ -1,5 +1,8 @@
 /* FUNC 0x67B94 0x10 */
-void F_67B94(int *p)
+#include "task.h"
+
+/* Stops a task. */
+void task_stop(Task *task)
 {
-    *p &= 0xFFFFFFFE;
+    task->flag &= ~1;
 }

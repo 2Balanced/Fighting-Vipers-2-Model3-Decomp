@@ -4,7 +4,8 @@
 
 float D_274FE4 = 0.8;
 
-short F_55380(unsigned short a, unsigned short b)
+/* Goes a share of the way from angle a to angle b. */
+short smooth_angle(unsigned short a, unsigned short b)
 {
     float k = D_274FE4;
     float x = (int)a, y = (int)b;

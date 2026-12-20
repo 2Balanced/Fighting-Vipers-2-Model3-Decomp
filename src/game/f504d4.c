@@ -1,31 +1,21 @@
 /* FUNC 0x504D4 0x48 */
-typedef struct {
-    char pad[0x34];
-    int a;      /* 0x34 */
-    int b;      /* 0x38 */
-    int c;      /* 0x3C */
-    int d;      /* 0x40 */
-} Sub;
-
-typedef struct {
-    Sub *sub;       /* 0x0 */
-    char pad[0x14];
-} Ent;              /* size 0x18 */
+#include "task.h"
 
 extern int D_75164;
-extern Ent D_8CEFC[];
+extern Task *D_8CEFC[][6];
 
-void F_504D4(void)
+/* The entry event_max_init of the debug windows: clears the times of all tasks. */
+void event_max_init(void)
 {
     int i;
     int zero = 0;
-    Sub *s;
+    Task *s;
 
     for (i = 0; i < D_75164; i++) {
-        s = D_8CEFC[i].sub;
-        s->a = zero;
-        s->b = zero;
-        s->c = zero;
-        s->d = zero;
+        s = D_8CEFC[i][0];
+        s->longest = zero;
+        s->average = zero;
+        s->total = zero;
+        s->runs = zero;
     }
 }

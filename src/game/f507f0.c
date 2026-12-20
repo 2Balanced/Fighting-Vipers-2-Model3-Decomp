@@ -1,43 +1,28 @@
 /* FUNC 0x507F0 0x78 */
 /* RODATA 0xA2378 */
-typedef struct {
-    float f0;                        /* 0x0 */
-    char pad0[0x6 - 0x4];
-    unsigned short f6;               /* 0x6 */
-    unsigned short f8;               /* 0x8 */
-    unsigned short fA;               /* 0xA */
-} ArgType;
+#include "player.h"
+#include "skeleton.h"
 
-typedef struct {
-    char pad0[0x58];
-    float f58;                       /* 0x58 */
-    unsigned short f5C;              /* 0x5C */
-    unsigned short f5E;              /* 0x5E */
-    char pad1[0x1A28 - 0x60];
-    unsigned short f1A28;            /* 0x1A28 */
-    char pad2[0x5FAC - 0x1A2A];
-    int f5FAC;                       /* 0x5FAC */
-} GlobalType;
+register Player *g asm("r14");
+extern void start_move(unsigned short);
+extern void motion_unpack(unsigned short);
+extern void weapon_unpack_motion(void);
+extern void player_run_motion(void);
+extern void player_make_pose(void);
 
-register GlobalType *g asm("r14");
-extern void F_431F4(unsigned short);
-extern void F_53384(unsigned short);
-extern void F_53A8C(void);
-extern void F_41444(void);
-extern void F_53484(void);
-
-void F_507F0(ArgType *arg)
+/* Starts the motion that the window MOT_TEST asks for. */
+void mot_test_start(MotionTest *arg)
 {
-    arg->f8 = arg->fA;
-    g->f5C = arg->f6;
-    g->f1A28 = arg->f8;
-    arg->f0 = 1.0f;
-    g->f58 = 1.0f;
-    g->f5E = 1;
-    F_431F4(g->f5C);
-    F_53384(g->f5C);
-    if (g->f5FAC & 0x20)
-        F_53A8C();
-    F_41444();
-    F_53484();
+    arg->last = arg->length;
+    g->mot_num = arg->motion;
+    g->motd_leng = arg->last;
+    arg->frame = 1.0f;
+    g->mot_comaf = 1.0f;
+    g->mot_coma = 1;
+    start_move(g->mot_num);
+    motion_unpack(g->mot_num);
+    if (g->weapon_flag & 0x20)
+        weapon_unpack_motion();
+    player_run_motion();
+    player_make_pose();
 }

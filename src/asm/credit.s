@@ -73,15 +73,15 @@ func    clear_coin_pulses
     pop     r16
     blr
 
-# Makes the coins ready: takes over the settings (F_6DD74) and works out what a coin is worth, by
-# coin_set_rates or, with the setting 0, from the four numbers of the page for the manual setting:
-# coins for a credit, the value of a coin in each chute, coins for a bonus coin (1: none). With
-# chutes that count apart (D_580D7C is 1) both take the value of the first. Clears what was left
-# of coins, bonus and pulses. D_580F0F, how many credits there can be, becomes 24 in region 1,
-# else 9.
+# Makes the coins ready: takes over the settings (coin_settings_load) and works out what a coin is
+# worth, by coin_set_rates or, with the setting 0, from the four numbers of the page for the
+# manual setting: coins for a credit, the value of a coin in each chute, coins for a bonus coin
+# (1: none). With chutes that count apart (D_580D7C is 1) both take the value of the first. Clears
+# what was left of coins, bonus and pulses. D_580F0F, how many credits there can be, becomes 24 in
+# region 1, else 9.
 func    coin_init
     enter
-    bl      F_6DD74
+    bl      coin_settings_load
     li      r3, 0
     putb    r3, D_580F11
     putb    r3, D_580F05
@@ -198,7 +198,7 @@ func    coin_frame
     beq     .L_346C
     li      r3, 0
     putb    r3, D_580E33
-    bl      F_6E890
+    bl      play_coin_sound
 .L_346C:
     return
 

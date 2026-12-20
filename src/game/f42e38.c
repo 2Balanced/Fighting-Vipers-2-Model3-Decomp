@@ -1,7 +1,8 @@
 /* FUNC 0x42E38 0x28 */
-extern int F_42E88(int, unsigned short);
+extern int set_motion_kind(int, unsigned short);
 
-int F_42E38(unsigned short x)
+/* Starts move x. */
+int set_motion(unsigned short x)
 {
-    return F_42E88(0, x);
+    return set_motion_kind(0, x);
 }

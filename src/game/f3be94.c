@@ -2,7 +2,8 @@
 extern short D_3159CC[], D_3111CC[], D_3139CC[], D_30EDCC[];
 extern int D_274640;
 
-void F_3BE94(short w, short h, short x, short y, short type)
+/* Fills a block of w by h tiles with spaces. */
+void erase_tiles(short w, short h, short x, short y, short type)
 {
     short *p, *q;
     int row, col;

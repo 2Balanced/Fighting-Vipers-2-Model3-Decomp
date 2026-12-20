@@ -1,24 +1,14 @@
 /* FUNC 0x487AC 0x38 */
-typedef struct {
-    char pad[0x3E];
-    short v;
-} Sub;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x48];
-    unsigned char a;   /* 0x48 */
-    char pad1[3];
-    unsigned char b;   /* 0x4C */
-    char pad2[0x3F];
-    Sub *p;            /* 0x8C */
-} G;
+register Player *g asm("r14");
 
-register G *g asm("r14");
+extern void start_action_with_move(short);
 
-extern void F_48678(short);
-
-void F_487AC(void)
+/* Start of action 18 (SY_FUMIKOMI), a step forward while crouching. */
+void start_crouch_step_in(void)
 {
-    if (g->a != g->b)
-        F_48678(g->p->v);
+    if (g->command.b[0] != g->action.b[0])
+        start_action_with_move(g->moves->crouch_step_f);
 }

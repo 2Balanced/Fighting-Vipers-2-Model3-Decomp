@@ -21,7 +21,8 @@ short D_276B24[384] = {
     14732, 0, 15789,
 };
 
-void F_596A8(void)
+/* Colours of the two body figures as at the start, and all counters of the status display at 0. */
+void fight_status_reset(void)
 {
     load_tile_colors(D_276B24, 1);
     load_tile_colors(D_276B24, 2);

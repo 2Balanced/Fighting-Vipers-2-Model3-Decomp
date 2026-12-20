@@ -3,7 +3,8 @@
 extern int D_71B200;
 extern float D_581468, D_58146C, D_581470;
 
-void F_4F5C4(void)
+/* Opens the window POLYGON_TEST: the model stands 5 in front of the camera. */
+void polygon_test_open(void)
 {
     D_71B200 |= 0x8000;
     D_581468 = 0.0f;

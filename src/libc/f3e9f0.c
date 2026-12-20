@@ -14,8 +14,8 @@
  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
  */
-/* Follows _doprnt(), here as vsprintf() in Berkeley's doprnt.c (5.35, 6/27/88, 4.3BSD-Tahoe), which the notice
-   above covers. Written to match the game's machine code. */
+/* Follows _doprnt(), here as vsprintf(), in Berkeley's doprnt.c (5.35, 6/27/88, 4.3BSD-Tahoe), which
+   the notice above covers. Written to match the game's machine code. */
 /* FUNC 0x3E9F0 0xC0C */
 /* RODATA 0xA1398 */
 /* vsprintf(): _doprnt() with the output going to a string.  Returns the number
@@ -41,11 +41,11 @@
 
 register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
-extern int F_3DD2C(const char *);                       /* strlen */
-extern char *F_3DDE4(char *, unsigned char, int);       /* memchr */
-extern int F_3DEF0(double, int, int, char *, unsigned char, char *, char *); /* cvt */
+extern int str_length(const char *);                    /* strlen */
+extern char *memchr(char *, unsigned char, int);
+extern int cvt(double, int, int, char *, unsigned char, char *, char *);
 
-int F_3E9F0(char *s, const unsigned char *fmt0, va_list ap)
+int vsprintf(char *s, const unsigned char *fmt0, va_list ap)
 {
     const unsigned char *fmt;
     int cnt, n;
@@ -167,7 +167,7 @@ int F_3E9F0(char *s, const unsigned char *fmt0, va_list ap)
             } else
                 softsign = 0;
             *buf = 0;
-            size = F_3DEF0(d, prec, flags, &softsign, *fmt, buf, buf + sizeof(buf));
+            size = cvt(d, prec, flags, &softsign, *fmt, buf, buf + sizeof(buf));
             if (softsign)
                 sign = '-';
             t = *buf ? buf : buf + 1;
@@ -203,14 +203,14 @@ int F_3E9F0(char *s, const unsigned char *fmt0, va_list ap)
             if (prec >= 0) {
                 char *p;
 
-                if ((p = F_3DDE4(t, 0, prec)) != 0) {
+                if ((p = memchr(t, 0, prec)) != 0) {
                     size = p - t;
                     if (size > prec)
                         size = prec;
                 } else
                     size = prec;
             } else
-                size = F_3DD2C(t);
+                size = str_length(t);
             sign = 0;
             goto pforw;
         case 'U':

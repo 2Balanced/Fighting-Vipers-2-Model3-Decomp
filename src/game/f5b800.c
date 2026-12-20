@@ -1,18 +1,24 @@
 /* FUNC 0x5B800 0x28C */
 /* DATA 0x279657 */
-typedef struct Player Player;
+#include "player.h"
 
 extern Player *D_7511C, *D_75120;
 extern unsigned char D_58FD98, D_58FD99, D_58FDB3, D_58FDA3, D_279655;
 extern int D_58FD5C, D_274634;
-extern void F_5E684(void), F_3DA94(void), F_3DC8C(void), F_3CFC0(void), F_3CC14(void), F_5CC4C(void);
-extern void F_3C7DC(void), F_3D1EC(Player *, Player *), F_596A8(void), F_5B7A0(void), F_3D304(void);
-extern void F_3D3DC(void), F_5D2A0(void), F_5C870(void), F_5B6E4(void), F_5E59C(void), F_5E4AC(void);
-extern void F_3D8D8(void), F_5EBBC(void), F_3D7D4(void), F_3D744(void), F_5EB2C(void);
+extern void glow_super_ko_page_colors(void), load_demo_colors(void), load_adv_page_colors(void),
+    load_adv_colors(void), load_select_colors(void), flicker_course_colors(void);
+extern void load_fight_colors(void), load_fighter_name_colors(Player *, Player *), fight_status_reset(void),
+    load_energy_bar_colors(void), load_super_ko_colors(void);
+extern void load_after_super_ko_colors(void), glow_armor_colors(void), glow_super_ko_colors(void),
+    load_lost_armor_colors(void), load_ending_colors_step(void), flicker_ending_colors(void);
+extern void load_name_colors(void), glow_name_colors(void), load_continue_colors(void),
+    load_over_colors(void), glow_rank_colors(void);
 
 unsigned char D_279657 = 0;
 
-void F_5B800(void)
+/* Loads the colours the main mode needs, and the next step of those that glow. Called between two
+   frames. */
+void send_mode_colors(void)
 {
     Player *a = D_7511C;
     Player *b = D_75120;
@@ -21,43 +27,43 @@ void F_5B800(void)
     case 3:
         if (D_58FD99 == 0xA) {
             if (D_58FDB3 == 2)
-                F_5E684();
+                glow_super_ko_page_colors();
         } else if (D_58FD99 == 0xB) {
-            F_3DA94();
+            load_demo_colors();
             D_274634 = 0;
         } else if (D_58FD99 == 9) {
-            F_3DC8C();
+            load_adv_page_colors();
             D_274634 = 0;
         } else {
-            F_3CFC0();
+            load_adv_colors();
             D_274634 = 0;
         }
         break;
     case 5:
-        F_3CC14();
+        load_select_colors();
         D_274634 = 0;
         break;
     case 7:
         if (D_58FD5C & 0x4000)
-            F_5CC4C();
+            flicker_course_colors();
         switch (D_58FD99) {
         case 2:
-            F_3C7DC();
-            F_3D1EC(a, b);
+            load_fight_colors();
+            load_fighter_name_colors(a, b);
             D_274634 = 0;
             break;
         case 4:
-            F_596A8();
-            F_5B7A0();
+            fight_status_reset();
+            load_energy_bar_colors();
             break;
         case 14:
             switch (D_58FDA3) {
             case 3:
-                F_3D304();
+                load_super_ko_colors();
                 D_274634 = 0;
                 break;
             case 6:
-                F_3D3DC();
+                load_after_super_ko_colors();
                 D_274634 = 0;
                 break;
             }
@@ -65,44 +71,44 @@ void F_5B800(void)
         case 10:
         case 11:
         case 12:
-            F_5D2A0();
-            F_5C870();
-            F_5B6E4();
+            glow_armor_colors();
+            glow_super_ko_colors();
+            load_lost_armor_colors();
             break;
         }
         break;
     case 12:
-        F_5E59C();
+        load_ending_colors_step();
         break;
     case 13:
-        F_5E4AC();
+        flicker_ending_colors();
         break;
     case 15:
         if (D_279657 == 0) {
-            F_3D8D8();
+            load_name_colors();
             D_279657 = 1;
         } else {
-            F_5EBBC();
+            glow_name_colors();
         }
         break;
     case 9:
         if (D_279655 == 0) {
-            F_3D7D4();
+            load_continue_colors();
             D_279655 = 1;
         } else {
-            F_5EB2C();
+            glow_rank_colors();
         }
         break;
     case 23:
-        F_3D744();
+        load_over_colors();
         D_274634 = 0;
         break;
     case 19:
         if (D_279655 == 0) {
-            F_3D744();
+            load_over_colors();
             D_279655 = 1;
         } else {
-            F_5EB2C();
+            glow_rank_colors();
         }
         break;
     }

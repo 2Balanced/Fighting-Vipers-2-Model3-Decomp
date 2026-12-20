@@ -1,10 +1,10 @@
 /* RODATA 0x82F88 */
 # The computer player
 #
-# The computer plays with buttons like everyone else: it picks one of 684 sequences and presses what
-# that says. Which one depends on the fighter, the distance and what the opponent does; F_64474 takes
-# one of a list at random. An entry of such a list is up to four sequences, played one after the
-# other. Sequences and entries are in cpu_lists.s.
+# The computer plays with buttons like everyone else: it picks one of 684 sequences and presses
+# what that says. Which one depends on the fighter, the distance and what the opponent does;
+# cpu_pick_sequence takes one of a list at random. An entry of such a list is up to four
+# sequences, played one after the other. Sequences and entries are in cpu_lists.s.
 
     .include "asm.inc"
 
@@ -12,7 +12,7 @@
 
 # The strength of the computer player in 32 levels: three limits and eight chances. D_B1890 gives the
 # level by difficulty and by the number of the match.
-# Used by F_6221C, F_6252C.
+# Used by cpu_init, cpu_set_level.
 entry   D_82F88
     .2byte  64, 80, 24, 0; .byte   64, 0, 0, 0, 0, 0, 48, 16
     .2byte  60, 72, 23, 0; .byte   72, 0, 0, 0, 0, 0, 48, 16
@@ -48,7 +48,7 @@ entry   D_82F88
     .2byte  0, 3, 2, 0; .byte   255, 16, 16, 0, 0, 0, 255, 255
 
 # The buttons of each of the 684 sequences, step by step, ended by 255.
-# Used by F_64694.
+# Used by cpu_read_step.
 entry   D_83188
     .4byte  D_8E000, D_8E002, D_8E004, D_8E008, D_8E00C, D_8E012
     .4byte  D_8E01A, D_8E01E, D_8E024, D_8E02C, D_8E030, D_8E036
@@ -166,7 +166,7 @@ entry   D_83188
     .4byte  D_8F0AB, D_8F0BB, D_8F0CB, D_8F0DB, D_8F0EB, D_8F0FB
 
 # How many frames each step of the sequence lasts, ended by 0.
-# Used by F_64694.
+# Used by cpu_read_step.
 entry   D_83C38
     .4byte  D_8F10B, D_8F10D, D_8F10F, D_8F113, D_8F117, D_8F11D
     .4byte  D_8F125, D_8F129, D_8F12F, D_8F137, D_8F13B, D_8F141
@@ -283,13 +283,14 @@ entry   D_83C38
     .4byte  D_9019F, D_901A5, D_901A7, D_901A9, D_901AD, D_901B3
     .4byte  D_901B9, D_901C9, D_901D9, D_901E9, D_901F9, D_90209
 
-# Sequences to pick from at random, eight.
-# Used by F_63A3C.
+# The ways to get up: six sequences, two of them listed twice. One is picked at random.
+# Used by cpu_mode_rise.
 entry   D_846E8
     .2byte  678, 679, 680, 681, 682, 683, 678, 683
 
-# What the computer player can do next, by fighter: a list and how many are in it.
-# Used by F_62478, F_63AA0.
+# The computer player's attacks, by fighter: a list and how many are in it. cpu_mode_attack takes one
+# of these if none of the cases below applies.
+# Used by cpu_step, cpu_mode_attack.
 entry   D_846F8
     .4byte  D_84DB0, 110                                    # 0 GRACE
     .4byte  D_85078, 55                                     # 1 BAHN
@@ -308,8 +309,8 @@ entry   D_846F8
     .4byte  D_85C04, 43                                     # 14 DELSOL
     .4byte  D_85C04, 43                                     # 15 KUMA
 
-# The same while flag 0x4000 is set.
-# Used by F_63AA0.
+# The same while the opponent attacks (bit emy_attack of cpu_flag).
+# Used by cpu_mode_attack.
 entry   D_84778
     .4byte  D_84F68; .2byte  0, 28                          # 0 GRACE
     .4byte  D_85154; .2byte  0, 7                           # 1 BAHN
@@ -328,8 +329,8 @@ entry   D_84778
     .4byte  D_85CB0; .2byte  0, 19                          # 14 DELSOL
     .4byte  D_85CB0; .2byte  0, 19                          # 15 KUMA
 
-# The same while flag 0x4000 is set and bit 0x800000 of the fighter's flags too.
-# Used by F_63AA0.
+# The same while the opponent attacks and the fighter itself crouches.
+# Used by cpu_mode_attack.
 entry   D_847F8
     .4byte  D_84FD8; .2byte  0, 23                          # 0 GRACE
     .4byte  D_85170; .2byte  0, 4                           # 1 BAHN
@@ -348,8 +349,8 @@ entry   D_847F8
     .4byte  D_85CFC; .2byte  0, 7                           # 14 DELSOL
     .4byte  D_85CFC; .2byte  0, 7                           # 15 KUMA
 
-# The same while bit 0x20000000 of the fighter's flags is set: one list for all.
-# Used by F_63AA0.
+# Its attacks while it is in the air: one list for all.
+# Used by cpu_mode_attack.
 entry   D_84878
     .4byte  D_84D98; .2byte  0, 6                           # 0 GRACE
     .4byte  D_84D98; .2byte  0, 6                           # 1 BAHN
@@ -368,8 +369,8 @@ entry   D_84878
     .4byte  D_84D98; .2byte  0, 6                           # 14 DELSOL
     .4byte  D_84D98; .2byte  0, 6                           # 15 KUMA
 
-# The same while flag 0x20000 is set.
-# Used by F_63AA0.
+# Its attacks at an opponent who lies on the ground (bit down_attack_ok of cpu_flag).
+# Used by cpu_mode_attack.
 entry   D_848F8
     .4byte  D_8505C; .2byte  0, 1                           # 0 GRACE
     .4byte  D_85180; .2byte  0, 2                           # 1 BAHN
@@ -388,8 +389,8 @@ entry   D_848F8
     .4byte  D_85D18; .2byte  0, 1                           # 14 DELSOL
     .4byte  D_85D18; .2byte  0, 1                           # 15 KUMA
 
-# What it can do close to the opponent (nearer than 2.0), by fighter.
-# Used by F_6389C.
+# Its attacks at an opponent close behind it (nearer than 2.0), by fighter.
+# Used by cpu_mode_turn.
 entry   D_84978
     .4byte  D_85034; .byte   0, 0; .2byte  10               # 0 GRACE
     .4byte  D_85188; .byte   0, 0; .2byte  5                # 1 BAHN
@@ -408,8 +409,8 @@ entry   D_84978
     .4byte  D_85D1C; .byte   0, 0; .2byte  6                # 14 DELSOL
     .4byte  D_85D1C; .byte   0, 0; .2byte  6                # 15 KUMA
 
-# What it answers to a move of the opponent, by fighter.
-# Used by F_63DC0.
+# Its throws, by fighter.
+# Used by cpu_mode_throw.
 entry   D_849F8
     .4byte  D_85060; .2byte  0, 3                           # 0 GRACE
     .4byte  D_8519C; .2byte  0, 5                           # 1 BAHN
@@ -428,8 +429,8 @@ entry   D_849F8
     .4byte  D_85D34; .2byte  0, 12                          # 14 DELSOL
     .4byte  D_85D34; .2byte  0, 12                          # 15 KUMA
 
-# The same while bit 0x800000 of the opponent's flags is set.
-# Used by F_63DC0.
+# Its throws at an opponent who crouches.
+# Used by cpu_mode_throw.
 entry   D_84A78
     .4byte  D_8506C; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B0; .2byte  0, 1                           # 1 BAHN
@@ -448,8 +449,8 @@ entry   D_84A78
     .4byte  D_85D64; .2byte  0, 1                           # 14 DELSOL
     .4byte  D_85D64; .2byte  0, 1                           # 15 KUMA
 
-# The answer to a move that cannot be blocked (the opponent's word 0x74 is below 0).
-# Used by F_63DC0.
+# Its throws from behind the opponent (bit from_behind of the opponent's en_flag).
+# Used by cpu_mode_throw.
 entry   D_84AF8
     .4byte  D_85070; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B4; .2byte  0, 1                           # 1 BAHN
@@ -468,8 +469,8 @@ entry   D_84AF8
     .4byte  D_85D68; .2byte  0, 2                           # 14 DELSOL
     .4byte  D_85D68; .2byte  0, 2                           # 15 KUMA
 
-# The same while bit 0x800000 of the opponent's flags is set.
-# Used by F_63DC0.
+# The same at one who crouches.
+# Used by cpu_mode_throw.
 entry   D_84B78
     .4byte  D_85074; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B8; .2byte  0, 1                           # 1 BAHN
@@ -488,8 +489,9 @@ entry   D_84B78
     .4byte  D_85D70; .2byte  0, 1                           # 14 DELSOL
     .4byte  D_85D70; .2byte  0, 1                           # 15 KUMA
 
-# What it can do with bit 4 of the fighter's word 0x6C, when flag 0x40 is clear.
-# Used by F_63AA0.
+# Its attacks in a special stance (bit sp_kamae of mot_kind): CHARLIE on the bike, EMI in the stance
+# of the motion NE_POSE.
+# Used by cpu_mode_attack.
 entry   D_84BF8
     .4byte  0; .2byte  0, 0                                 # 0 GRACE
     .4byte  0; .2byte  0, 0                                 # 1 BAHN
@@ -508,8 +510,8 @@ entry   D_84BF8
     .4byte  0; .2byte  0, 0                                 # 14 DELSOL
     .4byte  0; .2byte  0, 0                                 # 15 KUMA
 
-# The same when flag 0x40 is set.
-# Used by F_63AA0.
+# The same when the opponent is behind it.
+# Used by cpu_mode_attack.
 entry   D_84C78
     .4byte  0; .2byte  0, 0                                 # 0 GRACE
     .4byte  0; .2byte  0, 0                                 # 1 BAHN
@@ -528,14 +530,14 @@ entry   D_84C78
     .4byte  0; .2byte  0, 0                                 # 14 DELSOL
     .4byte  0; .2byte  0, 0                                 # 15 KUMA
 
-# The sequence against moves of the kinds 2, 5 and 6, by fighter.
-# Used by F_643F4.
+# The guard attack against low blows (attk_point 2, 5 and 6), by fighter.
+# Used by cpu_mode_guard_attack.
 entry   D_84CF8
     .2byte  327, 130, 327, 327, 130, 130, 130, 327, 327, 327, 327, 327
     .2byte  327, 327, 327, 327
 
-# Four sequences against the other kinds, by fighter; one is picked at random.
-# Used by F_643F4.
+# Four guard attacks against all other blows, by fighter; one is picked at random.
+# Used by cpu_mode_guard_attack.
 entry   D_84D18
     .2byte  279, 87, 279, 87                                # 0 GRACE
     .2byte  87, 87, 87, 87                                  # 1 BAHN

@@ -1,29 +1,21 @@
 /* FUNC 0x4AFF4 0x58 */
-typedef struct {
-    char pad0[0x88];
-    int a;                          /* 0x88 */
-    char pad1[0xBC - 0x8C];
-    int b;                          /* 0xBC */
-} Thing;
+#include "coli.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xEFC];
-    unsigned int flags;             /* 0xEFC */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern Coli *D_75124;
+extern void aim_speed_at_foe(void);
 
-extern Thing *D_75124;
-extern void F_4B144(void);
-
-void F_4AFF4(void)
+/* Aims the jump off the wall at the opponent, unless the two touch. */
+void wall_jump_aim(void)
 {
-    Thing *p = D_75124;
+    Coli *p = D_75124;
 
-    if (!(g->flags & 0x10000)) {
-        if (p->a + p->b != 0)
-            g->flags |= 0x10000;
+    if (!(g->sankaku_stat & 0x10000)) {
+        if (p->coli_count_r + p->old_coli_count != 0)
+            g->sankaku_stat |= 0x10000;
         else
-            F_4B144();
+            aim_speed_at_foe();
     }
 }

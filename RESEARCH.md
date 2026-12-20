@@ -86,9 +86,9 @@ zero padding between them:
 
 - `load_tileset_at(set, bank)` loads a set: 0-0x41 through a table in the banked ROM (0xFF300000),
   0x42-0x59 through the one here. copy_tiles_to_tile_ram writes the tiles, copy_tileset_colors the colours.
-- F_3BC18 and F_3BD08 draw a layout from its address. No code was found that uses the table
-  of layouts, but its set numbers (0 = set 0x42) fit: no layout asks for a tile its set does
-  not have, and the last tile of each set is used by one of its layouts.
+- draw_tiles and draw_tiles_clipped draw a layout from its address. No code was found that
+  uses the table of layouts, but its set numbers (0 = set 0x42) fit: no layout asks for a
+  tile its set does not have, and the last tile of each set is used by one of its layouts.
 - The rest, 0x74B80-0x12F284 and 0x274248-0x293A9E, is tables and text, and is source now. The
   largest pieces, each explained at the top of its file:
 
@@ -134,6 +134,46 @@ Found while its routines were given names; the files say more.
   start of the program, for a new stage, for starting afresh, for each frame and for drawing.
   Every stage has a list of the ones it uses.
 
+### What is where in the C half
+The C functions stand in the order of the original files, so neighbours belong together. Where
+one subject ends and the next begins is read off the names; the borders of the files themselves
+are not known.
+
+| From | What |
+|---|---|
+| 0x32208 | Gamma. The graphics board: starting it, its models and textures (0x32DC0), the test port of its chips (`jtag_…`, 0x33590) |
+| 0x34ECC | Tests of the graphics memories and the ROMs, for the test mode |
+| 0x37B58 | Mathematics: `math_floor`, `math_log`, `math_pow` ... |
+| 0x380F4 | What is drawn in each state of the program (`game_disp_…`); `game_main`, `game_frame`, the tasks |
+| 0x39224 | The debug windows |
+| 0x3B294 | The tile layers: clearing them, pictures, digits and large letters, the tile sets of each state |
+| 0x3DD2C | The C library |
+| 0x3F5FC | The buttons as the menus read them |
+| 0x3F858 | The fighters: a frame of them, throws against each other, events (0x41778) and commands (0x434F4) of a move, damage, hands and eyes |
+| 0x44BD4 | The task coli: hits, pushing the bodies apart, the walls |
+| 0x48604 | What a fighter can do: how each action starts (`start_…`) and what it does in a frame (`act_…`, 0x49050) |
+| 0x4DDDC | What each fighter knows of the other (`get_game_info`) |
+| 0x4F5C4 | What the debug windows do: tests of cells, stages, motions and the camera |
+| 0x50DBC | Motions: unpacking, skeletons, matrices, mirroring, fading from one pose to the next |
+| 0x55778 | Curves; the queues of textures and models for the graphics board |
+| 0x56D34 | The trails behind blows, things in the way, cloth and wind (0x5756C) |
+| 0x596A8 | Everything written on the screen: energy, time, rounds, names, judgements, credits |
+| 0x5ED48 | The selection of the fighter |
+| 0x60DB8 | The pages of the attract mode and the rankings |
+| 0x62144 | The computer player |
+| 0x647A0 | The arenas: walls, floor and what stands around them |
+| 0x67834 | Settings for what is drawn next: view, light, fog |
+| 0x67BE4 | The armour and its pieces |
+| 0x69574 | Entering a name |
+| 0x6AFE4 | The cameras for entering a name and for the result; what some fighters have on top of their body; tracks of the camera (0x6BA9C); the ground (0x6C230) |
+| 0x6CCA4 | The test mode: settings, coins, bookkeeping, and the counters behind it (0x6FC94) |
+| 0x70EBC | Chance for fighters and stages; who meets whom where |
+| 0x717FC | Shadows, and light that moves |
+| 0x71D3C | The start buttons and the credits they take |
+| 0x7245C | The ending and its replays |
+| 0x72DA0 | The film of the attract mode |
+| 0x74410 | The errors the test port finds; the billboard on the cabinet |
+
 ### Slips of the original program
 A matching build keeps these too. The routines' comments say more.
 
@@ -149,6 +189,33 @@ A matching build keeps these too. The routines' comments say more.
   of 32 speeds. The first is never used, and one piece takes what stands behind the table.
 - `angles_to_dir` and `angles_to_dir_at` can't work: angles they still need are overwritten on the
   way. Nothing calls them.
+- A command can say that a throw may follow on its move for some frames from the hit on
+  (`follow_throw` in `include/command.inc`). The routine stores the number as a word into two half
+  words, so it lands in the second one, where the running time is counted: the frames are counted
+  from the command on. The hit does nothing for it. The condition is stored as a word too, and the
+  routines for a hit read the upper half of it, which is always 0.
+- A command can also ask how the stick is held in the present frame (`held_now`). The routine sets
+  the bit for forward or back in what it has read, not in what is asked for, so a command that
+  asks for one of them would never fit. All of them ask for a stick that isn't held.
+- The attack at an opponent on the ground (action 31) has a speed that is to take the fighter to a
+  target. `start_down_attack` notes the fighter's own place there, not the opponent's, so the
+  speed is next to nothing.
+- Event 11 of a move is to go on with another move if a button was pressed since a noted frame.
+  `event_next_on_buttons` looks at the present frame again and again instead of going back, so
+  without a press there its loop has no end. No move has this event.
+- A piece of armour that lies on the ground and has no angle of its own about z gets the one about
+  x (`armor_piece_turn`).
+- `camera_draw_player_1` and `camera_draw_player_2` look at whether a wall has pushed the fighter off
+  (`wall_stop`, a byte), but load a word from there. The bit they test belongs to the next field.
+- `arena_find_visible_walls` looks at the four corners of each wall. For the third wall one of them is a
+  corner of the wall across from it, so the wall can count as out of view while a part of it is in the
+  picture.
+- One condition for the bonus stage is a time below 175 seconds for each round it takes to win.
+  `course_choose_match` looks at the time left in the last round, which is never more than 60
+  seconds, so the condition can't fail.
+- A page of the bookkeeping lists the games of one player by how long they took, and above them how
+  many were won in all. The sum starts afresh in every line, so it has only the last one's
+  (`draw_bookkeeping_1p_times`).
 
 ### Names the program brings along
 The program still has its debug windows, 97 of them (`src/data/menus.s`), and the words they
@@ -204,6 +271,41 @@ from the words and from what the code does:
 | te | hand | momo | thigh |
 | hiza | knee | sune | shin |
 | asi | foot | buki | weapon |
+
+### Variables that come up everywhere
+The variables still have their address for a name. These are the ones most routines go by, read from
+the code, the debug windows and the tables. The fields of a fighter's record are in
+`include/player.h`.
+
+| Variables | What |
+|---|---|
+| D_58FD98, D_58FD99 | The main state and the state within it. D_58FD4C and D_58FD50 hold the same as masks, D_58FD9A and D_58FD9B the states to go to next, D_58FD54 the timer |
+| D_5819F8, D_580E28 | Count the frames, the first one in the interrupt |
+| D_580EA0, D_580EA4 | Buttons held, and just pressed: player 1 from bit 8 on, player 2 from bit 16 on (punch, kick, guard, the unused ESCAPE, down, up, right, left), start in bits 4 and 5 |
+| D_580F00, D_591D14 | Switches of the board; debug mode (bit 22 the debug displays, 26 the game is stopped) |
+| D_5813F0 | Flags of the game: 0 the copyright text is wrong, 2 the survival mode can be chosen, 3 the ending follows, 27 the deciding round after a draw, 28 and 29 player 2 and player 1 have paid, 30 the match is over, 31 the time is up |
+| D_58145A, D_58145B | Who plays (1, 2, or 3 for both), and who won the last match of two players |
+| D_5814A9, D_581592 | The player who began, went on or won last, and what stood there before |
+| D_58145C, D_58145D | Number of the match (8 the bonus stage, 9 the last one), and which way the course takes (`src/data/course.c`) |
+| D_58145F | Survival mode: the number of its player, else 0 |
+| D_581456, D_58142C | Number of the round, and how many it takes to win. D_581454 and D_581455 count those won by player 1 and 2 |
+| D_581404 | Time left in the round, 64 to the second |
+| D_581452, D_581453 | How the round ended (0 K.O., 2 time is up, 3 super K.O.) and who won it (0 player 1, 1 player 2, 2 nobody) |
+| D_581457 | Winner of the match, 0 or 1. D_581508 and D_58150C point to the winner's record and the loser's |
+| D_581438, D_581448 | Wins in a row; points for the rank |
+| D_581410, D_581414 | Time played in the whole game and in this match, 64 to the second |
+| D_5817F4 | Speed of the motions, 1.0 is the usual |
+| D_5818EC, D_58FDA3 | The picture that follows a super K.O., and its step (4: it is on the screen) |
+| D_58FD9F, D_58FD90 | Number of the stage, and its record (`src/data/stages.s`) |
+| D_5813E8, D_5813F8, D_5813FC, D_581400 | Gravity; half the width of the ring, its height above the ground around it and the height of its walls (STAGE_X, STAGE_H and CAGE_HEIGHT in the debug windows) |
+| D_581738 | Four bits each, from the one given downwards: walls seen from inside (31), broken ones (27), walls not seen from inside (23), corners in view (19), corners between two broken walls (15) |
+| D_581950, D_58194C | Which pieces around the ring have been knocked down, a bit for each, and the last one |
+| D_5810FC to D_581108 | Light: its strength, then its direction. D_581134 is the light from everywhere |
+| D_581140 to D_581154 | Fog: red, green, blue, density, the light left in it, offset |
+| D_581288 | Where the textures of the next model lie: bits 0-6 and 7-13 in steps of 32 down and across, 14 the half of the memory, 15 says that it counts |
+| D_7511C, D_75120 | The records of player 1's and player 2's fighter. D_7515C is the camera's, D_75124 that of the task coli |
+| D_591E18 | What the replay shows: the last 320 frames, 180 bytes for each fighter |
+| D_120520, D_11F024 | The settings and the book-keeping. D_11F668 holds the best times, D_11F7E0 the numbers of the VS DIAGRAM (`include/book.h`) |
 
 ## 3. Dreamcast (SH-4)
 
@@ -431,25 +533,27 @@ Wave 2 added (0x44-0x80):
 
 **The stack-slot gap (waves 1 to 3, solved 2026-12-19).** 36 functions had every
 instruction right but a smaller frame than the original: an unused slot after a
-float-to-int conversion (F_52F28), `float[2]` locals 16 bytes apart (F_6C004),
+float-to-int conversion (mtx_turn_x_rad), `float[2]` locals 16 bytes apart (curve_line),
 floats spilled across calls at 0x14, 0x24 … where this cc1 put them at 0xc, 0x14
-(F_530E8, F_587C8), arrays that only matched when declared too large (F_5EBBC,
-F_3E930, F_5FBA4). It was one case: `assign_stack_local (mode, size, -1)` rounds
-each slot up to `BIGGEST_ALIGNMENT` and puts the value at its high end, so the
-original had 128, the value in the stock source. The 64 was this project's own
-patch, from a wrong reading of 0x37AE0 (its buffer is 256 bytes, not 264). With
-the patch gone all 36 have the right frame and match, the three enlarged arrays
+(mtx_turn_to, keep_within), arrays that only matched when declared too large
+(glow_name_colors, exponent, entry_show_fighter). It was one case: `assign_stack_local
+(mode, size, -1)` rounds each slot up to `BIGGEST_ALIGNMENT` and puts the value at its
+high end, so the original had 128, the value in the stock source. The 64 was this
+project's own patch, from a wrong reading of 0x37AE0 (its buffer is 256 bytes, not 264).
+With the patch gone all 36 have the right frame and match, the three enlarged arrays
 have their natural size, and no file that matched before broke.
 
 **Registers across calls.** f14-f19 never hold a value across a call in the
 game, so the default flags make them call-used (`-fcall-used-46` to `-51`).
-F_52E7C spills its two arguments only then. Caller-saves stay on (F_483B0 and
-F_464C4 save registers around a call); turning them off in wave 2 was a mistake.
+mtx_turn_y_sc spills its two arguments only then. Caller-saves stay on (coli_sidestep
+and coli_set_direction save registers around a call); turning them off in wave 2 was a
+mistake.
 
-**The "scheduler gap" was a missing argument.** F_32648, F_32B00, F_32B68, F_32BE4
-and F_32C4C store a constant to the stack before they load D_580BEC. That is no
-different scheduler: F_335A0 takes nine arguments, and the ninth goes to the
-stack (`F_335A0(out, v, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08)`).
+**The "scheduler gap" was a missing argument.** real3d_set_video_mode,
+real3d_loading_on, real3d_loading_off, real3d_loading_off_now and load_dbase store a
+constant to the stack before they load D_580BEC. That is no different scheduler:
+jtag_scan takes nine arguments, and the ninth goes to the stack (`jtag_scan(out, v,
+D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08)`).
 
 Wave 3 added (0x84-0x100):
 - CSE never records an expression that involves a global register variable
@@ -471,7 +575,7 @@ Wave 3 added (0x84-0x100):
   (0x57494).
 - An add of two shorts into a short is narrowed to 16 bits and loads with
   `lhz`; `lha` means both operands were short locals first. An indexed load
-  from a base set up apart is a pointer local, `tb = &g->h1A7C[-1]`
+  from a base set up apart is a pointer local, `tb = (short *)&g->wall_no`
   (0x4211C).
 - One store after two arms reading different fields of one table entry is a
   `?:`; as if/else the address registers are swapped (0x6B360). A load
@@ -483,8 +587,8 @@ Wave 3 added (0x84-0x100):
   `a - 15 - v` into `a - (v + 15)` (0x424E0).
 - The printf part of the libc (0x3DEF0-0x3F5FC) follows Berkeley's `doprnt.c` of 1988:
   0x3E930 is its `exponent()`.
-- r12 is reserved in the default flags (`-ffixed-12`): only F_73970 uses it as a
-  scratch register (see wave 4 below).
+- r12 is reserved in the default flags (`-ffixed-12`): only demo_draw_fighter_things
+  uses it as a scratch register (see wave 4 below).
 - fold rewrites `x < C` as `x <= C-1` and `x >= C` as `x > C-1` for C > 0,
   so a `cmpwi 6` + `blt` was never `x < 6` on a constant: a range of modes
   tested that way is a switch with case lists (0x653BC), a single test a
@@ -539,15 +643,16 @@ Wave 3 added (0x84-0x100):
 
 Shared constant pools. Each original source file had one `.rodata` pool for
 all its functions, so a function's constants can sit after another
-function's: F_71A40's -0.01f follows F_71994's 1.0f at 0xB41B0. Compiled
-alone, F_71A40 places them from its own start and cannot match; one file
+function's: light_pulse's -0.01f follows light_swing_by_time's 1.0f at 0xB41B0. Compiled
+alone, light_pulse places them from its own start and cannot match; one file
 holding both functions (`src/game/f71994.c`, FUNC size covering the two)
 matches, and `wave.py` counts every unit inside a file's FUNC range as
-claimed. F_45BDC needed the same: its pool starts with F_455D4's constant at
-0xA1660, so `src/game/f455d4.c` holds the seven functions from there on.
+claimed. player_part_factors needed the same: its pool starts with coli_bodies's
+constant at 0xA1660, so `src/game/f455d4.c` holds the seven functions from there on.
 
-The near misses of this wave (F_4855C, F_56430, F_424E0 and F_41F70) all match now;
-MATCHING.md names the cause of each.
+The near misses of this wave (player_sidestep_limit, texture_page_word,
+event_throw_camera and event_run_to_foe) all match now; MATCHING.md names the cause of
+each.
 
 ### What wave 4 and the hand work after it added
 
@@ -559,10 +664,11 @@ the listing shows. In short, what was new about the compiler itself:
   (0x292504 and 0xB2F20 in `f6e0e8.c`, the first file with its own `.data`). It
   changes no other file.
 - r12 is kept free by the header's `register` declaration, not by a compiler
-  flag: F_73970 matches only with r12 free, so its file did not include that
-  header. Over all files 879 match with r12 reserved and 870 without; the nine
-  that need it are F_3BB44, F_3BC18, F_3BD08, F_3F774, F_41B70, F_48150, F_55A3C,
-  F_55C00 and F_70EBC. `-ffixed-12` stands in for the header.
+  flag: demo_draw_fighter_things matches only with r12 free, so its file did not include
+  that header. Over all files 879 match with r12 reserved and 870 without; the nine
+  that need it are draw_picture_clipped, draw_tiles, draw_tiles_clipped, pad_repeat,
+  event_next_on_buttons, player_find_ground, texture_load, texture_load_first and
+  random_fighters_reset. `-ffixed-12` stands in for the header.
 - Register allocation, scheduling and cse were read in the compiler's source, and
   most near misses then had one exact cause (reference counts, variables set
   once or twice, labels that stop cse, the local allocator's sort of three
@@ -571,9 +677,10 @@ the listing shows. In short, what was new about the compiler itself:
   `exponent()` and 0x3E9F0 `vsprintf()`, all in the form of Berkeley's `doprnt.c`
   (4.3BSD-Tahoe, 1988; README.md, "Licence").
 - The constant pools show where source files began and ended. Merging by them
-  corrected two files that had matched one function at a time: F_5012C held a test
-  made up to fill a word of its neighbour's string, and F_67274 had no source at all,
-  hidden by a neighbour's `FUNC` range. 14 files hold several functions now.
+  corrected two files that had matched one function at a time: stage_test2_step held a
+  test made up to fill a word of its neighbour's string, and tower_draw_parts had no
+  source at all, hidden by a neighbour's `FUNC` range. 14 files hold several functions
+  now.
 
 ### How to run
 The 15 files now live in `src/game/` (see README.md for the full build).
@@ -623,12 +730,19 @@ Done 2026-12-19: the hand-written assembly (1,143 routines) and the boot code as
 with names and comments, and all tables and texts as typed source (WAVES.md, "After the C:
 assembly, tables and text"). Nothing but the 2D graphics comes from the original image now.
 
+Done 2026-12-20: names and shared structures (WAVES.md, "Names and shared structures").
+1,109 of the 1,132 C functions have a name and a comment, and the structures that several
+files use are in 22 headers in `include/`. The image is still byte-identical. 39 of the 438
+fields of `Player` have no name, because the code shows no purpose: 30 are only cleared, the
+others are written but never read, or read but never set.
+
 Next, in no fixed order:
-1. One set of structures and names. Each C file has its own `Player`, `Obj` and so on
-   with the fields it uses; they agree in their offsets and can become shared headers
-   in `include/`. `src/game/f3f874.c` sets up nearly every field of `Player`. The 1,124
-   C functions and most data still have their address for a name.
-2. Source files as in the original, by their constant pools and by the order of the
-   functions. `config/fvipers2/shared.txt` lists constants that functions of one such
-   file shared.
+1. Source files as in the original, by their constant pools and by the order of the
+   functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
+   that functions of one such file shared.
+2. Names for the variables and tables. All of them are still named by address. "Variables that
+   come up everywhere" explains the most important ones; the comments of the tables in
+   `src/data/` and of the functions say what most of the others are.
 3. The older revision (`fvipers2o`) against this one: which functions changed.
+4. The last 23 functions without a name: 15 empty ones, three that send numbers to the
+   graphics board, and five that set a number of a display node.

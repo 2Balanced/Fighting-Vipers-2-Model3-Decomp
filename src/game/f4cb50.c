@@ -1,7 +1,8 @@
 /* FUNC 0x4CB50 0x24 */
-extern void F_4BF94(int);
+extern void act_throw_kind(int);
 
-void F_4CB50(void)
+/* Action 41 (NAGE_TSUKAMI): holding the opponent. */
+void act_hold(void)
 {
-    F_4BF94(4);
+    act_throw_kind(4);
 }

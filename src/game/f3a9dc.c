@@ -1,6 +1,7 @@
 /* FUNC 0x3A9DC 0x8C */
 /* RODATA 0xA118C */
-float F_3A9DC(char *p, int *q, unsigned int type)
+/* Reads a float or a double at p, which is meant as in value_get_int. */
+float value_get_float(char *p, int *q, unsigned int type)
 {
     float v = 0;
 

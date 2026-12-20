@@ -677,7 +677,7 @@ func    load_colors
     li32    r3, 0x98001000
     addr    r4, D_3C2D04
     li      r5, 32
-    ccall   F_333F4
+    ccall   dma_copy_and_wait
     lis     r3, 0x2000
     putw    r3, D_58107C
     lwz     r18, 0xC(r1)

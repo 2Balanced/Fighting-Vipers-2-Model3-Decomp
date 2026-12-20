@@ -1,13 +1,13 @@
 /* FUNC 0x503D4 0x24 */
 /* DATA 0x274A70 */
-typedef struct { char pad[12]; } Ent;
 
-extern Ent D_274F80[];
+extern int D_274F80[][3];
 
 int D_274A70 = 0;
-Ent *D_274A74 = D_274F80;
+int (*D_274A74)[3] = D_274F80;
 
-void F_503D4(void)
+/* The window MIRROR_INFO3 shows a pair of bones that exchange their places. */
+void mirror_info3_step(void)
 {
     D_274A74 = D_274F80 + D_274A70;
 }

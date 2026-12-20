@@ -1,66 +1,55 @@
 /* FUNC 0x473E4 0x18C */
 /* RODATA 0xA1700 */
-typedef struct {
-    float x, y, z;
-} Vec;
+#include "coli.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0xAC];
-    float fAC, fB0, fB4, fB8;      /* 0xAC */
-} Obj;
-
-typedef struct {
-    char pad0[0xDD8];
-    float x, y, z;                 /* 0xDD8 */
-    char padDE4[0xE98 - 0xDE4];
-    int wE98;                      /* 0xE98 */
-} Player;
-
-register Obj *cur asm("r12");
+register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern void F_47C54(Player *);
-extern void F_47BA8(Player *, float, float, float);
+extern void player_push_body(Player *);
+extern void player_move_by(Player *, float, float, float);
 
-void F_473E4(Vec *a, Vec *b)
+/* Pushes both bodies by their shares. One that has a wall close behind it stays, and the other gets
+   the whole way. */
+void coli_push_bodies(Vec3 *a, Vec3 *b)
 {
-    int p = g->wE98;
-    int q = g2->wE98;
+    int p = g->near;
+    int q = g2->near;
     float zero = 0;
 
     if ((p != 0 && q != 0) || (p == 0 && q == 0)) {
-        a->x = g->x;
-        a->z = g->z;
-        b->x = g2->x;
-        b->z = g2->z;
-        F_47C54(g);
-        F_47C54(g2);
+        a->x = g->coli_move.x;
+        a->z = g->coli_move.z;
+        b->x = g2->coli_move.x;
+        b->z = g2->coli_move.z;
+        player_push_body(g);
+        player_push_body(g2);
     } else if (p != 0) {
-        g2->x -= g->x;
-        g2->z -= g->z;
-        b->x = g2->x;
-        b->z = g2->z;
-        g->x = zero;
-        g->z = zero;
+        g2->coli_move.x -= g->coli_move.x;
+        g2->coli_move.z -= g->coli_move.z;
+        b->x = g2->coli_move.x;
+        b->z = g2->coli_move.z;
+        g->coli_move.x = zero;
+        g->coli_move.z = zero;
         a->x = zero;
         a->z = zero;
-        F_47BA8(g, g->x, g->y, g->z);
-        F_47BA8(g2, g2->x, g2->y, g2->z);
+        player_move_by(g, g->coli_move.x, g->coli_move.y, g->coli_move.z);
+        player_move_by(g2, g2->coli_move.x, g2->coli_move.y, g2->coli_move.z);
     } else if (q != 0) {
-        g->x -= g2->x;
-        g->z -= g2->z;
-        a->x = g->x;
-        a->z = g->z;
-        g2->x = zero;
-        g2->z = zero;
+        g->coli_move.x -= g2->coli_move.x;
+        g->coli_move.z -= g2->coli_move.z;
+        a->x = g->coli_move.x;
+        a->z = g->coli_move.z;
+        g2->coli_move.x = zero;
+        g2->coli_move.z = zero;
         b->x = zero;
         b->z = zero;
-        F_47BA8(g, g->x, g->y, g->z);
-        F_47BA8(g2, g2->x, g2->y, g2->z);
+        player_move_by(g, g->coli_move.x, g->coli_move.y, g->coli_move.z);
+        player_move_by(g2, g2->coli_move.x, g2->coli_move.y, g2->coli_move.z);
     }
-    cur->fAC += g->x;
-    cur->fB0 += g->z;
-    cur->fB4 += g2->x;
-    cur->fB8 += g2->z;
+    cur->rob0_x += g->coli_move.x;
+    cur->rob0_z += g->coli_move.z;
+    cur->rob1_x += g2->coli_move.x;
+    cur->rob1_z += g2->coli_move.z;
 }

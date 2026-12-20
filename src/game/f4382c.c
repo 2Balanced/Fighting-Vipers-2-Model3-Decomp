@@ -1,31 +1,18 @@
 /* FUNC 0x4382C 0x4C */
-typedef struct {
-    char pad[2];
-    unsigned short t;      /* 0x2 */
-    int a;                 /* 0x4 */
-    int b;                 /* 0x8 */
-} Rec;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    unsigned int flags;    /* 0x0 */
-    char pad4[0x19E8];
-    unsigned int mask;     /* 0x19EC */
-    char pad19F0[4];
-    unsigned int val;      /* 0x19F4 */
-    char pad19F8[0x48];
-    unsigned short s;      /* 0x1A40 */
-} G;
+register Player *g asm("r14");
 
-register G *g asm("r14");
-
-Rec *F_4382C(Rec *r)
+/* Command 11: what kind of blow the attack is. A mirrored fighter strikes with the other side. */
+BlowCmd *move_blow_kind(BlowCmd *r)
 {
-    unsigned int v = r->a;
+    unsigned int v = r->bits;
 
-    if (g->flags & 0x02000000)
+    if (g->flag & 0x02000000)
         v ^= 0x80000000;
-    g->mask |= v;
-    g->val = r->b;
-    g->s = r->t;
+    g->blow_kind |= v;
+    g->grab_move = r->more;
+    g->h1A40 = r->n;
     return r + 1;
 }

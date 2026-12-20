@@ -2,7 +2,8 @@
 extern void load_tileset_at(int, int);
 extern unsigned char D_120557;
 
-void F_3DB4C(void)
+/* Loads the tiles and colours of the rankings and of the pages that explain. Nothing calls it. */
+void load_tiles_adv_pages(void)
 {
     load_tileset_at(0x1e, 0xe);
     load_tileset_at(0x1f, 0x12);

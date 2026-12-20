@@ -1,37 +1,17 @@
 /* FUNC 0x62C28 0x2AC */
-typedef struct {
-    char pad0[0x54];
-    unsigned int w54, w58, w5C, w60;    /* 0x54 */
-    char pad64[0x7E - 0x64];
-    short s7E, s80, s82;           /* 0x7E */
-    unsigned short h84[3];         /* 0x84 */
-    unsigned short h8A[3];         /* 0x8A */
-    unsigned char b90, b91, b92, b93;  /* 0x90 */
-    signed char b94;               /* 0x94 */
-    unsigned char b95, b96, b97;
-    unsigned char b98[8];          /* 0x98 */
-    unsigned char bA0[8];          /* 0xA0 */
-    unsigned char bA8[8];          /* 0xA8 */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x4C];
-    unsigned char b4C;             /* 0x4C */
-    char pad4D[0x6C - 0x4D];
-    unsigned int w6C, w70;         /* 0x6C */
-    char pad74[0x6053 - 0x74];
-    unsigned char b6053, b6054;    /* 0x6053 */
-} G;
-
-register Obj *cur asm("r12");
-register G *g asm("r14");
-register G *g2 asm("r15");
+register Cpu *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
 extern unsigned char D_58145C, D_580F00;
 
 #define min(a, b) (short)((a) < (b) ? (a) : (b))
 
-void F_62C28(void)
+/* How likely each kind of answer is now: from the level, the situation and the hits taken. */
+void cpu_set_rates(void)
 {
     unsigned short a, b, c, e;
     unsigned char i, *p, *q;
@@ -39,20 +19,20 @@ void F_62C28(void)
     unsigned short lim = 0xFF;
     unsigned int f;
 
-    cur->bA8[0] = cur->b98[0];
-    cur->bA8[1] = cur->b98[1];
-    cur->bA8[2] = cur->b98[2];
-    cur->bA8[3] = cur->b98[3];
-    cur->bA8[4] = cur->b98[4];
-    cur->bA8[5] = cur->b98[5];
-    cur->bA8[6] = cur->b98[6];
-    cur->bA8[7] = cur->b98[7];
-    f = cur->w54;
-    if (!(f & 1) && !(cur->w60 & 4))
-        cur->w60 |= 1;
+    cur->rate.attack = cur->level_rate.attack;
+    cur->rate.nage = cur->level_rate.nage;
+    cur->rate.guard = cur->level_rate.guard;
+    cur->rate.yoke = cur->level_rate.yoke;
+    cur->rate.kaeshi = cur->level_rate.kaeshi;
+    cur->rate.cancel = cur->level_rate.cancel;
+    cur->rate.gacha = cur->level_rate.gacha;
+    cur->rate.ukemi = cur->level_rate.ukemi;
+    f = cur->cpu_flag;
+    if (!(f & 1) && !(cur->csw_flag & 4))
+        cur->csw_flag |= 1;
     if (D_58145C > 2) {
-        a = cur->bA8[0];
-        b = cur->bA8[1];
+        a = cur->rate.attack;
+        b = cur->rate.nage;
         if (f & 0x20) {
             a += 0x30;
             b += 0x30;
@@ -61,39 +41,39 @@ void F_62C28(void)
             a += 0x20;
         if (f & 0x9000100)
             a += 0x10;
-        if (g2->w70 & 0x10000)
+        if (g2->mot_kind2 & 0x10000)
             b += 0x20;
-        if (g->w6C & 4) {
+        if (g->mot_kind & 4) {
             a += 0x20;
             b = 0;
         }
-        if (g2->w6C & 4)
+        if (g2->mot_kind & 4)
             b = 0;
-        if (g2->b4C == 0x2B && cur->b94 > 0xE) {
+        if (g2->action.b[0] == 0x2B && cur->cpu_rank > 0xE) {
             a = 0;
             b += 0x20;
         }
-        cur->bA8[0] = min(a, lim);
-        cur->bA8[1] = min(b, lim);
+        cur->rate.attack = min(a, lim);
+        cur->rate.nage = min(b, lim);
     }
     if (f & 0x20)
-        cur->s80 = cur->s7E = 0;
-    c = cur->bA8[7];
-    if (g->b6054 != 0)
-        c -= g->b6054 * (cur->b94 << 3);
-    cur->bA8[7] = min(c, lim);
-    e = cur->bA8[2];
-    if (g->b6053 != 0)
-        e += g->b6053 * (cur->b94 << 3);
-    if (g->w6C & 4)
+        cur->nage_wait = cur->attack_wait = 0;
+    c = cur->rate.ukemi;
+    if (g->down_combo_cnt != 0)
+        c -= g->down_combo_cnt * (cur->cpu_rank << 3);
+    cur->rate.ukemi = min(c, lim);
+    e = cur->rate.guard;
+    if (g->combo_cnt != 0)
+        e += g->combo_cnt * (cur->cpu_rank << 3);
+    if (g->mot_kind & 4)
         e = 0;
-    cur->bA8[2] = min(e, lim);
+    cur->rate.guard = min(e, lim);
     if (D_580F00 & 0x80) {
-        for (p = cur->bA0, q = cur->bA8, i = 0; i < 8; i++, p++, q++) {
+        for (p = ((unsigned char *)&cur->Drate), q = ((unsigned char *)&cur->rate), i = 0; i < 8; i++, p++, q++) {
             if (*p != 0)
                 *q = *p;
         }
-        for (s = cur->h8A, d = cur->h84, i = 0; i < 3; i++, s++, d++) {
+        for (s = ((unsigned short *)&cur->Dwait), d = ((unsigned short *)&cur->level_wait), i = 0; i < 3; i++, s++, d++) {
             if (*s != 0)
                 *d = *s;
         }

@@ -10,7 +10,7 @@ GEN.py is a Python file with
     FILE = "src/game/f4855c.c"      # the source whose FUNC and FLAGS lines apply
     def variants():                 # yields (name, whole C source)
         for a, b in itertools.product(("float", "double"), ("x *= k;", "x = x * k;")):
-            yield f"{a}-{b}", HEAD + "void F_4855C(...) {" + ... + "}"
+            yield f"{a}-{b}", HEAD + "void player_sidestep_limit(...) {" + ... + "}"
 
 About 400 forms a second with 8 workers. It stops at the first byte match unless --all is given
 (all forms that match show which differences don't matter). The best form is written next to

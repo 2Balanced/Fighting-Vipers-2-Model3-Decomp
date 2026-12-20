@@ -1,17 +1,12 @@
 /* FUNC 0x45D6C 0x134 */
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0x6C - 4];
-    int w6C;                       /* 0x6C */
-    char pad70[0x1A75 - 0x70];
-    unsigned char b1A75;           /* 0x1A75 */
-} Player;
+#include "player.h"
 
-int F_45D6C(Player *p, Player *q)
+/* -1 if the attack's height goes past the fighter p, who is crouching, lying or jumping, else 0. */
+int player_is_out_of_reach(Player *p, Player *q)
 {
-    int t = q->b1A75;
-    int f = p->w6C;
-    int w = p->w0;
+    int t = q->attk_point;
+    int f = p->mot_kind;
+    int w = p->flag;
     int b = f & 0x800000;
     int c = f & 0x10000000;
 

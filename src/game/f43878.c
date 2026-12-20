@@ -1,14 +1,14 @@
 /* FUNC 0x43878 0x20 */
-typedef struct {
-    char pad[0x1A7D];
-    unsigned char b[3];
-} G;
-register G *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-unsigned char *F_43878(unsigned char *p)
+register Player *g asm("r14");
+
+/* Command 12: the frames in which the move can be broken off with another. */
+CancelCmd *move_cancel(CancelCmd *p)
 {
-    g->b[0] = p[1];
-    g->b[1] = p[2];
-    g->b[2] = p[3];
-    return p + 4;
+    g->cancel_last = p->last;
+    g->cancel_back = p->back;
+    g->cancel_first = p->first;
+    return p + 1;
 }

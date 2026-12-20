@@ -4,7 +4,9 @@
 extern void dma_copy(int, int *, int);
 extern void dma_wait(void);
 
-void F_33418(int a, int *p, unsigned int n)
+/* Sends n words to the Real3D, with the bytes turned round on the way; the buffer stays as it
+   was. */
+void real3d_send(int a, int *p, unsigned int n)
 {
     unsigned int i;
 

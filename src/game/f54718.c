@@ -6,7 +6,8 @@ extern void mtx_mul(void *);
 extern void mtx_store(void *);
 extern void mtx_pop(void);
 
-void F_54718(void *a, void *b, short c)
+/* Copies 28 matrices turned by the angle c. */
+void turn_pose(void *a, void *b, short c)
 {
     int i;
 

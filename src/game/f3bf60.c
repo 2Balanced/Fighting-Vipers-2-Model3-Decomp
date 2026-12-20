@@ -2,7 +2,8 @@
 extern short D_30EDCC[], D_3111CC[], D_3139CC[], D_3159CC[];
 extern int D_274640;
 
-void F_3BF60(short w, short h, short x, short y, short mode)
+/* Fills a block of w by h tiles with zeros. */
+void erase_tiles_zero(short w, short h, short x, short y, short mode)
 {
     short *p;
     int i, j;

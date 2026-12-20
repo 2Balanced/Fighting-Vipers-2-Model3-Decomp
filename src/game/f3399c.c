@@ -1,15 +1,17 @@
 /* FUNC 0x3399C 0x168 */
 extern unsigned int D_580BD0;
-extern int F_337AC();
+extern int jtag_clock();
 
-void F_3399C(unsigned int a, unsigned int b, unsigned int c, unsigned int n, unsigned int s)
+/* Shifts a command of up to 96 bits into the chip at place s; all others get the command to let the
+   data pass. */
+void jtag_shift_command(unsigned int a, unsigned int b, unsigned int c, unsigned int n, unsigned int s)
 {
     unsigned int i, k, bit, last;
 
-    F_337AC(0, 1);
-    F_337AC(0, 1);
-    F_337AC(0, 0);
-    F_337AC(0, 0);
+    jtag_clock(0, 1);
+    jtag_clock(0, 1);
+    jtag_clock(0, 0);
+    jtag_clock(0, 0);
     for (i = 0; i < D_580BD0; i++) {
         last = i == D_580BD0 - 1;
         if (i >= s && i < s + n) {
@@ -22,8 +24,8 @@ void F_3399C(unsigned int a, unsigned int b, unsigned int c, unsigned int n, uns
                 bit = (a >> (k & 0x1F)) & 1;
         } else
             bit = 1;
-        F_337AC(bit, last);
+        jtag_clock(bit, last);
     }
-    F_337AC(0, 1);
-    F_337AC(0, 1);
+    jtag_clock(0, 1);
+    jtag_clock(0, 1);
 }

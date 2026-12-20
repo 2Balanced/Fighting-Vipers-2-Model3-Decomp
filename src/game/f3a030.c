@@ -1,23 +1,20 @@
 /* FUNC 0x3A030 0x54 */
-typedef struct {
-    char pad[0x2E];
-    unsigned char active;   /* 0x2E */
-    unsigned char flag;     /* 0x2F */
-} Obj;
+#include "window.h"
 
-extern int F_3A14C(void);
-extern Obj *D_79F58[];
+extern int window_get_top(void);
+extern Window *D_79F58[];
 
-void F_3A030(void)
+/* Gives the keys to the uppermost window again, or opens the main menu. */
+void window_take_keys(void)
 {
-    Obj *o;
-    int i = F_3A14C();
+    Window *o;
+    int i = window_get_top();
 
     if (i == -1) {
         o = D_79F58[0];
-        o->flag = 1;
+        o->order = 1;
     } else {
         o = D_79F58[i];
     }
-    o->active = 2;
+    o->state = 2;
 }

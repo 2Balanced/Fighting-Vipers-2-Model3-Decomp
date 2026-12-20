@@ -8,7 +8,9 @@ extern float D_580D58;
 extern int D_581738;
 extern unsigned char D_2797A8;
 
-void F_65D44(void)
+/* The shadows of the walls and corners of the stage HANGAR, as long as these stand, and two pillars
+   behind wall 0 when the camera sees it. */
+void hangar_draw_shadows(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);

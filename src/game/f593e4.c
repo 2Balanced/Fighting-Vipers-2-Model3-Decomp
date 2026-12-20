@@ -1,22 +1,18 @@
 /* FUNC 0x593E4 0xD4 */
 /* DATA 0x2765D4 */
-typedef struct {
-    short type;            /* 0x00: 0-3, 4 ends the list */
-    short index;           /* 0x02 */
-    float body[6];         /* 0x04 */
-} Rec;                     /* 0x1C */
+#include "cloth.h"
 
 extern void mtx_push(void);
 extern void mtx_load(void *);
 extern void mtx_pop(void);
-extern void F_594B8(void *);
-extern void F_59524(void *);
-extern void F_595A8(void *);
-extern void F_59624(void *);
+extern void draw_shape_ball(void *);
+extern void draw_shape_cylinder_x(void *);
+extern void draw_shape_cylinder_y(void *);
+extern void draw_shape_cylinder_z(void *);
 
 /* Debugging: the shapes drawn on the fighter's chest, a ball (kind 0) and cylinders along Z, X and
    Y (1 to 3); kind 4 ends the list. */
-Rec D_2765D4[] = {
+Solid D_2765D4[] = {
     {0, 1, {0, 0, 0, 0, -1.0, 1.0}},
     {0, 1, {0, 0, 0, 0, -1.0, 1.0}},
     {1, 1, {0, 0, 0, 0, -1.0, 1.0}},
@@ -25,19 +21,20 @@ Rec D_2765D4[] = {
     {4},
 };
 
-void F_593E4(char *arg)
+/* Shows the shapes that stand for the body of a fighter. */
+void draw_cloth_shapes(char *arg)
 {
     char *base = arg + 0x6338;
-    Rec *r;
+    Solid *r;
 
     mtx_push();
-    for (r = D_2765D4; r->type != 4; r++) {
-        mtx_load(base + r->index * 0x30);
-        switch (r->type) {
-        case 0: F_594B8(r->body); break;
-        case 1: F_59624(r->body); break;
-        case 2: F_59524(r->body); break;
-        case 3: F_595A8(r->body); break;
+    for (r = D_2765D4; r->kind != 4; r++) {
+        mtx_load(base + r->bone * 0x30);
+        switch (r->kind) {
+        case 0: draw_shape_ball(&r->shape); break;
+        case 1: draw_shape_cylinder_z(&r->shape); break;
+        case 2: draw_shape_cylinder_x(&r->shape); break;
+        case 3: draw_shape_cylinder_y(&r->shape); break;
         }
     }
     mtx_pop();

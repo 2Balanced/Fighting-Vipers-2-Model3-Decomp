@@ -1,5 +1,6 @@
 /* FUNC 0x3AD94 0x64 */
-void F_3AD94(unsigned char *dst, unsigned int n, int flag, unsigned char *src)
+/* Makes the upper or the lower edge of a frame. */
+void window_frame_line(unsigned char *dst, unsigned int n, int flag, unsigned char *src)
 {
     unsigned int i;
     unsigned char a, b;

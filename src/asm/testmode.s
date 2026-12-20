@@ -17,13 +17,13 @@ func    load_texture_set_46
     li      r4, 0
     li      r5, 0
     li      r6, -1
-    bl      F_55A3C
+    bl      texture_load
     return
 
 # The states of the test mode (D_58FD9B). The first switches off the game's tasks and sets up the
-# display. The second is the menu (F_6D604), which names the test to run or leaves the test mode:
-# then the program starts afresh. A test has two states, one that writes its title and one that
-# runs its steps by D_58FDB6; here are those of the CPU's memory, with the steps D_10EE8.
+# display. The second is the menu (draw_test_menu), which names the test to run or leaves the test
+# mode: then the program starts afresh. A test has two states, one that writes its title and one
+# that runs its steps by D_58FDB6; here are those of the CPU's memory, with the steps D_10EE8.
 func    test_mode_states
     obj_off D_75108
     obj_off D_7510C
@@ -45,24 +45,24 @@ func    test_mode_states
     obj_off D_75154
     obj_off D_7515C
     bl      pmg_init
-    bl      F_3D438
+    bl      load_tiles_test_mode
     addb    D_58FD9B, 1
     b       lbl_E6F4
 entry   lbl_EA24                            # test state 1
-    bl      F_6D604
+    bl      draw_test_menu
     cmpwi   r3, 0
     blt     .L_EA3C
     putb    r3, D_58FD9B
     b       lbl_E6F4
 .L_EA3C:
-    bl      F_3B498
+    bl      clear_text_layer
     bl      irq_off
     b       startup
 entry   lbl_EA48                            # test state 2
     addb    D_58FD9B, 1
     li      r3, 0
     putb    r3, D_58FDB6
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_881C2, 20, 5                  # "CPU ROM TEST"
     print   D_881CF, 15, 45                 # "TESTING NOW"
     b       lbl_E6F4
@@ -99,7 +99,7 @@ func    cpu_ram_test_title
     beq     .L_EC10
 .L_EBA0:
     addb    D_58FDB6, 1
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_881F9, 20, 5                  # "CPU RAM TEST"
     print   D_88206, 15, 45                 # "TESTING NOW"
 .L_EC10:
@@ -135,7 +135,7 @@ func    test_mode_video_states
     addb    D_58FD9B, 1
     li      r3, 0
     putb    r3, D_58FDB6
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_8822C, 20, 5                  # "VIDEO ROM TEST"
     print   D_8823B, 15, 45                 # "TESTING NOW"
     b       lbl_E6F4
@@ -172,19 +172,19 @@ func    video_ram_test_title
     beq     .L_EE94
 .L_EE24:
     addb    D_58FDB6, 1
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_88265, 20, 5                  # "VIDEO RAM TEST"
     print   D_88274, 15, 45                 # "TESTING NOW"
 .L_EE94:
     return
 
 # Third step: tests the memories of the graphics board (test_memories), sets up the tile layers
-# again (F_3D5DC, F_3D7FC), writes PRESS TEST BUTTON TO EXIT and goes on.
+# again (tilemap_show_crom_picture, send_layer_2), writes PRESS TEST BUTTON TO EXIT and goes on.
 func    video_ram_test_step
     enter
     bl      test_memories
-    bl      F_3D5DC
-    bl      F_3D7FC
+    bl      tilemap_show_crom_picture
+    bl      send_layer_2
     print   D_88280, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
     addb    D_58FDB6, 1
     return

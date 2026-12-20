@@ -1,11 +1,12 @@
 /* FUNC 0x74778 0x34 */
-extern int F_747AC(int);
-extern int F_74808(int);
-extern int F_74750(int);
+extern int billboard_clear_wins(int);
+extern int billboard_lamp_off(int);
+extern int billboard_write(int);
 
-int F_74778(void)
+/* Clears everything on the billboard. */
+int billboard_reset(void)
 {
-    F_747AC(2);
-    F_74808(2);
-    return F_74750(0x8f);
+    billboard_clear_wins(2);
+    billboard_lamp_off(2);
+    return billboard_write(0x8f);
 }

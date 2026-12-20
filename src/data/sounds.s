@@ -9,7 +9,7 @@
 
     .section .rodata
 
-# Used by sound_test_step, snd_test_select_entry, win_snd_test, F_6C04C.
+# Used by sound_test_step, snd_test_select_entry, win_snd_test, draw_sound_test.
 entry   D_EC020
     .4byte  sd_ALL_SOUND_OFF, sd_BGM_OFF, sd_SE_OFF, sd_PAUSE, sd_BGM_VOLUME
     .4byte  sd_FADE_OUT, sd_DSPCC_DEF, sd_DSPCC_ON, sd_CV_OFF, sd_CV_OFF_2P
@@ -139,7 +139,7 @@ entry   D_EC020
     .4byte  sd_DEL_WIN01_2P, sd_DEL_T_2P, sd_DEL_W00_2P, sd_DEL_W01_2P, sd_DEL_W02_2P
     .4byte  sd_DEL_W03_2P
 
-# Used by snd_test_select_entry, F_6C04C.
+# Used by snd_test_select_entry, draw_sound_test.
 entry   D_EC9FC
     .4byte  D_106018, D_106029, D_106034, D_10603E, D_106047, D_106055
     .4byte  D_106061, D_10606E, D_10607A, D_106084, D_106091, D_10609B
@@ -285,7 +285,7 @@ entry   D_ED460
     .4byte  sd_Down05_16, sd_ChainFall00_16, sd_Khit6_22, sd_Khit6_22, sd_punchD_2_22
     .4byte  sd_punchD_2_22, 0, 0
 
-# Used by win_cv_test, F_41A54, F_426FC.
+# Used by win_cv_test, event_voice, event_voice_if.
 entry   D_ED480
     .4byte  sd_GRA_10, sd_BAH_00, sd_RAX_06, sd_TKO_17, sd_SAN_07
     .4byte  sd_JAN_3, sd_HNY_03, sd_PKY_26, sd_MAH_09, 0
@@ -356,7 +356,7 @@ entry   D_ED480
     .4byte  sd_CHA_01, sd_EMI_0D, 0, 0, sd_DEL_W01
     .4byte  0
 
-# Used by win_cv_test, F_41A54, F_426FC.
+# Used by win_cv_test, event_voice, event_voice_if.
 entry   D_ED9C0
     .4byte  sd_GRA_10, sd_BAH_07, sd_RAX_06, sd_TKO_17, sd_SAN_07
     .4byte  sd_JAN_3, sd_HNY_07, sd_PKY_26, sd_MAH_09, 0
@@ -451,21 +451,21 @@ entry   D_EDFD4
     .4byte  sd_06, sd_07, sd_08, sd_09, sd_10
     .4byte  0
 
-# Used by F_5EDF8.
+# Used by entry_step.
 entry   D_EE000
     .4byte  sd_GRA_W06, sd_BAH_17, sd_RAX_W09, sd_TKO_W00, sd_SAN_00
     .4byte  sd_JAN_7, sd_HNY_00, sd_PKY_26, sd_MAH_13, sd_BM_2
     .4byte  sd_CHA_00, sd_EMI_10, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_HE
     .4byte  sd_submission01_22
 
-# Used by F_5EDF8.
+# Used by entry_step.
 entry   D_EE040
     .4byte  sd_GRA_YEAH00, sd_BAH_W31, sd_RAX_W02, sd_TKO_17, sd_SAN_23
     .4byte  sd_JAN_BA, sd_HNY_L01, sd_PKY_5, sd_MAH_19, sd_BM_2
     .4byte  sd_CHA_04, sd_EMI_1A, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_HE
     .4byte  sd_submission01_22
 
-# Used by F_5EDF8.
+# Used by entry_step.
 entry   D_EE080
     .4byte  sd_GRA_W06, sd_BAH_07, sd_RAX_W09, sd_TKO_17, sd_SAN_00
     .4byte  sd_JAN_7, sd_HNY_L01, sd_PKY_26, sd_MAH_13, sd_BM_2

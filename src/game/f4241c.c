@@ -1,24 +1,18 @@
 /* FUNC 0x4241C 0x34 */
-typedef struct {
-    char pad0[0x70];
-    unsigned int f70;       /* 0x70 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-typedef struct {
-    char pad0[3];
-    unsigned char on;       /* 0x03 */
-} Cmd;
-
-void F_4241C(void *a, void *b, Cmd **c)
+/* Event 41: whether the fighter can jump off the wall. */
+void event_wall_jump(void *a, void *b, Event **c)
 {
-    Cmd *p = *c;
+    Event *p = *c;
 
-    if (p->on == 1)
-        g->f70 |= 0x10;
+    if (p->n == 1)
+        g->mot_kind2 |= 0x10;
     else
-        g->f70 &= ~0x10;
+        g->mot_kind2 &= ~0x10;
     p++;                    /* not *c = p + 1: that adds into r0 */
     *c = p;
 }

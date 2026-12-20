@@ -2,7 +2,8 @@
 extern int D_30A00C[];
 extern unsigned int D_580C88;
 
-void F_32E30(int *src, unsigned int n)
+/* Notes the table of the levels of detail (D_30A00C). */
+void database_read_lods(int *src, unsigned int n)
 {
     unsigned int i;
 

@@ -1,15 +1,18 @@
 /* FUNC 0x46A2C 0x34 */
+#include "player.h"
+
 extern void mtx_push(void);
-extern void F_46A60(void *);
+extern void player_test_walls(Player *);
 extern void mtx_pop(void);
 
-register void *g14 asm("r14");
-register void *g15 asm("r15");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-void F_46A2C(void)
+/* Tests both fighters against the walls in a replay, without what touching a wall does. */
+void coli_walls_replay(void)
 {
     mtx_push();
-    F_46A60(g14);
-    F_46A60(g15);
+    player_test_walls(g);
+    player_test_walls(g2);
     mtx_pop();
 }

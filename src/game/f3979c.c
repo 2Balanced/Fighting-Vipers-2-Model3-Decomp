@@ -1,35 +1,30 @@
 /* FUNC 0x3979C 0xD4 */
-typedef struct {
-    char pad0[8];
-    void (*fn)();              /* 0x8 */
-    char pad1[0x22];
-    unsigned char b2E;         /* 0x2E */
-    unsigned char b2F;         /* 0x2F */
-} Obj;
+#include "window.h"
 
-extern int F_3A0AC(void);
-extern int F_3A14C(void);
-extern Obj *D_79F58[];
+extern int windows_count_open(void);
+extern int window_get_top(void);
+extern Window *D_79F58[];
 
-void F_3979C(int a, int idx)
+/* Opens window idx in front of window a (-1: the uppermost), which gives up the keys. */
+void window_open(int a, int idx)
 {
-    Obj *p, *q;
+    Window *p, *q;
 
-    if (F_3A0AC() == 0) {
+    if (windows_count_open() == 0) {
         p = D_79F58[idx];
-        p->b2E = 2;
-        p->b2F = 1;
+        p->state = 2;
+        p->order = 1;
     } else {
         if (a == -1)
-            a = F_3A14C();
+            a = window_get_top();
         p = D_79F58[idx];
         q = D_79F58[a];
-        if (p->b2E != 0)
-            q->b2F = p->b2F;
-        q->b2E = 1;
-        p->b2E = 2;
-        p->b2F = F_3A0AC();
+        if (p->state != 0)
+            q->order = p->order;
+        q->state = 1;
+        p->state = 2;
+        p->order = windows_count_open();
     }
-    if (p->fn)
-        p->fn(p);
+    if (p->opened)
+        p->opened(p);
 }

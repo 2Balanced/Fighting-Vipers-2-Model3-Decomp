@@ -1,37 +1,22 @@
 /* FUNC 0x486FC 0x64 */
-typedef struct {
-    char pad[0x3A];
-    unsigned short g;            /* 0x3A */
-} Sub;
+#include "moves.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x48];
-    unsigned char a;             /* 0x48 */
-    char pad1[0x4C - 0x49];
-    unsigned char b;             /* 0x4C */
-    char pad2[0x6C - 0x4D];
-    int c;                       /* 0x6C */
-    int d;                       /* 0x70 */
-    char pad3[0x8C - 0x74];
-    Sub *e;                      /* 0x8C */
-    char pad4[0x603A - 0x90];
-    short f;                     /* 0x603A */
-} G;
+register Player *g asm("r14");
+extern void start_action_with_move(unsigned short);
 
-register G *g asm("r14");
-extern void F_48678(unsigned short);
-
-void F_486FC(void)
+/* Start of action 17 (HIKU), a step back: not again within 30 frames. */
+void start_step_back(void)
 {
     unsigned short v;
 
-    if (g->c < 0 && (g->d & 0x2000))
+    if (g->mot_kind < 0 && (g->mot_kind2 & 0x2000))
         return;
-    if (g->a == g->b)
+    if (g->command.b[0] == g->action.b[0])
         return;
-    if (g->f != 0)
+    if (g->step_back_wait != 0)
         return;
-    v = g->e->g;
-    g->f = 0x1e;
-    F_48678(v);
+    v = g->moves->walk_step_b;
+    g->step_back_wait = 0x1e;
+    start_action_with_move(v);
 }

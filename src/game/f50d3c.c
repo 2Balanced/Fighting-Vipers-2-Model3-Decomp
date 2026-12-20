@@ -1,7 +1,8 @@
 /* FUNC 0x50D3C 0x20 */
-extern void F_505B8(void);
+extern void mot_test_open(void);
 
-void F_50D3C(void)
+/* Closes the window MOT_TEST: everything back to the start. */
+void mot_test_close(void)
 {
-    F_505B8();
+    mot_test_open();
 }

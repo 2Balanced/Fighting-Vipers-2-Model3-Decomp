@@ -1,22 +1,28 @@
 /* FUNC 0x341EC 0x6FC */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern unsigned char D_580C18;
 extern int D_580BD0, D_580BEC, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, D_580C54;
 extern int D_580C08[], D_580C6C[], D_580BF8[], D_580C00[], D_580C5C[], D_580C1C[], D_580BC8[], D_580BF0[], D_580C64[], D_580BBC[], D_580C2C[], D_580BDC[], D_580BD4[], D_580C3C[], D_580C10[], D_580C24[], D_580BE4[];
 extern unsigned int D_300288[], D_300000[];
-extern int F_337AC();
-extern void F_337F8();
+extern int jtag_clock();
+extern void jtag_shift_data();
 
-void F_341EC(void)
+/* Reads the chips' identification to tell boards with one and with two processors apart, and notes
+   each chip's place in the chain. */
+void jtag_find_chips(void)
 {
     unsigned int buf[10];
     unsigned int i;
 
     for (i = 1; i <= 6; i++)
-        F_337AC(0, 1);
-    F_337AC(0, 0);
-    F_337F8(buf, D_300288, D_300000, 0xC4, 0, 3);
+        jtag_clock(0, 1);
+    jtag_clock(0, 0);
+    jtag_shift_data(buf, D_300288, D_300000, 0xC4, 0, 3);
     if (((buf[3] >> 1) & 0xFFFFFFF) == 0x16C4057) {
         D_580C18 = 1;
         D_580BD0 = 0x2E;
@@ -63,9 +69,9 @@ void F_341EC(void)
         D_580BE4[0] = 0;
     } else {
         for (i = 1; i <= 6; i++)
-            F_337AC(0, 1);
-        F_337AC(0, 0);
-        F_337F8(buf, D_300288, D_300000, 0x128, 0, 3);
+            jtag_clock(0, 1);
+        jtag_clock(0, 0);
+        jtag_shift_data(buf, D_300288, D_300000, 0x128, 0, 3);
         if ((((buf[7] << 27) | (buf[6] >> 5)) & 0xFFFFFFF) == 0x16C4057) {
             D_580C18 = 2;
             D_580BD0 = 0x4D;
@@ -156,6 +162,6 @@ void F_341EC(void)
         }
     }
     for (i = 1; i <= 6; i++)
-        F_337AC(0, 1);
-    F_337AC(0, 0);
+        jtag_clock(0, 1);
+    jtag_clock(0, 0);
 }

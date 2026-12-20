@@ -1,6 +1,6 @@
 /* FUNC 0x5655C 0x250 */
 /* The decoder of Okumura's LZSS.C, made to stop after a time slice and go on
-   in the next call; F_56798 after it sets the output address. */
+   in the next call; lzss_set_output after it sets the output address. */
 extern int D_2750BC, D_2750C0, D_2750C4;
 extern unsigned char D_33E504[];
 extern unsigned char *D_580D18, *D_580D1C, *D_580D3C, D_3C2D84[];
@@ -11,7 +11,8 @@ extern int frame_time_us(void);
 
 #define GETC(c) { c = *src++; if (--n == 0) break; }
 
-void F_5655C(unsigned char *src, int n, unsigned char *dst)
+/* Unpacks LZSS data. It stops when the frame is over and goes on in the next call. */
+void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
 {
     unsigned int i, flags;
     int r;
@@ -73,7 +74,8 @@ void F_5655C(unsigned char *src, int n, unsigned char *dst)
     D_2750BC = 0;
 }
 
-void F_56798(void)
+/* Sets another place for what lzss_unpack writes. Nothing calls it. */
+void lzss_set_output(void)
 {
     D_580D3C = D_3C2D84;
 }

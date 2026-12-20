@@ -1,54 +1,58 @@
 /* FUNC 0x50868 0xC0 */
 /* DATA 0x274A78 */
+#include "player.h"
+#include "skeleton.h"
+
 typedef struct {
-    void (*a)(void);               /* 0x0 */
-    void (*b)(void);               /* 0x4 */
-} Entry;                           /* 0x8 */
+    void (*p1)(void);                   /* 0x0 */
+    void (*p2)(void);                   /* 0x4 */
+} Roles;                                /* 0x8 */
 
-register int *cur asm("r12");
-register int *base1 asm("r14");
-register int *base2 asm("r15");
+register Player *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-extern int *D_7511C, *D_75120;
+extern Player *D_7511C, *D_75120;
 extern int D_274A14;
-extern char D_3179EC[], D_3179F8[];
-extern void F_50928(char *, char *, void (*)(void));
+extern MotionTest D_3179EC, D_3179F8;
+extern void mot_test_step_player(MotionTest *, MotionTest *, void (*)(void));
 
-extern void F_50684();
-extern void F_506BC();
-extern void F_506F4();
-extern void F_5072C();
-extern void F_50760();
-extern void F_50798();
+extern void mot_test_place_0();
+extern void mot_test_place_1();
+extern void mot_test_face_0();
+extern void mot_test_face_1();
+extern void mot_test_behind_0();
+extern void mot_test_behind_1();
 
 /* What the two players do, by D_274A14: a routine for each. */
-Entry D_274A78[] = {
-    {F_50684, F_506BC},
-    {F_506F4, F_5072C},
-    {F_50760, F_50798},
+Roles D_274A78[] = {
+    {mot_test_place_0, mot_test_place_1},
+    {mot_test_face_0, mot_test_face_1},
+    {mot_test_behind_0, mot_test_behind_1},
 };
 
-void F_50868(void)
+/* One frame of the window MOT_TEST. */
+void mot_test_step(void)
 {
     int idx;
     void (*val0)(void), (*val1)(void);
 
     cur = D_7511C;
-    base1 = D_7511C;
-    base2 = D_75120;
+    g = D_7511C;
+    g2 = D_75120;
 
     idx = D_274A14;
-    val0 = D_274A78[idx].a;
-    val1 = D_274A78[idx].b;
+    val0 = D_274A78[idx].p1;
+    val1 = D_274A78[idx].p2;
 
-    F_50928(D_3179EC, D_3179F8, val0);
+    mot_test_step_player(&D_3179EC, &D_3179F8, val0);
 
     cur = D_75120;
-    base1 = D_75120;
-    base2 = D_7511C;
+    g = D_75120;
+    g2 = D_7511C;
 
-    F_50928(D_3179F8, D_3179EC, val1);
+    mot_test_step_player(&D_3179F8, &D_3179EC, val1);
 
-    base1 = D_7511C;
-    base2 = D_75120;
+    g = D_7511C;
+    g2 = D_75120;
 }

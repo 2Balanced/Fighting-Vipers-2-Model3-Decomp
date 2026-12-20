@@ -1,21 +1,18 @@
 /* FUNC 0x4889C 0x48 */
-typedef struct {
-    char pad[0x6C];
-    int f6C;      /* 0x6C */
-    int f70;      /* 0x70 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-extern void F_4865C(void);
+extern void start_action(void);
 
-void F_4889C(void)
+/* Start of actions 8, 9, 48 and 49: guarding, also while walking. */
+void start_guard(void)
 {
-    int a = g->f70;
-    int b = g->f6C;
+    int a = g->mot_kind2;
+    int b = g->mot_kind;
 
     if (!(a & 0x10000) || (b & 0x20000000)) {
         if (b >= 0 && !(a & 0x2000))
-            F_4865C();
+            start_action();
     }
 }

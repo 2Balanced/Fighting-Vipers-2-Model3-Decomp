@@ -1,7 +1,8 @@
 /* FUNC 0x3C90C 0x184 */
 extern void load_tileset_at(int, int);
 
-void F_3C90C(void)
+/* Loads the tile sets of the choice of a fighter, tiles and colours. Nothing calls it. */
+void load_tiles_select(void)
 {
     load_tileset_at(0x21, 0x1);
     load_tileset_at(0x23, 0x2);

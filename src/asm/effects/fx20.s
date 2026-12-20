@@ -75,7 +75,7 @@ func    fx20_start_dust
     lfs     f2, 0x9C(r14)
     stfs    f1, 4(r29)
     stfs    f2, 0xC(r29)
-    bl      F_44860
+    bl      ground_height
     stfs    f1, 8(r29)
 .L_2B7A8:
     return

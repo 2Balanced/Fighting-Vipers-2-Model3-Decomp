@@ -1,47 +1,34 @@
 /* FUNC 0x63454 0xC8 */
-typedef struct {
-    char pad0[0x4C];
-    unsigned char b4C;       /* 0x4C */
-    char pad1[0x5E - 0x4D];
-    short s5E;               /* 0x5E */
-    char pad2[0x19E0 - 0x60];
-    int w19E0;               /* 0x19E0 */
-    char pad3[0x1A2C - 0x19E4];
-    short s1A2C;             /* 0x1A2C */
-} Global;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x94];
-    signed char b94;         /* 0x94 */
-    char pad1[0xAD - 0x95];
-    unsigned char bAD;       /* 0xAD */
-} Obj;
+register Player *g asm("r14");
+register Player *g2 asm("r15");
+register Cpu *cur asm("r12");
 
-register Global *g asm("r14");
-register Global *g2 asm("r15");
-register Obj *cur asm("r12");
+extern unsigned char cpu_random(void);
+extern int cpu_set_mode(int, int);
 
-extern unsigned char F_6475C(void);
-extern int F_62F50(int, int);
-
-int F_63454(int flags)
+/* Chooses mode 8 (cancel), by chance, when the opponent's attack comes before its own; from level
+   21 on also against a guard shift. */
+int cpu_try_cancel(int flags)
 {
     unsigned char v;
     short v1, v2;
 
-    v = F_6475C();
-    if (v >= cur->bAD)
+    v = cpu_random();
+    if (v >= cur->rate.cancel)
         return flags;
-    if (!(g->w19E0 & 0x800000))
+    if (!(g->motd_kind & 0x800000))
         return flags;
-    if (g2->w19E0 & 0x800000) {
-        v1 = (short)(g->s1A2C - g->s5E);
-        v2 = (short)(g2->s1A2C - g2->s5E);
+    if (g2->motd_kind & 0x800000) {
+        v1 = (short)(g->motd_main - g->mot_coma);
+        v2 = (short)(g2->motd_main - g2->mot_coma);
         if (v1 > 0 && v2 > 0 && v1 > v2)
-            flags = F_62F50(flags, 8);
+            flags = cpu_set_mode(flags, 8);
     } else {
-        if (g2->b4C == 0x2B && cur->b94 > 0x14)
-            flags = F_62F50(flags, 8);
+        if (g2->action.b[0] == 0x2B && cur->cpu_rank > 0x14)
+            flags = cpu_set_mode(flags, 8);
     }
     return flags;
 }

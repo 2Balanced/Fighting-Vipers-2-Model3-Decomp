@@ -1,7 +1,8 @@
 /* FUNC 0x4CD48 0x24 */
-extern int F_4BF94(int);
+extern int act_throw_kind(int);
 
-int F_4CD48(void)
+/* Action 38 (AIRZ_NAGE): throws somebody on the ground out of a jump. */
+int act_airz_throw(void)
 {
-    return F_4BF94(2);
+    return act_throw_kind(2);
 }

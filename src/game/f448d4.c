@@ -1,23 +1,17 @@
 /* FUNC 0x448D4 0x28 */
 /* RODATA 0xA15A4 */
-typedef struct {
-    char pad[0xC0];
-    int c0;                         /* 0xC0 */
-} S75124;
+#include "coli.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xA4];
-    float f_a4;                     /* 0xA4 */
-} G;
+register Player *g asm("r14");
+extern Coli *D_75124;
 
-register G *g asm("r14");
-extern S75124 *D_75124;
-
-float F_448D4(void)
+/* How high the ground is below the fighter, or 0 as long as no wall is broken. Nothing calls it. */
+float broken_wall_height(void)
 {
     float v = 0;
 
-    if (D_75124->c0 != 0)
-        v = g->f_a4;
+    if (D_75124->wall_break != 0)
+        v = g->ground_y;
     return v;
 }

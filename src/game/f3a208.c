@@ -1,29 +1,25 @@
 /* FUNC 0x3A208 0x80 */
 /* DATA 0x274364 */
-typedef struct {
-    char pad[4];
-    int field4;
-    char pad2[0x1E];
-    unsigned short field26;
-} Obj;
+#include "window.h"
 
-extern void F_3AB6C(Obj *, int, void *);
-extern void F_3A288(Obj *, int);
-extern void F_3ADF8(Obj *, int);
-extern Obj *D_79F58[];
+extern void window_draw_frame(Window *, int, void *);
+extern void window_draw(Window *, int);
+extern void window_draw_cursor(Window *, int);
+extern Window *D_79F58[];
 
 int D_274364 = 0xF0F0F0F;
 
-void F_3A208(Obj *o)
+/* Draws the window that has the keys, with its cursor. */
+void window_draw_front(Window *o)
 {
-    Obj *p;
+    Window *p;
 
-    F_3AB6C(o, 0, &D_274364);
-    F_3A288(o, 0);
-    if (o->field4)
-        p = D_79F58[o->field4];
+    window_draw_frame(o, 0, &D_274364);
+    window_draw(o, 0);
+    if (o->lines_of)
+        p = D_79F58[o->lines_of];
     else
         p = o;
-    if (p->field26)
-        F_3ADF8(o, 0);
+    if (p->count)
+        window_draw_cursor(o, 0);
 }

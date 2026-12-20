@@ -1,14 +1,15 @@
 /* FUNC 0x6FEEC 0x3C */
 extern unsigned char D_58145A;
-extern void F_70054(int);
-extern void F_700D0(void);
+extern void player_clear_play_time(int);
+extern void count_game_time(void);
 
-/* Two calls in the source: one call with a computed 0/1 compiles branch-free. */
-void F_6FEEC(void)
+/* Bookkeeping: a game is over. Two calls in the source: one call with a computed 0/1 compiles
+   branch-free. */
+void count_game_over(void)
 {
     if (D_58145A == 1)
-        F_70054(0);
+        player_clear_play_time(0);
     else
-        F_70054(1);
-    F_700D0();
+        player_clear_play_time(1);
+    count_game_time();
 }

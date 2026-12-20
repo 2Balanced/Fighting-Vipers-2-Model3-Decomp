@@ -1,7 +1,8 @@
 /* FUNC 0x3BD08 0xB0 */
 extern unsigned short D_30EDCC[];
 
-void F_3BD08(unsigned short *p, short pal, short x, short y)
+/* Puts a block of tiles on the text layer, without the columns beyond the edges of the screen. */
+void draw_tiles_clipped(unsigned short *p, short pal, short x, short y)
 {
     int w, h, i, j, c, row;
     unsigned int col;

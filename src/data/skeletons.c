@@ -1,20 +1,12 @@
 /* RODATA 0xA2628 */
+#include "skeleton.h"
+
 /* The skeletons of the fighters
 
    One for each set of models, with the names the bones had in the modelling program. A bone has
    its depth in the tree, how its angles are read, its place, angles and scale from the bone
    before it, and the list of the bones that hang on it (bone_children.c). No fighter uses the
    first one, FV2BASE. */
-
-typedef struct {
-    char *name;
-    int level, flag, nC;
-    float x, y, z;
-    float rx, ry, rz;
-    float sx, sy, sz;
-    int count;
-    unsigned char *list;
-} Joint;
 
 extern unsigned char D_275008[];
 extern unsigned char D_27500C[];

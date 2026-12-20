@@ -1,21 +1,25 @@
 /* FUNC 0x62390 0x74 */
-extern int *D_75108;
-extern void *D_7511C, *D_75120;
-register void *g14 asm("r14");
-register void *g15 asm("r15");
-extern void F_62478(void);
+#include "player.h"
+#include "task.h"
 
-void F_62390(void)
+extern Entry *D_75108;
+extern Player *D_7511C, *D_75120;
+register Player *g asm("r14");
+register Player *g2 asm("r15");
+extern void cpu_step(void);
+
+/* One frame of the task "cpu0". */
+void cpu0_step(void)
 {
-    void *save14, *save15;
+    Player *save14, *save15;
 
-    if ((*D_75108 & 2) == 0) {
-        save14 = g14;
-        save15 = g15;
-        g14 = D_7511C;
-        g15 = D_75120;
-        F_62478();
-        g14 = save14;
-        g15 = save15;
+    if ((D_75108->flag & 2) == 0) {
+        save14 = g;
+        save15 = g2;
+        g = D_7511C;
+        g2 = D_75120;
+        cpu_step();
+        g = save14;
+        g2 = save15;
     }
 }

@@ -1,26 +1,19 @@
 /* FUNC 0x426C8 0x34 */
-typedef struct {
-    char pad0[0x66];
-    short f66;              /* 0x66 */
-    short f68;              /* 0x68: limit for f66 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-typedef struct {
-    char pad0[3];
-    unsigned char add;      /* 0x03 */
-} Cmd;
-
-void F_426C8(void *a, void *b, Cmd **c)
+/* Event 52: gives energy back. */
+void event_recover(void *a, void *b, Event **c)
 {
-    Cmd *p = *c;
-    short v = g->f66;
+    Event *p = *c;
+    short v = g->energy;
 
-    v += p->add;
-    if (v > g->f68)
-        v = g->f68;
-    g->f66 = v;
+    v += p->n;
+    if (v > g->energy_max)
+        v = g->energy_max;
+    g->energy = v;
     p++;
     *c = p;
 }

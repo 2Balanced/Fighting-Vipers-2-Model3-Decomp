@@ -1,21 +1,16 @@
 /* FUNC 0x58C3C 0x1D8 */
-typedef struct {
-    char pad0[0xC];
-    float fC, f10, f14;            /* 0xC */
-} Cyl;
-
-typedef struct {
-    float x, y, z;
-} Vec;
+#include "cloth.h"
+#include "vec.h"
 
 extern float rsqrt_fast(float);
 
-int F_58C3C(Cyl *p, Vec *out, float x, float y, float z, float a, float b)
+/* Moves a point out of a cylinder with round ends. */
+int push_out_of_capsule(Shape *p, Vec3 *out, float x, float y, float z, float a, float b)
 {
     float dx, dy, dz;
-    float r = p->fC;
-    float hi = p->f14;
-    float lo = p->f10;
+    float r = p->r;
+    float hi = p->to;
+    float lo = p->from;
     float d, k;
     int hit = 0;
 

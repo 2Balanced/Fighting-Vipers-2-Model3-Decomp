@@ -2,7 +2,8 @@
 extern unsigned char D_581896[];
 extern unsigned char D_279640;
 
-void F_5CFDC(void)
+/* Forgets who won the rounds. */
+void clear_round_results(void)
 {
     unsigned char i;
 

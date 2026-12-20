@@ -1,9 +1,10 @@
 /* FUNC 0x3B59C 0x24 */
-extern void F_3B498(void);
-extern void F_3B4CC(void);
+extern void clear_text_layer(void);
+extern void clear_layer_1(void);
 
-void F_3B59C(void)
+/* Clears the text layer and layer 1. */
+void clear_layers_0_1(void)
 {
-    F_3B498();
-    F_3B4CC();
+    clear_text_layer();
+    clear_layer_1();
 }

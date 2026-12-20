@@ -1,36 +1,30 @@
 /* FUNC 0x6A26C 0xB0 */
-typedef struct {
-    unsigned char c[8];
-} Name;
+#include "book.h"
 
-typedef struct {
-    unsigned int score;            /* 0x0 */
-    Name name;                     /* 0x4 */
-} Entry;
-
-extern Entry D_11F668[];
+extern Rank D_11F668[];
 extern unsigned int D_580B68;
 extern unsigned char D_580B40;
 
-void F_6A26C(void)
+/* Moves the worse times of the ranking down and notes the free place. */
+void ranking_make_place(void)
 {
     signed char i;
 
     i = 8;
     while (i >= 0) {
-        if (D_11F668[i].score < D_580B68) {
+        if (D_11F668[i].time < D_580B68) {
             D_580B40 = i + 1;
             i = -1;
         } else {
-            D_11F668[i + 1].score = D_11F668[i].score;
-            D_11F668[i + 1].name.c[0] = D_11F668[i].name.c[0];
-            D_11F668[i + 1].name.c[1] = D_11F668[i].name.c[1];
-            D_11F668[i + 1].name.c[2] = D_11F668[i].name.c[2];
-            D_11F668[i + 1].name.c[3] = D_11F668[i].name.c[3];
-            D_11F668[i + 1].name.c[4] = D_11F668[i].name.c[4];
-            D_11F668[i + 1].name.c[5] = D_11F668[i].name.c[5];
-            D_11F668[i + 1].name.c[6] = D_11F668[i].name.c[6];
-            D_11F668[i + 1].name.c[7] = D_11F668[i].name.c[7];
+            D_11F668[i + 1].time = D_11F668[i].time;
+            D_11F668[i + 1].b4 = D_11F668[i].b4;
+            D_11F668[i + 1].chara = D_11F668[i].chara;
+            D_11F668[i + 1].b6[0] = D_11F668[i].b6[0];
+            D_11F668[i + 1].b6[1] = D_11F668[i].b6[1];
+            D_11F668[i + 1].name[0] = D_11F668[i].name[0];
+            D_11F668[i + 1].name[1] = D_11F668[i].name[1];
+            D_11F668[i + 1].name[2] = D_11F668[i].name[2];
+            D_11F668[i + 1].name[3] = D_11F668[i].name[3];
             i--;
             if (i < 0)
                 D_580B40 = 0;

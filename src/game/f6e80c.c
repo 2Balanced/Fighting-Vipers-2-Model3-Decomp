@@ -1,7 +1,8 @@
 /* FUNC 0x6E80C 0x20 */
-extern void F_6DE28(void);
+extern void coin_settings_save(void);
 
-void F_6E80C(void)
+/* EXIT: leaves the page COIN ASSIGNMENTS. */
+void close_coin_settings(void)
 {
-    F_6DE28();
+    coin_settings_save();
 }

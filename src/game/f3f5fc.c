@@ -1,39 +1,28 @@
 /* FUNC 0x3F5FC 0x90 */
-typedef struct {
-    unsigned char a;      /* 0x0 */
-    unsigned char b;      /* 0x1 */
-    unsigned char c[10];  /* 0x2 */
-    unsigned char d[10];  /* 0xC */
-} Rec;
+#include "pad.h"
 
-typedef struct {
-    char pad0[4];
-    int a;                /* 0x4 */
-    char pad1[0xC];
-    int b;                /* 0x14 */
-} Rec2;
+extern PadRepeat D_5809EC, D_580A02;
+extern Pad D_3179CC;
 
-extern Rec D_5809EC, D_580A02;
-extern Rec2 D_3179CC;
-
-void F_3F5FC(void)
+/* Sets up the buttons that repeat while they are held: the first time after 24 frames, then every 8. */
+void pads_init(void)
 {
-    Rec2 *p;
+    Pad *p;
     int i;
 
     for (i = 0; i < 10; i++) {
-        D_5809EC.c[i] = 0;
-        D_5809EC.d[i] = 0;
+        D_5809EC.wait[i] = 0;
+        D_5809EC.count[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        D_580A02.c[i] = 0;
-        D_580A02.d[i] = 0;
+        D_580A02.wait[i] = 0;
+        D_580A02.count[i] = 0;
     }
-    D_5809EC.a = 0x18;
-    D_580A02.a = 0x18;
-    D_5809EC.b = 8;
-    D_580A02.b = 8;
+    D_5809EC.delay = 0x18;
+    D_580A02.delay = 0x18;
+    D_5809EC.rate = 8;
+    D_580A02.rate = 8;
     p = &D_3179CC;
-    p->a = 0;
-    p->b = 0;
+    p->repeated = 0;
+    p[1].repeated = 0;
 }

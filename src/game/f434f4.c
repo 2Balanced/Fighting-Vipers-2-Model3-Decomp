@@ -1,15 +1,12 @@
 /* FUNC 0x434F4 0x14 */
-typedef struct {
-    char pad[0x128];
-    int a;    /* 0x128 */
-    int b;    /* 0x12C */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-int F_434F4(void)
+/* Command 0: the end, without events. */
+int move_stop(void)
 {
-    g->a = 0;
-    g->b = 0;
+    g->next_event = 0;
+    g->events = 0;
     return 0;
 }

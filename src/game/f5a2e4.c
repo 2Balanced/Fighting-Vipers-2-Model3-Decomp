@@ -1,22 +1,19 @@
 /* FUNC 0x5A2E4 0xB0 */
 /* RODATA 0xB0F98 */
-extern void F_3BA30(int, int, int, int);
+#include "player.h"
 
-typedef struct {
-    char pad[0xB8];
-    unsigned char col;      /* 0xB8 */
-    unsigned char row;      /* 0xB9 */
-} Obj;
+extern void draw_picture(int, int, int, int);
 
-extern Obj *D_7511C, *D_75120;
+extern Player *D_7511C, *D_75120;
 
-void F_5A2E4(void)
+/* Puts the small names of both fighters under the energy bars. */
+void draw_fighter_names(void)
 {
     unsigned short tbl[2][16] = {
         {0xDC, 0xD8, 0xEE, 0xE3, 0xE2, 0xDE, 0xDD, 0xE0, 0xDF, 0xD9, 0xDA, 0xDB, 0xE5, 0xE5, 0xE4, 0xD9},
         {0xE9, 0xE6, 0xE1, 0xF0, 0xEF, 0xEB, 0xEA, 0xED, 0xEC, 0xF1, 0xE7, 0xE8, 0xF3, 0xF3, 0xF2, 0xD9},
     };
 
-    F_3BA30(tbl[D_7511C->row][D_7511C->col], 5, 7, 0);
-    F_3BA30(tbl[D_75120->row][D_75120->col], 0x2f, 7, 0);
+    draw_picture(tbl[D_7511C->color][D_7511C->chara], 5, 7, 0);
+    draw_picture(tbl[D_75120->color][D_75120->chara], 0x2f, 7, 0);
 }

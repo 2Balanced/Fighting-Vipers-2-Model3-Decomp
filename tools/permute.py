@@ -1840,7 +1840,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--wave", type=int, help="work on the misses of this wave")
-    ap.add_argument("--only", help="with --wave: these functions (F_1234,F_5678), also if tried before")
+    ap.add_argument("--only", help="with --wave: these functions (names as in symbols.txt, with commas), also if tried before")
     ap.add_argument("--seconds", type=float, default=120)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=1)

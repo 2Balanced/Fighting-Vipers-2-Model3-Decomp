@@ -1,4 +1,5 @@
 /* FUNC 0x38930 0x4 */
-void F_38930(void)
+/* Main mode TEST_DSP: nothing. */
+void game_disp_test(void)
 {
 }

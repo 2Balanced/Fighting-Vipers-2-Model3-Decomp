@@ -4,7 +4,8 @@ extern void load_tile_colors(char *, int);
 extern unsigned char D_120557;
 extern char D_274414[];
 
-void F_3CFC0(void)
+/* Loads the colours of the attract mode. */
+void load_adv_colors(void)
 {
     int v;
 

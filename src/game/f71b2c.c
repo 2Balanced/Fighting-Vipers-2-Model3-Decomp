@@ -7,10 +7,11 @@ extern float D_580B8C, D_580B90, D_580B94;
 extern float D_580B98, D_580B9C, D_580BA0;
 extern float D_580BA4, D_580BA8, D_580BAC;
 extern float D_580BB0, D_580BB4, D_580BB8;
-extern void F_679C0(float x);
-extern void F_67A08(float a, float b);
+extern void light_set_direct(float x);
+extern void light_set_ambient(float a, float b);
 
-void F_71B2C(void)
+/* The light goes out and comes back within eleven frames. */
+void light_flash_step(void)
 {
     if (D_5818A2 != 0) {
         D_580B88 = 11;
@@ -40,7 +41,7 @@ void F_71B2C(void)
             D_580B90 = D_580BA8;
             D_580B94 = D_580BAC;
         }
-        F_679C0(D_580B8C);
-        F_67A08(D_580B90, D_580B94);
+        light_set_direct(D_580B8C);
+        light_set_ambient(D_580B90, D_580B94);
     }
 }

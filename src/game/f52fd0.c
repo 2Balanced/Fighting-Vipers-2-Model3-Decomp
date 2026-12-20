@@ -3,7 +3,8 @@
 extern short asin_angle(float);
 extern short atan2_angle(float, float);
 
-void F_52FD0(short *out)
+/* Works out the three angles of the matrix in use. */
+void mtx_get_angles(short *out)
 {
     register float f20 asm("fr20");
     register float f21 asm("fr21");

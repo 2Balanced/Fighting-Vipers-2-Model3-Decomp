@@ -2,7 +2,8 @@
 extern char D_F10F7000[];
 extern void fill_word_block_bswap(char *, int, int);
 
-void F_3B6B4(void)
+/* Fills the table at 0xF10F7000 with ones. */
+void tilemap_fill_masks(void)
 {
     fill_word_block_bswap(D_F10F7000, 0x400, -1);
 }

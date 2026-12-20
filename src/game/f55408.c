@@ -1,25 +1,17 @@
 /* FUNC 0x55408 0x80 */
-typedef struct {
-    char pad0[0x1D44];
-    short a;                                   /* 0x1D44 */
-    char pad1[0x1E8C - 0x1D46];
-    short b;                                   /* 0x1E8C */
-    char pad2[0x2308 - 0x1E8E];
-    short c;                                   /* 0x2308 */
-    char pad3[0x2450 - 0x230A];
-    short d;                                   /* 0x2450 */
-} Obj;
+#include "skeleton.h"
 
-extern short F_55488(short);
+extern short half_angle(short);
 
-void F_55408(Obj *o)
+/* Moves half of the turn of each thigh about z to the hip above it (k_hip and momo in D_274AD0). */
+void skeleton_split_hips(Node *n)
 {
     short t;
 
-    t = F_55488(o->d);
-    o->d -= t;
-    o->c += t;
-    t = F_55488(o->b);
-    o->b -= t;
-    o->a += t;
+    t = half_angle(n[56].zang);
+    n[56].zang -= t;
+    n[54].zang += t;
+    t = half_angle(n[47].zang);
+    n[47].zang -= t;
+    n[45].zang += t;
 }

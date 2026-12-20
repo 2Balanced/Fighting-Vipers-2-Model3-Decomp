@@ -1,15 +1,12 @@
 /* FUNC 0x3C200 0xC4 */
-typedef struct {
-    char pad[0x508];
-    short *font;        /* 0x508: font sheet, 4-byte header */
-    int pal;            /* 0x50C: palette index */
-} TextCtl;
+#include "picture.h"
 
-extern TextCtl D_FFDE0004;
+extern Picture D_FFDE0004[];
 extern short D_30EDCC[];        /* text map, 64 cells per row */
 extern short D_3131CC[];        /* palette table */
 
-void F_3C200(short c, short x, short y)
+/* Puts letter c of picture 161, two tiles wide and three high. */
+void draw_letter_2x3(short c, short x, short y)
 {
     short *dst, *src, *d, *s;
     int pal;
@@ -17,10 +14,10 @@ void F_3C200(short c, short x, short y)
     int i, j;
 
     row = c / 16;
-    src = D_FFDE0004.font;
+    src = (short *)D_FFDE0004[161].map;
     src += 2;
     dst = &D_30EDCC[y * 64 + x];
-    pal = D_3131CC[D_FFDE0004.pal] * 16;
+    pal = D_3131CC[D_FFDE0004[161].set] * 16;
     if (row != 0)
         src += row * 96;
     col = c - row * 16;

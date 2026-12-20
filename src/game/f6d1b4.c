@@ -1,10 +1,9 @@
 /* FUNC 0x6D1B4 0x70 */
 extern signed char D_120555;
 
-/* Steps D_120555 by 5 up (c set) or down, wrapping within 20..60, like
-   F_6D364. The wraps compile to masks on the compare's LT bit (v < 61 keeps
-   v) and GT bit (v > 19 keeps v). */
-void F_6D1B4(signed char c)
+/* ROUND TIME(1P): 20 to 60 seconds in steps of five, up if c is set. The wraps compile to masks on
+   the compare's LT bit (v < 61 keeps v) and GT bit (v > 19 keeps v). */
+void change_round_time_1p(signed char c)
 {
     signed char v = D_120555;
 

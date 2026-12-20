@@ -1801,7 +1801,7 @@ entry   lbl_16C00
     beq     .L_17AF4
     lwz     r3, 4(r20)
     li      r4, 3
-    bl      F_411CC
+    bl      find_move_command
     lhz     r5, 8(r3)
     lhz     r3, 0xAC(r14)
     cmpw    r5, r3
@@ -2069,7 +2069,7 @@ entry   lbl_16C00
     beq     .L_17AF4
     lwz     r3, 4(r20)
     li      r4, 3
-    bl      F_411CC
+    bl      find_move_command
     lhz     r5, 8(r3)
     lhz     r3, 0xAC(r14)
     cmpw    r5, r3
@@ -2182,7 +2182,7 @@ entry   lbl_16C00
     beq     .L_17AF4
     lwz     r3, 4(r20)
     li      r4, 2
-    bl      F_411CC
+    bl      find_move_command
     lhz     r5, 4(r3)
     lhz     r3, 0xAC(r14)
     cmpw    r5, r3

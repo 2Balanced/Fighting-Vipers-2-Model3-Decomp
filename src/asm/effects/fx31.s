@@ -1,10 +1,10 @@
 /* FUNC 0x2E464 0x3B4 */
 /* DATA 0x128648 */
-# Effect 31, KUMA's laser, in every arena
+# Effect 31, the laser of EMI's bear, in every arena
 #
-# In the list of effects of all twelve arenas. The beam of KUMA's laser (moves KUMA_LASER and
-# KUMA_LASER_EP; at_effect with bit 8): one film for the flash where it leaves the armour and one
-# for the beam.
+# In the list of effects of all twelve arenas. The beam of the laser in EMI's moves KUMA_LASER and
+# KUMA_LASER_EP (kuma is a bear; at_effect with bit 8): one film for the flash where it starts and
+# one for the beam.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -15,7 +15,7 @@
 func    fx31_setup
     blr
 
-# Clears the effect's state and sets where the beam leaves the armour: D_5819EC to D_5819F4, from
+# Clears the effect's state and sets where the beam starts: D_5819EC to D_5819F4, from
 # part 1 of the body.
 func    fx31_init
     enter
@@ -61,8 +61,8 @@ func    fx31_move
     bl      restore_regs
     return
 
-# Starts both films when KUMA's move asks for it (bit 8 of 0x5E3C) and clears the bit. D_5818F3
-# says that a laser is fired; effect 1 draws its flash larger meanwhile.
+# Starts both films when the fighter's move asks for it (bit 8 of 0x5E3C) and clears the bit.
+# D_5818F3 says that a laser is fired; effect 1 draws its flash larger meanwhile.
 func    fx31_start
     enter
     lwz     r3, 0x5E3C(r14)

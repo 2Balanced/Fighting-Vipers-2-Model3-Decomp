@@ -2,7 +2,8 @@
 extern short D_30EDCC[], D_3111CC[], D_3139CC[], D_3159CC[];
 extern int D_274640;
 
-void F_3BC18(unsigned short *s, short color, short x, short y, short mode)
+/* Puts a block of tiles (width, height, tiles) at (x, y) of a layer. */
+void draw_tiles(unsigned short *s, short color, short x, short y, short mode)
 {
     short *p;
     int i, j, w, h, c;

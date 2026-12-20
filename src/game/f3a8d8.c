@@ -1,5 +1,6 @@
 /* FUNC 0x3A8D8 0x2C */
-void F_3A8D8(char *p, unsigned int n)
+/* Makes p a text of n spaces. */
+void str_fill_spaces(char *p, unsigned int n)
 {
     unsigned int i;
 

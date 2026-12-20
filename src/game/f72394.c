@@ -5,7 +5,8 @@ extern unsigned char D_580D7C;
 extern unsigned char D_580F08, D_580F09;
 extern unsigned int D_5813F0;
 
-void F_72394(unsigned char a)
+/* Takes a credit for joining. */
+void credit_join(unsigned char a)
 {
     if (credit_take(a, 0, 0)) {
         sound_queue(0xA02E24);

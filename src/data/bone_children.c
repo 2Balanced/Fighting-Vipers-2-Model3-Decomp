@@ -3,7 +3,8 @@
 
    skeletons.c points here; each list ends where the bone's count says. Before the lists how
    fast and how far the head, the chest, hands and feet give way when something touches them
-   (F_554C8); behind them numbers of the loader of textures, which the debug window TEX shows. */
+   (foot_give_way); behind them numbers of the loader of textures, which the debug window TEX
+   shows. */
 
 float D_274FF0 = 0.9;
 

@@ -5,9 +5,10 @@ extern int D_580EA4;
 extern void (*D_292570[])(int, int);
 extern void (*D_292598[])(int, int);
 extern int D_292584[], D_2925AC[];
-extern void F_6E0E8(void);
+extern void draw_coin_settings(void);
 
-void F_6DF30(void)
+/* The page COIN ASSIGNMENTS: the cursor, and what the buttons change. */
+void coin_settings_input(void)
 {
     int r = 0;
     int n;
@@ -42,5 +43,5 @@ void F_6DF30(void)
         else
             D_292598[D_580D82](r, D_2925AC[D_580D82]);
     }
-    F_6E0E8();
+    draw_coin_settings();
 }

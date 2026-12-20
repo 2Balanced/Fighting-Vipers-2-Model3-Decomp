@@ -1,24 +1,18 @@
 /* FUNC 0x63F58 0xEC */
-typedef struct {
-    char pad0[0x72];
-    short h72;                     /* 0x72 */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad0[0x1A75];
-    unsigned char b1A75;           /* 0x1A75 */
-} Globals2;
+register Cpu *cur asm("r12");
+register Player *g2 asm("r15");
 
-register Obj *cur asm("r12");
-register Globals2 *g2 asm("r15");
+extern unsigned char cpu_random(void);
+extern void cpu_stop_sequence(void);
+extern void cpu_end_mode(void);
+extern void cpu_start_sequence(int, int);
+extern void cpu_set_mode(int, int);
 
-extern unsigned char F_6475C(void);
-extern void F_64548(void);
-extern void F_62FB8(void);
-extern void F_64504(int, int);
-extern void F_62F50(int, int);
-
-void F_63F58(unsigned int flags)
+/* Mode 9 (guard): guards standing or crouching, by the height of the attack. */
+void cpu_mode_guard(unsigned int flags)
 {
     if (flags & 0x1020)
         goto fail;
@@ -26,34 +20,34 @@ void F_63F58(unsigned int flags)
         goto fail;
     if (!(flags & 0x8000)) {
 fail:
-        F_62FB8();
+        cpu_end_mode();
         return;
     }
-    F_64548();
+    cpu_stop_sequence();
     if (flags & 0x40) {
-        F_62F50(flags, 1);
+        cpu_set_mode(flags, 1);
         return;
     }
-    switch (g2->b1A75) {
+    switch (g2->attk_point) {
     case 2: case 5: case 6:
-        cur->h72 = 0x172;
-        F_64504(0x172, 0);
+        cur->guard_no = 0x172;
+        cpu_start_sequence(0x172, 0);
         break;
     case 0:
-        if (cur->h72 == 0x172) {
-            cur->h72 = 0x172;
-            F_64504(0x172, 0);
-        } else if (!(F_6475C() & 3)) {
-            cur->h72 = 0x172;
-            F_64504(0x172, 0);
+        if (cur->guard_no == 0x172) {
+            cur->guard_no = 0x172;
+            cpu_start_sequence(0x172, 0);
+        } else if (!(cpu_random() & 3)) {
+            cur->guard_no = 0x172;
+            cpu_start_sequence(0x172, 0);
         } else {
-            cur->h72 = 0x170;
-            F_64504(0x170, 0);
+            cur->guard_no = 0x170;
+            cpu_start_sequence(0x170, 0);
         }
         break;
     default:
-        cur->h72 = 0x170;
-        F_64504(0x170, 0);
+        cur->guard_no = 0x170;
+        cpu_start_sequence(0x170, 0);
         break;
     }
 }

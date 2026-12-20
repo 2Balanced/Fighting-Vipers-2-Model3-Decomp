@@ -1,7 +1,8 @@
 /* FUNC 0x6CA30 0x88 */
 extern void pmg_draw_model(int);
 
-void F_6CA30(short *t)
+/* Draws all 36 pieces of the ground. */
+void ground_draw_all(short *t)
 {
     int i, j, k = 0;
 

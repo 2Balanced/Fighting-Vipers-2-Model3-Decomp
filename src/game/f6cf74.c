@@ -1,63 +1,67 @@
 /* FUNC 0x6CF74 0x14C */
 extern unsigned char D_581465, D_2924FC, D_12054D, D_120557;
 extern int D_591D14;
-extern void F_6D0C0(signed char), F_6D130(signed char), F_6D1B4(signed char), F_6D224(signed char);
-extern void F_6D294(signed char), F_6D2F8(signed char), F_6D364(signed char), F_6D430(signed char);
-extern void F_6D3D0(void), F_6D3E8(void), F_6D5AC(void), F_6D494(void), F_6D4AC(void), F_6D4DC(void);
-extern void F_6D4F4(void), F_6D558(void);
+extern void change_match_count_1p(signed char), change_match_count_vs(signed char),
+    change_round_time_1p(signed char), change_round_time_vs(signed char);
+extern void change_difficulty(signed char), change_energy_1p(signed char), change_energy_vs(signed char),
+    change_country(signed char);
+extern void toggle_advertise_sound(void), toggle_survival_mode(void), country_code_step(void),
+    toggle_vs_finish(void), toggle_super_ko(void), toggle_bike_logo(void);
+extern void game_assignments_default(void), game_assignments_exit(void);
 
-void F_6CF74(signed char dir)
+/* Changes the option under the cursor. */
+void game_assignment_change(signed char dir)
 {
     switch (D_581465) {
     case 0:
-        F_6D0C0(dir);
+        change_match_count_1p(dir);
         break;
     case 1:
-        F_6D130(dir);
+        change_match_count_vs(dir);
         break;
     case 2:
-        F_6D1B4(dir);
+        change_round_time_1p(dir);
         break;
     case 3:
-        F_6D224(dir);
+        change_round_time_vs(dir);
         break;
     case 4:
-        F_6D294(dir);
+        change_difficulty(dir);
         break;
     case 5:
-        F_6D2F8(dir);
+        change_energy_1p(dir);
         break;
     case 6:
-        F_6D364(dir);
+        change_energy_vs(dir);
         break;
     case 7:
-        F_6D3D0();
+        toggle_advertise_sound();
         break;
     case 8:
-        F_6D3E8();
+        toggle_survival_mode();
         break;
     case 9:
         if (D_2924FC != 0 || (D_591D14 & 0x400000))
-            F_6D430(dir);
+            change_country(dir);
         else
-            F_6D5AC();
+            country_code_step();
         break;
     case 10:
-        F_6D494();
+        toggle_vs_finish();
         break;
     case 11:
         if (D_12054D > 2)
-            F_6D4AC();
+            toggle_super_ko();
         break;
     case 12:
         if (D_120557 == 0)
-            F_6D4DC();
+            toggle_bike_logo();
         break;
     case 13:
-        F_6D4F4();
+        game_assignments_default();
         break;
     case 14:
-        F_6D558();
+        game_assignments_exit();
         break;
     }
 }

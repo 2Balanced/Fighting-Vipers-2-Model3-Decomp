@@ -1,17 +1,15 @@
 /* FUNC 0x63A08 0x34 */
-typedef struct {
-    char pad[0x7C];
-    short f7C;
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
-extern void F_64504(int, int);
-extern void F_62FB8(void);
+extern void cpu_start_sequence(int, int);
+extern void cpu_end_mode(void);
 
-void F_63A08(void)
+/* Mode 3 (backward): a step back. */
+void cpu_mode_backward(void)
 {
-    cur->f7C = 0x40;
-    F_64504(0x296, 0);
-    F_62FB8();
+    cur->backdash = 0x40;
+    cpu_start_sequence(0x296, 0);
+    cpu_end_mode();
 }

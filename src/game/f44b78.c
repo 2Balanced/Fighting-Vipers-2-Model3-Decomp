@@ -1,27 +1,19 @@
 /* FUNC 0x44B78 0x5C */
 /* DATA 0x2749E0 */
-typedef struct {
-    char pad0[0x10];
-    float x;                        /* 0x10 */
-    char pad1[0x18 - 0x14];
-    float y;                        /* 0x18 */
-    char pad2[0xEB8 - 0x1C];
-    int n;                          /* 0xEB8 */
-    float vx;                       /* 0xEBC */
-    float vy;                       /* 0xEC0 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
 float D_2749E0 = 0.7;
 
-void F_44B78(void)
+/* Lets the fighter slide on for wgu_timer frames, slower and slower. */
+void player_slide(void)
 {
-    if (g->n == 0)
+    if (g->wgu_timer == 0)
         return;
-    g->x += g->vx;
-    g->y += g->vy;
-    g->n--;
-    g->vx *= D_2749E0;
-    g->vy *= D_2749E0;
+    g->pos.x += g->wgu_spdx;
+    g->pos.z += g->wgu_spdz;
+    g->wgu_timer--;
+    g->wgu_spdx *= D_2749E0;
+    g->wgu_spdz *= D_2749E0;
 }

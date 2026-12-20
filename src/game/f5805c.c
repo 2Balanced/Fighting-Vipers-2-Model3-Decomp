@@ -1,62 +1,11 @@
 /* FUNC 0x5805C 0x680 */
 /* RODATA 0xB0EC0 */
 /* DATA 0x276B00 */
-typedef struct {
-    float x, y, z;
-} Vec3;
+#include "cloth.h"
+#include "player.h"
+#include "task.h"
 
-typedef struct {
-    char pad0[0x10];
-    float *p10;                    /* 0x10 */
-    float *p14;                    /* 0x14 */
-} Link;
-
-typedef struct {
-    char pad0[0x28];
-    short s28;                     /* 0x28 */
-    char pad2A[0x3C - 0x2A];
-    float *p3C, *p40;              /* 0x3C */
-    char pad44[0x54 - 0x44];
-    Link *p54;                     /* 0x54 */
-    char pad58[0x88 - 0x58];
-    short s88, s8A;                /* 0x88 */
-} Chain;
-
-typedef struct {
-    short type;                    /* 0x0 */
-    short bone;                    /* 0x2 */
-    float v[6];                    /* 0x4 */
-} Shape;                           /* 0x1C */
-
-typedef struct {
-    char pad0[2];
-    unsigned char b2, b3;          /* 0x2 */
-    float f4, f8, fC, f10;         /* 0x4 */
-    Shape *p14;                    /* 0x14 */
-} Sel;
-
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[4];
-    signed char b8;                /* 0x8 */
-    char pad9[0x10 - 9];
-    float f10, f14, f18;           /* 0x10 */
-    char pad1C[0x1A90 - 0x1C];
-    int w1A90;                     /* 0x1A90 */
-    char pad1A94[0x6338 - 0x1A94];
-    float m6338[28][12];           /* 0x6338 */
-} Player;
-
-typedef struct {
-    char pad0[0x44];
-    float f44, f48, f4C;           /* 0x44 */
-} Wind;
-
-typedef struct {
-    int w0;
-} Obj;
-
-register Obj *cur asm("r12");
+register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_591D14;
@@ -64,22 +13,24 @@ extern float D_5813E8;
 extern Wind *D_75130;
 extern float D_421C48[2][0x1000], D_429C48[2][0x1000];
 extern void ramobj_add();
-extern void F_586DC(Player *, Chain *, Sel *);
-extern float F_44860(float, float);
+extern void cloth_reset(Player *, RamObject *, Swing *);
+extern float ground_height(float, float);
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *);
 extern void mtx_point_to(float *, float, float, float);
 extern void mtx_vec_to(Vec3 *, float, float, float);
 extern float rsqrt_fast(float);
-extern float F_587C8(Vec3 *, float, float, float, float, float, float, float);
-extern int F_58884(Player *, float, float, float, Shape *, Vec3 *);
+extern float keep_within(Vec3 *, float, float, float, float, float, float, float);
+extern int cloth_out_of_body(Player *, float, float, float, Solid *, Vec3 *);
 
 float D_276B00 = 0;
 float D_276B04 = 0;
 float D_276B08 = 0;
 float D_276B0C = 0;
 
-void F_5805C(Player *p, Chain *s, Sel *c)
+/* Moves one piece: the top row hangs on a bone, the other points fall, pull at each other and stay
+   out of the body. */
+void cloth_step(Player *p, RamObject *s, Swing *c)
 {
     Vec3 v;
     int i, j, n, m;
@@ -91,35 +42,35 @@ void F_5805C(Player *p, Chain *s, Sel *c)
     float (*mt)[12];
     int hit;
 
-    if (cur->w0 < 0 && (D_591D14 & 0x4000000)) {
+    if (cur->flag < 0 && (D_591D14 & 0x4000000)) {
         ramobj_add(s);
         return;
     }
-    if (s->s28 == 0)
+    if (s->size == 0)
         return;
-    if ((p->w0 & ~p->w1A90 & 0x1000000) || (cur->w0 & 4))
-        F_586DC(p, s, c);
-    no = p->b8;
-    len = s->p54->p10;
-    nrm = s->p54->p14;
-    ground = F_44860(p->f10, p->f18);
-    stiff = c->f4;
-    damp = c->f8;
-    grav = c->fC;
-    lim = c->f10;
+    if ((p->flag & ~p->old_flag & 0x1000000) || (cur->flag & 4))
+        cloth_reset(p, s, c);
+    no = p->no;
+    len = s->neighbours->lengths;
+    nrm = s->neighbours->normals;
+    ground = ground_height(p->pos.x, p->pos.z);
+    stiff = c->stiffness;
+    damp = c->damping;
+    grav = c->weight;
+    lim = c->reach;
     stiff += D_276B00;
     damp += D_276B04;
     grav += D_276B08;
     lim += D_276B0C;
     mtx_push();
-    mt = p->m6338;
-    mtx_load(mt[c->b2]);
+    mt = p->mtx[0];
+    mtx_load(mt[c->bone]);
     vel = D_421C48[no];
     force = D_429C48[no];
-    n = s->s88;
-    m = s->s8A;
-    src = s->p3C;
-    d = s->p40;
+    n = s->columns;
+    m = s->rows;
+    src = s->source;
+    d = s->points;
     prev = d;
     for (i = 0; i < n; i++) {
         mtx_point_to(d, src[0], src[1], src[2]);
@@ -137,9 +88,9 @@ void F_5805C(Player *p, Chain *s, Sel *c)
             z = d[2] - prev[2];
             t = (float)__builtin_fabs(y) * rsqrt_fast(x * x + y * y + z * z);
             rest = *len++;
-            wx = D_75130->f44 * t;
-            wy = D_75130->f48 * t;
-            wz = D_75130->f4C * t;
+            wx = D_75130->wind.x * t;
+            wy = D_75130->wind.y * t;
+            wz = D_75130->wind.z * t;
             *force++ = D_5813E8 * x * t / rest;
             *force++ = D_5813E8 * y * t / rest;
             *force++ = D_5813E8 * z * t / rest;
@@ -160,32 +111,32 @@ void F_5805C(Player *p, Chain *s, Sel *c)
             y += wy;
             z += wz;
             if (j != n - 1) {
-                F_587C8(&v, x, y, z, d[3], d[4], d[5], lim);
+                keep_within(&v, x, y, z, d[3], d[4], d[5], lim);
                 x = v.x;
                 y = v.y;
                 z = v.z;
-            } else if (c->b3 != 0) {
-                F_587C8(&v, x, y, z, row[0], row[1], row[2], lim);
+            } else if (c->ring != 0) {
+                keep_within(&v, x, y, z, row[0], row[1], row[2], lim);
                 x = v.x;
                 y = v.y;
                 z = v.z;
             }
             if (j != 0) {
-                F_587C8(&v, x, y, z, d[-3], d[-2], d[-1], lim);
+                keep_within(&v, x, y, z, d[-3], d[-2], d[-1], lim);
                 x = v.x;
                 y = v.y;
                 z = v.z;
-            } else if (c->b3 != 0) {
-                F_587C8(&v, x, y, z, d[(n - 1) * 3], d[(n - 1) * 3 + 1], d[(n - 1) * 3 + 2], lim);
+            } else if (c->ring != 0) {
+                keep_within(&v, x, y, z, d[(n - 1) * 3], d[(n - 1) * 3 + 1], d[(n - 1) * 3 + 2], lim);
                 x = v.x;
                 y = v.y;
                 z = v.z;
             }
-            F_587C8(&v, x, y, z, prev[0], prev[1], prev[2], rest);
+            keep_within(&v, x, y, z, prev[0], prev[1], prev[2], rest);
             x = v.x;
             y = v.y;
             z = v.z;
-            F_58884(p, x, y, z, c->p14, &v);
+            cloth_out_of_body(p, x, y, z, c->solids, &v);
             x = v.x;
             y = v.y;
             z = v.z;

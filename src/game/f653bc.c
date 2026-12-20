@@ -2,7 +2,9 @@
 extern unsigned char D_2797A8, D_58FD98, D_58FD99, D_581456;
 extern unsigned char *D_7515C;
 
-void F_653BC(void)
+/* Whether all walls are drawn, also those between camera and fighters: outside the fight and in
+   some shots. */
+void arena_show_all_walls(void)
 {
     int mode = D_58FD98;
 

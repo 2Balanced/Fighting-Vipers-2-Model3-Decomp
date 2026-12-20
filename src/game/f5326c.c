@@ -1,6 +1,7 @@
 /* FUNC 0x5326C 0xB4 */
-/* register numbers: 32 + n = fn */
-void F_5326C(float *v)
+/* Turns a point into the coordinates of the matrix in use. The numbers in the asm are those of
+   registers: 32 + n = fn. */
+void mtx_point_into(float *v)
 {
     register float m00 asm("52"), m01 asm("53"), m02 asm("54");
     register float m10 asm("55"), m11 asm("56"), m12 asm("57");

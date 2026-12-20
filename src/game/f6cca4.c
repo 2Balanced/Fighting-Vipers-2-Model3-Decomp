@@ -1,48 +1,36 @@
 /* FUNC 0x6CCA4 0x2D0 */
 /* RODATA 0xB2740 */
 /* DATA 0x2924AC */
-typedef struct {
-    signed char x, y;              /* 0x0 */
-    char pad2[2];
-    char *s;                       /* 0x4 */
-} Line;                            /* 0x8 */
+#include "book.h"
+#include "text.h"
 
-typedef struct {
-    char pad0[0x20];
-    short s20, s22;                /* 0x20 */
-    char pad24[0x2C - 0x24];
-    unsigned char b2C, b2D, b2E, b2F, b30;  /* 0x2C */
-    char pad31[0x34 - 0x31];
-    unsigned char b34, b35, b36, b37, b38, b39, b3A;  /* 0x34 */
-} Setup;
-
-extern Setup D_120520;
+extern Settings D_120520;
 extern unsigned char D_581465;
 extern unsigned char D_30EDCC[];
-extern void F_3B498(void);
+extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
-extern int F_3DD5C(char *, const char *, ...);
+extern int sprintf(char *, const char *, ...);
 
 char D_2924AC[4] = "\034";
 
 /* The page GAME ASSIGNMENTS: place and text of its lines. */
-const Line D_B2740[] = {
-    {25, 3, {0}, "GAME ASSIGNMENTS"},
-    {22, 8, {0}, "MATCH COUNT(1P)"},
-    {22, 9, {0}, "MATCH COUNT(VS)"},
-    {22, 11, {0}, "ROUND TIME(1P)"},
-    {22, 12, {0}, "ROUND TIME(VS)"},
-    {22, 14, {0}, "DIFFICULTY"},
-    {22, 16, {0}, "ENERGY MAX(1P)"},
-    {22, 17, {0}, "ENERGY MAX(VS)"},
-    {22, 19, {0}, "ADVERTISE SOUND"},
-    {22, 21, {0}, "SURVIVAL MODE"},
-    {22, 23, {0}, "COUNTRY"},
-    {22, 25, {0}, "VS FINISH"},
-    {22, 27, {0}, "SUPER K.O."},
-    {22, 29, {0}, "BIKE LOGO"},
-    {22, 34, {0}, "INITIALIZE"},
-    {22, 36, {0}, "EXIT"},
+const TextLine D_B2740[] = {
+    {25, 3, "GAME ASSIGNMENTS"},
+    {22, 8, "MATCH COUNT(1P)"},
+    {22, 9, "MATCH COUNT(VS)"},
+    {22, 11, "ROUND TIME(1P)"},
+    {22, 12, "ROUND TIME(VS)"},
+    {22, 14, "DIFFICULTY"},
+    {22, 16, "ENERGY MAX(1P)"},
+    {22, 17, "ENERGY MAX(VS)"},
+    {22, 19, "ADVERTISE SOUND"},
+    {22, 21, "SURVIVAL MODE"},
+    {22, 23, "COUNTRY"},
+    {22, 25, "VS FINISH"},
+    {22, 27, "SUPER K.O."},
+    {22, 29, "BIKE LOGO"},
+    {22, 34, "INITIALIZE"},
+    {22, 36, "EXIT"},
 };
 
 char *D_2924B0[] = {"OFF", "ON "};
@@ -55,65 +43,66 @@ char *D_2924CC[] = {"JAPAN ", "U.S.A.", "EXPORT", "ASIA  "};
 
 char *D_2924DC[] = {"JAPANESE", "AMERICAN"};
 
-void F_6CCA4(void)
+/* The page GAME ASSIGNMENTS of the test mode. */
+void draw_game_assignments(void)
 {
     char buf[0x100];
     unsigned char i;
 
-    F_3B498();
+    clear_text_layer();
     draw_text(D_2924AC, D_30EDCC, 0x14, D_B2740[D_581465 + 1].y, 0, 0);
     draw_text("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
     draw_text("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 16; i++) {
-        draw_text(D_B2740[i].s, D_30EDCC, D_B2740[i].x, D_B2740[i].y, 0, 0);
+        draw_text(D_B2740[i].text, D_30EDCC, D_B2740[i].x, D_B2740[i].y, 0, 0);
         switch (i) {
         case 1:
-            F_3DD5C(buf, "%d", D_120520.b2C);
+            sprintf(buf, "%d", D_120520.matches_1p);
             break;
         case 2:
-            F_3DD5C(buf, "%d", D_120520.b2D);
+            sprintf(buf, "%d", D_120520.matches_vs);
             break;
         case 3:
-            F_3DD5C(buf, "%d", D_120520.b35);
+            sprintf(buf, "%d", D_120520.round_time_1p);
             break;
         case 4:
-            F_3DD5C(buf, "%d", D_120520.b36);
+            sprintf(buf, "%d", D_120520.round_time_vs);
             break;
         case 5:
-            F_3DD5C(buf, "%s", D_2924B8[D_120520.b2E]);
+            sprintf(buf, "%s", D_2924B8[D_120520.difficulty]);
             break;
         case 6:
-            F_3DD5C(buf, "%d", D_120520.s20);
+            sprintf(buf, "%d", D_120520.energy_1p);
             break;
         case 7:
-            F_3DD5C(buf, "%d", D_120520.s22);
+            sprintf(buf, "%d", D_120520.energy_vs);
             break;
         case 8:
-            F_3DD5C(buf, "%s", D_2924B0[D_120520.b2F]);
+            sprintf(buf, "%s", D_2924B0[D_120520.advertise_sound]);
             break;
         case 9:
-            F_3DD5C(buf, "%s", D_2924B0[D_120520.b30]);
+            sprintf(buf, "%s", D_2924B0[D_120520.survival]);
             break;
         case 10:
-            F_3DD5C(buf, "%s", D_2924CC[D_120520.b37]);
+            sprintf(buf, "%s", D_2924CC[D_120520.country]);
             break;
         case 11:
-            F_3DD5C(buf, "%s", D_2924B0[D_120520.b38]);
+            sprintf(buf, "%s", D_2924B0[D_120520.vs_finish]);
             break;
         case 12:
-            if (D_120520.b2D > 2)
-                F_3DD5C(buf, "%s", D_2924B0[D_120520.b34]);
+            if (D_120520.matches_vs > 2)
+                sprintf(buf, "%s", D_2924B0[D_120520.super_ko]);
             else
-                F_3DD5C(buf, "-- ");
+                sprintf(buf, "-- ");
             break;
         case 13:
-            if (D_120520.b37 == 0)
-                F_3DD5C(buf, "%s", D_2924B0[D_120520.b3A]);
+            if (D_120520.country == 0)
+                sprintf(buf, "%s", D_2924B0[D_120520.bike_logo]);
             else
-                F_3DD5C(buf, "-- ");
+                sprintf(buf, "-- ");
             break;
         default:
-            F_3DD5C(buf, "");
+            sprintf(buf, "");
             break;
         }
         draw_text(buf, D_30EDCC, 0x28, D_B2740[i].y, 0, 0);

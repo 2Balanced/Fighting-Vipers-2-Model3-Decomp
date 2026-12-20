@@ -2,9 +2,9 @@
 # Test mode: screens that are no longer used
 #
 # Eight screens of the test mode that nothing calls: the finished game draws its test mode in C
-# (F_6D604, F_6CCA4 and others). They look like the state of an earlier version. Their menu of
-# options still has RANKING MODE, REPLAY CANCEL, COMMAND DISP, STAGE SELECT, DRINK and NAKED,
-# which the finished one (src/game/f6cca4.c) doesn't.
+# (draw_test_menu, draw_game_assignments and others). They look like the state of an earlier
+# version. Their menu of options still has RANKING MODE, REPLAY CANCEL, COMMAND DISP, STAGE
+# SELECT, DRINK and NAKED, which the finished one (src/game/f6cca4.c) doesn't.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -14,7 +14,7 @@
 # The main menu: TEST MENU and sixteen choices, from CPU MEMORY TEST to EXIT. Nothing calls it.
 func    draw_test_main_menu
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_883FB, 25, 3                  # "TEST MENU"
     print   D_88405, 22, 6                  # "CPU MEMORY TEST"
     print   D_88415, 22, 8                  # "VIDEO MEMORY TEST"
@@ -41,7 +41,7 @@ table   D_10B10
 # Its heading is empty now. Nothing calls it.
 func    draw_test_input_labels
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_884E5, 25, 3
     print   D_884E6, 18, 8                  # "PLAYER      1P       2P"
     print   D_884FE, 18, 11                 # "PUNCH"
@@ -118,7 +118,7 @@ entry   D_10F4A
 # ranking mode and so on. Heading and last lines are empty now. Nothing calls it.
 func    draw_test_options_menu
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_8856C, 25, 3
     print   D_8856D, 18, 6                  # "MATCH COUNT(1P)"
     print   D_8857D, 18, 7                  # "MATCH COUNT(VS)"
@@ -147,7 +147,7 @@ table   D_112B0
 # setting. Heading and last lines are empty now. Nothing calls it.
 func    draw_coin_credit_settings
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_88627, 23, 3
     print   D_88628, 15, 6                  # "COIN CHUTE TYPE"
     print   D_88638, 15, 8                  # "CREDIT TO 1P START       CREDIT(S)"
@@ -165,7 +165,7 @@ func    draw_coin_credit_settings
 # What is left of a screen: clears the text layer and writes three texts that are empty now.
 func    draw_lost_test_screen_1
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_886E4, 32, 15
     print   D_886E5, 21, 21
     print   D_886E6, 32, 21
@@ -174,7 +174,7 @@ func    draw_lost_test_screen_1
 # The same with seven empty texts. Nothing calls it.
 func    draw_lost_test_screen_2
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_886E7, 21, 15
     print   D_886E8, 21, 21
     print   D_886E9, 21, 22
@@ -188,7 +188,7 @@ func    draw_lost_test_screen_2
 # last lines are empty now. Nothing calls it.
 func    draw_coin_settings_labels
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_886EE, 23, 3
     print   D_886EF, 24, 4
     print   D_886F0, 15, 6                  # "COIN TO CREDIT"
@@ -202,7 +202,7 @@ func    draw_coin_settings_labels
 # The same with three empty texts. Nothing calls it.
 func    draw_lost_test_screen_3
     enter
-    bl      F_3B498
+    bl      clear_text_layer
     print   D_88727, 26, 10
     print   D_88728, 15, 14
     print   D_88729, 26, 14

@@ -18,7 +18,7 @@ entry   D_7516C
     .4byte  D_1155CE, D_761B0                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 0.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -36,7 +36,7 @@ entry   D_751DC
     .4byte  D_1154B0, D_763A8                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 0.2, 2.8                                   # half the width of the ring, drop outside, height of the fence
-    .float  2.98, 0.06
+    .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -54,7 +54,7 @@ entry   D_7524C
     .4byte  D_11552A, D_765A0                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 0.0, 2.86                                  # half the width of the ring, drop outside, height of the fence
-    .float  2.99, 0.05
+    .float  2.99, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.002, 0.0, -0.092                              # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -72,7 +72,7 @@ entry   D_752BC
     .4byte  D_1154C9, D_76798                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 0.25, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  2.79, 0.03
+    .float  2.79, 0.03                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.2                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -90,7 +90,7 @@ entry   D_7532C
     .4byte  D_115542, D_76990                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  2.9, 0.05
+    .float  2.9, 0.05                                       # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -108,7 +108,7 @@ entry   D_7539C
     .4byte  D_1154E1, D_76B88                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  3.01, 0.07
+    .float  3.01, 0.07                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.000002, 0.0, 0.0                              # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -126,7 +126,7 @@ entry   D_7540C
     .4byte  D_1154F9, D_76D80                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
-    .float  3.03, 0.09
+    .float  3.03, 0.09                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.71, 1.0                                  # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -144,7 +144,7 @@ entry   D_7547C
     .4byte  D_115573, D_76F78                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 0.2, 2.7                                   # half the width of the ring, drop outside, height of the fence
-    .float  3.02, 0.05
+    .float  3.02, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.2                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -162,7 +162,7 @@ entry   D_754EC
     .4byte  D_11558B, D_77170                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.1
+    .float  3.0, 0.1                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -180,7 +180,7 @@ entry   D_7555C
     .4byte  D_115512, D_77368                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  2.98, 0.08
+    .float  2.98, 0.08                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.6, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0005, 0.0, 0.0                                # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -198,7 +198,7 @@ entry   D_755CC
     .4byte  D_1155A2, D_77560                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  2.98, 0.06
+    .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0001, 0.0, 0.0                                # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -216,7 +216,7 @@ entry   D_7563C
     .4byte  D_1155A2, D_77758                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  2.98, 0.06
+    .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  0.47, 0.9, 1.0                                  # light: strength, ambient, ambient of the fog
     .float  0.0003, 0.0, -0.4                               # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -234,7 +234,7 @@ entry   D_756AC
     .4byte  D_11555B, D_77950                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
-    .float  2.98, 0.1
+    .float  2.98, 0.1                                       # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 1.0, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.012, 0.0, 0.0                                 # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -252,7 +252,7 @@ entry   D_7571C
     .4byte  D_1155B8, D_77D40                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -270,7 +270,7 @@ entry   D_7578C
     .4byte  D_1155BA, D_77F38                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -288,7 +288,7 @@ entry   D_757FC
     .4byte  D_1155BC, D_78130                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.5, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -306,7 +306,7 @@ entry   D_7586C
     .4byte  D_1155BE, D_78328                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -324,7 +324,7 @@ entry   D_758DC
     .4byte  D_1155C0, D_78520                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
-    .float  3.0, 0.3
+    .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -342,7 +342,7 @@ entry   D_7594C
     .4byte  D_1155C2, D_77B48                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
-    .float  2.9, 0.0
+    .float  2.9, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -360,7 +360,7 @@ entry   D_759BC
     .4byte  D_1155C4, D_78718                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -378,7 +378,7 @@ entry   D_75A2C
     .4byte  D_1155CC, D_78EF8                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -396,7 +396,7 @@ entry   D_75A9C
     .4byte  D_1155C6, D_78910                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -414,7 +414,7 @@ entry   D_75B0C
     .4byte  D_1155CE, D_790F0                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -432,7 +432,7 @@ entry   D_75B7C
     .4byte  D_1155C8, D_78B08                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -450,7 +450,7 @@ entry   D_75BEC
     .4byte  D_1155CE, D_792E8                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -468,7 +468,7 @@ entry   D_75C5C
     .4byte  D_1155CA, D_78D00                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -486,7 +486,7 @@ entry   D_75CCC
     .4byte  D_1155CE, D_794E0                               # effects, what effect 8 (the fence) needs
     .4byte  D_110FB8, D_110FB8
     .float  0.0, 0.0, 0.0                                   # half the width of the ring, drop outside, height of the fence
-    .float  0.0, 0.0
+    .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 1.0, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
@@ -582,8 +582,9 @@ entry   D_75E1A
     .2byte  2484, 2485, 2488, 2489, 2490, 2493, 2494, 2495, 2498, 2499, 2500, 2501
     .2byte  2503, 2504, 2507, 2508, 2509, 2511, 2512, 2513, -1
 
-# The squares around the ring by stage: models, size of a square, scale.
-# Used by F_6C230, F_6CBAC.
+# What lies around the ring by stage, in 6 by 6 squares: models, width of all six together, how far
+# beyond the picture a corner still counts as in view (Ground in include/stage.h).
+# Used by draw_ground, ground_draw_one.
 entry   D_75E5C
     .4byte  D_8D184; .float  0.0, 1.0                       # 0 TEST
     .4byte  D_8D1CC; .float  100.0, 1.0                     # 1 WESTERN
@@ -618,7 +619,7 @@ entry   D_75E80
     .4byte  D_8D7B4; .float  0.0, 1.0                       # 26 SELECT
 
 # The second layer of squares by stage.
-# Used by F_6C230, F_6CBAC.
+# Used by draw_ground, ground_draw_one.
 entry   D_75FA0
     .4byte  D_8D7FC; .float  0.0, 1.0                       # 0 TEST
     .4byte  D_8D844; .float  48.0, 1.0                      # 1 WESTERN

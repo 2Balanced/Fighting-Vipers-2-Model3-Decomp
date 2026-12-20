@@ -1,17 +1,15 @@
 /* FUNC 0x38518 0x220 */
-typedef struct {
-    char pad0[0xE2];
-    unsigned char bE2;             /* 0xE2 */
-} P;
+#include "camera.h"
 
-extern P *D_7515C;
+extern Camera *D_7515C;
 extern int D_58FD5C, D_274634;
 extern unsigned char D_58FD99, D_293A9C, D_279653, D_581452;
-extern void F_3B498(void), F_3B534(void), F_3B5E4(void), F_389A0(void);
+extern void clear_text_layer(void), clear_layer_2_copy(void), clear_layers_0_2(void), draw_fight_status(void);
 
-void F_38518(void)
+/* Main mode GAME_DSP: sets by the sub mode what is shown during a fight. */
+void game_disp_game(void)
 {
-    if (D_7515C->bE2 == 3)
+    if (D_7515C->cam_mode == 3)
         D_58FD5C |= 0x4000;
     else
         D_58FD5C &= ~0x4000;
@@ -29,22 +27,22 @@ void F_38518(void)
         D_274634 = 1;
         return;
     case 8:
-        F_3B5E4();
-        F_3B534();
+        clear_layers_0_2();
+        clear_layer_2_copy();
         D_58FD5C &= ~0x2000;
         D_58FD5C |= 0x400;
         break;
     case 9:
-        F_3B5E4();
+        clear_layers_0_2();
         D_58FD5C = 0x41F;
         break;
     case 11:
-        F_3B498();
+        clear_text_layer();
         D_58FD5C |= 0x20;
         D_58FD5C &= ~0x400;
         break;
     case 13:
-        F_3B498();
+        clear_text_layer();
         if (D_581452 == 3) {
             D_293A9C = 5;
             D_58FD5C = 0;
@@ -54,19 +52,19 @@ void F_38518(void)
         }
         return;
     case 15:
-        F_3B498();
+        clear_text_layer();
         D_58FD5C = 0x200;
         return;
     case 17:
-        F_3B498();
+        clear_text_layer();
         D_58FD5C = 0x80;
         D_293A9C = 8;
         return;
     case 19:
-        F_3B498();
+        clear_text_layer();
         D_58FD5C &= ~0x280;
         D_58FD5C |= 0x2000;
         return;
     }
-    F_389A0();
+    draw_fight_status();
 }

@@ -1,18 +1,13 @@
 /* FUNC 0x712AC 0x54 */
-typedef struct {
-    char pad[0xB8];
-    union {
-        int w;
-        struct { unsigned char lo, hi; } b;
-    } t;   /* 0xB8 */
-} Obj;
+#include "player.h"
 
 extern unsigned char D_58145A;
-extern Obj *D_7511C, *D_75120;
+extern Player *D_7511C, *D_75120;
 
-void F_712AC(void)
+/* The computer's fighter gets the other costume if both sides have the same fighter. */
+void foe_choose_costume(void)
 {
-    Obj *p, *q;
+    Player *p, *q;
 
     p = D_7511C;
     q = D_75120;
@@ -20,7 +15,7 @@ void F_712AC(void)
         p = q;
         q = D_7511C;
     }
-    q->t.b.hi = 0;
-    if ((p->t.w & 0xFFFF0000) == (q->t.w & 0xFFFF0000))
-        q->t.b.hi = 1;
+    q->color = 0;
+    if ((*(int *)&p->chara & 0xFFFF0000) == (*(int *)&q->chara & 0xFFFF0000))
+        q->color = 1;
 }

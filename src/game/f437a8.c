@@ -1,16 +1,15 @@
 /* FUNC 0x437A8 0x14 */
-typedef struct {
-    char pad[0x128];
-    int a;    /* 0x128 */
-    int b;    /* 0x12C */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-int F_437A8(char *p)
+/* Command 8: the end; the events follow. */
+int move_events(MoveCmd *c)
 {
-    p += 4;
-    g->a = p;
-    g->b = p;
+    Event *p = (Event *)(c + 1);
+
+    g->next_event = p;
+    g->events = p;
     return 0;
 }

@@ -1,7 +1,8 @@
 /* FUNC 0x3C57C 0x130 */
 extern void load_tileset_at(int, int);
 
-void F_3C57C(void)
+/* Loads the tile sets of the status display, tiles and colours. Nothing calls it. */
+void load_tiles_fight(void)
 {
     load_tileset_at(0x45, 1);
     load_tileset_at(0x46, 3);

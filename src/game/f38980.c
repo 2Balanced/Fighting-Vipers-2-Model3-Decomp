@@ -1,7 +1,8 @@
 /* FUNC 0x38980 0x20 */
-extern void F_5CDC4(void);
+extern void draw_survival_result(void);
 
-void F_38980(void)
+/* Main mode RESULT_DSP. */
+void game_disp_result(void)
 {
-    F_5CDC4();
+    draw_survival_result();
 }

@@ -50,16 +50,16 @@ func    draw_stage
     lbz     r3, 0x6C(r17)
     cmpwi   r3, 0
     bne     .L_1805C
-    bl      F_6C230
+    bl      draw_ground
 .L_1805C:
     bl      draw_stage_extras
-    bl      F_647A0
+    bl      arena_find_visible_walls
     bl      stage_draw_after
     bl      pmg_pop_state
-    bl      F_64CB0
-    bl      F_64D74
-    bl      F_64ED8
-    bl      F_64DFC
+    bl      arena_draw_floor
+    bl      arena_draw_floor_2
+    bl      arena_draw_walls
+    bl      arena_draw_posts
     lwz     r17, 0xC(r1)
     lwz     r16, 8(r1)
     lwz     r0, 4(r1)
@@ -143,7 +143,7 @@ func    load_stage_record
 .L_18214:
     bl      effects_init
     getb    r3, D_58FD9F
-    bl      F_59380
+    bl      set_wind
     lwz     r17, 0xC(r1)
     lwz     r16, 8(r1)
     lwz     r0, 4(r1)
@@ -161,7 +161,7 @@ func    load_stage_textures
     beq     .L_18274
     li      r5, 0
     li      r6, 2
-    bl      F_55A3C
+    bl      texture_load
 .L_18274:
     getw    r5, D_58FD90
     li      r4, 0
@@ -170,7 +170,7 @@ func    load_stage_textures
     beq     .L_18298
     li      r5, 0
     li      r6, -1
-    bl      F_55A3C
+    bl      texture_load
 .L_18298:
     getw    r5, D_58FD90
     li      r4, 0
@@ -179,7 +179,7 @@ func    load_stage_textures
     beq     .L_182BC
     li      r5, 0
     li      r6, -1
-    bl      F_55A3C
+    bl      texture_load
 .L_182BC:
     return
 
@@ -264,15 +264,15 @@ func    stage_draw_after
 # 0.2 and 0.5.
 func    western_light
     enter
-    bl      F_71A40
+    bl      light_pulse
     return
 
-# WESTERN: notes which pieces around the ring have been knocked down and draws the 14 pieces,
-# standing or lying, and the sign that swings.
+# WESTERN: notes which pieces around the ring have been knocked down and draws them, standing or
+# lying, and a big figure that sways.
 func    western_draw
     enter
     bl      note_knocked_pieces
-    bl      F_665AC
+    bl      western_draw_pieces
     return
 
 # AC_CARRIER: starts what moves around the ship, with one list of objects for the second round and
@@ -287,32 +287,33 @@ func    ac_carrier_start
     li      r4, 4
 .L_18494:
     lwzx    r3, r4, r5
-    bl      F_73EB0
+    bl      stage_start_objects
     return
 
-# AC_CARRIER: draws the walls and corners that still stand, the pieces around the ring, standing
-# or lying, and the moving objects.
+# AC_CARRIER: draws the shadows of the walls and corners that still stand, the four jets around the
+# ring, until they are knocked down, and the moving objects.
 func    ac_carrier_draw
     enter
-    bl      F_65C40
+    bl      ac_carrier_draw_shadows
     bl      note_knocked_pieces
-    bl      F_66F04
-    bl      F_73FF0
+    bl      ac_carrier_draw_pieces
+    bl      stage_draw_objects
     return
 
-# FURNACE: draws the plates that swing.
+# FURNACE: draws the frames outside two of its walls, a hook at the third, and a big fan far away,
+# which turns.
 func    furnace_draw
     enter
-    bl      F_654B0
+    bl      furnace_draw_surroundings
     return
 
-# ROOM_00: draws the nine swinging panels of each wall, what lies behind the walls, then the walls
-# themselves and two fields of six by six squares of ground. Walls and ground are left out while a
-# round that ended in a super K.O. is judged.
+# ROOM_00: draws the chains on each wall, which can swing, and the columns outside the ring, then the
+# shadows of the walls that still stand and two fields of six by six squares of ground. These two
+# are left out while a round that ended in a super K.O. is judged.
 func    room_00_draw
     enter
-    bl      F_65164
-    bl      F_66DAC
+    bl      room_00_draw_chains
+    bl      room_00_draw_surroundings
     getb    r3, D_58FD98
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_1853C
@@ -323,11 +324,11 @@ func    room_00_draw
     cmpwi   r4, 3
     beq     .L_18558
 .L_1853C:
-    bl      F_65E70
+    bl      room_00_draw_shadows
     getw    r3, D_75E80
-    bl      F_6CA30
+    bl      ground_draw_all
     getw    r3, D_75FC4
-    bl      F_6CA30
+    bl      ground_draw_all
 .L_18558:
     return
 
@@ -340,7 +341,7 @@ func    great_bm_start
     andi.   r4, r4, 0x1
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
-    bl      F_73EB0
+    bl      stage_start_objects
     return
 
 # GREAT_BM: draws model 0x5F2 at twice its size and the shadows of the walls, except during the
@@ -358,16 +359,16 @@ func    great_bm_draw
     li      r3, 0x5F2
     bl      pmg_draw_model
     bl      mtx_pop
-    bl      F_66450
+    bl      arena_draw_wall_shadows
 .L_185F0:
-    bl      F_73FF0
-    bl      F_74358
+    bl      stage_draw_objects
+    bl      light_from_heli
     return
 
 # FINISH05: draws the shadows of the walls that still stand.
 func    finish05_draw
     enter
-    bl      F_66450
+    bl      arena_draw_wall_shadows
     return
 
 # STORE: draws three pieces around the ring and the four corners.
@@ -375,8 +376,8 @@ func    store_draw
     enter
     stw     r16, 4(r1)
     bl      note_knocked_pieces
-    bl      F_66E54
-    bl      F_65FC4
+    bl      store_draw_pieces
+    bl      store_draw_corners
     lwz     r16, 4(r1)
     return
 
@@ -422,11 +423,11 @@ func    note_knocked_pieces
 .L_18704:
     return
 
-# CAPSULE: draws the four walls of the capsule and the four sides of what lies around it.
+# CAPSULE: draws its four sides and the four sides of what lies around it.
 func    capsule_draw
     enter
-    bl      F_657F0
-    bl      F_65968
+    bl      capsule_draw_sides
+    bl      capsule_draw_surroundings
     return
 
 # TOWER: puts the flight of the ring back to its first frame.
@@ -449,7 +450,7 @@ func    tower_draw
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    bl      F_67584
+    bl      tower_draw_searchlights
     getw    r3, D_7515C
     lbz     r4, 0xE2(r3)
     cmpwi   r4, 3                           # SET
@@ -460,7 +461,7 @@ func    tower_draw
     li      r3, 0
     li      r4, 0
     li      r5, 0
-    bl      F_66BBC
+    bl      draw_helicopter
 .L_187CC:
     bl      mtx_push
     bl      mtx_identity
@@ -521,7 +522,7 @@ func    tower_draw
     bl      pmg_draw_model
     li      r3, 0x92F
     bl      pmg_draw_model
-    bl      F_67274
+    bl      tower_draw_parts
     li      r3, 0x658
     bl      pmg_draw_model
     li      r3, 0x655
@@ -532,7 +533,7 @@ func    tower_draw
     bl      pmg_draw_model
     li      r3, 0x64C
     bl      pmg_draw_model
-    bl      F_66FA8
+    bl      tower_draw_far_lights
     bl      mtx_pop
     popf    f16, f17, f18, f19
     popf    f12, f13, f14, f15
@@ -557,7 +558,7 @@ func    building_draw
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    bl      F_676DC
+    bl      building_draw_searchlights
     bl      mtx_push
     getw    r3, D_7515C
     lbz     r4, 0xE2(r3)
@@ -569,7 +570,7 @@ func    building_draw
     li      r3, 0
     li      r4, 0
     li      r5, 0
-    bl      F_66BBC
+    bl      draw_helicopter
     bl      mtx_identity
     getw    r5, D_7515C
     lhz     r4, 0x424(r5)
@@ -683,7 +684,7 @@ func    building_draw
     bl      pmg_draw_model
     li      r3, 0x68F
     bl      pmg_draw_model
-    bl      F_67088
+    bl      building_draw_far_lights
     bl      mtx_pop
     popf    f16, f17, f18, f19
     popf    f12, f13, f14, f15
@@ -692,13 +693,13 @@ func    building_draw
     lwz     r16, 4(r1)
     return
 
-# HANGAR: draws the walls and corners that still stand and the six pieces around the ring,
-# standing or lying, with their light.
+# HANGAR: draws the shadows of the walls and corners that still stand, and the six helicopters
+# around the ring, whole or broken, with their light.
 func    hangar_draw
     enter
     bl      note_knocked_pieces
-    bl      F_65D44
-    bl      F_66068
+    bl      hangar_draw_shadows
+    bl      hangar_draw_pieces
     return
 
 # DAM: draws model 0x8CC, then 0x6C9 in the first round of a match and 0x6D0 in the others.
@@ -720,7 +721,7 @@ func    dam_draw
 func    museum_draw
     enter
     bl      note_knocked_pieces
-    bl      F_6670C
+    bl      museum_draw_exhibits
     return
 
 # ADV_TOWER, a scene of the attract mode: draws model 0x71B at twice its size, then the same as
@@ -737,15 +738,15 @@ func    adv_tower_draw
     li      r3, 0x71B
     bl      pmg_draw_model
     bl      mtx_pop
-    bl      F_73C80
-    bl      F_73784
+    bl      demo_draw_objects
+    bl      demo_draw_things
     return
 
 # The other scenes of the attract mode: draws what moves in the scene and its models.
 func    adv_draw
     enter
-    bl      F_73C80
-    bl      F_73784
+    bl      demo_draw_objects
+    bl      demo_draw_things
     return
 
 # Draws the further models of the stage: its list in D_760E4, which ends with 0.
@@ -843,7 +844,7 @@ entry   D_110FB0
 entry   D_110FB4
     .float  2.0
 
-# Used by F_59380.
+# Used by set_wind.
 entry   D_110FB8
     .float  1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0; .2byte  0, 0
     .float  1.0, 2.0, 0.015, 0.005, 0.08, 0.8, 0.4; .2byte  53248, 0

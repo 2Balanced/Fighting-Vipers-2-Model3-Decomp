@@ -1,7 +1,8 @@
 /* FUNC 0x6D0C0 0x70 */
 extern signed char D_12054C;
 
-signed char F_6D0C0(signed char d)
+/* MATCH COUNT(1P): 2 to 5 rounds. */
+signed char change_match_count_1p(signed char d)
 {
     signed char v = D_12054C;
 

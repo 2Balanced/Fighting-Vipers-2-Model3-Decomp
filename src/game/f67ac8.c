@@ -2,7 +2,9 @@
 extern int D_5810C0, D_581140, D_581144, D_581148;
 extern float D_58114C, D_581150, D_581154;
 
-void F_67AC8(int a, int b, int c, float x, float y, float z)
+/* The fog: colour, density, the light left in it and its offset (den, atn and ofs in the debug
+   window). */
+void fog_set(int a, int b, int c, float x, float y, float z)
 {
     int f = D_5810C0;
 

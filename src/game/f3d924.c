@@ -1,7 +1,9 @@
 /* FUNC 0x3D924 0xB8 */
 extern void load_tileset_at(int, int);
 
-void F_3D924(void)
+/* Loads the tiles and colours of the film: the fighters' names and the background of the staff.
+   Nothing calls it. */
+void load_tiles_demo(void)
 {
     load_tileset_at(0x21, 0xa);
     load_tileset_at(0x23, 0xb);

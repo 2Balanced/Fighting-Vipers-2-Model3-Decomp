@@ -1,18 +1,12 @@
 /* FUNC 0x43794 0x14 */
-typedef struct {
-    char pad[2];
-    unsigned short w;
-} Rec;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0x1A6C];
-    short v;
-} G;
+register Player *g asm("r14");
 
-register G *g asm("r14");
-
-Rec *F_43794(Rec *r)
+/* Command 7: how far the motion turns the body. */
+MoveCmd *move_turned(MoveCmd *r)
 {
-    g->v = -r->w;
+    g->mov_yang = -r->n;
     return r + 1;
 }

@@ -1,8 +1,8 @@
 /* DATA 0x274414 */
 /* Colours of some 2D pictures
 
-   Colours have 15 bits, five each for red, green and blue. While D_274634 is 1, F_3B308 loads
-   the pictures and colours of the state the game is in. */
+   Colours have 15 bits, five each for red, green and blue. While D_274634 is 1, tilemap_send
+   loads the pictures and colours of the state the game is in. */
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 

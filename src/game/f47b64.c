@@ -1,18 +1,14 @@
 /* FUNC 0x47B64 0x44 */
-typedef struct {
-    char pad[0xDF0];
-    float x;      /* 0xDF0 */
-    float y;      /* 0xDF4 */
-    float z;      /* 0xDF8 */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
-register Globals *h asm("r15");
+register Player *g asm("r14");
+register Player *h asm("r15");
 
-extern void F_47BA8(Globals *, float, float, float);
+extern void player_move_by(Player *, float, float, float);
 
-void F_47B64(void)
+/* Moves both fighters by the push of coli_sidestep. */
+void coli_push_sideways(void)
 {
-    F_47BA8(g, g->x, g->y, g->z);
-    F_47BA8(h, h->x, h->y, h->z);
+    player_move_by(g, g->coli_right.x, g->coli_right.y, g->coli_right.z);
+    player_move_by(h, h->coli_right.x, h->coli_right.y, h->coli_right.z);
 }

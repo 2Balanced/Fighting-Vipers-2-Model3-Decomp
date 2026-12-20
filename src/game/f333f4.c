@@ -2,7 +2,8 @@
 extern void dma_copy(void);
 extern void dma_wait(void);
 
-void F_333F4(void)
+/* Copies memory with the DMA unit and waits until it is done. */
+void dma_copy_and_wait(void)
 {
     dma_copy();
     dma_wait();

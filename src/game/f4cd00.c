@@ -1,7 +1,8 @@
 /* FUNC 0x4CD00 0x24 */
-extern int F_4BF94(int);
+extern int act_throw_kind(int);
 
-int F_4CD00(void)
+/* Action 34 (AIR_NAGE): a throw in the air. */
+int act_air_throw(void)
 {
-    return F_4BF94(1);
+    return act_throw_kind(1);
 }

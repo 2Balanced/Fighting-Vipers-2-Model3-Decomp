@@ -1,23 +1,17 @@
 /* FUNC 0x467A8 0x3C */
-typedef struct {
-    char pad[0x1AE];
-    unsigned short t;
-} S;
+#include "coli.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xD4];
-    short v;
-} Obj;
+register Coli *cur asm("r12");
 
-register Obj *cur asm("r12");
+extern Player *D_7511C, *D_75120;
 
-extern S *D_7511C, *D_75120;
-
-void F_467A8(void)
+/* How far the fighters are from facing each other. */
+void coli_set_dir_diff(void)
 {
-    short d = (short)(D_7511C->t - D_75120->t - 0x8000);
+    short d = (short)(D_7511C->gyang - D_75120->gyang - 0x8000);
 
     if (d < 0)
         d = -d;
-    cur->v = d;
+    cur->dir_diff = d;
 }

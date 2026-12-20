@@ -1,18 +1,15 @@
 /* FUNC 0x54B70 0x4C */
-typedef struct {
-    int flags;                      /* 0x0 */
-    char pad[0x2388 - 0x4];
-    float f;                        /* 0x2388 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 extern unsigned char D_58FDAF, D_58FDB0;
-extern void F_54C1C(G *, float);
+extern void blend_pose(Player *, float);
 
-void F_54B70(void)
+/* Mixes this frame's pose with the one kept from the last motion. */
+void fade_from_step(void)
 {
     if (D_58FDAF | D_58FDB0)
         return;
-    if (g->flags & 0x40)
-        F_54C1C(g, g->f);
+    if (g->flag & 0x40)
+        blend_pose(g, g->fade_from);
 }

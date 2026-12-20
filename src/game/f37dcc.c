@@ -1,8 +1,9 @@
 /* FUNC 0x37DCC 0x2C */
 /* RODATA 0xA0F30 */
-extern double F_37CB8(double);
+extern double math_log(double);
 
-double F_37DCC(double x)
+/* The logarithm to base 10. Nothing calls it. */
+double math_log10(double x)
 {
-    return F_37CB8(x) / 2.302585092994046;
+    return math_log(x) / 2.302585092994046;
 }

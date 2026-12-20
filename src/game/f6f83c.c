@@ -1,14 +1,10 @@
 /* FUNC 0x6F83C 0x84 */
-typedef struct {
-    short days;
-    short hours;
-    short minutes;
-    short seconds;
-} Time;
+#include "book.h"
 
-extern Time D_580B7C;
+extern Clock D_580B7C;
 
-void F_6F83C(unsigned int t)
+/* Splits a time in frames into days, hours, minutes and seconds. */
+void split_time(unsigned int t)
 {
     D_580B7C.days = t / 4924800;
     D_580B7C.hours = (t / 205200) % 24;

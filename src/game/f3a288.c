@@ -1,90 +1,72 @@
 /* FUNC 0x3A288 0x254 */
 /* RODATA 0xA1180 */
 /* DATA 0x2743A4 */
-typedef struct {
-    char pad0[0x1C];
-    unsigned char b1C;             /* 0x1C */
-    char pad1D[2];
-    unsigned char type;            /* 0x1F */
-} Item;                            /* 0x20 */
+#include "window.h"
 
-typedef struct {
-    int w0;                        /* 0x0 */
-    int w4;                        /* 0x4 */
-    char pad8[0x18 - 8];
-    char *title;                   /* 0x18 */
-    Item *items;                   /* 0x1C */
-    char pad20[4];
-    unsigned short h24;            /* 0x24 */
-    unsigned short n;              /* 0x26 */
-    unsigned char x, y, w, h;      /* 0x28 */
-    unsigned char top;             /* 0x2C */
-    char pad2D[0x31 - 0x2D];
-    unsigned char b31;             /* 0x31 */
-} Win;
-
-extern Win *D_79F58[];
+extern Window *D_79F58[];
 extern char D_B4350[];
 extern unsigned char D_30EDCC[];
-extern int F_3DD5C(char *, const char *, ...);
-extern void F_3A8D8(char *p, unsigned int n);
-extern void F_3ACC8(char *, unsigned int);
-extern char *F_3AD0C(char *dst, char *src, unsigned int n);
+extern int sprintf(char *, const char *, ...);
+extern void str_fill_spaces(char *p, unsigned int n);
+extern void str_pad(char *, unsigned int);
+extern char *str_put_at_space(char *dst, char *src, unsigned int n);
 extern void str_ncopy(char *, char *, int);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
-extern void F_3AFB8(Win *, Item *, char *), F_3B124(Win *, Item *, char *), F_3AE48(Win *, Item *, char *);
-extern void F_3A4DC(Item *, int, char *, int, int, int);
+extern void window_draw_task_times(Window *, WindowLine *, char *),
+    window_draw_task_list(Window *, WindowLine *, char *), window_draw_bits(Window *, WindowLine *, char *);
+extern void window_draw_line(WindowLine *, int, char *, int, int, int);
 
 unsigned int D_2743A4 = 0;
 
-void F_3A288(Win *p, int attr)
+/* Draws the title and the lines of a window. */
+void window_draw(Window *p, int attr)
 {
     char s[0x80], buf[0x80];
-    Win *q;
-    Item *it, *items;
+    Window *q;
+    WindowLine *it, *items;
     unsigned int i, k, n;
 
-    if (p->w4 != 0)
-        q = D_79F58[p->w4];
+    if (p->lines_of != 0)
+        q = D_79F58[p->lines_of];
     else
         q = p;
-    F_3A8D8(s, 0x43);
-    if (p->h24 == 0) {
+    str_fill_spaces(s, 0x43);
+    if (p->no == 0) {
         str_ncopy(s + 1, D_B4350, p->w);
     } else {
-        F_3DD5C(buf, " (%d,%d)", p->x, p->y);
+        sprintf(buf, " (%d,%d)", p->x, p->y);
         str_ncopy(s + 1, p->title, 0x40);
-        F_3AD0C(s + 1, buf, 0x40);
+        str_put_at_space(s + 1, buf, 0x40);
     }
-    F_3ACC8(s, p->w);
+    str_pad(s, p->w);
     draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 1, attr, 0);
     k = p->top;
-    n = q->n;
+    n = q->count;
     for (i = 0; i < p->h; i++, k++) {
         if (k < n) {
-            items = q->items;
+            items = q->lines;
             it = &items[k];
         }
-        if (it->type == 4) {
-            if (it->b1C == 0) {
-                F_3AFB8(p, it, s);
+        if (it->mode == 4) {
+            if (it->type == 0) {
+                window_draw_task_times(p, it, s);
                 return;
             }
-            F_3B124(p, it, s);
+            window_draw_task_list(p, it, s);
             return;
         }
-        if (it->type == 3) {
-            F_3AE48(p, it, s);
+        if (it->mode == 3) {
+            window_draw_bits(p, it, s);
             return;
         }
-        F_3A8D8(s, 0x43);
+        str_fill_spaces(s, 0x43);
         if (k < n) {
-            items = q->items;
+            items = q->lines;
             D_2743A4 = k;
             it = &items[k];
-            F_3A4DC(it, i, s, p->w, p->w0, p->b31);
+            window_draw_line(it, i, s, p->w, (int)p->base, p->column);
         }
-        F_3ACC8(s, p->w);
+        str_pad(s, p->w);
         draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 2 + i, attr, 0);
     }
 }

@@ -1,21 +1,17 @@
 /* FUNC 0x6D7E0 0x84 */
-typedef struct {
-    signed char a;
-    signed char b;
-    char pad[2];
-    char *c;
-} Rec;
+#include "text.h"
 
-extern void F_3B498(void);
+extern void clear_text_layer(void);
 extern void draw_text(char *, short *, int, int, int, int);
 extern short D_30EDCC[];
-extern Rec D_B2ADC[];
+extern TextLine D_B2ADC[];
 
-void F_6D7E0(void)
+/* The page INPUT TEST. */
+void draw_input_test(void)
 {
     unsigned char i;
 
-    F_3B498();
+    clear_text_layer();
     for (i = 0; i < 15; i++)
-        draw_text(D_B2ADC[i].c, D_30EDCC, D_B2ADC[i].a, D_B2ADC[i].b, 0, 0);
+        draw_text(D_B2ADC[i].text, D_30EDCC, D_B2ADC[i].x, D_B2ADC[i].y, 0, 0);
 }

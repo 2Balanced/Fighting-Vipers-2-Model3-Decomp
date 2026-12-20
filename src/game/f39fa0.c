@@ -1,35 +1,30 @@
 /* FUNC 0x39FA0 0x90 */
-typedef struct Obj {
-    char pad0[0x14];
-    struct Obj *(*fn)();           /* 0x14 */
-    char pad1[0x2E - 0x18];
-    unsigned char b2e;             /* 0x2E */
-    unsigned char b2f;             /* 0x2F */
-} Obj;
+#include "window.h"
 
-extern int F_3A100(void);
-extern void F_3B498(void);
-extern int F_3A14C(Obj *);
-extern Obj *D_79F58[];
+extern int window_get_front(void);
+extern void clear_text_layer(void);
+extern int window_get_top(Window *);
+extern Window *D_79F58[];
 
-void F_39FA0(void)
+/* Closes the front window, unless it is the main menu; the next one in the pile comes to the front. */
+void window_close_front(void)
 {
     int i;
-    Obj *o;
+    Window *o;
 
-    i = F_3A100();
+    i = window_get_front();
     if (i != 0) {
-        F_3B498();
+        clear_text_layer();
         o = D_79F58[i];
-        o->b2e = 0;
-        o->b2f = 0;
-        if (o->fn)
-            o = o->fn(o);
-        i = F_3A14C(o);
+        o->state = 0;
+        o->order = 0;
+        if (o->closed)
+            o = o->closed(o);
+        i = window_get_top(o);
         if (i != -1)
         {
             o = D_79F58[i];
-            o->b2e = 2;
+            o->state = 2;
         }
     }
 }

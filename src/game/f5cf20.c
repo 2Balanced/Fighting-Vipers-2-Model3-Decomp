@@ -2,7 +2,8 @@
 extern unsigned char D_581452, D_581453, D_581456;
 extern unsigned char D_581896[];
 
-void F_5CF20(void)
+/* Notes who won the round, and whether by a super K.O., for draw_round_marks. */
+void note_round_result(void)
 {
     if (D_581453 == 2)
         D_581896[D_581456] = 0xFF;

@@ -35,8 +35,8 @@ func    store_two_floats
     stfs    f2, 4(r3)
     return
 
-# Keeps f1, f3 and f4 in the scratch floats D_58172C. F_41F70, a command of the motion scripts,
-# calls it.
+# Keeps f1, f3 and f4 in the scratch floats D_58172C. event_run_to_foe, a command of the motion
+# scripts, calls it.
 func    store_three_floats
     enter
     addr    r4, D_58172C
@@ -45,7 +45,7 @@ func    store_three_floats
     stfs    f4, 8(r4)
     return
 
-# Measures for a fighter who gets up, in F_4BC90, whether there is room to roll to either side.
+# Measures for a fighter who gets up, in act_rise, whether there is room to roll to either side.
 # D_58172C gets how far from the middle of the ring the body would be 1.2 to the one side and 1.2
 # to the other; 10000.0 stands for a side where part 1 or part 17 of the body would be more than
 # 5.0 away along x or z.
@@ -191,7 +191,7 @@ func    calc_lying_direction
     fmr     f31, f29
     addr    r3, D_74CA8
     addi    r4, r14, 316
-    bl      F_4E490
+    bl      facing_of_axes
     mr      r16, r3
     addi    r3, r14, 0x6758
     bl      mtx_load
@@ -200,7 +200,7 @@ func    calc_lying_direction
     fmr     f31, f29
     addr    r3, D_74CC0
     li      r4, 0
-    bl      F_4E490
+    bl      facing_of_axes
     mr      r17, r3
     addi    r3, r14, 0x6668
     bl      mtx_load
@@ -209,7 +209,7 @@ func    calc_lying_direction
     fmr     f31, f29
     addr    r3, D_74CC0
     li      r4, 0
-    bl      F_4E490
+    bl      facing_of_axes
     mr      r18, r3
     bl      mtx_pop
     lfs     f5, 0x677C(r14)
@@ -446,10 +446,10 @@ func    player_move_step
 
 # Finds out whether the fighter is in the air, and lets them land. While the motion leaves the
 # height to the program (fix_hara), they land once the body is less than 0x1A04 and 0x61EC above
-# the floor: height and velocity are set, so is the flag land, and F_43C1C ends the time in the
-# air. Otherwise the parts of the body below the floor decide (0xD0, 0xE0). Outside the fight
-# itself, a fighter who stands beside the ring below its edge has to jump back onto it (JUMP 5),
-# or to get up (RISE) after a defeat.
+# the floor: height and velocity are set, so is the flag land, and player_touch_down ends the time
+# in the air. Otherwise the parts of the body below the floor decide (0xD0, 0xE0). Outside the
+# fight itself, a fighter who stands beside the ring below its edge has to jump back onto it (JUMP
+# 5), or to get up (RISE) after a defeat.
 func    player_landing_check
     getw    r3, D_591D14
     btst    r3, 26                          # game stopped
@@ -566,7 +566,7 @@ func    player_landing_check
 .L_1228C:
     mr      r3, r16
     mr      r4, r17
-    bl      F_43C1C
+    bl      player_touch_down
     lwz     r16, 0(r14)
     lwz     r17, 0x6C(r14)
     b       .L_122BC
@@ -619,7 +619,7 @@ func    player_hits_wall
     cmpwi   r3, 0
     sth     r5, 0xAE(r14)
     beq     .L_12354
-    bl      F_43E84
+    bl      player_take_damage
     li      r4, 0
     stb     r4, 0x1A70(r14)
 .L_12354:

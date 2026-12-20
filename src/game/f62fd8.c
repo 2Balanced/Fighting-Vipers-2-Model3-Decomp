@@ -1,45 +1,44 @@
 /* FUNC 0x62FD8 0x13C */
-typedef struct {
-    char pad[0x54];
-    int w54;
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
-extern signed char F_62F6C(void);
-extern int F_637F8(int);
-extern int F_631F4(int);
-extern int F_6368C(int);
-extern int F_63454(int);
-extern int F_636FC(int);
-extern int F_63754(int);
-extern int F_6351C(int);
-extern int F_63114(int);
-extern int F_63140(int);
-extern int F_635FC(int);
-extern int F_63308(int);
-extern int F_63228(int);
-extern int F_63780(int);
+extern signed char cpu_stop_if_attack_landed(void);
+extern int cpu_try_guard_attack(int);
+extern int cpu_try_rise(int);
+extern int cpu_try_recover(int);
+extern int cpu_try_cancel(int);
+extern int cpu_try_answer_throw(int);
+extern int cpu_try_shake(int);
+extern int cpu_try_guard(int);
+extern int cpu_try_turn(int);
+extern int cpu_try_forward(int);
+extern int cpu_try_dodge(int);
+extern int cpu_try_throw(int);
+extern int cpu_try_attack(int);
+extern int cpu_try_face(int);
 
-void F_62FD8(int v)
+/* Asks the reasons for each mode of the computer player in turn until one is chosen. Other lists
+   while it can't act. */
+void cpu_choose_mode(int v)
 {
-    if (F_62F6C() != 0)
+    if (cpu_stop_if_attack_landed() != 0)
         return;
     if (v & 1) {
         if (v & 2) {
-            v = F_637F8(v);
+            v = cpu_try_guard_attack(v);
             if (v & 2) {
-                v = F_631F4(v);
+                v = cpu_try_rise(v);
                 if (v & 2) {
-                    v = F_6368C(v);
+                    v = cpu_try_recover(v);
                     if (v & 2) {
-                        v = F_63454(v);
+                        v = cpu_try_cancel(v);
                         if (v & 2) {
-                            v = F_636FC(v);
+                            v = cpu_try_answer_throw(v);
                             if (v & 2) {
-                                v = F_63754(v);
+                                v = cpu_try_shake(v);
                                 if (v & 2) {
-                                    v = F_6351C(v);
+                                    v = cpu_try_guard(v);
                                 }
                             }
                         }
@@ -49,21 +48,21 @@ void F_62FD8(int v)
         }
     } else {
         if (v & 2) {
-            v = F_6368C(v);
+            v = cpu_try_recover(v);
             if (v & 2) {
-                v = F_63114(v);
+                v = cpu_try_turn(v);
                 if (v & 2) {
-                    v = F_63140(v);
+                    v = cpu_try_forward(v);
                     if (v & 2) {
-                        v = F_635FC(v);
+                        v = cpu_try_dodge(v);
                         if (v & 2) {
-                            v = F_6351C(v);
+                            v = cpu_try_guard(v);
                             if (v & 2) {
-                                v = F_63308(v);
+                                v = cpu_try_throw(v);
                                 if (v & 2) {
-                                    v = F_63228(v);
+                                    v = cpu_try_attack(v);
                                     if (v & 2) {
-                                        v = F_63780(v);
+                                        v = cpu_try_face(v);
                                     }
                                 }
                             }
@@ -73,5 +72,5 @@ void F_62FD8(int v)
             }
         }
     }
-    cur->w54 = v;
+    cur->cpu_flag = v;
 }

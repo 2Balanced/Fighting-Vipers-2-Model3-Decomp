@@ -3,7 +3,8 @@
 
 short D_279C04 = 2048;
 
-void F_6BA48(unsigned short *p, int flags)
+/* Turns one wheel: bits 1 forward, 2 back, 4 slow, 8 fast. */
+void turn_wheel(unsigned short *p, int flags)
 {
     short v = D_279C04;
 

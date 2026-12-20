@@ -1,37 +1,27 @@
 /* FUNC 0x606D0 0x80 */
 /* RODATA 0xB1720 */
-typedef struct {
-    int flags;        /* 0x0 */
-    char pad1[0x10];
-    float f14;        /* 0x14 */
-    char pad2[0x90];
-    float fa8;        /* 0xa8 */
-} Selected;
+#include "player.h"
+#include "task.h"
 
-typedef struct {
-    int flags;        /* 0x0 */
-    char pad[4];
-    signed char idx;  /* 0x8 */
-} Current;
+register Entry *cur asm("r12");
+extern Player *D_7511C, *D_75120;
 
-register Current *cur asm("r12");
-extern Selected *D_7511C, *D_75120;
-
-void F_606D0(void)
+/* The player is done when the fighter chosen stands on the ground. */
+void entry_check_done(void)
 {
-    Current *o = cur;
-    Selected *tbl[4];
-    Selected *sel;
+    Entry *o = cur;
+    Player *tbl[4];
+    Player *sel;
     int flags;
 
     tbl[0] = D_7511C;
     tbl[1] = D_75120;
-    sel = tbl[o->idx];
-    if (!(sel->flags & 1))
+    sel = tbl[o->no];
+    if (!(sel->flag & 1))
         return;
-    flags = o->flags;
+    flags = o->flag;
     if (!(flags & 0x20))
         return;
-    if (sel->f14 <= sel->fa8 + 0.0)
-        o->flags = flags | 8;
+    if (sel->pos.y <= sel->ypos_adjust + 0.0)
+        o->flag = flags | 8;
 }

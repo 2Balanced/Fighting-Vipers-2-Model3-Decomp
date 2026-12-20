@@ -24,7 +24,8 @@ up to date.
 
 The whole program is source now (2026-12-19): the compiled C (1,124 functions of the game
 and the 8 of the C library), the hand-written assembly (1,143 routines), and the tables and
-texts. The 2D graphics still come from the original image, so building needs your own dump.
+texts. All routines but 23 of the C functions have a name and a comment on what they do.
+The 2D graphics still come from the original image, so building needs your own dump.
 This repository contains no game files.
 
 | Read | About |
@@ -108,7 +109,7 @@ checked to assemble back to the same word.
 | `src/game/`, `src/libc/` | The C: one function per file (several where they share a constant pool), with its tables |
 | `src/asm/`, `src/boot/` | The hand-written assembly, by subject. `src/asm/effects/` has a file for each effect of the stages |
 | `src/data/` | Tables, texts and variables: the moves, the fighters' commands, the stages, the debug windows |
-| `include/` | `ppc.h` for the C; the macros the assembly and the tables are written with (`asm.inc`, `model3.inc`, `move.inc`, `command.inc`, `window.inc`, `sound.inc`); `motions.inc`, the names of the 3,003 motions |
+| `include/` | The structures that the C files share, by subject: `player.h` is the record of a fighter, `task.h`, `camera.h`, `cpu.h` and `coli.h` those of other tasks, `move.h` and `moves.h` the moves, and so on. `ppc.h` has plain assembly for the C. The macros the assembly and the tables are written with (`asm.inc`, `model3.inc`, `move.inc`, `command.inc`, `window.inc`, `sound.inc`); `motions.inc`, the names of the 3,003 motions |
 | `docs/` | The interactive map; `docs/progress/` is written by the build |
 | `tools/build.py` | The build; `asmgen.py` writes the listings, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
 | `tools/asmsrc.py`, `tools/flagnames.py` | Turned the listings into the files of `src/asm/`: macros for the fixed sequences, names for hardware and data; the game's own names for flags and states |
@@ -155,20 +156,28 @@ variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 
 ## Names
 
-Functions and data are named by address (`F_3A0AC`, `D_591D14`) until somebody knows what they
-are for. The assembly routines all have names. A few of them are the original's: the program
-holds lists that pair names with routines, such as the tasks' (`src/data/tasks.s`), and messages
-that name themselves. The others are ours. To rename something, change it in
-`config/fvipers2/symbols.txt` and in the sources that use it.
+All routines have names but 23 of the C functions, whose code doesn't show what they are for; 15 of
+those are empty. They are named by address (`F_67900`), and so are all variables and tables
+(`D_591D14`). Some names are the original's: the program holds lists that pair names with
+routines, such as the tasks' (`src/data/tasks.s`), messages that name themselves, and debug
+windows that name states, flags and fields (`src/data/menus.s`). The others are ours.
+
+To rename something, change it in `config/fvipers2/symbols.txt` and in the sources that use it.
+The name of a C file doesn't change: it is the address of its first function.
+
+A structure that several C files use is in a header in `include/`, with the offset of each
+field. The code shows no purpose for a field that has a letter and its offset for a name
+(`w5FA8`); most of those are only cleared when a round begins. A `pad` is a stretch that no C
+function touches.
 
 ## Decompiling a function
 
 This is how each C file was made, and how to make another version of one:
 
-1. Read its generated asm, e.g. `build/fvipers2/asm/game/F_3A0AC.s`.
+1. Read its generated asm, e.g. `build/fvipers2/asm/game/windows_count_open.s`.
 2. Write `src/game/f3a0ac.c` with `/* FUNC 0x3A0AC 0x54 */` (and `RODATA` if it
-   has constants). Name the function as `symbols.txt` does (`F_3A0AC`, or the
-   name given there). Call other functions and data by the names their own sources
+   has constants). Name the function as `symbols.txt` does. Take the structures from
+   `include/`, and call other functions and data by the names their own sources
    give them. The build tells you when no source defines one.
 3. `py -3.14 -I tools/match.py src/game/f3a0ac.c` for a side-by-side diff
    (`-v` shows the full listing even when it matches).

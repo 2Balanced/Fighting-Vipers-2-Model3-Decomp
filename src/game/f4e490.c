@@ -1,12 +1,14 @@
 /* FUNC 0x4E490 0x144 */
 /* RODATA 0xA1E18 */
-typedef struct { float x, y, z; } Vec;
+#include "vec.h"
 
-extern Vec D_58172C;
+extern Vec3 D_58172C;
 extern void xform_point_to_scratch(float, float, float);
 extern short atan2_angle(float, float);
 
-int F_4E490(Vec *p, Vec *out)
+/* The direction in which a part of the body faces, with its matrix loaded: where the first of the two
+   axes at p points, or the second if the first one points up or down. out gets both, turned. */
+int facing_of_axes(Vec3 *p, Vec3 *out)
 {
     float ax, ay, az, bx, by, bz;
     short base, r;

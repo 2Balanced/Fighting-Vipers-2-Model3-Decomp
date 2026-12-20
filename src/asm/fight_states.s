@@ -127,8 +127,8 @@ entry   lbl_D98C                            # fight state 17: VIC_INT
     stb     r3, 0x5DC8(r15)
     stw     r3, 0xEAC(r14)
     stw     r3, 0xEAC(r15)
-    bl      F_556A8
-    bl      F_45558
+    bl      players_clear_give_way
+    bl      coli_clear_tables
     li      r3, 10
     putb    r3, D_58FDAF
     getw    r22, D_5813F0
@@ -149,14 +149,14 @@ entry   lbl_D98C                            # fight state 17: VIC_INT
     getb    r3, D_581452
     cmpwi   r3, 3
     beq     .L_DA48
-    bl      F_72B7C
+    bl      ending_keep_match
 .L_DA48:
-    bl      F_6FE70
+    bl      count_match
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
     li      r3, 256
     putw    r3, D_58FD54
-    bl      F_5ECE0
+    bl      shorten_lost_bonus
     bl      play_stage_ambience
     getb    r3, D_58145A
     cmplwi  r3, 3
@@ -268,7 +268,7 @@ entry   lbl_DB48                            # fight state 19: NEXT_PROG_SEL
     cmplw   r3, r4
     bne     .L_DCF8
 .L_DC88:
-    bl      F_603D4
+    bl      note_who_plays
     setb    D_58FD9B, 0
     b       lbl_AC64
 .L_DC9C:
@@ -330,7 +330,7 @@ func    post_match_main_states
     getb    r3, D_58FDB8
     cmpwi   r3, 0
     bne     .L_DDC4
-    bl      F_5E920
+    bl      add_rank_points_bonus
 .L_DDC4:
     addb    D_58FDB8, 1
     setw    D_58FD54, 639
@@ -372,7 +372,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     putw    r10, D_5813F0
     setb    D_58FD9A, 7                     # GAME_DSP
     setb    D_58FD9B, 4
-    bl      F_6FF28
+    bl      count_continue
     b       lbl_AC64
     # No start yet: punch, kick or guard takes 32 frames off the timer; at its end OVER_INT
 .L_DEBC:
@@ -391,7 +391,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     setw    D_58FD54, 0
     setb    D_58FD9A, 18                    # OVER_INT
     b       lbl_AC64
-    # Two players: the loser (D_5814A9) may come back through SEL
+    # Two players: the loser may come back through SEL (D_5814A9 is the winner)
 .L_DF14:
     getb    r3, D_5814A9
     cmplwi  r3, 1
@@ -441,9 +441,9 @@ entry   lbl_DFF0                            # state 10: INTRUDE_INT
     li32    r3, sd_Glass1e_22
     bl      sound_play_game
     getw    r12, D_7511C
-    bl      F_3F874
+    bl      player
     getw    r12, D_75120
-    bl      F_3F874
+    bl      player
     li      r3, 0
     putb    r3, D_58FDA3
     putb    r3, D_58FDA6
@@ -485,7 +485,7 @@ entry   lbl_E15C                            # state 12: ENDING_INT
     obj_off D_75110
     obj_off D_75114
     obj_off D_75124
-    bl      F_3B498
+    bl      clear_text_layer
     obj_off D_7515C
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
@@ -497,19 +497,19 @@ entry   lbl_E15C                            # state 12: ENDING_INT
     getw    r3, D_7512C
     lis     r0, 0x2400
     stw     r0, 0x50(r3)
-    bl      F_5E52C
+    bl      wait_ending_colors
     getw    r3, D_58FD54
     cmpwi   r3, 0
     bc      13, 1, lbl_AC64
     li32    r3, sd_Ending
     bl      sound_play_game
-    bl      F_3D52C
-    bl      F_7245C
+    bl      load_ending_tiles
+    bl      ending_init
     addb    D_58FD9A, 1
     b       lbl_AC64
     # State 13: runs the ending
 entry   lbl_E270                            # state 13: ENDING_DSP
-    bl      F_7249C
+    bl      ending_step
     b       lbl_AC64
     # State 14: prepares the entry of the name
 entry   lbl_E278                            # state 14: NAME_INT
@@ -517,11 +517,11 @@ entry   lbl_E278                            # state 14: NAME_INT
     bl      sound_play_game
     li32    r3, sd_NonstopBass
     bl      sound_play_game
-    bl      F_69574
+    bl      name_entry_check
     getw    r12, D_7511C
-    bl      F_3F874
+    bl      player
     getw    r12, D_75120
-    bl      F_3F874
+    bl      player
     li      r3, 0
     stw     r3, 0x5DC0(r14)
     stw     r3, 0x5DC0(r15)
@@ -532,7 +532,7 @@ entry   lbl_E278                            # state 14: NAME_INT
     b       lbl_AC64
     # State 15: runs the entry of the name; at the end of the timer OVER_INT
 entry   lbl_E2CC                            # state 15: NAME_DSP
-    bl      F_696B8
+    bl      name_entry_run
     getw    r3, D_58FD54
     cmpwi   r3, 0
     bc      13, 1, lbl_AC64
@@ -540,14 +540,14 @@ entry   lbl_E2CC                            # state 15: NAME_DSP
     b       lbl_AC64
     # State 18: game over, 192 frames
 entry   lbl_E2F0                            # state 18: OVER_INT
-    bl      F_6FEEC
+    bl      count_game_over
     obj_off D_75110
     obj_off D_75114
-    bl      F_5E944
+    bl      add_rank_points_end
     getb    r3, D_58FDB8
     cmpwi   r3, 0
     bne     .L_E334
-    bl      F_5E920
+    bl      add_rank_points_bonus
 .L_E334:
     li      r3, 0
     stw     r3, 0x5DC0(r14)
@@ -664,7 +664,7 @@ entry   lbl_E4BC                            # state 20: TEST_INT
 .L_E674:
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
-    bl      F_3D5DC
+    bl      tilemap_show_crom_picture
     setb    D_58FD9B, 0
     setb    D_581464, 0
 .L_E69C:
@@ -701,7 +701,7 @@ entry   lbl_E6F4
     li      r10, 50
 .L_E750:
     putb    r10, D_58FD9B
-    bl      F_3B658
+    bl      clear_screen
 .L_E75C:
     b       lbl_AC64
 

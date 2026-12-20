@@ -24,10 +24,10 @@ func    irq_time_start
     blr
 
 # Ends the timing of the frame interrupt, after sending the tile maps, their registers and the
-# colours that have changed (F_3B308). D_2742FC gets the time it took.
+# colours that have changed (tilemap_send). D_2742FC gets the time it took.
 func    irq_time_end
     enter
-    bl      F_3B308
+    bl      tilemap_send
     mftb    r3
     putw    r3, D_274310
     getw    r4, D_27430C
@@ -80,10 +80,10 @@ func    wait_frame_part
     putb    r3, D_580E32
     blr
 
-# Ends a frame: finishes the display (F_39338, F_3B444), saves the book-keeping record, and with
-# the switch for debug displays writes how long everything took (POWER, FALSE, POLY, GP, DP). Then
-# it waits for the next interrupt of the decrementer (D_580E5F). If there have been two since the
-# last time, the frame was too long; D_580E31 counts those.
+# Ends a frame: finishes the display (windows_draw, F_3B444), saves the book-keeping record, and
+# with the switch for debug displays writes how long everything took (POWER, FALSE, POLY, GP, DP).
+# Then it waits for the next interrupt of the decrementer (D_580E5F). If there have been two since
+# the last time, the frame was too long; D_580E31 counts those.
 func    end_frame
     enter
     mfctr   r0
@@ -91,7 +91,7 @@ func    end_frame
     stw     r30, 8(r1)
     stw     r31, 0xC(r1)
     pushf   f12
-    bl      F_39338
+    bl      windows_draw
     bl      F_3B444
     bl      bookkeep_save_record
     mftb    r30
@@ -116,7 +116,7 @@ func    end_frame
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 42
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     getb    r31, D_580E31
     addi    r1, r1, -16
@@ -124,7 +124,7 @@ func    end_frame
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 43
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     getw    r31, D_580E34
     addi    r1, r1, -16
@@ -132,7 +132,7 @@ func    end_frame
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 44
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     li      r3, 0
     putw    r3, D_580E34
@@ -145,7 +145,7 @@ func    end_frame
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 45
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
     getw    r31, D_580E54
     utof    f1, r31
@@ -156,7 +156,7 @@ func    end_frame
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 46
-    bl      F_3B920
+    bl      print_int
     addi    r1, r1, 16
 .L_A2E0:
     mfspr   r3, DEC

@@ -1,25 +1,20 @@
 /* FUNC 0x4E9C0 0xA0 */
-typedef struct {
-    char pad[0x6C];
-    int w6c;                      /* 0x6C */
-    char pad1[0xB2 - 0x70];
-    short s_b2;                   /* 0xB2 */
-    char pad2[0x1AE - 0xB4];
-    short s_1ae;                  /* 0x1AE */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-register G *g2 asm("r15");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-int F_4E9C0(int a, short b)
+/* Sets in a (en_flag): the opponent is behind (0x80000000) or straight ahead (0x800000), and looks
+   away (0x40000000). */
+int facing_flags(int a, short b)
 {
     short v, w;
     unsigned short x;
 
-    v = g->s_b2;
-    w = g2->s_b2;
-    if ((g->w6c & 0x8000) || ((g->w6c & 0x20100) == 0x20100))
-        v = g->s_1ae;
+    v = g->act_yang;
+    w = g2->act_yang;
+    if ((g->mot_kind & 0x8000) || ((g->mot_kind & 0x20100) == 0x20100))
+        v = g->gyang;
 
     x = b - v - 0x555d;
     if (x <= 0x554e)

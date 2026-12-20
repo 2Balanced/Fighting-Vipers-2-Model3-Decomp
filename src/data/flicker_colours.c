@@ -1,7 +1,8 @@
 /* DATA 0x277EA4 */
 /* Colours that change every fourth frame
 
-   Two sets of 256 colours by turns (F_5CC4C, F_5E4AC). What follows the second set is not used. */
+   Two sets of 256 colours by turns (flicker_course_colors, flicker_ending_colors). What follows
+   the second set is not used. */
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 

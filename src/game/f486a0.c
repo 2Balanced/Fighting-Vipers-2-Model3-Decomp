@@ -1,31 +1,23 @@
 /* FUNC 0x486A0 0x5C */
-typedef struct {
-    char pad0[0x48];
-    unsigned char b48;          /* 0x48 */
-    char pad1[0x4C - 0x49];
-    unsigned char b4C;          /* 0x4C */
-    char pad2[0x6C - 0x4D];
-    int f6C;                    /* 0x6C */
-    int f70;                    /* 0x70 */
-    char pad3[0x603E - 0x74];
-    short f603E;                /* 0x603E */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-extern void F_4865C(void);
+register Player *g asm("r14");
+extern void start_action(void);
 
-void F_486A0(void)
+/* Start of action 16 (RUN), but not again within 16 frames. The bit z_move, which forbids it as
+   well, is in no move. */
+void start_run(void)
 {
-    int c = g->f6C;
-    unsigned char a = g->b48;
-    unsigned char b = g->b4C;
+    int c = g->mot_kind;
+    unsigned char a = g->command.b[0];
+    unsigned char b = g->action.b[0];
 
-    if (c >= 0 || !(g->f70 & 0x2000)) {
-        if (g->f603E != 0)
+    if (c >= 0 || !(g->mot_kind2 & 0x2000)) {
+        if (g->run_wait != 0)
             return;
         if (a == b)
             return;
-        g->f603E = 0x10;
-        F_4865C();
+        g->run_wait = 0x10;
+        start_action();
     }
 }

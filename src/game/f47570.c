@@ -1,52 +1,38 @@
 /* FUNC 0x47570 0x270 */
 /* RODATA 0xA1708 */
-typedef struct {
-    char pad0[0x6C];
-    int w6C;                       /* 0x6C */
-    int w70;                       /* 0x70 */
-    char pad74[0x94 - 0x74];
-    float x;                       /* 0x94 */
-    float y;                       /* 0x98 */
-    float z;                       /* 0x9C */
-    char padA0[0xC0 - 0xA0];
-    int wC0;                       /* 0xC0 */
-    char padC4[0xDE4 - 0xC4];
-    float fDE4;                    /* 0xDE4 */
-    float fDE8;                    /* 0xDE8 */
-    float fDEC;                    /* 0xDEC */
-    char padDF0[0xE8C - 0xDF0];
-    int wE8C;                      /* 0xE8C */
-} G;
+#include "coli.h"
+#include "player.h"
 
-register G *cur asm("r12");
-register G *g asm("r14");
-register G *g2 asm("r15");
+register Coli *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
 extern float D_274958, D_27495C, D_5813F8;
-extern void F_482DC(float *);
-extern void F_477E0(G *);
+extern void note_max_distance(float *);
+extern void player_push_from_wall(Player *);
 
-void F_47570(void)
+/* Pushes the fighters back from the walls, except where one is broken. */
+void coli_push_from_walls(void)
 {
     int s, f, m;
     unsigned int lim, x, z;
 
-    F_482DC(&D_274958);
-    s = g->w70 | g2->w70;
-    f = g->w6C | g2->w6C;
+    note_max_distance(&D_274958);
+    s = g->mot_kind2 | g2->mot_kind2;
+    f = g->mot_kind | g2->mot_kind;
     if (!(s & 0x100) && (f & 0x3000)) {
-        g2->fDE4 = g->fDE4 = g->fDE4 + g2->fDE4;
-        g2->fDEC = g->fDEC = g->fDEC + g2->fDEC;
+        g2->coli_wall.x = g->coli_wall.x = g->coli_wall.x + g2->coli_wall.x;
+        g2->coli_wall.z = g->coli_wall.z = g->coli_wall.z + g2->coli_wall.z;
     }
-    m = cur->wC0;
+    m = cur->wall_break;
     lim = D_5813F8 + 0.2;
-    x = (float)__builtin_fabs(g->x);
-    z = (float)__builtin_fabs(g->z);
-    if (m == 0 || (x < lim && z < lim && (g->wE8C & ~m)))
-        F_477E0(g);
-    x = (float)__builtin_fabs(g2->x);
-    z = (float)__builtin_fabs(g2->z);
-    if (m == 0 || (x < lim && z < lim && (g2->wE8C & ~m)))
-        F_477E0(g2);
-    F_482DC(&D_27495C);
+    x = (float)__builtin_fabs(g->gpos.x);
+    z = (float)__builtin_fabs(g->gpos.z);
+    if (m == 0 || (x < lim && z < lim && (g->touch_org & ~m)))
+        player_push_from_wall(g);
+    x = (float)__builtin_fabs(g2->gpos.x);
+    z = (float)__builtin_fabs(g2->gpos.z);
+    if (m == 0 || (x < lim && z < lim && (g2->touch_org & ~m)))
+        player_push_from_wall(g2);
+    note_max_distance(&D_27495C);
 }

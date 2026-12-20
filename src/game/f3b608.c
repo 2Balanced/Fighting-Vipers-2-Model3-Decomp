@@ -1,9 +1,10 @@
 /* FUNC 0x3B608 0x24 */
-extern void F_3B4CC(void);
-extern void F_3B568(void);
+extern void clear_layer_1(void);
+extern void clear_layer_3(void);
 
-void F_3B608(void)
+/* Clears layers 1 and 3. Nothing calls it. */
+void clear_layers_1_3(void)
 {
-    F_3B4CC();
-    F_3B568();
+    clear_layer_1();
+    clear_layer_3();
 }

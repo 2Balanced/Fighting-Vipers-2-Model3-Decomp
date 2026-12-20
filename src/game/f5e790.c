@@ -2,10 +2,12 @@
 /* RODATA 0xB1498 */
 extern unsigned short D_212670[], D_2127C4[], D_212AF8[], D_21301C[], D_2135A0[];
 extern unsigned short D_213A94[], D_214068[], D_21455C[], D_214940[], D_215284[];
-extern void F_3BB44(int, short, short);
-extern void F_3BD08();
+extern void draw_picture_clipped(int, short, short);
+extern void draw_tiles_clipped();
 
-void F_5E790(unsigned char n, short x, short y)
+/* A name (n up to 15) or a page of the staff (from 21 on) at (x, y); it may be partly beyond the
+   screen. */
+void draw_ending_text(unsigned char n, short x, short y)
 {
     unsigned short a[16] = {
         0xBE, 0xC0, 0xC3, 0xC4, 0xC6, 0xC8, 0xCA, 0xCC,
@@ -19,10 +21,10 @@ void F_5E790(unsigned char n, short x, short y)
     };
 
     if (n <= 0xF)
-        F_3BB44(a[n], x, y);
+        draw_picture_clipped(a[n], x, y);
     else {
         unsigned char k = n - 0x15;
 
-        F_3BD08(d[k], 0x16, x + b[k], y + c[k]);
+        draw_tiles_clipped(d[k], 0x16, x + b[k], y + c[k]);
     }
 }

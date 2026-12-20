@@ -7,7 +7,8 @@ extern unsigned char D_279641;
 unsigned char D_27963B = 0;
 unsigned char D_27963C = 0;
 
-void F_5DB64(void)
+/* Puts the two sliding lines of text back outside the screen. */
+void slide_lines_reset(void)
 {
     short *p;
     int zero = 0;

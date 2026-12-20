@@ -15,7 +15,7 @@
 
     .text
 
-# Does nothing. F_38BB8, the start of the program, calls it.
+# Does nothing. game_main, the start of the program, calls it.
 func    bookkeep_empty
     blr
 
@@ -141,7 +141,7 @@ func    init_bookkeep
     return
 
 # Sets the settings of the game to what they are at the first start (D_120D24) and hands those for
-# the coins to the variables that use them (F_6DD74).
+# the coins to the variables that use them (coin_settings_load).
 func    init_bookkeep_assignment
     enter
     addr    r3, D_120520
@@ -149,7 +149,7 @@ func    init_bookkeep_assignment
     li      r5, 60
     srwi    r5, r5, 2
     bl      copy_word_block
-    bl      F_6DD74
+    bl      coin_settings_load
     return
 
 # Sets everything that is kept in the battery RAM to what it holds at the first start.
@@ -195,9 +195,9 @@ func    bookkeep_save_all
     bl      save_bookkeep_assignment
     return
 
-# Windows TEXTURE_TEST and VROM_TEXTURE_TEST: draws model 0x1204 at the place set in the window
+# Windows TEXTURE_TEST and VROM_TEXTURE_TEST: draws a flat sheet, model 0x1204, at the place set there
 # (xpos, ypos, zpos), seen without the camera.
-func    draw_model_1204
+func    draw_texture_sheet
     enter
     stw     r16, 4(r1)
     stw     r17, 8(r1)
@@ -232,9 +232,9 @@ func    draw_model_1204
     lwz     r16, 4(r1)
     return
 
-# Draws model 0x1288, which shows where the light comes from, at (0, 1, 0), turned by the two
+# Draws an arrow, model 0x1288, which shows where the light comes from, at (0, 1, 0), turned by the two
 # angles D_580EC4 and D_580EC0. The test of the lights calls it.
-func    draw_model_1288
+func    draw_light_arrow
     enter
     stw     r16, 4(r1)
     stw     r17, 8(r1)
@@ -267,9 +267,10 @@ func    draw_model_1288
     lwz     r16, 4(r1)
     return
 
-# Draws model 0x12D4 at the middle of the body of the fighter D_580DF8, turned by the angles
-# D_580DD0 and D_580DCE, and once more with the matrix D_580DC8.
-func    draw_model_12d4_twice
+# Draws the three axes, model 0x12D4, at the middle of the body of the fighter D_580DF8, turned by the
+# angles of the light in the film (D_580DD0 and D_580DCE, LIGHTANG), and once more with the matrix
+# D_580DC8.
+func    draw_light_axes
     enter
     stw     r16, 4(r1)
     stw     r17, 8(r1)

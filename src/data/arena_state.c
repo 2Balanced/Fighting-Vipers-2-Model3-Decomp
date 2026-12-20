@@ -1,8 +1,8 @@
 /* DATA 0x2797A4 */
 /* What the arena shows
 
-   D_2797A8 is 1 when walls are drawn from every side. The rest belongs to the plates that swing
-   in the stage FURNACE. */
+   D_2797A8 is 1 when walls are drawn from every side. The rest belongs to the chains on the walls
+   of the stage ROOM_00, which swing after a blow: angle, direction and how often, for each wall. */
 
 float D_2797A4 = 0;
 

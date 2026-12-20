@@ -1,7 +1,8 @@
 /* FUNC 0x6D224 0x70 */
 extern signed char D_120556;
 
-void F_6D224(signed char dir)
+/* ROUND TIME(VS): 20 to 60 seconds in steps of five. */
+void change_round_time_vs(signed char dir)
 {
     signed char v = D_120556;
 

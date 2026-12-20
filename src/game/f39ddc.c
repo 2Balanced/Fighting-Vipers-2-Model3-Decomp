@@ -1,22 +1,18 @@
 /* FUNC 0x39DDC 0x64 */
-typedef struct {
-    char pad[0x29];
-    unsigned char a;                  /* 0x29 */
-    char pad1[0x2B - 0x2A];
-    unsigned char b;                  /* 0x2B */
-} Obj;
+#include "window.h"
 
-extern Obj *D_79F58[];
-extern void F_3B498(int);
+extern Window *D_79F58[];
+extern void clear_text_layer(int);
 
-void F_39DDC(int i)
+/* Moves a window down. */
+void window_move_down(int i)
 {
-    Obj *p;
+    Window *p;
 
     if (i != -1) {
-        F_3B498(i);
+        clear_text_layer(i);
         p = D_79F58[i];
-        if (p->a + p->b + 3 <= 0x3E)
-            p->a++;
+        if (p->y + p->h + 3 <= 0x3E)
+            p->y++;
     }
 }

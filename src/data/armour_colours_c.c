@@ -1,7 +1,8 @@
 /* DATA 0x277C04 */
 /* Colours when all the armour is lost
 
-   Seven tables for each half, shown in twelve steps, up and back down (F_5C870). */
+   Seven tables for each half, shown in twelve steps, up and back down
+   (glow_super_ko_colors). */
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 

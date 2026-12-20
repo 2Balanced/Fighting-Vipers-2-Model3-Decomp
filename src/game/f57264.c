@@ -1,35 +1,30 @@
 /* FUNC 0x57264 0xAC */
-extern void F_678AC();
+#include "cloth.h"
+#include "player.h"
+#include "trail.h"
+
+extern void view_set_priority();
 extern void pmg_draw_node_matrix();
-extern void F_67834(void);
+extern void pmg_new_node(void);
 extern void mtx_push(void);
 extern void mtx_identity(void);
 extern void mtx_pop(void);
 
-typedef struct {
-    char pad[8];
-    signed char b8;
-} Cfg;
+extern Trail D_407368[][11];
+extern RamObject D_4065A8[][11];
 
-typedef struct {
-    int value;
-    char pad[0x34C];
-} Item;
-
-extern Item D_407368[][11];
-extern char D_4065A8[][11][0xA0];
-
-void F_57264(Cfg *c)
+/* Draws the trails of one fighter. */
+void player_draw_trails(Player *p)
 {
-    int idx = c->b8;
+    int idx = p->no;
     int i;
 
-    F_678AC(2);
-    F_67834();
+    view_set_priority(2);
+    pmg_new_node();
     mtx_push();
     mtx_identity();
     for (i = 0; i < 11; i++)
-        if (D_407368[idx][i].value)
-            pmg_draw_node_matrix(D_4065A8[idx][i]);
+        if (D_407368[idx][i].on)
+            pmg_draw_node_matrix(&D_4065A8[idx][i]);
     mtx_pop();
 }

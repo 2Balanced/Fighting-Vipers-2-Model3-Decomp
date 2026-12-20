@@ -3,16 +3,17 @@ extern unsigned char D_58FD9B;
 extern int D_58FD54;
 extern unsigned char D_580B48;
 
-extern void F_3B5E4(void);
-extern void F_6A974(void);
+extern void clear_layers_0_2(void);
+extern void name_entry_save(void);
 extern void bookkeep_save_rankings(void);
 
-void F_6A924(void)
+/* Ends the input and saves the name. */
+void name_entry_done(void)
 {
     D_58FD9B = 2;
     D_58FD54 = 0x80;
     D_580B48--;
-    F_3B5E4();
-    F_6A974();
+    clear_layers_0_2();
+    name_entry_save();
     bookkeep_save_rankings();
 }

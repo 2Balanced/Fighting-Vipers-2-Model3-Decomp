@@ -1,21 +1,19 @@
 /* FUNC 0x394A8 0x54 */
-typedef struct {
-    char pad[0xC];
-    int (*fn)();          /* 0xC */
-} Obj;
+#include "window.h"
 
-extern int F_3A100(void);
-extern int F_3A14C(void);
-extern Obj *D_79F58[];
+extern int window_get_front(void);
+extern int window_get_top(void);
+extern Window *D_79F58[];
 
-void F_394A8(void)
+/* Calls the front window's routine. */
+void windows_call_front(void)
 {
-    int i = F_3A100();
-    Obj *o;
+    int i = window_get_front();
+    Window *o;
 
     if (i == -1)
-        i = F_3A14C();
+        i = window_get_top();
     o = D_79F58[i];
-    if (o->fn)
-        o->fn(o);
+    if (o->front)
+        o->front(o);
 }

@@ -1,32 +1,20 @@
 /* FUNC 0x647A0 0x510 */
 /* RODATA 0xB1CB8 */
 /* DATA 0x2797BC */
-typedef struct {
-    float x, y, z;
-} Vec;
-
-typedef struct {
-    char pad0[0x10];
-    float f10, f14, f18;           /* 0x10 */
-    char pad1C[0xC0 - 0x1C];
-    int wC0;                       /* 0xC0 */
-    char padC4[0xE2 - 0xC4];
-    unsigned char bE2;             /* 0xE2 */
-    char padE3[0xEC - 0xE3];
-    float mEC[12];                 /* 0xEC */
-    float m11C[12];                /* 0x11C */
-} Cam;
+#include "camera.h"
+#include "coli.h"
 
 extern const float D_B1BB4[];
 extern const int D_B1C20[], D_B1C34[], D_B1C48[], D_B1C5C[], D_B1C70[], D_B1C84[], D_B1C98[];
 extern unsigned char D_58FD9F, D_58145A, D_581895, D_2797A8;
 extern int D_581738;
 extern float D_580D58, D_5813F8, D_581400, D_2797A4;
-extern Cam *D_7515C, *D_75124;
-extern void mtx_push(void), mtx_pop(void), F_653BC(void);
+extern Camera *D_7515C;
+extern Coli *D_75124;
+extern void mtx_push(void), mtx_pop(void), arena_show_all_walls(void);
 extern void mtx_load(float *);
-extern void mtx_vec_to(Vec *, float, float, float);
-extern void F_67408(int, float *, unsigned char *);
+extern void mtx_vec_to(Vec3 *, float, float, float);
+extern void points_outside_view(int, float *, unsigned char *);
 
 /* The eight corners of a box, seen from the middle of its floor. */
 float D_2797BC[] = {
@@ -34,33 +22,36 @@ float D_2797BC[] = {
     1.0, 1.0, 1.0, 1.0, 1.0, -1.0,
 };
 
-void F_647A0(void)
+/* Works out which walls and corners of the arena the camera sees, from which side, and which walls
+   are broken, into D_581738. idx has the four corners of each wall, but the last one of the third wall
+   should be 6: a slip of the original. */
+void arena_find_visible_walls(void)
 {
     float v[4][2] = { { 0, -6.0f }, { -6.0f, 0 }, { 0, 6.0f }, { 6.0f, 0 } };
-    Vec d;
+    Vec3 d;
     float p[24];
     unsigned char idx[4][4] = { { 0, 3, 7, 4 }, { 1, 0, 4, 5 }, { 2, 1, 5, 4 }, { 3, 2, 6, 7 } };
     unsigned char out[8];
-    Cam *cam = D_7515C;
+    Camera *cam = D_7515C;
     float cx, cz, x, z;
     unsigned int i;
 
     D_581738 = 0;
     D_580D58 = D_5813F8 / 6.0;
-    cx = cam->f10;
-    cz = cam->f18;
+    cx = cam->pos.x;
+    cz = cam->pos.z;
     mtx_push();
-    if (D_58145A == 3 && D_7515C->bE2 == 3 && D_581895 != 0)
-        mtx_load(D_7515C->m11C);
+    if (D_58145A == 3 && D_7515C->cam_mode == 3 && D_581895 != 0)
+        mtx_load(D_7515C->view2);
     else
-        mtx_load(cam->mEC);
+        mtx_load(cam->view);
     mtx_vec_to(&d, 0, 0, -1.0f);
     for (i = 0; i < 8; i++) {
         p[i * 3] = D_2797BC[i * 3] * D_5813F8;
         p[i * 3 + 1] = D_2797BC[i * 3 + 1] * D_581400;
         p[i * 3 + 2] = D_2797BC[i * 3 + 2] * D_5813F8;
     }
-    F_67408(8, p, out);
+    points_outside_view(8, p, out);
     mtx_pop();
     for (i = 0; i < 4; i++) {
         z = D_580D58 * v[i][1] * D_B1BB4[D_58FD9F] - cz;
@@ -77,10 +68,10 @@ void F_647A0(void)
         }
     }
     for (i = 0; i < 4; i++) {
-        if (D_75124->wC0 & D_B1C98[i])
+        if (D_75124->wall_break & D_B1C98[i])
             D_581738 |= D_B1C70[i];
     }
-    F_653BC();
+    arena_show_all_walls();
     if (D_2797A8 == 0) {
         for (i = 0; i < 4; i++) {
             x = p[i * 3] - D_2797A4 - cx;

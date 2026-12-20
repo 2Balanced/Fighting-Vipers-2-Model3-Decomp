@@ -1,5 +1,6 @@
 /* FUNC 0x74750 0x28 */
-void F_74750(int c)
+/* Sends a byte to the billboard for long enough that it is seen. */
+void billboard_write(int c)
 {
     volatile unsigned char *p = (volatile unsigned char *)0xFE040010;
     int i;

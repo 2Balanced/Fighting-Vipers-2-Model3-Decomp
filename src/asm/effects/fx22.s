@@ -62,7 +62,7 @@ func    fx22_start_and_run
     enter
     lfs     f1, 0x94(r14)
     lfs     f2, 0x9C(r14)
-    bl      F_44860
+    bl      ground_height
     getf    f2, D_127D10                    # -90.0
     fcmpu   cr0, f1, f2
     bgt     .L_2BEBC
@@ -103,7 +103,7 @@ func    fx22_step_object
     li      r3, 11
     lhz     r4, 2(r29)
     li      r5, 143
-    bl      F_5633C
+    bl      texture_send_vrom
     lhz     r3, 2(r29)
     getw    r6, D_591D14
     btst    r6, 26                          # game stopped

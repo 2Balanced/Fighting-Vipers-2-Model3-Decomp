@@ -1,22 +1,16 @@
 /* FUNC 0x635FC 0x90 */
 /* RODATA 0xB19E8 */
-typedef struct {
-    char pad[0x90];
-    float speed;
-} Globals;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xAB];
-    unsigned char type;
-} Obj;
+register Player *g asm("r14");
+register Cpu *cur asm("r12");
 
-register Globals *g asm("r14");
-register Obj *cur asm("r12");
+extern unsigned char cpu_random(void);
+extern int cpu_set_mode(int, int);
 
-extern unsigned char F_6475C(void);
-extern int F_62F50(int, int);
-
-int F_635FC(int flags)
+/* Chooses mode 10 (yoke) when the opponent is close, by chance. */
+int cpu_try_dodge(int flags)
 {
     unsigned int v;
     unsigned char limit;
@@ -25,16 +19,16 @@ int F_635FC(int flags)
         return flags;
     if (flags & 0x20000)
         return flags;
-    if (g->speed > 2.4)
+    if (g->en_dist > 2.4)
         return flags;
     if (flags & 0x4000) {
-        v = F_6475C();
-        limit = cur->type;
+        v = cpu_random();
+        limit = cur->rate.yoke;
     } else {
-        v = F_6475C();
-        limit = cur->type >> 2;
+        v = cpu_random();
+        limit = cur->rate.yoke >> 2;
     }
     if (v < limit)
-        flags = F_62F50(flags, 10);
+        flags = cpu_set_mode(flags, 10);
     return flags;
 }

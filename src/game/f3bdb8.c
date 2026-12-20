@@ -1,14 +1,12 @@
 /* FUNC 0x3BDB8 0xDC */
-typedef struct {
-    unsigned short *p;
-    int k;
-} Spr;
+#include "picture.h"
 
-extern Spr D_FFDE0004[];
+extern Picture D_FFDE0004[];
 extern short D_30EDCC[], D_3111CC[], D_3139CC[], D_3159CC[];
 extern int D_274640;
 
-void F_3BDB8(int n, short x, short y, short mode)
+/* Puts spaces where picture n was. */
+void erase_picture(int n, short x, short y, short mode)
 {
     short *p;
     unsigned short *s;
@@ -29,7 +27,7 @@ void F_3BDB8(int n, short x, short y, short mode)
         p = D_30EDCC;
         break;
     }
-    s = D_FFDE0004[n].p;
+    s = D_FFDE0004[n].map;
     w = s[0];
     h = s[1];
     p += y * 64 + x;

@@ -3,7 +3,9 @@
 What `gcc-960510-sega` does with C, sorted by what you see in the original
 listing. Everything here was found while matching functions of this game; the
 function named after a rule is where it was seen, and its source in `src/game/`
-shows the exact form. RESEARCH.md has the history (how the compiler was found,
+shows the exact form. The file has the function's address for a name, which
+`config/fvipers2/symbols.txt` gives (several in one file: the first one's). RESEARCH.md has
+the history (how the compiler was found,
 which gaps it had), this file is the reference.
 
 Contents: [where to start](#where-to-start) ·
@@ -22,7 +24,7 @@ Contents: [where to start](#where-to-start) ·
 2. **Same length, instructions in another order:** for a short run of
    independent statements try every order first (`tools/permute.py`, or
    `wave.py`'s order search). It is fast and was the answer more often than
-   any theory (F_550F0, F_4CB98, F_44D08).
+   any theory (player_look_at_foe, act_throw_reversal, coli_step).
 3. **Same instructions, other registers:** read the allocator's numbers
    (`tools/gcc/dump.sh`, `-dl` and `-dg`) and see
    [which register](#which-register-a-value-gets).
@@ -31,21 +33,26 @@ Contents: [where to start](#where-to-start) ·
 5. **The open questions can be listed** (order, float or double, in place or
    through a temporary, `?:` or `if`/`else`): let `tools/variants.py` compile every
    combination, about 400 a second. If tens of thousands of orders change nothing,
-   the cause is not the order but how often a value is named (F_55938).
+   the cause is not the order but how often a value is named (curve_hermite).
 
 `tools/side.py` prints both listings lined up. A byte match is not the last word:
-look at what the C says. F_5012C matched as a file of its own with
+look at what the C says. stage_test2_step matched as a file of its own with
 `float zero = 0.0f; … if (zero == 0.0f)`, which only filled a word of the pool that
 belongs to the neighbour's string. `tools/build.py` finds two files that claim the
-same bytes, and a `FUNC` range its code does not fill (F_67274 had been hidden in
-one).
+same bytes, and a `FUNC` range its code does not fill (tower_draw_parts had been hidden
+in one).
 
 Register variables come first: a file that uses `cur` (r12), `g` (r14) or `g2`
 (r15) declares them, and so does a file whose function uses r14, r15 or the
-count register for something else (F_341EC, F_5805C, F_3E9F0). `g`/`g2` left
+count register for something else (jtag_find_chips, cloth_step, vsprintf). `g`/`g2` left
 out change the hoisting threshold of every loop. Reserving r12 is the default
-(`-ffixed-12`); nine functions need it and F_73970 needs the opposite (a
-`FLAGS` line with the complete flag list).
+(`-ffixed-12`); nine functions need it and demo_draw_fighter_things needs the opposite
+(a `FLAGS` line with the complete flag list).
+
+That is why the headers in `include/` hold structures only. Which register variables and
+prototypes a file sees changes its code, so every file declares its own. The same function
+can even have two prototypes: the type of a parameter decides where its extension is done
+([calls](#calls-and-prototypes)).
 
 ## The passes, in order
 
@@ -58,51 +65,52 @@ cross-jumping.
 What follows from that order:
 - Cross-jumping is after both scheduling passes. If a computation is complete
   before the next statement starts, it was written out in both arms of the `if`
-  before it (F_71300).
+  before it (course_choose_match).
 - `flow` counts references before `combine` merges instructions, and the counts
   are not corrected. C that combine folds away still moves registers.
 - A test whose arms become empty in `flow` keeps its labels until `jump` 5. It
   leaves no instruction but stops cse (see [stand-ins](#stand-ins)).
 - The `do { … } while (0)` of a macro leaves loop notes: cse 1 stops at them and
-  the scheduler does not move anything across. F_43D18 needs them, F_32F60 must
-  not have them (a plain `{ … }` macro).
+  the scheduler does not move anything across. player_hold_guard needs them,
+  database_load must not have them (a plain `{ … }` macro).
 
 ## Loads and known values (cse)
 
 - **Nothing read through `g`, `g2` or `cur` is remembered.** Each `g->x` in the
-  source is a load. One load used twice was read into a local (F_43E84,
-  F_464C4, F_431F4, F_626BC).
+  source is a load. One load used twice was read into a local (player_take_damage,
+  coli_set_direction, start_move, cpu_look).
 - **A value known to be constant is always replaced by the constant**, through
   any width. A register copy of a zero (`mr r11,r30` with r30 = 0) means the
-  compiler did not know it was 0 at that point (F_60798).
+  compiler did not know it was 0 at that point (draw_select_credits).
 - **What ends that knowledge:** a label with two uses, a label that is not the
   target of a followed jump, loop notes (cse 1 only), or a skipped block that
   sets the variable. Known values survive a plain `if` without `else`.
 - After `if (x != 0) return;` the compiler does not know that x is 0.
 - The same address loaded twice nearby and not merged: two different symbols or
-  offsets in the source (F_33E68). `D[0]` with a constant index gives the direct
-  address; `Book *b = &D; b->b180[0]` gives base + offset kept across calls
-  (F_5C050).
+  offsets in the source (jtag_self_test). `D[0]` with a constant index gives the direct
+  address; `Bookkeeping *b = &D; b->left[0]` gives base + offset kept across
+  calls (draw_adv_credits).
 - Globals that are plain scalars stay known across stores through struct pointers:
-  `D_75130->x = …;` ten times loads D_75130 once (F_59380).
+  `D_75130->x = …;` ten times loads D_75130 once (set_wind).
 - `lis/addi` of a table, `lis` of a global, then the index (`rlwinm`), then the
   global's `lwz`: the table sits in a local pointer and the whole index is written
-  out for each field, `t[i & 0xFF].x` (F_59380). With `s = &T[i & 0xFF]` the index
+  out for each field, `t[i & 0xFF].x` (set_wind). With `s = &T[i & 0xFF]` the index
   comes first.
-- `D_27967C[o->b8] = D_27967C[o->b8];` stays as load and store (F_5F340).
+- `D_27967C[o->b8] = D_27967C[o->b8];` stays as load and store (entry_move_cursor).
 - A copy that survives and stands before the branch is a value that passed
   through a change of width or sign: `unsigned short u = x; short px = u;`
-  (F_5DBA8, F_5DFA8, F_41250), `unsigned char x = g->b & 0xF;` compared twice
-  (F_48EB4), or a second variable set from the first (F_438B0).
+  (draw_slide_line, draw_slide_number, player_jump_frames), `unsigned char x = g->b &
+  0xF;` compared twice (start_step), or a second variable set from the first
+  (move_damage_by_distance).
 - `lwzx r9; mr r10,r9; lbzu r0,0xc(r10)` is
   `p = T[i]; p += 0xC; f = (Follow *)p; if (f->b0 == 2)` with two variables
-  (F_44980; the same idiom as F_411CC).
+  (check_move_frames; the same idiom as find_move_command).
 - `k = expr; x = k;` directly after each other is folded before references are
   counted, so it changes nothing.
 - A store through a byte pointer makes the compiler forget known globals
-  (F_55C00).
+  (texture_load_first).
 - A field that is loaded and never used is a test with two equal arms
-  (F_4A084) or a local set before a test (F_4BF94).
+  (act_run) or a local set before a test (act_throw_kind).
 
 ## Order of instructions (the scheduler)
 
@@ -114,37 +122,37 @@ goes first (float operations before loads).
 
 - **A value set only once in the whole function is placed right before its first
   use.** If a load stands one place off, change how often its variable is set:
-  - set twice to free it: `src = T[n]; src += X;` (F_56814),
-    `z = … - cz; z += D;` (F_647A0), `int ret = 0; … ret = 1; … return ret;`
-    with one shared `return` (F_45EA0), or one variable shared by two unrelated
-    branches (F_4A240: `h = 0.4f` in one arm, `h = z - cz` in another);
-  - set once to tie it: later changes go into a second variable (F_6457C).
+  - set twice to free it: `src = T[n]; src += X;` (send_model),
+    `z = … - cz; z += D;` (arena_find_visible_walls), `int ret = 0; … ret = 1; … return
+    ret;` with one shared `return` (player_attack_hits), or one variable shared by two
+    unrelated branches (act_jump: `h = 0.4f` in one arm, `h = z - cz` in another);
+  - set once to tie it: later changes go into a second variable (cpu_run_sequence).
   - This holds before register allocation only. In the second pass ties keep the
     order of the first.
   - A set that combine merges away does not count as the second one. With a
     store in between it does. The destination must be a whole register: a
     result narrowed to `short` is never treated this way.
 - A callee declared `int` counts as setting r3 a second time, one declared
-  `void` does not (F_4D750, `extern void F_42E38(unsigned short);`).
+  `void` does not (act_throw_ready, `extern void set_motion(unsigned short);`).
 - `c &= 0xE0000000; b |= c; F(a, b, 1);` and `F(a, b | c, 1)` order the loads
-  differently (F_489A4).
+  differently (start_jump).
 - Independent stores keep the order of the source in the first pass. The second
-  groups those that share a reused register such as r0 (F_431F4). So
+  groups those that share a reused register such as r0 (start_move). So
   `li r9,0; stb; stb` ahead of other stores means the two byte stores are apart
-  in the source (F_4B650, F_4CB98).
+  in the source (act_air_recovery, act_throw_reversal).
 - A store to an array element or through a struct pointer never conflicts with a
   plain scalar at a fixed address, but does with a struct field or an array
   element at one. Two arrays never conflict. A store through a plain `int *`
-  conflicts with everything (F_73330 needs struct pointers).
+  conflicts with everything (demo_show_frame needs struct pointers).
 - Loads from a `const` table may pass any store; without `const` they keep their
-  place among the stores (F_4A8F8, F_6221C).
+  place among the stores (jump_off_wall, cpu_init).
 - Register sets may move above a call if the register survives it, so
-  `tn = tw = 0;` can stand after the call (F_70924).
+  `tn = tw = 0;` can stand after the call (draw_vs_diagram_of).
 - Arguments are set in the order of the parameters. That shows the prototype:
-  `lfs f3` before `lwz r4` made F_58884
+  `lfs f3` before `lwz r4` made cloth_out_of_body
   `(Player *, float, float, float, Shape *, Vec3 *)`.
-- Values computed ahead of a run of stores stand first in the source (F_6221C);
-  loads grouped ahead of stores are locals (F_48B88, F_49CD4).
+- Values computed ahead of a run of stores stand first in the source (cpu_init);
+  loads grouped ahead of stores are locals (jump_begin, act_hurt).
 
 ## Which register a value gets
 
@@ -159,32 +167,33 @@ copy or an in-place operation count together, and on a tie the one born first wi
 
 To move a value up or down:
 - **In-place arithmetic adds references without adding code:**
-  `dx = g->f130; dx -= g->f94; dx *= k; x += dx;` (F_4A240), `k |= 1; g->w |= k;`
-  (F_422A0), `p++; *pp = p;` (F_422A0), `x *= d; x /= n;` (F_4B144),
-  `n &= ~M; g->w84 = n;` (F_4A8F8), `a |= 0x8E000000; F((int *)a, p, n);`
-  (F_32F60). Written as one expression they take other registers (F_4BF94 needs
-  that form).
+  `dx = g->target.x; dx -= g->gpos.x; dx *= k; x += dx;` (act_jump),
+  `k |= 1; g->w |= k;` (event_weapon), `p++; *pp = p;` (event_weapon),
+  `x *= d; x /= n;` (aim_speed_at_foe), `n &= ~M; g->action_arg = n;` (jump_off_wall),
+  `a |= 0x8E000000; F((int *)a, p, n);` (database_load). Written as one expression they
+  take other registers (act_throw_kind needs that form).
 - **Results that come back in the registers the operands were loaded into** were
   updated in place: `x = cx - x; z = cz - z; r = x * c - z * s; z = x * s + z * c;
-  x = cx - r; z = cz - z;` (F_4211C). The same for a maximum: `ble L; fmr dz,dx;
-  L: fmr dx,dz` is `dx = dx > dz ? dx : dz;` (F_4855C).
+  x = cx - r; z = cz - z;` (event_turn_round_body). The same for a maximum: `ble L; fmr
+  dz,dx; L: fmr dx,dz` is `dx = dx > dz ? dx : dz;` (player_sidestep_limit).
 - **A variable reused for something else earlier** has references from there as well:
   `out = r->pts[0][n]; F(out, …);` four times gives `out` the register before the
-  loop that steps it (F_56FA8).
+  loop that steps it (player_trails).
 - `li r8,1` ahead of the first shift count in a row of `1 << n` terms: the 1 is a
-  variable, `one = 1;` (F_56430).
+  variable, `one = 1;` (texture_page_word).
 - **Using a variable in a second block makes it global**, so every local value is
-  served before it (F_4C4D4; quick check: put a live use at the start of the next
-  arm and see whether the order comes right).
+  served before it (act_thrown_kind; quick check: put a live use at the start of the
+  next arm and see whether the order comes right).
 - Block-local variables per `case` (`float s` in each arm, `Rec *r = F(…)` inside
   the block) keep a value in r3 or f0. One function-level variable gets a
-  call-saved register (F_406E8, F_4BF94, F_73784, F_73970).
+  call-saved register (players_match_throws, act_throw_kind, demo_draw_things,
+  demo_draw_fighter_things).
 - When only the numbers in a group of locals differ, change the order of their
-  statements (F_48EB4).
+  statements (start_step).
 
 More that shows in the listing:
 - `mr r28,r4` before `mr r31,r3`: the first parameter is copied to a local
-  (F_33188); `mr r25,r4` last is `fmt = fmt0;` (F_3E9F0).
+  (load_texture_list); `mr r25,r4` last is `fmt = fmt0;` (vsprintf).
 - `k = 0;` before the last call of a block gives k a call-saved register.
 - r30 and r31 never hold block-local values; those that cross a call get r29,
   r28 …. If a local value sits in r29, the first global one without a conflict
@@ -193,81 +202,85 @@ More that shows in the listing:
   it compares (0,1), (1,2), (0,1) by fixed numbers, so value 0 can be served
   first although value 1 has priority. The link register of a call counts as a
   value. Swapped r9/r11 in a table lookup means the call is not in that block:
-  both arms set `table` and `n`, and one shared call follows (F_63DC0).
+  both arms set `table` and `n`, and one shared call follows (cpu_mode_throw).
 - A register preferred by a later value is skipped by the earlier ones if it can
-  be. `and r3; or r31` instead of r0 showed two separate variables (F_4B650).
+  be. `and r3; or r31` instead of r0 showed two separate variables (act_air_recovery).
 - In `base + index` a register known to be a pointer is the base: pointer
   variable `names = it->p8; names[n]`, `T[n][0]` or a struct. A one-dimensional
-  array gives `index,base` (F_55C00, F_5CDC4, F_65968, F_647A0).
+  array gives `index,base` (texture_load_first, draw_survival_result, capsule_draw_surroundings,
+  arena_find_visible_walls).
 - `lwz r0; addic r9,r0,N` is a function-level pointer that is set several times
-  (F_46A60, F_55278, F_5C050).
+  (player_test_walls, player_look_at_foe_2, draw_adv_credits).
 - One pointer variable for two globals gets r11 while the constant gets r9
-  (F_5D690).
+  (draw_super_ko_signs).
 
 ## Branches and conditions
 
 **if/else that becomes arithmetic.** `if (c) x = 2; else x = 3;` turns into masks
 (`neg; srawi; and; ori`) when each arm is one register set. If the original
 branches, an arm holds more:
-- the store is written in each arm (F_422A0),
-- a second variable is set there (F_5B45C, see [stand-ins](#stand-ins)),
+- the store is written in each arm (event_weapon),
+- a second variable is set there (draw_join_line, see [stand-ins](#stand-ins)),
 - the same call is written in both arms: `li r3,1; beq L; li r3,2; L: bl`.
 
 Shapes worth knowing:
 
 | Listing | C |
 |---|---|
-| `neg; srawi 31; & 3; ori 2` | `if (x == 0) k = 2; else k = 3;` (F_60798) |
-| `neg; srawi; nor; andi 0x2d; andi 0x1b; or` | `j = x == 0 ? 0x2D : 0x1B;` ahead of the loop (F_575D4) |
-| `and r3,r0,r3` at the end | `if (n < 0) n = 0; return n;` (F_4B270) |
-| `srawi; subf; srawi; and; addic; or` | `if (n <= 0) n = 1;` (F_4B144) |
-| `nor r9; rlwinm r9 (&6); clrlwi r0 (&7); or` | default set at a distance: `int n = 7; … else if (x >= 8) n = 6;` (F_5E968) |
-| `and; andc; or` | `if (c) f \|= X;` (F_626BC) |
-| `xori; subfic; adde; … or.` or `mfcr; or.` | `a == K \|\| b == K` on bytes or shorts (F_406E8, F_4DE98) |
-| `rlwinm; subfic; adde` | `f = 0; if (!(A & m)) f = 1; else if (!(B & m2)) f = 1;` (F_424E0) |
-| two `addic/subfe`, then `and.` | `v != K1 && v != K2` with large constants (F_348E8) |
-| `andis. A; beq; andi. B; beq set; b end` | `if ((A && !B) \|\| (!A && B)) k = 1;` (F_53484) |
-| `andi. r0,x,0x80` on a signed byte | `x < 0` (F_70360, F_5F340) |
-| `andi.; mcrf cr1,cr0; … beq cr1` | `if (!(f & 1) && !(…)) break; if (…) { if (!(f & 1)) break; }` (F_4A8F8) |
-| `and r29,r0,r29` | `unsigned char all; all &= x;` (an `int` gives the other order, F_66BBC) |
-| `rlwimi` | assignment to a one-bit field (F_444B4) |
-| `fmr x,lim; fmuls; bge; fneg x,x` | `z *= lim / ax; if (x < 0) x = -lim; else x = lim;` (F_4A8F8) |
+| `neg; srawi 31; & 3; ori 2` | `if (x == 0) k = 2; else k = 3;` (draw_select_credits) |
+| `neg; srawi; nor; andi 0x2d; andi 0x1b; or` | `j = x == 0 ? 0x2D : 0x1B;` ahead of the loop (player_load_cloth) |
+| `and r3,r0,r3` at the end | `if (n < 0) n = 0; return n;` (frames_to_land) |
+| `srawi; subf; srawi; and; addic; or` | `if (n <= 0) n = 1;` (aim_speed_at_foe) |
+| `nor r9; rlwinm r9 (&6); clrlwi r0 (&7); or` | default set at a distance: `int n = 7; … else if (x >= 8) n = 6;` (draw_viper_rank) |
+| `and; andc; or` | `if (c) f \|= X;` (cpu_look) |
+| `xori; subfic; adde; … or.` or `mfcr; or.` | `a == K \|\| b == K` on bytes or shorts (players_match_throws, player_set_state) |
+| `rlwinm; subfic; adde` | `f = 0; if (!(A & m)) f = 1; else if (!(B & m2)) f = 1;` (event_throw_camera) |
+| two `addic/subfe`, then `and.` | `v != K1 && v != K2` with large constants (jtag_check_chips) |
+| `andis. A; beq; andi. B; beq set; b end` | `if ((A && !B) \|\| (!A && B)) k = 1;` (player_make_pose) |
+| `andi. r0,x,0x80` on a signed byte | `x < 0` (draw_vs_diagram, entry_move_cursor) |
+| `andi.; mcrf cr1,cr0; … beq cr1` | `if (!(f & 1) && !(…)) break; if (…) { if (!(f & 1)) break; }` (jump_off_wall) |
+| `and r29,r0,r29` | `unsigned char all; all &= x;` (an `int` gives the other order, draw_helicopter) |
+| `rlwimi` | assignment to a one-bit field (player_set_hands) |
+| `fmr x,lim; fmuls; bge; fneg x,x` | `z *= lim / ax; if (x < 0) x = -lim; else x = lim;` (jump_off_wall) |
 
 Tests:
 - `a && b` joins into one test when both are simple values, and branches when one
   is a field or a global, when types are mixed, or with nested `if`s. `A && B && C`
-  with a simple C becomes `A && (B & C)` (F_46F84). Two bit tests of one word are
-  merged into one mask; two tests in the listing are two `if`s (F_45D6C, F_63F58,
-  F_5F340).
+  with a simple C becomes `A && (B & C)` (player_touch_wall). Two bit tests of one word
+  are merged into one mask; two tests in the listing are two `if`s
+  (player_is_out_of_reach, cpu_mode_guard, entry_move_cursor).
 - A chain of simple tests that branches has its statement written out in every
-  arm (F_42818). `if (A) f(x); else if (n < 0) f(x); else …` (F_4A8F8).
+  arm (player_after_move). `if (A) f(x); else if (n < 0) f(x); else …` (jump_off_wall).
 - `x < N` with a positive literal becomes `x <= N - 1`. `cmpwi N` with `bge` or
-  `blt` compares with a variable or an inlined parameter (F_4A084: `int n = 8;`).
-- `ble L1; b L2` against `bgt L2; b L1`: the order of the arms (F_60584).
-- `if (x != 1) {A} else {B}` gives `cmpwi 1; beq B` with A first (F_60798).
-- `blt L; bne M; L:` on a double: two tests with their own returns (F_37CB8).
-- `if (a == K && b == K) { if (D & 1) swap } else if (b == K) swap` (F_406E8).
+  `blt` compares with a variable or an inlined parameter (act_run: `int n = 8;`).
+- `ble L1; b L2` against `bgt L2; b L1`: the order of the arms (entry_split_costumes).
+- `if (x != 1) {A} else {B}` gives `cmpwi 1; beq B` with A first (draw_select_credits).
+- `blt L; bne M; L:` on a double: two tests with their own returns (math_log).
+- `if (a == K && b == K) { if (D & 1) swap } else if (b == K) swap`
+  (players_match_throws).
 - Two identical `return` blocks are merged only if one has a label before it or
-  is jumped around (F_4EA60). Early returns that must stay apart are written as
-  `F(r); return;` in both places (F_406E8).
+  is jumped around (foe_lying_flag). Early returns that must stay apart are written as
+  `F(r); return;` in both places (players_match_throws).
 - `x = exp;` alone in an `if` is computed ahead of the branch, unless exp is a
   plain register or a constant.
 
 ## Switches
 
-- Up to four cases: a tree of compares. From five: a jump table (F_59760). A
-  table with fewer real cases has empty ones in the source (F_5E13C, F_3A4DC,
-  F_71300, F_4A8F8).
-- `cmpwi 0; beq; cmpwi 1; beq; b end`: cases 0 and 1 (F_4A240).
+- Up to four cases: a tree of compares. From five: a jump table (draw_body_figures). A
+  table with fewer real cases has empty ones in the source (draw_course_title,
+  window_draw_line, course_choose_match, jump_off_wall).
+- `cmpwi 0; beq; cmpwi 1; beq; b end`: cases 0 and 1 (act_jump).
 - `cmpwi 1; beq; ble default; cmpwi 2; beq; cmpwi 3; beq`: cases 1, 2, 3 and an
-  empty `case 0:` (F_3BA30, F_60584, F_6FC94).
-- `cmpwi 0; blt default; cmpwi 1; bgt`: `case 0: case 1:` as a range (F_60798).
-- `cmplwi 1; blt`: switch on an unsigned value (F_355CC).
-- `cmpwi 0; beq end; cmpwi 1; bne`: not a switch, two `if`s (F_5ACD4).
-- The order of the cases in the code is the order in the source (F_58E14,
-  F_57D00, F_575D4: 1, 2, 11, 3, 0, 6, 4; F_63AA0: 1 before 0).
+  empty `case 0:` (draw_picture, entry_split_costumes, count_game).
+- `cmpwi 0; blt default; cmpwi 1; bgt`: `case 0: case 1:` as a range
+  (draw_select_credits).
+- `cmplwi 1; blt`: switch on an unsigned value (test_culling_memory).
+- `cmpwi 0; beq end; cmpwi 1; bne`: not a switch, two `if`s (draw_streak_line).
+- The order of the cases in the code is the order in the source (player_draw_cloth,
+  player_move_cloth, player_load_cloth: 1, 2, 11, 3, 0, 6, 4; cpu_mode_attack: 1 before
+  0).
 - A last case that only sets a constant turns into
-  `mfcr; rlwinm; neg; nor; and; or` (F_60798).
+  `mfcr; rlwinm; neg; nor; and; or` (draw_select_credits).
 
 ## Loops
 
@@ -278,69 +291,72 @@ minus 3 for every instruction moved already; without a call it doubles.
 `insn_count` is the "N real insns" line of the `-dL` dump, taken before later
 passes delete anything.
 - If the compiler hoists too much or too little, look for a redundant operation
-  (`(x >> 16) & 0xFFFF`, F_37798) or a call written in both arms of an `if`
-  (about 9 instructions more; F_64ED8). Print calls written out in every `case`
-  raise the savings and are merged again later (F_70360, F_70924, F_6F58C).
+  (`(x >> 16) & 0xFFFF`, test_rom_checksums) or a call written in both arms of an `if`
+  (about 9 instructions more; arena_draw_walls). Print calls written out in every `case`
+  raise the savings and are merged again later (draw_vs_diagram, draw_vs_diagram_of,
+  draw_bookkeeping_choices).
 - A large constant used in several loops and loaded once before the outermost is
-  a variable (`mask = 0xFFBFE7FE;`, F_37218).
+  a variable (`mask = 0xFFBFE7FE;`, test_texture_memory).
 - `int zero = 0;` gives `li r4,0` before the loop's entry branch, a literal 0
-  behind it (F_53E74).
+  behind it (skeleton_build).
 
 **Counters and stepped pointers.**
 - A counter disappears only if everything derived from it is stepped and no
-  earlier loop uses it. `signed char` counters are never replaced (F_70360).
+  earlier loop uses it. `signed char` counters are never replaced (draw_vs_diagram).
 - The order of the steps at the loop's end is the order of the counters
-  (F_6C900). A counter kept beside stepped pointers means explicit pointers:
-  `for (i = 0, a = g->m6338; i < 28; i++, a++)` (F_53484, F_73B38, F_74078).
+  (ground_draw_visible_debug). A counter kept beside stepped pointers means explicit
+  pointers: `for (i = 0, a = g->mtx[0]; i < 28; i++, a++)` (player_make_pose,
+  demo_start_objects, object_draw).
 - `li r0,0xf; addic. r0,r0,-1; bge` is a plain `for (j = 0; j < 16; j++)` with an
-  explicit pointer (F_4F730). Count-down loops start one higher in the source
-  (F_68A9C, F_693E8).
+  explicit pointer (cell_test_draw). Count-down loops start one higher in the source
+  (armor_piece_push, armor_draw_burst).
 - `for (j = 0; j <= (signed char)(D ^ 1); j++)` tests the sign at the entry and
-  compares at the end (F_6E0E8).
+  compares at the end (draw_coin_settings).
 - `p = T[k][j]; n = *p++; m = 0; while ((unsigned int)n-- > 0)` on a signed byte:
-  `lbzx; extsb; mr r0; cmpwi r0,0; … addic -1; extsb; beq` (F_6E0E8).
+  `lbzx; extsb; mr r0; cmpwi r0,0; … addic -1; extsb; beq` (draw_coin_settings).
 - `addi r0,r31,0x6338; mr r29,r0` at a loop start: the pointer is set before calls,
-  `m = p->m6338; mtx_push(); …` (F_575D4, F_58884).
+  `m = p->mtx[0]; mtx_push(); …` (player_load_cloth, cloth_out_of_body).
 - A pointer that turns into an index computed once:
-  `q = (short *)D + pos; if (…) *q = a; else *q = b;` (F_6C900).
+  `q = (short *)D + pos; if (…) *q = a; else *q = b;` (ground_draw_visible_debug).
 - A loop that does not start with its exit test is rotated: everything up to the
   last exit test in the first 30 instructions moves to the end. A call, a label
-  or a block with its own variables stops that (F_5655C).
+  or a block with its own variables stops that (lzss_unpack).
 
 ## Floats
 
 - f0–f11 are used freely, f12, f13 and f20–f31 never, f14–f18 never in practice.
   f19 appears when f0–f11 are full, or as scratch for values on the stack; using
-  it makes the prologue save f19–f31 (F_45714, F_4A240, F_5805C).
+  it makes the prologue save f19–f31 (coli_test_bodies, act_jump, cloth_step).
 - Values the caller left in registers: `register float f22 asm("fr22");`
-  (F_52FD0).
+  (mtx_get_angles).
 - **Conversions.** `fctiwz` is a conversion to a signed int. An `unsigned int`
   target gives the long sequence with 2147483648.0. `(float)n` or `float k = n;`
   from an `unsigned short` converts unsigned; `1.0f / n` promotes to int first
   (`xoris`).
-- **Zeros into fields of mixed types** (F_44D08): `float zero = 0;` at the top,
+- **Zeros into fields of mixed types** (coli_step): `float zero = 0;` at the top,
   then `field = zero;` one by one. Unsigned fields each get the whole conversion.
-  A chain `a = b = 0` is folded, a chain through a variable is not (F_68248,
-  F_6845C). `float zero = 0;` is also how one zero is loaded again for every use
-  over several blocks (F_46F84, F_46164).
+  A chain `a = b = 0` is folded, a chain through a variable is not (armor_clear_pieces,
+  armor_throw_pieces). `float zero = 0;` is also how one zero is loaded again for every
+  use over several blocks (player_touch_wall, coli_share_push).
 - **`fmr` you can't explain** is a float widened to double: the variable is used
-  in more than one block (F_4F078, F_47D70, F_464C4), lives on (F_6670C), or came
-  from a rounded double (F_6BA9C; avoided by a single expression in F_4A240).
-- `fabs` next to its compare: `(float)__builtin_fabs(x) < 0.001` (F_554C8,
-  F_467E4); `aa = __builtin_fabs(a);` as a float variable (F_46A60). With
-  `extern float fabsf(float);` the value stays a float and no copy follows (F_4855C,
-  F_55824); declared any other way `fabsf` is a call.
+  in more than one block (set_air_throw_flags, player_slide_on_wall,
+  coli_set_direction), lives on (museum_draw_exhibits), or came from a rounded double
+  (camera_track_smooth; avoided by a single expression in act_jump).
+- `fabs` next to its compare: `(float)__builtin_fabs(x) < 0.001` (foot_give_way,
+  coli_walls); `aa = __builtin_fabs(a);` as a float variable (player_test_walls). With
+  `extern float fabsf(float);` the value stays a float and no copy follows
+  (player_sidestep_limit, curve_value_at); declared any other way `fabsf` is a call.
 - `fmadds fX,fH,fX,fX` can be `(h + 1.0f) * v`: combine rewrites it as `h * v + v`
-  because `v * 1.0` is v (F_55938).
+  because `v * 1.0` is v (curve_hermite).
 - `frsqrte` comes from asm. On the same register it works on the variable itself:
   `asm ("frsqrte %0,%1" : "=f" (d) : "f" (d));`
 - `<=` and `>=` on floats add a `cror`. A plain `bgt` or `blt` means `>` or `<`
-  with the block in the `else`, or `!(x > c)` (F_4B04C, F_64120).
-- `(x2 + x1) * 0.5` and `x2 += x1; x2 *= 0.5;` differ (F_4DE98).
+  with the block in the `else`, or `!(x > c)` (wall_jump_set_height, cpu_mode_recover).
+- `(x2 + x1) * 0.5` and `x2 += x1; x2 *= 0.5;` differ (player_set_state).
 - Struct pointer elements `d[n - 1].x, .y, .z` step the base register; three
   separate offsets (`-0xc, -8, -4`) are a plain `float *` with `d[(n - 1) * 3 + 1]`
-  (F_5805C).
-- `*a++ * k` in a call's arguments: the stepped pointers of F_5805C,
+  (cloth_step).
+- `*a++ * k` in a call's arguments: the stepped pointers of cloth_step,
   `mtx_vec_to(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);`
 
 ## Stack frame
@@ -349,20 +365,21 @@ passes delete anything.
   declaration; an array of an inner block gets its place when the block is
   reached.
 - A value spilled by the allocator takes 16 bytes, with the value at the top
-  (0x14, 0x24, …), in the order of declaration (F_53484, F_68A9C, F_688D0). This
-  shows the order of the float variables. Values saved around calls take 8 bytes,
-  after those.
+  (0x14, 0x24, …), in the order of declaration (player_make_pose, armor_piece_push,
+  armor_piece_start). This shows the order of the float variables. Values saved around
+  calls take 8 bytes, after those.
 - Arguments beyond r10 take 16 bytes from 8(r1).
-- A 16-byte hole at 8(r1) below an initialised array comes by itself (F_66BBC,
-  F_59760, F_5D2A0). Elsewhere it is an unused local (F_589C4, F_56FA8).
+- A 16-byte hole at 8(r1) below an initialised array comes by itself (draw_helicopter,
+  draw_body_figures, glow_armor_colors). Elsewhere it is an unused local
+  (push_out_of_ball, player_trails).
 - Arrays of two shorts or bytes start in a register and get their place when they
-  are first indexed by a variable (F_5B45C, F_60798, F_5A3C4). Initialised ones are
-  cleared first, then filled. Two single words 8 bytes apart are arrays of two
-  (F_37798, F_32334).
+  are first indexed by a variable (draw_join_line, draw_select_credits, draw_continue).
+  Initialised ones are cleared first, then filled. Two single words 8 bytes apart are
+  arrays of two (test_rom_checksums, gamma_load).
 - `ori r3,r1,8` instead of `addi`: the address passed through an inline
-  function's parameter (F_70924).
+  function's parameter (draw_vs_diagram_of).
 - `int hi = *(int *)&number;` on a double parameter puts the parameter itself on
-  the stack (F_3DEF0).
+  the stack (cvt).
 
 ## Constants, strings and tables
 
@@ -371,18 +388,21 @@ passes delete anything.
   14.0, 30.0 …) and the conversion constants, in order of first use.
 - **A pool that does not start on 8 bytes** (and holds doubles), or a constant used
   by two functions, means the functions share a source file. They then go into one
-  file here too (F_44BD4 + F_44D08, F_455D4 … F_45BDC, F_4A084 … F_4A240,
-  F_4F61C … F_5012C, F_654B0 … F_65968, F_67168 … F_67408, F_67DDC … F_68248). For
-  tuning alone, put a stand-in constant in front. A zero word ahead of a constant can
-  also be the end of the string before it.
-- An unused pool entry comes from code that was folded away (F_431F4, F_6845C,
-  F_66068), an unused string from an assignment nobody reads (`title = "…";`,
-  F_356DC, F_35BE0). Unused 1.0 and 2.0 ahead of a used 3.0 are named constants,
-  `float one = 1.0f, two = 2.0f, three = 3.0f;`: a literal `2.0f * x` becomes `x + x`
-  before it reaches the pool, the variable gets there first (F_55938).
+  file here too (coli + coli_step, coli_bodies … player_part_factors, act_run …
+  act_jump, texture_test_open … stage_test2_step, furnace_draw_surroundings …
+  capsule_draw_surroundings, demo_draw_far_lights … points_outside_view, player_shed_armor …
+  armor_clear_pieces). For tuning alone, put a stand-in constant in front. A zero word
+  ahead of a constant can also be the end of the string before it.
+- An unused pool entry comes from code that was folded away (start_move,
+  armor_throw_pieces, hangar_draw_pieces), an unused string from an assignment nobody
+  reads (`title = "…";`, test_polygon_memory, test_polygon_fifo). Unused 1.0 and 2.0
+  ahead of a used 3.0 are named constants, `float one = 1.0f, two = 2.0f, three =
+  3.0f;`: a literal `2.0f * x` becomes `x + x` before it reaches the pool, the variable
+  gets there first (curve_hermite).
 - A string is written out where its statement is compiled, so the order of the
-  strings is the order of the statements (F_70360). Tables of strings: the table
-  first, then its strings, last one first; equal strings are shared (F_6E0E8).
+  strings is the order of the statements (draw_vs_diagram). Tables of strings: the table
+  first, then its strings, last one first; equal strings are shared
+  (draw_coin_settings).
 - Tables that are not `const` go to `.data`. `/* DATA 0xADDR */` next to
   `/* RODATA 0xADDR */` gives their place.
 - Small objects stay in `.data` and `.rodata` because of `-G0`; without it this
@@ -398,20 +418,20 @@ passes delete anything.
 
 - The caller does not extend arguments for `short` or `char` parameters: an `int`
   passed to a `signed char` parameter shows no `extsb`, a `short` element for a
-  `short` parameter is loaded with `lhz` (F_5E010).
+  `short` parameter is loaded with `lhz` (draw_staff_page).
 - A redundant `mr r3,r31` before a call without `crclr` is an `int` passed to a
-  prototyped `short` parameter (F_48B30).
+  prototyped `short` parameter (jump_set_next).
 - `crclr 4*cr1+eq` before a call: no prototype in scope. `crset`: no prototype and
-  float arguments (F_61F44). A prototyped and an unprototyped call beside each
-  other use different copies of a parameter (F_44138).
+  float arguments (adv_dim_light). A prototyped and an unprototyped call beside each
+  other use different copies of a parameter (player_load_textures).
 - The same function called with a prototype and, further down in the same source file,
   without one: the second function declares it in its own body, which hides the
-  prototype (F_6738C, `extern void pmg_draw_model();`).
+  prototype (draw_model_if_visible, `extern void pmg_draw_model();`).
 - Small inline functions: `static inline int facing(short ang, short hi, short lo)`
-  (F_4F078), `next` (F_42DA0), `put` (F_70360), one with its constants inside
-  (F_6AC34).
+  (set_air_throw_flags), `next` (player_turn_in_throw), `put` (draw_vs_diagram), one
+  with its constants inside (name_entry_draw).
 - `strcpy` with a short literal is expanded inline; `strcpy(d, c ? "a" : "b")` is a
-  call (F_3DEF0).
+  call (cvt).
 - `memcpy` is the name the compiler itself calls: for copies of structures and for local
   arrays with starting values, and it expands a `memcpy` written in the source when the
   length is a small constant. So the assembly routine at 0x1E18 has to keep that name.
@@ -425,11 +445,11 @@ file.
 
 | Function | What shows it | Stand-in |
 |---|---|---|
-| F_41F70 | a byte is loaded into a call-saved register and never read, and a call's result is sign-extended before a `sth` | two `switch`es on the byte: one whose results are never used, one whose cases all make the same call |
-| F_4A240 | a variable no longer used still keeps others out of its register | `if (f & X) F(A); else F(A);` |
-| F_4C4D4 | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (D_5817F4 != x)` |
-| F_5B45C | `if/else` with constants keeps its branches | `c = 2;` in one arm, never read |
-| F_60798 | `mr r11,r30` copies a register that is known to be 0 | `side` set by a test and set again below |
+| event_run_to_foe | a byte is loaded into a call-saved register and never read, and a call's result is sign-extended before a `sth` | two `switch`es on the byte: one whose results are never used, one whose cases all make the same call |
+| act_jump | a variable no longer used still keeps others out of its register | `if (f & X) F(A); else F(A);` |
+| act_thrown_kind | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (D_5817F4 != x)` |
+| draw_join_line | `if/else` with constants keeps its branches | `c = 2;` in one arm, never read |
+| draw_select_credits | `mr r11,r30` copies a register that is known to be 0 | `side` set by a test and set again below |
 
 How to make one: an `if` with the same code in both arms is merged after register
 allocation and the test deleted with it, if it only uses values that are in

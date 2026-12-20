@@ -1,5 +1,7 @@
 /* FUNC 0x3A94C 0x90 */
-int F_3A94C(char *p, int *q, unsigned int type)
+/* Reads the number at p as a byte, half or word. From type 0x10 on p is an offset from q, from 0x20
+   on from what q points to. */
+int value_get_int(char *p, int *q, unsigned int type)
 {
     int v = 0;
 

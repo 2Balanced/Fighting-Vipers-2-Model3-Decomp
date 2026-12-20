@@ -1,12 +1,5 @@
 /* FUNC 0x39128 0xEC */
-typedef struct Task {
-    unsigned int flags;            /* 0x0 */
-    void (*fn)(void);              /* 0x4 */
-    char pad8[0x28 - 0x8];
-    int sp;                        /* 0x28 */
-    int w2C;                       /* 0x2C */
-    char buf[4];                   /* 0x30 */
-} Task;
+#include "task.h"
 
 register Task *cur asm("r12");
 register char *sp asm("r1");
@@ -21,9 +14,12 @@ extern unsigned int D_580E28;
 extern void stopwatch3_start(void);
 extern void stopwatch3_read(void *);
 extern void mtx_push(void);
-extern void F_5051C(void);
+extern void tasks_update_times(void);
 
-void F_39128(void)
+/* Runs the tasks one after the other and measures their times. If the copyright text was wrong
+   (security_start_check), it also pushes a matrix that nothing takes off again, during half of the
+   time: the copy protection. */
+void tasks_run(void)
 {
     int i, n;
     Task **pp;
@@ -35,15 +31,15 @@ void F_39128(void)
         stopwatch3_start();
         cur = *pp;
         asm ("mr %0,1" : "=r" (s));    /* the stack pointer, kept by the task */
-        cur->sp = s;
+        cur->stack = s;
         D_58FDC0 = cur;
         D_58FDBC = i;
-        cur->w2C = D_58FDC4;
-        if (cur->flags & 1)
-            cur->fn();
-        stopwatch3_read(cur->buf);
+        cur->matrix_stack = D_58FDC4;
+        if (cur->flag & 1)
+            cur->routine();
+        stopwatch3_read(((char *)&cur->time));
     }
     if ((D_5813F0 & 1) && (D_580E28 & 0x800))
         mtx_push();
-    F_5051C();
+    tasks_update_times();
 }

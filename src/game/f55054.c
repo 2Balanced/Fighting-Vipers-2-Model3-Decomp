@@ -5,20 +5,21 @@ extern void mtx_push(void);
 extern void mtx_identity(void);
 extern void mtx_store(void *);
 extern void mtx_turn_x(int);
-extern void F_54CDC(void *, void *, void *, float, float, float);
+extern void blend_matrix(void *, void *, void *, float, float, float);
 extern void mtx_pop(void);
 extern char D_33ACAC[], D_33AC4C[], D_33AC7C[];
 
 float D_274FDC = 0.5;
 short D_274FE0 = 0;                /* only a debug window shows it: ADJ  YANG */
 
-void F_55054(void)
+/* A test of blend_matrix that a debug window shows. Nothing calls it. */
+void blend_test(void)
 {
     mtx_push();
     mtx_identity();
     mtx_store(D_33ACAC);
     mtx_turn_x(0x1555);
     mtx_store(D_33AC4C);
-    F_54CDC(D_33AC7C, D_33ACAC, D_33AC4C, D_274FDC, 0.0f, 0.0f);
+    blend_matrix(D_33AC7C, D_33ACAC, D_33AC4C, D_274FDC, 0.0f, 0.0f);
     mtx_pop();
 }

@@ -1,9 +1,10 @@
 /* FUNC 0x5072C 0x34 */
 extern void *D_75120;
 extern float D_274A1C;
-extern void F_507CC(void *, float, int);
+extern void mot_test_place(void *, float, int);
 
-void F_5072C(void)
+/* Window MOT_TEST, kind 1 (face to face): the place of player 1. */
+void mot_test_face_1(void)
 {
-    F_507CC(D_75120, D_274A1C, -0x4000);
+    mot_test_place(D_75120, D_274A1C, -0x4000);
 }

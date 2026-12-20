@@ -1,18 +1,17 @@
 /* FUNC 0x424B8 0x28 */
-typedef struct {
-    char pad0[0x5DD0];
-    unsigned char f5dd0;    /* 0x5DD0 */
-    unsigned char f5dd1;    /* 0x5DD1 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-void F_424B8(void *a, void *b, char **c)
+/* Event 45: effects at a part of the body, by the bits of part_effect; all moves that have it ask for
+   the glow (effect 4). */
+void event_part_effects(int a, int b, PartEvent **c)
 {
-    char *q = *c;
+    PartEvent *q = *c;
 
-    g->f5dd1 = q[4];
-    g->f5dd0 |= q[3];
-    q += 8;                 /* not *c = q + 8: that swaps r9 and r11 */
+    g->effect_part = q->part;
+    g->part_effect |= q->head.n;
+    q++;                 /* not *c = q + 1: that swaps r9 and r11 */
     *c = q;
 }

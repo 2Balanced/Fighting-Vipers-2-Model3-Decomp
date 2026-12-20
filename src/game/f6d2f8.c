@@ -1,7 +1,8 @@
 /* FUNC 0x6D2F8 0x6C */
 extern short D_120540;
 
-void F_6D2F8(signed char d)
+/* The energy of the fighters in play against the computer: 160 to 360. */
+void change_energy_1p(signed char d)
 {
     short v = D_120540;
 

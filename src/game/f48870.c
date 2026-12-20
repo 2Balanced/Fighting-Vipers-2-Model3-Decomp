@@ -1,14 +1,13 @@
 /* FUNC 0x48870 0x2C */
-typedef struct {
-    char pad[0x4C];
-    unsigned char t;   /* 0x4C */
-} G;
-register G *g asm("r14");
+#include "player.h"
 
-extern void F_4865C(void);
+register Player *g asm("r14");
 
-void F_48870(void)
+extern void start_action(void);
+
+/* Start of action 1 (KAMAE): not while dodging. */
+void start_stand(void)
 {
-    if (g->t != 0x18)
-        F_4865C();
+    if (g->action.b[0] != 0x18)
+        start_action();
 }

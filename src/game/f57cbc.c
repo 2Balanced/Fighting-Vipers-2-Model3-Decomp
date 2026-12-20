@@ -1,11 +1,12 @@
 /* FUNC 0x57CBC 0x44 */
 extern int *D_75120, *D_75128;
-extern void F_57D00(int *);
+extern void player_move_cloth(int *);
 
-void F_57CBC(void)
+/* One frame of the task "cloth1". */
+void cloth1_step(void)
 {
     int *p = D_75120;
 
     if ((*D_75128 | *p) & 1)
-        F_57D00(p);
+        player_move_cloth(p);
 }

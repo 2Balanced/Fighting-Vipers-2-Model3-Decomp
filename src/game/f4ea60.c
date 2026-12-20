@@ -1,7 +1,9 @@
 /* FUNC 0x4EA60 0x44 */
-typedef struct { char pad[0xAC]; short fac; } G;
-register G *g asm("r14");
-int F_4EA60(int a, int b)
+#include "player.h"
+
+register Player *g asm("r14");
+/* Whether the opponent lies on the ground or is about to. */
+int foe_lying_flag(int a, int b)
 {
     if (b & 0x810000)
         return a;
@@ -13,7 +15,7 @@ int F_4EA60(int a, int b)
         return a;
     if (!(b & 0x8000000))
         return a | 0x1000000;
-    if (g->fac == 0)
+    if (g->land_time == 0)
         return a | 0x1000000;
     return a;
 }

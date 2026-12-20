@@ -3,7 +3,7 @@
 
    The colour sets 1 and 2 (player 1) or 3 and 4 (player 2) of the 2D pictures pulse in 30
    steps, through these 16 tables and back. The tables come in pairs, for the upper and for the
-   lower half of the armour (F_5D2A0). */
+   lower half of the armour (glow_armor_colors). */
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 

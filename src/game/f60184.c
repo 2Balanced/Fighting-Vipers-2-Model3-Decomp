@@ -1,6 +1,7 @@
 /* FUNC 0x60184 0x4C */
 /* RODATA 0xB16B8 */
-signed char F_60184(signed char i)
+/* The number of the fighter at a place of the row. */
+signed char fighter_at_cursor(signed char i)
 {
     signed char tbl[15] = {
         0x0B, 0x01, 0x07, 0x05,

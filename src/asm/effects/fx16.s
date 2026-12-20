@@ -214,7 +214,7 @@ func    fx16_move_step_2
     li      r3, 1
     getw    r4, D_581844
     li      r5, 159
-    bl      F_5633C
+    bl      texture_send_vrom
 .L_2ACA8:
     getw    r4, D_581844
     getw    r6, D_591D14

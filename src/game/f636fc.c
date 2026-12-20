@@ -1,23 +1,21 @@
 /* FUNC 0x636FC 0x58 */
-typedef struct {
-    char pad[0xAC];
-    unsigned char field_AC;
-} Obj;
+#include "cpu.h"
 
-register Obj *cur asm("r12");
+register Cpu *cur asm("r12");
 
-extern int F_6475C(int);
-extern int F_62F50(int, int);
+extern int cpu_random(int);
+extern int cpu_set_mode(int, int);
 
-int F_636FC(int arg)
+/* Chooses mode 12 (nagekaeshi) while it can answer a throw, by chance. */
+int cpu_try_answer_throw(int arg)
 {
     int result = arg;
     if (arg & 0x100000) {
-        int val = F_6475C(arg);
+        int val = cpu_random(arg);
         unsigned int a = (unsigned char)(val & 0xFF);
-        unsigned int b = cur->field_AC;
+        unsigned int b = cur->rate.kaeshi;
         if (a < b) {
-            result = F_62F50(arg, 12);
+            result = cpu_set_mode(arg, 12);
         }
     }
     return result;

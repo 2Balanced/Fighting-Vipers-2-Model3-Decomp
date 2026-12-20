@@ -1,23 +1,21 @@
 /* FUNC 0x5ECE0 0x118 */
-typedef struct {
-    int w0;                        /* 0x0 */
-    void (*p4)(void);              /* 0x4 */
-    unsigned char b8;              /* 0x8 */
-    char pad9[0xE2 - 9];
-    unsigned char bE2;             /* 0xE2 */
-    char padE3[0x5DD4 - 0xE3];
-    unsigned char b5DD4;           /* 0x5DD4 */
-} Obj;
+#include "camera.h"
+#include "player.h"
+#include "task.h"
 
-register Obj *cur asm("r12");
+register Entry *cur asm("r12");
 
-extern Obj *D_75108, *D_7510C, *D_7511C, *D_75120, *D_7515C;
+extern Entry *D_75108;
+extern Entry *D_7510C;
+extern Player *D_7511C, *D_75120;
+extern Camera *D_7515C;
 extern unsigned char D_581457, D_58145A, D_58145C, D_58145F;
 extern unsigned char D_58FDAA, D_58FDB0;
 extern int D_58FD54;
-extern void F_5EDF8(void), F_5F004(void);
+extern void entry_step(void), entry_init(void);
 
-void F_5ECE0(void)
+/* Only 64 frames of victory if the computer wins the bonus stage. */
+void shorten_lost_bonus(void)
 {
     if (D_58145C == 8 && D_58145F == 0 && D_58145A != 3) {
         if (D_58145A == 1) {
@@ -30,19 +28,20 @@ void F_5ECE0(void)
     }
 }
 
-void F_5ED48(void)
+/* The tasks "entry1" and "entry2", first call: a player chooses a fighter. */
+void entry_task(void)
 {
     D_58FDAA = 0;
-    if (D_75108->w0 & 7)
+    if (D_75108->flag & 7)
         D_58FDAA = 1;
-    if (D_7510C->w0 & 7)
+    if (D_7510C->flag & 7)
         D_58FDAA |= 2;
-    D_7515C->bE2 = 0;
-    if (cur->b8 == 0)
-        D_7511C->b5DD4 = 0;
+    D_7515C->cam_mode = 0;
+    if (cur->no == 0)
+        D_7511C->pose_no = 0;
     else
-        D_75120->b5DD4 = 0;
-    cur->p4 = F_5EDF8;
+        D_75120->pose_no = 0;
+    cur->routine = entry_step;
     D_58FDB0 = 1;
-    F_5F004();
+    entry_init();
 }

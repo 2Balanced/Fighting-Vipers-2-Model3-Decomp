@@ -1,7 +1,8 @@
 /* FUNC 0x3CC14 0x184 */
 extern void load_tileset_colors(int, int);
 
-void F_3CC14(void)
+/* Loads the colours of the choice of a fighter. */
+void load_select_colors(void)
 {
     load_tileset_colors(0x21, 0x1);
     load_tileset_colors(0x23, 0x2);

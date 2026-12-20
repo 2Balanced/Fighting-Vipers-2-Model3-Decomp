@@ -1,23 +1,26 @@
 /* FUNC 0x69380 0x68 */
-register void *g asm("r14");
-register void *h asm("r15");
+#include "player.h"
 
-extern void *D_7511C;
-extern void *D_75120;
-extern void F_67BE4(void);
-extern void F_67E20(void *);
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-void F_69380(void)
+extern Player *D_7511C;
+extern Player *D_75120;
+extern void player_reset_armor(void);
+extern void player_lose_all_armor(Player *);
+
+/* The first fighter loses all armour. Nothing calls it. */
+void player_0_lose_armor(void)
 {
-    register void *a asm("r28");
-    register void *b asm("r29");
+    register Player *a asm("r28");
+    register Player *b asm("r29");
 
     a = g;
-    b = h;
+    b = g2;
     g = D_7511C;
-    h = D_75120;
-    F_67BE4();
-    F_67E20(g);
+    g2 = D_75120;
+    player_reset_armor();
+    player_lose_all_armor(g);
     g = a;
-    h = b;
+    g2 = b;
 }

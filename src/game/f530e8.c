@@ -1,9 +1,10 @@
 /* FUNC 0x530E8 0xA8 */
 extern float rsqrt_fast(float);
-extern void F_52ED0(float s, float c);
-extern void F_52E7C(float s, float c);
+extern void mtx_turn_z_sc(float s, float c);
+extern void mtx_turn_y_sc(float s, float c);
 
-void F_530E8(float *v)
+/* Turns the matrix so that its x axis points to v. */
+void mtx_turn_to(float *v)
 {
     float x, y, z, s, e, t;
 
@@ -12,8 +13,8 @@ void F_530E8(float *v)
     s = x * x + y * y;
     z = v[2];
     e = rsqrt_fast(s);
-    F_52ED0(y * e, x * e);
+    mtx_turn_z_sc(y * e, x * e);
     t = rsqrt_fast(z * z + s);
     e *= s;
-    F_52E7C(-z * t, e * t);
+    mtx_turn_y_sc(-z * t, e * t);
 }

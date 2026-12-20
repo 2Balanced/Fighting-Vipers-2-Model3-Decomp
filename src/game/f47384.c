@@ -2,7 +2,8 @@
 /* RODATA 0xA16FC */
 extern float D_5813F8;
 
-float F_47384(float a, float b)
+/* How far a part at a, with radius b, has to go back to be inside the walls. */
+float wall_overlap(float a, float b)
 {
     float z = 0.0f;
 

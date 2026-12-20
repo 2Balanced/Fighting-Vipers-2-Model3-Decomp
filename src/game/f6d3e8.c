@@ -1,12 +1,10 @@
 /* FUNC 0x6D3E8 0x18 */
-typedef struct {
-    char pad[0x30];
-    unsigned char flag;             /* 0x30 = D_120550 */
-} T_120520;
+#include "book.h"
 
-extern T_120520 D_120520;
+extern Settings D_120520;
 
-void F_6D3E8(void)
+/* SURVIVAL MODE: on or off. */
+void toggle_survival_mode(void)
 {
-    D_120520.flag ^= 1;
+    D_120520.survival ^= 1;
 }

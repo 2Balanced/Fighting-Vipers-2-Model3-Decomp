@@ -3,8 +3,8 @@
 /* Switches of the debug windows
 
    D_274378 is 1 while the debug windows run, D_27437C while they are drawn. The six counters
-   belong to F_39EFC, which repeats a key that is held. D_27439C is the address of the list with
-   the names of the motions in the data ROM (include/motions.inc). */
+   belong to window_double_press, which repeats a key that is held. D_27439C is the address of
+   the list with the names of the motions in the data ROM (include/motions.inc). */
 
 short D_274368[] = {3855, 0};
 

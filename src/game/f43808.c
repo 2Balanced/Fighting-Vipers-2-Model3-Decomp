@@ -1,17 +1,14 @@
 /* FUNC 0x43808 0x24 */
-typedef struct {
-    char pad[0x19DC];
-    int val;              /* 0x19DC */
-    char pad2[0x97];
-    unsigned char flag;   /* 0x1A77 */
-} G;
+#include "moves.h"
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-int F_43808(int x)
+/* Command 10: one of several moves that can follow. */
+Choice *move_choice(Choice *c)
 {
-    if (g->flag == 0)
-        g->val = x;
-    g->flag++;
-    return x + 8;
+    if (g->nChoices == 0)
+        g->choices = c;
+    g->nChoices++;
+    return c + 1;
 }

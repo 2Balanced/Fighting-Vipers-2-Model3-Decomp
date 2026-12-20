@@ -56,7 +56,7 @@ func    sko_set_image_stage
     enter
     li      r3, 0
     putb    r3, D_58FDA8
-    bl      F_556A8
+    bl      players_clear_give_way
     bl      stop_stage_ambience
     bl      sko_pick_picture
     getb    r3, D_5818EC
@@ -96,7 +96,7 @@ func    sko_waza_wait
     getb    r3, D_58FDA4
     putb    r3, D_58FD9F
     bl      load_stage_record
-    bl      F_3D2C4
+    bl      load_super_ko_tiles
     bl      sko_draw_cover
     li      r3, 1
     putb    r3, D_58FDA7
@@ -153,7 +153,7 @@ func    sko_image_disp
     getw    r3, D_58FD80
     addi    r3, r3, -1
     putw    r3, D_58FD80
-    bl      F_5C760
+    bl      draw_super_ko_judgement
     getw    r3, D_58FD80
     cmpwi   r3, 0
     bne     .L_D4A8
@@ -198,14 +198,14 @@ func    sko_reset_stage
     add     r4, r4, r0
     srwi    r5, r5, 2
     bl      copy_word_block
-    bl      F_72B7C
+    bl      ending_keep_match
 .L_D548:
     getb    r3, D_58FDA5
     putb    r3, D_58FD9F
     bl      load_stage_record
     bl      sko_draw_cover
-    bl      F_3D390
-    bl      F_3D274
+    bl      load_after_super_ko_tiles
+    bl      request_tile_colors
     li      r3, 4
     putb    r3, D_5818ED
     addb    D_58FDA3, 1
@@ -225,7 +225,7 @@ func    sko_trans_wait2
     putw    r3, D_58FD54
     putb    r3, D_58FDA6
     putb    r3, D_58FDA7
-    bl      F_3B5E4
+    bl      clear_layers_0_2
     bl      sko_draw_cover
     addb    D_58FDA3, 1
     getw    r4, D_7511C

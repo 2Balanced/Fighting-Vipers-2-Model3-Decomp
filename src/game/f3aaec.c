@@ -1,5 +1,6 @@
 /* FUNC 0x3AAEC 0x80 */
-void F_3AAEC(char *p, int *q, unsigned int type, float f)
+/* Writes a float or a double at p, which is meant as in value_get_int. */
+void value_set_float(char *p, int *q, unsigned int type, float f)
 {
     if (type >= 0x20) {
         type -= 0x20;

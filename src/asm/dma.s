@@ -10,7 +10,7 @@
 
     .text
 
-# Copies memory with whichever DMA unit the board has. r3: to; r4: from; r5: bytes.
+# Copies memory with whichever DMA unit the board has. r3: to; r4: from; r5: words.
 func    dma_copy
     getb    r2, D_580E88
     btst    r2, 7

@@ -1,25 +1,22 @@
 /* FUNC 0x6F960 0x18C */
 /* RODATA 0xB3F74 */
-typedef struct {
-    signed char x, y;
-    char pad[2];
-    char *s;
-} Msg;
+#include "text.h"
 
-extern const Msg D_B3EA0[];
+extern const TextLine D_B3EA0[];
 extern unsigned char D_30EDCC[];
 extern char D_2928B4[];
 extern unsigned char D_580B84, D_58FD9B;
 extern signed char D_580B85;
 extern int D_580EB4;
-extern void F_3B498(void), init_bookkeep(void);
+extern void clear_text_layer(void), init_bookkeep(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 
-void F_6F960(void)
+/* The page BACKUP DATA CLEAR: clears the bookkeeping on YES. */
+void draw_bookkeeping_clear(void)
 {
     unsigned char i;
 
-    F_3B498();
+    clear_text_layer();
     if (D_580B84 != 0) {
         draw_text("COMPLETED", D_30EDCC, 0x19, 0x16, 0, 0);
         if (D_580B84 == 1)
@@ -28,7 +25,7 @@ void F_6F960(void)
         return;
     }
     for (i = 0; i < 5; i++)
-        draw_text(D_B3EA0[i].s, D_30EDCC, D_B3EA0[i].x, D_B3EA0[i].y, 0, 0);
+        draw_text(D_B3EA0[i].text, D_30EDCC, D_B3EA0[i].x, D_B3EA0[i].y, 0, 0);
     if (D_580EB4 & 0x40F6F608)
         D_580B85 ^= 1;
     draw_text(D_2928B4, D_30EDCC, 0x14, D_B3EA0[D_580B85 + 1].y, 0, 0);

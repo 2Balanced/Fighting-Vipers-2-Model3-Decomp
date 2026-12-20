@@ -1,30 +1,22 @@
 /* FUNC 0x62F6C 0x4C */
-typedef struct {
-    char pad[0x7E];
-    short a;    /* 0x7E */
-    short b;    /* 0x80 */
-    short c;    /* 0x82 */
-} Obj;
+#include "cpu.h"
+#include "player.h"
 
-typedef struct {
-    char pad[0xE8];
-    int flags;  /* 0xE8 */
-} Globals;
+register Cpu *cur asm("r12");
+register Player *g asm("r15");
 
-register Obj *cur asm("r12");
-register Globals *g asm("r15");
+extern void cpu_end_mode(void);
+extern void cpu_stop_sequence(void);
 
-extern void F_62FB8(void);
-extern void F_64548(void);
-
-int F_62F6C(void)
+/* An attack of its own has landed or was guarded: ends the mode and all waiting, returns 1. */
+int cpu_stop_if_attack_landed(void)
 {
-    if (g->flags & 0x2007) {
-        cur->a = 0;
-        cur->b = 0;
-        cur->c = 0;
-        F_62FB8();
-        F_64548();
+    if (g->atk_res & 0x2007) {
+        cur->attack_wait = 0;
+        cur->nage_wait = 0;
+        cur->guard_wait = 0;
+        cpu_end_mode();
+        cpu_stop_sequence();
         return 1;
     }
     return 0;

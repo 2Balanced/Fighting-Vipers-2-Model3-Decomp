@@ -1,9 +1,10 @@
 /* FUNC 0x37DF8 0x118 */
 /* RODATA 0xA0F38 */
-extern double F_37CB8(double);
-extern double F_37F10(double);
+extern double math_log(double);
+extern double math_exp(double);
 
-double F_37DF8(double x, double y)
+/* x to the power y. Nothing calls it. */
+double math_pow(double x, double y)
 {
     int n = y;
     int neg;
@@ -32,5 +33,5 @@ double F_37DF8(double x, double y)
     }
     if (x < 0.0)
         return 0.0;
-    return F_37F10(y * F_37CB8(x));
+    return math_exp(y * math_log(x));
 }

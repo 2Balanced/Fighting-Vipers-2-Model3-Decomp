@@ -1,39 +1,29 @@
 /* FUNC 0x399E0 0x7C */
-typedef struct {
-    char pad0[0x4];
-    int next;                   /* 0x4 */
-    char pad8[0x26 - 0x8];
-    unsigned short limit;       /* 0x26 */
-    char pad28[0x2B - 0x28];
-    unsigned char b2b;          /* 0x2B */
-    unsigned char b2c;          /* 0x2C */
-    unsigned char b2d;          /* 0x2D */
-} Obj;
+#include "window.h"
 
-extern Obj *D_79F58[];
+extern Window *D_79F58[];
 
-/* For the entry idx of D_79F58 (none at -1): unless b2c + b2d has reached
-   the limit of the entry it points on to (next, or itself), counts b2d up
-   to b2b - 1 and then b2c. The arm after the branch (bge) is the if's own
-   body: the condition is the branch's opposite, as written here. */
-void F_399E0(int idx)
+/* Chooses the line below; at the edge of the window the list scrolls. The end of the list is that
+   of the window whose lines this one shows (lines_of, or itself). What follows the branch (bge) is
+   the if's own body: the condition is the opposite of the branch, as written here. */
+void window_line_down(int idx)
 {
-    Obj *p, *q;
+    Window *p, *q;
     int b2d, b2c;
 
     if (idx == -1)
         return;
     p = D_79F58[idx];
-    if (p->next != 0)
-        q = D_79F58[p->next];
+    if (p->lines_of != 0)
+        q = D_79F58[p->lines_of];
     else
         q = p;
-    b2d = p->b2d;
-    b2c = p->b2c;
-    if (b2c + (unsigned char)b2d >= q->limit - 1)
+    b2d = p->chosen;
+    b2c = p->top;
+    if (b2c + (unsigned char)b2d >= q->count - 1)
         return;
-    if ((unsigned char)b2d < p->b2b - 1)
-        p->b2d = b2d + 1;
+    if ((unsigned char)b2d < p->h - 1)
+        p->chosen = b2d + 1;
     else
-        p->b2c = b2c + 1;
+        p->top = b2c + 1;
 }

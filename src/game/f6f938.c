@@ -1,7 +1,8 @@
 /* FUNC 0x6F938 0x28 */
 extern unsigned char D_580B85, D_580B84, D_58FD9B;
 
-void F_6F938(void)
+/* Opens the page ALL INITIALIZE; the cursor is on NO. */
+void open_all_initialize(void)
 {
     D_580B85 = 1;
     D_580B84 = 0;

@@ -1,21 +1,13 @@
 /* FUNC 0x43BBC 0x1C */
-typedef struct {
-    char pad[0x5FAC];
-    unsigned int flags;      /* 0x5FAC */
-    char pad2[8];
-    unsigned short val;      /* 0x5FB8 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-typedef struct {
-    char pad[2];
-    unsigned short val;      /* 0x2 */
-} Src;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
-
-Src *F_43BBC(Src *s)
+/* Command 28: the motion that moves the weapon. */
+MoveCmd *move_weapon_motion(MoveCmd *s)
 {
-    g->val = s->val;
-    g->flags |= 0x20;
+    g->weapon_motion = s->n;
+    g->weapon_flag |= 0x20;
     return s + 1;
 }

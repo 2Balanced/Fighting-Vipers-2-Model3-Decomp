@@ -1,91 +1,61 @@
 /* FUNC 0x63DC0 0x150 */
+#include "cpu.h"
+#include "player.h"
+
 typedef struct Item Item;
 
-typedef struct {
-    Item **table;                  /* 0x0 */
-    short s4;                      /* 0x4 */
-    short n;                       /* 0x6 */
-} Ent;
+register Cpu *cur asm("r12");
+register Player *g asm("r14");
+register Player *g2 asm("r15");
 
-typedef struct {
-    char pad0[0x60];
-    int w60;                       /* 0x60 */
-    char pad64[0x80 - 0x64];
-    short s80;                     /* 0x80 */
-    char pad82[0x86 - 0x82];
-    short s86;                     /* 0x86 */
-    char pad88[0x90 - 0x88];
-    unsigned char b90;             /* 0x90 */
-    char pad91[0x94 - 0x91];
-    unsigned char b94;             /* 0x94 */
-} Cur;
+extern CpuList D_849F8[], D_84A78[], D_84AF8[], D_84B78[];
+extern void cpu_stop_sequence(void), cpu_end_mode(void);
+extern unsigned char cpu_random(void);
+extern int cpu_pick_sequence(unsigned short **, int);
 
-typedef struct {
-    int w0;                        /* 0x0 */
-    char pad4[0x4C - 4];
-    union { int w; unsigned char b; } u4C;   /* 0x4C */
-    char pad50[0x5E - 0x50];
-    short s5E;                     /* 0x5E */
-    char pad60[0x74 - 0x60];
-    int w74;                       /* 0x74 */
-    char pad78[0xB8 - 0x78];
-    unsigned char bB8;             /* 0xB8 */
-    char padB9[0x1A2E - 0xB9];
-    short s1A2E;                   /* 0x1A2E */
-    short s1A30;                   /* 0x1A30 */
-} G;
-
-register Cur *cur asm("r12");
-register G *g asm("r14");
-register G *g2 asm("r15");
-
-extern Ent D_849F8[], D_84A78[], D_84AF8[], D_84B78[];
-extern void F_64548(void), F_62FB8(void);
-extern unsigned char F_6475C(void);
-extern int F_64474(Item **, int);
-
-void F_63DC0(void)
+/* Mode 6 (dash_nage): picks a throw. */
+void cpu_mode_throw(void)
 {
-    signed char a = g->bB8;
-    signed char b = cur->b94 << 2;
+    signed char a = g->chara;
+    signed char b = cur->cpu_rank << 2;
     int i = a;
-    Item **table;
+    unsigned short **table;
     int n;
 
-    if (cur->b90 == 1) {
-        int n = g->u4C.w;
+    if (cur->step == 1) {
+        int n = g->action.w;
 
-        if (cur->w60 & 4)
+        if (cur->csw_flag & 4)
             return;
-        if ((n & 0x3F000000) && g->s5E < g->s1A30)
+        if ((n & 0x3F000000) && g->mot_coma < g->motd_follow2)
             return;
-        F_64548();
-        F_62FB8();
+        cpu_stop_sequence();
+        cpu_end_mode();
         return;
     }
-    if (g2->u4C.b == 0x2B && g2->s5E < g2->s1A2E - 5)
+    if (g2->action.b[0] == 0x2B && g2->mot_coma < g2->motd_follow1 - 5)
         return;
-    if (g2->w74 < 0) {
-        if (g2->w0 & 0x800000) {
-            table = D_84B78[a].table;
-            n = D_84B78[a].n;
+    if (g2->en_flag < 0) {
+        if (g2->flag & 0x800000) {
+            table = D_84B78[a].list;
+            n = D_84B78[a].count;
         } else {
-            table = D_84AF8[a].table;
-            n = D_84AF8[a].n;
+            table = D_84AF8[a].list;
+            n = D_84AF8[a].count;
         }
-    } else if (F_6475C() < b) {
-        if (g2->w0 & 0x800000) {
-            table = D_84A78[a].table;
-            n = D_84A78[a].n;
+    } else if (cpu_random() < b) {
+        if (g2->flag & 0x800000) {
+            table = D_84A78[a].list;
+            n = D_84A78[a].count;
         } else {
-            table = D_849F8[a].table;
-            n = D_849F8[a].n;
+            table = D_849F8[a].list;
+            n = D_849F8[a].count;
         }
     } else {
-        table = D_849F8[i].table;
-        n = D_849F8[i].n;
+        table = D_849F8[i].list;
+        n = D_849F8[i].count;
     }
-    F_64474(table, n);
-    cur->b90++;
-    cur->s80 = cur->s86;
+    cpu_pick_sequence(table, n);
+    cur->step++;
+    cur->nage_wait = cur->level_wait.nage;
 }

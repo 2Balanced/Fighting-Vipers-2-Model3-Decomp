@@ -1,24 +1,15 @@
 /* FUNC 0x43A98 0x28 */
-typedef struct {
-    char pad0[0x1A56];
-    unsigned short f1a56;   /* 0x1A56 */
-    unsigned short f1a58;   /* 0x1A58 */
-    unsigned short f1a5a;   /* 0x1A5A */
-    unsigned short f1a5c;   /* 0x1A5C */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-typedef struct {
-    char head[4];
-    unsigned short a, b, c, d;
-} Cmd;
-
-Cmd *F_43A98(Cmd *c)
+/* Command 24: the move that follows if the buttons are pressed often enough. */
+MashCmd *move_mash(MashCmd *c)
 {
-    g->f1a56 = c->a;
-    g->f1a58 = c->b;
-    g->f1a5c = c->c;
-    g->f1a5a = c->d;
+    g->mash_first = c->first;
+    g->mash_last = c->last;
+    g->mash_move = c->move;
+    g->mash_presses = c->presses;
     return c + 1;
 }

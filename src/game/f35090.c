@@ -1,14 +1,18 @@
 /* FUNC 0x35090 0x53C */
 /* RODATA 0xA09C4 */
 /* DATA 0x274278 */
-register int *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
+#include "player.h"
+#include "task.h"
+
+register Task *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
 
 extern int D_580BEC;
 extern int D_300000[], D_300144[], D_300288[];
 extern int next_test_value(char *, char *);
-extern int F_33D68(unsigned char, int, int *);
-extern void F_335A0();
-extern int F_33BB8();
+extern int jtag_mode_word(unsigned char, int, int *);
+extern void jtag_scan();
+extern int jtag_scan_compare();
 extern void old_number_text(char *, unsigned int);
 extern void str_append(char *, char *);
 extern void str_copy(char *, char *);
@@ -18,7 +22,9 @@ extern char *strcpy(char *, const char *);
 /* The menu of the test, ended by 0. */
 char *D_274278[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
-int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
+/* Tests a memory through the chip's test port: a single 1 and then a single 0 in every address and
+   data bit. */
+int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
             int *m, char *pos, int mode)
 {
     int out[8], in[8];
@@ -41,26 +47,26 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
     str_append(title, pos);
     k = 0;
     bit = lim;
-    F_335A0(save, in, D_300000, D_580BEC + 0x20, 0, 0, 8, 5, m);
+    jtag_scan(save, in, D_300000, D_580BEC + 0x20, 0, 0, 8, 5, m);
     for (;;) {
-        F_33D68(0x77, save[0], m);
+        jtag_mode_word(0x77, save[0], m);
         if (mode == 0)
             k = next_test_value(title, D_274278);
-        F_33D68(0x77, size, m);
+        jtag_mode_word(0x77, size, m);
         if (k == 0) {
             name = "Quick Test";
             strcpy(line, "Walk 1's:");
             str_append(line, pos);
             for (a = 1; a < lim; a <<= 1) {
                 in[0] = a | bit;
-                F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                 in[0] = a;
-                F_335A0(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
             }
             for (a = 1; a < lim; a <<= 1) {
                 in[0] = a;
-                F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
-                r = F_33BB8(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
                 if (r == 1) {
                     test = "Walk 1's";
                     break;
@@ -71,15 +77,15 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
                 str_append(line, pos);
                 for (a = 1; a < lim; a <<= 1) {
                     in[0] = ~a | bit;
-                    F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    F_335A0(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                    jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
                 }
                 for (a = 1; a < lim; a <<= 1) {
                     in[0] = ~a & ~bit;
-                    F_335A0(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    r = F_33BB8(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                    r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
                     if (r == 1) {
                         test = "Walk 0's";
                         break;
@@ -89,10 +95,10 @@ int F_35090(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, in
             if (mode != 0)
                 k = 0x63;
         } else {
-            F_33D68(0x77, save[0], m);
+            jtag_mode_word(0x77, save[0], m);
             return r;
         }
-        F_33D68(0x77, save[0], m);
+        jtag_mode_word(0x77, save[0], m);
         if (r == 1) {
             old_number_text(num, a);
             strcpy(msg[0], "Adrs  : ");

@@ -2,10 +2,10 @@
 /* RODATA 0xB1E8C */
 /* DATA 0x27981C */
 typedef struct {
-    short s0;                      /* 0x0 */
-    short s2;                      /* 0x2 */
-    int w4;                        /* 0x4 */
-} Ent;                             /* 0x8 */
+    short standing;                     /* 0x0 */
+    short lying;                        /* 0x2 */
+    int bit;                            /* 0x4 */
+} Piece;                                /* 0x8 */
 
 extern int D_581738, D_581950, D_5819F8;
 extern unsigned char D_2797A8;
@@ -13,9 +13,9 @@ extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_translate(float, float, float);
 extern void mtx_turn_y(int), mtx_turn_z(int), pmg_draw_model(int);
 
-/* The 14 pieces around the ring of WESTERN: the model of each while it stands, the one once it
-   lies (-1: none), and its bit in D_581950. */
-Ent D_27981C[] = {
+/* 14 pieces around the ring of WESTERN, houses, fences, a trough, barrels and a wagon: the model of
+   each while it stands, the one once it lies (-1: none), and its bit in D_581950. */
+Piece D_27981C[] = {
     {1976, 1972, 1},
     {1977, 1971, 2},
     {1979, 1975, 4},
@@ -32,12 +32,14 @@ Ent D_27981C[] = {
     {1946, 1987, 32768},
 };
 
-void F_665AC(void)
+/* The pieces around the ring of the stage WESTERN, standing or knocked down: houses, fences, barrels,
+   a cut-out cowboy, and a big figure with a hat that sways slowly. */
+void western_draw_pieces(void)
 {
     int v = D_581950;
     unsigned char i;
     short t;
-    Ent *e;
+    Piece *e;
 
     if (D_2797A8 | (D_581738 & 0x20000000)) {
         if (!(v & 0x10000))
@@ -61,10 +63,10 @@ void F_665AC(void)
             pmg_draw_model(0x7A2);
     }
     for (i = 0, e = D_27981C; i < 14; i++, e++) {
-        if (v & e->w4) {
-            if (e->s2 > 0)
-                pmg_draw_model(e->s2);
+        if (v & e->bit) {
+            if (e->lying > 0)
+                pmg_draw_model(e->lying);
         } else
-            pmg_draw_model(e->s0);
+            pmg_draw_model(e->standing);
     }
 }

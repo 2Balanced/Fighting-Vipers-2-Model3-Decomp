@@ -3,7 +3,7 @@
 # Effect 43, the lightning of the name entry, in GREAT_BM
 #
 # Only in the arena GREAT_BM. A flash of lightning over the arena, with thunder. The entry of the
-# name (F_6A360) starts it whenever a letter is taken.
+# name (name_entry_input) starts it whenever a letter is taken.
 
     .include "asm.inc"
     .include "model3.inc"

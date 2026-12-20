@@ -4,7 +4,8 @@
     *a = (f & bit) ? -*b : *b; \
     *b = t;
 
-void F_5441C(short *a, short *b, unsigned char f)
+/* Exchanges the angles of two bones; flags says which values change their sign. */
+void mirror_swap_angles(short *a, short *b, unsigned char f)
 {
     short t;
 

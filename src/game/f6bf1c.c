@@ -1,16 +1,19 @@
 /* FUNC 0x6BF1C 0x88 */
 /* RODATA 0xB2630 */
-extern float F_6BFA4(float *, int);
+#include "skeleton.h"
 
-float F_6BF1C(float *p, int n, float threshold)
+extern float curve_pick_linear(Key *, int);
+
+/* The value of a curve at a time, with straight lines between the keys. */
+float curve_value_linear(Key *p, int n, float t)
 {
     int i, result;
 
     if (p == 0)
         return 0.0f;
     result = 3;
-    for (i = 0; i < n; i++, p += 4) {
-        if (*p > threshold) {
+    for (i = 0; i < n; i++, p++) {
+        if (p->t > t) {
             if (!i)
                 result = 1;
             else
@@ -18,5 +21,5 @@ float F_6BF1C(float *p, int n, float threshold)
             break;
         }
     }
-    return F_6BFA4(p, result);
+    return curve_pick_linear(p, result);
 }

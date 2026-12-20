@@ -1,19 +1,14 @@
 /* FUNC 0x42610 0x60 */
-typedef struct {
-    char pad0[3];
-    unsigned char kind;      /* 0x3 */
-    char pad1[2];
-    short val;               /* 0x6 */
-    char buf[12];            /* 0x8 */
-    char buf2[12];           /* 0x14 */
-} Rec;
-extern void F_56D78(int, int, char *, char *);
+#include "move.h"
 
-void F_42610(int a, int b, Rec **pp)
+extern void trail_start(int, int, char *, char *);
+
+/* Event 49: starts the trail of a weapon or a limb. */
+void event_trail(int a, int b, TrailEvent **pp)
 {
-    Rec *r = *pp;
+    TrailEvent *r = *pp;
 
-    F_56D78(r->kind, r->val, r->buf, r->buf2);
+    trail_start(r->head.n, r->frames, r->edge1, r->edge2);
     r++;
     *pp = r;
 }

@@ -14,7 +14,8 @@ const int D_B1598[] = {
     0x278944, 0x278864, 0x278784,
 };
 
-void F_5EBBC(void)
+/* The letters of the name entry glow. */
+void glow_name_colors(void)
 {
     int buf[30];
     unsigned char i;

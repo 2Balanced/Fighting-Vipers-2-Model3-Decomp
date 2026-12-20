@@ -1,21 +1,18 @@
 /* FUNC 0x564E0 0x7C */
-typedef struct {
-    int a;
-    int b;
-    char pad[0x800];
-} Entry;
+#include "texture.h"
 
 extern int D_2750B8;
-extern Entry D_33BCDC[];
+extern TextureQueue D_33BCDC[];
 extern int D_580D30, D_580D24;
 
-void F_564E0(void)
+/* Notes for the debug window which queues still have something in them. */
+void texture_note_queues(void)
 {
     int i;
 
     D_2750B8 = 0;
     for (i = 0; i <= 4; i++)
-        if (D_33BCDC[i].a != D_33BCDC[i].b)
+        if (D_33BCDC[i].head != D_33BCDC[i].tail)
             D_2750B8 |= 1 << i;
     if (D_580D30 != D_580D24)
         D_2750B8 |= 0x80000000;

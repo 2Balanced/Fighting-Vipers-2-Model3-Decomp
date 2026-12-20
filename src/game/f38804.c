@@ -1,7 +1,8 @@
 /* FUNC 0x38804 0x20 */
-extern int F_5B25C();
+extern int draw_challenger_comes();
 
-void F_38804(void)
+/* Main mode INTRUDE_DSP. */
+void game_disp_intrude(void)
 {
-    F_5B25C();
+    draw_challenger_comes();
 }

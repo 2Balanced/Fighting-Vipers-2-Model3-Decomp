@@ -1,38 +1,20 @@
 /* FUNC 0x4D860 0x98 */
-typedef struct {
-    char pad0[0x48];
-    int w48;                    /* 0x48 */
-    char pad1[0x6C - 0x4C];
-    int w6C;                    /* 0x6C */
-    char pad2[0x74 - 0x70];
-    int w74;                    /* 0x74 */
-    char pad3[0x7C - 0x78];
-    int w7C;                    /* 0x7C */
-    char pad4[0xE8 - 0x80];
-    int wE8;                    /* 0xE8 */
-    char pad5[0x1A75 - 0xEC];
-    unsigned char b1A75;        /* 0x1A75 */
-    char pad6[0x5DF4 - 0x1A76];
-    int w5DF4;                  /* 0x5DF4 */
-} Globals;
+#include "player.h"
 
-typedef struct {
-    char pad[0x1AE8];
-    int w1AE8;                  /* 0x1AE8 */
-} Other;
+register Player *g asm("r14");
+register Player *h asm("r15");
 
-register Globals *g asm("r14");
-register Other *h asm("r15");
+extern void end_touch_throw(void);
 
-extern void F_4CE18(void);
-
-void F_4D860(void)
+/* Action 21 (NAGEMISS): reaches for the opponent; if it touches one who can be thrown, the throw
+   follows. */
+void act_throw_miss(void)
 {
     int mask;
 
-    if (g->wE8 & 2) {
+    if (g->atk_res & 2) {
         mask = 0;
-        switch (g->b1A75) {
+        switch (g->attk_point) {
         case 8:
             mask = 0x80000000;
             break;
@@ -40,12 +22,12 @@ void F_4D860(void)
             mask = 0x40000000;
             break;
         }
-        if ((g->w7C & mask) && !(h->w1AE8 & 0x20000) &&
-            !(g->w74 & 0x4000000) && (g->w6C & 0x40800000) == 0x800000)
-            g->w48 = g->w5DF4;
+        if ((g->en_tnge_flag & mask) && !(h->last_mot_kind & 0x20000) &&
+            !(g->en_flag & 0x4000000) && (g->mot_kind & 0x40800000) == 0x800000)
+            g->command.w = g->command_then;
         else
-            F_4CE18();
+            end_touch_throw();
     } else {
-        F_4CE18();
+        end_touch_throw();
     }
 }

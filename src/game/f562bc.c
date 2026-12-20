@@ -2,14 +2,13 @@
 #include "ppc.h"
 
 extern void wait_frame_part(void);
-extern void F_333F4(int, unsigned int *, int);
-extern void F_33518(int);
+extern void dma_copy_and_wait(int, unsigned int *, int);
+extern void real3d_flush(int);
 extern unsigned int D_798000[];
 
-/* After wait_frame_part, takes a count word and then a list of words ended by -1
-   from p, writes the list little-endian to D_798000 and hands it on to
-   F_333F4 with the count and its length; then F_33518(2). */
-void F_562BC(int *p)
+/* Sends a list of words, ended by -1, to the address in front of it. The words go to D_798000 in
+   the other byte order first, dma_copy_and_wait sends them. */
+void texture_send_list(int *p)
 {
     int n, i, v;
     unsigned int *q;
@@ -19,6 +18,6 @@ void F_562BC(int *p)
     q = D_798000;
     for (i = 0; (v = *p++) != -1; i++)
         STORE_LE32(q++, v);
-    F_333F4(n, D_798000, i);
-    F_33518(2);
+    dma_copy_and_wait(n, D_798000, i);
+    real3d_flush(2);
 }

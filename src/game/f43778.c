@@ -1,16 +1,13 @@
 /* FUNC 0x43778 0x1C */
-typedef struct {
-    char pad[0x1A36];
-    short a;        /* 0x1A36 */
-    char pad2[0x34];
-    short b;        /* 0x1A6C */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-short *F_43778(short *p)
+/* Command 6: the frame in which the fighter hits the ground, and how far the motion turns the body. */
+LandCmd *move_lands_at(LandCmd *p)
 {
-    g->a = p[1];
-    g->b = -p[2];
-    return p + 4;
+    g->jump_land = p->frame;
+    g->mov_yang = -p->angle;
+    return p + 1;
 }

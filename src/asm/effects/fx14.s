@@ -168,7 +168,7 @@ func    fx14_move_step_3
     divw    r4, r4, r6
     li      r3, 3
     li      r5, 143
-    bl      F_5633C
+    bl      texture_send_vrom
 .L_2A460:
     return
 

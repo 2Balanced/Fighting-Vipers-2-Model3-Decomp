@@ -1,48 +1,33 @@
 /* FUNC 0x55E98 0x140 */
-typedef struct {
-    int kind;                      /* 0x0 */
-    int len;                       /* 0x4 */
-} Pack;
-
-typedef struct {
-    Pack *a;                       /* 0x0 */
-    int b, c;                      /* 0x4 */
-    unsigned char d;               /* 0xC */
-    short e;                       /* 0xE */
-} Ent;
-
-typedef struct {
-    int n;                         /* 0x0 */
-    int w4;                        /* 0x4 */
-    Ent ent[0x80];                 /* 0x8 */
-} Queue;                           /* 0x808 */
+#include "texture.h"
 
 extern int D_2750E4, D_580D20, D_2750BC, D_2750D8;
-extern Queue D_33BCDC[];
-extern int F_55FD8(void);
-extern void F_56070(Ent *, Pack *);
-extern void F_55A04(int);
-extern void F_564E0(void);
+extern TextureQueue D_33BCDC[];
+extern int texture_loader_step_first(void);
+extern void texture_load_piece(TextureJob *, int *);
+extern void texture_queue_clear(int);
+extern void texture_note_queues(void);
 
-void F_55E98(void)
+/* Loads one piece: from the first queue, else from the next of the other five. */
+void texture_loader_step(void)
 {
-    Ent *e;
-    Pack *q;
+    TextureJob *e;
+    int *q;
     int n;
 
-    if (F_55FD8() == 1) {
+    if (texture_loader_step_first() == 1) {
         D_2750E4 = 0;
         D_580D20 = -1;
     } else {
         D_580D20++;
         if (D_580D20 > 4)
             D_580D20 = 0;
-        n = D_33BCDC[D_580D20].w4;
-        e = &D_33BCDC[D_580D20].ent[n];
-        q = e->a;
-        if (n != D_33BCDC[D_580D20].n) {
+        n = D_33BCDC[D_580D20].tail;
+        e = &D_33BCDC[D_580D20].jobs[n];
+        q = e->data;
+        if (n != D_33BCDC[D_580D20].head) {
             D_2750E4 = 0;
-            F_56070(e, q);
+            texture_load_piece(e, q);
             if (D_2750BC != 0) {
                 D_2750D8 = D_580D20;
                 D_580D20--;
@@ -51,12 +36,12 @@ void F_55E98(void)
                 n++;
                 if (n >= 0x80)
                     n = 0;
-                D_33BCDC[D_580D20].w4 = n;
+                D_33BCDC[D_580D20].tail = n;
             }
         } else {
-            F_55A04(D_580D20);
+            texture_queue_clear(D_580D20);
             D_2750E4 = 1;
         }
     }
-    F_564E0();
+    texture_note_queues();
 }

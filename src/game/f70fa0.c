@@ -1,9 +1,10 @@
 /* FUNC 0x70FA0 0x9C */
 extern unsigned char random_hash(void);
-extern void F_70EBC(unsigned char);
+extern void random_fighters_reset(unsigned char);
 extern unsigned char D_48371A[];
 
-signed char F_70FA0(unsigned char c)
+/* Picks at random a fighter who hasn't come up yet. */
+signed char random_fighter(unsigned char c)
 {
     unsigned char i;
     unsigned int n;
@@ -18,7 +19,7 @@ signed char F_70FA0(unsigned char c)
         if (i > 15)
             i = 0;
         if (n > 15)
-            F_70EBC(c);
+            random_fighters_reset(c);
     }
     D_48371A[i] = 1;
     return i;

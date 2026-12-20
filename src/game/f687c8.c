@@ -1,32 +1,22 @@
 /* FUNC 0x687C8 0x64 */
-typedef struct {
-    int flags;
-    char pad[0x6C];
-} Item;
+#include "player.h"
 
-typedef struct {
-    char pad[0xB8];
-    unsigned char idx;
-    char pad2[0xF48 - 0xB9];
-    char buf[0x54];
-    Item items[24];
-} Globals;
-
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
 extern void *D_862A4[];
-extern void F_68248(int, char *, void *);
+extern void armor_clear_pieces(int, ArmorPiece *, void *);
 
-void F_687C8(void)
+/* No piece is shown. */
+void armor_hide_pieces(void)
 {
     signed char i;
-    Item *p;
+    ArmorPiece *p;
 
-    F_68248(0x18, g->buf, D_862A4[g->idx]);
+    armor_clear_pieces(0x18, g->pieces, D_862A4[g->chara]);
     i = 0;
-    p = g->items;
+    p = g->pieces;
     do {
-        p->flags |= 7;
+        p->flag |= 7;
         p++;
     } while (++i < 24);
 }

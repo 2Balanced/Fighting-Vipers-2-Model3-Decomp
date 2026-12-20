@@ -1,32 +1,23 @@
 /* FUNC 0x73720 0x44 */
-typedef struct {
-    char pad[0xE2];
-    unsigned char fe2;              /* 0xE2 */
-} P;
+#include "camera.h"
+#include "cloth.h"
+#include "player.h"
 
-typedef struct {
-    int flags;                      /* 0x0 */
-} S;
+register Player *g asm("r14");
+register Player *h asm("r15");
 
-typedef struct {
-    int f0;                         /* 0x0 */
-} G;
-
-register G *g asm("r14");
-register G *h asm("r15");
-
-extern P *D_7515C;
-extern S *D_75130;
+extern Camera *D_7515C;
+extern Wind *D_75130;
 extern unsigned int D_5813F0;
 
-/* D_75130->flags is read before the store to D_5813F0: GCC 2.7 assumes a
-   struct field never overlaps a plain global, so it may schedule it there.
-   As `*(int *)p` the load would have to wait. */
-void F_73720(void)
+/* Film: ends; the camera goes back to the fight. D_75130->flag is read before the store to
+   D_5813F0: GCC 2.7 assumes a struct field never overlaps a plain global, so it may schedule it
+   there. As `*(int *)p` the load would have to wait. */
+void demo_end(void)
 {
-    D_7515C->fe2 = 5;
+    D_7515C->cam_mode = 5;
     D_5813F0 &= ~0x20;
-    D_75130->flags &= ~2;
-    g->f0 = 0;
-    h->f0 = 0;
+    D_75130->flag &= ~2;
+    g->flag = 0;
+    h->flag = 0;
 }

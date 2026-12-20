@@ -1,24 +1,20 @@
 /* FUNC 0x4CECC 0x4C */
-typedef struct {
-    char pad[0x4C];
-    unsigned int flags;    /* 0x4C */
-    char pad50[0x7C - 0x50];
-    unsigned int mode;     /* 0x7C */
-} Globals;
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-extern void F_4CE54(void);
+extern void try_touch_throw(void);
 
-void F_4CECC(void)
+/* Action 35 (DOWN_NAGE_TOUCH): an attack on a lying opponent that becomes a throw. */
+void act_down_touch_throw(void)
 {
-    unsigned int flags = g->flags;
+    unsigned int flags = g->action.u;
 
-    if (g->mode & 0x80000) {
+    if (g->en_tnge_flag & 0x80000) {
         if (flags & 0x200000)
-            F_4CE54();
-    } else if (g->mode & 0x200000) {
+            try_touch_throw();
+    } else if (g->en_tnge_flag & 0x200000) {
         if (flags & 0x100000)
-            F_4CE54();
+            try_touch_throw();
     }
 }

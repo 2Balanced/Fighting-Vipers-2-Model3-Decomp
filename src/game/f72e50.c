@@ -2,16 +2,17 @@
 /* DATA 0x2928C8 */
 extern unsigned char D_580E08;
 
-extern void F_72E8C();
-extern void F_730C4();
-extern void F_730E4();
-extern void F_736E4();
-extern void F_73720();
+extern void demo_start();
+extern void demo_wait();
+extern void demo_play();
+extern void demo_title();
+extern void demo_end();
 
 /* The routines of the demo's five states. */
-void (*D_2928C8[])(void) = {F_72E8C, F_730C4, F_730E4, F_736E4, F_73720};
+void (*D_2928C8[])(void) = {demo_start, demo_wait, demo_play, demo_title, demo_end};
 
-void F_72E50(void)
+/* Runs the film of the attract mode. */
+void demo_step(void)
 {
     D_2928C8[D_580E08]();
 }

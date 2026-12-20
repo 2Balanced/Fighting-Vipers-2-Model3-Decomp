@@ -1,22 +1,17 @@
 /* FUNC 0x4431C 0x38 */
-typedef struct {
-    char pad[0x6078];
-    unsigned char out;        /* 0x6078 */
-    char pad2[3];
-    unsigned char flags;      /* 0x607C */
-    unsigned char flags2;     /* 0x607D */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
+register Player *g asm("r14");
 
-void F_4431C(void)
+/* Opens the eyes again. */
+void player_end_blink(void)
 {
-    if (g->flags & 1) {
-        if (g->flags & 2)
-            g->out = 3;
+    if (g->blink_flag & 1) {
+        if (g->blink_flag & 2)
+            g->eyes = 3;
         else
-            g->out = 0;
+            g->eyes = 0;
     }
-    g->flags = 0;
-    g->flags2 = 0;
+    g->blink_flag = 0;
+    g->blink_time = 0;
 }

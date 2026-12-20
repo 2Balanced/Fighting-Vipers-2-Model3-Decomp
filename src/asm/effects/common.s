@@ -215,16 +215,16 @@ entry   D_2441C
 
 entry   D_2444C
     # its other states, C functions: the ending and the name entry
-    .4byte  F_725D0
-    .4byte  F_7271C
-    .4byte  F_727B8
-    .4byte  F_728C8
-    .4byte  F_72958
-    .4byte  F_72AA4
-    .4byte  F_72AF8
-    .4byte  F_69714
-    .4byte  F_697B0
-    .4byte  F_69BCC
+    .4byte  ending_load_match
+    .4byte  ending_wait
+    .4byte  ending_start_replay
+    .4byte  ending_show_replay
+    .4byte  ending_next_match
+    .4byte  ending_last_page
+    .4byte  ending_finish
+    .4byte  name_cube_init
+    .4byte  name_cube_input
+    .4byte  name_cube_show
 
 entry   D_24474
     # its last states: the picture after a super knock-out

@@ -1,15 +1,14 @@
 /* FUNC 0x43898 0x18 */
-typedef struct {
-    char pad[0x1A3C];
-    unsigned short a;   /* 0x1A3C */
-    unsigned short b;   /* 0x1A3E */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-char *F_43898(char *p)
+/* Command 13: the frame in which a move that turns the opponent's throw into an own one joins in
+   (act_throw_reversal), and how long before the throw. No move uses it. */
+ReversalCmd *move_reversal(ReversalCmd *p)
 {
-    g->a = p[2];
-    g->b = p[3];
-    return p + 4;
+    g->reversal_frame = p->frame;
+    g->reversal_rest = p->foe_rest;
+    return p + 1;
 }

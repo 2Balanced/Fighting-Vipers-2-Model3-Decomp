@@ -1,15 +1,15 @@
 /* RODATA 0x862A4 */
 # The armour of the fighters
 #
-# Each fighter has an entry for the 24 parts of the body: a piece of armour or none. F_68248 makes the
-# pieces that fly off from them.
+# Each fighter has an entry for the 24 parts of the body: a piece of armour or none.
+# armor_clear_pieces makes the pieces that fly off from them.
 
     .include "asm.inc"
 
     .section .rodata
 
 # The armour by fighter.
-# Used by F_67BE4, F_6845C, F_687C8, F_6882C.
+# Used by player_reset_armor, armor_throw_pieces, armor_hide_pieces, armor_reset_pieces.
 entry   D_862A4
     .4byte  D_862E4                                         # 0 GRACE
     .4byte  D_86344                                         # 1 BAHN
@@ -419,8 +419,9 @@ entry   D_87280
 entry   D_872A4
     .4byte  1271, 4745, 1472; .float  0.15, 0.3, 2.0; .2byte  0, 0; .float  0.0, 0.0
 
-# Two models drawn at a fighter for 64 frames, by player: the lists of both.
-# Used by F_693E8.
+# The flash where the armour comes off, by player: the models of both its sides, one for each of 64
+# frames.
+# Used by armor_draw_burst.
 entry   D_872C8
     .4byte  D_872D0, D_872D8
 

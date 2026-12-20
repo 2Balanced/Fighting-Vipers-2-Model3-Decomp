@@ -6,11 +6,13 @@ extern unsigned int D_581438;
 extern unsigned char D_58145A, D_58145B;
 extern unsigned short D_152914[], D_152988[], D_1529FC[], D_152A70[], D_152AE4[], D_152B58[], D_152BCC[], D_152C40[], D_152CB4[], D_152D28[], D_152D9C[];
 extern unsigned short D_152E10[], D_152E84[], D_152EF8[], D_152F6C[], D_152FE0[], D_153054[], D_1530C8[], D_15313C[], D_1531B0[], D_153224[], D_153298[];
-extern void F_3BC18(unsigned short *s, short color, short x, short y, short f);
+extern void draw_tiles(unsigned short *s, short color, short x, short y, short f);
 
 int D_279648 = 0;
 
-void F_59760(void)
+/* The green figures in the upper corners, which show the state of the armour. The champion's takes
+   another pose with every third win in a row up to 24, and at 69 and 77. */
+void draw_body_figures(void)
 {
     unsigned short n[2] = { 0, 0 };
     unsigned short *left[11] = {
@@ -56,6 +58,6 @@ void F_59760(void)
     case 4:
         break;
     }
-    F_3BC18(left[n[0]], 1, 0, 1, 0);
-    F_3BC18(right[n[1]], 3, 0x39, 1, 0);
+    draw_tiles(left[n[0]], 1, 0, 1, 0);
+    draw_tiles(right[n[1]], 3, 0x39, 1, 0);
 }

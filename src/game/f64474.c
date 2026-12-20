@@ -1,26 +1,20 @@
 /* FUNC 0x64474 0x90 */
-typedef struct {
-    unsigned short id;
-} Item;
+#include "cpu.h"
 
-typedef struct {
-    char pad[0x6A];
-    short sel;
-} Cur;
-
-register Cur *cur asm("r12");
+register Cpu *cur asm("r12");
 
 extern unsigned char D_580F00;
-extern int F_6475C(Item *);
-extern int F_64504(unsigned short, Item *);
+extern int cpu_random(unsigned short *);
+extern int cpu_start_sequence(unsigned short, unsigned short *);
 
-int F_64474(Item **table, short n)
+/* Starts one of the n sequences of a list, by chance. */
+int cpu_pick_sequence(unsigned short **table, short n)
 {
     int v;
     short r;
-    Item *e;
+    unsigned short *e;
 
-    v = F_6475C(table) & 0xFF;
+    v = cpu_random(table) & 0xFF;
     r = v % n;
 
     if (D_580F00 & 0x80) {
@@ -31,7 +25,7 @@ int F_64474(Item **table, short n)
             r = 0;
     }
 
-    cur->sel = r;
+    cur->waza_num = r;
     e = table[r];
-    return F_64504(e->id, e);
+    return cpu_start_sequence(e[0], e);
 }

@@ -1,18 +1,16 @@
 /* FUNC 0x4226C 0x24 */
-typedef struct {
-    char pad[0x5DD0];
-    unsigned char flags;   /* 0x5DD0 */
-    unsigned char type;    /* 0x5DD1 */
-} Globals;
+#include "move.h"
+#include "player.h"
 
-register Globals *g asm("r14");
+register Player *g asm("r14");
 
-void F_4226C(int a, int b, char **pp)
+/* Event 37: a burst at a part of the body, for a blow inside a throw (effect 13). */
+void event_part_effect(int a, int b, Event **pp)
 {
-    char *p = *pp;
-    unsigned char t = p[3];
+    Event *p = *pp;
+    unsigned char t = p->n;
 
-    g->flags |= 2;
-    g->type = t;
-    *pp = p + 4;
+    g->part_effect |= 2;
+    g->effect_part = t;
+    *pp = p + 1;
 }

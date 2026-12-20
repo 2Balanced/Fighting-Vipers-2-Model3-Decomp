@@ -3,22 +3,23 @@
 extern unsigned char D_580D7C, D_580D75, D_580F0B, D_580F06, D_580F07;
 extern const char D_B104C[];       /* "%1d" */
 extern char D_B1050[];             /* "/" */
-extern int F_3DD5C(char *, const char *, ...);
-extern void F_3C384(char *s, short x, short y, short mode);
+extern int sprintf(char *, const char *, ...);
+extern void draw_big_text(char *s, short x, short y, short mode);
 
 #define COINS(n, x) \
     if (D_580F0B > 1 && n != D_580F0B && n != 0) { \
-        F_3C384("COIN", x, 0x2D, 4); \
-        F_3DD5C(buf, D_B104C, n); \
-        F_3C384(buf, x + 5, 0x2D, 4); \
-        F_3C384(D_B1050, x + 6, 0x2D, 4); \
-        F_3DD5C(buf, D_B104C, D_580F0B); \
-        F_3C384(buf, x + 7, 0x2D, 4); \
+        draw_big_text("COIN", x, 0x2D, 4); \
+        sprintf(buf, D_B104C, n); \
+        draw_big_text(buf, x + 5, 0x2D, 4); \
+        draw_big_text(D_B1050, x + 6, 0x2D, 4); \
+        sprintf(buf, D_B104C, D_580F0B); \
+        draw_big_text(buf, x + 7, 0x2D, 4); \
     } else { \
-        F_3C384("        ", x, 0x2D, 4); \
+        draw_big_text("        ", x, 0x2D, 4); \
     }
 
-void F_5D020(void)
+/* COIN n/m: the coins that do not make a credit yet. */
+void draw_coins(void)
 {
     char buf[16];
 

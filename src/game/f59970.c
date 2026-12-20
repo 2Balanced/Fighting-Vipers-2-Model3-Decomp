@@ -3,14 +3,14 @@
 extern unsigned int D_58FD50;
 extern int D_581404;
 extern unsigned char D_58145F;
-extern void F_3C02C(unsigned short, short, short, short);
-extern void F_3C0C8(unsigned short, short, short, short);
-extern void F_3BE94(short w, short h, short x, short y, short f);
+extern void draw_digit_3x4(unsigned short, short, short, short);
+extern void draw_digit_2x4(unsigned short, short, short, short);
+extern void erase_tiles(short w, short h, short x, short y, short f);
 
 unsigned char D_27963A = 0;
 
-/* The round timer. */
-void F_59970(void)
+/* Draws the time left in the round. */
+void draw_round_timer(void)
 {
     unsigned short t = (unsigned short)(D_581404 + 0x3F) / 64;
     unsigned short c, b, a;
@@ -48,17 +48,17 @@ void F_59970(void)
     }
     if (!(D_27963A & 1)) {
         if (D_58145F == 0) {
-            F_3C02C(b, 0x1C, 3, 0);
-            F_3C02C(a, 0x1F, 3, 0);
+            draw_digit_3x4(b, 0x1C, 3, 0);
+            draw_digit_3x4(a, 0x1F, 3, 0);
         } else {
             if (c != 0)
-                F_3C0C8(c, 0x1C, 3, 0);
+                draw_digit_2x4(c, 0x1C, 3, 0);
             else
-                F_3BE94(2, 4, 0x1C, 3, 0);
-            F_3C0C8(b, 0x1E, 3, 0);
-            F_3C0C8(a, 0x20, 3, 0);
+                erase_tiles(2, 4, 0x1C, 3, 0);
+            draw_digit_2x4(b, 0x1E, 3, 0);
+            draw_digit_2x4(a, 0x20, 3, 0);
         }
     } else {
-        F_3BE94(6, 4, 0x1C, 3, 0);
+        erase_tiles(6, 4, 0x1C, 3, 0);
     }
 }

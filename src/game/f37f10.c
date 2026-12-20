@@ -1,10 +1,10 @@
 /* FUNC 0x37F10 0x1E4 */
 /* RODATA 0xA0F50 */
-/* exp() */
-extern double F_37B58(double);
-extern double F_37C34(double);
+extern double math_fabs(double);
+extern double math_floor(double);
 
-double F_37F10(double x)
+/* e to the power x. */
+double math_exp(double x)
 {
     double y, old, inf;
     int n;
@@ -13,12 +13,12 @@ double F_37F10(double x)
     double term = 1.0;
     int *p = (int *)&inf;
 
-    y = F_37B58(x);
+    y = math_fabs(x);
     p[0] = 0x7FF00000;
     p[1] = 0;
     if (y < 2.220446049250313e-16)
         return 1.0;
-    n = F_37C34(y);
+    n = math_floor(y);
     y -= n;
     do {
         term *= y / i;

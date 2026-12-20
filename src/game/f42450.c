@@ -1,9 +1,8 @@
 /* FUNC 0x42450 0x10 */
-typedef struct {
-    int a;
-} T_42450;
+#include "move.h"
 
-void F_42450(int a, int b, T_42450 *c)
+/* Event 42: nothing. */
+void event_unused_42(int a, int b, TrailEvent **p)
 {
-    c->a += 0x20;
+    ++*p;
 }

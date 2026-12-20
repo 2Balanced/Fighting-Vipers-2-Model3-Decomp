@@ -1,36 +1,24 @@
 /* FUNC 0x51CAC 0xDC */
 /* RODATA 0xA24C8 */
-typedef struct Key {
-    char pad0[0x24];
-    int n24;                        /* 0x24 */
-    int n28;                        /* 0x28 */
-    int n2C;                        /* 0x2C */
-    char pad30[0x54 - 0x30];
-    struct Key *p54;                /* 0x54 */
-    struct Key *p58;                /* 0x58 */
-    struct Key *p5C;                /* 0x5C */
-    char pad60[0x6C - 0x60];
-    unsigned short s6C;             /* 0x6C */
-    unsigned short s6E;             /* 0x6E */
-    unsigned short s70;             /* 0x70 */
-} Key;
+#include "skeleton.h"
 
-extern float F_55778(Key *p, int n, float x);
+extern float curve_value(Key *p, int n, float x);
 extern void mtx_turn_z(int);
 extern void mtx_turn_y(int);
 extern void mtx_turn_x(int);
 
-void F_51CAC(Key *k, float t)
+/* Takes a bone's three angles from its curves at time t and turns the matrix by them. */
+void bone_turn(Node *k, float t)
 {
     int v;
 
-    v = F_55778(k->p5C, k->n2C, t) * 10430.378851790503;
-    k->s70 = v;
+    v = curve_value(k->keys[5], k->nKeys[5], t) * 10430.378851790503;
+    k->zang = v;
     mtx_turn_z(v);
-    v = F_55778(k->p58, k->n28, t) * 10430.378851790503;
-    k->s6E = v;
+    v = curve_value(k->keys[4], k->nKeys[4], t) * 10430.378851790503;
+    k->yang = v;
     mtx_turn_y(v);
-    v = F_55778(k->p54, k->n24, t) * 10430.378851790503;
-    k->s6C = v;
+    v = curve_value(k->keys[3], k->nKeys[3], t) * 10430.378851790503;
+    k->xang = v;
     mtx_turn_x(v);
 }

@@ -10,10 +10,12 @@ extern unsigned char D_580C18;
 extern int D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, D_580C54;
 extern unsigned int D_300288[], D_300000[];
 extern char D_15[], D_16[], D_17[], D_18[], D_19[], D_1A[];
-extern void F_335A0();
+extern void jtag_scan();
 extern void fatal_error(char *);
 
-void F_348E8(void)
+/* Stops with an error unless every chip identifies itself as it should, and notes their
+   revisions. */
+void jtag_check_chips(void)
 {
     unsigned int buf[12];
     int m[2];
@@ -23,7 +25,7 @@ void F_348E8(void)
     m[1] = D_580C54;
     switch (D_580C18) {
     case 2:
-        F_335A0(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
+        jtag_scan(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
         e = (buf[9] << 27) | (buf[8] >> 5);
         j = (buf[8] << 27) | (buf[7] >> 5);
         r = (buf[7] << 27) | (buf[6] >> 5);
@@ -73,7 +75,7 @@ void F_348E8(void)
             fatal_error(D_17);
         break;
     case 1:
-        F_335A0(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
+        jtag_scan(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
         e = (buf[6] << 31) | (buf[5] >> 1);
         j = (buf[5] << 31) | (buf[4] >> 1);
         r = (buf[4] << 31) | (buf[3] >> 1);

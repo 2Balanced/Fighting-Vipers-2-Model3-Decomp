@@ -1,26 +1,15 @@
 /* FUNC 0x6B9F0 0x58 */
-typedef struct {
-    char pad0[0xA0];
-    int a;                          /* 0xA0 */
-    char pad1[0x28];
-    int b;                          /* 0xCC */
-} Sub;
+#include "player.h"
 
-typedef struct {
-    char pad0[0x5E44];
-    Sub sub;                        /* 0x5E44 */
-    char pad1[0x14C];
-    int v;                          /* 0x6060 */
-} Globals;
+register Player *g asm("r14");
 
-register Globals *g asm("r14");
+extern void turn_wheel(unsigned short *, int);
 
-extern void F_6BA48(int *, int);
-
-void F_6B9F0(void)
+/* The wheels turn forward or back, by tire_flag. */
+void player_turn_wheels(void)
 {
-    Sub *s = &g->sub;
+    PartModel *s = &g->worn;
 
-    F_6BA48(&s->a, g->v & 0xF);
-    F_6BA48(&s->b, (g->v >> 5) & 0xF);
+    turn_wheel(&s[3].held_yang, g->tire_flag & 0xF);
+    turn_wheel(&s[4].held_yang, (g->tire_flag >> 5) & 0xF);
 }

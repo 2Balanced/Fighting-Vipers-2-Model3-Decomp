@@ -21,7 +21,7 @@
 #define MAXEXP 308
 #define to_char(n) ((n) + '0')
 
-char *F_3E930(char *p, int exp, int fmtch)
+char *exponent(char *p, int exp, int fmtch)
 {
     char *t;
     char expbuf[MAXEXP];

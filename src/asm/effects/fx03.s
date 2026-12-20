@@ -151,7 +151,7 @@ func    fx03_update_pool
     stfs    f1, 8(r28)
     stfs    f2, 0x10(r28)
     enter
-    bl      F_44860
+    bl      ground_height
     leave
     stfs    f1, 0xC(r28)
 .L_25C40:

@@ -1,10 +1,11 @@
 /* FUNC 0x631F4 0x34 */
-extern int F_62F50(int, int);
+extern int cpu_set_mode(int, int);
 
-void F_631F4(unsigned int x)
+/* Chooses mode 4 (rise) when it lies on the ground. */
+void cpu_try_rise(unsigned int x)
 {
     if (x & 0x20000000) {
         if (!(x & 0x10000000))
-            F_62F50(x, 4);
+            cpu_set_mode(x, 4);
     }
 }

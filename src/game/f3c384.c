@@ -1,10 +1,11 @@
 /* FUNC 0x3C384 0x1F8 */
 /* RODATA 0xA11B8 */
 /* SYM memcpy 0x1E18 */
-extern void F_3C200(int, int, int);
-extern void F_3C2C4(int, int, int);
+extern void draw_letter_2x3(int, int, int);
+extern void draw_letter_1x2(int, int, int);
 
-void F_3C384(unsigned char *s, short x, short y, short mode)
+/* Writes a text in letters of 1 by 2 tiles (mode 4) or 2 by 3 (all others). */
+void draw_big_text(unsigned char *s, short x, short y, short mode)
 {
     unsigned short tbl[144] = {
         0x0010, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
@@ -31,19 +32,20 @@ void F_3C384(unsigned char *s, short x, short y, short mode)
     while (*s) {
         c = *s++;
         if (mode == 3) {
-            F_3C200(tbl[c], x, y);
+            draw_letter_2x3(tbl[c], x, y);
             x += 2;
         } else if (mode == 4) {
-            F_3C2C4(tbl[c], x, y);
+            draw_letter_1x2(tbl[c], x, y);
             x += 1;
         } else {
-            F_3C200(tbl[c], x, y);
+            draw_letter_2x3(tbl[c], x, y);
             x += 2;
         }
     }
 }
 
-void F_3C470(unsigned char *s, short x, short y, short mode)
+/* Writes a text in large letters, without those beyond the edges of the screen. */
+void draw_big_text_clipped(unsigned char *s, short x, short y, short mode)
 {
     unsigned short tbl[144] = {
         0x0010, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
@@ -71,15 +73,15 @@ void F_3C470(unsigned char *s, short x, short y, short mode)
         c = *s++;
         if (mode == 3) {
             if (x >= 0 && x < 0x3F)
-                F_3C200(tbl[c], x, y);
+                draw_letter_2x3(tbl[c], x, y);
             x += 2;
         } else if (mode == 4) {
             if (x >= 0 && x < 0x3F)
-                F_3C2C4(tbl[c], x, y);
+                draw_letter_1x2(tbl[c], x, y);
             x += 1;
         } else {
             if (x >= 0 && x < 0x3F)
-                F_3C200(tbl[c], x, y);
+                draw_letter_2x3(tbl[c], x, y);
             x += 2;
         }
     }

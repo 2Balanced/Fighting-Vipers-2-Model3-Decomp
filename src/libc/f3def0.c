@@ -23,13 +23,13 @@
 #define ALT 8                      /* '#' flag */
 #define to_char(n) ((n) + '0')
 
-extern int F_3DD2C(const char *);                       /* strlen */
+extern int str_length(const char *);                    /* strlen */
 extern char *str_copy(char *, const char *);              /* strcpy */
-extern double F_3DE14(double, double *);                /* modf */
-extern char *F_3E78C(double, int *, char *, char *, char, char *); /* round */
-extern char *F_3E930(char *, int, int);                 /* exponent */
+extern double modf(double, double *);
+extern char *round(double, int *, char *, char *, char, char *);
+extern char *exponent(char *, int, int);
 
-int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch, char *startp, char *endp)
+int cvt(double number, int prec, int flags, char *signp, unsigned char fmtch, char *startp, char *endp)
 {
     char *p, *t;
     double fract;
@@ -44,13 +44,13 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
             strcpy(startp, "QNaN");
         else
             strcpy(startp, "SNaN");
-        return F_3DD2C(startp);
+        return str_length(startp);
     }
     dotrim = expcnt = gformat = 0;
-    fract = F_3DE14(number, &integer);
+    fract = modf(number, &integer);
     t = ++startp;
     for (p = endp - 1; integer; ++expcnt) {
-        tmp = F_3DE14(integer / 10, &integer);
+        tmp = modf(integer / 10, &integer);
         *p-- = to_char((int)((tmp + .01) * 10));
     }
     switch (fmtch) {
@@ -65,11 +65,11 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
         if (fract) {
             if (prec)
                 do {
-                    fract = F_3DE14(fract * 10, &tmp);
+                    fract = modf(fract * 10, &tmp);
                     *t++ = to_char((int)tmp);
                 } while (--prec && fract);
             if (fract)
-                startp = F_3E78C(fract, (int *)0, startp, t - 1, (char)0, signp);
+                startp = round(fract, (int *)0, startp, t - 1, (char)0, signp);
         }
         for (; prec--; *t++ = '0')
             ;
@@ -85,12 +85,12 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
                 *t++ = *p;
             if (!prec && ++p < endp) {
                 fract = 0;
-                startp = F_3E78C((double)0, &expcnt, startp, t - 1, *p, signp);
+                startp = round((double)0, &expcnt, startp, t - 1, *p, signp);
             }
             --expcnt;
         } else if (fract) {
             for (expcnt = -1;; --expcnt) {
-                fract = F_3DE14(fract * 10, &tmp);
+                fract = modf(fract * 10, &tmp);
                 if (tmp)
                     break;
             }
@@ -105,11 +105,11 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
         if (fract) {
             if (prec)
                 do {
-                    fract = F_3DE14(fract * 10, &tmp);
+                    fract = modf(fract * 10, &tmp);
                     *t++ = to_char((int)tmp);
                 } while (--prec && fract);
             if (fract)
-                startp = F_3E78C(fract, &expcnt, startp, t - 1, (char)0, signp);
+                startp = round(fract, &expcnt, startp, t - 1, (char)0, signp);
         }
         for (; prec--; *t++ = '0')
             ;
@@ -120,7 +120,7 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
                 --t;
             ++t;
         }
-        t = F_3E930(t, expcnt, fmtch);
+        t = exponent(t, expcnt, fmtch);
         break;
     case 'g':
     case 'G':
@@ -145,16 +145,16 @@ int F_3DEF0(double number, int prec, int flags, char *signp, unsigned char fmtch
         if (fract) {
             if (prec) {
                 do {
-                    fract = F_3DE14(fract * 10, &tmp);
+                    fract = modf(fract * 10, &tmp);
                     *t++ = to_char((int)tmp);
                 } while (!tmp);
                 while (--prec && fract) {
-                    fract = F_3DE14(fract * 10, &tmp);
+                    fract = modf(fract * 10, &tmp);
                     *t++ = to_char((int)tmp);
                 }
             }
             if (fract)
-                startp = F_3E78C(fract, (int *)0, startp, t - 1, (char)0, signp);
+                startp = round(fract, (int *)0, startp, t - 1, (char)0, signp);
         }
         if (flags & ALT)
             for (; prec--; *t++ = '0')

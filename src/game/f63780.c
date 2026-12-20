@@ -1,27 +1,23 @@
 /* FUNC 0x63780 0x78 */
-typedef struct {
-    char pad[0x6C];
-    unsigned int flags;          /* 0x6C */
-    char pad2[0xB2 - 0x70];
-    unsigned short a;            /* 0xB2 */
-    unsigned short b;            /* 0xB4 */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-extern void F_62F50(int, int);
+register Player *g asm("r14");
+extern void cpu_set_mode(int, int);
 
-void F_63780(unsigned int x)
+/* Chooses mode 14 (revise) when it stands turned between 30 and 150 degrees away from the opponent.
+   */
+void cpu_try_face(unsigned int x)
 {
     short d;
 
     if (x & 0x1000040)
         return;
-    if (g->flags & 4)
+    if (g->mot_kind & 4)
         return;
-    d = (short)(g->a - g->b);
+    d = (short)(g->act_yang - g->en_dir_yang);
     if ((unsigned short)(d + 0x1553) <= 0x2aa6)
         return;
     if ((unsigned short)(d + 0x6aa3) > 0xd546)
         return;
-    F_62F50(x, 0xe);
+    cpu_set_mode(x, 0xe);
 }

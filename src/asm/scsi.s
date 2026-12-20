@@ -58,7 +58,7 @@ func    scsi_find
     lwz     r31, 4(r1)
     return
 
-# Copies memory with the SCSI chip, which is this board's DMA unit. r3: to; r4: from; r5: bytes.
+# Copies memory with the SCSI chip, which is this board's DMA unit. r3: to; r4: from; r5: words.
 func    scsi_copy
     push    r31, r30, r29, r28
     push    r27

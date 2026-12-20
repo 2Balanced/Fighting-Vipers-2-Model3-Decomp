@@ -1,7 +1,8 @@
 /* FUNC 0x4CCDC 0x24 */
-extern int F_4BF94(int);
+extern int act_throw_kind(int);
 
-int F_4CCDC(void)
+/* Action 30 (KABE_NAGE): a throw at the wall. */
+int act_wall_throw(void)
 {
-    return F_4BF94(5);
+    return act_throw_kind(5);
 }

@@ -9,7 +9,8 @@ extern void mtx_translate(float, float, float);
 extern void mtx_turn_y(short), mtx_turn_x(short);
 extern void pmg_draw_model(int);
 
-void F_67584(void)
+/* The lights at the four corners of the stage TOWER, which swing. */
+void tower_draw_searchlights(void)
 {
     float m[24];
     unsigned char i;

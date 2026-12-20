@@ -11,7 +11,8 @@ extern void mtx_scale_x(float), mtx_scale_z(float), mtx_turn_y(short);
 extern void mtx_translate(float, float, float);
 extern void pmg_draw_model(int);
 
-void F_64ED8(void)
+/* Draws the walls that still stand. */
+void arena_draw_walls(void)
 {
     short ang[3] = { 0x4000, 0x8000, 0xC000 };
     unsigned int i;

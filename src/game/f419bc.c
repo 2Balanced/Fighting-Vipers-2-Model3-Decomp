@@ -1,14 +1,14 @@
 /* FUNC 0x419BC 0x2C */
-typedef struct {
-    char pad[0x6C];
-    unsigned int bits;
-} G;
-register G *g asm("r14");
+#include "move.h"
+#include "player.h"
 
-void F_419BC(int a, int b, unsigned char **pp)
+register Player *g asm("r14");
+
+/* Event 7: flips a bit of the status. */
+void event_flip_status(int a, int b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
 
-    g->bits ^= 1 << (31 - p[3]);
-    *pp = p + 4;
+    g->mot_kind ^= 1 << (31 - p->n);
+    *pp = p + 1;
 }

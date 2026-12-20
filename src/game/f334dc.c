@@ -1,5 +1,5 @@
 /* FUNC 0x334DC 0x3C */
-extern int F_33418(int, int *, int);
+extern int real3d_send(int, int *, int);
 
 int F_334DC(int n, int a, int b, int c)
 {
@@ -8,5 +8,5 @@ int F_334DC(int n, int a, int b, int c)
     args[0] = a;
     args[1] = b;
     args[2] = c;
-    return F_33418(0x1C000000 | (n << 30), args, 3);
+    return real3d_send(0x1C000000 | (n << 30), args, 3);
 }

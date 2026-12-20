@@ -6,7 +6,9 @@ extern void mtx_push(void), mtx_pop(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
 extern void pmg_draw_model(int), mtx_turn_y(int);
 
-void F_65E70(void)
+/* The shadows of the walls of the stage ROOM_00 on the ground beside the ring, as long as these
+   stand. */
+void room_00_draw_shadows(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);

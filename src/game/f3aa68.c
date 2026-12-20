@@ -1,5 +1,6 @@
 /* FUNC 0x3AA68 0x84 */
-void F_3AA68(char *p, int *q, unsigned int type, int val)
+/* Writes the number at p, which is meant as in value_get_int. */
+void value_set_int(char *p, int *q, unsigned int type, int val)
 {
     if (type >= 0x20) {
         type -= 0x20;

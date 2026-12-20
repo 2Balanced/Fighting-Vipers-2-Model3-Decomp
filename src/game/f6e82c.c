@@ -1,7 +1,8 @@
 /* FUNC 0x6E82C 0x48 */
 extern unsigned char D_580D75;
 
-void F_6E82C(signed char a, signed char *p)
+/* MANUAL SETTING: a value of the second page, 1 to 9. */
+void change_manual_value(signed char a, signed char *p)
 {
     D_580D75 = 0;
     *p += a;

@@ -5,7 +5,8 @@ extern void copy_tile_colors(int *, int, int, int);
 extern short D_279630;
 extern unsigned char D_120557;
 
-void F_5E684(void)
+/* The body figure on the page about the super K.O. glows. */
+void glow_super_ko_page_colors(void)
 {
     int *tbl[12];
     int *tbl2[12];

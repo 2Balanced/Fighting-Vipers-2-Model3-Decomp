@@ -1,18 +1,16 @@
 /* FUNC 0x57494 0xD8 */
 /* RODATA 0xB0EA0 */
-typedef struct {
-    int id;                        /* 0x0 */
-    float v[8];                    /* 0x4 */
-} Quad;                            /* 0x24 */
+#include "stage.h"
 
-int F_57494(int n, Quad *q, float x, float y)
+/* Which of n four-cornered areas holds the point, -1 if none does. */
+int find_area(int n, Area *q, float x, float y)
 {
     int j, i, k, id;
     float x0, y0, x1, y1;
     float *v;
 
     for (j = 0; j < n; j++) {
-        id = q[j].id;
+        id = q[j].no;
         v = q[j].v;
         k = 0;
         for (i = 0; i <= 3; i++) {

@@ -189,7 +189,7 @@ func    fx34_run_film
     li      r3, 7
     lhz     r4, 0(r12)
     li      r5, 159
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r5, D_591D14
     btst    r5, 26                          # game stopped
     bne     .L_2F3C0

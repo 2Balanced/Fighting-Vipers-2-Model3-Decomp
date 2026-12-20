@@ -11,7 +11,7 @@
 entry   D_8D118
     .4byte  D_7516C                                         # 0 TEST
 
-# Used by F_38BB8.
+# Used by game_main.
 entry   D_8D11C
     .4byte  D_751DC, D_7524C, D_752BC, D_7532C, D_7539C, D_7540C
     .4byte  D_7547C, D_754EC, D_7555C, D_755CC, D_7563C, D_756AC

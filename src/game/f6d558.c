@@ -2,7 +2,8 @@
 extern unsigned char D_580D74, D_2924FC, D_58FD9B;
 extern void save_bookkeep_assignment(void);
 
-void F_6D558(void)
+/* Saves the options and leaves the page. */
+void game_assignments_exit(void)
 {
     unsigned char zero = 0;
 

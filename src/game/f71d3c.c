@@ -4,11 +4,12 @@ extern unsigned char D_58145F;
 extern unsigned int D_58FD4C;
 extern unsigned int D_58FD50;
 extern int D_581408;
-extern void F_71EC8(void);
-extern void F_7209C(void);
-extern void F_71DDC(void);
+extern void start_button_continue(void);
+extern void start_button_begin(void);
+extern void start_button_join(void);
 
-void F_71D3C(void)
+/* May somebody start now? Goes by the main mode. */
+void start_buttons_step(void)
 {
     unsigned int flags;
 
@@ -20,17 +21,17 @@ void F_71D3C(void)
     if ((flags & 0x3000000) && (D_58FD50 & 0x78000))
         return;
     if (flags & 0xC00000) {
-        F_71EC8();
+        start_button_continue();
         return;
     }
     if (flags & 0x30000000) {
-        F_7209C();
+        start_button_begin();
         return;
     }
     if (flags & 0xC000000) {
         if (D_581408 > 0)
-            F_7209C();
+            start_button_begin();
         return;
     }
-    F_71DDC();
+    start_button_join();
 }

@@ -1,22 +1,18 @@
 /* FUNC 0x4894C 0x54 */
-typedef struct {
-    char pad[0x48];
-    union { unsigned char b; int w; } a;   /* 0x48 */
-    union { unsigned char b; int w; } c;   /* 0x4C */
-    char pad2[0x6A];
-    unsigned char flag;                    /* 0xBA */
-} G;
-register G *g asm("r14");
-extern void F_4865C(void);
+#include "player.h"
 
-void F_4894C(void)
+register Player *g asm("r14");
+extern void start_action(void);
+
+/* Start of action 29 (UKEMI). */
+void start_air_recovery(void)
 {
     int a, c;
 
-    a = g->a.w;
-    c = g->c.w;
-    if (g->a.b == g->c.b && (c & 0x400000) && g->flag == 3)
-        g->c.w = a;
+    a = g->command.w;
+    c = g->action.w;
+    if (g->command.b[0] == g->action.b[0] && (c & 0x400000) && g->step == 3)
+        g->action.w = a;
     else
-        F_4865C();
+        start_action();
 }

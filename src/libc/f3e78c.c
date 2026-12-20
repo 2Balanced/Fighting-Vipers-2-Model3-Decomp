@@ -18,14 +18,15 @@
    above covers. Written to match the game's machine code. */
 /* FUNC 0x3E78C 0x1A4 */
 /* RODATA 0xA1378 */
-extern double F_3DE14(double, double *);
+extern double modf(double, double *);
 
-char *F_3E78C(double fract, int *exp, char *start, char *end, char ch, char *signp)
+/* Rounds the digits written by cvt. A number that comes out as 0 loses its minus sign. */
+char *round(double fract, int *exp, char *start, char *end, char ch, char *signp)
 {
     double tmp;
 
     if (fract)
-        F_3DE14(fract * 10, &tmp);
+        modf(fract * 10, &tmp);
     else
         tmp = ch - '0';
     if (tmp > 4) {

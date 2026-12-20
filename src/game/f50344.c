@@ -1,12 +1,14 @@
 /* FUNC 0x50344 0x24 */
 /* DATA 0x274A50 */
-typedef struct { char pad[0xA4]; } Rec;
-extern Rec D_329D18[];
+#include "skeleton.h"
 
-Rec *D_274A50 = D_329D18;
+extern Node D_329D18[];
+
+Node *D_274A50 = D_329D18;
 int D_274A54 = 0;
 
-void F_50344(void)
+/* The window RECALC_INFO_B0 shows a bone of player 0's weapon. */
+void recalc_info_b0_step(void)
 {
     D_274A50 = D_329D18 + D_274A54;
 }

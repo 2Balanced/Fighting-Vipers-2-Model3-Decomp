@@ -2,7 +2,8 @@
 extern int D_5810C0;
 extern float D_581100, D_581104, D_581108;
 
-void F_679DC(float a, float b, float c)
+/* The direction of the light, as a vector. */
+void light_set_direction(float a, float b, float c)
 {
     int t = D_5810C0;
 

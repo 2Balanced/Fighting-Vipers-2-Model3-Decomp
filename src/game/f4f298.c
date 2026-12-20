@@ -1,5 +1,7 @@
 /* FUNC 0x4F298 0x9C */
-int F_4F298(int a, int b, short c, short d, short e)
+/* Whether the two face each other, and whether the opponent is turned to or away from the
+   fighter. */
+int throw_direction(int a, int b, short c, short d, short e)
 {
     short v1 = (short)(c - e - 0x8000);
     short v2 = (short)(d - e - 0x8000);

@@ -1,15 +1,14 @@
 /* FUNC 0x41D50 0x2C */
-typedef struct {
-    char pad[0x6C];
-    unsigned int mask;    /* 0x6C */
-} Regs;
+#include "move.h"
+#include "player.h"
 
-register Regs *r asm("r15");
+register Player *g2 asm("r15");
 
-void F_41D50(int a, int b, unsigned char **pp)
+/* Event 13: clears a bit of the opponent's status. */
+void event_no_status_foe(int a, int b, Event **pp)
 {
-    unsigned char *p = *pp;
+    Event *p = *pp;
 
-    r->mask &= ~(1 << (31 - p[3]));
-    *pp = p + 4;
+    g2->mot_kind &= ~(1 << (31 - p->n));
+    *pp = p + 1;
 }

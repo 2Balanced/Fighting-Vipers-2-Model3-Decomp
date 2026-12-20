@@ -1,6 +1,7 @@
 /* FUNC 0x37CB8 0x114 */
 /* RODATA 0xA0F08 */
-double F_37CB8(double x)
+/* The natural logarithm, as a series. */
+double math_log(double x)
 {
     double sum = 0.0;
     int n = 1;

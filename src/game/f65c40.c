@@ -5,7 +5,9 @@ extern void mtx_push(void), mtx_pop(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
 extern void pmg_draw_model(int);
 
-void F_65C40(void)
+/* The shadows of the walls and corners of the stage AC_CARRIER, as long as these stand: flat black
+   models on the ground. */
+void ac_carrier_draw_shadows(void)
 {
     mtx_push();
     mtx_scale_x(D_580D58);

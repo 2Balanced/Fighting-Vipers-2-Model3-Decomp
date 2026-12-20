@@ -139,7 +139,7 @@ func    fx24_run_step
     li      r3, 4
     lhz     r4, 0(r12)
     li      r5, 143
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r5, D_591D14
     btst    r5, 26                          # game stopped
     bne     .L_2DDCC
@@ -312,7 +312,7 @@ func    fx24_run_second_film
     li      r3, 1
     geth    r4, D_5818CE
     li      r5, 159
-    bl      F_5633C
+    bl      texture_send_vrom
     getw    r5, D_591D14
     btst    r5, 26                          # game stopped
     bne     .L_2E0F0

@@ -1,7 +1,8 @@
 /* FUNC 0x4CB74 0x24 */
-extern void *F_4C4D4(int);
+extern void *act_thrown_kind(int);
 
-void *F_4CB74(void)
+/* Action 42 (NAGE_TSUKAMARE): being held. */
+void *act_held(void)
 {
-    return F_4C4D4(4);
+    return act_thrown_kind(4);
 }

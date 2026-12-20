@@ -1,9 +1,10 @@
 /* FUNC 0x38900 0x30 */
-extern void F_3B5E4(void);
+extern void clear_layers_0_2(void);
 extern unsigned int D_58FD5C;
 
-void F_38900(void)
+/* Main mode TEST_INT. */
+void game_disp_test_int(void)
 {
-    F_3B5E4();
+    clear_layers_0_2();
     D_58FD5C |= 0x2000;
 }

@@ -1,30 +1,22 @@
 /* FUNC 0x438B0 0xF4 */
 /* RODATA 0xA1578 */
-typedef struct {
-    char pad0[2];
-    unsigned char b2, b3;          /* 0x2 */
-    float f4, f8, fC;              /* 0x4 */
-} Rec;                             /* 0x10 */
-
-typedef struct {
-    char pad0[0x90];
-    float f90;                     /* 0x90 */
-    char pad94[0x1A70 - 0x94];
-    unsigned char b1A70;           /* 0x1A70 */
-} Player;
+#include "move.h"
+#include "player.h"
 
 register Player *g asm("r14");
 
-Rec *F_438B0(Rec *p)
+/* Command 14: damage that depends on the distance: the attack's own at one, another at a second,
+   and a straight line between the two, over a third in the middle if there is one. */
+DistanceCmd *move_damage_by_distance(DistanceCmd *p)
 {
-    float hi = p->f4, lo = p->f8, mid, x, t;
-    unsigned char a = p->b2;
-    unsigned char m = p->b3;
-    unsigned char b = g->b1A70;
+    float hi = p->from, lo = p->to, mid, x, t;
+    unsigned char a = p->damage;
+    unsigned char m = p->middle_damage;
+    unsigned char b = g->motd_damage;
     unsigned char n = b;
 
-    mid = p->fC;
-    x = g->f90;
+    mid = p->middle;
+    x = g->en_dist;
     if (hi < lo) {
         b = a;
         a = n;
@@ -33,9 +25,9 @@ Rec *F_438B0(Rec *p)
         lo = t;
     }
     if (x < lo) {
-        g->b1A70 = a;
+        g->motd_damage = a;
     } else if (x > hi) {
-        g->b1A70 = b;
+        g->motd_damage = b;
     } else {
         if (m != 0) {
             if (mid > x) {
@@ -46,7 +38,7 @@ Rec *F_438B0(Rec *p)
                 lo = mid;
             }
         }
-        g->b1A70 = a + (b - a) * (x - lo) / (hi - lo);
+        g->motd_damage = a + (b - a) * (x - lo) / (hi - lo);
     }
     return p + 1;
 }

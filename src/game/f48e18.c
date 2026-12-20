@@ -1,28 +1,19 @@
 /* FUNC 0x48E18 0x58 */
 /* RODATA 0xA1B08 */
-typedef struct {
-    char pad[0x4A];
-    unsigned short a;               /* 0x4A */
-    unsigned char b;                /* 0x4C */
-    char pad2[0x58 - 0x4D];
-    float f;                        /* 0x58 */
-    char pad3[0x5E - 0x5C];
-    short s;                        /* 0x5E */
-    char pad4[0xBA - 0x60];
-    unsigned char c;                /* 0xBA */
-} G;
+#include "player.h"
 
-register G *g asm("r14");
-extern void F_48DE4(void);
+register Player *g asm("r14");
+extern void start_move_action(void);
 
-void F_48E18(void)
+/* Start of action 33 (AIRZ_NAGE_TOUCH): the action's own move, only during a jump. */
+void start_air_touch_throw(void)
 {
-    if (g->b == 7) {
-        F_48DE4();
-        if (g->a != 0) {
-            g->s = 15;
-            g->c = 0;
-            g->f = 15.0f;
+    if (g->action.b[0] == 7) {
+        start_move_action();
+        if (g->command.h[1] != 0) {
+            g->mot_coma = 15;
+            g->step = 0;
+            g->mot_comaf = 15.0f;
         }
     }
 }

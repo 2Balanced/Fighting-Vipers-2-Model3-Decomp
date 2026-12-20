@@ -9,7 +9,8 @@ extern void mtx_translate(float, float, float);
 extern void mtx_turn_y(short), mtx_turn_x(short);
 extern void pmg_draw_model(int);
 
-void F_676DC(void)
+/* The lights at the corners of the stage BUILDING, which swing. */
+void building_draw_searchlights(void)
 {
     float m[24];
     unsigned char i;

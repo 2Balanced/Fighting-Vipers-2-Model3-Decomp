@@ -3,9 +3,10 @@
 extern unsigned short D_266BC8[], D_266D0C[], D_2661A8[], D_2662EC[], D_266430[], D_266574[], D_2666B8[], D_2667FC[];
 extern unsigned char D_58145A, D_58145F;
 extern int D_581448;
-extern void F_3BC18(unsigned short *, short, short, short, short);
+extern void draw_tiles(unsigned short *, short, short, short, short);
 
-void F_5E968(void)
+/* YOU ARE n RANK VIPER, by the points (vipers_rank in the debug window). */
+void draw_viper_rank(void)
 {
     unsigned short *a[8] = {
         D_266BC8,
@@ -34,6 +35,6 @@ void F_5E968(void)
             n = 5;
         else if (D_581448 >= 8)
             n = 6;
-        F_3BC18(a[n], 0x2C, 0x14, 2, 0);
+        draw_tiles(a[n], 0x2C, 0x14, 2, 0);
     }
 }
