@@ -1029,6 +1029,7 @@ void set_view_for_model(void)
     pmg_flags |= 0x7000000;
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_5B458(void)
 {
 }

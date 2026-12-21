@@ -1669,6 +1669,7 @@ void motion_get_origin(Node *o, int mode, float v)
     mtx_pop();
 }
 
+/* Nothing, and nothing calls it or points to it; so the next two. */
 void F_53DFC(void)
 {
 }

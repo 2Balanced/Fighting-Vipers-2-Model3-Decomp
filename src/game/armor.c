@@ -518,7 +518,9 @@ void armor_reset_pieces(void)
     armor_clear_pieces(m, p, q);
 }
 
-void F_688CC(void)
+/* Nothing. replay_play_frame calls it twice a frame if bit 1 of the replay's flags is set: after the
+   first fighter's armor pieces and points, and after the collisions. */
+void replay_play_frame_empty(void)
 {
 }
 

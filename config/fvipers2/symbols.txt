@@ -1189,8 +1189,8 @@
 0x032B68  func   real3d_loading_off
 0x032BE4  func   real3d_loading_off_now
 0x032C4C  func   load_dbase
-0x032CB4  func   F_32CB4
-0x032D4C  func   F_32D4C
+0x032CB4  func   real3d_table_load_default
+0x032D4C  func   real3d_table_load_row
 0x032DC0  func   database_read_header
 0x032DEC  func   database_read_models
 0x032E30  func   database_read_lods
@@ -1208,7 +1208,7 @@
 0x0333F4  func   dma_copy_and_wait
 0x033418  func   real3d_send
 0x0334AC  func   copy_words_bswap    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
-0x0334DC  func   F_334DC
+0x0334DC  func   real3d_send_memory_layout
 0x033518  func   real3d_flush
 0x033554  func   real3d_send_to
 0x033590  func   jtag_init
@@ -1273,9 +1273,9 @@
 0x0390B0  func   tasks_init
 0x039128  func   tasks_run
 0x039214  func   trash
-0x039218  func   F_39218
-0x03921C  func   F_3921C    # split 2026-12-18: reached only through a table
-0x039220  func   F_39220    # split 2026-12-18: reached only through a table
+0x039218  func   game_main_empty
+0x03921C  func   F_3921C    # split 2026-12-18: no reference in the image
+0x039220  func   F_39220    # split 2026-12-18: no reference in the image
 0x039224  func   windows_init
 0x0392C0  func   windows_step
 0x039338  func   windows_draw
@@ -1325,8 +1325,8 @@
 0x03B124  func   window_draw_task_list
 0x03B294  func   tilemap_init
 0x03B308  func   tilemap_send
-0x03B440  func   F_3B440
-0x03B444  func   F_3B444
+0x03B440  func   game_frame_empty
+0x03B444  func   end_frame_empty
 0x03B448  func   tilemap_load_tiles
 0x03B498  func   clear_text_layer
 0x03B4CC  func   clear_layer_1
@@ -1645,8 +1645,8 @@
 0x04B04C  func   wall_jump_set_height
 0x04B144  func   aim_speed_at_foe
 0x04B270  func   frames_to_land
-0x04B35C  func   F_4B35C
-0x04B360  func   F_4B360    # split 2026-12-18: reached only through a table
+0x04B35C  func   jump_off_wall_empty
+0x04B360  func   F_4B360    # split 2026-12-18: no reference in the image
 0x04B364  func   player_land_hurt
 0x04B3C0  func   act_fall
 0x04B650  func   act_air_recovery
@@ -2111,7 +2111,7 @@
 0x068768  func   armor_settle_pieces
 0x0687C8  func   armor_hide_pieces
 0x06882C  func   armor_reset_pieces
-0x0688CC  func   F_688CC
+0x0688CC  func   replay_play_frame_empty
 0x0688D0  func   armor_piece_start
 0x068A54  func   armor_piece_meet_fighters
 0x068A9C  func   armor_piece_push
@@ -2228,7 +2228,7 @@
 0x06FE70  func   count_match
 0x06FEEC  func   count_game_over
 0x06FF28  func   count_continue
-0x06FF7C  func   F_6FF7C    # split 2026-12-18: reached only through a table
+0x06FF7C  func   F_6FF7C    # split 2026-12-18: no reference in the image
 0x06FF80  func   count_frame
 0x070054  func   player_clear_play_time
 0x070080  func   note_victory_streak

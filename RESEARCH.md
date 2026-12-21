@@ -250,7 +250,7 @@ their code alone, cut out of their file by `tools/funcs.py`.
 and no use ties to a file (`place` in the map).
 
 ### The older revision
-`fvipers2o` is the same program two weeks younger: its build stamp says 13 March, 15:33, where this
+`fvipers2o` is the same program two weeks earlier: its build stamp says 13 March, 15:33, where this
 revision's says 27 March, 0:59 (and `prj29` where this one has `prj29p`). Of the 41 ROMs of each set
 36 are the same files, and the sound program is the same under another name: only the four program
 ROMs differ. Outside the packed program the 8 MB they make up are the same but for eight bytes at
@@ -279,7 +279,7 @@ has no function, routine or table that the older lacks.
 | assembly | `fx34_init` (the picture FINISH04) | clears 222 words of a state of 2,112; here all are cleared |
 | assembly | before `ramobj_reset` | 24 zero bytes instead of 16: the routine starts at a multiple of 32 in both |
 | C | `real3d_init` | calls `gamma_load_default` before `real3d_reset`; here the other way round |
-| C | `real3d_start` | `F_334DC(2, 0x5FFC, 4, 0x18000)`, here `(2, 0x7FFC, 4, 0x20000)` |
+| C | `real3d_start` | `real3d_send_memory_layout(2, 0x5FFC, 4, 0x18000)`, here `(2, 0x7FFC, 4, 0x20000)` |
 | C | `real3d_loading_off_now` | scans with `jtag_mask_all` as the mask, as an earlier form of its two neighbours must have; here it has their mask of its own. Nothing calls it |
 | C | `database_load` | tables are blocks below 0x60000 and nodes blocks from 0xC0000 on, here 0x80000 and 0x100000. It also notes how far into the file the first block of nodes lies (`nodes_offset`, `nodes_offset_set`); nothing reads that |
 | C | `player`, `player_step`, `motion_unpack` | no call of the stopwatch: the 15 pairs `stopwatch1_read(&check_timer1[i]); stopwatch1_start();` are not there |
@@ -305,8 +305,8 @@ constants and data. `database.c` gives it but for 20 of the 90 words of `databas
 +    real3d_reset();
 
 /* real3d_start */
--    F_334DC(2, 0x7FFC, 4, 0x20000);
-+    F_334DC(2, 0x5FFC, 4, 0x18000);
+-    real3d_send_memory_layout(2, 0x7FFC, 4, 0x20000);
++    real3d_send_memory_layout(2, 0x5FFC, 4, 0x18000);
 
 /* real3d_loading_off_now */
 -    int c[0x54];
@@ -349,7 +349,7 @@ behind, and what is not known.
   counting of polygons for the line POLY came in.
 - *The graphics board's memories are laid out larger.* Five numbers grew by a third: the two
   borders in `database_load` (0x60000 to 0x80000, 0xC0000 to 0x100000), the two numbers of
-  `F_334DC` in `real3d_start` (0x5FFC to 0x7FFC, 0x18000 to 0x20000) and the word for an empty list
+  `real3d_send_memory_layout` in `real3d_start` (0x5FFC to 0x7FFC, 0x18000 to 0x20000) and the word for an empty list
   (0x3030000 to 0x3040000). A guess: the older numbers are for a board with three quarters of the
   memory. For the game's own files it makes no difference: of the 23 blocks they hold, none has
   an address between the old and the new borders, so both revisions load the same blocks to the
@@ -380,7 +380,8 @@ behind, and what is not known.
   `D_279678`, and the 23 unused ones) are the same in the older revision, and nothing more uses them
   there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
 
-**What stays open.** The form of `database_load` in the older source; what `F_334DC` sends, which
+**What stays open.** The form of `database_load` in the older source; what the first two numbers of
+`real3d_send_memory_layout` are, which
 would say what the five numbers are; and why the stamp's name gained a `p`.
 
 ### Slips of the original program
@@ -1053,6 +1054,29 @@ Done 2026-12-21: the older revision against this one ("The older revision";
 of the five changed C files give the older image from a variant of today's source, and
 `database_load` is 20 words short of it.
 
-Next:
-1. The last 23 functions without a name: 15 empty ones, three that send numbers to the
-   graphics board, and five that set a number of a display node.
+Done 2026-12-21: the last 23 functions without a name. 8 have one now, 15 keep their address, and
+every one has a comment that says what is known. For each the evidence was: who calls it or points
+to it (the build's relocations, and a search of the image for its address as a word, a branch or a
+pair of halves), its neighbours in the file, and the older revision. The Dreamcast version has no
+names. The texts of the debug menus were not searched for this step.
+
+| Function | Name | What it rests on |
+|---|---|---|
+| `F_32CB4` | `real3d_table_load_default` | Sends 256 numbers the way `texture_send` sends a texture: the same port, the same heading (the length 0x80C gives the 0x102 words by `texture_send`'s own sum), and as the place 0x80000000, which no texture has. Four rows of 64: a rise in steps of 4, twice, and a fall, twice. `real3d_start` calls it once. What the board does with the table is not known, so the name says no more than "table" |
+| `F_32D4C` | `real3d_table_load_row` | The same heading for 64 numbers (0x20C, 0x42 words), the place 0x80000000 + 64 * row. Nothing calls it |
+| `F_334DC` | `real3d_send_memory_layout` | Three numbers to unit 7 of the board, once, before anything is loaded. The third is the word of the culling memory below which `database_load` puts the tables (its border 0x80000 is an address in bytes, word 0x20000); in the older revision both are 0x18000. The first two are not understood |
+| `F_39218` | `game_main_empty` | Empty; `game_main` calls it once while setting up |
+| `F_3B440` | `game_frame_empty` | Empty; `game_frame` calls it first in every frame. It lies among the functions of the tile layers |
+| `F_3B444` | `end_frame_empty` | Empty; `end_frame` calls it after the debug windows. The same place in the file |
+| `F_4B35C` | `jump_off_wall_empty` | Empty; `jump_off_wall` calls it when the jump's motion starts |
+| `F_688CC` | `replay_play_frame_empty` | Empty; `replay_play_frame` calls it twice a frame under one flag of the replay. It lies among the functions of the armor pieces |
+| `F_3921C`, `F_39220`, `F_4497C`, `F_4B360`, `F_53DFC`, `F_53E00`, `F_53E04`, `F_5B458`, `F_6B148`, `F_6FF7C` | none | Empty, and nothing calls them or points to them in either revision. Only their place in a file is known |
+| `F_678C8`, `F_678E4`, `F_67900`, `F_6791C` | none | Each sets some bits of the viewport's first word (8 and 9, 5, 2, 7). Nothing calls them, the bits stay 0, and nothing here says what they tell the board |
+| `F_67A2C` | none | Sets two numbers of the viewport's word 0x70, sent with the fog and the ambient light. Nothing calls it, both stay 0 |
+
+The empty functions that are called are named after the caller, since nothing else is known of
+them: the name says where, not what for. Four rows of `symbols.txt` said "reached only through a
+table" of empty functions; no table points to them, and the rows say so now.
+
+Next: nothing is left on this list. Open questions stand in the sections above (the older form of
+`database_load`, the 15 functions and the tables that keep their address, the 2D graphics).

@@ -68,7 +68,7 @@ extern void crom_bank(int);
 extern void random_fighters_reset(unsigned char);
 extern void fill_word_block(int *, int, int);
 extern int billboard_init(void);
-extern void F_3B440(void);
+extern void game_frame_empty(void);
 extern void read_inputs(void);
 extern void update_debug_switches(void);
 extern void check_test_button(void);
@@ -88,7 +88,7 @@ extern void tasks_update_times(void);
 
 void clear_irq_hooks(void);
 void tasks_init(void);
-void F_39218(void);
+void game_main_empty(void);
 void game_frame(void);
 void tasks_run(void);
 
@@ -129,7 +129,7 @@ void game_main(void)
     rand_seed();
     fog_scroll_atten = 0;
     fog_scroll_density = 0;
-    F_39218();
+    game_main_empty();
     debug_switches = 0;
     stage_gravity = 0.0040833335f;
     players_init();
@@ -210,7 +210,7 @@ void game_frame(void)
     asm volatile ("mftb %0" : "=r" (t));
     frame_start = t;
     SYS_LED = -frame_count++;
-    F_3B440();
+    game_frame_empty();
     read_inputs();
     if (switches_unlocked != 1) {
         switches_toggled = 0;
@@ -304,14 +304,17 @@ void trash(void)
 {
 }
 
-void F_39218(void)
+/* Nothing. game_main calls it once while it sets the game up, after clearing the fog's scroll. */
+void game_main_empty(void)
 {
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_3921C(void)
 {
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_39220(void)
 {
 }

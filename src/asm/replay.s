@@ -973,7 +973,7 @@ func    replay_play_frame
     lwz     r3, 0(r12)
     btst    r3, 1
     beq     .L_1F728
-    bl      F_688CC
+    bl      replay_play_frame_empty
 .L_1F728:
     mr      r0, r15
     mr      r15, r14
@@ -992,7 +992,7 @@ func    replay_play_frame
     lwz     r3, 0(r12)
     btst    r3, 1
     beq     .L_1F778
-    bl      F_688CC
+    bl      replay_play_frame_empty
 .L_1F778:
     lwz     r3, 0x44(r12)
     lwz     r4, 0x48(r12)

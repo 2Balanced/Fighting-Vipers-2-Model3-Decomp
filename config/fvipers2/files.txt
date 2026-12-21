@@ -98,8 +98,8 @@ file real3d  (12 functions)
   32B68 real3d_loading_off
   32BE4 real3d_loading_off_now
   32C4C load_dbase
-  32CB4 F_32CB4
-  32D4C F_32D4C
+  32CB4 real3d_table_load_default
+  32D4C real3d_table_load_row
 border real3d | database at database_read_header: subject only; the rules allow one file, or the border at any of 23 places (gamma_load .. load_texture_list_2).
 
 file database  (12 functions)
@@ -125,7 +125,7 @@ file pci  (8 functions)
   333F4 dma_copy_and_wait
   33418 real3d_send
   334AC copy_words_bswap
-  334DC F_334DC
+  334DC real3d_send_memory_layout
   33518 real3d_flush
   33554 real3d_send_to
 border pci | jtag at jtag_init: subject only; the rules allow one file, or the border at any of 19 places (pci_read_word .. jtag_check_chips).
@@ -272,7 +272,7 @@ file main  (9 functions)
   390B0 tasks_init
   39128 tasks_run
   39214 trash
-  39218 F_39218
+  39218 game_main_empty
   3921C F_3921C
   39220 F_39220
 border main | window at windows_init: needed, at one of 25 places (game_frame .. window_change_value). mid: main would start at A111C, but holds items aligned to 8; mid: main at A111C comes too soon after A111A for alignment 8
@@ -348,8 +348,8 @@ file tilemap  (32 functions)
   from   print_buffer.c (use), tile_registers.c (use)
   3B294 tilemap_init
   3B308 tilemap_send
-  3B440 F_3B440
-  3B444 F_3B444
+  3B440 game_frame_empty
+  3B444 end_frame_empty
   3B448 tilemap_load_tiles
   3B498 clear_text_layer
   3B4CC clear_layer_1
@@ -716,7 +716,7 @@ file action  (93 functions)
   4B04C wall_jump_set_height
   4B144 aim_speed_at_foe
   4B270 frames_to_land
-  4B35C F_4B35C
+  4B35C jump_off_wall_empty
   4B360 F_4B360
   4B364 player_land_hurt
   4B3C0 act_fall
@@ -1309,7 +1309,7 @@ file armor  (25 functions)
   68768 armor_settle_pieces
   687C8 armor_hide_pieces
   6882C armor_reset_pieces
-  688CC F_688CC
+  688CC replay_play_frame_empty
   688D0 armor_piece_start
   68A54 armor_piece_meet_fighters
   68A9C armor_piece_push

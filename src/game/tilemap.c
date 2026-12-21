@@ -125,11 +125,13 @@ void tilemap_send(void)
     }
 }
 
-void F_3B440(void)
+/* Nothing. game_frame calls it first in every frame, before the inputs are read. */
+void game_frame_empty(void)
 {
 }
 
-void F_3B444(void)
+/* Nothing. end_frame calls it in every frame, after the debug windows are drawn. */
+void end_frame_empty(void)
 {
 }
 

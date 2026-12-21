@@ -58,7 +58,11 @@ void copy_words_bswap(unsigned int *src, unsigned int *dst, unsigned int n)
         dst[i] = LOAD_LE32(&src[i]);
 }
 
-int F_334DC(int n, int a, int b, int c)
+/* Sends three numbers to unit 7 of the Real3D. real3d_start calls it once, before anything is loaded.
+   The name rests on the third number: it is the word of the culling memory below which database_load
+   puts the tables, 0x20000, and in the older revision both are 0x18000. What the first two say is not
+   known (0x7FFC and 4; 0x5FFC and 4 in the older revision). */
+int real3d_send_memory_layout(int n, int a, int b, int c)
 {
     int args[3];
 

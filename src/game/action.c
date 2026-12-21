@@ -133,7 +133,7 @@ void act_hurt_51();
 void jump_begin(int, int, unsigned char);
 void jump_set_next(int, int);
 void jump_off_wall(void);
-void F_4B35C(void);
+void jump_off_wall_empty(void);
 void wall_jump_climb(void);
 void wall_jump_aim(void);
 void wall_jump_leave(short, float);
@@ -1670,7 +1670,7 @@ void jump_off_wall(void)
             n &= ~0x1000000;
             g->action_arg = n;
             set_motion(g->action.h[1]);
-            F_4B35C();
+            jump_off_wall_empty();
             f |= 0x8000;
             g->sankaku_stat = f;
             g->sankaku_spd.x = g->spd.x;
@@ -1932,10 +1932,12 @@ short frames_to_land(float y)
     return n;
 }
 
-void F_4B35C(void)
+/* Nothing. jump_off_wall calls it when the fighter starts the jump's motion. */
+void jump_off_wall_empty(void)
 {
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_4B360(void)
 {
 }

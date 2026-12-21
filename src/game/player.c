@@ -3525,6 +3525,7 @@ void zanzou_debug(void)
     g2 = save_g2;
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_4497C(void)
 {
 }

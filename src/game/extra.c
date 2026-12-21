@@ -150,6 +150,7 @@ void cam_result(void)
 {
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_6B148(void)
 {
 }

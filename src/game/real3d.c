@@ -30,14 +30,14 @@ extern void jtag_init(void);
 extern void jtag_find_chips(void);
 extern void jtag_check_chips(void);
 extern void draw_text(char *, short *, int, int, int, int);
-extern int F_334DC(int, int, int, int);
+extern int real3d_send_memory_layout(int, int, int, int);
 extern void real3d_flush(int);
 extern int database_load_nodes(int);
 extern int database_load_tables(int);
 extern void real3d_send(int, int *, int);
 
 void real3d_loading_on(void);
-void F_32CB4(void);
+void real3d_table_load_default(void);
 
 /* Sends the brightness curve brightness_curve to the video chip, the same for red, green
    and blue. */
@@ -177,7 +177,7 @@ void real3d_start(int x)
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_video);
     wait_vblank();
     wait_vblank();
-    F_334DC(2, 0x7FFC, 4, 0x20000);
+    real3d_send_memory_layout(2, 0x7FFC, 4, 0x20000);
     wait_vblank();
     real3d_flush(2);
     wait_vblank();
@@ -200,7 +200,7 @@ void real3d_start(int x)
     real3d_flush(2);
     wait_vblank();
     real3d_loading_on();
-    F_32CB4();
+    real3d_table_load_default();
     real3d_flush(2);
     wait_vblank();
     wait_vblank();
@@ -265,7 +265,11 @@ void load_dbase(void)
     jtag_scan(b, a, c, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
 }
 
-void F_32CB4(void)
+/* Sends a table of 256 numbers to the graphics board, by the way the textures go and with their
+   heading (texture_send): a length, then the place, here 0x80000000, which no texture has. The
+   numbers are four rows of 64: 0 to 252 in steps of 4, the same again, and twice 252 down to 0.
+   real3d_start calls it once. What the board uses the table for is not known. */
+void real3d_table_load_default(void)
 {
     int *p;
     int i, j;
@@ -280,7 +284,8 @@ void F_32CB4(void)
     real3d_send(0x94000000, dma_buffer, 0x102);
 }
 
-void F_32D4C(unsigned int a, unsigned char *src)
+/* Sends row a of the same table: 64 numbers from src. Nothing calls it. */
+void real3d_table_load_row(unsigned int a, unsigned char *src)
 {
     int *p;
     int i;

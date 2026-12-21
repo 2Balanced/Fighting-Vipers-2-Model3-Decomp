@@ -128,6 +128,7 @@ void count_continue(void)
     p[idx + 0xF0]++;
 }
 
+/* Nothing, and nothing calls it or points to it. */
 void F_6FF7C(void)
 {
 }

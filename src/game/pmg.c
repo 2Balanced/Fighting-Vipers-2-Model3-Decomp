@@ -46,24 +46,29 @@ void view_set_priority(int x)
     pmg_flags |= 0x20000000;
 }
 
+/* Bits 8 and 9 of the viewport's first word, for the next node. Nothing calls it or the next three,
+   and the four numbers stay 0; what the bits tell the board is not known. */
 void F_678C8(int x)
 {
     D_5810CC = x;
     pmg_flags |= 0x20000000;
 }
 
+/* Bit 5 of the viewport's first word. */
 void F_678E4(int x)
 {
     D_5810C8 = x;
     pmg_flags |= 0x20000000;
 }
 
+/* Bit 2 of the viewport's first word. */
 void F_67900(int x)
 {
     D_5810D0 = x;
     pmg_flags |= 0x20000000;
 }
 
+/* Bit 7 of the viewport's first word. */
 void F_6791C(int x)
 {
     D_5810D4 = x;
@@ -124,6 +129,9 @@ void light_set_ambient(float a, float b)
     pmg_flags |= 0x1000000;
 }
 
+/* Two numbers for the viewport's word 0x70, which pmg_apply_light fills with the fog and the ambient
+   light: a for the lower half and b for the upper, each times 16 in 14 bits. Nothing calls it, both
+   stay 0, and what they tell the board is not known. */
 void F_67A2C(float a, float b)
 {
     D_581110 = a;

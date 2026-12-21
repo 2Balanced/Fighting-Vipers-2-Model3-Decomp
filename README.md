@@ -24,7 +24,7 @@ up to date.
 
 The whole program is source now (2026-12-19): the compiled C (1,124 functions of the game
 and the 8 of the C library), the hand-written assembly (1,143 routines), and the tables and
-texts. All routines but 23 of the C functions have a name and a comment on what they do.
+texts. All routines have a comment on what they do, and all but 15 of the C functions have a name.
 The 2D graphics still come from the original image, so building needs your own dump.
 This repository contains no game files.
 
@@ -160,8 +160,9 @@ variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 
 ## Names
 
-All routines have names but 23 of the C functions, whose code doesn't show what they are for; 15 of
-those are empty. They are named by address (`F_67900`). The variables in memory have names, and so
+All routines have names but 15 of the C functions: ten are empty and nothing calls them, and five set
+numbers of the viewport that nothing uses. They are named by address (`F_67900`). Five more empty ones
+are named after their only caller (`game_frame_empty`). The variables in memory have names, and so
 have the tables, numbers and variables inside the program that code reads, and the places in the 2D
 graphics that it draws; `variables.txt` says what each holds. The few without one are written
 somewhere and never read, or the other way round, or are a number that is only a factor or a size.

@@ -81,7 +81,7 @@ func    wait_frame_part
     putb    r3, frame_part_waited
     blr
 
-# Ends a frame: finishes the display (windows_draw, F_3B444), saves the book-keeping record, and
+# Ends a frame: finishes the display (windows_draw), saves the book-keeping record, and
 # with the switch for debug displays writes how long everything took (POWER, FALSE, POLY, GP, DP).
 # Then it waits for the next interrupt of the decrementer (irq_dec_count). If there have been two
 # since the last time, the frame was too long; false_frames counts those.
@@ -93,7 +93,7 @@ func    end_frame
     stw     r31, 0xC(r1)
     pushf   f12
     bl      windows_draw
-    bl      F_3B444
+    bl      end_frame_empty
     bl      bookkeep_save_record
     mftb    r30
     getf    f12, tick_us_end_frame          # 0.059999
