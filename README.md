@@ -106,6 +106,7 @@ checked to assemble back to the same word.
 | `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM, the tables, numbers, variables and texts in the program and the places in its 2D graphics: address, name, type, what each holds. Those in memory, on the board, in the CROM and in the graphics have their address only here; for the others the build checks that the sources put them there |
 | `config/fvipers2/categories.txt` | Category names, in report order |
 | `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
+| `config/fvipers2/older.txt` | Where each piece of the program stands in the older revision (`fvipers2o`), and which functions and tables differ there. Nothing in the build reads it |
 | `config/fvipers2/files.txt` | The 56 files of `src/game/`: what each holds, and what shows where the original's files began and ended (7 borders decided by the constants and the calls, 6 that must exist somewhere in a range, 42 by subject or soft signs) |
 | `src/game/` | The game's C: 56 files as the original must have had them, each with its functions in address order and its constants, tables and variables among them. The names of the files are ours |
 | `src/libc/` | The C library's printf family, a file for each function |

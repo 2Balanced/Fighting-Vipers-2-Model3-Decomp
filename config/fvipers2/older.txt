@@ -1,0 +1,58 @@
+# Fighting Vipers 2: where this revision's program image stands in the older revision's (fvipers2o).
+#
+# from  to  shift  [older length  what]
+#   A row with three fields: older address = address + shift for every address from `from` up to `to`,
+#   and the bytes there are the same once every address the linker filled in is moved by this table.
+#   A row with five fields is a function, routine or table that differs: it starts at from + shift in
+#   the older image and is `older length` bytes long there. RESEARCH.md, "The older revision", says
+#   what differs in each. Variables in memory (from 0x293AA0 on) have the same address in both.
+# Made by scripts from the two images and the build's relocations. It is here because a build of the
+# older revision would need the older address of every name, and a tool that checks a source file
+# against the older image needs it too; nothing in the build reads it.
+#
+0x000000 0x005D30 +0
+0x005D30 0x00611C +0 964 pmg_apply_light
+0x00611C 0x006508 -40
+0x006508 0x0065FC -40 196 pmg_draw_models_in_node
+0x0065FC 0x0068C0 -88
+0x0068C0 0x006900 -88 16 pmg_draw_model_in_node
+0x006900 0x006944 -136
+0x006944 0x006994 -136 80 pmg_end_list
+0x006994 0x006A2C -136
+0x006A2C 0x006B3C -136 224 pmg_draw_model_moved
+0x006B3C 0x006C60 -184 244 pmg_draw_model
+0x006C60 0x021B90 -232
+0x021B90 0x021BA0 -232 24 (zero bytes before ramobj_reset, which starts at a multiple of 32)
+0x021BA0 0x029028 -224
+0x029028 0x029068 -224 64 fx13_init
+0x029068 0x02EFEC -224
+0x02EFEC 0x02F0D0 -224 228 fx34_init
+0x02F0D0 0x0326AC -224
+0x0326AC 0x03277C -224 208 real3d_init
+0x03277C 0x032B00 -224 904 real3d_start
+0x032B00 0x032BE4 -220
+0x032BE4 0x032C4C -220 100 real3d_loading_off_now
+0x032C4C 0x032F60 -224
+0x032F60 0x033088 -224 360 database_load
+0x033088 0x03F874 -160
+0x03F874 0x03FE98 -160 1548 player
+0x03FE98 0x040134 -184
+0x040134 0x0404D8 -184 712 player_step
+0x0404D8 0x044BD4 -404
+0x044BD4 0x044D08 -404 276 coli
+0x044D08 0x04543C -436 1560 coli_step
+0x04543C 0x053384 -720
+0x053384 0x053424 -720 72 motion_unpack
+0x053424 0x0B4350 -808
+0x0B4350 0x0B4368 -808 24 prj29p_fv2_03_27_00_59_text
+0x0B4368 0x0C6080 -808
+0x0C6080 0x0C6084 -808 4 move_SY_KI_SYO_L+0x20
+0x0C6084 0x0D5024 -808
+0x0D5024 0x0D5028 -808 4 move_SLIP_ELBO+0x14
+0x0D5028 0x0D5080 -808
+0x0D5080 0x0D5084 -808 4 move_SLIP_ELBO_ELBO+0x14
+0x0D5084 0x0D50DC -808
+0x0D50DC 0x0D50E0 -808 4 move_SLIP_ELBO_ELBO_DP+0x14
+0x0D50E0 0x107E84 -808
+0x107E84 0x110000 -808 33956 (zero bytes up to 0x110000, where both revisions go on)
+0x110000 0x293A9E +0

@@ -249,6 +249,140 @@ their code alone, cut out of their file by `tools/funcs.py`.
 76 names behind a cast and the stand-in; and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
+### The older revision
+`fvipers2o` is the same program two weeks younger: its build stamp says 13 March, 15:33, where this
+revision's says 27 March, 0:59 (and `prj29` where this one has `prj29p`). Of the 41 ROMs of each set
+36 are the same files, and the sound program is the same under another name: only the four program
+ROMs differ. Outside the packed program the 8 MB they make up are the same but for eight bytes at
+0x7FFFA0 (a guess: sums over the ROM). So models, textures, motions and sounds are the same, and
+every difference is in the program image.
+
+**The map.** `config/fvipers2/older.txt` says where each piece of this revision's image stands in
+the older one. It was made by lining the two images up word by word with every field that the
+linker filled in left out (the build, linked once more with its relocations kept, names all 52,117),
+and then checking each of those fields: it must point to the same thing in the older image. In the
+22 pieces of the list 665,052 words are the same and 51,493 addresses point where the list says;
+none points elsewhere. All 822 variables in memory that code names lie at the same address in both.
+As a second test every C file of today was compiled and linked at its older place with every name
+at its older address: 51 of the 56 files, and the C library, give the older image as they stand.
+
+**What differs.** 17 of the 2,295 functions and routines, five tables by a few bytes, and two runs
+of zero bytes. The older revision has nothing that this one lacks but one variable, and this one
+has no function, routine or table that the older lacks.
+
+| Where | What | In the older revision |
+|---|---|---|
+| assembly | `pmg_apply_light` | 10 instructions shorter: it does not put the viewport's level of detail (`view_lod`) into the viewport's record. Nothing sets `view_lod` in either revision (`view_set_lod` is never called), so the older one always uses entry 0, which `pmg_init_viewport` puts there |
+| assembly | `pmg_draw_models_in_node`, `pmg_draw_model_in_node`, `pmg_draw_model_moved`, `pmg_draw_model` | 12 instructions shorter each: they do not add the model's entry of `model_poly_counts` to `poly_count`. The line POLY of the debug display, which shows and clears `poly_count`, always shows 0 there |
+| assembly | `pmg_end_list` | the word it puts on an empty list is 0x3030000, here 0x3040000 |
+| assembly | `fx13_init` (the burst of a blow inside a throw) | clears 128 words of the effect's state; the state is 256 words long (`effect_list`), and here all are cleared |
+| assembly | `fx34_init` (the picture FINISH04) | clears 222 words of a state of 2,112; here all are cleared |
+| assembly | before `ramobj_reset` | 24 zero bytes instead of 16: the routine starts at a multiple of 32 in both |
+| C | `real3d_init` | calls `gamma_load_default` before `real3d_reset`; here the other way round |
+| C | `real3d_start` | `F_334DC(2, 0x5FFC, 4, 0x18000)`, here `(2, 0x7FFC, 4, 0x20000)` |
+| C | `real3d_loading_off_now` | scans with `jtag_mask_all` as the mask, as an earlier form of its two neighbours must have; here it has their mask of its own. Nothing calls it |
+| C | `database_load` | tables are blocks below 0x60000 and nodes blocks from 0xC0000 on, here 0x80000 and 0x100000. It also notes how far into the file the first block of nodes lies (`nodes_offset`, `nodes_offset_set`); nothing reads that |
+| C | `player`, `player_step`, `motion_unpack` | no call of the stopwatch: the 15 pairs `stopwatch1_read(&check_timer1[i]); stopwatch1_start();` are not there |
+| C | `coli`, `coli_step` | the same for stopwatch 0: 15 readings into `check_timer0` |
+| tables | the build stamp | the other date and name; the same 24 bytes long |
+| tables | `move_SLIP_ELBO`, `move_SLIP_ELBO_ELBO`, `move_SLIP_ELBO_ELBO_DP` | the damage of the attack: 19, 24 and 19, here 16, 14 and 8 |
+| tables | `move_SY_KI_SYO_L` | the opponent is held 23 frames when hit, here 15 |
+| tables | up to 0x110000 | 808 more zero bytes: what stands from 0x110000 on has the same address in both |
+
+The older image is 808 bytes shorter up to there: 232 in the assembly half, less 8 of padding, and
+584 in the C half.
+
+**The C functions, as changes of our source.** Each changed file was written out with the changes
+below (`work/o1/variants.py`, not in the repository's sources) and compiled against the older
+image. `real3d.c`, `player.c`, `coli.c` and `motion.c` give it whole, all their functions,
+constants and data. `database.c` gives it but for 20 of the 90 words of `database_load`.
+
+```c
+/* real3d_init */
+-    real3d_reset();
+-    gamma_load_default();
++    gamma_load_default();
++    real3d_reset();
+
+/* real3d_start */
+-    F_334DC(2, 0x7FFC, 4, 0x20000);
++    F_334DC(2, 0x5FFC, 4, 0x18000);
+
+/* real3d_loading_off_now */
+-    int c[0x54];
+-    c[0] = 0xC;
+-    jtag_scan(b, a, c, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
++    jtag_scan(b, a, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
+
+/* player, player_step, motion_unpack; coli and coli_step with stopwatch0 and check_timer0 */
+-    stopwatch1_read(&check_timer1[1]);
+-    stopwatch1_start();
+
+/* database_load */
+-int database_load(int *p, int kind)
++int database_load(int *top, int kind)
++    int *p = top;
+-        if (kind == 0 && (unsigned int)a < 0x80000) {
++        if (kind == 0 && (unsigned int)a < 0x60000) {
+-        } else if (kind == 1 && (unsigned int)a >= 0x100000) {
++        } else if (kind == 1 && (unsigned int)a >= 0xC0000) {
++            if (nodes_offset_set == 0) {
++                nodes_offset = (int)p - (int)top;
++                nodes_offset_set = 1;
++            }
+```
+
+`database_load` is not solved: the variant's instructions are the older image's one for one, but
+the block's address and the pointer have each other's register (r31 and r30). The allocator hands
+out registers by `floor(log2(uses)) * uses / length of life`. The pointer has 32 uses over 62
+instructions and the address 24 over 42, which puts the pointer first; in the older image the
+address comes first. Some twenty forms of the same statements leave the counts as they are (the loop as
+`for` and as `do`, the start as a local or as the parameter, the test and the two stores in other
+orders, a copy before or after). So the older source had something more that left no instruction
+behind, and what is not known.
+
+**What the newer revision changed, as far as the code shows.**
+- *The time measurement is switched on.* The stopwatch routines, the three windows CHECK_TIMER0 to 2
+  and their tables are in both revisions, and `game_main` clears the tables in both. Only this
+  revision calls the stopwatches: 30 readings in the fighters' and the collisions' code. So the
+  later build is the one with the measurement compiled in, not the other way round. With it the
+  counting of polygons for the line POLY came in.
+- *The graphics board's memories are laid out larger.* Five numbers grew by a third: the two
+  borders in `database_load` (0x60000 to 0x80000, 0xC0000 to 0x100000), the two numbers of
+  `F_334DC` in `real3d_start` (0x5FFC to 0x7FFC, 0x18000 to 0x20000) and the word for an empty list
+  (0x3030000 to 0x3040000). A guess: the older numbers are for a board with three quarters of the
+  memory. For the game's own files it makes no difference: of the 23 blocks they hold, none has
+  an address between the old and the new borders, so both revisions load the same blocks to the
+  same places.
+- *Two effects start clean.* Their state was only partly cleared, so whatever the last use left
+  in the rest was still there. What that looked like is not known.
+- *One fighter's elbow series does less damage*, and one move holds the opponent for a shorter
+  time. The three SLIP_ELBO moves are in the command lists of MAHLER and DELSOL; `SY_KI_SYO_L` is in
+  those of JANE, MAHLER, SANMAN and DELSOL.
+- *The order at the start of the graphics board*, reset before the default gamma. Why is not known.
+- `nodes_offset` went: nothing had read it.
+
+**What it says about the files.** Little, and nothing against the map.
+- The constants and the data of the C half are the same bytes in both revisions, and all of the
+  constants stand 808 bytes lower in the older one. 808 is a multiple of 8, and no C file's
+  constants or data need more than 8 (the compiler asks for 1, 2, 4 or 8). So no file's block
+  starts or ends elsewhere than the map has it, and no border that the map leaves open is decided:
+  a border shows only where the padding changes, and none does.
+- Code has no padding between files, so code that grew moves everything behind it by its own
+  size; the five changed files are whole in the older image, each still in one piece.
+- Two things the older layout does show, both outside the C files. The program was linked in two
+  parts: what lies below 0x107E84 moved, and the second part starts at 0x110000 in both, with
+  zero bytes between. The C files' data (from 0x2742E8) is in the second part, their code and
+  constants in the first. And one place in the assembly half is aligned to 32 bytes
+  (`ramobj_reset`): with a shift of 232 before it and 224 after it, nothing else between
+  0x6C60 and there is aligned to 16 or more.
+- The tables whose names are still addresses (`D_A19F0`, `D_A1A10`, `D_A1ECC`, `D_B1F68`, `D_B21D0`,
+  `D_279678`, and the 23 unused ones) are the same in the older revision, and nothing more uses them
+  there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
+
+**What stays open.** The form of `database_load` in the older source; what `F_334DC` sends, which
+would say what the five numbers are; and why the stamp's name gained a `p`.
+
 ### Slips of the original program
 A matching build keeps these too. The routines' comments say more.
 
@@ -914,7 +1048,11 @@ of the C half"). `src/game/` has 56 files in place of 1,061, with the 55 table f
 to them; `config/fvipers2/files.txt` is the map. 7 of the 55 borders are decided by the constants
 and the calls, 6 must exist somewhere in a range, 42 are by subject or by soft signs.
 
-Next, in no fixed order:
-1. The older revision (`fvipers2o`) against this one: which functions changed.
-2. The last 23 functions without a name: 15 empty ones, three that send numbers to the
+Done 2026-12-21: the older revision against this one ("The older revision";
+`config/fvipers2/older.txt`). 17 functions and routines differ, five tables by a few bytes; four
+of the five changed C files give the older image from a variant of today's source, and
+`database_load` is 20 words short of it.
+
+Next:
+1. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

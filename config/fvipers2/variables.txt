@@ -11161,9 +11161,10 @@
 0x580C5C D_580C5C s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
 0x580C64 D_580C64 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
 0x580C6C chip_culling s32[2] The culling chip, as in chip_texture_01
+0x580C74 nodes_offset s32 Not used in this revision. In the older one database_load keeps here how far into the file of models the first block of nodes lies (RESEARCH.md, "The older revision")
 0x580C78 model_count u32 How many models there are (*pol_num in the debug windows)
 0x580C7C models_block_addr u32 database_load: the address of the block that is the table of the models
-0x580C80 D_580C80 s32 game_main clears it; nothing reads it
+0x580C80 nodes_offset_set s32 game_main clears it; nothing else uses it in this revision. In the older one database_load sets it to 1 when it has filled nodes_offset, and tests it so that only the first block counts
 0x580C84 lods_block_addr u32 database_load: the address of the block that is the table of the levels of detail
 0x580C88 lod_count u32 How many words the table of the levels of detail has that was loaded
 0x580C8C jtag_sent_command_2 s32 The command jtag_scan sent last: its bits 0 to 31

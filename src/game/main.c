@@ -19,7 +19,7 @@ extern unsigned char D_581696, D_581697, D_5816BC, main_mode, mode_request, stag
 extern unsigned char entry_players, switches_unlocked, board_switches_on, board_switches_off;
 extern unsigned char switches_toggled, sub_mode;
 extern short sound_test_no;
-extern int model_count, D_580C80, game_frame_1p, game_frame_vs, adv_frame, svv_frame, cpu_difficulty;
+extern int model_count, nodes_offset_set, game_frame_1p, game_frame_vs, adv_frame, svv_frame, cpu_difficulty;
 extern int rounds_to_win, spare_damage, stage_draw_flags, mtx_stack_end[], pmg_stack_end[];
 extern int stage_records[], CROM_MODEL_POLYGONS[], CROM_MODEL_FILES[], check_timer0[], check_timer1[];
 extern int check_timer2[], *cur_stage, *pmg_stack_top, *model_poly_counts, irq_frame_hook;
@@ -117,7 +117,7 @@ void game_main(void)
     tilemap_init();
     windows_init();
     real3d_init();
-    D_580C80 = 0;
+    nodes_offset_set = 0;
     real3d_start(CROM_REAL3D_DATA);
     p = CROM_MODEL_FILES;
     while (*++p != -1)
