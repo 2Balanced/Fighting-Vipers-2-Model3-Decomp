@@ -30219,7 +30219,7 @@ move_BAHN_WIN_POSE_D:                   # 2996
 # poses before a fight, 106 to 109 those of the winner. 112 of the 121 places are in use.
 
 # The moves of GRACE by what they are for.
-entry   D_E9394
+entry   grace_moves
     .2byte  M_GRACE_TA_KAMAE_01_EP, M_D_SY_KAMAE, M_GRACE_KASY_KATA, M_GRA_SY_TA_WALKFS             # 0
     .2byte  M_GRA_SY_TA_WALKBS, M_GRACE_KATA_KASY, M_GRA_TA_SY_WALKFS, M_GRA_TA_SY_WALKBS           # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30251,7 +30251,7 @@ entry   D_E9394
     .space  18
 
 # The moves of CHARLIE by what they are for.
-entry   D_E9486
+entry   charlie_moves
     .2byte  M_CHA_TA_KA_00, M_D_SY_KAMAE, M_CHA_KASY_KATA, M_CHA_SY_TA_WALKFS_EP                    # 0
     .2byte  M_CHA_SY_TA_WALKBS_EP, M_CHA_KATA_KASY, M_CHA_TA_SY_WALKFS_EP, M_CHA_TA_SY_WALKBS_EP    # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30286,7 +30286,7 @@ entry   D_E9486
     .space  0
 
 # The moves of BAHN and KUMA by what they are for.
-entry   D_E9578
+entry   bahn_moves
     .2byte  M_AK_TA_KAMAE_FV2, M_D_SY_KAMAE, M_BAN_KASY_KATA, M_D_SY_TA_WALKFS                      # 0
     .2byte  M_D_SY_TA_WALKBS, M_BAN_KATA_KASY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                   # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30318,7 +30318,7 @@ entry   D_E9578
     .space  18
 
 # The moves of RAXEL by what they are for.
-entry   D_E966A
+entry   raxel_moves
     .2byte  M_RAX_TA_KAMAE_01, M_D_SY_KAMAE, M_RAX_KASY_KATA, M_RAX_SY_TA_WALKFS                    # 0
     .2byte  M_RAX_SY_TA_WALKBS, M_RAX_KATA_KASY, M_RAX_TA_SY_WALKFS, M_RAX_TA_SY_WALKBS             # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30350,7 +30350,7 @@ entry   D_E966A
     .space  18
 
 # The moves of TOKIO by what they are for.
-entry   D_E975C
+entry   tokio_moves
     .2byte  M_TOKIO_TA_KAMAE_01, M_D_SY_KAMAE, M_TOKIO_KASY_KATA, M_TO_SY_TA_WALKFS                 # 0
     .2byte  M_TO_SY_TA_WALKBS, M_TOKIO_KATA_KASY, M_TO_TA_SY_WALKFS, M_TO_TA_SY_WALKBS              # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30382,7 +30382,7 @@ entry   D_E975C
     .space  18
 
 # The moves of EMI by what they are for.
-entry   D_E984E
+entry   emi_moves
     .2byte  M_TECHNO_TA_KAMAE_01, M_D_SY_KAMAE, M_TECHNO_KASY_KATA, M_HANY_SY_TA_WALKFS             # 0
     .2byte  M_HANY_SY_TA_WALKBS, M_TECHNO_KATA_KASY, M_HANY_TA_SY_WALKFS, M_HANY_TA_SY_WALKBS       # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30417,7 +30417,7 @@ entry   D_E984E
     .space  0
 
 # The moves of JANE by what they are for.
-entry   D_E9940
+entry   jane_moves
     .2byte  M_JANE_TA_KAMAE_01, M_D_SY_KAMAE, M_JANE_KASY_KATA, M_DOMI_SY_TA_WALKFS                 # 0
     .2byte  M_DOMI_SY_TA_WALKBS, M_JANE_KATA_KASY, M_DOMI_TA_SY_WALKFS, M_DOMI_TA_SY_WALKBS         # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30449,7 +30449,7 @@ entry   D_E9940
     .space  18
 
 # The moves of HONEY by what they are for.
-entry   D_E9A32
+entry   honey_moves
     .2byte  M_HANY_TA_KAMAE, M_D_SY_KAMAE, M_HANY_KASY_KATA, M_HANY_SY_TA_WALKFS                    # 0
     .2byte  M_HANY_SY_TA_WALKBS, M_HANY_KATA_KASY, M_HANY_TA_SY_WALKFS, M_HANY_TA_SY_WALKBS         # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30481,7 +30481,7 @@ entry   D_E9A32
     .space  18
 
 # The moves of PICKY by what they are for.
-entry   D_E9B24
+entry   picky_moves
     .2byte  M_PICKY_TA_KAMAE_01, M_D_SY_KAMAE, M_PICKY_KASY_KATA, M_PYK_SY_TA_WALKFS_EP             # 0
     .2byte  M_PYK_SY_TA_WALKBS_EP, M_PICKY_KATA_KASY, M_PYK_TA_SY_WALKFS_EP, M_PYK_TA_SY_WALKBS_EP  # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30513,7 +30513,7 @@ entry   D_E9B24
     .space  18
 
 # The moves of MAHLER by what they are for.
-entry   D_E9C16
+entry   mahler_moves
     .2byte  M_MAHLER_TA_KAMAE_FV2, M_D_SY_KAMAE, M_MAHLER_KASY_KATA, M_D_SY_TA_WALKFS               # 0
     .2byte  M_D_SY_TA_WALKBS, M_MAHLER_KATA_KASY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30545,7 +30545,7 @@ entry   D_E9C16
     .space  18
 
 # The moves of BM by what they are for.
-entry   D_E9D08
+entry   bm_moves
     .2byte  M_MAHLER_TA_KAMAE_FV2, M_D_SY_KAMAE, M_MAHLER_KASY_KATA, M_D_SY_TA_WALKFS               # 0
     .2byte  M_D_SY_TA_WALKBS, M_MAHLER_KATA_KASY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30577,7 +30577,7 @@ entry   D_E9D08
     .space  18
 
 # The moves of SANMAN by what they are for.
-entry   D_E9DFA
+entry   sanman_moves
     .2byte  M_SANMAN_TA_KAMAE_01, M_D_SY_KAMAE, M_SANMAN_KASY_KATA, M_D_SY_TA_WALKFS                # 0
     .2byte  M_D_SY_TA_WALKBS, M_SANMAN_KATA_KASY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30609,7 +30609,7 @@ entry   D_E9DFA
     .space  18
 
 # The moves of KUHN by what they are for.
-entry   D_E9EEC
+entry   kuhn_moves
     .2byte  M_AK_TA_KAMAE_FV2, M_D_SY_KAMAE, M_D_SY_TA, M_D_SY_TA_WALKFS                            # 0
     .2byte  M_D_SY_TA_WALKBS, M_D_TA_SY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                         # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30641,7 +30641,7 @@ entry   D_E9EEC
     .space  18
 
 # The moves of DELSOL by what they are for.
-entry   D_E9FDE
+entry   delsol_moves
     .2byte  M_TAIYO_TA_KAMAE_01, M_TAIYO_SY_KAMAE_00, M_TAIYO_KASY_KATA, M_D_SY_TA_WALKFS           # 0
     .2byte  M_D_SY_TA_WALKBS, M_TAIYO_KATA_KASY, M_D_TA_SY_WALKFS, M_D_TA_SY_WALKBS                 # 4
     .2byte  M_D_SY_TA_WFC, M_D_SY_TA_WBC, M_D_TA_SY_WFC, M_D_TA_SY_WBC                              # 8
@@ -30674,16 +30674,19 @@ entry   D_E9FDE
 
 # Used by attack_hit_table_lookup.
 entry   attack_hit_tables
-    .4byte  D_EA180, D_EA260, D_EA340, D_EA420, D_EA500, D_EA5E0
-    .4byte  D_EA6C0, D_EA7A0, D_EA880, D_EA960, D_EAA40, D_EAB20
-    .4byte  D_EAC00, D_EACE0, D_EADC0, D_EAEA0, D_EAF80, D_EB060
-    .4byte  D_EB140, D_EB220, D_EB300, D_EB3E0, D_EB4C0, D_EB5A0
-    .4byte  D_EB680, D_EB760, D_EB840, D_EB920, D_EBA00, D_EBAE0
-    .4byte  D_EBBC0, D_EBCA0, D_EBD80, D_EBE60, D_EBF40, D_EA180
-    .4byte  D_EA180, D_EA180, D_EA180, D_EA180, D_EA180, D_EA180
-    .4byte  D_EA180, D_EA180
+    .4byte  attack_hit_table_0, attack_hit_table_1, attack_hit_table_2, attack_hit_table_3
+    .4byte  attack_hit_table_4, attack_hit_table_5, attack_hit_table_6, attack_hit_table_7
+    .4byte  attack_hit_table_8, attack_hit_table_9, attack_hit_table_10, attack_hit_table_11
+    .4byte  attack_hit_table_12, attack_hit_table_13, attack_hit_table_14, attack_hit_table_15
+    .4byte  attack_hit_table_16, attack_hit_table_17, attack_hit_table_18, attack_hit_table_19
+    .4byte  attack_hit_table_20, attack_hit_table_21, attack_hit_table_22, attack_hit_table_23
+    .4byte  attack_hit_table_24, attack_hit_table_25, attack_hit_table_26, attack_hit_table_27
+    .4byte  attack_hit_table_28, attack_hit_table_29, attack_hit_table_30, attack_hit_table_31
+    .4byte  attack_hit_table_32, attack_hit_table_33, attack_hit_table_34, attack_hit_table_0
+    .4byte  attack_hit_table_0, attack_hit_table_0, attack_hit_table_0, attack_hit_table_0
+    .4byte  attack_hit_table_0, attack_hit_table_0, attack_hit_table_0, attack_hit_table_0
 
-entry   D_EA180
+entry   attack_hit_table_0
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  370, 372, 372, 370, 370, 372, 372, 370
@@ -30692,7 +30695,7 @@ entry   D_EA180
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA260
+entry   attack_hit_table_1
     .4byte  302, 303, 303, 302, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  1271, 1270, 369, 368, 1271, 1270, 369, 368
@@ -30701,7 +30704,7 @@ entry   D_EA260
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA340
+entry   attack_hit_table_2
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  381, 381, 381, 381, 378, 380, 380, 378
@@ -30710,7 +30713,7 @@ entry   D_EA340
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA420
+entry   attack_hit_table_3
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  377, 379, 1308, 1308, 378, 380, 380, 378
@@ -30719,7 +30722,7 @@ entry   D_EA420
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA500
+entry   attack_hit_table_4
     .4byte  294, 294, 294, 294, 294, 294, 294, 294
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  1266, 1265, 1291, 1291, 1266, 1265, 1291, 1291
@@ -30728,7 +30731,7 @@ entry   D_EA500
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA5E0
+entry   attack_hit_table_5
     .4byte  294, 294, 294, 294, 294, 294, 294, 294
     .4byte  1169, 1169, 2854, 2854, 1169, 1169, 2854, 2854
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30737,7 +30740,7 @@ entry   D_EA5E0
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA6C0
+entry   attack_hit_table_6
     .4byte  294, 294, 294, 294, 294, 294, 294, 294
     .4byte  1169, 1169, 2854, 2854, 1169, 1169, 2854, 2854
     .4byte  570, 570, 1289, 1289, 570, 570, 1289, 1289
@@ -30746,7 +30749,7 @@ entry   D_EA6C0
     .4byte  1237, 1237, 876, 876, 876, 876, 876, 876
     .4byte  1237, 1237, 876, 876, 876, 876, 876, 876
 
-entry   D_EA7A0
+entry   attack_hit_table_7
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  370, 372, 372, 370, 370, 372, 372, 370
@@ -30755,7 +30758,7 @@ entry   D_EA7A0
     .4byte  876, 876, 876, 876, 243, 243, 244, 244
     .4byte  876, 876, 876, 876, 243, 243, 244, 244
 
-entry   D_EA880
+entry   attack_hit_table_8
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30764,7 +30767,7 @@ entry   D_EA880
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EA960
+entry   attack_hit_table_9
     .4byte  293, 293, 293, 293, 2197, 2197, 2197, 2197
     .4byte  1168, 1168, 2854, 2854, 1168, 1168, 2854, 2854
     .4byte  370, 372, 372, 370, 370, 372, 372, 370
@@ -30773,7 +30776,7 @@ entry   D_EA960
     .4byte  876, 876, 876, 876, 197, 197, 876, 876
     .4byte  197, 197, 876, 876, 876, 876, 876, 876
 
-entry   D_EAA40
+entry   attack_hit_table_10
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1168, 1168, 2854, 2854, 1168, 1168, 2854, 2854
     .4byte  1168, 1168, 2854, 2851, 1168, 1168, 2854, 2851
@@ -30782,7 +30785,7 @@ entry   D_EAA40
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EAB20
+entry   attack_hit_table_11
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1168, 1168, 2854, 2854, 1168, 1168, 2854, 2854
     .4byte  1168, 1168, 2854, 2851, 1168, 1168, 2854, 2851
@@ -30791,7 +30794,7 @@ entry   D_EAB20
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EAC00
+entry   attack_hit_table_12
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  1269, 1269, 2851, 2851, 1269, 1269, 2851, 2851
     .4byte  1269, 1269, 2851, 2851, 1269, 1269, 2851, 2851
@@ -30800,7 +30803,7 @@ entry   D_EAC00
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EACE0
+entry   attack_hit_table_13
     .4byte  295, 295, 295, 295, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  368, 369, 369, 368, 368, 369, 369, 368
@@ -30809,7 +30812,7 @@ entry   D_EACE0
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EADC0
+entry   attack_hit_table_14
     .4byte  1328, 1327, 303, 302, 2197, 2197, 2197, 2197
     .4byte  1325, 1326, 2854, 2854, 1325, 1326, 2854, 2854
     .4byte  1271, 1270, 369, 368, 1271, 1270, 369, 368
@@ -30818,7 +30821,7 @@ entry   D_EADC0
     .4byte  199, 200, 200, 199, 199, 200, 200, 199
     .4byte  199, 200, 200, 199, 876, 876, 876, 876
 
-entry   D_EAEA0
+entry   attack_hit_table_15
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2851, 2851, 2851, 2851, 2851, 2851, 2851, 2851
     .4byte  2851, 2851, 2851, 2851, 2851, 2851, 2851, 2851
@@ -30827,7 +30830,7 @@ entry   D_EAEA0
     .4byte  877, 877, 876, 876, 877, 877, 876, 876
     .4byte  877, 877, 876, 876, 876, 876, 876, 876
 
-entry   D_EAF80
+entry   attack_hit_table_16
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  377, 379, 1308, 1308, 378, 380, 379, 377
@@ -30836,7 +30839,7 @@ entry   D_EAF80
     .4byte  876, 876, 876, 876, 882, 883, 883, 882
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EB060
+entry   attack_hit_table_17
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 1169, 1169, 2854, 2854
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30845,7 +30848,7 @@ entry   D_EB060
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EB140
+entry   attack_hit_table_18
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1169, 1169, 2851, 2851, 1169, 1169, 2851, 2851
     .4byte  149, 149, 2851, 2851, 149, 149, 2851, 2851
@@ -30854,7 +30857,7 @@ entry   D_EB140
     .4byte  877, 877, 876, 876, 877, 877, 876, 876
     .4byte  877, 877, 876, 876, 876, 876, 876, 876
 
-entry   D_EB220
+entry   attack_hit_table_19
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  150, 150, 2851, 2851, 150, 150, 2851, 2851
     .4byte  150, 150, 2851, 2851, 150, 150, 2851, 2851
@@ -30864,7 +30867,7 @@ entry   D_EB220
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EB300
+entry   attack_hit_table_20
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1168, 1168, 1168, 1168, 1168, 1168, 1168, 1168
     .4byte  1168, 1168, 1168, 1168, 1168, 1168, 1168, 1168
@@ -30873,7 +30876,7 @@ entry   D_EB300
     .4byte  876, 876, 876, 876, 789, 789, 1329, 1329
     .4byte  1330, 1330, 1331, 1331, 876, 876, 876, 876
 
-entry   D_EB3E0
+entry   attack_hit_table_21
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2854, 2854, 2854, 2854
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30883,7 +30886,7 @@ entry   D_EB3E0
     .4byte  1237, 1237, 876, 876, 258, 258, 876, 876
     .4byte  1237, 1237, 876, 876, 243, 243, 244, 244
 
-entry   D_EB4C0
+entry   attack_hit_table_22
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2851, 2851, 2851, 2851, 2851, 2851, 2851, 2851
     .4byte  2851, 2851, 2851, 2851, 2851, 2851, 2851, 2851
@@ -30892,7 +30895,7 @@ entry   D_EB4C0
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EB5A0
+entry   attack_hit_table_23
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1334, 1334, 2851, 2851, 1334, 1334, 2851, 2851
     .4byte  1168, 1168, 2851, 2851, 1168, 1168, 2851, 2851
@@ -30901,7 +30904,7 @@ entry   D_EB5A0
     .4byte  876, 876, 876, 876, 258, 258, 876, 876
     .4byte  258, 258, 876, 876, 876, 876, 876, 876
 
-entry   D_EB680
+entry   attack_hit_table_24
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  1169, 1169, 2851, 2851, 1169, 1169, 2851, 2851
     .4byte  1169, 1169, 2851, 2851, 1169, 1169, 2851, 2851
@@ -30910,7 +30913,7 @@ entry   D_EB680
     .4byte  876, 876, 876, 876, 258, 258, 876, 876
     .4byte  258, 258, 876, 876, 876, 876, 876, 876
 
-entry   D_EB760
+entry   attack_hit_table_25
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  377, 379, 1308, 1308, 378, 380, 379, 377
@@ -30919,7 +30922,7 @@ entry   D_EB760
     .4byte  882, 883, 883, 882, 1199, 1197, 1197, 1199
     .4byte  882, 883, 883, 882, 876, 876, 876, 876
 
-entry   D_EB840
+entry   attack_hit_table_26
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  25, 25, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  370, 372, 1144, 1144, 370, 372, 840, 840
@@ -30928,7 +30931,7 @@ entry   D_EB840
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EB920
+entry   attack_hit_table_27
     .4byte  293, 293, 293, 293, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  1170, 1170, 841, 841, 1170, 1170, 841, 841
@@ -30937,7 +30940,7 @@ entry   D_EB920
     .4byte  1237, 1237, 876, 876, 197, 197, 876, 876
     .4byte  197, 197, 876, 876, 876, 876, 876, 876
 
-entry   D_EBA00
+entry   attack_hit_table_28
     .4byte  1328, 1327, 303, 302, 2197, 2197, 2197, 2197
     .4byte  1325, 1326, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  1266, 1265, 1291, 1291, 1266, 1265, 1291, 1291
@@ -30946,7 +30949,7 @@ entry   D_EBA00
     .4byte  1416, 1417, 1417, 1416, 1416, 1417, 1417, 1416
     .4byte  1416, 1417, 1417, 1416, 876, 876, 876, 876
 
-entry   D_EBAE0
+entry   attack_hit_table_29
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  377, 379, 1308, 1308, 378, 380, 379, 377
@@ -30955,7 +30958,7 @@ entry   D_EBAE0
     .4byte  876, 876, 876, 876, 1371, 1371, 1372, 1372
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EBBC0
+entry   attack_hit_table_30
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30965,7 +30968,7 @@ entry   D_EBBC0
     .4byte  1237, 1237, 876, 876, 876, 876, 876, 876
     .4byte  1237, 1237, 876, 876, 243, 243, 244, 244
 
-entry   D_EBCA0
+entry   attack_hit_table_31
     .4byte  292, 292, 292, 292, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  1169, 1169, 1291, 1291, 1169, 1169, 1291, 1291
@@ -30975,7 +30978,7 @@ entry   D_EBCA0
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EBD80
+entry   attack_hit_table_32
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  370, 372, 372, 370, 370, 372, 372, 370
@@ -30984,7 +30987,7 @@ entry   D_EBD80
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 2019, 2019, 2020, 2020
 
-entry   D_EBE60
+entry   attack_hit_table_33
     .4byte  306, 306, 306, 306, 2197, 2197, 2197, 2197
     .4byte  150, 150, 2851, 2851, 2456, 2456, 2456, 2456
     .4byte  150, 150, 2851, 2851, 150, 150, 2851, 2851
@@ -30994,7 +30997,7 @@ entry   D_EBE60
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
     .4byte  876, 876, 876, 876, 876, 876, 876, 876
 
-entry   D_EBF40
+entry   attack_hit_table_34
     .4byte  307, 306, 306, 307, 2197, 2197, 2197, 2197
     .4byte  2854, 2854, 2854, 2854, 2456, 2456, 2456, 2456
     .4byte  570, 570, 1289, 1289, 570, 570, 1289, 1289

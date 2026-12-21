@@ -58,13 +58,13 @@ entry   attk_factor_limits
     .space  64
 
 entry   D_7ACF4
-    .4byte  D_8C9BA, D_8C9BE, D_8C9C7, D_8C9D0, D_8C9D9, D_8C9E4
-    .4byte  D_8C9EF, D_8C9FA, D_8CA05, D_8CA10, D_8CA1B, D_8CA26
-    .4byte  D_8CA31, D_8CA3A, D_8CA49, D_8CA58, D_8CA61, D_8CA6A
-    .4byte  D_8CA73, D_8CA7C, D_8CA85, D_8CA8E
+    .4byte  hit_text_4, ex_dam_text, land_text_3, nage_text_4, hit_text_5, b_counter_text_2
+    .4byte  s_counter_text_3, counter_text_3, nage_text_5, cnt_nage_text, nagenuke_text, cmb_nage_text
+    .4byte  samu_text, total_dam_text, D_8CA49, air_text_4, syagami_text_5, down_text_5
+    .4byte  yoke_text_4, behind_text, tender_text_2, point_text_4
 
 # GRACE: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7AD4C
+entry   grace_models
     .4byte  -1, 700, -1, 757, 770, 769, 663, -1
     .4byte  650, 649, 696, -1, 664, 687, 681, 760
     .4byte  758, 668, -1, 713, 645, 643, 699, -1
@@ -73,13 +73,13 @@ entry   D_7AD4C
     .4byte  921, 1009, 1010, -1, -1
 
 # GRACE: the 24 models of the shadow: with all armour.
-entry   D_7AE00
+entry   grace_shadows
     .4byte  -1, 5272, -1, 5234, -1, 5270, 5277, 5275
     .4byte  -1, 5253, 5243, 5241, -1, 5262, -1, 5269
     .4byte  5283, 5279, -1, -1, 5252, 5249, 5245, -1
 
 # GRACE: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7AE60
+entry   grace_models_lower_off
     .4byte  -1, 700, -1, 757, 770, 769, 663, -1
     .4byte  650, 649, 696, -1, 664, 396, 409, 413
     .4byte  416, 418, -1, 411, 415, 417, 421, -1
@@ -88,13 +88,13 @@ entry   D_7AE60
     .4byte  923, 1139, 1140, -1, -1
 
 # GRACE: the 24 models of the shadow: without the lower armour.
-entry   D_7AF14
+entry   grace_shadows_lower_off
     .4byte  -1, 5272, -1, 5234, -1, 5270, 5277, 5275
     .4byte  -1, 5253, 5243, 5241, -1, 5262, -1, 5269
     .4byte  5282, 5279, -1, -1, 5252, 5248, 5245, -1
 
 # GRACE: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7AF74
+entry   grace_models_upper_off
     .4byte  -1, 55, -1, 54, 397, 401, 405, -1
     .4byte  399, 402, 406, -1, 395, 687, 681, 760
     .4byte  758, 668, -1, 713, 645, 643, 699, -1
@@ -103,13 +103,13 @@ entry   D_7AF74
     .4byte  921, 1009, 1010, -1, -1
 
 # GRACE: the 24 models of the shadow: without the upper armour.
-entry   D_7B028
+entry   grace_shadows_upper_off
     .4byte  -1, 5272, -1, 5237, -1, 5270, 5277, 5275
     .4byte  -1, 5253, 5243, 5241, -1, 5262, -1, 5269
     .4byte  5283, 5279, -1, -1, 5252, 5249, 5245, -1
 
 # GRACE: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7B088
+entry   grace_models_all_off
     .4byte  -1, 55, -1, 54, 397, 401, 405, -1
     .4byte  399, 402, 406, -1, 395, 396, 409, 413
     .4byte  416, 418, -1, 411, 415, 417, 421, -1
@@ -118,13 +118,13 @@ entry   D_7B088
     .4byte  923, 1139, 1140, -1, -1
 
 # GRACE: the 24 models of the shadow: without armour.
-entry   D_7B13C
+entry   grace_shadows_all_off
     .4byte  -1, 5272, -1, 5237, -1, 5270, 5277, 5275
     .4byte  -1, 5253, 5243, 5241, -1, 5262, -1, 5269
     .4byte  5282, 5279, -1, -1, 5252, 5248, 5245, -1
 
 # BAHN: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7B19C
+entry   bahn_models
     .4byte  -1, 91, -1, 38, -1, 94, 97, -1
     .4byte  -1, 96, 98, -1, 92, 93, 100, 102
     .4byte  105, 108, 110, 101, 104, 106, 109, 113
@@ -133,13 +133,13 @@ entry   D_7B19C
     .4byte  170, 185, 181, 196, 189
 
 # BAHN: the 24 models of the shadow: with all armour.
-entry   D_7B250
+entry   bahn_shadows
     .4byte  -1, 4959, -1, 4930, -1, 4869, 4905, 4951
     .4byte  -1, 4983, 4944, 4912, -1, 4862, -1, 4940
     .4byte  4879, 4961, -1, -1, 4902, 4994, 4890, -1
 
 # BAHN: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7B2B0
+entry   bahn_models_lower_off
     .4byte  -1, 91, -1, 38, -1, 94, 97, -1
     .4byte  -1, 96, 98, -1, 92, 117, 130, 132
     .4byte  134, 138, 142, 131, 133, 137, 139, 143
@@ -148,13 +148,13 @@ entry   D_7B2B0
     .4byte  217, 229, 225, 240, 236
 
 # BAHN: the 24 models of the shadow: without the lower armour.
-entry   D_7B364
+entry   bahn_shadows_lower_off
     .4byte  -1, 4959, -1, 4930, -1, 4869, 4905, 4951
     .4byte  -1, 4983, 4944, 4912, -1, 4862, -1, 4940
     .4byte  4878, 4961, -1, -1, 4902, 4993, 4890, -1
 
 # BAHN: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7B3C4
+entry   bahn_models_upper_off
     .4byte  -1, 115, -1, 39, 119, 122, 126, -1
     .4byte  120, 124, 127, -1, 116, 93, 100, 102
     .4byte  105, 108, 110, 101, 104, 106, 109, 113
@@ -163,13 +163,13 @@ entry   D_7B3C4
     .4byte  170, 185, 181, 196, 189
 
 # BAHN: the 24 models of the shadow: without the upper armour.
-entry   D_7B478
+entry   bahn_shadows_upper_off
     .4byte  -1, 4959, -1, 4930, -1, 4868, 4904, 4951
     .4byte  -1, 4982, 4943, 4912, -1, 4862, -1, 4940
     .4byte  4879, 4961, -1, -1, 4902, 4994, 4890, -1
 
 # BAHN: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7B4D8
+entry   bahn_models_all_off
     .4byte  -1, 115, -1, 39, 119, 122, 126, -1
     .4byte  120, 124, 127, -1, 116, 117, 130, 132
     .4byte  134, 138, 142, 131, 133, 137, 139, 143
@@ -178,13 +178,13 @@ entry   D_7B4D8
     .4byte  217, 229, 225, 240, 236
 
 # BAHN: the 24 models of the shadow: without armour.
-entry   D_7B58C
+entry   bahn_shadows_all_off
     .4byte  -1, 4959, -1, 4930, -1, 4868, 4904, 4951
     .4byte  -1, 4982, 4943, 4912, -1, 4862, -1, 4940
     .4byte  4878, 4961, -1, -1, 4902, 4993, 4890, -1
 
 # RAXEL: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7B5EC
+entry   raxel_models
     .4byte  -1, 648, -1, 759, 1078, 1047, 736, 686
     .4byte  1081, 1049, 661, 693, 665, 732, 718, 658
     .4byte  651, 719, 735, 652, 724, 717, 653, 660
@@ -193,13 +193,13 @@ entry   D_7B5EC
     .4byte  1036, 1016, 1042, 1014, 1040
 
 # RAXEL: the 24 models of the shadow: with all armour.
-entry   D_7B6A0
+entry   raxel_shadows
     .4byte  -1, 4925, 4953, 4931, -1, 4860, 4907, 4861
     .4byte  -1, 4978, 4946, 4979, -1, 4952, -1, 4950
     .4byte  4874, 4964, -1, -1, 4911, 4990, 4893, -1
 
 # RAXEL: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7B700
+entry   raxel_models_lower_off
     .4byte  -1, 648, -1, 759, 1078, 1047, 736, 686
     .4byte  1081, 1049, 661, 693, 665, 434, 444, 446
     .4byte  449, 451, 1046, 445, 447, 450, 453, 1020
@@ -208,13 +208,13 @@ entry   D_7B700
     .4byte  1039, 1015, 1041, 1011, 1037
 
 # RAXEL: the 24 models of the shadow: without the lower armour.
-entry   D_7B7B4
+entry   raxel_shadows_lower_off
     .4byte  -1, 4925, 4953, 4931, -1, 4860, 4907, 4861
     .4byte  -1, 4978, 4946, 4979, -1, 4952, -1, 4950
     .4byte  4873, 4964, -1, -1, 4911, 4989, 4893, -1
 
 # RAXEL: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7B814
+entry   raxel_models_upper_off
     .4byte  -1, 57, -1, 56, 436, 1048, 438, 442
     .4byte  437, 1050, 440, 443, 433, 732, 718, 658
     .4byte  651, 719, 735, 652, 724, 717, 653, 660
@@ -223,13 +223,13 @@ entry   D_7B814
     .4byte  1036, 1016, 1042, 1014, 1040
 
 # RAXEL: the 24 models of the shadow: without the upper armour.
-entry   D_7B8C8
+entry   raxel_shadows_upper_off
     .4byte  -1, 4925, 4953, 4931, -1, 4859, 4906, 4861
     .4byte  -1, 4977, 4945, 4979, -1, 4952, -1, 4950
     .4byte  4874, 4964, -1, -1, 4911, 4990, 4893, -1
 
 # RAXEL: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7B928
+entry   raxel_models_all_off
     .4byte  -1, 57, -1, 56, 436, 1048, 438, 442
     .4byte  437, 1050, 440, 443, 433, 434, 444, 446
     .4byte  449, 451, 1046, 445, 447, 450, 453, 1020
@@ -238,13 +238,13 @@ entry   D_7B928
     .4byte  1039, 1015, 1041, 1011, 1037
 
 # RAXEL: the 24 models of the shadow: without armour.
-entry   D_7B9DC
+entry   raxel_shadows_all_off
     .4byte  -1, 4925, 4953, 4931, -1, 4859, 4906, 4861
     .4byte  -1, 4977, 4945, 4979, -1, 4952, -1, 4950
     .4byte  4873, 4964, -1, -1, 4911, 4989, 4893, -1
 
 # TOKIO: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7BA3C
+entry   tokio_models
     .4byte  -1, 1393, -1, 1449, -1, 1419, 1422, -1
     .4byte  -1, 1406, 1409, -1, 1399, 1442, 1424, 1417
     .4byte  1426, 1428, -1, 1411, 1403, 1413, 1415, -1
@@ -253,13 +253,13 @@ entry   D_7BA3C
     .4byte  1434, -1, -1, -1, -1
 
 # TOKIO: the 24 models of the shadow: with all armour.
-entry   D_7BAF0
+entry   tokio_shadows
     .4byte  -1, 5163, -1, 5167, -1, 5153, 5164, 5161
     .4byte  -1, 5148, 5136, 5144, -1, 5131, -1, 5160
     .4byte  5155, 5166, -1, -1, 5142, 5150, 5138, -1
 
 # TOKIO: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7BB50
+entry   tokio_models_lower_off
     .4byte  -1, 1393, -1, 1449, -1, 1419, 1422, -1
     .4byte  -1, 1406, 1409, -1, 1399, 1405, 1425, 1418
     .4byte  1427, 1429, -1, 1412, 1404, 1414, 1416, -1
@@ -268,13 +268,13 @@ entry   D_7BB50
     .4byte  1438, -1, -1, -1, -1
 
 # TOKIO: the 24 models of the shadow: without the lower armour.
-entry   D_7BC04
+entry   tokio_shadows_lower_off
     .4byte  -1, 5163, -1, 5167, -1, 5153, 5164, 5161
     .4byte  -1, 5148, 5136, 5144, -1, 5131, -1, 5160
     .4byte  5154, 5166, -1, -1, 5142, 5149, 5138, -1
 
 # TOKIO: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7BC64
+entry   tokio_models_upper_off
     .4byte  -1, 1432, -1, 1448, 1421, 1420, 1423, -1
     .4byte  1408, 1407, 1410, -1, 1397, 1442, 1424, 1417
     .4byte  1426, 1428, -1, 1411, 1403, 1413, 1415, -1
@@ -283,13 +283,13 @@ entry   D_7BC64
     .4byte  1434, -1, -1, -1, -1
 
 # TOKIO: the 24 models of the shadow: without the upper armour.
-entry   D_7BD18
+entry   tokio_shadows_upper_off
     .4byte  -1, 5163, -1, 5167, -1, 5152, 5171, 5161
     .4byte  -1, 5147, 5135, 5144, -1, 5131, -1, 5160
     .4byte  5155, 5166, -1, -1, 5142, 5150, 5138, -1
 
 # TOKIO: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7BD78
+entry   tokio_models_all_off
     .4byte  -1, 1432, -1, 1448, 1421, 1420, 1423, -1
     .4byte  1408, 1407, 1410, -1, 1397, 1405, 1425, 1418
     .4byte  1427, 1429, -1, 1412, 1404, 1414, 1416, -1
@@ -298,13 +298,13 @@ entry   D_7BD78
     .4byte  1438, -1, -1, -1, -1
 
 # TOKIO: the 24 models of the shadow: without armour.
-entry   D_7BE2C
+entry   tokio_shadows_all_off
     .4byte  -1, 5163, -1, 5167, -1, 5152, 5171, 5161
     .4byte  -1, 5147, 5135, 5144, -1, 5131, -1, 5160
     .4byte  5154, 5166, -1, -1, 5142, 5149, 5138, -1
 
 # SANMAN: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7BE8C
+entry   sanman_models
     .4byte  -1, 48, -1, 47, 1302, 294, 297, 301
     .4byte  1301, 295, 299, 302, 1300, 290, 305, 307
     .4byte  310, 1451, -1, 306, 309, 312, 1450, -1
@@ -313,13 +313,13 @@ entry   D_7BE8C
     .4byte  365, -1, -1, -1, -1
 
 # SANMAN: the 24 models of the shadow: with all armour.
-entry   D_7BF40
+entry   sanman_shadows
     .4byte  -1, 5084, -1, 5065, -1, 5070, 5067, 5080
     .4byte  -1, 5086, 5083, 5076, -1, 5073, -1, 5079
     .4byte  5072, 5081, -1, -1, 5075, 5088, 5074, -1
 
 # SANMAN: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7BFA0
+entry   sanman_models_lower_off
     .4byte  -1, 48, -1, 47, 1302, 294, 297, 301
     .4byte  1301, 295, 299, 302, 1300, 1312, 1315, 1314
     .4byte  335, 339, -1, 1310, 1313, 337, 340, -1
@@ -328,13 +328,13 @@ entry   D_7BFA0
     .4byte  968, -1, -1, -1, -1
 
 # SANMAN: the 24 models of the shadow: without the lower armour.
-entry   D_7C054
+entry   sanman_shadows_lower_off
     .4byte  -1, 5084, -1, 5065, -1, 5070, 5067, 5080
     .4byte  -1, 5086, 5083, 5076, -1, 5078, -1, 5079
     .4byte  5071, 5081, -1, -1, 5075, 5087, 5074, -1
 
 # SANMAN: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7C0B4
+entry   sanman_models_upper_off
     .4byte  -1, 50, -1, 49, 320, 324, 326, 330
     .4byte  321, 325, 327, 331, 317, 290, 305, 307
     .4byte  310, 1451, -1, 306, 309, 312, 1450, -1
@@ -343,13 +343,13 @@ entry   D_7C0B4
     .4byte  365, -1, -1, -1, -1
 
 # SANMAN: the 24 models of the shadow: without the upper armour.
-entry   D_7C168
+entry   sanman_shadows_upper_off
     .4byte  -1, 5077, -1, 5068, -1, 5069, 5066, 5080
     .4byte  -1, 5085, 5082, 5076, -1, 5073, -1, 5079
     .4byte  5072, 5081, -1, -1, 5075, 5088, 5074, -1
 
 # SANMAN: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7C1C8
+entry   sanman_models_all_off
     .4byte  -1, 50, -1, 49, 320, 324, 326, 330
     .4byte  321, 325, 327, 331, 317, 1312, 1315, 1314
     .4byte  335, 339, -1, 1310, 1313, 337, 340, -1
@@ -358,13 +358,13 @@ entry   D_7C1C8
     .4byte  968, -1, -1, -1, -1
 
 # SANMAN: the 24 models of the shadow: without armour.
-entry   D_7C27C
+entry   sanman_shadows_all_off
     .4byte  -1, 5077, -1, 5068, -1, 5069, 5066, 5080
     .4byte  -1, 5085, 5082, 5076, -1, 5078, -1, 5079
     .4byte  5071, 5081, -1, -1, 5075, 5087, 5074, -1
 
 # JANE: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7C2DC
+entry   jane_models
     .4byte  -1, 41, -1, 40, 150, 154, 157, 161
     .4byte  153, 156, 160, 163, 147, 149, 165, 168
     .4byte  172, 174, -1, 167, 171, 173, 175, -1
@@ -373,13 +373,13 @@ entry   D_7C2DC
     .4byte  255, 1279, 1280, -1, -1
 
 # JANE: the 24 models of the shadow: with all armour.
-entry   D_7C390
+entry   jane_shadows
     .4byte  -1, 5168, -1, 5151, -1, 5172, 5141, 5162
     .4byte  -1, 5143, 5159, 5145, -1, 5134, -1, 5157
     .4byte  5133, 5165, -1, -1, 5139, 5170, 5137, -1
 
 # JANE: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7C3F0
+entry   jane_models_lower_off
     .4byte  -1, 41, -1, 40, 150, 154, 157, 161
     .4byte  153, 156, 160, 163, 147, 180, 200, 202
     .4byte  206, 210, -1, 201, 205, 208, 212, -1
@@ -388,13 +388,13 @@ entry   D_7C3F0
     .4byte  280, 293, 288, -1, -1
 
 # JANE: the 24 models of the shadow: without the lower armour.
-entry   D_7C4A4
+entry   jane_shadows_lower_off
     .4byte  -1, 5168, -1, 5151, -1, 5172, 5141, 5162
     .4byte  -1, 5143, 5159, 5145, -1, 5156, -1, 5157
     .4byte  5132, 5165, -1, -1, 5139, 5169, 5137, -1
 
 # JANE: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7C504
+entry   jane_models_upper_off
     .4byte  -1, 43, -1, 42, 183, 188, 193, 195
     .4byte  186, 190, 194, 197, 179, 149, 165, 168
     .4byte  172, 174, -1, 167, 171, 173, 175, -1
@@ -403,13 +403,13 @@ entry   D_7C504
     .4byte  255, 1279, 1280, -1, -1
 
 # JANE: the 24 models of the shadow: without the upper armour.
-entry   D_7C5B8
+entry   jane_shadows_upper_off
     .4byte  -1, 5146, -1, 5151, -1, 5172, 5140, 5162
     .4byte  -1, 5143, 5158, 5145, -1, 5134, -1, 5157
     .4byte  5133, 5165, -1, -1, 5139, 5170, 5137, -1
 
 # JANE: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7C618
+entry   jane_models_all_off
     .4byte  -1, 43, -1, 42, 183, 188, 193, 195
     .4byte  186, 190, 194, 197, 179, 180, 200, 202
     .4byte  206, 210, -1, 201, 205, 208, 212, -1
@@ -418,13 +418,13 @@ entry   D_7C618
     .4byte  280, 293, 288, -1, -1
 
 # JANE: the 24 models of the shadow: without armour.
-entry   D_7C6CC
+entry   jane_shadows_all_off
     .4byte  -1, 5146, -1, 5151, -1, 5172, 5140, 5162
     .4byte  -1, 5143, 5158, 5145, -1, 5156, -1, 5157
     .4byte  5132, 5165, -1, -1, 5139, 5169, 5137, -1
 
 # HONEY: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7C72C
+entry   honey_models
     .4byte  -1, 69, -1, 68, 72, 74, 76, 78
     .4byte  73, 75, 77, 79, 70, 71, 80, 82
     .4byte  84, 86, 88, 81, 83, 85, 87, 89
@@ -433,13 +433,13 @@ entry   D_7C72C
     .4byte  140, -1, -1, 155, 148
 
 # HONEY: the 24 models of the shadow: with all armour.
-entry   D_7C7E0
+entry   honey_shadows
     .4byte  -1, 5284, -1, 5286, -1, 5265, 5276, 5273
     .4byte  -1, 5260, 5242, 5255, -1, 5235, -1, 5268
     .4byte  5274, 5280, -1, -1, 5251, 5256, 5246, -1
 
 # HONEY: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7C840
+entry   honey_models_lower_off
     .4byte  -1, 69, -1, 68, 72, 74, 76, 78
     .4byte  73, 75, 77, 79, 70, 4, 12, 14
     .4byte  16, 18, 20, 13, 15, 17, 19, 21
@@ -448,13 +448,13 @@ entry   D_7C840
     .4byte  34, -1, -1, 37, 36
 
 # HONEY: the 24 models of the shadow: without the lower armour.
-entry   D_7C8F4
+entry   honey_shadows_lower_off
     .4byte  -1, 5284, -1, 5286, -1, 5265, 5276, 5273
     .4byte  -1, 5260, 5242, 5255, -1, 5235, -1, 5268
     .4byte  5274, 5280, -1, -1, 5251, 5256, 5246, -1
 
 # HONEY: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7C954
+entry   honey_models_upper_off
     .4byte  -1, 2, -1, 1, 689, 6, 8, 10
     .4byte  5, 7, 9, 11, 3, 71, 80, 82
     .4byte  84, 86, 88, 81, 83, 85, 87, 89
@@ -463,13 +463,13 @@ entry   D_7C954
     .4byte  140, -1, -1, 155, 148
 
 # HONEY: the 24 models of the shadow: without the upper armour.
-entry   D_7CA08
+entry   honey_shadows_upper_off
     .4byte  -1, 5257, -1, 5286, -1, 5264, 5276, 5273
     .4byte  -1, 5259, 5242, 5255, -1, 5235, -1, 5268
     .4byte  5274, 5280, -1, -1, 5251, 5256, 5246, -1
 
 # HONEY: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7CA68
+entry   honey_models_all_off
     .4byte  -1, 2, -1, 1, 689, 6, 8, 10
     .4byte  5, 7, 9, 11, 3, 4, 12, 14
     .4byte  16, 18, 20, 13, 15, 17, 19, 21
@@ -478,13 +478,13 @@ entry   D_7CA68
     .4byte  34, -1, -1, 37, 36
 
 # HONEY: the 24 models of the shadow: without armour.
-entry   D_7CB1C
+entry   honey_shadows_all_off
     .4byte  -1, 5257, -1, 5286, -1, 5264, 5276, 5273
     .4byte  -1, 5259, 5242, 5255, -1, 5235, -1, 5268
     .4byte  5274, 5280, -1, -1, 5251, 5256, 5246, -1
 
 # PICKY: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7CB7C
+entry   picky_models
     .4byte  -1, 254, -1, 46, 261, 263, 267, -1
     .4byte  262, 266, 269, -1, 256, 257, 272, 274
     .4byte  278, 282, 285, 273, 277, 279, 283, 287
@@ -493,13 +493,13 @@ entry   D_7CB7C
     .4byte  336, -1, -1, 351, 347
 
 # PICKY: the 24 models of the shadow: with all armour.
-entry   D_7CC30
+entry   picky_shadows
     .4byte  -1, 5197, -1, 5207, -1, 5200, 5205, 5189
     .4byte  -1, 5194, 5190, 5208, 5198, 5203, -1, 5202
     .4byte  5204, 5206, -1, -1, 5196, 5192, 5191, -1
 
 # PICKY: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7CC90
+entry   picky_models_lower_off
     .4byte  -1, 254, -1, 46, 261, 263, 267, -1
     .4byte  262, 266, 269, -1, 256, 215, 234, 238
     .4byte  243, 246, 250, 237, 241, 245, 249, 251
@@ -508,13 +508,13 @@ entry   D_7CC90
     .4byte  316, -1, -1, 328, 322
 
 # PICKY: the 24 models of the shadow: without the lower armour.
-entry   D_7CD44
+entry   picky_shadows_lower_off
     .4byte  -1, 5197, -1, 5207, -1, 5200, 5205, 5189
     .4byte  -1, 5194, 5190, 5208, 5198, 5203, -1, 5201
     .4byte  5204, 5206, -1, -1, 5195, 5192, 5191, -1
 
 # PICKY: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7CDA4
+entry   picky_models_upper_off
     .4byte  -1, 214, -1, 44, 218, 223, 228, 231
     .4byte  220, 224, 230, 233, 45, 257, 272, 274
     .4byte  278, 282, 285, 273, 277, 279, 283, 287
@@ -523,13 +523,13 @@ entry   D_7CDA4
     .4byte  336, -1, -1, 351, 347
 
 # PICKY: the 24 models of the shadow: without the upper armour.
-entry   D_7CE58
+entry   picky_shadows_upper_off
     .4byte  -1, 5197, -1, 5207, -1, 5199, 5205, 5189
     .4byte  -1, 5193, 5190, 5208, 5198, 5203, -1, 5202
     .4byte  5204, 5206, -1, -1, 5196, 5192, 5191, -1
 
 # PICKY: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7CEB8
+entry   picky_models_all_off
     .4byte  -1, 214, -1, 44, 218, 223, 228, 231
     .4byte  220, 224, 230, 233, 45, 215, 234, 238
     .4byte  243, 246, 250, 237, 241, 245, 249, 251
@@ -538,13 +538,13 @@ entry   D_7CEB8
     .4byte  316, -1, -1, 328, 322
 
 # PICKY: the 24 models of the shadow: without armour.
-entry   D_7CF6C
+entry   picky_shadows_all_off
     .4byte  -1, 5197, -1, 5207, -1, 5199, 5205, 5189
     .4byte  -1, 5193, 5190, 5208, 5198, 5203, -1, 5201
     .4byte  5204, 5206, -1, -1, 5195, 5192, 5191, -1
 
 # MAHLER: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7CFCC
+entry   mahler_models
     .4byte  -1, 474, -1, 60, 478, 480, 483, -1
     .4byte  479, 481, 484, -1, 475, 476, 485, 488
     .4byte  491, 493, 496, 487, 489, 492, 495, 497
@@ -553,13 +553,13 @@ entry   D_7CFCC
     .4byte  568, 583, 579, 591, 587
 
 # MAHLER: the 24 models of the shadow: with all armour.
-entry   D_7D080
+entry   mahler_shadows
     .4byte  -1, 4971, 4886, 4863, -1, 4870, 4927, 4929
     .4byte  -1, 4984, 4922, 4924, -1, 4896, -1, 4938
     .4byte  4955, 4963, -1, -1, 4900, 4913, 4892, -1
 
 # MAHLER: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7D0E0
+entry   mahler_models_lower_off
     .4byte  -1, 474, -1, 60, 478, 480, 483, -1
     .4byte  479, 481, 484, -1, 475, 455, 463, 465
     .4byte  467, 469, 471, 464, 466, 468, 470, 472
@@ -568,13 +568,13 @@ entry   D_7D0E0
     .4byte  527, 540, 534, 547, 544
 
 # MAHLER: the 24 models of the shadow: without the lower armour.
-entry   D_7D194
+entry   mahler_shadows_lower_off
     .4byte  -1, 4971, 4886, 4863, -1, 4870, 4927, 4929
     .4byte  -1, 4984, 4922, 4924, -1, 4896, -1, 4938
     .4byte  4880, 4963, -1, -1, 4900, 4995, 4892, -1
 
 # MAHLER: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7D1F4
+entry   mahler_models_upper_off
     .4byte  -1, 59, -1, 58, 456, 459, 457, 646
     .4byte  458, 461, 462, -1, 454, 476, 485, 488
     .4byte  491, 493, 496, 487, 489, 492, 495, 497
@@ -583,13 +583,13 @@ entry   D_7D1F4
     .4byte  568, 583, 579, 591, 587
 
 # MAHLER: the 24 models of the shadow: without the upper armour.
-entry   D_7D2A8
+entry   mahler_shadows_upper_off
     .4byte  -1, 4917, 4937, 4863, -1, 4870, 4926, 4929
     .4byte  -1, 4984, 4921, 4924, -1, 4896, -1, 4938
     .4byte  4955, 4963, -1, -1, 4900, 4913, 4892, -1
 
 # MAHLER: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7D308
+entry   mahler_models_all_off
     .4byte  -1, 59, -1, 58, 456, 459, 457, 646
     .4byte  458, 461, 462, -1, 454, 455, 463, 465
     .4byte  467, 469, 471, 464, 466, 468, 470, 472
@@ -598,13 +598,13 @@ entry   D_7D308
     .4byte  527, 540, 534, 547, 544
 
 # MAHLER: the 24 models of the shadow: without armour.
-entry   D_7D3BC
+entry   mahler_shadows_all_off
     .4byte  -1, 4917, 4937, 4863, -1, 4870, 4926, 4929
     .4byte  -1, 4984, 4921, 4924, -1, 4896, -1, 4938
     .4byte  4880, 4963, -1, -1, 4900, 4995, 4892, -1
 
 # BM: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7D41C
+entry   bm_models
     .4byte  -1, 368, -1, 53, 373, 375, 378, -1
     .4byte  374, 377, 379, -1, 370, 371, 380, 383
     .4byte  386, 388, 391, 382, 384, 387, 390, 392
@@ -613,13 +613,13 @@ entry   D_7D41C
     .4byte  439, 448, 435, 460, 452
 
 # BM: the 24 models of the shadow: with all armour.
-entry   D_7D4D0
+entry   bm_shadows
     .4byte  -1, 4974, 4887, 4858, -1, 4885, 4899, 4897
     .4byte  -1, 4958, 4936, 4932, -1, 4987, -1, 4939
     .4byte  4895, 4962, -1, -1, 4901, 4966, 4891, -1
 
 # BM: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7D530
+entry   bm_models_lower_off
     .4byte  -1, 368, -1, 53, 373, 375, 378, -1
     .4byte  374, 377, 379, -1, 370, 342, 354, 357
     .4byte  360, 362, 364, 356, 359, 361, 363, 366
@@ -628,13 +628,13 @@ entry   D_7D530
     .4byte  420, 426, 424, 430, 428
 
 # BM: the 24 models of the shadow: without the lower armour.
-entry   D_7D5E4
+entry   bm_shadows_lower_off
     .4byte  -1, 4974, 4887, 4858, -1, 4885, 4899, 4897
     .4byte  -1, 4958, 4936, 4932, -1, 4987, -1, 4939
     .4byte  4894, 4962, -1, -1, 4901, 4965, 4891, -1
 
 # BM: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7D644
+entry   bm_models_upper_off
     .4byte  -1, 341, -1, 51, 344, 348, 352, -1
     .4byte  346, 349, 353, -1, 52, 371, 380, 383
     .4byte  386, 388, 391, 382, 384, 387, 390, 392
@@ -643,13 +643,13 @@ entry   D_7D644
     .4byte  439, 448, 435, 460, 452
 
 # BM: the 24 models of the shadow: without the upper armour.
-entry   D_7D6F8
+entry   bm_shadows_upper_off
     .4byte  -1, 4918, 4988, 4865, -1, 4885, 4898, 4897
     .4byte  -1, 4958, 4935, 4932, -1, 4987, -1, 4939
     .4byte  4895, 4962, -1, -1, 4901, 4966, 4891, -1
 
 # BM: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7D758
+entry   bm_models_all_off
     .4byte  -1, 341, -1, 51, 344, 348, 352, -1
     .4byte  346, 349, 353, -1, 52, 342, 354, 357
     .4byte  360, 362, 364, 356, 359, 361, 363, 366
@@ -658,13 +658,13 @@ entry   D_7D758
     .4byte  420, 426, 424, 430, 428
 
 # BM: the 24 models of the shadow: without armour.
-entry   D_7D80C
+entry   bm_shadows_all_off
     .4byte  -1, 4918, 4988, 4865, -1, 4885, 4898, 4897
     .4byte  -1, 4958, 4935, 4932, -1, 4987, -1, 4939
     .4byte  4894, 4962, -1, -1, 4901, 4965, 4891, -1
 
 # CHARLIE: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7D86C
+entry   charlie_models
     .4byte  -1, 62, -1, 61, 502, 506, 510, -1
     .4byte  504, 507, 511, -1, 499, 500, 512, 516
     .4byte  518, 522, 525, 515, 517, 519, 524, 528
@@ -673,13 +673,13 @@ entry   D_7D86C
     .4byte  602, 613, 610, 617, 615
 
 # CHARLIE: the 24 models of the shadow: with all armour.
-entry   D_7D920
+entry   charlie_shadows
     .4byte  -1, 4975, 4875, 4857, -1, 4910, 4856, 4947
     .4byte  -1, 4949, 4973, 4908, -1, 4888, -1, 4941
     .4byte  4915, 4960, -1, -1, 4903, 4957, 4889, -1
 
 # CHARLIE: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7D980
+entry   charlie_models_lower_off
     .4byte  -1, 62, -1, 61, 502, 506, 510, -1
     .4byte  504, 507, 511, -1, 499, 533, 548, 552
     .4byte  555, 558, 561, 549, 553, 557, 559, 562
@@ -688,13 +688,13 @@ entry   D_7D980
     .4byte  621, 623, 620, 625, 624
 
 # CHARLIE: the 24 models of the shadow: without the lower armour.
-entry   D_7DA34
+entry   charlie_shadows_lower_off
     .4byte  -1, 4975, 4875, 4857, -1, 4910, 4856, 4947
     .4byte  -1, 4949, 4973, 4908, -1, 4942, -1, 4941
     .4byte  4914, 4960, -1, -1, 4903, 4956, 4889, -1
 
 # CHARLIE: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7DA94
+entry   charlie_models_upper_off
     .4byte  -1, 64, -1, 63, 535, 538, 542, -1
     .4byte  537, 541, 546, -1, 531, 500, 512, 516
     .4byte  518, 522, 525, 515, 517, 519, 524, 528
@@ -703,13 +703,13 @@ entry   D_7DA94
     .4byte  602, 613, 610, 617, 615
 
 # CHARLIE: the 24 models of the shadow: without the upper armour.
-entry   D_7DB48
+entry   charlie_shadows_upper_off
     .4byte  -1, 4919, 4875, 4864, -1, 4909, 4855, 4947
     .4byte  -1, 4948, 4972, 4908, -1, 4888, -1, 4941
     .4byte  4915, 4960, -1, -1, 4903, 4957, 4889, -1
 
 # CHARLIE: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7DBA8
+entry   charlie_models_all_off
     .4byte  -1, 64, -1, 63, 535, 538, 542, -1
     .4byte  537, 541, 546, -1, 531, 533, 548, 552
     .4byte  555, 558, 561, 549, 553, 557, 559, 562
@@ -718,13 +718,13 @@ entry   D_7DBA8
     .4byte  621, 623, 620, 625, 624
 
 # CHARLIE: the 24 models of the shadow: without armour.
-entry   D_7DC5C
+entry   charlie_shadows_all_off
     .4byte  -1, 4919, 4875, 4864, -1, 4909, 4855, 4947
     .4byte  -1, 4948, 4972, 4908, -1, 4942, -1, 4941
     .4byte  4914, 4960, -1, -1, 4903, 4956, 4889, -1
 
 # EMI: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7DCBC
+entry   emi_models
     .4byte  -1, 593, -1, 67, 836, 597, 599, -1
     .4byte  802, 598, 601, -1, 594, 595, 834, 603
     .4byte  607, 609, 838, 800, 604, 608, 612, 804
@@ -733,13 +733,13 @@ entry   D_7DCBC
     .4byte  826, 812, 833, 807, 828
 
 # EMI: the 24 models of the shadow: with all armour.
-entry   D_7DD70
+entry   emi_shadows
     .4byte  -1, 5285, -1, 5233, -1, 5267, 5278, 5266
     .4byte  -1, 5250, 5244, 5263, -1, 5258, -1, 5271
     .4byte  5240, 5281, -1, -1, 5254, 5289, 5247, -1
 
 # EMI: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7DDD0
+entry   emi_models_lower_off
     .4byte  -1, 593, -1, 67, 836, 597, 599, -1
     .4byte  802, 598, 601, -1, 594, 567, 835, 578
     .4byte  584, 589, 839, 801, 582, 585, 590, 805
@@ -748,13 +748,13 @@ entry   D_7DDD0
     .4byte  830, -1, -1, 806, 827
 
 # EMI: the 24 models of the shadow: without the lower armour.
-entry   D_7DE84
+entry   emi_shadows_lower_off
     .4byte  -1, 5285, -1, 5233, -1, 5267, 5278, 5266
     .4byte  -1, 5250, 5244, 5263, -1, 5258, -1, 5271
     .4byte  5239, 5281, -1, -1, 5254, 5288, 5247, -1
 
 # EMI: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7DEE4
+entry   emi_models_upper_off
     .4byte  -1, 566, -1, 65, 837, 570, 575, -1
     .4byte  803, 573, 576, -1, 66, 595, 834, 603
     .4byte  607, 609, 838, 800, 604, 608, 612, 804
@@ -763,13 +763,13 @@ entry   D_7DEE4
     .4byte  826, 812, 833, 807, 828
 
 # EMI: the 24 models of the shadow: without the upper armour.
-entry   D_7DF98
+entry   emi_shadows_upper_off
     .4byte  -1, 5261, -1, 5236, -1, 5267, 5278, 5238
     .4byte  -1, 5250, 5244, 5287, -1, 5258, -1, 5271
     .4byte  5240, 5281, -1, -1, 5254, 5289, 5247, -1
 
 # EMI: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7DFF8
+entry   emi_models_all_off
     .4byte  -1, 566, -1, 65, 837, 570, 575, -1
     .4byte  803, 573, 576, -1, 66, 567, 835, 578
     .4byte  584, 589, 839, 801, 582, 585, 590, 805
@@ -778,13 +778,13 @@ entry   D_7DFF8
     .4byte  830, -1, -1, 806, 827
 
 # EMI: the 24 models of the shadow: without armour.
-entry   D_7E0AC
+entry   emi_shadows_all_off
     .4byte  -1, 5261, -1, 5236, -1, 5267, 5278, 5238
     .4byte  -1, 5250, 5244, 5287, -1, 5258, -1, 5271
     .4byte  5239, 5281, -1, -1, 5254, 5288, 5247, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7E10C
+entry   kuhn12_models
     .4byte  -1, 1002, -1, 1007, 998, 997, 988, -1
     .4byte  984, 983, 992, -1, 980, 971, 986, 999
     .4byte  994, 987, 989, 990, 985, 979, 991, 993
@@ -793,13 +793,13 @@ entry   D_7E10C
     .4byte  996, 974, 1003, 972, 1000
 
 # KUHN: the 24 models of the shadow: with all armour.
-entry   D_7E1C0
+entry   kuhn12_shadows
     .4byte  -1, 4970, 4884, -1, -1, 4872, 4867, 4928
     .4byte  -1, 4986, 4981, 4923, -1, 4883, -1, 4854
     .4byte  4882, 4877, -1, -1, 4969, 4997, 4992, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7E220
+entry   kuhn12_models_lower_off
     .4byte  -1, 1002, -1, 1007, 998, 997, 988, -1
     .4byte  984, 983, 992, -1, 980, 1105, 1099, 1114
     .4byte  1108, 1100, 1102, 1103, 1098, 1090, 1104, 1107
@@ -808,13 +808,13 @@ entry   D_7E220
     .4byte  1117, 1087, 1118, 1084, 1115
 
 # KUHN: the 24 models of the shadow: without the lower armour.
-entry   D_7E2D4
+entry   kuhn12_shadows_lower_off
     .4byte  -1, 4970, 4884, -1, -1, 4872, 4867, 4928
     .4byte  -1, 4986, 4981, 4923, -1, 4933, -1, 4853
     .4byte  4881, 4876, -1, -1, 4968, 4996, 4991, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7E334
+entry   kuhn12_models_upper_off
     .4byte  -1, 1095, -1, 1120, 1113, 1112, 1101, -1
     .4byte  1097, 1096, 1106, -1, 1093, 971, 986, 999
     .4byte  994, 987, 989, 990, 985, 979, 991, 993
@@ -823,13 +823,13 @@ entry   D_7E334
     .4byte  996, 974, 1003, 972, 1000
 
 # KUHN: the 24 models of the shadow: without the upper armour.
-entry   D_7E3E8
+entry   kuhn12_shadows_upper_off
     .4byte  -1, 4916, 4934, -1, -1, 4871, 4866, 4928
     .4byte  -1, 4985, 4980, 4923, -1, 4883, -1, 4854
     .4byte  4882, 4877, -1, -1, 4969, 4997, 4992, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7E448
+entry   kuhn12_models_all_off
     .4byte  -1, 1095, -1, 1120, 1113, 1112, 1101, -1
     .4byte  1097, 1096, 1106, -1, 1093, 1105, 1099, 1114
     .4byte  1108, 1100, 1102, 1103, 1098, 1090, 1104, 1107
@@ -838,13 +838,13 @@ entry   D_7E448
     .4byte  1117, 1087, 1118, 1084, 1115
 
 # KUHN: the 24 models of the shadow: without armour.
-entry   D_7E4FC
+entry   kuhn12_shadows_all_off
     .4byte  -1, 4916, 4934, -1, -1, 4871, 4866, 4928
     .4byte  -1, 4985, 4980, 4923, -1, 4933, -1, 4853
     .4byte  4881, 4876, -1, -1, 4968, 4996, 4991, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7E55C
+entry   kuhn13_models
     .4byte  -1, 1002, -1, 1007, 998, 997, 988, -1
     .4byte  984, 983, 992, -1, 980, 971, 986, 999
     .4byte  994, 987, 989, 990, 985, 979, 991, 993
@@ -853,13 +853,13 @@ entry   D_7E55C
     .4byte  996, 974, 1003, 972, 1000
 
 # KUHN: the 24 models of the shadow: with all armour.
-entry   D_7E610
+entry   kuhn13_shadows
     .4byte  -1, 4970, 4884, -1, -1, 4872, 4867, 4928
     .4byte  -1, 4986, 4981, 4923, -1, 4883, -1, 4854
     .4byte  4882, 4877, -1, -1, 4969, 4997, 4992, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7E670
+entry   kuhn13_models_lower_off
     .4byte  -1, 1002, -1, 1007, 998, 997, 988, -1
     .4byte  984, 983, 992, -1, 980, 1105, 1099, 1114
     .4byte  1108, 1100, 1102, 1103, 1098, 1090, 1104, 1107
@@ -868,13 +868,13 @@ entry   D_7E670
     .4byte  1117, 1087, 1118, 1084, 1115
 
 # KUHN: the 24 models of the shadow: without the lower armour.
-entry   D_7E724
+entry   kuhn13_shadows_lower_off
     .4byte  -1, 4970, 4884, -1, -1, 4872, 4867, 4928
     .4byte  -1, 4986, 4981, 4923, -1, 4933, -1, 4853
     .4byte  4881, 4876, -1, -1, 4968, 4996, 4991, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7E784
+entry   kuhn13_models_upper_off
     .4byte  -1, 1095, -1, 1120, 1113, 1112, 1101, -1
     .4byte  1097, 1096, 1106, -1, 1093, 971, 986, 999
     .4byte  994, 987, 989, 990, 985, 979, 991, 993
@@ -883,13 +883,13 @@ entry   D_7E784
     .4byte  996, 974, 1003, 972, 1000
 
 # KUHN: the 24 models of the shadow: without the upper armour.
-entry   D_7E838
+entry   kuhn13_shadows_upper_off
     .4byte  -1, 4916, 4934, -1, -1, 4871, 4866, 4928
     .4byte  -1, 4985, 4980, 4923, -1, 4883, -1, 4854
     .4byte  4882, 4877, -1, -1, 4969, 4997, 4992, -1
 
 # KUHN: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7E898
+entry   kuhn13_models_all_off
     .4byte  -1, 1095, -1, 1120, 1113, 1112, 1101, -1
     .4byte  1097, 1096, 1106, -1, 1093, 1105, 1099, 1114
     .4byte  1108, 1100, 1102, 1103, 1098, 1090, 1104, 1107
@@ -898,13 +898,13 @@ entry   D_7E898
     .4byte  1117, 1087, 1118, 1084, 1115
 
 # KUHN: the 24 models of the shadow: without armour.
-entry   D_7E94C
+entry   kuhn13_shadows_all_off
     .4byte  -1, 4916, 4934, -1, -1, 4871, 4866, 4928
     .4byte  -1, 4985, 4980, 4923, -1, 4933, -1, 4853
     .4byte  4881, 4876, -1, -1, 4968, 4996, 4991, -1
 
 # DELSOL: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7E9AC
+entry   delsol_models
     .4byte  -1, 1170, -1, 1255, 1219, 1217, 1226, -1
     .4byte  1207, 1205, 1193, -1, 1192, 1240, 1230, 1221
     .4byte  1211, 1263, 1228, 1197, 1209, 1202, 1261, 1195
@@ -913,13 +913,13 @@ entry   D_7E9AC
     .4byte  1233, 1180, 1242, 1176, 1237
 
 # DELSOL: the 24 models of the shadow: with all armour.
-entry   D_7EA60
+entry   delsol_shadows
     .4byte  -1, 5291, 5217, 5214, -1, 5227, 5213, 5228
     .4byte  -1, 5219, 5232, 5220, -1, 5216, -1, 5229
     .4byte  5226, 5230, -1, -1, 5221, 5224, 5218, -1
 
 # DELSOL: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7EAC0
+entry   delsol_models_lower_off
     .4byte  -1, 1170, -1, 1255, 1219, 1217, 1226, -1
     .4byte  1207, 1205, 1193, -1, 1192, 1199, 1231, 1222
     .4byte  1212, 1264, 1229, 1198, 1210, 1203, 1262, 1196
@@ -928,13 +928,13 @@ entry   D_7EAC0
     .4byte  1236, 1179, 1241, 1173, 1234
 
 # DELSOL: the 24 models of the shadow: without the lower armour.
-entry   D_7EB74
+entry   delsol_shadows_lower_off
     .4byte  -1, 5291, 5217, 5214, -1, 5227, 5213, 5228
     .4byte  -1, 5219, 5232, 5220, -1, 5216, -1, 5229
     .4byte  5225, 5230, -1, -1, 5221, 5223, 5218, -1
 
 # DELSOL: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7EBD4
+entry   delsol_models_upper_off
     .4byte  -1, 1215, -1, 1254, 1220, 1218, 1227, -1
     .4byte  1208, 1206, 1194, -1, 1188, 1240, 1230, 1221
     .4byte  1211, 1263, 1228, 1197, 1209, 1202, 1261, 1195
@@ -943,13 +943,13 @@ entry   D_7EBD4
     .4byte  1233, 1180, 1242, 1176, 1237
 
 # DELSOL: the 24 models of the shadow: without the upper armour.
-entry   D_7EC88
+entry   delsol_shadows_upper_off
     .4byte  -1, 5222, 5217, 5215, -1, 5227, 5212, 5228
     .4byte  -1, 5219, 5231, 5220, -1, 5216, -1, 5229
     .4byte  5226, 5230, -1, -1, 5221, 5224, 5218, -1
 
 # DELSOL: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7ECE8
+entry   delsol_models_all_off
     .4byte  -1, 1215, -1, 1254, 1220, 1218, 1227, -1
     .4byte  1208, 1206, 1194, -1, 1188, 1199, 1231, 1222
     .4byte  1212, 1264, 1229, 1198, 1210, 1203, 1262, 1196
@@ -958,13 +958,13 @@ entry   D_7ECE8
     .4byte  1236, 1179, 1241, 1173, 1234
 
 # DELSOL: the 24 models of the shadow: without armour.
-entry   D_7ED9C
+entry   delsol_shadows_all_off
     .4byte  -1, 5222, 5217, 5215, -1, 5227, 5212, 5228
     .4byte  -1, 5219, 5231, 5220, -1, 5216, -1, 5229
     .4byte  5225, 5230, -1, -1, 5221, 5223, 5218, -1
 
 # KUMA: the 24 models of the body, then 21 for its joints: with all armour.
-entry   D_7EDFC
+entry   kuma_models
     .4byte  -1, 4748, -1, 4742, -1, -1, 4712, 4815
     .4byte  -1, 4758, 4743, 4647, -1, 4691, -1, 4692
     .4byte  -1, 4730, -1, -1, 4760, -1, 4752, -1
@@ -973,13 +973,13 @@ entry   D_7EDFC
     .4byte  -1, -1, -1, -1, -1
 
 # KUMA: the 24 models of the shadow: with all armour.
-entry   D_7EEB0
+entry   kuma_shadows
     .4byte  -1, 4813, 4668, 4745, 4706, 4708, 4659, 4747
     .4byte  4772, 4773, 4786, 4720, 4650, 4670, 4660, 4698
     .4byte  4694, 4675, 4656, 4787, 4765, 4762, 4799, 4783
 
 # KUMA: the 24 models of the body, then 21 for its joints: without the lower armour.
-entry   D_7EF10
+entry   kuma_models_lower_off
     .4byte  -1, 4748, -1, 4742, -1, -1, 4712, 4815
     .4byte  -1, 4758, 4743, 4647, -1, 4739, -1, 4648
     .4byte  -1, 4685, -1, -1, 4611, -1, 4757, -1
@@ -988,13 +988,13 @@ entry   D_7EF10
     .4byte  -1, -1, -1, -1, -1
 
 # KUMA: the 24 models of the shadow: without the lower armour.
-entry   D_7EFC4
+entry   kuma_shadows_lower_off
     .4byte  -1, 4813, 4668, 4745, 4706, 4708, 4659, 4747
     .4byte  4772, 4773, 4786, 4720, 4650, 4670, 4660, 4698
     .4byte  4694, 4675, 4656, 4787, 4765, 4762, 4799, 4783
 
 # KUMA: the 24 models of the body, then 21 for its joints: without the upper armour.
-entry   D_7F024
+entry   kuma_models_upper_off
     .4byte  -1, 4776, -1, 4681, -1, -1, 4695, 4781
     .4byte  -1, 4809, 4764, 4654, -1, 4691, -1, 4692
     .4byte  -1, 4730, -1, -1, 4760, -1, 4752, -1
@@ -1003,13 +1003,13 @@ entry   D_7F024
     .4byte  -1, -1, -1, -1, -1
 
 # KUMA: the 24 models of the shadow: without the upper armour.
-entry   D_7F0D8
+entry   kuma_shadows_upper_off
     .4byte  -1, 4813, 4668, 4745, 4706, 4708, 4659, 4747
     .4byte  4772, 4773, 4786, 4720, 4650, 4670, 4660, 4698
     .4byte  4694, 4675, 4656, 4787, 4765, 4762, 4799, 4783
 
 # KUMA: the 24 models of the body, then 21 for its joints: without armour.
-entry   D_7F138
+entry   kuma_models_all_off
     .4byte  -1, 4776, -1, 4681, -1, -1, 4695, 4781
     .4byte  -1, 4809, 4764, 4654, -1, 4739, -1, 4648
     .4byte  -1, 4685, -1, -1, 4611, -1, 4757, -1
@@ -1018,20 +1018,22 @@ entry   D_7F138
     .4byte  -1, -1, -1, -1, -1
 
 # KUMA: the 24 models of the shadow: without armour.
-entry   D_7F1EC
+entry   kuma_shadows_all_off
     .4byte  -1, 4813, 4668, 4745, 4706, 4708, 4659, 4747
     .4byte  4772, 4773, 4786, 4720, 4650, 4670, 4660, 4698
     .4byte  4694, 4675, 4656, 4787, 4765, 4762, 4799, 4783
 
 # Fighter 0, GRACE.
-entry   D_7F24C
-    .4byte  D_7AD4C, D_7AF74, D_7AE60, D_7B088              # models: with armour, upper off, lower off, all off
-    .4byte  D_7AE00, D_7B028, D_7AF14, D_7B13C              # the same for the shadow
-    .4byte  D_7AE00, D_7B028, D_7AF14, D_7B13C
+entry   grace_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  grace_models, grace_models_upper_off, grace_models_lower_off, grace_models_all_off
+    # the same for the shadow
+    .4byte  grace_shadows, grace_shadows_upper_off, grace_shadows_lower_off, grace_shadows_all_off
+    .4byte  grace_shadows, grace_shadows_upper_off, grace_shadows_lower_off, grace_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82068, D_825E8                                # hands, heads
-    .4byte  D_A5690                                         # bones
-    .4byte  D_E9394, D_7FD68                                # moves, places of the body
+    .4byte  grace_hands, grace_heads                        # hands, heads
+    .4byte  grace_joints                                    # bones
+    .4byte  grace_moves, grace_places                       # moves, places of the body
     .float  4.0
     .float  55.0, 10.0, 10.0                                # weight of the body and of the armour, upper and lower
     .float  1.5, 0.04                                       # times the gravity, height above the floor
@@ -1040,17 +1042,19 @@ entry   D_7F24C
     .2byte  15, 14, 61, 61                                  # textures of the two costumes, more of them (255: none)
     .2byte  1467
     .byte   46, 24, 28, 0
-    .4byte  D_7FA0C                                         # colours of the two costumes
+    .4byte  grace_colors                                    # colours of the two costumes
 
 # Fighter 1, BAHN.
-entry   D_7F2C4
-    .4byte  D_7B19C, D_7B3C4, D_7B2B0, D_7B4D8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7B250, D_7B478, D_7B364, D_7B58C              # the same for the shadow
-    .4byte  D_7B250, D_7B478, D_7B364, D_7B58C
+entry   bahn_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  bahn_models, bahn_models_upper_off, bahn_models_lower_off, bahn_models_all_off
+    # the same for the shadow
+    .4byte  bahn_shadows, bahn_shadows_upper_off, bahn_shadows_lower_off, bahn_shadows_all_off
+    .4byte  bahn_shadows, bahn_shadows_upper_off, bahn_shadows_lower_off, bahn_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_820C0, D_82628                                # hands, heads
-    .4byte  D_A4710                                         # bones
-    .4byte  D_E9578, D_7FFE8                                # moves, places of the body
+    .4byte  bahn_hands, bahn_heads                          # hands, heads
+    .4byte  bahn_joints                                     # bones
+    .4byte  bahn_moves, bahn_places                         # moves, places of the body
     .float  3.0
     .float  80.0, 18.0, 12.0                                # weight of the body and of the armour, upper and lower
     .float  2.0, -0.01                                      # times the gravity, height above the floor
@@ -1059,17 +1063,19 @@ entry   D_7F2C4
     .2byte  13, 12, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  765
     .byte   40, 24, 28, 0
-    .4byte  D_7FA1C                                         # colours of the two costumes
+    .4byte  bahn_colors                                     # colours of the two costumes
 
 # Fighter 2, RAXEL.
-entry   D_7F33C
-    .4byte  D_7B5EC, D_7B814, D_7B700, D_7B928              # models: with armour, upper off, lower off, all off
-    .4byte  D_7B6A0, D_7B8C8, D_7B7B4, D_7B9DC              # the same for the shadow
-    .4byte  D_7B6A0, D_7B8C8, D_7B7B4, D_7B9DC
-    .4byte  D_7FB30                                         # models on parts of the body (-1: none)
-    .4byte  D_82118, D_82668                                # hands, heads
-    .4byte  D_A65A0                                         # bones
-    .4byte  D_E966A, D_80268                                # moves, places of the body
+entry   raxel_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  raxel_models, raxel_models_upper_off, raxel_models_lower_off, raxel_models_all_off
+    # the same for the shadow
+    .4byte  raxel_shadows, raxel_shadows_upper_off, raxel_shadows_lower_off, raxel_shadows_all_off
+    .4byte  raxel_shadows, raxel_shadows_upper_off, raxel_shadows_lower_off, raxel_shadows_all_off
+    .4byte  raxel_parts                                     # models on parts of the body (-1: none)
+    .4byte  raxel_hands, raxel_heads                        # hands, heads
+    .4byte  raxel_joints                                    # bones
+    .4byte  raxel_moves, raxel_places                       # moves, places of the body
     .float  3.0
     .float  54.0, 13.0, 8.0                                 # weight of the body and of the armour, upper and lower
     .float  2.0, 0.0                                        # times the gravity, height above the floor
@@ -1078,17 +1084,19 @@ entry   D_7F33C
     .2byte  19, 18, 66, 66                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   40, 24, 32, 0
-    .4byte  D_7FA2C                                         # colours of the two costumes
+    .4byte  raxel_colors                                    # colours of the two costumes
 
 # Fighter 3, TOKIO.
-entry   D_7F3B4
-    .4byte  D_7BA3C, D_7BC64, D_7BB50, D_7BD78              # models: with armour, upper off, lower off, all off
-    .4byte  D_7BAF0, D_7BD18, D_7BC04, D_7BE2C              # the same for the shadow
-    .4byte  D_7BAF0, D_7BD18, D_7BC04, D_7BE2C
+entry   tokio_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  tokio_models, tokio_models_upper_off, tokio_models_lower_off, tokio_models_all_off
+    # the same for the shadow
+    .4byte  tokio_shadows, tokio_shadows_upper_off, tokio_shadows_lower_off, tokio_shadows_all_off
+    .4byte  tokio_shadows, tokio_shadows_upper_off, tokio_shadows_lower_off, tokio_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82170, D_826A8                                # hands, heads
+    .4byte  tokio_hands, tokio_heads                        # hands, heads
     .4byte  tokio_joints                                    # bones
-    .4byte  D_E975C, D_804E8                                # moves, places of the body
+    .4byte  tokio_moves, tokio_places                       # moves, places of the body
     .float  3.0
     .float  69.0, 11.0, 6.0                                 # weight of the body and of the armour, upper and lower
     .float  1.5, 0.0                                        # times the gravity, height above the floor
@@ -1097,17 +1105,19 @@ entry   D_7F3B4
     .2byte  25, 24, 72, 71                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FA3C                                         # colours of the two costumes
+    .4byte  tokio_colors                                    # colours of the two costumes
 
 # Fighter 4, SANMAN.
-entry   D_7F42C
-    .4byte  D_7BE8C, D_7C0B4, D_7BFA0, D_7C1C8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7BF40, D_7C168, D_7C054, D_7C27C              # the same for the shadow
-    .4byte  D_7BF40, D_7C168, D_7C054, D_7C27C
+entry   sanman_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  sanman_models, sanman_models_upper_off, sanman_models_lower_off, sanman_models_all_off
+    # the same for the shadow
+    .4byte  sanman_shadows, sanman_shadows_upper_off, sanman_shadows_lower_off, sanman_shadows_all_off
+    .4byte  sanman_shadows, sanman_shadows_upper_off, sanman_shadows_lower_off, sanman_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_821C8, D_826E8                                # hands, heads
-    .4byte  D_A843C                                         # bones
-    .4byte  D_E9DFA, D_80768                                # moves, places of the body
+    .4byte  sanman_hands, sanman_heads                      # hands, heads
+    .4byte  sanman_joints                                   # bones
+    .4byte  sanman_moves, sanman_places                     # moves, places of the body
     .float  2.7
     .float  108.0, 33.3, 9.9                                # weight of the body and of the armour, upper and lower
     .float  2.5, -0.01                                      # times the gravity, height above the floor
@@ -1116,17 +1126,19 @@ entry   D_7F42C
     .2byte  38, 37, 67, 67                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   38, 24, 28, 0
-    .4byte  D_7FA4C                                         # colours of the two costumes
+    .4byte  sanman_colors                                   # colours of the two costumes
 
 # Fighter 5, JANE.
-entry   D_7F4A4
-    .4byte  D_7C2DC, D_7C504, D_7C3F0, D_7C618              # models: with armour, upper off, lower off, all off
-    .4byte  D_7C390, D_7C5B8, D_7C4A4, D_7C6CC              # the same for the shadow
-    .4byte  D_7C390, D_7C5B8, D_7C4A4, D_7C6CC
+entry   jane_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  jane_models, jane_models_upper_off, jane_models_lower_off, jane_models_all_off
+    # the same for the shadow
+    .4byte  jane_shadows, jane_shadows_upper_off, jane_shadows_lower_off, jane_shadows_all_off
+    .4byte  jane_shadows, jane_shadows_upper_off, jane_shadows_lower_off, jane_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82220, D_82728                                # hands, heads
-    .4byte  D_AA4F0                                         # bones
-    .4byte  D_E9940, D_809E8                                # moves, places of the body
+    .4byte  jane_hands, jane_heads                          # hands, heads
+    .4byte  jane_joints                                     # bones
+    .4byte  jane_moves, jane_places                         # moves, places of the body
     .float  2.7
     .float  72.0, 13.0, 7.0                                 # weight of the body and of the armour, upper and lower
     .float  2.0, 0.0                                        # times the gravity, height above the floor
@@ -1135,17 +1147,19 @@ entry   D_7F4A4
     .2byte  17, 16, 64, 64                                  # textures of the two costumes, more of them (255: none)
     .2byte  1484
     .byte   40, 24, 28, 0
-    .4byte  D_7FA5C                                         # colours of the two costumes
+    .4byte  jane_colors                                     # colours of the two costumes
 
 # Fighter 6, HONEY.
-entry   D_7F51C
-    .4byte  D_7C72C, D_7C954, D_7C840, D_7CA68              # models: with armour, upper off, lower off, all off
-    .4byte  D_7C7E0, D_7CA08, D_7C8F4, D_7CB1C              # the same for the shadow
-    .4byte  D_7C7E0, D_7CA08, D_7C8F4, D_7CB1C
+entry   honey_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  honey_models, honey_models_upper_off, honey_models_lower_off, honey_models_all_off
+    # the same for the shadow
+    .4byte  honey_shadows, honey_shadows_upper_off, honey_shadows_lower_off, honey_shadows_all_off
+    .4byte  honey_shadows, honey_shadows_upper_off, honey_shadows_lower_off, honey_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82278, D_82768                                # hands, heads
-    .4byte  D_A74AC                                         # bones
-    .4byte  D_E9A32, D_80C68                                # moves, places of the body
+    .4byte  honey_hands, honey_heads                        # hands, heads
+    .4byte  honey_joints                                    # bones
+    .4byte  honey_moves, honey_places                       # moves, places of the body
     .float  4.0
     .float  44.0, 13.0, 7.4                                 # weight of the body and of the armour, upper and lower
     .float  2.0, 0.01                                       # times the gravity, height above the floor
@@ -1154,17 +1168,19 @@ entry   D_7F51C
     .2byte  30, 29, 63, 62                                  # textures of the two costumes, more of them (255: none)
     .2byte  1333
     .byte   40, 24, 28, 0
-    .4byte  D_7FA6C                                         # colours of the two costumes
+    .4byte  honey_colors                                    # colours of the two costumes
 
 # Fighter 7, PICKY.
-entry   D_7F594
-    .4byte  D_7CB7C, D_7CDA4, D_7CC90, D_7CEB8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7CC30, D_7CE58, D_7CD44, D_7CF6C              # the same for the shadow
-    .4byte  D_7CC30, D_7CE58, D_7CD44, D_7CF6C
-    .4byte  D_7FAFC                                         # models on parts of the body (-1: none)
-    .4byte  D_822D0, D_827A8                                # hands, heads
-    .4byte  D_A3784                                         # bones
-    .4byte  D_E9B24, D_80EE8                                # moves, places of the body
+entry   picky_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  picky_models, picky_models_upper_off, picky_models_lower_off, picky_models_all_off
+    # the same for the shadow
+    .4byte  picky_shadows, picky_shadows_upper_off, picky_shadows_lower_off, picky_shadows_all_off
+    .4byte  picky_shadows, picky_shadows_upper_off, picky_shadows_lower_off, picky_shadows_all_off
+    .4byte  picky_parts                                     # models on parts of the body (-1: none)
+    .4byte  picky_hands, picky_heads                        # hands, heads
+    .4byte  picky_joints                                    # bones
+    .4byte  picky_moves, picky_places                       # moves, places of the body
     .float  4.0
     .float  48.0, 8.1, 6.3                                  # weight of the body and of the armour, upper and lower
     .float  1.75, -0.04                                     # times the gravity, height above the floor
@@ -1173,17 +1189,19 @@ entry   D_7F594
     .2byte  36, 35, 65, 65                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   44, 24, 32, 0
-    .4byte  D_7FA7C                                         # colours of the two costumes
+    .4byte  picky_colors                                    # colours of the two costumes
 
 # Fighter 8, MAHLER.
-entry   D_7F60C
-    .4byte  D_7CFCC, D_7D1F4, D_7D0E0, D_7D308              # models: with armour, upper off, lower off, all off
-    .4byte  D_7D080, D_7D2A8, D_7D194, D_7D3BC              # the same for the shadow
-    .4byte  D_7D080, D_7D2A8, D_7D194, D_7D3BC
+entry   mahler_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  mahler_models, mahler_models_upper_off, mahler_models_lower_off, mahler_models_all_off
+    # the same for the shadow
+    .4byte  mahler_shadows, mahler_shadows_upper_off, mahler_shadows_lower_off, mahler_shadows_all_off
+    .4byte  mahler_shadows, mahler_shadows_upper_off, mahler_shadows_lower_off, mahler_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82328, D_827E8                                # hands, heads
-    .4byte  D_AC324                                         # bones
-    .4byte  D_E9C16, D_81168                                # moves, places of the body
+    .4byte  mahler_hands, mahler_heads                      # hands, heads
+    .4byte  mahler_joints                                   # bones
+    .4byte  mahler_moves, mahler_places                     # moves, places of the body
     .float  3.0
     .float  90.0, 8.8, 8.4                                  # weight of the body and of the armour, upper and lower
     .float  1.5, 0.02                                       # times the gravity, height above the floor
@@ -1192,17 +1210,19 @@ entry   D_7F60C
     .2byte  34, 33, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FA8C                                         # colours of the two costumes
+    .4byte  mahler_colors                                   # colours of the two costumes
 
 # Fighter 9, BM.
-entry   D_7F684
-    .4byte  D_7D41C, D_7D644, D_7D530, D_7D758              # models: with armour, upper off, lower off, all off
-    .4byte  D_7D4D0, D_7D6F8, D_7D5E4, D_7D80C              # the same for the shadow
-    .4byte  D_7D4D0, D_7D6F8, D_7D5E4, D_7D80C
+entry   bm_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  bm_models, bm_models_upper_off, bm_models_lower_off, bm_models_all_off
+    # the same for the shadow
+    .4byte  bm_shadows, bm_shadows_upper_off, bm_shadows_lower_off, bm_shadows_all_off
+    .4byte  bm_shadows, bm_shadows_upper_off, bm_shadows_lower_off, bm_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82380, D_82828                                # hands, heads
-    .4byte  D_A95E4                                         # bones
-    .4byte  D_E9D08, D_813E8                                # moves, places of the body
+    .4byte  bm_hands, bm_heads                              # hands, heads
+    .4byte  bm_joints                                       # bones
+    .4byte  bm_moves, bm_places                             # moves, places of the body
     .float  3.0
     .float  110.0, 21.2, 14.4                               # weight of the body and of the armour, upper and lower
     .float  1.5, 0.14                                       # times the gravity, height above the floor
@@ -1211,17 +1231,20 @@ entry   D_7F684
     .2byte  26, 26, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   42, 24, 28, 0
-    .4byte  D_7FA9C                                         # colours of the two costumes
+    .4byte  bm_colors                                       # colours of the two costumes
 
 # Fighter 10, CHARLIE.
-entry   D_7F6FC
-    .4byte  D_7D86C, D_7DA94, D_7D980, D_7DBA8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7D920, D_7DB48, D_7DA34, D_7DC5C              # the same for the shadow
-    .4byte  D_7D920, D_7DB48, D_7DA34, D_7DC5C
-    .4byte  D_7FB98                                         # models on parts of the body (-1: none)
-    .4byte  D_823D8, D_82868                                # hands, heads
-    .4byte  D_AD234                                         # bones
-    .4byte  D_E9486, D_81668                                # moves, places of the body
+entry   charlie_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  charlie_models, charlie_models_upper_off, charlie_models_lower_off, charlie_models_all_off
+    # the same for the shadow
+    .4byte  charlie_shadows, charlie_shadows_upper_off, charlie_shadows_lower_off, charlie_shadows_all_off
+    .4byte  charlie_shadows, charlie_shadows_upper_off, charlie_shadows_lower_off
+    .4byte  charlie_shadows_all_off
+    .4byte  charlie_parts                                   # models on parts of the body (-1: none)
+    .4byte  charlie_hands, charlie_heads                    # hands, heads
+    .4byte  charlie_joints                                  # bones
+    .4byte  charlie_moves, charlie_places                   # moves, places of the body
     .float  3.0
     .float  80.0, 10.0, 10.0                                # weight of the body and of the armour, upper and lower
     .float  1.5, 0.01                                       # times the gravity, height above the floor
@@ -1230,17 +1253,19 @@ entry   D_7F6FC
     .2byte  28, 27, 59, 59                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 32, 0
-    .4byte  D_7FAAC                                         # colours of the two costumes
+    .4byte  charlie_colors                                  # colours of the two costumes
 
 # Fighter 11, EMI.
-entry   D_7F774
-    .4byte  D_7DCBC, D_7DEE4, D_7DDD0, D_7DFF8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7DD70, D_7DF98, D_7DE84, D_7E0AC              # the same for the shadow
-    .4byte  D_7DD70, D_7DF98, D_7DE84, D_7E0AC
-    .4byte  D_7FD60                                         # models on parts of the body (-1: none)
-    .4byte  D_82430, D_828A8                                # hands, heads
-    .4byte  D_AE15C                                         # bones
-    .4byte  D_E984E, D_818E8                                # moves, places of the body
+entry   emi_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  emi_models, emi_models_upper_off, emi_models_lower_off, emi_models_all_off
+    # the same for the shadow
+    .4byte  emi_shadows, emi_shadows_upper_off, emi_shadows_lower_off, emi_shadows_all_off
+    .4byte  emi_shadows, emi_shadows_upper_off, emi_shadows_lower_off, emi_shadows_all_off
+    .4byte  emi_parts                                       # models on parts of the body (-1: none)
+    .4byte  emi_hands, emi_heads                            # hands, heads
+    .4byte  emi_joints                                      # bones
+    .4byte  emi_moves, emi_places                           # moves, places of the body
     .float  4.0
     .float  44.0, 5.0, 5.0                                  # weight of the body and of the armour, upper and lower
     .float  1.5, -0.07                                      # times the gravity, height above the floor
@@ -1249,17 +1274,19 @@ entry   D_7F774
     .2byte  23, 22, 70, 70                                  # textures of the two costumes, more of them (255: none)
     .2byte  1362
     .byte   46, 24, 32, 0
-    .4byte  D_7FABC                                         # colours of the two costumes
+    .4byte  emi_colors                                      # colours of the two costumes
 
 # Fighter 12, KUHN.
-entry   D_7F7EC
-    .4byte  D_7E10C, D_7E334, D_7E220, D_7E448              # models: with armour, upper off, lower off, all off
-    .4byte  D_7E1C0, D_7E3E8, D_7E2D4, D_7E4FC              # the same for the shadow
-    .4byte  D_7E1C0, D_7E3E8, D_7E2D4, D_7E4FC
+entry   kuhn12_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  kuhn12_models, kuhn12_models_upper_off, kuhn12_models_lower_off, kuhn12_models_all_off
+    # the same for the shadow
+    .4byte  kuhn12_shadows, kuhn12_shadows_upper_off, kuhn12_shadows_lower_off, kuhn12_shadows_all_off
+    .4byte  kuhn12_shadows, kuhn12_shadows_upper_off, kuhn12_shadows_lower_off, kuhn12_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82488, D_828E8                                # hands, heads
-    .4byte  D_AF06C                                         # bones
-    .4byte  D_E9EEC, D_81B68                                # moves, places of the body
+    .4byte  kuhn12_hands, kuhn12_heads                      # hands, heads
+    .4byte  kuhn_joints                                     # bones
+    .4byte  kuhn_moves, kuhn_places                         # moves, places of the body
     .float  3.0
     .float  45.0, 20.0, 20.0                                # weight of the body and of the armour, upper and lower
     .float  1.5, 0.0                                        # times the gravity, height above the floor
@@ -1268,17 +1295,19 @@ entry   D_7F7EC
     .2byte  32, 31, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FACC                                         # colours of the two costumes
+    .4byte  kuhn_colors                                     # colours of the two costumes
 
 # Fighter 13, KUHN.
-entry   D_7F864
-    .4byte  D_7E55C, D_7E784, D_7E670, D_7E898              # models: with armour, upper off, lower off, all off
-    .4byte  D_7E610, D_7E838, D_7E724, D_7E94C              # the same for the shadow
-    .4byte  D_7E610, D_7E838, D_7E724, D_7E94C
+entry   kuhn13_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  kuhn13_models, kuhn13_models_upper_off, kuhn13_models_lower_off, kuhn13_models_all_off
+    # the same for the shadow
+    .4byte  kuhn13_shadows, kuhn13_shadows_upper_off, kuhn13_shadows_lower_off, kuhn13_shadows_all_off
+    .4byte  kuhn13_shadows, kuhn13_shadows_upper_off, kuhn13_shadows_lower_off, kuhn13_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_824E0, D_82900                                # hands, heads
-    .4byte  D_AF06C                                         # bones
-    .4byte  D_E9EEC, D_81B68                                # moves, places of the body
+    .4byte  kuhn13_hands, kuhn13_heads                      # hands, heads
+    .4byte  kuhn_joints                                     # bones
+    .4byte  kuhn_moves, kuhn_places                         # moves, places of the body
     .float  3.0
     .float  45.0, 20.0, 20.0                                # weight of the body and of the armour, upper and lower
     .float  1.5, 0.0                                        # times the gravity, height above the floor
@@ -1287,17 +1316,19 @@ entry   D_7F864
     .2byte  32, 31, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FACC                                         # colours of the two costumes
+    .4byte  kuhn_colors                                     # colours of the two costumes
 
 # Fighter 14, DELSOL.
-entry   D_7F8DC
-    .4byte  D_7E9AC, D_7EBD4, D_7EAC0, D_7ECE8              # models: with armour, upper off, lower off, all off
-    .4byte  D_7EA60, D_7EC88, D_7EB74, D_7ED9C              # the same for the shadow
-    .4byte  D_7EA60, D_7EC88, D_7EB74, D_7ED9C
+entry   delsol_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  delsol_models, delsol_models_upper_off, delsol_models_lower_off, delsol_models_all_off
+    # the same for the shadow
+    .4byte  delsol_shadows, delsol_shadows_upper_off, delsol_shadows_lower_off, delsol_shadows_all_off
+    .4byte  delsol_shadows, delsol_shadows_upper_off, delsol_shadows_lower_off, delsol_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82538, D_82940                                # hands, heads
-    .4byte  D_AFF78                                         # bones
-    .4byte  D_E9FDE, D_81DE8                                # moves, places of the body
+    .4byte  delsol_hands, delsol_heads                      # hands, heads
+    .4byte  delsol_joints                                   # bones
+    .4byte  delsol_moves, delsol_places                     # moves, places of the body
     .float  3.0
     .float  80.0, 5.0, 5.0                                  # weight of the body and of the armour, upper and lower
     .float  1.5, 0.0                                        # times the gravity, height above the floor
@@ -1306,17 +1337,19 @@ entry   D_7F8DC
     .2byte  21, 20, 69, 68                                  # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FADC                                         # colours of the two costumes
+    .4byte  delsol_colors                                   # colours of the two costumes
 
 # Fighter 15, KUMA.
-entry   D_7F954
-    .4byte  D_7EDFC, D_7F024, D_7EF10, D_7F138              # models: with armour, upper off, lower off, all off
-    .4byte  D_7EEB0, D_7F0D8, D_7EFC4, D_7F1EC              # the same for the shadow
-    .4byte  D_7EEB0, D_7F0D8, D_7EFC4, D_7F1EC
+entry   kuma_chara
+    # models: with armour, upper off, lower off, all off
+    .4byte  kuma_models, kuma_models_upper_off, kuma_models_lower_off, kuma_models_all_off
+    # the same for the shadow
+    .4byte  kuma_shadows, kuma_shadows_upper_off, kuma_shadows_lower_off, kuma_shadows_all_off
+    .4byte  kuma_shadows, kuma_shadows_upper_off, kuma_shadows_lower_off, kuma_shadows_all_off
     .4byte  -1                                              # models on parts of the body (-1: none)
-    .4byte  D_82590, D_82980                                # hands, heads
-    .4byte  D_A4710                                         # bones
-    .4byte  D_E9578, D_125298                               # moves, places of the body
+    .4byte  kuma_hands, kuma_heads                          # hands, heads
+    .4byte  bahn_joints                                     # bones
+    .4byte  bahn_moves, kuma_places                         # moves, places of the body
     .float  3.0
     .float  70.0, 10.0, 10.0                                # weight of the body and of the armour, upper and lower
     .float  1.5, 0.0                                        # times the gravity, height above the floor
@@ -1325,129 +1358,129 @@ entry   D_7F954
     .2byte  13, 13, 255, 255                                # textures of the two costumes, more of them (255: none)
     .2byte  -1
     .byte   46, 24, 28, 0
-    .4byte  D_7FAEC                                         # colours of the two costumes
+    .4byte  kuma_colors                                     # colours of the two costumes
 
 # The fighters by number.
 # Used by get_costume_colors, joint_load, start_winner_pose, start_defeat_scene,
 # player_load_chara, player_place and 4 more.
 entry   chara_records
-    .4byte  D_7F24C                                         # 0 GRACE
-    .4byte  D_7F2C4                                         # 1 BAHN
-    .4byte  D_7F33C                                         # 2 RAXEL
-    .4byte  D_7F3B4                                         # 3 TOKIO
-    .4byte  D_7F42C                                         # 4 SANMAN
-    .4byte  D_7F4A4                                         # 5 JANE
-    .4byte  D_7F51C                                         # 6 HONEY
-    .4byte  D_7F594                                         # 7 PICKY
-    .4byte  D_7F60C                                         # 8 MAHLER
-    .4byte  D_7F684                                         # 9 BM
-    .4byte  D_7F6FC                                         # 10 CHARLIE
-    .4byte  D_7F774                                         # 11 EMI
-    .4byte  D_7F7EC                                         # 12 KUHN
-    .4byte  D_7F864                                         # 13 KUHN
-    .4byte  D_7F8DC                                         # 14 DELSOL
-    .4byte  D_7F954                                         # 15 KUMA
+    .4byte  grace_chara                                     # 0 GRACE
+    .4byte  bahn_chara                                      # 1 BAHN
+    .4byte  raxel_chara                                     # 2 RAXEL
+    .4byte  tokio_chara                                     # 3 TOKIO
+    .4byte  sanman_chara                                    # 4 SANMAN
+    .4byte  jane_chara                                      # 5 JANE
+    .4byte  honey_chara                                     # 6 HONEY
+    .4byte  picky_chara                                     # 7 PICKY
+    .4byte  mahler_chara                                    # 8 MAHLER
+    .4byte  bm_chara                                        # 9 BM
+    .4byte  charlie_chara                                   # 10 CHARLIE
+    .4byte  emi_chara                                       # 11 EMI
+    .4byte  kuhn12_chara                                    # 12 KUHN
+    .4byte  kuhn13_chara                                    # 13 KUHN
+    .4byte  delsol_chara                                    # 14 DELSOL
+    .4byte  kuma_chara                                      # 15 KUMA
 
 # GRACE: colours of the two costumes, two for each.
-entry   D_7FA0C
+entry   grace_colors
     .byte   255, 255, 255, 0
     .byte   102, 0, 255, 0
     .byte   255, 255, 255, 0
     .byte   51, 255, 0, 0
 
 # BAHN: colours of the two costumes, two for each.
-entry   D_7FA1C
+entry   bahn_colors
     .byte   0, 25, 76, 0
     .byte   76, 0, 0, 0
     .byte   0, 25, 76, 0
     .byte   255, 255, 255, 0
 
 # RAXEL: colours of the two costumes, two for each.
-entry   D_7FA2C
+entry   raxel_colors
     .byte   76, 0, 0, 0
     .byte   255, 255, 255, 0
     .byte   76, 0, 76, 0
     .byte   255, 255, 255, 0
 
 # TOKIO: colours of the two costumes, two for each.
-entry   D_7FA3C
+entry   tokio_colors
     .byte   0, 76, 255, 0
     .byte   0, 0, 0, 0
     .byte   255, 0, 204, 0
     .byte   127, 127, 127, 0
 
 # SANMAN: colours of the two costumes, two for each.
-entry   D_7FA4C
+entry   sanman_colors
     .byte   255, 255, 255, 0
     .byte   0, 255, 255, 0
     .byte   255, 255, 255, 0
     .byte   255, 0, 0, 0
 
 # JANE: colours of the two costumes, two for each.
-entry   D_7FA5C
+entry   jane_colors
     .byte   255, 255, 255, 0
     .byte   0, 0, 255, 0
     .byte   255, 255, 255, 0
     .byte   153, 0, 0, 0
 
 # HONEY: colours of the two costumes, two for each.
-entry   D_7FA6C
+entry   honey_colors
     .byte   76, 0, 0, 0
     .byte   0, 0, 255, 0
     .byte   76, 0, 51, 0
     .byte   255, 255, 0, 0
 
 # PICKY: colours of the two costumes, two for each.
-entry   D_7FA7C
+entry   picky_colors
     .byte   255, 0, 0, 0
     .byte   255, 255, 255, 0
     .byte   0, 102, 255, 0
     .byte   255, 255, 255, 0
 
 # MAHLER: colours of the two costumes, two for each.
-entry   D_7FA8C
+entry   mahler_colors
     .byte   25, 204, 255, 0
     .byte   0, 0, 153, 0
     .byte   255, 255, 255, 0
     .byte   255, 0, 76, 0
 
 # BM: colours of the two costumes, two for each.
-entry   D_7FA9C
+entry   bm_colors
     .byte   76, 229, 255, 0
     .byte   255, 255, 255, 0
     .byte   76, 229, 255, 0
     .byte   255, 255, 255, 0
 
 # CHARLIE: colours of the two costumes, two for each.
-entry   D_7FAAC
+entry   charlie_colors
     .byte   204, 0, 127, 0
     .byte   0, 255, 0, 0
     .byte   255, 255, 0, 0
     .byte   0, 51, 255, 0
 
 # EMI: colours of the two costumes, two for each.
-entry   D_7FABC
+entry   emi_colors
     .byte   255, 153, 255, 0
     .byte   255, 255, 102, 0
     .byte   76, 255, 76, 0
     .byte   0, 0, 76, 0
 
 # KUHN: colours of the two costumes, two for each.
-entry   D_7FACC
+entry   kuhn_colors
     .byte   255, 255, 255, 0
     .byte   255, 255, 255, 0
     .byte   0, 153, 204, 0
     .byte   0, 153, 204, 0
 
 # DELSOL: colours of the two costumes, two for each.
-entry   D_7FADC
+entry   delsol_colors
     .byte   0, 204, 255, 0
     .byte   0, 0, 255, 0
     .byte   255, 0, 127, 0
     .byte   255, 0, 0, 0
 
 # KUMA: colours of the two costumes, two for each.
-entry   D_7FAEC
+entry   kuma_colors
     .space  16
 
 # The models a fighter carries (PartModel in include/player.h), ended by -1: the model when it is on
@@ -1456,7 +1489,7 @@ entry   D_7FAEC
 # hand, and its place.
 
 # PICKY.
-entry   D_7FAFC
+entry   picky_parts
     .2byte  0, 4826, 4826, 4827, 0, 5210, 5210, 5211
     .byte   0, 1, 1, 255
     .2byte  1280, 2048, 17408, 0, 0, 0
@@ -1464,7 +1497,7 @@ entry   D_7FAFC
     .4byte  -1, -1
 
 # RAXEL.
-entry   D_7FB30
+entry   raxel_parts
     .2byte  0, 4830, 4830, 4852, 0, 4954, 4954, 5130
     .byte   0, 1, 1, 255
     .2byte  16384, -18432, 0, 0, 0, 0
@@ -1482,7 +1515,7 @@ entry   raxel_other_guitar
     .4byte  -1, -1
 
 # CHARLIE.
-entry   D_7FB98
+entry   charlie_parts
     .2byte  0, 4751, 4751, 4751, 0, 4976, 4976, 4976
     .byte   0, 1, 1, 255
     .2byte  -728, 16384, 0, 0, 0, 0
@@ -1532,12 +1565,12 @@ entry   charlie_no_logo
     .4byte  -1, -1
 
 # EMI.
-entry   D_7FD60
+entry   emi_parts
     .space  0
     .4byte  -1, -1
 
 # GRACE: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_7FD68
+entry   grace_places
     .float  0.16, -0.025, 0.065, 0.14; .2byte  48, 0
     .float  0.16, -0.025, -0.065, 0.14; .2byte  48, 0
     .float  0.025, 0.0, 0.07, 0.12; .2byte  144, 0
@@ -1572,7 +1605,7 @@ entry   D_7FD68
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # BAHN: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_7FFE8
+entry   bahn_places
     .float  0.17, 0.025, 0.13, 0.2; .2byte  48, 0
     .float  0.17, 0.025, -0.13, 0.2; .2byte  48, 0
     .float  0.0, 0.0, 0.06, 0.13; .2byte  144, 0
@@ -1607,7 +1640,7 @@ entry   D_7FFE8
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # RAXEL: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_80268
+entry   raxel_places
     .float  0.15, 0.015, 0.095, 0.14; .2byte  48, 0
     .float  0.15, 0.015, -0.095, 0.14; .2byte  48, 0
     .float  0.0, 0.0, 0.035, 0.11; .2byte  144, 0
@@ -1642,7 +1675,7 @@ entry   D_80268
     .float  -0.08, 0.64, 0.0, 0.19; .2byte  1248, 0
 
 # TOKIO: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_804E8
+entry   tokio_places
     .float  0.125, 0.0, 0.085, 0.155; .2byte  48, 0
     .float  0.125, 0.0, -0.085, 0.155; .2byte  48, 0
     .float  0.0, 0.0, 0.07, 0.135; .2byte  144, 0
@@ -1677,7 +1710,7 @@ entry   D_804E8
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # SANMAN: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_80768
+entry   sanman_places
     .float  0.15, 0.0, 0.1, 0.22; .2byte  48, 0
     .float  0.15, 0.0, -0.1, 0.22; .2byte  48, 0
     .float  0.045, 0.0, 0.06, 0.155; .2byte  144, 0
@@ -1712,7 +1745,7 @@ entry   D_80768
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # JANE: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_809E8
+entry   jane_places
     .float  0.1, -0.045, 0.065, 0.2; .2byte  48, 0
     .float  0.1, -0.045, -0.065, 0.2; .2byte  48, 0
     .float  0.0, 0.0, 0.09, 0.14; .2byte  144, 0
@@ -1747,7 +1780,7 @@ entry   D_809E8
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # HONEY: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_80C68
+entry   honey_places
     .float  0.1, 0.0, 0.075, 0.12; .2byte  48, 0
     .float  0.1, 0.0, -0.075, 0.12; .2byte  48, 0
     .float  0.0, 0.0, 0.075, 0.135; .2byte  144, 0
@@ -1782,7 +1815,7 @@ entry   D_80C68
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # PICKY: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_80EE8
+entry   picky_places
     .float  0.125, 0.0, 0.075, 0.15; .2byte  48, 0
     .float  0.125, 0.0, -0.075, 0.15; .2byte  48, 0
     .float  0.0, 0.0, 0.11, 0.14; .2byte  144, 0
@@ -1817,7 +1850,7 @@ entry   D_80EE8
     .float  0.085, 0.63, 0.11, 0.16; .2byte  1248, 0
 
 # MAHLER: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_81168
+entry   mahler_places
     .float  0.145, -0.025, 0.09, 0.185; .2byte  48, 0
     .float  0.145, -0.025, -0.09, 0.185; .2byte  48, 0
     .float  0.0, 0.0, 0.075, 0.14; .2byte  144, 0
@@ -1852,7 +1885,7 @@ entry   D_81168
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # BM: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_813E8
+entry   bm_places
     .float  0.175, 0.0, 0.12, 0.22; .2byte  48, 0
     .float  0.175, 0.0, -0.12, 0.22; .2byte  48, 0
     .float  0.0, 0.0, 0.075, 0.165; .2byte  144, 0
@@ -1887,7 +1920,7 @@ entry   D_813E8
     .float  0.08, 0.65, 0.0, 0.15; .2byte  1248, 0
 
 # CHARLIE: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_81668
+entry   charlie_places
     .float  0.15, 0.0, 0.095, 0.17; .2byte  48, 0
     .float  0.15, 0.0, -0.095, 0.17; .2byte  48, 0
     .float  0.0, 0.0, 0.07, 0.135; .2byte  144, 0
@@ -1922,7 +1955,7 @@ entry   D_81668
     .float  -0.245, 0.0, -0.745, 0.22; .2byte  1296, 0
 
 # EMI: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_818E8
+entry   emi_places
     .float  0.11, 0.0, 0.065, 0.13; .2byte  48, 0
     .float  0.11, 0.0, -0.065, 0.13; .2byte  48, 0
     .float  0.0, 0.0, 0.085, 0.135; .2byte  144, 0
@@ -1957,7 +1990,7 @@ entry   D_818E8
     .float  -0.26, 0.65, 0.14, 0.15; .2byte  1296, 0
 
 # KUHN: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_81B68
+entry   kuhn_places
     .float  0.165, 0.0, 0.085, 0.15; .2byte  48, 0
     .float  0.165, 0.0, -0.085, 0.15; .2byte  48, 0
     .float  0.0, 0.0, 0.065, 0.125; .2byte  144, 0
@@ -1992,7 +2025,7 @@ entry   D_81B68
     .float  0.08, 0.65, 0.0, 0.001; .2byte  1248, 0
 
 # DELSOL: 32 places of the body: x, y, z, radius and the part (48 for each).
-entry   D_81DE8
+entry   delsol_places
     .float  0.13, 0.0, 0.1, 0.165; .2byte  48, 0
     .float  0.13, 0.0, -0.1, 0.165; .2byte  48, 0
     .float  0.035, 0.0, 0.09, 0.145; .2byte  144, 0
@@ -2027,883 +2060,883 @@ entry   D_81DE8
     .float  0.08, 0.65, 0.0, 0.001; .2byte  1248, 0
 
 # GRACE: models of the hands: with and without the upper armour.
-entry   D_82068
-    .4byte  D_82070, D_82078
+entry   grace_hands
+    .4byte  grace_hands_0, grace_hands_1
 
 # GRACE: models of the hands with the upper armour: two lists.
-entry   D_82070
-    .4byte  D_82080, D_82090
+entry   grace_hands_0
+    .4byte  grace_hands_0_0, grace_hands_0_1
 
 # GRACE: models of the hands without the upper armour: two lists.
-entry   D_82078
-    .4byte  D_820A0, D_820B0
+entry   grace_hands_1
+    .4byte  grace_hands_1_0, grace_hands_1_1
 
 # GRACE: the 8 shapes of a hand with the upper armour.
-entry   D_82080
+entry   grace_hands_0_0
     .2byte  1142, 1141, 1143, 1144, 1141, 1141, 1141, 1141
 
 # GRACE: the 8 shapes of a hand with the upper armour.
-entry   D_82090
+entry   grace_hands_0_1
     .2byte  1146, 1145, 1147, 1148, 5093, 1145, 1145, 1145
 
 # GRACE: the 8 shapes of a hand without the upper armour.
-entry   D_820A0
+entry   grace_hands_1_0
     .2byte  1142, 1141, 1143, 1144, 1141, 1141, 1141, 1141
 
 # GRACE: the 8 shapes of a hand without the upper armour.
-entry   D_820B0
+entry   grace_hands_1_1
     .2byte  1146, 1145, 1147, 1148, 5093, 1145, 1145, 1145
 
 # BAHN: models of the hands: with and without the upper armour.
-entry   D_820C0
-    .4byte  D_820C8, D_820D0
+entry   bahn_hands
+    .4byte  bahn_hands_0, bahn_hands_1
 
 # BAHN: models of the hands with the upper armour: two lists.
-entry   D_820C8
-    .4byte  D_820D8, D_820E8
+entry   bahn_hands_0
+    .4byte  bahn_hands_0_0, bahn_hands_0_1
 
 # BAHN: models of the hands without the upper armour: two lists.
-entry   D_820D0
-    .4byte  D_820F8, D_82108
+entry   bahn_hands_1
+    .4byte  bahn_hands_1_0, bahn_hands_1_1
 
 # BAHN: the 8 shapes of a hand with the upper armour.
-entry   D_820D8
+entry   bahn_hands_0_0
     .2byte  637, 636, 634, 635, 636, 636, 636, 636
 
 # BAHN: the 8 shapes of a hand with the upper armour.
-entry   D_820E8
+entry   bahn_hands_0_1
     .2byte  748, 747, 745, 746, 747, 747, 747, 747
 
 # BAHN: the 8 shapes of a hand without the upper armour.
-entry   D_820F8
+entry   bahn_hands_1_0
     .2byte  629, 628, 626, 627, 628, 628, 628, 628
 
 # BAHN: the 8 shapes of a hand without the upper armour.
-entry   D_82108
+entry   bahn_hands_1_1
     .2byte  740, 739, 737, 738, 739, 739, 739, 739
 
 # RAXEL: models of the hands: with and without the upper armour.
-entry   D_82118
-    .4byte  D_82120, D_82128
+entry   raxel_hands
+    .4byte  raxel_hands_0, raxel_hands_1
 
 # RAXEL: models of the hands with the upper armour: two lists.
-entry   D_82120
-    .4byte  D_82130, D_82140
+entry   raxel_hands_0
+    .4byte  raxel_hands_0_0, raxel_hands_0_1
 
 # RAXEL: models of the hands without the upper armour: two lists.
-entry   D_82128
-    .4byte  D_82150, D_82160
+entry   raxel_hands_1
+    .4byte  raxel_hands_1_0, raxel_hands_1_1
 
 # RAXEL: the 8 shapes of a hand with the upper armour.
-entry   D_82130
+entry   raxel_hands_0_0
     .2byte  1065, 1064, 1066, 1067, 1260, 1064, 1064, 1064
 
 # RAXEL: the 8 shapes of a hand with the upper armour.
-entry   D_82140
+entry   raxel_hands_0_1
     .2byte  1061, 1060, 1062, 1063, 1257, 1258, 1259, 1060
 
 # RAXEL: the 8 shapes of a hand without the upper armour.
-entry   D_82150
+entry   raxel_hands_1_0
     .2byte  1065, 1064, 1066, 1067, 1260, 1064, 1064, 1064
 
 # RAXEL: the 8 shapes of a hand without the upper armour.
-entry   D_82160
+entry   raxel_hands_1_1
     .2byte  1061, 1060, 1062, 1063, 1257, 1258, 1259, 1060
 
 # TOKIO: models of the hands: with and without the upper armour.
-entry   D_82170
-    .4byte  D_82178, D_82180
+entry   tokio_hands
+    .4byte  tokio_hands_0, tokio_hands_1
 
 # TOKIO: models of the hands with the upper armour: two lists.
-entry   D_82178
-    .4byte  D_82188, D_82198
+entry   tokio_hands_0
+    .4byte  tokio_hands_0_0, tokio_hands_0_1
 
 # TOKIO: models of the hands without the upper armour: two lists.
-entry   D_82180
-    .4byte  D_821A8, D_821B8
+entry   tokio_hands_1
+    .4byte  tokio_hands_1_0, tokio_hands_1_1
 
 # TOKIO: the 8 shapes of a hand with the upper armour.
-entry   D_82188
+entry   tokio_hands_0_0
     .2byte  1372, 1373, 1375, 1374, 1377, 1373, 1373, 1373
 
 # TOKIO: the 8 shapes of a hand with the upper armour.
-entry   D_82198
+entry   tokio_hands_0_1
     .2byte  1382, 1383, 1385, 1384, 1387, 1383, 1383, 1383
 
 # TOKIO: the 8 shapes of a hand without the upper armour.
-entry   D_821A8
+entry   tokio_hands_1_0
     .2byte  1368, 1369, 1371, 1370, 1376, 1369, 1369, 1369
 
 # TOKIO: the 8 shapes of a hand without the upper armour.
-entry   D_821B8
+entry   tokio_hands_1_1
     .2byte  1378, 1379, 1381, 1380, 1386, 1379, 1379, 1379
 
 # SANMAN: models of the hands: with and without the upper armour.
-entry   D_821C8
-    .4byte  D_821D0, D_821D8
+entry   sanman_hands
+    .4byte  sanman_hands_0, sanman_hands_1
 
 # SANMAN: models of the hands with the upper armour: two lists.
-entry   D_821D0
-    .4byte  D_821E0, D_821F0
+entry   sanman_hands_0
+    .4byte  sanman_hands_0_0, sanman_hands_0_1
 
 # SANMAN: models of the hands without the upper armour: two lists.
-entry   D_821D8
-    .4byte  D_82200, D_82210
+entry   sanman_hands_1
+    .4byte  sanman_hands_1_0, sanman_hands_1_1
 
 # SANMAN: the 8 shapes of a hand with the upper armour.
-entry   D_821E0
+entry   sanman_hands_0_0
     .2byte  1057, 1056, 1058, 1059, 1274, 1056, 1056, 1056
 
 # SANMAN: the 8 shapes of a hand with the upper armour.
-entry   D_821F0
+entry   sanman_hands_0_1
     .2byte  1053, 1052, 1054, 1055, 1273, 1052, 1052, 1052
 
 # SANMAN: the 8 shapes of a hand without the upper armour.
-entry   D_82200
+entry   sanman_hands_1_0
     .2byte  1057, 1056, 1058, 1059, 1274, 1056, 1056, 1056
 
 # SANMAN: the 8 shapes of a hand without the upper armour.
-entry   D_82210
+entry   sanman_hands_1_1
     .2byte  1053, 1052, 1054, 1055, 1273, 1052, 1052, 1052
 
 # JANE: models of the hands: with and without the upper armour.
-entry   D_82220
-    .4byte  D_82228, D_82230
+entry   jane_hands
+    .4byte  jane_hands_0, jane_hands_1
 
 # JANE: models of the hands with the upper armour: two lists.
-entry   D_82228
-    .4byte  D_82238, D_82248
+entry   jane_hands_0
+    .4byte  jane_hands_0_0, jane_hands_0_1
 
 # JANE: models of the hands without the upper armour: two lists.
-entry   D_82230
-    .4byte  D_82258, D_82268
+entry   jane_hands_1
+    .4byte  jane_hands_1_0, jane_hands_1_1
 
 # JANE: the 8 shapes of a hand with the upper armour.
-entry   D_82238
+entry   jane_hands_0_0
     .2byte  -1, -1, -1, -1, -1, -1, -1, -1
 
 # JANE: the 8 shapes of a hand with the upper armour.
-entry   D_82248
+entry   jane_hands_0_1
     .2byte  752, 751, 749, 750, 751, 751, 751, 751
 
 # JANE: the 8 shapes of a hand without the upper armour.
-entry   D_82258
+entry   jane_hands_1_0
     .2byte  633, 632, 630, 631, 632, 632, 632, 632
 
 # JANE: the 8 shapes of a hand without the upper armour.
-entry   D_82268
+entry   jane_hands_1_1
     .2byte  744, 743, 741, 742, 743, 743, 743, 743
 
 # HONEY: models of the hands: with and without the upper armour.
-entry   D_82278
-    .4byte  D_82280, D_82288
+entry   honey_hands
+    .4byte  honey_hands_0, honey_hands_1
 
 # HONEY: models of the hands with the upper armour: two lists.
-entry   D_82280
-    .4byte  D_82290, D_822A0
+entry   honey_hands_0
+    .4byte  honey_hands_0_0, honey_hands_0_1
 
 # HONEY: models of the hands without the upper armour: two lists.
-entry   D_82288
-    .4byte  D_822B0, D_822C0
+entry   honey_hands_1
+    .4byte  honey_hands_1_0, honey_hands_1_1
 
 # HONEY: the 8 shapes of a hand with the upper armour.
-entry   D_82290
+entry   honey_hands_0_0
     .2byte  639, 638, 640, 641, 5292, 638, 638, 638
 
 # HONEY: the 8 shapes of a hand with the upper armour.
-entry   D_822A0
+entry   honey_hands_0_1
     .2byte  754, 753, 755, 756, 5100, 753, 753, 753
 
 # HONEY: the 8 shapes of a hand without the upper armour.
-entry   D_822B0
+entry   honey_hands_1_0
     .2byte  639, 638, 640, 641, 5292, 638, 638, 638
 
 # HONEY: the 8 shapes of a hand without the upper armour.
-entry   D_822C0
+entry   honey_hands_1_1
     .2byte  754, 753, 755, 756, 5100, 753, 753, 753
 
 # PICKY: models of the hands: with and without the upper armour.
-entry   D_822D0
-    .4byte  D_822D8, D_822E0
+entry   picky_hands
+    .4byte  picky_hands_0, picky_hands_1
 
 # PICKY: models of the hands with the upper armour: two lists.
-entry   D_822D8
-    .4byte  D_822E8, D_822F8
+entry   picky_hands_0
+    .4byte  picky_hands_0_0, picky_hands_0_1
 
 # PICKY: models of the hands without the upper armour: two lists.
-entry   D_822E0
-    .4byte  D_82308, D_82318
+entry   picky_hands_1
+    .4byte  picky_hands_1_0, picky_hands_1_1
 
 # PICKY: the 8 shapes of a hand with the upper armour.
-entry   D_822E8
+entry   picky_hands_0_0
     .2byte  711, 712, 710, 709, 5099, 712, 712, 712
 
 # PICKY: the 8 shapes of a hand with the upper armour.
-entry   D_822F8
+entry   picky_hands_0_1
     .2byte  679, 680, 678, 677, 680, 680, 680, 680
 
 # PICKY: the 8 shapes of a hand without the upper armour.
-entry   D_82308
+entry   picky_hands_1_0
     .2byte  707, 708, 706, 705, 5098, 708, 708, 708
 
 # PICKY: the 8 shapes of a hand without the upper armour.
-entry   D_82318
+entry   picky_hands_1_1
     .2byte  675, 676, 674, 673, 676, 676, 676, 676
 
 # MAHLER: models of the hands: with and without the upper armour.
-entry   D_82328
-    .4byte  D_82330, D_82338
+entry   mahler_hands
+    .4byte  mahler_hands_0, mahler_hands_1
 
 # MAHLER: models of the hands with the upper armour: two lists.
-entry   D_82330
-    .4byte  D_82340, D_82350
+entry   mahler_hands_0
+    .4byte  mahler_hands_0_0, mahler_hands_0_1
 
 # MAHLER: models of the hands without the upper armour: two lists.
-entry   D_82338
-    .4byte  D_82360, D_82370
+entry   mahler_hands_1
+    .4byte  mahler_hands_1_0, mahler_hands_1_1
 
 # MAHLER: the 8 shapes of a hand with the upper armour.
-entry   D_82340
+entry   mahler_hands_0_0
     .2byte  655, 654, 656, 657, 654, 654, 654, 654
 
 # MAHLER: the 8 shapes of a hand with the upper armour.
-entry   D_82350
+entry   mahler_hands_0_1
     .2byte  721, 720, 722, 723, 720, 720, 720, 720
 
 # MAHLER: the 8 shapes of a hand without the upper armour.
-entry   D_82360
+entry   mahler_hands_1_0
     .2byte  655, 654, 656, 657, 654, 654, 654, 654
 
 # MAHLER: the 8 shapes of a hand without the upper armour.
-entry   D_82370
+entry   mahler_hands_1_1
     .2byte  721, 720, 722, 723, 720, 720, 720, 720
 
 # BM: models of the hands: with and without the upper armour.
-entry   D_82380
-    .4byte  D_82388, D_82390
+entry   bm_hands
+    .4byte  bm_hands_0, bm_hands_1
 
 # BM: models of the hands with the upper armour: two lists.
-entry   D_82388
-    .4byte  D_82398, D_823A8
+entry   bm_hands_0
+    .4byte  bm_hands_0_0, bm_hands_0_1
 
 # BM: models of the hands without the upper armour: two lists.
-entry   D_82390
-    .4byte  D_823B8, D_823C8
+entry   bm_hands_1
+    .4byte  bm_hands_1_0, bm_hands_1_1
 
 # BM: the 8 shapes of a hand with the upper armour.
-entry   D_82398
+entry   bm_hands_0_0
     .2byte  670, 669, 671, 672, 669, 669, 669, 669
 
 # BM: the 8 shapes of a hand with the upper armour.
-entry   D_823A8
+entry   bm_hands_0_1
     .2byte  702, 701, 703, 704, 701, 701, 701, 701
 
 # BM: the 8 shapes of a hand without the upper armour.
-entry   D_823B8
+entry   bm_hands_1_0
     .2byte  670, 669, 671, 672, 669, 669, 669, 669
 
 # BM: the 8 shapes of a hand without the upper armour.
-entry   D_823C8
+entry   bm_hands_1_1
     .2byte  702, 701, 703, 704, 701, 701, 701, 701
 
 # CHARLIE: models of the hands: with and without the upper armour.
-entry   D_823D8
-    .4byte  D_823E0, D_823E8
+entry   charlie_hands
+    .4byte  charlie_hands_0, charlie_hands_1
 
 # CHARLIE: models of the hands with the upper armour: two lists.
-entry   D_823E0
-    .4byte  D_823F0, D_82400
+entry   charlie_hands_0
+    .4byte  charlie_hands_0_0, charlie_hands_0_1
 
 # CHARLIE: models of the hands without the upper armour: two lists.
-entry   D_823E8
-    .4byte  D_82410, D_82420
+entry   charlie_hands_1
+    .4byte  charlie_hands_1_0, charlie_hands_1_1
 
 # CHARLIE: the 8 shapes of a hand with the upper armour.
-entry   D_823F0
+entry   charlie_hands_0_0
     .2byte  787, 786, 788, 789, 786, 786, 786, 786
 
 # CHARLIE: the 8 shapes of a hand with the upper armour.
-entry   D_82400
+entry   charlie_hands_0_1
     .2byte  791, 790, 792, 793, 790, 790, 790, 790
 
 # CHARLIE: the 8 shapes of a hand without the upper armour.
-entry   D_82410
+entry   charlie_hands_1_0
     .2byte  787, 786, 788, 789, 786, 786, 786, 786
 
 # CHARLIE: the 8 shapes of a hand without the upper armour.
-entry   D_82420
+entry   charlie_hands_1_1
     .2byte  791, 790, 792, 793, 790, 790, 790, 790
 
 # EMI: models of the hands: with and without the upper armour.
-entry   D_82430
-    .4byte  D_82438, D_82440
+entry   emi_hands
+    .4byte  emi_hands_0, emi_hands_1
 
 # EMI: models of the hands with the upper armour: two lists.
-entry   D_82438
-    .4byte  D_82448, D_82458
+entry   emi_hands_0
+    .4byte  emi_hands_0_0, emi_hands_0_1
 
 # EMI: models of the hands without the upper armour: two lists.
-entry   D_82440
-    .4byte  D_82468, D_82478
+entry   emi_hands_1
+    .4byte  emi_hands_1_0, emi_hands_1_1
 
 # EMI: the 8 shapes of a hand with the upper armour.
-entry   D_82448
+entry   emi_hands_0_0
     .2byte  873, 685, 875, 874, 685, 685, 685, 685
 
 # EMI: the 8 shapes of a hand with the upper armour.
-entry   D_82458
+entry   emi_hands_0_1
     .2byte  879, 692, 881, 880, 692, 692, 692, 692
 
 # EMI: the 8 shapes of a hand without the upper armour.
-entry   D_82468
+entry   emi_hands_1_0
     .2byte  870, 684, 872, 871, 684, 684, 684, 684
 
 # EMI: the 8 shapes of a hand without the upper armour.
-entry   D_82478
+entry   emi_hands_1_1
     .2byte  876, 691, 878, 877, 691, 691, 691, 691
 
 # KUHN: models of the hands: with and without the upper armour.
-entry   D_82488
-    .4byte  D_82490, D_82498
+entry   kuhn12_hands
+    .4byte  kuhn12_hands_0, kuhn12_hands_1
 
 # KUHN: models of the hands with the upper armour: two lists.
-entry   D_82490
-    .4byte  D_824A0, D_824B0
+entry   kuhn12_hands_0
+    .4byte  kuhn12_hands_0_0, kuhn12_hands_0_1
 
 # KUHN: models of the hands without the upper armour: two lists.
-entry   D_82498
-    .4byte  D_824C0, D_824D0
+entry   kuhn12_hands_1
+    .4byte  kuhn12_hands_1_0, kuhn12_hands_1_1
 
 # KUHN: the 8 shapes of a hand with the upper armour.
-entry   D_824A0
+entry   kuhn12_hands_0_0
     .2byte  1129, 1128, 1126, 1127, 1128, 1128, 1128, 1128
 
 # KUHN: the 8 shapes of a hand with the upper armour.
-entry   D_824B0
+entry   kuhn12_hands_0_1
     .2byte  1137, 1136, 1134, 1135, 1136, 1136, 1136, 1136
 
 # KUHN: the 8 shapes of a hand without the upper armour.
-entry   D_824C0
+entry   kuhn12_hands_1_0
     .2byte  1125, 1124, 1122, 1123, 1124, 1124, 1124, 1124
 
 # KUHN: the 8 shapes of a hand without the upper armour.
-entry   D_824D0
+entry   kuhn12_hands_1_1
     .2byte  1133, 1132, 1130, 1131, 1132, 1132, 1132, 1132
 
 # KUHN: models of the hands: with and without the upper armour.
-entry   D_824E0
-    .4byte  D_824E8, D_824F0
+entry   kuhn13_hands
+    .4byte  kuhn13_hands_0, kuhn13_hands_1
 
 # KUHN: models of the hands with the upper armour: two lists.
-entry   D_824E8
-    .4byte  D_824F8, D_82508
+entry   kuhn13_hands_0
+    .4byte  kuhn13_hands_0_0, kuhn13_hands_0_1
 
 # KUHN: models of the hands without the upper armour: two lists.
-entry   D_824F0
-    .4byte  D_82518, D_82528
+entry   kuhn13_hands_1
+    .4byte  kuhn13_hands_1_0, kuhn13_hands_1_1
 
 # KUHN: the 8 shapes of a hand with the upper armour.
-entry   D_824F8
+entry   kuhn13_hands_0_0
     .2byte  1129, 1128, 1126, 1127, 1128, 1128, 1128, 1128
 
 # KUHN: the 8 shapes of a hand with the upper armour.
-entry   D_82508
+entry   kuhn13_hands_0_1
     .2byte  1137, 1136, 1134, 1135, 1136, 1136, 1136, 1136
 
 # KUHN: the 8 shapes of a hand without the upper armour.
-entry   D_82518
+entry   kuhn13_hands_1_0
     .2byte  1125, 1124, 1122, 1123, 1124, 1124, 1124, 1124
 
 # KUHN: the 8 shapes of a hand without the upper armour.
-entry   D_82528
+entry   kuhn13_hands_1_1
     .2byte  1133, 1132, 1130, 1131, 1132, 1132, 1132, 1132
 
 # DELSOL: models of the hands: with and without the upper armour.
-entry   D_82538
-    .4byte  D_82540, D_82548
+entry   delsol_hands
+    .4byte  delsol_hands_0, delsol_hands_1
 
 # DELSOL: models of the hands with the upper armour: two lists.
-entry   D_82540
-    .4byte  D_82550, D_82560
+entry   delsol_hands_0
+    .4byte  delsol_hands_0_0, delsol_hands_0_1
 
 # DELSOL: models of the hands without the upper armour: two lists.
-entry   D_82548
-    .4byte  D_82570, D_82580
+entry   delsol_hands_1
+    .4byte  delsol_hands_1_0, delsol_hands_1_1
 
 # DELSOL: the 8 shapes of a hand with the upper armour.
-entry   D_82550
+entry   delsol_hands_0_0
     .2byte  1251, 1250, 1252, 1253, 1250, 1250, 1250, 1250
 
 # DELSOL: the 8 shapes of a hand with the upper armour.
-entry   D_82560
+entry   delsol_hands_0_1
     .2byte  1185, 1184, 1186, 1187, 1184, 1184, 1184, 1184
 
 # DELSOL: the 8 shapes of a hand without the upper armour.
-entry   D_82570
+entry   delsol_hands_1_0
     .2byte  1251, 1250, 1252, 1253, 1250, 1250, 1250, 1250
 
 # DELSOL: the 8 shapes of a hand without the upper armour.
-entry   D_82580
+entry   delsol_hands_1_1
     .2byte  1185, 1184, 1186, 1187, 1184, 1184, 1184, 1184
 
 # KUMA: models of the hands: with and without the upper armour.
-entry   D_82590
-    .4byte  D_82598, D_825A0
+entry   kuma_hands
+    .4byte  kuma_hands_0, kuma_hands_1
 
 # KUMA: models of the hands with the upper armour: two lists.
-entry   D_82598
-    .4byte  D_825A8, D_825B8
+entry   kuma_hands_0
+    .4byte  kuma_hands_0_0, kuma_hands_0_1
 
 # KUMA: models of the hands without the upper armour: two lists.
-entry   D_825A0
-    .4byte  D_825C8, D_825D8
+entry   kuma_hands_1
+    .4byte  kuma_hands_1_0, kuma_hands_1_1
 
 # KUMA: the 8 shapes of a hand with the upper armour.
-entry   D_825A8
+entry   kuma_hands_0_0
     .2byte  670, 669, 671, 672, 669, 669, 669, 669
 
 # KUMA: the 8 shapes of a hand with the upper armour.
-entry   D_825B8
+entry   kuma_hands_0_1
     .2byte  702, 701, 703, 704, 701, 701, 701, 701
 
 # KUMA: the 8 shapes of a hand without the upper armour.
-entry   D_825C8
+entry   kuma_hands_1_0
     .2byte  670, 669, 671, 672, 669, 669, 669, 669
 
 # KUMA: the 8 shapes of a hand without the upper armour.
-entry   D_825D8
+entry   kuma_hands_1_1
     .2byte  702, 701, 703, 704, 701, 701, 701, 701
 
-# GRACE: models of the heads: with and without the upper armour.
-entry   D_825E8
-    .4byte  D_825F0, D_8260C
+# GRACE: models of the head: two lists, of which player_set_head reads only the first.
+entry   grace_heads
+    .4byte  grace_heads_0, grace_heads_1
 
-# GRACE: models of the heads with the upper armour: two lists.
-entry   D_825F0
-    .4byte  D_825F8, D_82602
-
-# GRACE: the 5 faces with the upper armour.
-entry   D_825F8
-    .2byte  5031, 5031, 5031, 5031, 5031
+# GRACE: the head with the upper armour, then without it.
+entry   grace_heads_0
+    .4byte  grace_heads_0_0, grace_heads_0_1
 
 # GRACE: the 5 faces with the upper armour.
-entry   D_82602
-    .2byte  5031, 5031, 5031, 5031, 5031
-
-# GRACE: models of the heads without the upper armour: two lists.
-entry   D_8260C
-    .4byte  D_82614, D_8261E
-
-# GRACE: the 5 faces without the upper armour.
-entry   D_82614
+entry   grace_heads_0_0
     .2byte  5031, 5031, 5031, 5031, 5031
 
 # GRACE: the 5 faces without the upper armour.
-entry   D_8261E
+entry   grace_heads_0_1
     .2byte  5031, 5031, 5031, 5031, 5031
 
-# BAHN: models of the heads: with and without the upper armour.
-entry   D_82628
-    .4byte  D_82630, D_8264C
+# GRACE: the same two lists again, which nothing reads.
+entry   grace_heads_1
+    .4byte  grace_heads_1_0, grace_heads_1_1
 
-# BAHN: models of the heads with the upper armour: two lists.
-entry   D_82630
-    .4byte  D_82638, D_82642
+# GRACE: the 5 faces with the upper armour, again.
+entry   grace_heads_1_0
+    .2byte  5031, 5031, 5031, 5031, 5031
+
+# GRACE: the 5 faces without the upper armour, again.
+entry   grace_heads_1_1
+    .2byte  5031, 5031, 5031, 5031, 5031
+
+# BAHN: models of the head: two lists, of which player_set_head reads only the first.
+entry   bahn_heads
+    .4byte  bahn_heads_0, bahn_heads_1
+
+# BAHN: the head with the upper armour, then without it.
+entry   bahn_heads_0
+    .4byte  bahn_heads_0_0, bahn_heads_0_1
 
 # BAHN: the 5 faces with the upper armour.
-entry   D_82638
-    .2byte  38, 38, 38, 38, 38
-
-# BAHN: the 5 faces with the upper armour.
-entry   D_82642
-    .2byte  39, 39, 39, 39, 39
-
-# BAHN: models of the heads without the upper armour: two lists.
-entry   D_8264C
-    .4byte  D_82654, D_8265E
-
-# BAHN: the 5 faces without the upper armour.
-entry   D_82654
+entry   bahn_heads_0_0
     .2byte  38, 38, 38, 38, 38
 
 # BAHN: the 5 faces without the upper armour.
-entry   D_8265E
+entry   bahn_heads_0_1
     .2byte  39, 39, 39, 39, 39
 
-# RAXEL: models of the heads: with and without the upper armour.
-entry   D_82668
-    .4byte  D_82670, D_8268C
+# BAHN: the same two lists again, which nothing reads.
+entry   bahn_heads_1
+    .4byte  bahn_heads_1_0, bahn_heads_1_1
 
-# RAXEL: models of the heads with the upper armour: two lists.
-entry   D_82670
-    .4byte  D_82678, D_82682
+# BAHN: the 5 faces with the upper armour, again.
+entry   bahn_heads_1_0
+    .2byte  38, 38, 38, 38, 38
+
+# BAHN: the 5 faces without the upper armour, again.
+entry   bahn_heads_1_1
+    .2byte  39, 39, 39, 39, 39
+
+# RAXEL: models of the head: two lists, of which player_set_head reads only the first.
+entry   raxel_heads
+    .4byte  raxel_heads_0, raxel_heads_1
+
+# RAXEL: the head with the upper armour, then without it.
+entry   raxel_heads_0
+    .4byte  raxel_heads_0_0, raxel_heads_0_1
 
 # RAXEL: the 5 faces with the upper armour.
-entry   D_82678
-    .2byte  5010, 5010, 5010, 5010, 5010
-
-# RAXEL: the 5 faces with the upper armour.
-entry   D_82682
-    .2byte  5010, 5010, 5010, 5010, 5010
-
-# RAXEL: models of the heads without the upper armour: two lists.
-entry   D_8268C
-    .4byte  D_82694, D_8269E
-
-# RAXEL: the 5 faces without the upper armour.
-entry   D_82694
+entry   raxel_heads_0_0
     .2byte  5010, 5010, 5010, 5010, 5010
 
 # RAXEL: the 5 faces without the upper armour.
-entry   D_8269E
+entry   raxel_heads_0_1
     .2byte  5010, 5010, 5010, 5010, 5010
 
-# TOKIO: models of the heads: with and without the upper armour.
-entry   D_826A8
-    .4byte  D_826B0, D_826CC
+# RAXEL: the same two lists again, which nothing reads.
+entry   raxel_heads_1
+    .4byte  raxel_heads_1_0, raxel_heads_1_1
 
-# TOKIO: models of the heads with the upper armour: two lists.
-entry   D_826B0
-    .4byte  D_826B8, D_826C2
+# RAXEL: the 5 faces with the upper armour, again.
+entry   raxel_heads_1_0
+    .2byte  5010, 5010, 5010, 5010, 5010
+
+# RAXEL: the 5 faces without the upper armour, again.
+entry   raxel_heads_1_1
+    .2byte  5010, 5010, 5010, 5010, 5010
+
+# TOKIO: models of the head: two lists, of which player_set_head reads only the first.
+entry   tokio_heads
+    .4byte  tokio_heads_0, tokio_heads_1
+
+# TOKIO: the head with the upper armour, then without it.
+entry   tokio_heads_0
+    .4byte  tokio_heads_0_0, tokio_heads_0_1
 
 # TOKIO: the 5 faces with the upper armour.
-entry   D_826B8
-    .2byte  5024, 5024, 5024, 5024, 5024
-
-# TOKIO: the 5 faces with the upper armour.
-entry   D_826C2
-    .2byte  5024, 5024, 5024, 5024, 5024
-
-# TOKIO: models of the heads without the upper armour: two lists.
-entry   D_826CC
-    .4byte  D_826D4, D_826DE
-
-# TOKIO: the 5 faces without the upper armour.
-entry   D_826D4
+entry   tokio_heads_0_0
     .2byte  5024, 5024, 5024, 5024, 5024
 
 # TOKIO: the 5 faces without the upper armour.
-entry   D_826DE
+entry   tokio_heads_0_1
     .2byte  5024, 5024, 5024, 5024, 5024
 
-# SANMAN: models of the heads: with and without the upper armour.
-entry   D_826E8
-    .4byte  D_826F0, D_8270C
+# TOKIO: the same two lists again, which nothing reads.
+entry   tokio_heads_1
+    .4byte  tokio_heads_1_0, tokio_heads_1_1
 
-# SANMAN: models of the heads with the upper armour: two lists.
-entry   D_826F0
-    .4byte  D_826F8, D_82702
+# TOKIO: the 5 faces with the upper armour, again.
+entry   tokio_heads_1_0
+    .2byte  5024, 5024, 5024, 5024, 5024
+
+# TOKIO: the 5 faces without the upper armour, again.
+entry   tokio_heads_1_1
+    .2byte  5024, 5024, 5024, 5024, 5024
+
+# SANMAN: models of the head: two lists, of which player_set_head reads only the first.
+entry   sanman_heads
+    .4byte  sanman_heads_0, sanman_heads_1
+
+# SANMAN: the head with the upper armour, then without it.
+entry   sanman_heads_0
+    .4byte  sanman_heads_0_0, sanman_heads_0_1
 
 # SANMAN: the 5 faces with the upper armour.
-entry   D_826F8
-    .2byte  5021, 5021, 5021, 5101, 5021
-
-# SANMAN: the 5 faces with the upper armour.
-entry   D_82702
-    .2byte  5021, 5021, 5021, 5101, 5021
-
-# SANMAN: models of the heads without the upper armour: two lists.
-entry   D_8270C
-    .4byte  D_82714, D_8271E
-
-# SANMAN: the 5 faces without the upper armour.
-entry   D_82714
+entry   sanman_heads_0_0
     .2byte  5021, 5021, 5021, 5101, 5021
 
 # SANMAN: the 5 faces without the upper armour.
-entry   D_8271E
+entry   sanman_heads_0_1
     .2byte  5021, 5021, 5021, 5101, 5021
 
-# JANE: models of the heads: with and without the upper armour.
-entry   D_82728
-    .4byte  D_82730, D_8274C
+# SANMAN: the same two lists again, which nothing reads.
+entry   sanman_heads_1
+    .4byte  sanman_heads_1_0, sanman_heads_1_1
 
-# JANE: models of the heads with the upper armour: two lists.
-entry   D_82730
-    .4byte  D_82738, D_82742
+# SANMAN: the 5 faces with the upper armour, again.
+entry   sanman_heads_1_0
+    .2byte  5021, 5021, 5021, 5101, 5021
+
+# SANMAN: the 5 faces without the upper armour, again.
+entry   sanman_heads_1_1
+    .2byte  5021, 5021, 5021, 5101, 5021
+
+# JANE: models of the head: two lists, of which player_set_head reads only the first.
+entry   jane_heads
+    .4byte  jane_heads_0, jane_heads_1
+
+# JANE: the head with the upper armour, then without it.
+entry   jane_heads_0
+    .4byte  jane_heads_0_0, jane_heads_0_1
 
 # JANE: the 5 faces with the upper armour.
-entry   D_82738
-    .2byte  5023, 5023, 5023, 5023, 5023
-
-# JANE: the 5 faces with the upper armour.
-entry   D_82742
-    .2byte  5023, 5023, 5023, 5023, 5023
-
-# JANE: models of the heads without the upper armour: two lists.
-entry   D_8274C
-    .4byte  D_82754, D_8275E
-
-# JANE: the 5 faces without the upper armour.
-entry   D_82754
+entry   jane_heads_0_0
     .2byte  5023, 5023, 5023, 5023, 5023
 
 # JANE: the 5 faces without the upper armour.
-entry   D_8275E
+entry   jane_heads_0_1
     .2byte  5023, 5023, 5023, 5023, 5023
 
-# HONEY: models of the heads: with and without the upper armour.
-entry   D_82768
-    .4byte  D_82770, D_8278C
+# JANE: the same two lists again, which nothing reads.
+entry   jane_heads_1
+    .4byte  jane_heads_1_0, jane_heads_1_1
 
-# HONEY: models of the heads with the upper armour: two lists.
-entry   D_82770
-    .4byte  D_82778, D_82782
+# JANE: the 5 faces with the upper armour, again.
+entry   jane_heads_1_0
+    .2byte  5023, 5023, 5023, 5023, 5023
+
+# JANE: the 5 faces without the upper armour, again.
+entry   jane_heads_1_1
+    .2byte  5023, 5023, 5023, 5023, 5023
+
+# HONEY: models of the head: two lists, of which player_set_head reads only the first.
+entry   honey_heads
+    .4byte  honey_heads_0, honey_heads_1
+
+# HONEY: the head with the upper armour, then without it.
+entry   honey_heads_0
+    .4byte  honey_heads_0_0, honey_heads_0_1
 
 # HONEY: the 5 faces with the upper armour.
-entry   D_82778
-    .2byte  5022, 5002, 5022, 5022, 5022
-
-# HONEY: the 5 faces with the upper armour.
-entry   D_82782
-    .2byte  5022, 5002, 5022, 5022, 5022
-
-# HONEY: models of the heads without the upper armour: two lists.
-entry   D_8278C
-    .4byte  D_82794, D_8279E
-
-# HONEY: the 5 faces without the upper armour.
-entry   D_82794
+entry   honey_heads_0_0
     .2byte  5022, 5002, 5022, 5022, 5022
 
 # HONEY: the 5 faces without the upper armour.
-entry   D_8279E
+entry   honey_heads_0_1
     .2byte  5022, 5002, 5022, 5022, 5022
 
-# PICKY: models of the heads: with and without the upper armour.
-entry   D_827A8
-    .4byte  D_827B0, D_827CC
+# HONEY: the same two lists again, which nothing reads.
+entry   honey_heads_1
+    .4byte  honey_heads_1_0, honey_heads_1_1
 
-# PICKY: models of the heads with the upper armour: two lists.
-entry   D_827B0
-    .4byte  D_827B8, D_827C2
+# HONEY: the 5 faces with the upper armour, again.
+entry   honey_heads_1_0
+    .2byte  5022, 5002, 5022, 5022, 5022
+
+# HONEY: the 5 faces without the upper armour, again.
+entry   honey_heads_1_1
+    .2byte  5022, 5002, 5022, 5022, 5022
+
+# PICKY: models of the head: two lists, of which player_set_head reads only the first.
+entry   picky_heads
+    .4byte  picky_heads_0, picky_heads_1
+
+# PICKY: the head with the upper armour, then without it.
+entry   picky_heads_0
+    .4byte  picky_heads_0_0, picky_heads_0_1
 
 # PICKY: the 5 faces with the upper armour.
-entry   D_827B8
-    .2byte  5012, 5012, 5012, 4998, 4998
-
-# PICKY: the 5 faces with the upper armour.
-entry   D_827C2
-    .2byte  5013, 5013, 5013, 4999, 4999
-
-# PICKY: models of the heads without the upper armour: two lists.
-entry   D_827CC
-    .4byte  D_827D4, D_827DE
-
-# PICKY: the 5 faces without the upper armour.
-entry   D_827D4
+entry   picky_heads_0_0
     .2byte  5012, 5012, 5012, 4998, 4998
 
 # PICKY: the 5 faces without the upper armour.
-entry   D_827DE
+entry   picky_heads_0_1
     .2byte  5013, 5013, 5013, 4999, 4999
 
-# MAHLER: models of the heads: with and without the upper armour.
-entry   D_827E8
-    .4byte  D_827F0, D_8280C
+# PICKY: the same two lists again, which nothing reads.
+entry   picky_heads_1
+    .4byte  picky_heads_1_0, picky_heads_1_1
 
-# MAHLER: models of the heads with the upper armour: two lists.
-entry   D_827F0
-    .4byte  D_827F8, D_82802
+# PICKY: the 5 faces with the upper armour, again.
+entry   picky_heads_1_0
+    .2byte  5012, 5012, 5012, 4998, 4998
+
+# PICKY: the 5 faces without the upper armour, again.
+entry   picky_heads_1_1
+    .2byte  5013, 5013, 5013, 4999, 4999
+
+# MAHLER: models of the head: two lists, of which player_set_head reads only the first.
+entry   mahler_heads
+    .4byte  mahler_heads_0, mahler_heads_1
+
+# MAHLER: the head with the upper armour, then without it.
+entry   mahler_heads_0
+    .4byte  mahler_heads_0_0, mahler_heads_0_1
 
 # MAHLER: the 5 faces with the upper armour.
-entry   D_827F8
-    .2byte  60, 60, 60, 60, 60
-
-# MAHLER: the 5 faces with the upper armour.
-entry   D_82802
-    .2byte  58, 58, 58, 58, 58
-
-# MAHLER: models of the heads without the upper armour: two lists.
-entry   D_8280C
-    .4byte  D_82814, D_8281E
-
-# MAHLER: the 5 faces without the upper armour.
-entry   D_82814
+entry   mahler_heads_0_0
     .2byte  60, 60, 60, 60, 60
 
 # MAHLER: the 5 faces without the upper armour.
-entry   D_8281E
+entry   mahler_heads_0_1
     .2byte  58, 58, 58, 58, 58
 
-# BM: models of the heads: with and without the upper armour.
-entry   D_82828
-    .4byte  D_82830, D_8284C
+# MAHLER: the same two lists again, which nothing reads.
+entry   mahler_heads_1
+    .4byte  mahler_heads_1_0, mahler_heads_1_1
 
-# BM: models of the heads with the upper armour: two lists.
-entry   D_82830
-    .4byte  D_82838, D_82842
+# MAHLER: the 5 faces with the upper armour, again.
+entry   mahler_heads_1_0
+    .2byte  60, 60, 60, 60, 60
+
+# MAHLER: the 5 faces without the upper armour, again.
+entry   mahler_heads_1_1
+    .2byte  58, 58, 58, 58, 58
+
+# BM: models of the head: two lists, of which player_set_head reads only the first.
+entry   bm_heads
+    .4byte  bm_heads_0, bm_heads_1
+
+# BM: the head with the upper armour, then without it.
+entry   bm_heads_0
+    .4byte  bm_heads_0_0, bm_heads_0_1
 
 # BM: the 5 faces with the upper armour.
-entry   D_82838
-    .2byte  53, 53, 53, 53, 53
-
-# BM: the 5 faces with the upper armour.
-entry   D_82842
-    .2byte  51, 51, 51, 51, 51
-
-# BM: models of the heads without the upper armour: two lists.
-entry   D_8284C
-    .4byte  D_82854, D_8285E
-
-# BM: the 5 faces without the upper armour.
-entry   D_82854
+entry   bm_heads_0_0
     .2byte  53, 53, 53, 53, 53
 
 # BM: the 5 faces without the upper armour.
-entry   D_8285E
+entry   bm_heads_0_1
     .2byte  51, 51, 51, 51, 51
 
-# CHARLIE: models of the heads: with and without the upper armour.
-entry   D_82868
-    .4byte  D_82870, D_8288C
+# BM: the same two lists again, which nothing reads.
+entry   bm_heads_1
+    .4byte  bm_heads_1_0, bm_heads_1_1
 
-# CHARLIE: models of the heads with the upper armour: two lists.
-entry   D_82870
-    .4byte  D_82878, D_82882
+# BM: the 5 faces with the upper armour, again.
+entry   bm_heads_1_0
+    .2byte  53, 53, 53, 53, 53
+
+# BM: the 5 faces without the upper armour, again.
+entry   bm_heads_1_1
+    .2byte  51, 51, 51, 51, 51
+
+# CHARLIE: models of the head: two lists, of which player_set_head reads only the first.
+entry   charlie_heads
+    .4byte  charlie_heads_0, charlie_heads_1
+
+# CHARLIE: the head with the upper armour, then without it.
+entry   charlie_heads_0
+    .4byte  charlie_heads_0_0, charlie_heads_0_1
 
 # CHARLIE: the 5 faces with the upper armour.
-entry   D_82878
-    .2byte  5025, 5025, 5025, 5025, 5025
-
-# CHARLIE: the 5 faces with the upper armour.
-entry   D_82882
-    .2byte  5026, 5026, 5026, 5026, 5026
-
-# CHARLIE: models of the heads without the upper armour: two lists.
-entry   D_8288C
-    .4byte  D_82894, D_8289E
-
-# CHARLIE: the 5 faces without the upper armour.
-entry   D_82894
+entry   charlie_heads_0_0
     .2byte  5025, 5025, 5025, 5025, 5025
 
 # CHARLIE: the 5 faces without the upper armour.
-entry   D_8289E
+entry   charlie_heads_0_1
     .2byte  5026, 5026, 5026, 5026, 5026
 
-# EMI: models of the heads: with and without the upper armour.
-entry   D_828A8
-    .4byte  D_828B0, D_828CC
+# CHARLIE: the same two lists again, which nothing reads.
+entry   charlie_heads_1
+    .4byte  charlie_heads_1_0, charlie_heads_1_1
 
-# EMI: models of the heads with the upper armour: two lists.
-entry   D_828B0
-    .4byte  D_828B8, D_828C2
+# CHARLIE: the 5 faces with the upper armour, again.
+entry   charlie_heads_1_0
+    .2byte  5025, 5025, 5025, 5025, 5025
+
+# CHARLIE: the 5 faces without the upper armour, again.
+entry   charlie_heads_1_1
+    .2byte  5026, 5026, 5026, 5026, 5026
+
+# EMI: models of the head: two lists, of which player_set_head reads only the first.
+entry   emi_heads
+    .4byte  emi_heads_0, emi_heads_1
+
+# EMI: the head with the upper armour, then without it.
+entry   emi_heads_0
+    .4byte  emi_heads_0_0, emi_heads_0_1
 
 # EMI: the 5 faces with the upper armour.
-entry   D_828B8
-    .2byte  5029, 5029, 5029, 5003, 5003
-
-# EMI: the 5 faces with the upper armour.
-entry   D_828C2
-    .2byte  5209, 5209, 5209, 5004, 5004
-
-# EMI: models of the heads without the upper armour: two lists.
-entry   D_828CC
-    .4byte  D_828D4, D_828DE
-
-# EMI: the 5 faces without the upper armour.
-entry   D_828D4
+entry   emi_heads_0_0
     .2byte  5029, 5029, 5029, 5003, 5003
 
 # EMI: the 5 faces without the upper armour.
-entry   D_828DE
+entry   emi_heads_0_1
     .2byte  5209, 5209, 5209, 5004, 5004
 
-# KUHN: models of the heads: with and without the upper armour.
-entry   D_828E8
-    .4byte  D_828F0, D_828F8
+# EMI: the same two lists again, which nothing reads.
+entry   emi_heads_1
+    .4byte  emi_heads_1_0, emi_heads_1_1
 
-# KUHN: models of the heads with the upper armour: two lists.
-entry   D_828F0
-    .4byte  D_82910, D_8291A
+# EMI: the 5 faces with the upper armour, again.
+entry   emi_heads_1_0
+    .2byte  5029, 5029, 5029, 5003, 5003
 
-# KUHN: models of the heads without the upper armour: two lists.
-entry   D_828F8
-    .4byte  D_8292C, D_82936
+# EMI: the 5 faces without the upper armour, again.
+entry   emi_heads_1_1
+    .2byte  5209, 5209, 5209, 5004, 5004
 
-# KUHN: models of the heads: with and without the upper armour.
-entry   D_82900
-    .4byte  D_82908, D_82924
+# KUHN: models of the head: two lists, of which player_set_head reads only the first.
+entry   kuhn12_heads
+    .4byte  kuhn12_heads_0, kuhn12_heads_1
 
-# KUHN: models of the heads with the upper armour: two lists.
-entry   D_82908
-    .4byte  D_82910, D_8291A
+# KUHN: the head with the upper armour, then without it.
+entry   kuhn12_heads_0
+    .4byte  kuhn_heads_0_0, kuhn_heads_0_1
+
+# KUHN: the same two lists again, which nothing reads.
+entry   kuhn12_heads_1
+    .4byte  kuhn_heads_1_0, kuhn_heads_1_1
+
+# KUHN: models of the head: two lists, of which player_set_head reads only the first.
+entry   kuhn13_heads
+    .4byte  kuhn13_heads_0, kuhn13_heads_1
+
+# KUHN: the head with the upper armour, then without it.
+entry   kuhn13_heads_0
+    .4byte  kuhn_heads_0_0, kuhn_heads_0_1
 
 # KUHN: the 5 faces with the upper armour.
-entry   D_82910
-    .2byte  1007, 1007, 1007, 1007, 1007
-
-# KUHN: the 5 faces with the upper armour.
-entry   D_8291A
-    .2byte  1120, 1120, 1120, 1120, 1120
-
-# KUHN: models of the heads without the upper armour: two lists.
-entry   D_82924
-    .4byte  D_8292C, D_82936
-
-# KUHN: the 5 faces without the upper armour.
-entry   D_8292C
+entry   kuhn_heads_0_0
     .2byte  1007, 1007, 1007, 1007, 1007
 
 # KUHN: the 5 faces without the upper armour.
-entry   D_82936
+entry   kuhn_heads_0_1
     .2byte  1120, 1120, 1120, 1120, 1120
 
-# DELSOL: models of the heads: with and without the upper armour.
-entry   D_82940
-    .4byte  D_82948, D_82964
+# KUHN: the same two lists again, which nothing reads.
+entry   kuhn13_heads_1
+    .4byte  kuhn_heads_1_0, kuhn_heads_1_1
 
-# DELSOL: models of the heads with the upper armour: two lists.
-entry   D_82948
-    .4byte  D_82950, D_8295A
+# KUHN: the 5 faces with the upper armour, again.
+entry   kuhn_heads_1_0
+    .2byte  1007, 1007, 1007, 1007, 1007
+
+# KUHN: the 5 faces without the upper armour, again.
+entry   kuhn_heads_1_1
+    .2byte  1120, 1120, 1120, 1120, 1120
+
+# DELSOL: models of the head: two lists, of which player_set_head reads only the first.
+entry   delsol_heads
+    .4byte  delsol_heads_0, delsol_heads_1
+
+# DELSOL: the head with the upper armour, then without it.
+entry   delsol_heads_0
+    .4byte  delsol_heads_0_0, delsol_heads_0_1
 
 # DELSOL: the 5 faces with the upper armour.
-entry   D_82950
-    .2byte  1255, 1255, 1255, 1255, 1255
-
-# DELSOL: the 5 faces with the upper armour.
-entry   D_8295A
-    .2byte  5104, 5104, 5104, 5104, 5104
-
-# DELSOL: models of the heads without the upper armour: two lists.
-entry   D_82964
-    .4byte  D_8296C, D_82976
-
-# DELSOL: the 5 faces without the upper armour.
-entry   D_8296C
+entry   delsol_heads_0_0
     .2byte  1255, 1255, 1255, 1255, 1255
 
 # DELSOL: the 5 faces without the upper armour.
-entry   D_82976
+entry   delsol_heads_0_1
     .2byte  5104, 5104, 5104, 5104, 5104
 
-# KUMA: models of the heads: with and without the upper armour.
-entry   D_82980
-    .4byte  D_82988, D_829A4
+# DELSOL: the same two lists again, which nothing reads.
+entry   delsol_heads_1
+    .4byte  delsol_heads_1_0, delsol_heads_1_1
 
-# KUMA: models of the heads with the upper armour: two lists.
-entry   D_82988
-    .4byte  D_82990, D_8299A
+# DELSOL: the 5 faces with the upper armour, again.
+entry   delsol_heads_1_0
+    .2byte  1255, 1255, 1255, 1255, 1255
 
-# KUMA: the 5 faces with the upper armour.
-entry   D_82990
-    .2byte  1334, 1334, 1334, 1334, 1334
-
-# KUMA: the 5 faces with the upper armour.
-entry   D_8299A
+# DELSOL: the 5 faces without the upper armour, again.
+entry   delsol_heads_1_1
     .2byte  5104, 5104, 5104, 5104, 5104
 
-# KUMA: models of the heads without the upper armour: two lists.
-entry   D_829A4
-    .4byte  D_829AC, D_829B6
+# KUMA: models of the head: two lists, of which player_set_head reads only the first.
+entry   kuma_heads
+    .4byte  kuma_heads_0, kuma_heads_1
 
-# KUMA: the 5 faces without the upper armour.
-entry   D_829AC
+# KUMA: the head with the upper armour, then without it.
+entry   kuma_heads_0
+    .4byte  kuma_heads_0_0, kuma_heads_0_1
+
+# KUMA: the 5 faces with the upper armour.
+entry   kuma_heads_0_0
     .2byte  1334, 1334, 1334, 1334, 1334
 
 # KUMA: the 5 faces without the upper armour.
-entry   D_829B6
+entry   kuma_heads_0_1
+    .2byte  5104, 5104, 5104, 5104, 5104
+
+# KUMA: the same two lists again, which nothing reads.
+entry   kuma_heads_1
+    .4byte  kuma_heads_1_0, kuma_heads_1_1
+
+# KUMA: the 5 faces with the upper armour, again.
+entry   kuma_heads_1_0
+    .2byte  1334, 1334, 1334, 1334, 1334
+
+# KUMA: the 5 faces without the upper armour, again.
+entry   kuma_heads_1_1
     .2byte  5104, 5104, 5104, 5104, 5104
 
 # Textures and colours of the eight faces of each fighter, as numbers to add.

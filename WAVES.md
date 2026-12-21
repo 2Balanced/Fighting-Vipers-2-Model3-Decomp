@@ -671,3 +671,115 @@ fighter hangs on the wall (`hang_height`, `hang_width`), what the two mirror tab
 hold, that the fifth angle of the chains isn't used, and that nothing writes the scroll of the tile
 layers but 0. Its answer on effect 34 led to one more slip of the original, the angle read from an
 odd byte.
+
+## Names by rule (2026-12-20)
+
+The last stage named what code doesn't read: the tables, lists, texts and places that only other
+tables point to, 9,492 of them, and with them the 163 texts that code reads. Of these 9,655, 9,579
+have a name now and 76 keep their address. One script made the names, with one rule for each kind:
+from the table that points to an entry and the index there, or from the name that index already
+has (a fighter, a stage, a motion, a window); a text is named after its words. The head of
+`config/fvipers2/variables.txt` gives the rules in short.
+
+Stage 2 counted 16 tables and 3 texts with what code reads, because a table in a C file points to
+them. 15 of those tables and the 3 texts are among the 9,492. The 16th is one of 34 tables and texts
+that nothing points to; they were not part of this stage and keep their address.
+
+| Kind | Rows | The rule | For instance |
+|---|---|---|---|
+| Texts | 2,676 | after their words, cut at a word before 24 characters: `<words>_text`, or `text_<words>` if they start with a digit; the same words again end in `_2`, `_3` ... in the order of their addresses | `credit_to_vs_start_text`, `text_1p_energy`, `rob1_mot_kind_text_2` |
+| Curves of the camera | 2,820 | the eight curves of a track, `<track>_x`, `_y`, `_z`, `_at_x`, `_at_y`, `_at_z`, `_view_ang` and `_zang`, and `<curve>_n` for how many keys a curve has | `nage_6_mirror_at_z`, `grace_opening_0_y_n` |
+| Tracks of the camera | 48 | by the table that holds them and the index: `nage_<i>_tracks` (a throw and its mirror image), `sko_<i>_track`, `<stage>_stage_track` | `nage_25_tracks` |
+| The computer's moves | 2,837 | `sequence_<i>_buttons` and `_frames`, by the number the computer's lists give them; `<fighter>_cpu_<list>` for a fighter's list, `<list>_<k>` for its entry k | `sequence_87_buttons`, `honey_cpu_throws_4` |
+| A fighter's record and what it points to | 425 | `<fighter>_chara`, `<fighter>_<field>`, and the state of the armour where a field has a list for each | `grace_models_upper_off`, `kuma_heads_1_1` |
+| The armour | 87 | `<fighter>_armor`, and `<fighter>_armor_<part>` for the piece on a part of the body | `jane_armor_6` |
+| A stage's record and what it points to | 110 | `<stage>_stage`, `<stage>_<field>` | `building_sounds`, `select_fence` |
+| Entries of tables kept by fighter, stage or number | 212 | `<fighter>_<what>`, `<stage>_<what>` or `<what>_<k>`, after the table's own name; what swings takes the state of the armour, as the models do | `jane_command_script`, `adv_bm_ground_2`, `grace_osage_upper_off` |
+| Scenes of the attract mode | 68 | `scene_<i>_<field>` | `scene_3_group`, `scene_0_lights` |
+| Windows | 177 | `<title>_window`, `<title>_lines` | `scroll_test_window` |
+| Words a line of a window shows | 30 | `<label>_words`, or `<window>_bits` for the names of bits | `message_words`, `mot_kind_bits` |
+| Bones that hang on a joint | 46 | `children_<bone>_<bone>...` | `children_27_37` |
+| Fields of other records | 28 | the record's name and the field | `finish05_fence_models`, `emi_cloth_2_solids` |
+| Shared by tables of several kinds | 11 | `no_<what>` for a list that holds only its end; a curve of one key that many tracks share after its value | `no_osage`, `zang_0`, `view_ang_45_n` |
+| By hand | 4 | the attract mode's helicopter, whose tables mix kinds | `helicopter_joints` |
+
+An entry that several places point to takes the name the first of them gives it, by the address of
+the pointer, and its note names the others (206 entries). The names are 18 characters long on
+average. The computer's are the longest, up to 34 (`charlie_cpu_back_throws_crouches_0`), because
+their tables' names are long; they stand only in tables.
+
+**The notes.** Every row has a line on what it holds. For most kinds the line repeats what the
+table that points to the entry says, with the fighter, stage or number (`GRACE: what swings without
+the upper armour`). Where that table said nothing about its entries, the note says what the code
+that reads them does: which index picks an entry, what ends a list, what is copied where. That is
+how the notes on the hands, the heads, the colours of the costumes, what swings, the flash where the
+armour comes off, the moving objects of two stages, the lists of a stage, the fence, the ground and
+the computer's sequences were written, each from its routine (`player_set_hands`, `load_colors`,
+`cpu_read_step`).
+
+| Why an entry keeps its address | How many |
+|---|---|
+| An empty text, or one of spaces | 61 |
+| A text of signs only (`********`) | 8 |
+| An empty text written as the number 0, which two lists of stances point to | 1 |
+| A list of the teddy bears that only `D_2934B8` points to, a list of lists that nothing uses | 6 |
+
+**The sources.** The names don't change a byte, but they make lines longer. Where that made a line
+longer than 104 characters, it was wrapped: the scenes of the attract mode and their groups of
+objects (`src/data/demo.c`), two calls of `sprintf`, the comments at the end of the fighters'
+records (now above the line), the lists of what swings (one fighter to a line) and 16 tracks of the
+attract mode's scenes. Lines that were long before stay so: the `window` lines of the debug menus
+(the assembler can't continue a line), the joints in `skeletons.c` and some comments.
+
+**Size and speed.** The list grew from 2,171 rows to 11,750, from 202 KB to 956 KB, and reading it
+takes 17 ms instead of 3. The progress page takes only the names that code uses, so its data grew by
+2,290 bytes (0.9 %). A full build of a fresh copy takes as long as before: in three rounds 32.0,
+36.4 and 38.4 s, against 33.4, 41.3 and 38.0 s (the machine was busier in the later two). The check
+of the tracker takes 0.17 s.
+
+### How the names were checked
+
+| What | How much | What changed |
+|---|---|---|
+| Every row by machine: the counts of the curves against their keys, the steps of the sequences, the texts against the image, the bone lists against their bytes, every name defined once and used | 1,412 curves, 684 sequences, 2,676 texts, 46 bone lists, all 9,579 names | the notes of the sequences |
+| Every kind of note beside the routine that reads it | all kinds | the notes of 8 kinds, 1 type |
+| Names drawn at random and read beside all their uses | 402, in six rounds | 3 types, 6 notes; the last round clean |
+| Clashes with functions, macros, fields, register variables and earlier names | 28,968 names | none |
+| Second opinion of the local model, on the notes written from the code | 58 rows of 14 kinds | none |
+| A build that is byte-identical, and the check of the tracker | after each of the 3 batches and after each correction | |
+
+No name was wrong. The samples found types taken from the source instead of the code: the
+computer's lists are read as unsigned half words, a fence's record is words and floats, not bytes,
+and `.space` gave a type to a list of one word. They found notes that named the wrong table
+(`task_works` where it is `task_setups`, the first list of mode names for the second), notes that
+leaned on the row before them ("the second layer of it"), and "1 entries". Each was corrected for
+its whole kind, which changed up to 1,347 rows at once.
+
+Reading the routines changed more notes than the samples did. A sequence of the computer ends at
+255 in the buttons, at 0 frames, or after 16 steps. The two colours of a costume are four bytes each,
+and `load_colors` copies them into the polygons' colour table. The hands' lists aren't swapped for a
+mirrored fighter; each takes the other hand's shape. What swings has four lists for each fighter, by
+the state of the armour. The moving objects of GREAT_BM change with the frame count, odd or even, and
+those of AC_CARRIER with the round: round 2 or the others, so entries 2 and 3 are never picked.
+
+The names also showed that older comments were wrong. Those on the fighters' heads in
+`src/data/fighters.s` (from the shared structures, `3d1bbdd`) put the upper armour on the outer
+list: "models of the heads with the upper armour: two lists". `player_set_head` always takes the
+first outer list, and the upper armour picks the list inside it; the second outer list is a copy
+that nothing reads.
+
+### The local model: a second opinion
+
+It was asked about the notes that were written from the code, not about those that repeat the note
+of a table: one question for each kind, 14 in all (the hands, the heads, the models, the colours,
+what swings, the flash of the armour, the moving objects of two stages, a stage's lists, its sounds
+and its fence, the extra models, the ground, the computer's sequences and the limits of the clock).
+Each held the routines that read the tables, the structure where there is one, and two to seven rows
+with their bytes and the lines where their names stand; for each row it was to say whether name and
+note fit the code. 14 requests, four at a time, 15 minutes; 27,000 tokens in, 257,000 out.
+
+It agreed on 57 of the 58 rows, mostly with a reason that retold the code right: which index picks a
+list, what ends it, where it is copied. The one difference was its own mistake. It said the empty
+list of models has six users and not seven, one of them FINISH00: the question showed six of the
+seven places, and it took FINISH05's record for FINISH00's by the name of its sounds, which FINISH05
+shares. No row changed. The notes it was shown had been read beside the same routines before.

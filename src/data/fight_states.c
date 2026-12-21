@@ -171,7 +171,7 @@ const unsigned short D_A1A20[] = {0, 16384, 32768, 49152};
 const unsigned char walls_behind[] = {4, 4, 12, 8, 8, 8, 9, 1, 1, 1, 3, 2, 2, 2, 6, 4};
 
 /* The walls a fighter is near to, by their four bits, for the debug windows. */
-char *D_27499C[] = {
+char *behind_w0_words[] = {
     "--------", "WALL  0 ", "WALL 1 ", "WALL 0+1 ", "WALL  2 ", "ERR  0+2", "WALL 1+2",
     "ERR 0+1+2", "WALL  3 ", "WALL 3+0", "ERR  1+3", "ERR 0+1+3", "ERR  2+3", "ERR0+2+3",
     "ERR1+2+3", "ERR0+1+2+3",

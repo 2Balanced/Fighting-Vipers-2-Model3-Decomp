@@ -4,7 +4,7 @@
 #include "window.h"
 
 extern Window *windows[];
-extern char D_B4350[];
+extern char prj29p_fv2_03_27_00_59_text[];
 extern unsigned char text_layer[];
 extern int sprintf(char *, const char *, ...);
 extern void str_fill_spaces(char *p, unsigned int n);
@@ -32,7 +32,7 @@ void window_draw(Window *p, int attr)
         q = p;
     str_fill_spaces(s, 0x43);
     if (p->no == 0) {
-        str_ncopy(s + 1, D_B4350, p->w);
+        str_ncopy(s + 1, prj29p_fv2_03_27_00_59_text, p->w);
     } else {
         sprintf(buf, " (%d,%d)", p->x, p->y);
         str_ncopy(s + 1, p->title, 0x40);

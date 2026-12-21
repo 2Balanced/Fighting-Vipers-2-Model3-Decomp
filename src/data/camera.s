@@ -9,129 +9,129 @@
 
     .data
 
-entry   D_279C08
+entry   view_ang_45
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_279C18
+entry   view_ang_45_n
     .4byte  1
 
-entry   D_279C1C
+entry   zang_0
     .space  16
 
-entry   D_279C2C
+entry   zang_0_n
     .4byte  1
 
-entry   D_279C30
+entry   building_flight_at_x
     .space  16
 
-entry   D_279C40
+entry   building_flight_at_x_n
     .4byte  1
 
-entry   D_279C44
+entry   building_flight_at_y
     .space  16
 
-entry   D_279C54
+entry   building_flight_at_y_n
     .4byte  1
 
-entry   D_279C58
+entry   building_flight_at_z
     .space  16
 
-entry   D_279C68
+entry   building_flight_at_z_n
     .4byte  1
 
-entry   D_279C6C
+entry   honey_opening_1_x
     .float  0.0, 0.0, 0.0, 10.299209, 2.633333, -0.014702
     .float  -0.014702, 5.112708, 2.666667, 4.290569, 4.290569, 2.049283
     .float  8.0, 0.0, 0.0, 12.344642
 
-entry   D_279CAC
+entry   honey_opening_1_x_n
     .4byte  4
 
-entry   D_279CB0
+entry   honey_opening_1_y
     .float  0.0, 0.0, 0.0, 19.452196, 2.633333, -0.007422
     .float  -0.007422, 16.34029, 2.666667, -0.033006, -0.033006, 18.9476
     .float  8.0, 0.0, 0.0, 14.110439
 
-entry   D_279CF0
+entry   honey_opening_1_y_n
     .4byte  4
 
-entry   D_279CF4
+entry   honey_opening_1_z
     .float  0.0, 0.0, 0.0, -22.579548, 2.633333, 0.023196
     .float  0.023196, -12.206548, 2.666667, -0.253469, -0.253469, 16.899708
     .float  6.633333, -10.749434, -10.749434, 0.0, 8.0, 0.0
     .float  0.0, -5.571883
 
-entry   D_279D44
+entry   honey_opening_1_z_n
     .4byte  5
 
-entry   D_279D48
+entry   honey_opening_1_at_x
     .float  0.0, 0.0, 0.0, -1.026738, 2.633333, 0.0
     .float  0.0, -1.026738, 2.666667, 0.0, 0.0, -1.026738
     .float  8.0, 0.0, 0.0, -1.026738
 
-entry   D_279D88
+entry   honey_opening_1_at_x_n
     .4byte  4
 
-entry   D_279D8C
+entry   honey_opening_1_at_y
     .float  0.0, 0.0, 0.0, 10.713741, 2.633333, -0.021629
     .float  -0.021629, 10.713741, 2.666667, -0.00875, -0.00875, 13.825642
     .float  8.0, 0.0, 0.0, 12.984896
 
-entry   D_279DCC
+entry   honey_opening_1_at_y_n
     .4byte  4
 
-entry   D_279DD0
+entry   honey_opening_1_at_z
     .float  0.0, 0.0, 0.0, 2.040227, 2.633333, 0.0
     .float  0.0, 2.040227, 2.666667, -0.722282, -0.722282, 2.040227
     .float  8.0, 0.0, 0.0, -1.836018
 
-entry   D_279E10
+entry   honey_opening_1_at_z_n
     .4byte  4
 
-entry   D_279E14
+entry   honey_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_279E24
+entry   honey_opening_1_view_ang_n
     .4byte  1
 
-entry   D_279E28
+entry   honey_opening_1_zang
     .space  16
 
-entry   D_279E38
+entry   honey_opening_1_zang_n
     .4byte  1
 
-entry   D_279E3C
+entry   honey_opening_0_x
     .float  0.0, 0.0, 0.0, -2.625817, 2.1, 0.0
     .float  0.0, 8.692525, 2.133333, 0.0, 0.0, 21.953472
     .float  6.666667, 0.0, 0.0, 11.498584
 
-entry   D_279E7C
+entry   honey_opening_0_x_n
     .4byte  4
 
-entry   D_279E80
+entry   honey_opening_0_y
     .float  0.0, 0.0, 0.0, 10.47812, 2.1, 0.0
     .float  0.0, 11.000752, 2.133333, 0.0, 0.0, 13.199171
     .float  6.666667, 0.0, 0.0, 13.749539
 
-entry   D_279EC0
+entry   honey_opening_0_y_n
     .4byte  4
 
-entry   D_279EC4
+entry   honey_opening_0_z
     .float  0.0, 0.0, 0.0, -13.896772, 2.1, -0.630036
     .float  -0.630036, -9.077331, 2.133333, 0.0, 0.0, 13.57181
     .float  6.666667, 0.0, 0.0, -4.378043
 
-entry   D_279F04
+entry   honey_opening_0_z_n
     .4byte  4
 
-entry   D_279F08
+entry   honey_opening_0_at_x
     .float  0.0, 0.0, 0.0, -1.399938, 6.666667, 0.0
     .float  0.0, -1.703847
 
-entry   D_279F28
+entry   honey_opening_0_at_x_n
     .4byte  2
 
-entry   D_279F2C
+entry   honey_opening_0_at_y
     .float  0.0, 0.0, 0.0, 12.436592, 2.1, 0.0
     .float  0.0, 14.902666, 2.133333, 0.0, 0.0, 11.87791
     .float  3.066667, 5.948067, 5.948067, 13.125106, 3.366667, 29.785805
@@ -139,25 +139,25 @@ entry   D_279F2C
     .float  5.0, 0.0, 0.0, 6.784325, 5.333333, 0.0
     .float  0.0, 6.784325, 6.666667, 0.0, 0.0, 14.088132
 
-entry   D_279FBC
+entry   honey_opening_0_at_y_n
     .4byte  9
 
-entry   D_279FC0
+entry   honey_opening_0_at_z
     .float  0.0, 0.0, 0.0, 1.665169, 2.1, 0.0
     .float  0.0, 1.897265, 2.133333, 0.0, 0.0, 1.068967
     .float  6.666667, 0.0, 0.0, -1.737361
 
-entry   D_27A000
+entry   honey_opening_0_at_z_n
     .4byte  4
 
-entry   D_27A004
+entry   honey_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 43.860603, 6.666667, 0.0
     .float  0.0, 43.978897
 
-entry   D_27A024
+entry   honey_opening_0_view_ang_n
     .4byte  2
 
-entry   D_27A028
+entry   honey_opening_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.1, 0.0
     .float  0.0, 0.0, 2.133333, 0.0, 0.0, 0.0
     .float  3.066667, 0.0, 0.0, 0.0, 3.833333, 0.0
@@ -165,5185 +165,5183 @@ entry   D_27A028
     .float  5.333333, 0.0, 0.0, 0.0, 6.666667, 0.0
     .float  0.0, 0.0
 
-entry   D_27A0A8
+entry   honey_opening_0_zang_n
     .4byte  8
 
-entry   D_27A0AC
+entry   honey_opening_2_x
     .float  0.0, 0.22609, 0.22609, 16.258274, 2.6, 0.401726
     .float  0.401726, -0.774236, 2.633333, -2.525693, -2.525693, -14.653507
     .float  4.566667, 0.023383, 0.023383, -12.702851, 4.6, 5.286487
     .float  5.286487, 9.936127, 6.0, 0.0, 0.0, 11.918616
 
-entry   D_27A10C
+entry   honey_opening_2_x_n
     .4byte  6
 
-entry   D_27A110
+entry   honey_opening_2_y
     .float  0.0, 0.0, 0.0, 16.723303, 2.6, -0.389149
     .float  -0.389149, 17.899178, 2.633333, 0.055076, 0.055076, 13.959448
     .float  4.566667, 0.025901, 0.025901, 13.564267, 4.6, -2.936719
     .float  -2.936719, 16.67903, 6.0, 0.0, 0.0, 15.59903
 
-entry   D_27A170
+entry   honey_opening_2_y_n
     .4byte  6
 
-entry   D_27A174
+entry   honey_opening_2_z
     .float  0.0, 0.0, 0.0, -17.841978, 2.6, -0.010914
     .float  -0.010914, -21.2158, 2.633333, 0.052217, 0.052217, 7.184093
     .float  4.566667, -0.005622, -0.005622, 16.582502, 4.6, 20.007381
     .float  20.007381, -12.46773, 6.0, 0.0, 0.0, -4.278916
 
-entry   D_27A1D4
+entry   honey_opening_2_z_n
     .4byte  6
 
-entry   D_27A1D8
+entry   honey_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27A1F8
+entry   honey_opening_2_at_x_n
     .4byte  2
 
-entry   D_27A1FC
+entry   honey_opening_2_at_y
     .float  0.0, 0.0, 0.0, 10.157697, 6.0, 0.0
     .float  0.0, 13.57916
 
-entry   D_27A21C
+entry   honey_opening_2_at_y_n
     .4byte  2
 
-entry   D_27A220
+entry   honey_opening_2_at_z
     .float  0.0, 0.0, 0.0, 2.837365, 6.0, 0.0
     .float  0.0, -0.800707
 
-entry   D_27A240
+entry   honey_opening_2_at_z_n
     .4byte  2
 
-entry   D_27A244
+entry   grace_opening_0_x
     .float  0.0, 0.0, 0.0, 22.14002, 2.1, 0.013894
     .float  0.013894, 22.14002, 2.133333, 0.086836, 0.086836, -5.203085
     .float  4.666667, -0.004778, -0.004778, -5.117239, 4.7, 0.0
     .float  0.0, 11.985379, 8.0, 0.0, 0.0, 11.946061
 
-entry   D_27A2A4
+entry   grace_opening_0_x_n
     .4byte  6
 
-entry   D_27A2A8
+entry   grace_opening_0_y
     .float  0.0, 0.0, 0.0, 9.43867, 2.1, 0.061814
     .float  0.061814, 9.43867, 2.133333, 0.009431, 0.009431, 17.307663
     .float  4.666667, 0.012151, 0.012151, 17.30413, 4.7, -0.008163
     .float  -0.008163, 13.857089, 8.0, 0.0, 0.0, 13.835161
 
-entry   D_27A308
+entry   grace_opening_0_y_n
     .4byte  6
 
-entry   D_27A30C
+entry   grace_opening_0_z
     .float  0.0, 0.0, 0.0, 19.164164, 2.1, -0.014087
     .float  -0.014087, 19.164164, 2.133333, 0.023356, 0.023356, -22.596056
     .float  4.666667, -0.005815, -0.005815, -22.623297, 4.7, 0.016764
     .float  0.016764, -5.254051, 8.0, 0.0, 0.0, -5.283826
 
-entry   D_27A36C
+entry   grace_opening_0_z_n
     .4byte  6
 
-entry   D_27A370
+entry   grace_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 2.1, 0.000527
     .float  0.000527, 0.001072, 2.133333, 0.002412, 0.002412, -0.909993
     .float  4.666667, -0.004447, -0.004447, -0.903853, 4.7, -0.000086
     .float  -0.000086, -0.572244, 8.0, 0.0, 0.0, -0.577139
 
-entry   D_27A3D0
+entry   grace_opening_0_at_x_n
     .4byte  6
 
-entry   D_27A3D4
+entry   grace_opening_0_at_y
     .float  0.0, 0.0, 0.0, 12.100005, 2.1, 0.004684
     .float  0.004684, 12.109667, 2.133333, 0.014252, 0.014252, 13.992973
     .float  4.666667, 0.009606, 0.009606, 14.029222, 4.7, 0.003647
     .float  0.003647, 13.496275, 8.0, 0.0, 0.0, 13.590993
 
-entry   D_27A434
+entry   grace_opening_0_at_y_n
     .4byte  6
 
-entry   D_27A438
+entry   grace_opening_0_at_z
     .float  0.0, 0.0, 0.0, 17.669458, 2.1, 0.021644
     .float  0.021644, 0.0, 2.133333, -0.003736, -0.003736, -7.984271
     .float  4.666667, 0.007178, 0.007178, -7.982822, 4.7, -0.001899
     .float  -0.001899, -1.809267, 8.0, 0.0, 0.0, -1.809702
 
-entry   D_27A498
+entry   grace_opening_0_at_z_n
     .4byte  6
 
-entry   D_27A49C
+entry   grace_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27A4AC
+entry   grace_opening_0_view_ang_n
     .4byte  1
 
-entry   D_27A4B0
+entry   grace_opening_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27A4D0
+entry   grace_opening_0_zang_n
     .4byte  2
 
-entry   D_27A4D4
+entry   raxel_opening_1_x
     .float  0.0, 0.0, 0.0, 20.572113, 2.133333, -0.061664
     .float  -0.061664, 20.572113, 2.170335, -0.000233, -0.000233, -1.674083
     .float  5.3, -0.067323, -0.067323, -1.674083, 5.333333, -0.226505
     .float  -0.226505, 23.040707, 8.0, 0.0, 0.0, 13.792159
 
-entry   D_27A534
+entry   raxel_opening_1_x_n
     .4byte  6
 
-entry   D_27A538
+entry   raxel_opening_1_y
     .float  0.0, 0.0, 0.0, 9.331287, 2.133333, 0.056225
     .float  0.056225, 9.331287, 2.165053, 0.002638, 0.002638, 15.477356
     .float  5.3, -0.00495, -0.00495, 15.477356, 5.333333, -0.029817
     .float  -0.029817, 17.042404, 8.0, 0.0, 0.0, 13.455385
 
-entry   D_27A598
+entry   raxel_opening_1_y_n
     .4byte  6
 
-entry   D_27A59C
+entry   raxel_opening_1_z
     .float  0.0, 0.0, 0.0, 15.426291, 2.133333, -0.000881
     .float  -0.000881, 15.426291, 2.171332, -0.076235, -0.076235, -19.648012
     .float  5.3, 0.008464, 0.008464, -19.648012, 5.333333, 0.049309
     .float  0.049309, -15.573198, 8.0, 0.0, 0.0, -6.728662
 
-entry   D_27A5FC
+entry   raxel_opening_1_z_n
     .4byte  6
 
-entry   D_27A600
+entry   raxel_opening_1_at_x
     .float  0.0, 0.0, 0.0, 0.0, 2.133333, -0.01949
     .float  -0.01949, 0.0, 2.167704, 0.002146, 0.002146, -1.804615
     .float  5.3, 0.015266, 0.015266, -1.804615, 5.333333, 0.013892
     .float  0.013892, 0.0, 5.366667, 0.0, 0.0, 0.000452
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_27A670
+entry   raxel_opening_1_at_x_n
     .4byte  7
 
-entry   D_27A674
+entry   raxel_opening_1_at_y
     .float  0.0, 0.0, 0.0, 13.263702, 2.133333, 0.000897
     .float  0.000897, 13.263702, 2.171428, 0.008829, 0.008829, 13.573643
     .float  5.30056, -0.005386, -0.005386, 13.589149, 5.333948, -0.01098
     .float  -0.01098, 11.712039, 8.0, 0.0, 0.0, 11.727209
 
-entry   D_27A6D4
+entry   raxel_opening_1_at_y_n
     .4byte  6
 
-entry   D_27A6D8
+entry   raxel_opening_1_at_z
     .float  0.0, -0.803019, -0.803019, 6.302701, 2.13582, -6.812854
     .float  -6.812854, -1.662685, 2.166667, -0.247355, -0.247355, -8.458484
     .float  5.3, 0.012382, 0.012382, -8.452, 5.333333, 0.003562
     .float  0.003562, -3.131648, 5.366667, 0.0, 0.0, -3.131532
     .float  8.0, 0.0, 0.0, -3.131648
 
-entry   D_27A748
+entry   raxel_opening_1_at_z_n
     .4byte  7
 
-entry   D_27A74C
+entry   raxel_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_27A76C
+entry   raxel_opening_1_view_ang_n
     .4byte  2
 
-entry   D_27A770
+entry   raxel_opening_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27A790
+entry   raxel_opening_1_zang_n
     .4byte  2
 
-entry   D_27A794
+entry   emi_opening_2_x
     .float  0.0, 0.0, 0.0, -2.978126, 3.833333, 0.011574
     .float  0.011574, -2.93604, 3.866667, 0.147572, 0.147572, 14.384337
     .float  6.0, 0.0, 0.0, 11.155942
 
-entry   D_27A7D4
+entry   emi_opening_2_x_n
     .4byte  4
 
-entry   D_27A7D8
+entry   emi_opening_2_y
     .float  0.0, 0.0, 0.0, 2.705688, 3.833333, 0.015669
     .float  0.015669, 2.66672, 3.866667, 0.482569, 0.482569, 17.829502
     .float  6.0, 0.0, 0.0, 12.766708
 
-entry   D_27A818
+entry   emi_opening_2_y_n
     .4byte  4
 
-entry   D_27A81C
+entry   emi_opening_2_z
     .float  0.0, 0.0, 0.0, -27.253494, 3.833333, -0.010719
     .float  -0.010719, -27.295021, 3.866667, 5.298154, 5.298154, -12.949559
     .float  6.0, 0.0, 0.0, -5.913448
 
-entry   D_27A85C
+entry   emi_opening_2_z_n
     .4byte  4
 
-entry   D_27A860
+entry   emi_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 3.833333, -0.000921
     .float  -0.000921, -0.003884, 6.0, 0.0, 0.0, -0.005526
 
-entry   D_27A890
+entry   emi_opening_2_at_x_n
     .4byte  3
 
-entry   D_27A894
+entry   emi_opening_2_at_y
     .float  0.0, 0.0, 0.0, 8.640697, 3.833333, 0.015077
     .float  0.015077, 8.629736, 3.866667, 0.008444, 0.008444, 11.858101
     .float  6.0, 0.0, 0.0, 11.832645
 
-entry   D_27A8D4
+entry   emi_opening_2_at_y_n
     .4byte  4
 
-entry   D_27A8D8
+entry   emi_opening_2_at_z
     .float  0.0, 0.0, 0.0, -4.70721, 3.8, -0.009129
     .float  -0.009129, -4.721276, 3.833333, 0.19578, 0.19578, -4.742204
     .float  3.866667, 3.294144, 3.294144, -4.708224, 6.0, 0.0
     .float  0.0, -2.619658
 
-entry   D_27A928
+entry   emi_opening_2_at_z_n
     .4byte  5
 
-entry   D_27A92C
+entry   mahler_opening_1_x
     .float  0.0, 0.0, 0.0, 5.394234, 3.966667, -0.01068
     .float  -0.01068, 5.441299, 4.0, -0.026992, -0.026992, 14.285545
     .float  6.0, 0.0, 0.0, 14.299458
 
-entry   D_27A96C
+entry   mahler_opening_1_x_n
     .4byte  4
 
-entry   D_27A970
+entry   mahler_opening_1_y
     .float  0.0, 0.0, 0.0, 12.462649, 3.966667, -0.012347
     .float  -0.012347, 12.446979, 4.0, -0.015828, -0.015828, 14.5297
     .float  6.0, 0.0, 0.0, 14.505311
 
-entry   D_27A9B0
+entry   mahler_opening_1_y_n
     .4byte  4
 
-entry   D_27A9B4
+entry   mahler_opening_1_z
     .float  0.0, 0.0, 0.0, -28.1736, 3.966667, -0.024304
     .float  -0.024304, -28.202555, 4.0, -0.018479, -0.018479, -5.889761
     .float  6.0, 0.0, 0.0, -5.83188
 
-entry   D_27A9F4
+entry   mahler_opening_1_z_n
     .4byte  4
 
-entry   D_27A9F8
+entry   mahler_opening_1_at_x
     .float  0.0, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27AA18
+entry   mahler_opening_1_at_x_n
     .4byte  2
 
-entry   D_27AA1C
+entry   mahler_opening_1_at_y
     .float  0.0, 0.0, 0.0, 14.727711, 6.0, 0.0
     .float  0.0, 14.727713
 
-entry   D_27AA3C
+entry   mahler_opening_1_at_y_n
     .4byte  2
 
-entry   D_27AA40
+entry   mahler_opening_1_at_z
     .float  0.0, 0.0, 0.0, 14.414746, 3.966667, 0.031048
     .float  0.031048, 14.410757, 4.0, 0.008269, 0.008269, -1.891265
     .float  6.0, 0.0, 0.0, -1.879911
 
-entry   D_27AA80
+entry   mahler_opening_1_at_z_n
     .4byte  4
 
-entry   D_27AA84
+entry   mahler_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 20.980242, 3.966667, 0.0
     .float  0.0, 45.0
 
-entry   D_27AAA4
+entry   mahler_opening_1_view_ang_n
     .4byte  2
 
-entry   D_27AAA8
+entry   mahler_opening_1_zang
     .space  16
 
-entry   D_27AAB8
+entry   mahler_opening_1_zang_n
     .4byte  1
 
-entry   D_27AABC
+entry   mahler_opening_2_x
     .float  0.0, 0.0, 0.0, 25.851435, 1.966667, 0.052456
     .float  0.052456, 25.84424, 2.0, 3.755058, 3.755058, 12.097667
     .float  5.980475, -1.339865, -1.339865, 17.686384, 7.333333, 0.0
     .float  0.0, 12.878798
 
-entry   D_27AB0C
+entry   mahler_opening_2_x_n
     .4byte  5
 
-entry   D_27AB10
+entry   mahler_opening_2_y
     .float  0.0, 0.0, 0.0, 16.551043, 1.966667, 0.008264
     .float  0.008264, 16.585533, 2.0, 0.109777, 0.109777, 13.152281
     .float  7.333333, 0.0, 0.0, 13.756503
 
-entry   D_27AB50
+entry   mahler_opening_2_y_n
     .4byte  4
 
-entry   D_27AB54
+entry   mahler_opening_2_z
     .float  0.0, 0.0, 0.0, 27.559532, 1.966667, 0.053067
     .float  0.053067, 27.558926, 2.0, -0.488751, -0.488751, -32.296417
     .float  7.333333, 0.0, 0.0, -10.680434
 
-entry   D_27AB94
+entry   mahler_opening_2_z_n
     .4byte  4
 
-entry   D_27AB98
+entry   mahler_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 1.966667, 0.0
     .float  0.0, 0.0, 2.0, 0.0, 0.0, 0.0
     .float  7.333333, 0.0, 0.0, 0.0
 
-entry   D_27ABD8
+entry   mahler_opening_2_at_x_n
     .4byte  4
 
-entry   D_27ABDC
+entry   mahler_opening_2_at_y
     .float  0.0, 0.0, 0.0, 11.848987, 1.966667, 0.010803
     .float  0.010803, 11.851792, 2.0, 0.194148, 0.194148, 8.290895
     .float  7.333333, 0.0, 0.0, 13.115291
 
-entry   D_27AC1C
+entry   mahler_opening_2_at_y_n
     .4byte  4
 
-entry   D_27AC20
+entry   mahler_opening_2_at_z
     .float  0.0, 0.0, 0.0, 6.910885, 1.966667, 0.020083
     .float  0.020083, 6.925282, 2.0, -0.666079, -0.666079, -0.789693
     .float  7.333333, 0.0, 0.0, -4.344404
 
-entry   D_27AC60
+entry   mahler_opening_2_at_z_n
     .4byte  4
 
-entry   D_27AC64
+entry   mahler_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27AC74
+entry   mahler_opening_2_view_ang_n
     .4byte  1
 
-entry   D_27AC78
+entry   mahler_opening_2_zang
     .space  16
 
-entry   D_27AC88
+entry   mahler_opening_2_zang_n
     .4byte  1
 
-entry   D_27AC8C
+entry   sanman_opening_0_x
     .float  0.0, 0.0, 0.0, -26.038498, 2.9, 0.006474
     .float  0.006474, -26.162783, 2.933298, -0.177525, -0.177525, -14.062037
     .float  7.333333, 0.0, 0.0, -14.062037
 
-entry   D_27ACCC
+entry   sanman_opening_0_x_n
     .4byte  4
 
-entry   D_27ACD0
+entry   sanman_opening_0_y
     .float  0.0, -0.020421, -0.020421, 3.648698, 2.9, 0.004078
     .float  0.004078, 3.61499, 2.9333, -0.037335, -0.037335, 14.27086
     .float  7.333333, 0.0, 0.0, 14.27086
 
-entry   D_27AD10
+entry   sanman_opening_0_y_n
     .4byte  4
 
-entry   D_27AD14
+entry   sanman_opening_0_z
     .float  0.0, -9.970934, -9.970934, 30.764963, 2.9, -10.579363
     .float  -10.579363, 8.762923, 2.933298, -0.020025, -0.020025, -0.267465
     .float  4.633333, 0.00905, 0.00905, -0.267465, 7.333333, 0.0
     .float  0.0, -0.267465
 
-entry   D_27AD64
+entry   sanman_opening_0_z_n
     .4byte  5
 
-entry   D_27AD68
+entry   sanman_opening_0_at_x
     .float  0.0, 0.0, 0.0, -2.065914, 2.9, -0.000515
     .float  -0.000515, -2.067426, 2.933333, 0.006678, 0.006678, 0.002088
     .float  7.333333, 0.0, 0.0, -0.036341
 
-entry   D_27ADA8
+entry   sanman_opening_0_at_x_n
     .4byte  4
 
-entry   D_27ADAC
+entry   sanman_opening_0_at_y
     .float  0.0, 0.0, 0.0, 9.037832, 2.9, 0.005108
     .float  0.005108, 9.037843, 2.933944, 0.003934, 0.003934, 14.247342
     .float  4.633333, 0.007427, 0.007427, 14.248387, 7.333333, 0.0
     .float  0.0, 12.285625
 
-entry   D_27ADFC
+entry   sanman_opening_0_at_y_n
     .4byte  5
 
-entry   D_27AE00
+entry   sanman_opening_0_at_z
     .float  0.0, 0.0, 0.0, -3.779852, 2.9, 0.0
     .float  0.0, -3.779852, 2.933333, 0.0, 0.0, -0.004904
     .float  4.633333, 0.02672, 0.02672, -0.004904, 4.764272, -4.426792
     .float  -4.426792, -0.050719, 7.333333, 0.0, 0.0, -3.779852
 
-entry   D_27AE60
+entry   sanman_opening_0_at_z_n
     .4byte  6
 
-entry   D_27AE64
+entry   sanman_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27AE74
+entry   sanman_opening_0_view_ang_n
     .4byte  1
 
-entry   D_27AE78
+entry   sanman_opening_0_zang
     .space  16
 
-entry   D_27AE88
+entry   sanman_opening_0_zang_n
     .4byte  1
 
-entry   D_27AE8C
+entry   nage_24_mirror_x
     .float  0.039671, 0.0, 0.0, -41.928276, 4.206338, 0.0
     .float  0.0, -41.928276
 
-entry   D_27AEAC
+entry   nage_24_mirror_x_n
     .4byte  2
 
-entry   D_27AEB0
+entry   nage_24_mirror_y
     .float  0.033333, 0.0, 0.0, 5.393964, 4.2, 0.0
     .float  0.0, 5.393964
 
-entry   D_27AED0
+entry   nage_24_mirror_y_n
     .4byte  2
 
-entry   D_27AED4
+entry   nage_24_mirror_z
     .float  0.033333, 0.0, 0.0, -34.250782, 4.2, 0.0
     .float  0.0, -34.250782
 
-entry   D_27AEF4
+entry   nage_24_mirror_z_n
     .4byte  2
 
-entry   D_27AEF8
+entry   nage_24_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.065068, 4.2, 0.0
     .float  0.0, -4.476
 
-entry   D_27AF18
+entry   nage_24_mirror_at_x_n
     .4byte  2
 
-entry   D_27AF1C
+entry   nage_24_mirror_at_y
     .float  0.033333, 0.0, 0.0, 11.613483, 3.933333, 0.0
     .float  0.0, 11.613483
 
-entry   D_27AF3C
+entry   nage_24_mirror_at_y_n
     .4byte  2
 
-entry   D_27AF40
+entry   nage_24_mirror_at_z
     .float  0.033333, 0.0, 0.0, -5.935248, 3.933333, 0.0
     .float  0.0, -14.563276
 
-entry   D_27AF60
+entry   nage_24_mirror_at_z_n
     .4byte  2
 
-entry   D_27AF64
+entry   nage_24_mirror_view_ang
     .float  0.033333, 5.470923, 5.470923, 33.36654, 2.169251, 0.0
     .float  0.0, 41.360855, 3.803115, 0.0, 0.0, 41.360855
     .float  4.2, 0.0, 0.0, 45.0
 
-entry   D_27AFA4
+entry   nage_24_mirror_view_ang_n
     .4byte  4
 
-entry   D_27AFA8
+entry   nage_24_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.2, 0.0
     .float  0.0, 0.0
 
-entry   D_27AFC8
+entry   nage_24_mirror_zang_n
     .4byte  2
 
-entry   D_27AFCC
+entry   nage_24_x
     .float  0.039671, 0.0, 0.0, 36.101154, 4.206338, 0.0
     .float  0.0, 36.101154
 
-entry   D_27AFEC
+entry   nage_24_x_n
     .4byte  2
 
-entry   D_27AFF0
+entry   nage_24_y
     .float  0.033333, 0.0, 0.0, 5.393964, 4.2, 0.0
     .float  0.0, 5.393964
 
-entry   D_27B010
+entry   nage_24_y_n
     .4byte  2
 
-entry   D_27B014
+entry   nage_24_z
     .float  0.033333, 0.0, 0.0, -34.250782, 4.2, 0.0
     .float  0.0, -34.250782
 
-entry   D_27B034
+entry   nage_24_z_n
     .4byte  2
 
-entry   D_27B038
+entry   nage_24_at_x
     .float  0.033333, 0.0, 0.0, 0.065068, 4.2, 0.0
     .float  0.0, -4.476
 
-entry   D_27B058
+entry   nage_24_at_x_n
     .4byte  2
 
-entry   D_27B05C
+entry   nage_24_at_y
     .float  0.033333, 0.0, 0.0, 11.613483, 3.933333, 0.0
     .float  0.0, 11.613483
 
-entry   D_27B07C
+entry   nage_24_at_y_n
     .4byte  2
 
-entry   D_27B080
+entry   nage_24_at_z
     .float  0.033333, 0.0, 0.0, -5.935248, 3.933333, 0.0
     .float  0.0, -14.563276
 
-entry   D_27B0A0
+entry   nage_24_at_z_n
     .4byte  2
 
-entry   D_27B0A4
+entry   nage_24_view_ang
     .float  0.033333, 5.470923, 5.470923, 33.36654, 2.169251, 0.0
     .float  0.0, 41.360855, 3.803115, 0.0, 0.0, 41.360855
     .float  4.2, 0.0, 0.0, 45.0
 
-entry   D_27B0E4
+entry   nage_24_view_ang_n
     .4byte  4
 
-entry   D_27B0E8
+entry   nage_24_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.2, 0.0
     .float  0.0, 0.0
 
-entry   D_27B108
+entry   nage_24_zang_n
     .4byte  2
 
-entry   D_27B10C
+entry   opening_3_x
     .float  0.033333, 0.0, 0.0, 0.0, 1.433333, 0.050374
     .float  0.050374, 0.0, 1.466667, -0.005846, -0.005846, 24.866396
     .float  3.302646, -0.173383, -0.173383, 24.810406, 3.335234, -0.054227
     .float  -0.054227, -0.005574, 7.333333, 0.0, 0.0, 0.0
 
-entry   D_27B16C
+entry   opening_3_x_n
     .4byte  6
 
-entry   D_27B170
+entry   opening_3_y
     .float  0.033333, 0.0, 0.0, 24.28512, 1.433333, 0.114969
     .float  0.114969, 14.181783, 1.466667, 0.711481, 0.711481, 0.886018
     .float  3.266669, -0.039516, -0.039516, 1.056286, 3.299257, 0.028082
     .float  0.028082, 16.149422, 7.333333, 0.0, 0.0, 16.150692
 
-entry   D_27B1D0
+entry   opening_3_y_n
     .4byte  6
 
-entry   D_27B1D4
+entry   opening_3_z
     .float  0.033333, 0.0, 0.0, -46.30887, 1.433333, -0.159743
     .float  -0.159743, -29.058666, 1.466667, -0.207052, -0.207052, -12.279685
     .float  3.302924, 0.030635, 0.030635, -12.35774, 3.335512, -0.010634
     .float  -0.010634, -22.777245, 7.333333, 0.0, 0.0, -22.778221
 
-entry   D_27B234
+entry   opening_3_z_n
     .4byte  6
 
-entry   D_27B238
+entry   opening_3_at_x
     .float  0.033333, 0.0, 0.0, -0.354572, 1.433333, -0.008194
     .float  -0.008194, -0.354572, 1.466667, 0.003737, 0.003737, -0.050955
     .float  7.333333, 0.0, 0.0, -0.051
 
-entry   D_27B278
+entry   opening_3_at_x_n
     .4byte  4
 
-entry   D_27B27C
+entry   opening_3_at_y
     .float  0.033333, 0.0, 0.0, 11.181109, 1.433333, 0.0006
     .float  0.0006, 11.186613, 1.466667, 0.019015, 0.019015, 14.74091
     .float  7.333333, 0.0, 0.0, 14.734152
 
-entry   D_27B2BC
+entry   opening_3_at_y_n
     .4byte  4
 
-entry   D_27B2C0
+entry   opening_3_at_z
     .float  0.033333, 0.0, 0.0, 6.609209, 1.433333, 0.001082
     .float  0.001082, 6.609209, 1.466667, -0.000065, -0.000065, -3.890104
     .float  7.333333, 0.0, 0.0, -3.896068
 
-entry   D_27B300
+entry   opening_3_at_z_n
     .4byte  4
 
-entry   D_27B304
+entry   opening_3_view_ang
     .float  0.033333, 0.0, 0.0, 44.718132, 7.333333, 0.0
     .float  0.0, 44.718132
 
-entry   D_27B324
+entry   opening_3_view_ang_n
     .4byte  2
 
-entry   D_27B328
+entry   opening_3_zang
     .float  0.033333, 0.0, 0.0, 0.0, 1.433333, 0.001381
     .float  0.001381, 0.0, 1.466667, -0.001989, -0.001989, 13.419388
     .float  3.270213, 0.0061, 0.0061, 13.340327, 3.304425, 0.030549
     .float  0.030549, 0.066491, 7.333333, 0.0, 0.0, 0.0
 
-entry   D_27B388
+entry   opening_3_zang_n
     .4byte  6
 
-entry   D_27B38C
+entry   sanman_opening_2_x
     .float  0.0, 0.0, 0.0, 8.106875, 2.766667, 0.002283
     .float  0.002283, 8.106875, 3.666667, 5.386464, 5.386464, 3.628888
     .float  6.0, 0.0, 0.0, 12.973203
 
-entry   D_27B3CC
+entry   sanman_opening_2_x_n
     .4byte  4
 
-entry   D_27B3D0
+entry   sanman_opening_2_y
     .float  0.0, 0.0, 0.0, 11.971262, 2.766667, 0.051755
     .float  0.051755, 11.971262, 3.666667, -0.18141, -0.18141, 12.161032
     .float  6.0, 0.0, 0.0, 11.384703
 
-entry   D_27B410
+entry   sanman_opening_2_y_n
     .4byte  4
 
-entry   D_27B414
+entry   sanman_opening_2_z
     .float  0.0, 0.0, 0.0, -27.818092, 2.766667, 0.028388
     .float  0.028388, -27.818092, 3.666667, 6.727359, 6.727359, -14.719803
     .float  6.0, 0.0, 0.0, -6.066299
 
-entry   D_27B454
+entry   sanman_opening_2_z_n
     .4byte  4
 
-entry   D_27B458
+entry   sanman_opening_2_at_x
     .float  0.0, 0.0, 0.0, -0.396356, 3.366667, 0.01601
     .float  0.01601, -3.116779, 6.0, 0.0, 0.0, -0.300294
 
-entry   D_27B488
+entry   sanman_opening_2_at_x_n
     .4byte  3
 
-entry   D_27B48C
+entry   sanman_opening_2_at_y
     .float  0.0, 0.0, 0.0, 12.161453, 3.366667, 0.040607
     .float  0.040607, 12.305203, 6.0, 0.0, 0.0, 12.405097
 
-entry   D_27B4BC
+entry   sanman_opening_2_at_y_n
     .4byte  3
 
-entry   D_27B4C0
+entry   sanman_opening_2_at_z
     .float  0.0, 0.0, 0.0, 3.101081, 3.366667, -0.780815
     .float  -0.780815, -3.754479, 6.0, 0.0, 0.0, -1.58381
 
-entry   D_27B4F0
+entry   sanman_opening_2_at_z_n
     .4byte  3
 
-entry   D_27B4F4
+entry   sanman_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27B504
+entry   sanman_opening_2_view_ang_n
     .4byte  1
 
-entry   D_27B508
+entry   sanman_opening_2_zang
     .space  16
 
-entry   D_27B518
+entry   sanman_opening_2_zang_n
     .4byte  1
 
-entry   D_27B51C
+entry   nage_4_x
     .float  -0.333333, 0.0, 0.0, 42.251797, 2.4, 0.0
     .float  0.0, 42.251797
 
-entry   D_27B53C
+entry   nage_4_x_n
     .4byte  2
 
-entry   D_27B540
+entry   nage_4_y
     .float  -0.333333, 0.0, 0.0, 14.877381, 2.4, 0.0
     .float  0.0, 14.877381
 
-entry   D_27B560
+entry   nage_4_y_n
     .4byte  2
 
-entry   D_27B564
+entry   nage_4_z
     .float  -0.333333, 0.0, 0.0, 7.600582, 2.4, 0.0
     .float  0.0, 7.600582
 
-entry   D_27B584
+entry   nage_4_z_n
     .4byte  2
 
-entry   D_27B588
+entry   nage_4_at_x
     .float  -0.333333, 0.0, 0.0, -0.265612, 2.4, 0.0
     .float  0.0, -0.265612
 
-entry   D_27B5A8
+entry   nage_4_at_x_n
     .4byte  2
 
-entry   D_27B5AC
+entry   nage_4_at_y
     .float  -0.333333, 0.0, 0.0, 10.555835, 2.4, 0.0
     .float  0.0, 12.131366
 
-entry   D_27B5CC
+entry   nage_4_at_y_n
     .4byte  2
 
-entry   D_27B5D0
+entry   nage_4_at_z
     .float  -0.333333, 0.0, 0.0, -6.807189, 1.00139, 0.248689
     .float  0.248689, -12.182365, 1.045788, 26.956966, 26.956966, -11.312441
     .float  2.4, 0.0, 0.0, -0.401796
 
-entry   D_27B610
+entry   nage_4_at_z_n
     .4byte  4
 
-entry   D_27B614
+entry   nage_4_view_ang
     .float  -0.333333, 0.0, 0.0, 27.626099, 2.4, 0.0
     .float  0.0, 45.0
 
-entry   D_27B634
+entry   nage_4_view_ang_n
     .4byte  2
 
-entry   D_27B638
+entry   nage_4_zang
     .float  -0.333333, 0.0, 0.0, 0.0, 2.4, 0.0
     .float  0.0, 0.0
 
-entry   D_27B658
+entry   nage_4_zang_n
     .4byte  2
 
-entry   D_27B65C
+entry   nage_4_mirror_x
     .float  -0.333333, 0.0, 0.0, -41.643158, 2.4, 0.0
     .float  0.0, -41.643158
 
-entry   D_27B67C
+entry   nage_4_mirror_x_n
     .4byte  2
 
-entry   D_27B680
+entry   nage_4_mirror_y
     .float  -0.333333, 0.0, 0.0, 14.877381, 2.4, 0.0
     .float  0.0, 14.877381
 
-entry   D_27B6A0
+entry   nage_4_mirror_y_n
     .4byte  2
 
-entry   D_27B6A4
+entry   nage_4_mirror_z
     .float  -0.333333, 0.0, 0.0, 7.600582, 2.4, 0.0
     .float  0.0, 7.600582
 
-entry   D_27B6C4
+entry   nage_4_mirror_z_n
     .4byte  2
 
-entry   D_27B6C8
+entry   nage_4_mirror_at_x
     .float  -0.333333, 0.0, 0.0, -0.265612, 2.4, 0.0
     .float  0.0, -0.265612
 
-entry   D_27B6E8
+entry   nage_4_mirror_at_x_n
     .4byte  2
 
-entry   D_27B6EC
+entry   nage_4_mirror_at_y
     .float  -0.333333, 0.0, 0.0, 10.555835, 2.4, 0.0
     .float  0.0, 12.131366
 
-entry   D_27B70C
+entry   nage_4_mirror_at_y_n
     .4byte  2
 
-entry   D_27B710
+entry   nage_4_mirror_at_z
     .float  -0.333333, 0.0, 0.0, -6.807189, 1.00139, 0.248689
     .float  0.248689, -12.182365, 1.045788, 26.956966, 26.956966, -11.312441
     .float  2.4, 0.0, 0.0, -0.401796
 
-entry   D_27B750
+entry   nage_4_mirror_at_z_n
     .4byte  4
 
-entry   D_27B754
+entry   nage_4_mirror_view_ang
     .float  -0.333333, 0.0, 0.0, 27.626099, 2.4, 0.0
     .float  0.0, 45.0
 
-entry   D_27B774
+entry   nage_4_mirror_view_ang_n
     .4byte  2
 
-entry   D_27B778
+entry   nage_4_mirror_zang
     .float  -0.333333, 0.0, 0.0, 0.0, 2.4, 0.0
     .float  0.0, 0.0
 
-entry   D_27B798
+entry   nage_4_mirror_zang_n
     .4byte  2
 
-entry   D_27B79C
+entry   nage_9_x
     .float  0.0, 0.0, 0.0, 35.77141, 4.466667, 0.0
     .float  0.0, 35.77141
 
-entry   D_27B7BC
+entry   nage_9_x_n
     .4byte  2
 
-entry   D_27B7C0
+entry   nage_9_y
     .float  0.0, 0.0, 0.0, 7.932889, 4.466667, 0.0
     .float  0.0, 7.932889
 
-entry   D_27B7E0
+entry   nage_9_y_n
     .4byte  2
 
-entry   D_27B7E4
+entry   nage_9_z
     .float  0.0, 0.0, 0.0, -35.73538, 4.466667, 0.0
     .float  0.0, -35.73538
 
-entry   D_27B804
+entry   nage_9_z_n
     .4byte  2
 
-entry   D_27B808
+entry   nage_9_at_x
     .float  0.0, 0.0, 0.0, 0.155174, 4.466667, 0.0
     .float  0.0, 0.155174
 
-entry   D_27B828
+entry   nage_9_at_x_n
     .4byte  2
 
-entry   D_27B82C
+entry   nage_9_at_y
     .float  0.0, 0.0, 0.0, 13.16435, 1.033333, 0.021336
     .float  0.021336, 13.16435, 1.663467, -2.53438, -2.53438, 14.842886
     .float  2.327612, -2.313206, -2.313206, 5.440088, 4.466667, 0.0
     .float  0.0, 10.155962
 
-entry   D_27B87C
+entry   nage_9_at_y_n
     .4byte  5
 
-entry   D_27B880
+entry   nage_9_at_z
     .float  0.0, -7.797567, -7.797567, -9.214298, 4.466667, 0.0
     .float  0.0, -19.50866
 
-entry   D_27B8A0
+entry   nage_9_at_z_n
     .4byte  2
 
-entry   D_27B8A4
+entry   nage_9_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27B8B4
+entry   nage_9_view_ang_n
     .4byte  1
 
-entry   D_27B8B8
+entry   nage_9_zang
     .space  16
 
-entry   D_27B8C8
+entry   nage_9_zang_n
     .4byte  1
 
-entry   D_27B8CC
+entry   nage_9_mirror_x
     .float  0.0, 0.0, 0.0, -35.236282, 4.466667, 0.0
     .float  0.0, -35.236282
 
-entry   D_27B8EC
+entry   nage_9_mirror_x_n
     .4byte  2
 
-entry   D_27B8F0
+entry   nage_9_mirror_y
     .float  0.0, 0.0, 0.0, 7.932889, 4.466667, 0.0
     .float  0.0, 7.932889
 
-entry   D_27B910
+entry   nage_9_mirror_y_n
     .4byte  2
 
-entry   D_27B914
+entry   nage_9_mirror_z
     .float  0.0, 0.0, 0.0, -35.73538, 4.466667, 0.0
     .float  0.0, -35.73538
 
-entry   D_27B934
+entry   nage_9_mirror_z_n
     .4byte  2
 
-entry   D_27B938
+entry   nage_9_mirror_at_x
     .float  0.0, 0.0, 0.0, 0.155174, 4.466667, 0.0
     .float  0.0, 0.155174
 
-entry   D_27B958
+entry   nage_9_mirror_at_x_n
     .4byte  2
 
-entry   D_27B95C
+entry   nage_9_mirror_at_y
     .float  0.0, 0.0, 0.0, 13.16435, 1.033333, 0.021336
     .float  0.021336, 13.16435, 1.663467, -2.53438, -2.53438, 14.842886
     .float  2.327612, -2.313206, -2.313206, 5.440088, 4.466667, 0.0
     .float  0.0, 10.155962
 
-entry   D_27B9AC
+entry   nage_9_mirror_at_y_n
     .4byte  5
 
-entry   D_27B9B0
+entry   nage_9_mirror_at_z
     .float  0.0, -7.797567, -7.797567, -9.214298, 4.466667, 0.0
     .float  0.0, -19.50866
 
-entry   D_27B9D0
+entry   nage_9_mirror_at_z_n
     .4byte  2
 
-entry   D_27B9D4
+entry   nage_9_mirror_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27B9E4
+entry   nage_9_mirror_view_ang_n
     .4byte  1
 
-entry   D_27B9E8
+entry   nage_9_mirror_zang
     .space  16
 
-entry   D_27B9F8
+entry   nage_9_mirror_zang_n
     .4byte  1
 
-entry   D_27B9FC
+entry   mahler_opening_0_x
     .float  0.0, 0.0, 0.0, -3.448767, 4.366667, 4.150974
     .float  4.150974, 16.628336, 8.0, 0.0, 0.0, 12.164149
 
-entry   D_27BA2C
+entry   mahler_opening_0_x_n
     .4byte  3
 
-entry   D_27BA30
+entry   mahler_opening_0_y
     .float  0.0, 0.0, 0.0, 18.012035, 2.566667, -5.017203
     .float  -5.017203, 5.027013, 5.666667, 0.226789, 0.226789, 9.839774
     .float  8.0, 0.0, 0.0, 9.939579
 
-entry   D_27BA70
+entry   mahler_opening_0_y_n
     .4byte  4
 
-entry   D_27BA74
+entry   mahler_opening_0_z
     .float  0.0, -3.774941, -3.774941, -11.732726, 8.0, 0.0
     .float  0.0, -8.294415
 
-entry   D_27BA94
+entry   mahler_opening_0_z_n
     .4byte  2
 
-entry   D_27BA98
+entry   mahler_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27BAB8
+entry   mahler_opening_0_at_x_n
     .4byte  2
 
-entry   D_27BABC
+entry   mahler_opening_0_at_y
     .float  0.0, 0.0, 0.0, 14.862076, 8.0, 0.0
     .float  0.0, 12.336412
 
-entry   D_27BADC
+entry   mahler_opening_0_at_y_n
     .4byte  2
 
-entry   D_27BAE0
+entry   mahler_opening_0_at_z
     .float  0.0, 0.0, 0.0, 1.687558, 8.0, 0.0
     .float  0.0, -2.287626
 
-entry   D_27BB00
+entry   mahler_opening_0_at_z_n
     .4byte  2
 
-entry   D_27BB04
+entry   mahler_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_27BB24
+entry   mahler_opening_0_view_ang_n
     .4byte  2
 
-entry   D_27BB28
+entry   mahler_opening_0_zang
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_27BB38
+entry   mahler_opening_0_zang_n
     .4byte  1
 
-entry   D_27BB3C
+entry   nage_20_mirror_x
     .float  0.033333, 0.0, 0.0, -32.48433, 6.1, 0.0
     .float  0.0, -32.48433
 
-entry   D_27BB5C
+entry   nage_20_mirror_x_n
     .4byte  2
 
-entry   D_27BB60
+entry   nage_20_mirror_y
     .float  0.033333, 0.0, 0.0, 34.29314, 6.1, 0.0
     .float  0.0, 34.293575
 
-entry   D_27BB80
+entry   nage_20_mirror_y_n
     .4byte  2
 
-entry   D_27BB84
+entry   nage_20_mirror_z
     .float  0.033333, 0.0, 0.0, 34.784718, 6.1, 0.0
     .float  0.0, 34.78512
 
-entry   D_27BBA4
+entry   nage_20_mirror_z_n
     .4byte  2
 
-entry   D_27BBA8
+entry   nage_20_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.127, 6.1, 0.0
     .float  0.0, 0.127
 
-entry   D_27BBC8
+entry   nage_20_mirror_at_x_n
     .4byte  2
 
-entry   D_27BBCC
+entry   nage_20_mirror_at_y
     .float  0.033333, -0.277945, -0.277945, 11.875854, 1.244083, 2.724045
     .float  2.724045, 12.804637, 2.166667, -2.171435, -2.171435, 17.68715
     .float  2.766667, -2.502805, -2.502805, 9.498446, 6.1, 0.0
     .float  0.0, 7.842782
 
-entry   D_27BC1C
+entry   nage_20_mirror_at_y_n
     .4byte  5
 
-entry   D_27BC20
+entry   nage_20_mirror_at_z
     .float  0.024105, 2.983403, 2.983403, -6.897, 6.1, 0.0
     .float  0.0, 7.081719
 
-entry   D_27BC40
+entry   nage_20_mirror_at_z_n
     .4byte  2
 
-entry   D_27BC44
+entry   nage_20_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 2.414062, -6.946493
     .float  -6.946493, 44.89258, 2.766667, -27.658562, -27.658562, 26.012918
     .float  3.097629, 0.0, 0.0, 25.986103, 6.1, 0.0
     .float  0.0, 26.012918
 
-entry   D_27BC94
+entry   nage_20_mirror_view_ang_n
     .4byte  5
 
-entry   D_27BC98
+entry   nage_20_mirror_zang
     .float  0.033333, 0.0, 0.0, -0.000635, 6.1, 0.0
     .float  0.0, -0.000635
 
-entry   D_27BCB8
+entry   nage_20_mirror_zang_n
     .4byte  2
 
-entry   D_27BCBC
+entry   nage_20_x
     .float  0.033333, 0.0, 0.0, 31.935747, 6.1, 0.0
     .float  0.0, 31.935747
 
-entry   D_27BCDC
+entry   nage_20_x_n
     .4byte  2
 
-entry   D_27BCE0
+entry   nage_20_y
     .float  0.033333, 0.0, 0.0, 34.29314, 6.1, 0.0
     .float  0.0, 34.293575
 
-entry   D_27BD00
+entry   nage_20_y_n
     .4byte  2
 
-entry   D_27BD04
+entry   nage_20_z
     .float  0.033333, 0.0, 0.0, 34.784718, 6.1, 0.0
     .float  0.0, 34.78512
 
-entry   D_27BD24
+entry   nage_20_z_n
     .4byte  2
 
-entry   D_27BD28
+entry   nage_20_at_x
     .float  0.033333, 0.0, 0.0, 0.127, 6.1, 0.0
     .float  0.0, 0.127
 
-entry   D_27BD48
+entry   nage_20_at_x_n
     .4byte  2
 
-entry   D_27BD4C
+entry   nage_20_at_y
     .float  0.033333, -0.277945, -0.277945, 11.875854, 1.244083, 2.724045
     .float  2.724045, 12.804637, 2.166667, -2.171435, -2.171435, 17.68715
     .float  2.766667, -2.502805, -2.502805, 9.498446, 6.1, 0.0
     .float  0.0, 7.842782
 
-entry   D_27BD9C
+entry   nage_20_at_y_n
     .4byte  5
 
-entry   D_27BDA0
+entry   nage_20_at_z
     .float  0.024105, 2.983403, 2.983403, -6.897, 6.1, 0.0
     .float  0.0, 7.081719
 
-entry   D_27BDC0
+entry   nage_20_at_z_n
     .4byte  2
 
-entry   D_27BDC4
+entry   nage_20_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 2.414062, -6.946493
     .float  -6.946493, 44.89258, 2.766667, -27.658562, -27.658562, 26.012918
     .float  3.097629, 0.0, 0.0, 25.986103, 6.1, 0.0
     .float  0.0, 26.012918
 
-entry   D_27BE14
+entry   nage_20_view_ang_n
     .4byte  5
 
-entry   D_27BE18
+entry   nage_20_zang
     .float  0.033333, 0.0, 0.0, -0.000635, 6.1, 0.0
     .float  0.0, -0.000635
 
-entry   D_27BE38
+entry   nage_20_zang_n
     .4byte  2
 
-entry   D_27BE3C
+entry   nage_17_x
     .float  0.033333, -9.356716, -9.356716, -33.673992, 4.1, 0.0
     .float  0.0, -25.459242
 
-entry   D_27BE5C
+entry   nage_17_x_n
     .4byte  2
 
-entry   D_27BE60
+entry   nage_17_y
     .float  0.033333, -8.060169, -8.060169, 43.65838, 4.1, 0.0
     .float  0.0, 9.883576
 
-entry   D_27BE80
+entry   nage_17_y_n
     .4byte  2
 
-entry   D_27BE84
+entry   nage_17_z
     .float  0.033333, -0.240198, -0.240198, -45.60218, 4.1, 0.0
     .float  0.0, -7.485768
 
-entry   D_27BEA4
+entry   nage_17_z_n
     .4byte  2
 
-entry   D_27BEA8
+entry   nage_17_at_x
     .float  0.033333, 0.0, 0.0, 0.026165, 4.1, 0.0
     .float  0.0, 0.026165
 
-entry   D_27BEC8
+entry   nage_17_at_x_n
     .4byte  2
 
-entry   D_27BECC
+entry   nage_17_at_y
     .float  0.033333, 2.318102, 2.318102, 11.789195, 1.906075, -1.581248
     .float  -1.581248, 16.10466, 2.758445, 0.021152, 0.021152, 7.480118
     .float  4.1, 0.0, 0.0, 7.471113
 
-entry   D_27BF0C
+entry   nage_17_at_y_n
     .4byte  4
 
-entry   D_27BF10
+entry   nage_17_at_z
     .float  0.033333, 0.0, 0.0, -4.564684, 4.1, 0.0
     .float  0.0, -10.076376
 
-entry   D_27BF30
+entry   nage_17_at_z_n
     .4byte  2
 
-entry   D_27BF34
+entry   nage_17_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.1, 0.0
     .float  0.0, 45.0
 
-entry   D_27BF54
+entry   nage_17_view_ang_n
     .4byte  2
 
-entry   D_27BF58
+entry   nage_17_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.1, 0.0
     .float  0.0, 0.0
 
-entry   D_27BF78
+entry   nage_17_zang_n
     .4byte  2
 
-entry   D_27BF7C
+entry   nage_17_mirror_x
     .float  0.033333, 0.681668, 0.681668, 35.99003, 4.1, 0.0
     .float  0.0, 24.66487
 
-entry   D_27BF9C
+entry   nage_17_mirror_x_n
     .4byte  2
 
-entry   D_27BFA0
+entry   nage_17_mirror_y
     .float  0.033333, -8.060169, -8.060169, 43.65838, 4.1, 0.0
     .float  0.0, 9.883576
 
-entry   D_27BFC0
+entry   nage_17_mirror_y_n
     .4byte  2
 
-entry   D_27BFC4
+entry   nage_17_mirror_z
     .float  0.033333, -0.240198, -0.240198, -45.60218, 4.1, 0.0
     .float  0.0, -7.485768
 
-entry   D_27BFE4
+entry   nage_17_mirror_z_n
     .4byte  2
 
-entry   D_27BFE8
+entry   nage_17_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.026165, 4.1, 0.0
     .float  0.0, 0.026165
 
-entry   D_27C008
+entry   nage_17_mirror_at_x_n
     .4byte  2
 
-entry   D_27C00C
+entry   nage_17_mirror_at_y
     .float  0.033333, 2.318102, 2.318102, 11.789195, 1.906075, -1.581248
     .float  -1.581248, 16.10466, 2.758445, 0.021152, 0.021152, 7.480118
     .float  4.1, 0.0, 0.0, 7.471113
 
-entry   D_27C04C
+entry   nage_17_mirror_at_y_n
     .4byte  4
 
-entry   D_27C050
+entry   nage_17_mirror_at_z
     .float  0.033333, 0.0, 0.0, -4.564684, 4.1, 0.0
     .float  0.0, -10.076376
 
-entry   D_27C070
+entry   nage_17_mirror_at_z_n
     .4byte  2
 
-entry   D_27C074
+entry   nage_17_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.1, 0.0
     .float  0.0, 45.0
 
-entry   D_27C094
+entry   nage_17_mirror_view_ang_n
     .4byte  2
 
-entry   D_27C098
+entry   nage_17_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.1, 0.0
     .float  0.0, 0.0
 
-entry   D_27C0B8
+entry   nage_17_mirror_zang_n
     .4byte  2
 
-entry   D_27C0BC
+entry   nage_30_mirror_x
     .float  0.0, 0.0, 0.0, -39.030388, 0.866667, 11.427391
     .float  11.427391, -13.880043, 6.066667, 0.0, 0.0, 30.295784
 
-entry   D_27C0EC
+entry   nage_30_mirror_x_n
     .4byte  3
 
-entry   D_27C0F0
+entry   nage_30_mirror_y
     .float  0.0, 0.0, 0.0, 12.670809, 0.866667, 1.190282
     .float  1.190282, 30.412178, 6.066667, 0.0, 0.0, 19.891853
 
-entry   D_27C120
+entry   nage_30_mirror_y_n
     .4byte  3
 
-entry   D_27C124
+entry   nage_30_mirror_z
     .float  0.0, 0.0, 0.0, -7.56886, 0.866667, 2.734582
     .float  2.734582, 20.358444, 6.066667, 0.0, 0.0, 9.020939
 
-entry   D_27C154
+entry   nage_30_mirror_z_n
     .4byte  3
 
-entry   D_27C158
+entry   nage_30_mirror_at_x
     .float  0.0, 0.0, 0.0, 0.0, 4.266667, -0.995441
     .float  -0.995441, 0.0, 4.5, -2.488334, -2.488334, -4.479485
     .float  6.066667, 0.0, 0.0, -4.479
 
-entry   D_27C198
+entry   nage_30_mirror_at_x_n
     .4byte  4
 
-entry   D_27C19C
+entry   nage_30_mirror_at_y
     .float  0.0, 0.0, 0.0, 8.588182, 4.266667, -0.615902
     .float  -0.615902, 8.588182, 4.5, -1.539546, -1.539546, 5.816623
     .float  6.066667, 0.0, 0.0, 5.817
 
-entry   D_27C1DC
+entry   nage_30_mirror_at_y_n
     .4byte  4
 
-entry   D_27C1E0
+entry   nage_30_mirror_at_z
     .float  0.0, 0.0, 0.0, -9.201, 4.266667, 1.746595
     .float  1.746595, -9.201, 4.5, 4.366667, 4.366667, -1.341321
     .float  6.066667, 0.0, 0.0, -1.341
 
-entry   D_27C220
+entry   nage_30_mirror_at_z_n
     .4byte  4
 
-entry   D_27C224
+entry   nage_30_mirror_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 4.266667, -3.55391
     .float  -3.55391, 45.0, 4.5, 0.0, 0.0, 29.007404
     .float  6.066667, 0.0, 0.0, 45.0
 
-entry   D_27C264
+entry   nage_30_mirror_view_ang_n
     .4byte  4
 
-entry   D_27C268
+entry   nage_30_mirror_zang
     .space  16
 
-entry   D_27C278
+entry   nage_30_mirror_zang_n
     .4byte  1
 
-entry   D_27C27C
+entry   nage_30_x
     .float  0.0, 0.0, 0.0, 38.912994, 0.866667, -15.58982
     .float  -15.58982, 15.42155, 6.066667, 0.0, 0.0, -30.0699
 
-entry   D_27C2AC
+entry   nage_30_x_n
     .4byte  3
 
-entry   D_27C2B0
+entry   nage_30_y
     .float  0.0, 0.0, 0.0, 12.670809, 0.866667, 1.190282
     .float  1.190282, 30.412178, 6.066667, 0.0, 0.0, 19.891853
 
-entry   D_27C2E0
+entry   nage_30_y_n
     .4byte  3
 
-entry   D_27C2E4
+entry   nage_30_z
     .float  0.0, 0.0, 0.0, -7.56886, 0.866667, 2.734582
     .float  2.734582, 20.358444, 6.066667, 0.0, 0.0, 9.020939
 
-entry   D_27C314
+entry   nage_30_z_n
     .4byte  3
 
-entry   D_27C318
+entry   nage_30_at_x
     .float  0.0, 0.0, 0.0, 0.0, 4.266667, -0.995441
     .float  -0.995441, 0.0, 4.5, -2.488334, -2.488334, -4.479485
     .float  6.066667, 0.0, 0.0, -4.479
 
-entry   D_27C358
+entry   nage_30_at_x_n
     .4byte  4
 
-entry   D_27C35C
+entry   nage_30_at_y
     .float  0.0, 0.0, 0.0, 8.588182, 4.266667, -0.615902
     .float  -0.615902, 8.588182, 4.5, -1.539546, -1.539546, 5.816623
     .float  6.066667, 0.0, 0.0, 5.817
 
-entry   D_27C39C
+entry   nage_30_at_y_n
     .4byte  4
 
-entry   D_27C3A0
+entry   nage_30_at_z
     .float  0.0, 0.0, 0.0, -9.201, 4.266667, 1.746595
     .float  1.746595, -9.201, 4.5, 4.366667, 4.366667, -1.341321
     .float  6.066667, 0.0, 0.0, -1.341
 
-entry   D_27C3E0
+entry   nage_30_at_z_n
     .4byte  4
 
-entry   D_27C3E4
+entry   nage_30_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 4.266667, -3.55391
     .float  -3.55391, 45.0, 4.5, 0.0, 0.0, 29.007404
     .float  6.066667, 0.0, 0.0, 45.0
 
-entry   D_27C424
+entry   nage_30_view_ang_n
     .4byte  4
 
-entry   D_27C428
+entry   nage_30_zang
     .space  16
 
-entry   D_27C438
+entry   nage_30_zang_n
     .4byte  1
 
-entry   D_27C43C
+entry   nage_16_mirror_x
     .float  0.033333, 0.0, 0.0, -19.081034, 3.833333, 0.0
     .float  0.0, -3.875214
 
-entry   D_27C45C
+entry   nage_16_mirror_x_n
     .4byte  2
 
-entry   D_27C460
+entry   nage_16_mirror_y
     .float  0.033333, 0.0, 0.0, 29.96471, 3.833333, 0.0
     .float  0.0, 17.843914
 
-entry   D_27C480
+entry   nage_16_mirror_y_n
     .4byte  2
 
-entry   D_27C484
+entry   nage_16_mirror_z
     .float  0.033333, 0.0, 0.0, -31.462194, 3.833333, 0.0
     .float  0.0, -52.510303
 
-entry   D_27C4A4
+entry   nage_16_mirror_z_n
     .4byte  2
 
-entry   D_27C4A8
+entry   nage_16_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.050423, 3.833333, 0.0
     .float  0.0, 0.050423
 
-entry   D_27C4C8
+entry   nage_16_mirror_at_x_n
     .4byte  2
 
-entry   D_27C4CC
+entry   nage_16_mirror_at_y
     .float  0.033333, 7.54432, 7.54432, 10.480981, 3.833333, 0.0
     .float  0.0, 3.544843
 
-entry   D_27C4EC
+entry   nage_16_mirror_at_y_n
     .4byte  2
 
-entry   D_27C4F0
+entry   nage_16_mirror_at_z
     .float  0.033333, 0.0, 0.0, -6.407791, 1.866667, -0.00384
     .float  -0.00384, -6.407791, 1.9, -22.61065, -22.61065, -6.420615
     .float  3.833333, 0.0, 0.0, -21.312956
 
-entry   D_27C530
+entry   nage_16_mirror_at_z_n
     .4byte  4
 
-entry   D_27C534
+entry   nage_16_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27C544
+entry   nage_16_mirror_view_ang_n
     .4byte  1
 
-entry   D_27C548
+entry   nage_16_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27C558
+entry   nage_16_mirror_zang_n
     .4byte  1
 
-entry   D_27C55C
+entry   nage_16_x
     .float  0.033333, 0.0, 0.0, 19.382887, 3.833333, 0.0
     .float  0.0, 4.236225
 
-entry   D_27C57C
+entry   nage_16_x_n
     .4byte  2
 
-entry   D_27C580
+entry   nage_16_y
     .float  0.033333, 0.0, 0.0, 29.96471, 3.833333, 0.0
     .float  0.0, 17.843914
 
-entry   D_27C5A0
+entry   nage_16_y_n
     .4byte  2
 
-entry   D_27C5A4
+entry   nage_16_z
     .float  0.033333, 0.0, 0.0, -31.462194, 3.833333, 0.0
     .float  0.0, -52.510303
 
-entry   D_27C5C4
+entry   nage_16_z_n
     .4byte  2
 
-entry   D_27C5C8
+entry   nage_16_at_x
     .float  0.033333, 0.0, 0.0, 0.050423, 3.833333, 0.0
     .float  0.0, 0.050423
 
-entry   D_27C5E8
+entry   nage_16_at_x_n
     .4byte  2
 
-entry   D_27C5EC
+entry   nage_16_at_y
     .float  0.033333, 7.54432, 7.54432, 10.480981, 3.833333, 0.0
     .float  0.0, 3.544843
 
-entry   D_27C60C
+entry   nage_16_at_y_n
     .4byte  2
 
-entry   D_27C610
+entry   nage_16_at_z
     .float  0.033333, 0.0, 0.0, -6.407791, 1.866667, -0.00384
     .float  -0.00384, -6.407791, 1.9, -22.61065, -22.61065, -6.420615
     .float  3.833333, 0.0, 0.0, -21.312956
 
-entry   D_27C650
+entry   nage_16_at_z_n
     .4byte  4
 
-entry   D_27C654
+entry   nage_16_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27C664
+entry   nage_16_view_ang_n
     .4byte  1
 
-entry   D_27C668
+entry   nage_16_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27C678
+entry   nage_16_zang_n
     .4byte  1
 
-entry   D_27C67C
+entry   nage_18_x
     .float  0.0, 0.0, 0.0, 39.822777, 4.433333, 0.0
     .float  0.0, 39.822777
 
-entry   D_27C69C
+entry   nage_18_x_n
     .4byte  2
 
-entry   D_27C6A0
+entry   nage_18_y
     .float  0.0, 0.0, 0.0, 21.14187, 4.433333, 0.0
     .float  0.0, 21.14187
 
-entry   D_27C6C0
+entry   nage_18_y_n
     .4byte  2
 
-entry   D_27C6C4
+entry   nage_18_z
     .float  0.0, 0.0, 0.0, 38.99795, 4.433333, 0.0
     .float  0.0, 38.99795
 
-entry   D_27C6E4
+entry   nage_18_z_n
     .4byte  2
 
-entry   D_27C6E8
+entry   nage_18_at_x
     .float  0.0, 0.0, 0.0, 0.275517, 2.066667, 0.610442
     .float  0.610442, 0.275517, 2.933333, 0.756604, 0.756604, 2.066147
     .float  4.433333, 0.0, 0.0, 2.066147
 
-entry   D_27C728
+entry   nage_18_at_x_n
     .4byte  4
 
-entry   D_27C72C
+entry   nage_18_at_y
     .float  0.0, 0.0, 0.0, 12.869545, 2.066667, -2.33708
     .float  -2.33708, 12.869545, 2.933333, -2.400291, -2.400291, 6.01411
     .float  4.432449, 0.0, 0.0, 7.190978
 
-entry   D_27C76C
+entry   nage_18_at_y_n
     .4byte  4
 
-entry   D_27C770
+entry   nage_18_at_z
     .float  0.0, 0.0, 0.0, 0.032095, 2.066667, 8.968389
     .float  8.968389, 0.032095, 2.876972, 10.64754, 10.64754, 14.872427
     .float  4.432912, 0.0, 0.0, 18.601013
 
-entry   D_27C7B0
+entry   nage_18_at_z_n
     .4byte  4
 
-entry   D_27C7B4
+entry   nage_18_view_ang
     .float  -0.006219, 0.0, 0.0, 36.1169, 2.033851, 0.004425
     .float  0.004425, 36.11253, 4.433333, 0.0, 0.0, 44.99999
 
-entry   D_27C7E4
+entry   nage_18_view_ang_n
     .4byte  3
 
-entry   D_27C7E8
+entry   nage_18_zang
     .space  16
 
-entry   D_27C7F8
+entry   nage_18_zang_n
     .4byte  1
 
-entry   D_27C7FC
+entry   nage_18_mirror_x
     .float  0.0, 0.0, 0.0, -30.374546, 4.433333, 0.0
     .float  0.0, -30.374546
 
-entry   D_27C81C
+entry   nage_18_mirror_x_n
     .4byte  2
 
-entry   D_27C820
+entry   nage_18_mirror_y
     .float  0.0, 0.0, 0.0, 21.14187, 4.433333, 0.0
     .float  0.0, 21.14187
 
-entry   D_27C840
+entry   nage_18_mirror_y_n
     .4byte  2
 
-entry   D_27C844
+entry   nage_18_mirror_z
     .float  0.0, 0.0, 0.0, 38.99795, 4.433333, 0.0
     .float  0.0, 38.99795
 
-entry   D_27C864
+entry   nage_18_mirror_z_n
     .4byte  2
 
-entry   D_27C868
+entry   nage_18_mirror_at_x
     .float  0.0, 0.0, 0.0, 0.275517, 2.066667, 0.610442
     .float  0.610442, 0.275517, 2.933333, 0.756604, 0.756604, 2.066147
     .float  4.433333, 0.0, 0.0, 2.066147
 
-entry   D_27C8A8
+entry   nage_18_mirror_at_x_n
     .4byte  4
 
-entry   D_27C8AC
+entry   nage_18_mirror_at_y
     .float  0.0, 0.0, 0.0, 12.869545, 2.066667, -2.33708
     .float  -2.33708, 12.869545, 2.933333, -2.400291, -2.400291, 6.01411
     .float  4.432449, 0.0, 0.0, 7.190978
 
-entry   D_27C8EC
+entry   nage_18_mirror_at_y_n
     .4byte  4
 
-entry   D_27C8F0
+entry   nage_18_mirror_at_z
     .float  0.0, 0.0, 0.0, 0.032095, 2.066667, 8.968389
     .float  8.968389, 0.032095, 2.876972, 10.64754, 10.64754, 14.872427
     .float  4.432912, 0.0, 0.0, 18.601013
 
-entry   D_27C930
+entry   nage_18_mirror_at_z_n
     .4byte  4
 
-entry   D_27C934
+entry   nage_18_mirror_view_ang
     .float  -0.006219, 0.0, 0.0, 36.1169, 2.033851, 0.004425
     .float  0.004425, 36.11253, 4.433333, 0.0, 0.0, 44.99999
 
-entry   D_27C964
+entry   nage_18_mirror_view_ang_n
     .4byte  3
 
-entry   D_27C968
+entry   nage_18_mirror_zang
     .space  16
 
-entry   D_27C978
+entry   nage_18_mirror_zang_n
     .4byte  1
 
-entry   D_27C97C
+entry   nage_3_mirror_x
     .float  0.033333, 0.0, 0.0, -27.84211, 2.133098, 0.016933
     .float  0.016933, -27.84211, 2.166431, -0.062349, -0.062349, -18.605465
     .float  4.666667, 0.0, 0.0, -18.605465
 
-entry   D_27C9BC
+entry   nage_3_mirror_x_n
     .4byte  4
 
-entry   D_27C9C0
+entry   nage_3_mirror_y
     .float  0.033333, 0.0, 0.0, 25.006756, 2.133098, -0.00103
     .float  -0.00103, 25.006756, 2.166431, 0.066682, 0.066682, 0.789142
     .float  4.666667, 0.0, 0.0, 0.789142
 
-entry   D_27CA00
+entry   nage_3_mirror_y_n
     .4byte  4
 
-entry   D_27CA04
+entry   nage_3_mirror_z
     .float  0.033333, 0.0, 0.0, -11.98469, 2.133098, 0.014348
     .float  0.014348, -11.98469, 2.166431, 0.024286, 0.024286, -24.032238
     .float  4.666667, 0.0, 0.0, -24.032238
 
-entry   D_27CA44
+entry   nage_3_mirror_z_n
     .4byte  4
 
-entry   D_27CA48
+entry   nage_3_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.018752, 4.666667, 0.0
     .float  0.0, -0.018752
 
-entry   D_27CA68
+entry   nage_3_mirror_at_x_n
     .4byte  2
 
-entry   D_27CA6C
+entry   nage_3_mirror_at_y
     .float  0.033333, 0.0, 0.0, 11.552926, 2.133122, 0.000558
     .float  0.000558, 11.532685, 2.165828, -0.769368, -0.769368, 10.564447
     .float  4.666667, 0.0, 0.0, 9.583457
 
-entry   D_27CAAC
+entry   nage_3_mirror_at_y_n
     .4byte  4
 
-entry   D_27CAB0
+entry   nage_3_mirror_at_z
     .float  0.033333, 0.0, 0.0, -0.710696, 2.13253, 0.0
     .float  0.0, -0.7133, 2.165828, -3.735388, -3.735388, -5.46299
     .float  4.666667, 0.0, 0.0, -10.179282
 
-entry   D_27CAF0
+entry   nage_3_mirror_at_z_n
     .4byte  4
 
-entry   D_27CAF4
+entry   nage_3_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27CB04
+entry   nage_3_mirror_view_ang_n
     .4byte  1
 
-entry   D_27CB08
+entry   nage_3_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27CB18
+entry   nage_3_mirror_zang_n
     .4byte  1
 
-entry   D_27CB1C
+entry   nage_3_x
     .float  0.033333, 0.0, 0.0, 26.053623, 2.134348, 0.016933
     .float  0.016933, 26.053623, 2.167681, -0.00087, -0.00087, 21.601831
     .float  4.666667, 0.0, 0.0, 21.601831
 
-entry   D_27CB5C
+entry   nage_3_x_n
     .4byte  4
 
-entry   D_27CB60
+entry   nage_3_y
     .float  0.033333, 0.0, 0.0, 26.318958, 2.134348, -0.00103
     .float  -0.00103, 26.318958, 2.167681, 0.066682, 0.066682, 0.602374
     .float  4.666667, 0.0, 0.0, 0.602374
 
-entry   D_27CBA0
+entry   nage_3_y_n
     .4byte  4
 
-entry   D_27CBA4
+entry   nage_3_z
     .float  0.033333, 0.0, 0.0, -11.98469, 2.134348, 0.014348
     .float  0.014348, -11.98469, 2.167681, 0.024286, 0.024286, -24.032238
     .float  4.666667, 0.0, 0.0, -24.032238
 
-entry   D_27CBE4
+entry   nage_3_z_n
     .4byte  4
 
-entry   D_27CBE8
+entry   nage_3_at_x
     .float  0.033333, 0.0, 0.0, -0.018752, 4.666667, 0.0
     .float  0.0, -0.018752
 
-entry   D_27CC08
+entry   nage_3_at_x_n
     .4byte  2
 
-entry   D_27CC0C
+entry   nage_3_at_y
     .float  0.033333, 0.0, 0.0, 11.552926, 2.13324, 0.000558
     .float  0.000558, 11.532685, 2.165945, -0.769404, -0.769404, 10.564447
     .float  4.666667, 0.0, 0.0, 9.583457
 
-entry   D_27CC4C
+entry   nage_3_at_y_n
     .4byte  4
 
-entry   D_27CC50
+entry   nage_3_at_z
     .float  0.033333, 0.0, 0.0, -0.710696, 2.132648, 0.0
     .float  0.0, -0.7133, 2.165945, -3.735561, -3.735561, -5.46299
     .float  4.666667, 0.0, 0.0, -10.179282
 
-entry   D_27CC90
+entry   nage_3_at_z_n
     .4byte  4
 
-entry   D_27CC94
+entry   nage_3_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27CCA4
+entry   nage_3_view_ang_n
     .4byte  1
 
-entry   D_27CCA8
+entry   nage_3_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27CCB8
+entry   nage_3_zang_n
     .4byte  1
 
-entry   D_27CCBC
+entry   nage_28_mirror_x
     .float  0.033333, 0.0, 0.0, 34.11874, 1.933153, -0.22551
     .float  -0.22551, 34.02871, 1.966667, -0.031885, -0.031885, 27.3345
     .float  4.4, 0.0, 0.0, 34.102192
 
-entry   D_27CCFC
+entry   nage_28_mirror_x_n
     .4byte  4
 
-entry   D_27CD00
+entry   nage_28_mirror_y
     .float  0.033333, 0.0, 0.0, 36.475597, 1.933153, -0.003712
     .float  -0.003712, 36.361126, 1.966667, -0.025904, -0.025904, 3.717146
     .float  4.4, 0.0, 0.0, 11.873077
 
-entry   D_27CD40
+entry   nage_28_mirror_y_n
     .4byte  4
 
-entry   D_27CD44
+entry   nage_28_mirror_z
     .float  0.033333, 0.0, 0.0, -18.181705, 1.933153, -0.061106
     .float  -0.061106, -18.221205, 1.966667, -0.046611, -0.046611, 8.904894
     .float  4.4, 0.0, 0.0, -4.28342
 
-entry   D_27CD84
+entry   nage_28_mirror_z_n
     .4byte  4
 
-entry   D_27CD88
+entry   nage_28_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.081861, 1.9, 0.0
     .float  0.0, -0.081861, 1.966667, 0.0, 0.0, -0.081861
 
-entry   D_27CDB8
+entry   nage_28_mirror_at_x_n
     .4byte  3
 
-entry   D_27CDBC
+entry   nage_28_mirror_at_y
     .float  0.033333, 0.0, 0.0, 8.107441, 1.9, 0.0
     .float  0.0, 8.107441, 1.966667, 0.0, 0.0, 8.107441
 
-entry   D_27CDEC
+entry   nage_28_mirror_at_y_n
     .4byte  3
 
-entry   D_27CDF0
+entry   nage_28_mirror_at_z
     .float  0.033333, 0.0, 0.0, -8.590509, 1.93272, -0.001961
     .float  -0.001961, -8.653146, 1.966667, 0.0, 0.0, -14.574852
 
-entry   D_27CE20
+entry   nage_28_mirror_at_z_n
     .4byte  3
 
-entry   D_27CE24
+entry   nage_28_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 1.9, 0.0
     .float  0.0, 45.0
 
-entry   D_27CE44
+entry   nage_28_mirror_view_ang_n
     .4byte  2
 
-entry   D_27CE48
+entry   nage_28_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27CE58
+entry   nage_28_mirror_zang_n
     .4byte  1
 
-entry   D_27CE5C
+entry   nage_28_x
     .float  0.033333, 0.0, 0.0, -33.63558, 1.933153, -0.22551
     .float  -0.22551, -33.72561, 1.966667, -0.031885, -0.031885, -22.621819
     .float  4.4, 0.0, 0.0, -28.863708
 
-entry   D_27CE9C
+entry   nage_28_x_n
     .4byte  4
 
-entry   D_27CEA0
+entry   nage_28_y
     .float  0.033333, 0.0, 0.0, 36.475597, 1.933153, -0.003712
     .float  -0.003712, 36.361126, 1.966667, -0.025904, -0.025904, 3.717146
     .float  4.4, 0.0, 0.0, 11.873077
 
-entry   D_27CEE0
+entry   nage_28_y_n
     .4byte  4
 
-entry   D_27CEE4
+entry   nage_28_z
     .float  0.033333, 0.0, 0.0, -18.181705, 1.933153, -0.061106
     .float  -0.061106, -18.221205, 1.966667, -0.046611, -0.046611, 8.904894
     .float  4.4, 0.0, 0.0, -4.28342
 
-entry   D_27CF24
+entry   nage_28_z_n
     .4byte  4
 
-entry   D_27CF28
+entry   nage_28_at_x
     .float  0.033333, 0.0, 0.0, -0.081861, 1.9, 0.0
     .float  0.0, -0.081861, 1.966667, 0.0, 0.0, -0.081861
 
-entry   D_27CF58
+entry   nage_28_at_x_n
     .4byte  3
 
-entry   D_27CF5C
+entry   nage_28_at_y
     .float  0.033333, 0.0, 0.0, 8.107441, 1.9, 0.0
     .float  0.0, 8.107441, 1.966667, 0.0, 0.0, 8.107441
 
-entry   D_27CF8C
+entry   nage_28_at_y_n
     .4byte  3
 
-entry   D_27CF90
+entry   nage_28_at_z
     .float  0.033333, 0.0, 0.0, -8.590509, 1.93272, -0.001961
     .float  -0.001961, -8.653146, 1.966667, 0.0, 0.0, -14.574852
 
-entry   D_27CFC0
+entry   nage_28_at_z_n
     .4byte  3
 
-entry   D_27CFC4
+entry   nage_28_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 1.9, 0.0
     .float  0.0, 45.0
 
-entry   D_27CFE4
+entry   nage_28_view_ang_n
     .4byte  2
 
-entry   D_27CFE8
+entry   nage_28_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27CFF8
+entry   nage_28_zang_n
     .4byte  1
 
-entry   D_27CFFC
+entry   nage_10_mirror_x
     .float  0.033333, 0.0, 0.0, 32.40579, 5.0, 0.0
     .float  0.0, 32.40579
 
-entry   D_27D01C
+entry   nage_10_mirror_x_n
     .4byte  2
 
-entry   D_27D020
+entry   nage_10_mirror_y
     .float  0.033333, -0.021532, -0.021532, 29.155315, 5.0, 0.0
     .float  0.0, 14.957937
 
-entry   D_27D040
+entry   nage_10_mirror_y_n
     .4byte  2
 
-entry   D_27D044
+entry   nage_10_mirror_z
     .float  0.033333, 0.0, 0.0, 15.016844, 5.0, 0.0
     .float  0.0, 15.016844
 
-entry   D_27D064
+entry   nage_10_mirror_z_n
     .4byte  2
 
-entry   D_27D068
+entry   nage_10_mirror_at_x
     .float  0.033333, 0.0, 0.0, 1.036978, 5.0, 0.0
     .float  0.0, 1.036978
 
-entry   D_27D088
+entry   nage_10_mirror_at_x_n
     .4byte  2
 
-entry   D_27D08C
+entry   nage_10_mirror_at_y
     .float  0.033333, 0.0, 0.0, 9.089384, 5.0, 0.0
     .float  0.0, 9.089384
 
-entry   D_27D0AC
+entry   nage_10_mirror_at_y_n
     .4byte  2
 
-entry   D_27D0B0
+entry   nage_10_mirror_at_z
     .float  0.033333, 0.0, 0.0, -6.624657, 5.0, 0.0
     .float  0.0, -6.624657
 
-entry   D_27D0D0
+entry   nage_10_mirror_at_z_n
     .4byte  2
 
-entry   D_27D0D4
+entry   nage_10_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 2.234515, -0.008937
     .float  -0.008937, 45.0, 2.833333, -21.395508, -21.395508, 31.469133
     .float  3.109145, 0.0, 0.0, 31.445415, 5.0, 0.0
     .float  0.0, 31.469133
 
-entry   D_27D124
+entry   nage_10_mirror_view_ang_n
     .4byte  5
 
-entry   D_27D128
+entry   nage_10_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0, 5.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27D148
+entry   nage_10_mirror_zang_n
     .4byte  2
 
-entry   D_27D14C
+entry   nage_10_x
     .float  0.033333, 0.0, 0.0, -28.392553, 5.0, 0.0
     .float  0.0, -28.392553
 
-entry   D_27D16C
+entry   nage_10_x_n
     .4byte  2
 
-entry   D_27D170
+entry   nage_10_y
     .float  0.033333, -0.021532, -0.021532, 29.155315, 5.0, 0.0
     .float  0.0, 14.957937
 
-entry   D_27D190
+entry   nage_10_y_n
     .4byte  2
 
-entry   D_27D194
+entry   nage_10_z
     .float  0.033333, 0.0, 0.0, 15.016844, 5.0, 0.0
     .float  0.0, 15.016844
 
-entry   D_27D1B4
+entry   nage_10_z_n
     .4byte  2
 
-entry   D_27D1B8
+entry   nage_10_at_x
     .float  0.033333, 0.0, 0.0, 1.036978, 5.0, 0.0
     .float  0.0, 1.036978
 
-entry   D_27D1D8
+entry   nage_10_at_x_n
     .4byte  2
 
-entry   D_27D1DC
+entry   nage_10_at_y
     .float  0.033333, 0.0, 0.0, 9.089384, 5.0, 0.0
     .float  0.0, 9.089384
 
-entry   D_27D1FC
+entry   nage_10_at_y_n
     .4byte  2
 
-entry   D_27D200
+entry   nage_10_at_z
     .float  0.033333, 0.0, 0.0, -6.624657, 5.0, 0.0
     .float  0.0, -6.624657
 
-entry   D_27D220
+entry   nage_10_at_z_n
     .4byte  2
 
-entry   D_27D224
+entry   nage_10_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 2.234515, -0.008937
     .float  -0.008937, 45.0, 2.833333, -21.395508, -21.395508, 31.469133
     .float  3.109145, 0.0, 0.0, 31.445415, 5.0, 0.0
     .float  0.0, 31.469133
 
-entry   D_27D274
+entry   nage_10_view_ang_n
     .4byte  5
 
-entry   D_27D278
+entry   nage_10_zang
     .float  0.033333, 0.0, 0.0, 0.0, 5.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27D298
+entry   nage_10_zang_n
     .4byte  2
 
-entry   D_27D29C
+entry   kuhn_opening_2_x
     .float  0.0, 0.0, 0.0, 21.281664, 4.173913, 0.0
     .float  0.0, 21.281317
 
-entry   D_27D2BC
+entry   kuhn_opening_2_x_n
     .4byte  2
 
-entry   D_27D2C0
+entry   kuhn_opening_2_y
     .float  0.0, 0.0, 0.0, 14.809, 4.173913, 0.0
     .float  0.0, 14.80851
 
-entry   D_27D2E0
+entry   kuhn_opening_2_y_n
     .4byte  2
 
-entry   D_27D2E4
+entry   kuhn_opening_2_z
     .float  0.0, 0.0, 0.0, -12.801089, 4.173913, 0.0
     .float  0.0, -12.801066
 
-entry   D_27D304
+entry   kuhn_opening_2_z_n
     .4byte  2
 
-entry   D_27D308
+entry   kuhn_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 4.173913, 0.0
     .float  0.0, -0.028725
 
-entry   D_27D328
+entry   kuhn_opening_2_at_x_n
     .4byte  2
 
-entry   D_27D32C
+entry   kuhn_opening_2_at_y
     .float  0.0, 0.0, 0.0, 10.236643, 4.173913, 0.0
     .float  0.0, 13.019258
 
-entry   D_27D34C
+entry   kuhn_opening_2_at_y_n
     .4byte  2
 
-entry   D_27D350
+entry   kuhn_opening_2_at_z
     .float  0.0, -10.345818, -10.345818, 14.163, 1.899283, -0.005469
     .float  -0.005469, 1.493702, 3.549729, -3.927046, -3.927046, 0.149954
     .float  3.917905, 0.412096, 0.412096, -2.34565, 4.179437, 0.010937
     .float  0.010937, -2.326815
 
-entry   D_27D3A0
+entry   kuhn_opening_2_at_z_n
     .4byte  5
 
-entry   D_27D3A4
+entry   kuhn_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 1.944425, 0.005948
     .float  0.005948, 45.0, 4.173913, 0.0, 0.0, 25.310757
 
-entry   D_27D3D4
+entry   kuhn_opening_2_view_ang_n
     .4byte  3
 
-entry   D_27D3D8
+entry   kuhn_opening_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.582609, 0.0
     .float  0.0, 0.0
 
-entry   D_27D3F8
+entry   kuhn_opening_2_zang_n
     .4byte  2
 
-entry   D_27D3FC
+entry   kuhn_opening_0_x
     .float  0.0, 0.0, 0.0, 20.135693, 8.0, 0.0
     .float  0.0, 20.135693
 
-entry   D_27D41C
+entry   kuhn_opening_0_x_n
     .4byte  2
 
-entry   D_27D420
+entry   kuhn_opening_0_y
     .float  0.0, 0.0, 0.0, 3.076119, 8.0, 0.0
     .float  0.0, 3.076119
 
-entry   D_27D440
+entry   kuhn_opening_0_y_n
     .4byte  2
 
-entry   D_27D444
+entry   kuhn_opening_0_z
     .float  0.0, 0.0, 0.0, -9.622424, 8.0, 0.0
     .float  0.0, -9.622424
 
-entry   D_27D464
+entry   kuhn_opening_0_z_n
     .4byte  2
 
-entry   D_27D468
+entry   kuhn_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.061, 5.333333, 0.0
     .float  0.0, 0.061, 8.0, 0.0, 0.0, 0.061
 
-entry   D_27D498
+entry   kuhn_opening_0_at_x_n
     .4byte  3
 
-entry   D_27D49C
+entry   kuhn_opening_0_at_y
     .float  0.0, 0.0, 0.0, 9.364273, 5.333333, 0.0
     .float  0.0, 9.364273, 8.0, 0.0, 0.0, 9.364273
 
-entry   D_27D4CC
+entry   kuhn_opening_0_at_y_n
     .4byte  3
 
-entry   D_27D4D0
+entry   kuhn_opening_0_at_z
     .float  0.0, 0.0, 0.0, 8.242, 3.833333, 0.010546
     .float  0.010546, 8.23953, 5.333333, 0.000932, 0.000932, -1.136216
     .float  8.0, 0.0, 0.0, -1.136216
 
-entry   D_27D510
+entry   kuhn_opening_0_at_z_n
     .4byte  4
 
-entry   D_27D514
+entry   kuhn_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27D524
+entry   kuhn_opening_0_view_ang_n
     .4byte  1
 
-entry   D_27D528
+entry   kuhn_opening_0_zang
     .float  0.0, 0.0, 0.0, 9.631748, 8.0, 0.0
     .float  0.0, 9.631748
 
-entry   D_27D548
+entry   kuhn_opening_0_zang_n
     .4byte  2
 
-entry   D_27D54C
+entry   nage_21_x
     .float  0.033333, 0.0, 0.0, 28.554081, 5.666667, 0.0
     .float  0.0, 28.554081
 
-entry   D_27D56C
+entry   nage_21_x_n
     .4byte  2
 
-entry   D_27D570
+entry   nage_21_y
     .float  0.033333, 0.0, 0.0, 11.487688, 5.666667, 0.0
     .float  0.0, 11.488
 
-entry   D_27D590
+entry   nage_21_y_n
     .4byte  2
 
-entry   D_27D594
+entry   nage_21_z
     .float  0.033333, 0.0, 0.0, 18.154394, 5.666667, 0.0
     .float  0.0, 18.154394
 
-entry   D_27D5B4
+entry   nage_21_z_n
     .4byte  2
 
-entry   D_27D5B8
+entry   nage_21_at_x
     .float  0.033333, 0.0, 0.0, 0.034934, 5.666667, 0.0
     .float  0.0, 0.034934
 
-entry   D_27D5D8
+entry   nage_21_at_x_n
     .4byte  2
 
-entry   D_27D5DC
+entry   nage_21_at_y
     .float  0.033333, 0.0, 0.0, 10.929532, 1.463913, 0.978256
     .float  0.978256, 11.387129, 2.328078, 0.0, 0.0, 39.37659
     .float  3.5, 3.99359, 3.99359, 6.30634, 5.666667, 0.0
     .float  0.0, 10.635692
 
-entry   D_27D62C
+entry   nage_21_at_y_n
     .4byte  5
 
-entry   D_27D630
+entry   nage_21_at_z
     .float  0.033333, 0.0, 0.0, -9.064261, 2.5, 1.6921
     .float  1.6921, -7.869199, 3.5, 7.715463, 7.715463, 0.462477
     .float  5.666667, 0.0, 0.0, 16.563099
 
-entry   D_27D670
+entry   nage_21_at_z_n
     .4byte  4
 
-entry   D_27D674
+entry   nage_21_view_ang
     .float  0.033333, 0.0, 0.0, 37.171417, 1.482292, 0.002302
     .float  0.002302, 37.156494, 5.666667, 0.0, 0.0, 44.664314
 
-entry   D_27D6A4
+entry   nage_21_view_ang_n
     .4byte  3
 
-entry   D_27D6A8
+entry   nage_21_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27D6B8
+entry   nage_21_zang_n
     .4byte  1
 
-entry   D_27D6BC
+entry   nage_21_mirror_x
     .float  0.033333, 0.0, 0.0, -29.202106, 5.666667, 0.0
     .float  0.0, -29.202106
 
-entry   D_27D6DC
+entry   nage_21_mirror_x_n
     .4byte  2
 
-entry   D_27D6E0
+entry   nage_21_mirror_y
     .float  0.033333, 0.0, 0.0, 11.487688, 5.666667, 0.0
     .float  0.0, 11.488
 
-entry   D_27D700
+entry   nage_21_mirror_y_n
     .4byte  2
 
-entry   D_27D704
+entry   nage_21_mirror_z
     .float  0.033333, 0.0, 0.0, 18.154394, 5.666667, 0.0
     .float  0.0, 18.154394
 
-entry   D_27D724
+entry   nage_21_mirror_z_n
     .4byte  2
 
-entry   D_27D728
+entry   nage_21_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.034934, 5.666667, 0.0
     .float  0.0, 0.034934
 
-entry   D_27D748
+entry   nage_21_mirror_at_x_n
     .4byte  2
 
-entry   D_27D74C
+entry   nage_21_mirror_at_y
     .float  0.033333, 0.0, 0.0, 10.929532, 1.463913, 0.978256
     .float  0.978256, 11.387129, 2.328078, 0.0, 0.0, 39.37659
     .float  3.5, 3.99359, 3.99359, 6.30634, 5.666667, 0.0
     .float  0.0, 10.635692
 
-entry   D_27D79C
+entry   nage_21_mirror_at_y_n
     .4byte  5
 
-entry   D_27D7A0
+entry   nage_21_mirror_at_z
     .float  0.033333, 0.0, 0.0, -9.064261, 2.5, 1.6921
     .float  1.6921, -7.869199, 3.5, 7.715463, 7.715463, 0.462477
     .float  5.666667, 0.0, 0.0, 16.563099
 
-entry   D_27D7E0
+entry   nage_21_mirror_at_z_n
     .4byte  4
 
-entry   D_27D7E4
+entry   nage_21_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 37.171417, 1.482292, 0.002302
     .float  0.002302, 37.156494, 5.666667, 0.0, 0.0, 44.664314
 
-entry   D_27D814
+entry   nage_21_mirror_view_ang_n
     .4byte  3
 
-entry   D_27D818
+entry   nage_21_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27D828
+entry   nage_21_mirror_zang_n
     .4byte  1
 
-entry   D_27D82C
+entry   nage_25_mirror_x
     .float  0.033333, 0.0, 0.0, -25.64231, 3.666667, 0.0
     .float  0.0, -25.64231
 
-entry   D_27D84C
+entry   nage_25_mirror_x_n
     .4byte  2
 
-entry   D_27D850
+entry   nage_25_mirror_y
     .float  0.033333, 0.0, 0.0, 25.220303, 3.666667, 0.0
     .float  0.0, 25.220303
 
-entry   D_27D870
+entry   nage_25_mirror_y_n
     .4byte  2
 
-entry   D_27D874
+entry   nage_25_mirror_z
     .float  0.033333, 0.0, 0.0, 17.295216, 3.666667, 0.0
     .float  0.0, 17.295216
 
-entry   D_27D894
+entry   nage_25_mirror_z_n
     .4byte  2
 
-entry   D_27D898
+entry   nage_25_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.014511, 3.666667, 0.0
     .float  0.0, 0.014511
 
-entry   D_27D8B8
+entry   nage_25_mirror_at_x_n
     .4byte  2
 
-entry   D_27D8BC
+entry   nage_25_mirror_at_y
     .float  0.033333, 0.0, 0.0, 12.262355, 3.666667, 0.0
     .float  0.0, 12.262355
 
-entry   D_27D8DC
+entry   nage_25_mirror_at_y_n
     .4byte  2
 
-entry   D_27D8E0
+entry   nage_25_mirror_at_z
     .float  0.033333, 0.0, 0.0, -4.810485, 1.68446, -0.01524
     .float  -0.01524, -4.810485, 2.134546, 0.0, 0.0, -0.009311
 
-entry   D_27D910
+entry   nage_25_mirror_at_z_n
     .4byte  3
 
-entry   D_27D914
+entry   nage_25_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.080215, 1.639865, -6.99764
     .float  -6.99764, 45.080215, 1.839865, -6.237144, -6.237144, 29.952183
     .float  3.666667, 0.0, 0.0, 29.952183
 
-entry   D_27D954
+entry   nage_25_mirror_view_ang_n
     .4byte  4
 
-entry   D_27D958
+entry   nage_25_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0, 3.666667, 0.0
     .float  0.0, 0.0
 
-entry   D_27D978
+entry   nage_25_mirror_zang_n
     .4byte  2
 
-entry   D_27D97C
+entry   nage_25_x
     .float  0.033333, 0.0, 0.0, 25.616415, 3.666667, 0.0
     .float  0.0, 25.616415
 
-entry   D_27D99C
+entry   nage_25_x_n
     .4byte  2
 
-entry   D_27D9A0
+entry   nage_25_y
     .float  0.033333, 0.0, 0.0, 25.220303, 3.666667, 0.0
     .float  0.0, 25.220303
 
-entry   D_27D9C0
+entry   nage_25_y_n
     .4byte  2
 
-entry   D_27D9C4
+entry   nage_25_z
     .float  0.033333, 0.0, 0.0, 17.295216, 3.666667, 0.0
     .float  0.0, 17.295216
 
-entry   D_27D9E4
+entry   nage_25_z_n
     .4byte  2
 
-entry   D_27D9E8
+entry   nage_25_at_x
     .float  0.033333, 0.0, 0.0, 0.014511, 3.666667, 0.0
     .float  0.0, 0.014511
 
-entry   D_27DA08
+entry   nage_25_at_x_n
     .4byte  2
 
-entry   D_27DA0C
+entry   nage_25_at_y
     .float  0.033333, 0.0, 0.0, 12.262355, 3.666667, 0.0
     .float  0.0, 12.262355
 
-entry   D_27DA2C
+entry   nage_25_at_y_n
     .4byte  2
 
-entry   D_27DA30
+entry   nage_25_at_z
     .float  0.033333, 0.0, 0.0, -4.810485, 1.68446, -0.01524
     .float  -0.01524, -4.810485, 2.134546, 0.0, 0.0, -0.009311
 
-entry   D_27DA60
+entry   nage_25_at_z_n
     .4byte  3
 
-entry   D_27DA64
+entry   nage_25_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 1.617997, -7.083384
     .float  -7.083384, 45.0, 1.817997, -6.170568, -6.170568, 30.273022
     .float  3.666667, 0.0, 0.0, 30.273022
 
-entry   D_27DAA4
+entry   nage_25_view_ang_n
     .4byte  4
 
-entry   D_27DAA8
+entry   nage_25_zang
     .float  0.033333, 0.0, 0.0, 0.0, 3.666667, 0.0
     .float  0.0, 0.0
 
-entry   D_27DAC8
+entry   nage_25_zang_n
     .4byte  2
 
-entry   D_27DACC
+entry   nage_22_x
     .float  -0.333333, 0.0, 0.0, 33.756615, 6.2, 0.0
     .float  0.0, 33.756615
 
-entry   D_27DAEC
+entry   nage_22_x_n
     .4byte  2
 
-entry   D_27DAF0
+entry   nage_22_y
     .float  -0.333333, 0.0, 0.0, 23.76876, 6.2, 0.0
     .float  0.0, 23.76876
 
-entry   D_27DB10
+entry   nage_22_y_n
     .4byte  2
 
-entry   D_27DB14
+entry   nage_22_z
     .float  -0.333333, 0.0, 0.0, -40.535767, 6.2, 0.0
     .float  0.0, -40.535767
 
-entry   D_27DB34
+entry   nage_22_z_n
     .4byte  2
 
-entry   D_27DB38
+entry   nage_22_at_x
     .float  -0.333333, 0.0, 0.0, -0.505813, 6.2, 0.0
     .float  0.0, -0.505813
 
-entry   D_27DB58
+entry   nage_22_at_x_n
     .4byte  2
 
-entry   D_27DB5C
+entry   nage_22_at_y
     .float  -0.333333, 0.0, 0.0, 11.345433, 3.8, -0.552566
     .float  -0.552566, 11.345433, 6.2, 0.0, 0.0, 7.735332
 
-entry   D_27DB8C
+entry   nage_22_at_y_n
     .4byte  3
 
-entry   D_27DB90
+entry   nage_22_at_z
     .float  -0.333333, -8.25431, -8.25431, -8.060353, 6.207938, -0.024232
     .float  -0.024232, -32.70922
 
-entry   D_27DBB0
+entry   nage_22_at_z_n
     .4byte  2
 
-entry   D_27DBB4
+entry   nage_22_view_ang
     .float  -0.333333, 0.0, 0.0, 35.25868, 2.603526, -2.739218
     .float  -2.739218, 35.099705, 3.166667, -9.568769, -9.568769, 26.31057
     .float  3.526202, -0.137724, -0.137724, 26.270828, 6.2, 0.0
     .float  0.0, 33.579697
 
-entry   D_27DC04
+entry   nage_22_view_ang_n
     .4byte  5
 
-entry   D_27DC08
+entry   nage_22_zang
     .float  -0.333333, 0.0, 0.0, 0.0
 
-entry   D_27DC18
+entry   nage_22_zang_n
     .4byte  1
 
-entry   D_27DC1C
+entry   nage_22_mirror_x
     .float  -0.333333, 0.0, 0.0, -36.010338, 6.2, 0.0
     .float  0.0, -36.010338
 
-entry   D_27DC3C
+entry   nage_22_mirror_x_n
     .4byte  2
 
-entry   D_27DC40
+entry   nage_22_mirror_y
     .float  -0.333333, 0.0, 0.0, 23.76876, 6.2, 0.0
     .float  0.0, 23.76876
 
-entry   D_27DC60
+entry   nage_22_mirror_y_n
     .4byte  2
 
-entry   D_27DC64
+entry   nage_22_mirror_z
     .float  -0.333333, 0.0, 0.0, -40.535767, 6.2, 0.0
     .float  0.0, -40.535767
 
-entry   D_27DC84
+entry   nage_22_mirror_z_n
     .4byte  2
 
-entry   D_27DC88
+entry   nage_22_mirror_at_x
     .float  -0.333333, 0.0, 0.0, -0.505813, 6.2, 0.0
     .float  0.0, -0.505813
 
-entry   D_27DCA8
+entry   nage_22_mirror_at_x_n
     .4byte  2
 
-entry   D_27DCAC
+entry   nage_22_mirror_at_y
     .float  -0.333333, 0.0, 0.0, 11.345433, 3.8, -0.338216
     .float  -0.338216, 11.345433, 6.2, 0.0, 0.0, 9.135758
 
-entry   D_27DCDC
+entry   nage_22_mirror_at_y_n
     .4byte  3
 
-entry   D_27DCE0
+entry   nage_22_mirror_at_z
     .float  -0.333333, -8.25431, -8.25431, -8.060353, 6.207938, -0.024232
     .float  -0.024232, -32.70922
 
-entry   D_27DD00
+entry   nage_22_mirror_at_z_n
     .4byte  2
 
-entry   D_27DD04
+entry   nage_22_mirror_view_ang
     .float  -0.333333, 0.0, 0.0, 31.980663, 2.613341, -2.739218
     .float  -2.739218, 33.290234, 3.166667, -7.68946, -7.68946, 26.31057
     .float  3.526202, -0.137724, -0.137724, 26.270828, 6.2, 0.0
     .float  0.0, 27.626099
 
-entry   D_27DD54
+entry   nage_22_mirror_view_ang_n
     .4byte  5
 
-entry   D_27DD58
+entry   nage_22_mirror_zang
     .float  -0.333333, 0.0, 0.0, 0.0
 
-entry   D_27DD68
+entry   nage_22_mirror_zang_n
     .4byte  1
 
-entry   D_27DD6C
+entry   nage_12_x
     .float  0.0, 0.0, 0.0, -5.779348, 2.666667, 0.0
     .float  0.0, -5.779348
 
-entry   D_27DD8C
+entry   nage_12_x_n
     .4byte  2
 
-entry   D_27DD90
+entry   nage_12_y
     .float  0.0, 0.0, 0.0, 25.370718, 2.666667, 0.0
     .float  0.0, 25.370718
 
-entry   D_27DDB0
+entry   nage_12_y_n
     .4byte  2
 
-entry   D_27DDB4
+entry   nage_12_z
     .float  0.0, 0.0, 0.0, 16.419617, 2.666667, 0.0
     .float  0.0, 16.419617
 
-entry   D_27DDD4
+entry   nage_12_z_n
     .4byte  2
 
-entry   D_27DDD8
+entry   nage_12_at_x
     .float  0.0, 0.0, 0.0, 0.023551, 2.666667, 0.0
     .float  0.0, 0.023551
 
-entry   D_27DDF8
+entry   nage_12_at_x_n
     .4byte  2
 
-entry   D_27DDFC
+entry   nage_12_at_y
     .float  0.0, 0.0, 0.0, 13.851175, 2.666667, 0.0
     .float  0.0, 13.851175
 
-entry   D_27DE1C
+entry   nage_12_at_y_n
     .4byte  2
 
-entry   D_27DE20
+entry   nage_12_at_z
     .float  0.0, 0.0, 0.0, 1.684936, 2.666667, 0.0
     .float  0.0, 1.684936
 
-entry   D_27DE40
+entry   nage_12_at_z_n
     .4byte  2
 
-entry   D_27DE44
+entry   nage_12_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27DE54
+entry   nage_12_view_ang_n
     .4byte  1
 
-entry   D_27DE58
+entry   nage_12_zang
     .space  16
 
-entry   D_27DE68
+entry   nage_12_zang_n
     .4byte  1
 
-entry   D_27DE6C
+entry   nage_12_mirror_x
     .float  0.0, 0.0, 0.0, 21.407104, 2.666667, 0.0
     .float  0.0, 21.407104
 
-entry   D_27DE8C
+entry   nage_12_mirror_x_n
     .4byte  2
 
-entry   D_27DE90
+entry   nage_12_mirror_y
     .float  0.0, 0.0, 0.0, 23.81744, 2.666667, 0.0
     .float  0.0, 23.81744
 
-entry   D_27DEB0
+entry   nage_12_mirror_y_n
     .4byte  2
 
-entry   D_27DEB4
+entry   nage_12_mirror_z
     .float  0.0, 0.0, 0.0, -18.962856, 2.666667, 0.0
     .float  0.0, -18.962856
 
-entry   D_27DED4
+entry   nage_12_mirror_z_n
     .4byte  2
 
-entry   D_27DED8
+entry   nage_12_mirror_at_x
     .float  0.0, 0.0, 0.0, 4.97305, 2.666667, 0.0
     .float  0.0, 4.97305
 
-entry   D_27DEF8
+entry   nage_12_mirror_at_x_n
     .4byte  2
 
-entry   D_27DEFC
+entry   nage_12_mirror_at_y
     .float  0.0, 0.0, 0.0, 11.816351, 2.666667, 0.0
     .float  0.0, 11.816351
 
-entry   D_27DF1C
+entry   nage_12_mirror_at_y_n
     .4byte  2
 
-entry   D_27DF20
+entry   nage_12_mirror_at_z
     .float  0.0, 0.0, 0.0, -7.7507, 2.666667, 0.0
     .float  0.0, -7.7507
 
-entry   D_27DF40
+entry   nage_12_mirror_at_z_n
     .4byte  2
 
-entry   D_27DF44
+entry   nage_12_mirror_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_27DF54
+entry   nage_12_mirror_view_ang_n
     .4byte  1
 
-entry   D_27DF58
+entry   nage_12_mirror_zang
     .space  16
 
-entry   D_27DF68
+entry   nage_12_mirror_zang_n
     .4byte  1
 
-entry   D_27DF6C
-    .asciz  "=<>u"
-    .balign 4
-    .float  0.0, 31.46359, 8.345958, 0.0, 0.0, 31.46359
+entry   nage_29_mirror_x
+    .float  0.045958, 0.0, 0.0, 31.46359, 8.345958, 0.0
+    .float  0.0, 31.46359
 
-entry   D_27DF8C
+entry   nage_29_mirror_x_n
     .4byte  2
 
-entry   D_27DF90
+entry   nage_29_mirror_y
     .float  0.033333, 0.0, 0.0, 26.254131, 8.333333, 0.0
     .float  0.0, 26.254131
 
-entry   D_27DFB0
+entry   nage_29_mirror_y_n
     .4byte  2
 
-entry   D_27DFB4
+entry   nage_29_mirror_z
     .float  0.033333, 0.0, 0.0, -14.155557, 8.333333, 0.0
     .float  0.0, -14.155557
 
-entry   D_27DFD4
+entry   nage_29_mirror_z_n
     .4byte  2
 
-entry   D_27DFD8
+entry   nage_29_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.195869, 8.333333, 0.0
     .float  0.0, -0.195869
 
-entry   D_27DFF8
+entry   nage_29_mirror_at_x_n
     .4byte  2
 
-entry   D_27DFFC
+entry   nage_29_mirror_at_y
     .float  0.033333, 1.13107, 1.13107, 12.650609, 8.333333, 0.0
     .float  0.0, 6.985764
 
-entry   D_27E01C
+entry   nage_29_mirror_at_y_n
     .4byte  2
 
-entry   D_27E020
+entry   nage_29_mirror_at_z
     .float  0.033333, 0.0, 0.0, -8.268901, 8.333333, 0.0
     .float  0.0, -8.268901
 
-entry   D_27E040
+entry   nage_29_mirror_at_z_n
     .4byte  2
 
-entry   D_27E044
+entry   nage_29_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.533333, -4.013077
     .float  -4.013077, 44.942917, 5.3, -18.503603, -18.503603, 31.999144
     .float  5.684809, 0.0, 0.0, 31.771158, 8.333333, 0.0
     .float  0.0, 31.999144
 
-entry   D_27E094
+entry   nage_29_mirror_view_ang_n
     .4byte  5
 
-entry   D_27E098
+entry   nage_29_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.533333, 0.0
     .float  0.0, 0.0
 
-entry   D_27E0B8
+entry   nage_29_mirror_zang_n
     .4byte  2
 
-entry   D_27E0BC
-    .asciz  "=<>u"
-    .balign 4
-    .float  0.0, -32.67478, 8.345958, 0.0, 0.0, -32.67478
+entry   nage_29_x
+    .float  0.045958, 0.0, 0.0, -32.67478, 8.345958, 0.0
+    .float  0.0, -32.67478
 
-entry   D_27E0DC
+entry   nage_29_x_n
     .4byte  2
 
-entry   D_27E0E0
+entry   nage_29_y
     .float  0.033333, 0.0, 0.0, 26.254131, 8.333333, 0.0
     .float  0.0, 26.254131
 
-entry   D_27E100
+entry   nage_29_y_n
     .4byte  2
 
-entry   D_27E104
+entry   nage_29_z
     .float  0.033333, 0.0, 0.0, -14.155557, 8.333333, 0.0
     .float  0.0, -14.155557
 
-entry   D_27E124
+entry   nage_29_z_n
     .4byte  2
 
-entry   D_27E128
+entry   nage_29_at_x
     .float  0.033333, 0.0, 0.0, -0.195869, 8.333333, 0.0
     .float  0.0, -0.195869
 
-entry   D_27E148
+entry   nage_29_at_x_n
     .4byte  2
 
-entry   D_27E14C
+entry   nage_29_at_y
     .float  0.033333, 1.13107, 1.13107, 12.650609, 8.333333, 0.0
     .float  0.0, 6.985764
 
-entry   D_27E16C
+entry   nage_29_at_y_n
     .4byte  2
 
-entry   D_27E170
+entry   nage_29_at_z
     .float  0.033333, 0.0, 0.0, -8.268901, 8.333333, 0.0
     .float  0.0, -8.268901
 
-entry   D_27E190
+entry   nage_29_at_z_n
     .4byte  2
 
-entry   D_27E194
+entry   nage_29_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.533333, -4.013077
     .float  -4.013077, 44.942917, 5.3, -18.503603, -18.503603, 31.999144
     .float  5.684809, 0.0, 0.0, 31.771158, 8.333333, 0.0
     .float  0.0, 31.999144
 
-entry   D_27E1E4
+entry   nage_29_view_ang_n
     .4byte  5
 
-entry   D_27E1E8
+entry   nage_29_zang
     .float  0.033333, 0.0, 0.0, 0.0, 4.533333, 0.0
     .float  0.0, 0.0
 
-entry   D_27E208
+entry   nage_29_zang_n
     .4byte  2
 
-entry   D_27E20C
+entry   nage_23_mirror_x
     .float  0.033333, 0.0, 0.0, -51.59994, 5.466667, 0.0
     .float  0.0, -51.59994
 
-entry   D_27E22C
+entry   nage_23_mirror_x_n
     .4byte  2
 
-entry   D_27E230
+entry   nage_23_mirror_y
     .float  0.033333, 0.0, 0.0, 47.83176, 5.466667, 0.0
     .float  0.0, 47.83176
 
-entry   D_27E250
+entry   nage_23_mirror_y_n
     .4byte  2
 
-entry   D_27E254
+entry   nage_23_mirror_z
     .float  0.033333, 0.0, 0.0, 0.21932, 5.466667, 0.0
     .float  0.0, 0.21932
 
-entry   D_27E274
+entry   nage_23_mirror_z_n
     .4byte  2
 
-entry   D_27E278
+entry   nage_23_mirror_at_x
     .float  0.033333, 0.012948, 0.012948, -0.099892, 5.466667, 0.0
     .float  0.0, -0.099892
 
-entry   D_27E298
+entry   nage_23_mirror_at_x_n
     .4byte  2
 
-entry   D_27E29C
+entry   nage_23_mirror_at_y
     .float  0.033333, -0.001794, -0.001794, 11.602357, 3.418439, -2.132087
     .float  -2.132087, 10.258895, 5.466667, 0.0, 0.0, 8.715207
 
-entry   D_27E2CC
+entry   nage_23_mirror_at_y_n
     .4byte  3
 
-entry   D_27E2D0
+entry   nage_23_mirror_at_z
     .float  0.033333, 0.0, 0.0, -5.61142, 5.466667, 0.0
     .float  0.0, -5.611418
 
-entry   D_27E2F0
+entry   nage_23_mirror_at_z_n
     .4byte  2
 
-entry   D_27E2F4
+entry   nage_23_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 40.381367, 3.205644, -5.680429
     .float  -5.680429, 40.381367, 3.544039, -36.759354, -36.759354, 25.057686
     .float  3.748843, 0.001583, 0.001583, 25.03238, 5.466667, 0.0
     .float  0.0, 25.06073
 
-entry   D_27E344
+entry   nage_23_mirror_view_ang_n
     .4byte  5
 
-entry   D_27E348
+entry   nage_23_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27E358
+entry   nage_23_mirror_zang_n
     .4byte  1
 
-entry   D_27E35C
+entry   nage_23_x
     .float  0.033333, 0.0, 0.0, 43.667732, 5.466667, 0.0
     .float  0.0, 43.667732
 
-entry   D_27E37C
+entry   nage_23_x_n
     .4byte  2
 
-entry   D_27E380
+entry   nage_23_y
     .float  0.033333, 0.0, 0.0, 47.83176, 5.466667, 0.0
     .float  0.0, 47.83176
 
-entry   D_27E3A0
+entry   nage_23_y_n
     .4byte  2
 
-entry   D_27E3A4
+entry   nage_23_z
     .float  0.033333, 0.0, 0.0, 0.21932, 5.466667, 0.0
     .float  0.0, 0.21932
 
-entry   D_27E3C4
+entry   nage_23_z_n
     .4byte  2
 
-entry   D_27E3C8
+entry   nage_23_at_x
     .float  0.033333, 0.012948, 0.012948, -0.099892, 5.466667, 0.0
     .float  0.0, -0.099892
 
-entry   D_27E3E8
+entry   nage_23_at_x_n
     .4byte  2
 
-entry   D_27E3EC
+entry   nage_23_at_y
     .float  0.033333, -0.001794, -0.001794, 11.602357, 3.418439, -2.132087
     .float  -2.132087, 10.258895, 5.466667, 0.0, 0.0, 8.715207
 
-entry   D_27E41C
+entry   nage_23_at_y_n
     .4byte  3
 
-entry   D_27E420
+entry   nage_23_at_z
     .float  0.033333, 0.0, 0.0, -5.61142, 5.466667, 0.0
     .float  0.0, -5.611418
 
-entry   D_27E440
+entry   nage_23_at_z_n
     .4byte  2
 
-entry   D_27E444
+entry   nage_23_view_ang
     .float  0.033333, 0.0, 0.0, 40.381367, 3.205644, -5.680429
     .float  -5.680429, 40.381367, 3.544039, -36.759354, -36.759354, 25.057686
     .float  3.748843, 0.001583, 0.001583, 25.03238, 5.466667, 0.0
     .float  0.0, 25.06073
 
-entry   D_27E494
+entry   nage_23_view_ang_n
     .4byte  5
 
-entry   D_27E498
+entry   nage_23_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27E4A8
+entry   nage_23_zang_n
     .4byte  1
 
-entry   D_27E4AC
+entry   nage_8_x
     .float  0.033333, 0.0, 0.0, 25.27416, 3.266667, 0.004881
     .float  0.004881, 25.27416, 3.3, -0.058256, -0.058256, -21.914104
     .float  5.833333, 0.0, 0.0, -21.914104
 
-entry   D_27E4EC
+entry   nage_8_x_n
     .4byte  4
 
-entry   D_27E4F0
+entry   nage_8_y
     .float  0.033333, 0.0, 0.0, 25.205711, 3.266667, 0.033056
     .float  0.033056, 25.205711, 3.3, 0.023919, 0.023919, 2.249928
     .float  5.833333, 0.0, 0.0, 2.249928
 
-entry   D_27E530
+entry   nage_8_y_n
     .4byte  4
 
-entry   D_27E534
+entry   nage_8_z
     .float  0.033333, 0.0, 0.0, -2.197886, 3.266667, 0.06377
     .float  0.06377, -2.197886, 3.3, 0.054556, 0.054556, 24.674995
     .float  5.833333, 0.0, 0.0, 24.674995
 
-entry   D_27E574
+entry   nage_8_z_n
     .4byte  4
 
-entry   D_27E578
+entry   nage_8_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 5.833333, 0.0
     .float  0.0, 0.0
 
-entry   D_27E598
+entry   nage_8_at_x_n
     .4byte  2
 
-entry   D_27E59C
+entry   nage_8_at_y
     .float  0.033333, 0.0, 0.0, 13.921263, 3.267099, 0.010037
     .float  0.010037, 13.921263, 3.299212, -0.074713, -0.074713, 9.597343
     .float  5.833333, 0.0, 0.0, 9.597343
 
-entry   D_27E5DC
+entry   nage_8_at_y_n
     .4byte  4
 
-entry   D_27E5E0
+entry   nage_8_at_z
     .float  0.033333, 0.0, 0.0, -11.188359, 3.266667, -0.006512
     .float  -0.006512, -11.188359, 3.29332, -0.000584, -0.000584, 3.250448
     .float  5.833333, 0.0, 0.0, 3.250448
 
-entry   D_27E620
+entry   nage_8_at_z_n
     .4byte  4
 
-entry   D_27E624
+entry   nage_8_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 3.266667, 0.0
     .float  0.0, 45.0
 
-entry   D_27E644
+entry   nage_8_view_ang_n
     .4byte  2
 
-entry   D_27E648
+entry   nage_8_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27E658
+entry   nage_8_zang_n
     .4byte  1
 
-entry   D_27E65C
+entry   nage_8_mirror_x
     .float  0.033333, 0.0, 0.0, -24.578922, 3.266667, 0.004881
     .float  0.004881, -24.578922, 3.3, -0.058256, -0.058256, 20.902655
     .float  5.833333, 0.0, 0.0, 20.902655
 
-entry   D_27E69C
+entry   nage_8_mirror_x_n
     .4byte  4
 
-entry   D_27E6A0
+entry   nage_8_mirror_y
     .float  0.033333, 0.0, 0.0, 25.205711, 3.266667, 0.033056
     .float  0.033056, 25.205711, 3.3, 0.023919, 0.023919, 2.249928
     .float  5.833333, 0.0, 0.0, 2.249928
 
-entry   D_27E6E0
+entry   nage_8_mirror_y_n
     .4byte  4
 
-entry   D_27E6E4
+entry   nage_8_mirror_z
     .float  0.033333, 0.0, 0.0, -2.197886, 3.266667, 0.06377
     .float  0.06377, -2.197886, 3.3, 0.054556, 0.054556, 24.674995
     .float  5.833333, 0.0, 0.0, 24.674995
 
-entry   D_27E724
+entry   nage_8_mirror_z_n
     .4byte  4
 
-entry   D_27E728
+entry   nage_8_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 5.833333, 0.0
     .float  0.0, 0.0
 
-entry   D_27E748
+entry   nage_8_mirror_at_x_n
     .4byte  2
 
-entry   D_27E74C
+entry   nage_8_mirror_at_y
     .float  0.033333, 0.0, 0.0, 13.921263, 3.267099, 0.010037
     .float  0.010037, 13.921263, 3.299212, -0.074713, -0.074713, 9.597343
     .float  5.833333, 0.0, 0.0, 9.597343
 
-entry   D_27E78C
+entry   nage_8_mirror_at_y_n
     .4byte  4
 
-entry   D_27E790
+entry   nage_8_mirror_at_z
     .float  0.033333, 0.0, 0.0, -11.188359, 3.266667, -0.006512
     .float  -0.006512, -11.188359, 3.29332, -0.000584, -0.000584, 3.250448
     .float  5.833333, 0.0, 0.0, 3.250448
 
-entry   D_27E7D0
+entry   nage_8_mirror_at_z_n
     .4byte  4
 
-entry   D_27E7D4
+entry   nage_8_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 3.266667, 0.0
     .float  0.0, 45.0
 
-entry   D_27E7F4
+entry   nage_8_mirror_view_ang_n
     .4byte  2
 
-entry   D_27E7F8
+entry   nage_8_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27E808
+entry   nage_8_mirror_zang_n
     .4byte  1
 
-entry   D_27E80C
+entry   tokio_victory_1_x
     .float  0.0, 0.009466, 0.009466, 18.102188, 1.433333, -10.548993
     .float  -10.548993, 8.380532, 1.466667, 3.724158, 3.724158, -21.06657
     .float  8.3, 0.0, 0.0, -4.233953
 
-entry   D_27E84C
+entry   tokio_victory_1_x_n
     .4byte  4
 
-entry   D_27E850
+entry   tokio_victory_1_y
     .float  0.0, -0.443718, -0.443718, 4.869936, 1.433333, 1.93178
     .float  1.93178, 5.597714, 1.466667, 0.686863, 0.686863, 3.626778
     .float  8.3, 0.0, 0.0, 14.023736
 
-entry   D_27E890
+entry   tokio_victory_1_y_n
     .4byte  4
 
-entry   D_27E894
+entry   tokio_victory_1_z
     .float  0.0, -0.108281, -0.108281, -37.798927, 1.433333, 1.793667
     .float  1.793667, -36.46722, 1.466667, 4.218807, 4.218807, -34.315964
     .float  8.3, 0.0, 0.0, -20.200163
 
-entry   D_27E8D4
+entry   tokio_victory_1_z_n
     .4byte  4
 
-entry   D_27E8D8
+entry   tokio_victory_1_at_x
     .float  0.0, 0.0, 0.0, -0.626393, 1.433333, -0.003861
     .float  -0.003861, -0.626393, 1.466667, -0.444264, -0.444264, -0.522824
     .float  8.3, 0.0, 0.0, -2.142818
 
-entry   D_27E918
+entry   tokio_victory_1_at_x_n
     .4byte  4
 
-entry   D_27E91C
+entry   tokio_victory_1_at_y
     .float  0.0, 0.0, 0.0, 12.665076, 1.433333, -0.026127
     .float  -0.026127, 12.665076, 1.466667, 0.243602, 0.243602, 9.962399
     .float  8.3, 0.0, 0.0, 14.327002
 
-entry   D_27E95C
+entry   tokio_victory_1_at_y_n
     .4byte  4
 
-entry   D_27E960
+entry   tokio_victory_1_at_z
     .float  0.0, 0.0, 0.0, -9.197396, 1.433333, -0.033131
     .float  -0.033131, -9.197396, 1.466667, -1.621815, -1.621815, -8.638238
     .float  8.3, 0.0, 0.0, -11.247515
 
-entry   D_27E9A0
+entry   tokio_victory_1_at_z_n
     .4byte  4
 
-entry   D_27E9A4
+entry   tokio_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 1.433333, 0.0
     .float  0.0, 41.53944, 1.466667, 0.0, 0.0, 41.53944
     .float  7.0, 0.0, 0.0, 41.53944
 
-entry   D_27E9E4
+entry   tokio_victory_1_view_ang_n
     .4byte  4
 
-entry   D_27E9E8
+entry   tokio_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.433333, 0.0
     .float  0.0, 0.0, 1.466667, 0.0, 0.0, 0.0
     .float  7.0, 0.0, 0.0, 0.0
 
-entry   D_27EA28
+entry   tokio_victory_1_zang_n
     .4byte  4
 
-entry   D_27EA2C
+entry   jane_victory_1_x
     .float  0.0, 4.570984, 4.570984, -11.625343, 1.766667, 5.213295
     .float  5.213295, -3.341153, 1.8, -1.120653, -1.120653, 22.858814
     .float  4.666667, -0.799132, -0.799132, 17.724882, 4.7, 0.0
     .float  0.0, -6.063469, 8.333333, 0.0, 0.0, 4.587444
 
-entry   D_27EA8C
+entry   jane_victory_1_x_n
     .4byte  6
 
-entry   D_27EA90
+entry   jane_victory_1_y
     .float  0.0, 0.616071, 0.616071, 20.784992, 1.766667, 0.433859
     .float  0.433859, 21.855362, 1.8, 0.434995, 0.434995, 13.958911
     .float  4.666667, 0.591088, 0.591088, 15.915909, 4.7, 0.0
     .float  0.0, 27.079308, 8.333333, 0.0, 0.0, 17.827797
 
-entry   D_27EAF0
+entry   jane_victory_1_y_n
     .4byte  6
 
-entry   D_27EAF4
+entry   jane_victory_1_z
     .float  0.0, -1.103996, -1.103996, -25.680412, 1.766667, -1.182099
     .float  -1.182099, -28.116314, 1.8, -1.852442, -1.852442, -27.689037
     .float  4.666667, -1.354477, -1.354477, -34.233643, 4.7, 0.0
     .float  0.0, -21.778055, 8.333333, 0.0, 0.0, -25.83449
 
-entry   D_27EB54
+entry   jane_victory_1_z_n
     .4byte  6
 
-entry   D_27EB58
+entry   jane_victory_1_at_x
     .float  0.0, -0.102659, -0.102659, -0.76344, 1.766667, -0.081808
     .float  -0.081808, -0.956604, 1.8, -0.001969, -0.001969, -0.644796
     .float  4.666667, -0.004439, -0.004439, -0.644796, 4.7, -0.027508
     .float  -0.027508, -0.410413, 8.333333, 0.0, 0.0, -0.745657
 
-entry   D_27EBB8
+entry   jane_victory_1_at_x_n
     .4byte  6
 
-entry   D_27EBBC
+entry   jane_victory_1_at_y
     .float  0.0, 0.300255, 0.300255, 11.55998, 1.766667, 0.2491
     .float  0.2491, 12.161488, 1.8, 0.004049, 0.004049, 10.132994
     .float  4.666667, 0.017959, 0.017959, 10.132994, 4.7, 0.955257
     .float  0.955257, 13.609729, 8.333333, 0.0, 0.0, 14.812114
 
-entry   D_27EC1C
+entry   jane_victory_1_at_y_n
     .4byte  6
 
-entry   D_27EC20
+entry   jane_victory_1_at_z
     .float  0.0, 0.247205, 0.247205, -9.911383, 1.766667, 0.194066
     .float  0.194066, -9.577135, 1.8, -0.012849, -0.012849, -15.974174
     .float  4.666667, 0.0, 0.0, -15.974174, 4.7, 0.115521
     .float  0.115521, -15.729265, 8.333333, 0.0, 0.0, -15.550599
 
-entry   D_27EC80
+entry   jane_victory_1_at_z_n
     .4byte  6
 
-entry   D_27EC84
+entry   jane_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 1.766667, 0.0
     .float  0.0, 41.53944, 1.8, 0.0, 0.0, 41.53944
     .float  4.666667, 0.0, 0.0, 41.53944, 4.7, 0.0
     .float  0.0, 41.53944, 8.333333, 0.0, 0.0, 41.53944
 
-entry   D_27ECE4
+entry   jane_victory_1_view_ang_n
     .4byte  6
 
-entry   D_27ECE8
+entry   jane_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.766667, 0.0
     .float  0.0, 0.0, 1.8, 0.0, 0.0, 0.0
     .float  4.666667, 0.0, 0.0, 0.0, 4.7, 0.0
     .float  0.0, 0.0, 8.333333, 0.0, 0.0, 0.0
 
-entry   D_27ED48
+entry   jane_victory_1_zang_n
     .4byte  6
 
-entry   D_27ED4C
+entry   tokio_victory_2_x
     .float  0.0, 0.0, 0.0, 18.34392, 2.333333, -1.465977
     .float  -1.465977, 17.159874, 2.366667, 1.174227, 1.174227, -9.754105
     .float  8.333333, 0.0, 0.0, -3.949287
 
-entry   D_27ED8C
+entry   tokio_victory_2_x_n
     .4byte  4
 
-entry   D_27ED90
+entry   tokio_victory_2_y
     .float  0.0, 0.0, 0.0, 10.348145, 2.333333, -3.187307
     .float  -3.187307, 3.177669, 2.366667, -1.734304, -1.734304, 21.067116
     .float  8.333333, 0.0, 0.0, 15.842316
 
-entry   D_27EDD0
+entry   tokio_victory_2_y_n
     .4byte  4
 
-entry   D_27EDD4
+entry   tokio_victory_2_z
     .float  0.0, 0.0, 0.0, -27.181293, 2.333333, 0.805242
     .float  0.805242, -26.408224, 2.366667, 2.509687, 2.509687, -28.782806
     .float  8.333333, 0.0, 0.0, -17.787914
 
-entry   D_27EE14
+entry   tokio_victory_2_z_n
     .4byte  4
 
-entry   D_27EE18
+entry   tokio_victory_2_at_x
     .float  0.0, 0.0, 0.0, -5.7283, 2.333333, 2.954753
     .float  2.954753, -1.379042, 2.366667, 1.189757, 1.189757, 1.640972
     .float  8.333333, 0.0, 0.0, 3.678285
 
-entry   D_27EE58
+entry   tokio_victory_2_at_x_n
     .4byte  4
 
-entry   D_27EE5C
+entry   tokio_victory_2_at_y
     .float  0.0, 0.0, 0.0, 10.160936, 2.333333, 0.380831
     .float  0.380831, 10.939822, 2.366667, 0.575591, 0.575591, 10.060306
     .float  8.333333, 0.0, 0.0, 12.040457
 
-entry   D_27EE9C
+entry   tokio_victory_2_at_y_n
     .4byte  4
 
-entry   D_27EEA0
+entry   tokio_victory_2_at_z
     .float  0.0, 0.0, 0.0, -3.25351, 2.333333, 2.241704
     .float  2.241704, 1.375792, 2.366667, -0.03944, -0.03944, -5.87507
     .float  8.333333, 0.0, 0.0, -5.929446
 
-entry   D_27EEE0
+entry   tokio_victory_2_at_z_n
     .4byte  4
 
-entry   D_27EEE4
+entry   tokio_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 2.333333, 0.0
     .float  0.0, 41.53944, 2.366667, 0.0, 0.0, 41.53944
     .float  8.333333, 0.0, 0.0, 41.53944
 
-entry   D_27EF24
+entry   tokio_victory_2_view_ang_n
     .4byte  4
 
-entry   D_27EF28
+entry   tokio_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.333333, 0.0
     .float  0.0, 0.0, 2.366667, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_27EF68
+entry   tokio_victory_2_zang_n
     .4byte  4
 
-entry   D_27EF6C
+entry   nage_2_mirror_x
     .float  0.033333, 0.0, 0.0, -38.265083, 5.833333, 0.071996
     .float  0.071996, -57.742928, 7.333333, 0.0, 0.0, -57.703262
 
-entry   D_27EF9C
+entry   nage_2_mirror_x_n
     .4byte  3
 
-entry   D_27EFA0
+entry   nage_2_mirror_y
     .float  0.033333, 0.0, 0.0, 61.035774, 5.833333, -7.65701
     .float  -7.65701, 14.523377, 7.333333, 0.0, 0.0, 10.679446
 
-entry   D_27EFD0
+entry   nage_2_mirror_y_n
     .4byte  3
 
-entry   D_27EFD4
+entry   nage_2_mirror_z
     .float  0.033333, 0.0, 0.0, 19.72095, 7.333333, 0.0
     .float  0.0, -3.756668
 
-entry   D_27EFF4
+entry   nage_2_mirror_z_n
     .4byte  2
 
-entry   D_27EFF8
+entry   nage_2_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.376838, 7.333333, 0.0
     .float  0.0, -0.376838
 
-entry   D_27F018
+entry   nage_2_mirror_at_x_n
     .4byte  2
 
-entry   D_27F01C
+entry   nage_2_mirror_at_y
     .float  0.033333, 0.0, 0.0, 12.899495, 5.333333, 2.936798
     .float  2.936798, 14.442902, 5.933333, -0.529824, -0.529824, 20.311787
     .float  6.666667, -12.376504, -12.376504, 13.736469, 7.333333, 0.0
     .float  0.0, 12.899495
 
-entry   D_27F06C
+entry   nage_2_mirror_at_y_n
     .4byte  5
 
-entry   D_27F070
+entry   nage_2_mirror_at_z
     .float  0.033333, 0.0, 0.0, -7.870858, 7.333333, 0.0
     .float  0.0, -11.041636
 
-entry   D_27F090
+entry   nage_2_mirror_at_z_n
     .4byte  2
 
-entry   D_27F094
+entry   nage_2_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27F0A4
+entry   nage_2_mirror_view_ang_n
     .4byte  1
 
-entry   D_27F0A8
+entry   nage_2_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27F0B8
+entry   nage_2_mirror_zang_n
     .4byte  1
 
-entry   D_27F0BC
+entry   nage_2_x
     .float  0.033333, 0.0, 0.0, 39.028976, 5.833333, 0.071996
     .float  0.071996, 59.46299, 7.333333, 0.0, 0.0, 59.502655
 
-entry   D_27F0EC
+entry   nage_2_x_n
     .4byte  3
 
-entry   D_27F0F0
+entry   nage_2_y
     .float  0.033333, 0.0, 0.0, 61.035774, 5.833333, -7.65701
     .float  -7.65701, 14.523377, 7.333333, 0.0, 0.0, 10.679446
 
-entry   D_27F120
+entry   nage_2_y_n
     .4byte  3
 
-entry   D_27F124
+entry   nage_2_z
     .float  0.033333, 0.0, 0.0, 19.72095, 7.333333, 0.0
     .float  0.0, -3.756668
 
-entry   D_27F144
+entry   nage_2_z_n
     .4byte  2
 
-entry   D_27F148
+entry   nage_2_at_x
     .float  0.033333, 0.0, 0.0, -0.376838, 7.333333, 0.0
     .float  0.0, -0.376838
 
-entry   D_27F168
+entry   nage_2_at_x_n
     .4byte  2
 
-entry   D_27F16C
+entry   nage_2_at_y
     .float  0.033333, 0.0, 0.0, 12.899495, 5.333333, 2.936798
     .float  2.936798, 14.442902, 5.933333, -0.529824, -0.529824, 20.311787
     .float  6.666667, -12.376504, -12.376504, 13.736469, 7.333333, 0.0
     .float  0.0, 12.899495
 
-entry   D_27F1BC
+entry   nage_2_at_y_n
     .4byte  5
 
-entry   D_27F1C0
+entry   nage_2_at_z
     .float  0.033333, 0.0, 0.0, -7.870858, 7.333333, 0.0
     .float  0.0, -11.041636
 
-entry   D_27F1E0
+entry   nage_2_at_z_n
     .4byte  2
 
-entry   D_27F1E4
+entry   nage_2_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27F1F4
+entry   nage_2_view_ang_n
     .4byte  1
 
-entry   D_27F1F8
+entry   nage_2_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27F208
+entry   nage_2_zang_n
     .4byte  1
 
-entry   D_27F20C
+entry   nage_13_x
     .float  0.033333, 0.0, 0.0, 25.633665, 3.266667, 0.0
     .float  0.0, 25.633665
 
-entry   D_27F22C
+entry   nage_13_x_n
     .4byte  2
 
-entry   D_27F230
+entry   nage_13_y
     .float  0.033333, 0.0, 0.0, 31.362242, 3.266667, 0.0
     .float  0.0, 31.362242
 
-entry   D_27F250
+entry   nage_13_y_n
     .4byte  2
 
-entry   D_27F254
+entry   nage_13_z
     .float  0.033333, 0.0, 0.0, -38.700108, 3.266667, 0.0
     .float  0.0, -38.700108
 
-entry   D_27F274
+entry   nage_13_z_n
     .4byte  2
 
-entry   D_27F278
+entry   nage_13_at_x
     .float  0.033333, 0.0, 0.0, 0.11603, 3.266667, 0.0
     .float  0.0, -8.715988
 
-entry   D_27F298
+entry   nage_13_at_x_n
     .4byte  2
 
-entry   D_27F29C
+entry   nage_13_at_y
     .float  0.033333, 0.0, 0.0, 9.939673, 3.266667, 0.0
     .float  0.0, 9.939673
 
-entry   D_27F2BC
+entry   nage_13_at_y_n
     .4byte  2
 
-entry   D_27F2C0
+entry   nage_13_at_z
     .float  0.033333, 0.0, 0.0, -12.998808, 3.266667, 0.0
     .float  0.0, -44.494106
 
-entry   D_27F2E0
+entry   nage_13_at_z_n
     .4byte  2
 
-entry   D_27F2E4
+entry   nage_13_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27F2F4
+entry   nage_13_view_ang_n
     .4byte  1
 
-entry   D_27F2F8
+entry   nage_13_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27F308
+entry   nage_13_zang_n
     .4byte  1
 
-entry   D_27F30C
+entry   nage_13_mirror_x
     .float  0.033333, 0.0, 0.0, -30.0713, 3.266667, 0.0
     .float  0.0, -30.0713
 
-entry   D_27F32C
+entry   nage_13_mirror_x_n
     .4byte  2
 
-entry   D_27F330
+entry   nage_13_mirror_y
     .float  0.033333, 0.0, 0.0, 36.496346, 3.266667, 0.0
     .float  0.0, 36.496346
 
-entry   D_27F350
+entry   nage_13_mirror_y_n
     .4byte  2
 
-entry   D_27F354
+entry   nage_13_mirror_z
     .float  0.033333, 0.0, 0.0, -23.554516, 3.266667, 0.0
     .float  0.0, -23.554516
 
-entry   D_27F374
+entry   nage_13_mirror_z_n
     .4byte  2
 
-entry   D_27F378
+entry   nage_13_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.11603, 3.266667, 0.0
     .float  0.0, -8.715988
 
-entry   D_27F398
+entry   nage_13_mirror_at_x_n
     .4byte  2
 
-entry   D_27F39C
+entry   nage_13_mirror_at_y
     .float  0.033333, 0.0, 0.0, 9.939673, 3.266667, 0.0
     .float  0.0, 9.939673
 
-entry   D_27F3BC
+entry   nage_13_mirror_at_y_n
     .4byte  2
 
-entry   D_27F3C0
+entry   nage_13_mirror_at_z
     .float  0.033333, 0.0, 0.0, -12.998808, 3.266667, 0.0
     .float  0.0, -44.494106
 
-entry   D_27F3E0
+entry   nage_13_mirror_at_z_n
     .4byte  2
 
-entry   D_27F3E4
+entry   nage_13_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27F3F4
+entry   nage_13_mirror_view_ang_n
     .4byte  1
 
-entry   D_27F3F8
+entry   nage_13_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27F408
+entry   nage_13_mirror_zang_n
     .4byte  1
 
-entry   D_27F40C
+entry   bahn_victory_0_x
     .float  0.0, 0.0, 0.0, -15.870572, 5.633333, -2.216895
     .float  -2.216895, -28.89613, 5.666667, -3.039754, -3.039754, -2.311282
     .float  8.333333, 0.0, 0.0, -9.43017
 
-entry   D_27F44C
+entry   bahn_victory_0_x_n
     .4byte  4
 
-entry   D_27F450
+entry   bahn_victory_0_y
     .float  0.0, 0.0, 0.0, 0.641329, 5.633333, -0.072768
     .float  -0.072768, 0.355922, 5.666667, -1.5896, -1.5896, 20.88908
     .float  8.333333, 0.0, 0.0, 16.557592
 
-entry   D_27F490
+entry   bahn_victory_0_y_n
     .4byte  4
 
-entry   D_27F494
+entry   bahn_victory_0_z
     .float  0.0, 0.0, 0.0, -24.07963, 5.633333, 2.724173
     .float  2.724173, -7.974884, 5.666667, 1.283539, 1.283539, -2.932988
     .float  8.333333, 0.0, 0.0, 0.536762
 
-entry   D_27F4D4
+entry   bahn_victory_0_z_n
     .4byte  4
 
-entry   D_27F4D8
+entry   bahn_victory_0_at_x
     .float  0.0, 0.0, 0.0, 0.005373, 5.633333, -1.18128
     .float  -1.18128, -3.708689, 5.666667, 0.097485, 0.097485, -2.103269
     .float  8.333333, 0.0, 0.0, -1.875993
 
-entry   D_27F518
+entry   bahn_victory_0_at_x_n
     .4byte  4
 
-entry   D_27F51C
+entry   bahn_victory_0_at_y
     .float  0.0, 0.0, 0.0, 9.711718, 5.633333, -0.015349
     .float  -0.015349, 9.426311, 5.666667, -0.158836, -0.158836, 16.052734
     .float  8.333333, 0.0, 0.0, 15.232431
 
-entry   D_27F55C
+entry   bahn_victory_0_at_y_n
     .4byte  4
 
-entry   D_27F560
+entry   bahn_victory_0_at_z
     .float  0.0, 0.0, 0.0, -2.827326, 5.633333, 1.842982
     .float  1.842982, 0.349712, 5.666667, 0.370485, 0.370485, 6.698984
     .float  8.333333, 0.0, 0.0, 7.705198
 
-entry   D_27F5A0
+entry   bahn_victory_0_at_z_n
     .4byte  4
 
-entry   D_27F5A4
+entry   bahn_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 5.633333, 0.0
     .float  0.0, 41.53944, 5.666667, 0.0, 0.0, 41.53944
     .float  8.333333, 0.0, 0.0, 41.53944
 
-entry   D_27F5E4
+entry   bahn_victory_0_view_ang_n
     .4byte  4
 
-entry   D_27F5E8
+entry   bahn_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 5.633333, 0.0
     .float  0.0, 0.0, 5.666667, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_27F628
+entry   bahn_victory_0_zang_n
     .4byte  4
 
-entry   D_27F62C
+entry   bahn_victory_1_x
     .float  0.0, 0.0, 0.0, -0.721928, 1.633333, 0.0
     .float  0.0, -1.6723, 1.666667, 12.871022, 12.871022, -23.761816
     .float  8.333333, 0.0, 0.0, 7.597269
 
-entry   D_27F66C
+entry   bahn_victory_1_x_n
     .4byte  4
 
-entry   D_27F670
+entry   bahn_victory_1_y
     .float  0.0, -5.605392, -5.605392, 9.746902, 1.633333, 0.0
     .float  0.0, 6.700421, 1.666667, 0.0, 0.0, 2.16452
     .float  8.333333, 0.0, 0.0, 15.482615
 
-entry   D_27F6B0
+entry   bahn_victory_1_y_n
     .4byte  4
 
-entry   D_27F6B4
+entry   bahn_victory_1_z
     .float  0.0, 0.0, 0.0, -28.679043, 1.633333, 10.499465
     .float  10.499465, -19.724173, 1.666667, -2.128668, -2.128668, -11.179936
     .float  8.333333, 1.557651, 1.557651, -8.014013
 
-entry   D_27F6F4
+entry   bahn_victory_1_z_n
     .4byte  4
 
-entry   D_27F6F8
+entry   bahn_victory_1_at_x
     .float  0.0, 0.0, 0.0, -0.321515, 1.633333, -0.036551
     .float  -0.036551, -0.370941, 1.666667, 0.0, 0.0, 0.189731
     .float  8.333333, 0.0, 0.0, 0.436566
 
-entry   D_27F738
+entry   bahn_victory_1_at_x_n
     .4byte  4
 
-entry   D_27F73C
+entry   bahn_victory_1_at_y
     .float  0.0, 0.0, 0.0, 13.707092, 1.633333, -1.479275
     .float  -1.479275, 9.778208, 1.666667, -0.01309, -0.01309, 9.808797
     .float  8.333333, 0.0, 0.0, 12.052581
 
-entry   D_27F77C
+entry   bahn_victory_1_at_y_n
     .4byte  4
 
-entry   D_27F780
+entry   bahn_victory_1_at_z
     .float  0.0, 0.0, 0.0, -1.896435, 1.633333, -0.008993
     .float  -0.008993, -1.313532, 1.666667, 0.0, 0.0, -2.158274
     .float  8.333333, 0.0, 0.0, -0.767358
 
-entry   D_27F7C0
+entry   bahn_victory_1_at_z_n
     .4byte  4
 
-entry   D_27F7C4
+entry   bahn_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 1.633333, 0.0
     .float  0.0, 34.999996, 1.666667, 0.0, 0.0, 34.999996
     .float  8.333333, 0.0, 0.0, 34.999996
 
-entry   D_27F804
+entry   bahn_victory_1_view_ang_n
     .4byte  4
 
-entry   D_27F808
+entry   bahn_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.633333, 0.0
     .float  0.0, 0.0, 1.666667, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_27F848
+entry   bahn_victory_1_zang_n
     .4byte  4
 
-entry   D_27F84C
+entry   bahn_victory_2_x
     .float  0.0, 0.0, 0.0, 14.715312, 8.0, -7.111793
     .float  -7.111793, -19.566612
 
-entry   D_27F86C
+entry   bahn_victory_2_x_n
     .4byte  2
 
-entry   D_27F870
+entry   bahn_victory_2_y
     .float  0.0, -0.856261, -0.856261, 21.154963, 8.0, 0.0
     .float  0.0, 17.72401
 
-entry   D_27F890
+entry   bahn_victory_2_y_n
     .4byte  2
 
-entry   D_27F894
+entry   bahn_victory_2_z
     .float  0.0, 0.0, 0.0, -23.278103, 8.0, 0.0
     .float  0.0, -21.585114
 
-entry   D_27F8B4
+entry   bahn_victory_2_z_n
     .4byte  2
 
-entry   D_27F8B8
+entry   bahn_victory_2_at_x
     .float  0.0, 0.720004, 0.720004, -1.518535, 8.0, 0.0
     .float  0.0, 0.447296
 
-entry   D_27F8D8
+entry   bahn_victory_2_at_x_n
     .4byte  2
 
-entry   D_27F8DC
+entry   bahn_victory_2_at_y
     .float  0.0, 0.0, 0.0, 12.409823, 4.821256, -0.192841
     .float  -0.192841, 12.207737, 8.0, -0.162507, -0.162507, 10.867093
 
-entry   D_27F90C
+entry   bahn_victory_2_at_y_n
     .4byte  3
 
-entry   D_27F910
+entry   bahn_victory_2_at_z
     .float  0.0, -1.630652, -1.630652, 1.586323, 8.0, 0.0
     .float  0.0, -2.209163
 
-entry   D_27F930
+entry   bahn_victory_2_at_z_n
     .4byte  2
 
-entry   D_27F934
+entry   bahn_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 8.0, 0.0
     .float  0.0, 41.53944
 
-entry   D_27F954
+entry   bahn_victory_2_view_ang_n
     .4byte  2
 
-entry   D_27F958
+entry   bahn_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_27F978
+entry   bahn_victory_2_zang_n
     .4byte  2
 
-entry   D_27F97C
+entry   tetsuzan_x
     .float  0.0, 0.0, 0.0, -26.664526, 4.333333, 0.0
     .float  0.0, 10.092255, 4.366667, 0.0, 0.0, 1.750717
     .float  6.833333, -1.488518, -1.488518, -5.234281, 8.666667, 1.376802
     .float  1.376802, -4.649911, 8.7, 0.0, 0.0, 17.172556
     .float  12.666667, 0.0, 0.0, 6.317984
 
-entry   D_27F9EC
+entry   tetsuzan_x_n
     .4byte  7
 
-entry   D_27F9F0
+entry   tetsuzan_y
     .float  0.0, 0.0, 0.0, 13.218853, 4.333333, 3.817079
     .float  3.817079, 5.670949, 4.366667, 0.0, 0.0, 28.499214
     .float  6.833333, -6.259413, -6.259413, 15.159499, 8.666667, -7.785563
     .float  -7.785563, 1.583738, 8.7, 0.0, 0.0, 0.626451
     .float  12.666667, 0.0, 0.0, 0.895946
 
-entry   D_27FA60
+entry   tetsuzan_y_n
     .4byte  7
 
-entry   D_27FA64
+entry   tetsuzan_z
     .float  0.0, 0.0, 0.0, -7.588856, 4.333333, 0.0
     .float  0.0, -15.560883, 4.366667, 0.0, 0.0, -3.233072
     .float  6.833333, -3.37591, -3.37591, -17.713562, 8.666667, 2.202987
     .float  2.202987, -17.749483, 8.7, 0.0, 0.0, -4.247064
     .float  12.666667, 0.0, 0.0, -12.296734
 
-entry   D_27FAD4
+entry   tetsuzan_z_n
     .4byte  7
 
-entry   D_27FAD8
+entry   tetsuzan_at_x
     .float  0.0, 0.0, 0.0, -0.255882, 4.333333, 0.038421
     .float  0.038421, -1.049196, 4.366667, 0.0, 0.0, -0.088111
     .float  6.833333, 0.0, 0.0, 0.176058, 8.666667, 0.0
     .float  0.0, -0.088111, 8.7, 0.428471, 0.428471, 0.5498
     .float  12.666667, 0.0, 0.0, 1.625774
 
-entry   D_27FB48
+entry   tetsuzan_at_x_n
     .4byte  7
 
-entry   D_27FB4C
+entry   tetsuzan_at_y
     .float  0.0, 0.0, 0.0, 7.874228, 4.333333, -0.193173
     .float  -0.193173, 8.946112, 4.366667, 0.0, 0.0, 7.030704
     .float  6.833333, 0.0, 0.0, 8.068082, 8.666667, 0.0
     .float  0.0, 7.030704, 8.7, 0.0, 0.0, 7.999004
     .float  12.666667, 0.0, 0.0, 4.642812
 
-entry   D_27FBBC
+entry   tetsuzan_at_y_n
     .4byte  7
 
-entry   D_27FBC0
+entry   tetsuzan_at_z
     .float  0.0, 0.0, 0.0, 1.219608, 4.333333, -0.053842
     .float  -0.053842, 3.846529, 4.366667, 0.0, 0.0, 0.984497
     .float  6.833333, 0.0, 0.0, 1.353136, 8.666667, 0.0
     .float  0.0, 0.984497, 8.7, 0.0, 0.0, 6.635375
     .float  12.666667, 0.0, 0.0, 3.361742
 
-entry   D_27FC30
+entry   tetsuzan_at_z_n
     .4byte  7
 
-entry   D_27FC34
+entry   tetsuzan_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 4.333333, 0.0
     .float  0.0, 45.0, 4.366667, 0.0, 0.0, 45.0
     .float  6.833333, 0.0, 0.0, 45.0, 8.666667, 0.0
     .float  0.0, 45.0, 8.7, 0.0, 0.0, 45.0
     .float  12.666667, 0.0, 0.0, 45.0
 
-entry   D_27FCA4
+entry   tetsuzan_view_ang_n
     .4byte  7
 
-entry   D_27FCA8
+entry   tetsuzan_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.333333, 0.0
     .float  0.0, 0.0, 4.366667, 0.0, 0.0, 0.0
     .float  6.833333, 0.0, 0.0, 0.0, 8.666667, 0.0
     .float  0.0, 0.0, 8.7, 0.0, 0.0, 0.0
     .float  12.666667, 0.0, 0.0, 0.0
 
-entry   D_27FD18
+entry   tetsuzan_zang_n
     .4byte  7
 
-entry   D_27FD1C
+entry   nage_27_x
     .float  0.033333, 0.0, 0.0, 54.902718, 5.333333, 0.0
     .float  0.0, 29.341759
 
-entry   D_27FD3C
+entry   nage_27_x_n
     .4byte  2
 
-entry   D_27FD40
+entry   nage_27_y
     .float  0.033333, 0.0, 0.0, 30.075424, 5.333333, 0.0
     .float  0.0, 6.149957
 
-entry   D_27FD60
+entry   nage_27_y_n
     .4byte  2
 
-entry   D_27FD64
+entry   nage_27_z
     .float  0.033333, 0.0, 0.0, 10.816575, 5.333333, 0.0
     .float  0.0, -34.49896
 
-entry   D_27FD84
+entry   nage_27_z_n
     .4byte  2
 
-entry   D_27FD88
+entry   nage_27_at_x
     .float  0.033333, 0.0, 0.0, -0.034963, 2.433333, 0.0
     .float  0.0, -0.034963, 5.333333, 0.0, 0.0, -0.034963
 
-entry   D_27FDB8
+entry   nage_27_at_x_n
     .4byte  3
 
-entry   D_27FDBC
+entry   nage_27_at_y
     .float  0.033333, 0.0, 0.0, 10.350537, 2.433333, -0.122836
     .float  -0.122836, 15.542627, 5.333333, 0.0, 0.0, 9.699507
 
-entry   D_27FDEC
+entry   nage_27_at_y_n
     .4byte  3
 
-entry   D_27FDF0
+entry   nage_27_at_z
     .float  0.033333, 0.0, 0.0, -5.80534, 2.433333, 0.0
     .float  0.0, -5.80534, 5.333333, 0.0, 0.0, -8.821419
 
-entry   D_27FE20
+entry   nage_27_at_z_n
     .4byte  3
 
-entry   D_27FE24
+entry   nage_27_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27FE34
+entry   nage_27_view_ang_n
     .4byte  1
 
-entry   D_27FE38
+entry   nage_27_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27FE48
+entry   nage_27_zang_n
     .4byte  1
 
-entry   D_27FE4C
+entry   nage_27_mirror_x
     .float  0.033333, 0.0, 0.0, -53.668926, 5.333333, 0.0
     .float  0.0, -28.955322
 
-entry   D_27FE6C
+entry   nage_27_mirror_x_n
     .4byte  2
 
-entry   D_27FE70
+entry   nage_27_mirror_y
     .float  0.033333, 0.0, 0.0, 30.075424, 5.333333, 0.0
     .float  0.0, 6.149957
 
-entry   D_27FE90
+entry   nage_27_mirror_y_n
     .4byte  2
 
-entry   D_27FE94
+entry   nage_27_mirror_z
     .float  0.033333, 0.0, 0.0, 10.816575, 5.333333, 0.0
     .float  0.0, -34.49896
 
-entry   D_27FEB4
+entry   nage_27_mirror_z_n
     .4byte  2
 
-entry   D_27FEB8
+entry   nage_27_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.034963, 2.433333, 0.0
     .float  0.0, -0.034963, 5.333333, 0.0, 0.0, -0.034963
 
-entry   D_27FEE8
+entry   nage_27_mirror_at_x_n
     .4byte  3
 
-entry   D_27FEEC
+entry   nage_27_mirror_at_y
     .float  0.033333, 0.0, 0.0, 10.350537, 2.433333, -0.122836
     .float  -0.122836, 15.542627, 5.333333, 0.0, 0.0, 9.699507
 
-entry   D_27FF1C
+entry   nage_27_mirror_at_y_n
     .4byte  3
 
-entry   D_27FF20
+entry   nage_27_mirror_at_z
     .float  0.033333, 0.0, 0.0, -5.80534, 2.433333, 0.0
     .float  0.0, -5.80534, 5.333333, 0.0, 0.0, -8.821419
 
-entry   D_27FF50
+entry   nage_27_mirror_at_z_n
     .4byte  3
 
-entry   D_27FF54
+entry   nage_27_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_27FF64
+entry   nage_27_mirror_view_ang_n
     .4byte  1
 
-entry   D_27FF68
+entry   nage_27_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_27FF78
+entry   nage_27_mirror_zang_n
     .4byte  1
 
-entry   D_27FF7C
+entry   charlie_opening_1_x
     .float  0.002849, 0.0, 0.0, -11.304656, 5.0, 0.001875
     .float  0.001875, -11.366626, 5.033333, 0.026905, 0.026905, 39.35467
     .float  8.0, 0.0, 0.0, 39.275864
 
-entry   D_27FFBC
+entry   charlie_opening_1_x_n
     .4byte  4
 
-entry   D_27FFC0
+entry   charlie_opening_1_y
     .float  0.033333, 0.00244, 0.00244, 33.038223, 5.015802, 0.026312
     .float  0.026312, 33.075943, 5.033333, -0.019535, -0.019535, 1.742176
     .float  8.0, 0.0, 0.0, 1.647992
 
-entry   D_280000
+entry   charlie_opening_1_y_n
     .4byte  4
 
-entry   D_280004
+entry   charlie_opening_1_z
     .float  0.033333, 0.022962, 0.022962, -29.854517, 5.0, -0.01116
     .float  -0.01116, -29.947393, 5.033333, -0.033606, -0.033606, -24.870491
     .float  8.0, 0.0, 0.0, -24.784485
 
-entry   D_280044
+entry   charlie_opening_1_z_n
     .4byte  4
 
-entry   D_280048
+entry   charlie_opening_1_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 5.0, 0.0
     .float  0.0, 0.0, 5.033333, 0.0, 0.0, 0.0
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_280088
+entry   charlie_opening_1_at_x_n
     .4byte  4
 
-entry   D_28008C
+entry   charlie_opening_1_at_y
     .float  0.033333, 0.0, 0.0, 8.520532, 5.0, -0.000378
     .float  -0.000378, 8.52862, 5.033333, -0.005896, -0.005896, 10.682363
     .float  8.0, 0.0, 0.0, 10.675392
 
-entry   D_2800CC
+entry   charlie_opening_1_at_y_n
     .4byte  4
 
-entry   D_2800D0
+entry   charlie_opening_1_at_z
     .float  0.033333, 0.0, 0.0, -1.988886, 5.0, 0.007082
     .float  0.007082, -1.963931, 5.033333, -0.037646, -0.037646, -4.760378
     .float  8.0, 0.0, 0.0, -4.766196
 
-entry   D_280110
+entry   charlie_opening_1_at_z_n
     .4byte  4
 
-entry   D_280114
+entry   charlie_opening_1_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 5.0, -3.115324
     .float  -3.115324, 30.457771, 5.033333, -4.877703, -4.877703, 45.0
     .float  7.100285, -6.401537, -6.401537, 15.491846, 8.0, 0.0
     .float  0.0, 13.580509
 
-entry   D_280164
+entry   charlie_opening_1_view_ang_n
     .4byte  5
 
-entry   D_280168
+entry   charlie_opening_1_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_280178
+entry   charlie_opening_1_zang_n
     .4byte  1
 
-entry   D_28017C
+entry   charlie_opening_2_x
     .float  0.033333, 0.0, 0.0, 13.506206, 2.599693, 0.000517
     .float  0.000517, 13.504642, 2.633333, 2.716193, 2.716193, 9.29906
     .float  8.0, 0.0, 0.0, 12.744803
 
-entry   D_2801BC
+entry   charlie_opening_2_x_n
     .4byte  4
 
-entry   D_2801C0
+entry   charlie_opening_2_y
     .float  0.033333, 0.0, 0.0, 3.708099, 2.598794, -0.000192
     .float  -0.000192, 3.715486, 2.633333, -7.902048, -7.902048, 36.081184
     .float  8.0, 0.0, 0.0, 12.01994
 
-entry   D_280200
+entry   charlie_opening_2_y_n
     .4byte  4
 
-entry   D_280204
+entry   charlie_opening_2_z
     .float  0.033333, 0.0, 0.0, 29.432354, 2.605182, -0.0045
     .float  -0.0045, 29.421041, 2.633333, 4.62983, 4.62983, -32.88584
     .float  8.0, 0.0, 0.0, -11.786785
 
-entry   D_280244
+entry   charlie_opening_2_z_n
     .4byte  4
 
-entry   D_280248
+entry   charlie_opening_2_at_x
     .float  0.033333, 0.0, 0.0, -2.644789, 2.6, -0.034683
     .float  -0.034683, -2.644789, 2.633333, 0.345856, 0.345856, -2.644789
     .float  8.0, 0.0, 0.0, -0.475251
 
-entry   D_280288
+entry   charlie_opening_2_at_x_n
     .4byte  4
 
-entry   D_28028C
+entry   charlie_opening_2_at_y
     .float  0.033333, 0.0, 0.0, 8.353909, 2.6, 0.003558
     .float  0.003558, 8.353909, 2.633333, 0.450755, 0.450755, 8.353909
     .float  8.0, 0.0, 0.0, 10.787989
 
-entry   D_2802CC
+entry   charlie_opening_2_at_y_n
     .4byte  4
 
-entry   D_2802D0
+entry   charlie_opening_2_at_z
     .float  0.033333, 0.0, 0.0, 0.280419, 2.6, 0.013048
     .float  0.013048, 0.280419, 2.633333, -0.446775, -0.446775, 0.280419
     .float  8.0, 0.0, 0.0, -2.132166
 
-entry   D_280310
+entry   charlie_opening_2_at_z_n
     .4byte  4
 
-entry   D_280314
+entry   charlie_opening_2_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_280334
+entry   charlie_opening_2_view_ang_n
     .4byte  2
 
-entry   D_280338
+entry   kuma_opening_2_x
     .float  0.0, 0.0, 0.0, 28.496857, 5.944107, -3.450828
     .float  -3.450828, 22.0, 8.0, 0.0, 0.0, 19.147024
 
-entry   D_280368
+entry   kuma_opening_2_x_n
     .4byte  3
 
-entry   D_28036C
+entry   kuma_opening_2_y
     .float  0.0, -0.409204, -0.409204, 41.411476, 5.883354, -8.005675
     .float  -8.005675, 17.0, 8.0, 0.0, 0.0, 11.571641
 
-entry   D_28039C
+entry   kuma_opening_2_y_n
     .4byte  3
 
-entry   D_2803A0
+entry   kuma_opening_2_z
     .float  0.0, 0.0, 0.0, 15.347431, 5.871203, -6.499819
     .float  -6.499819, -1.0, 8.0, 0.0, 0.0, -6.126424
 
-entry   D_2803D0
+entry   kuma_opening_2_z_n
     .4byte  3
 
-entry   D_2803D4
+entry   kuma_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.024272, 8.0, 0.0
     .float  0.0, 0.024272
 
-entry   D_2803F4
+entry   kuma_opening_2_at_x_n
     .4byte  2
 
-entry   D_2803F8
+entry   kuma_opening_2_at_y
     .float  0.0, 0.0, 0.0, 10.816025, 8.0, 0.0
     .float  0.0, 10.816025
 
-entry   D_280418
+entry   kuma_opening_2_at_y_n
     .4byte  2
 
-entry   D_28041C
+entry   kuma_opening_2_at_z
     .float  0.0, 0.0, 0.0, 4.971422, 8.0, 0.0
     .float  0.0, -2.028578
 
-entry   D_28043C
+entry   kuma_opening_2_at_z_n
     .4byte  2
 
-entry   D_280440
+entry   kuma_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 6.0, 0.0
     .float  0.0, 45.0
 
-entry   D_280460
+entry   kuma_opening_2_view_ang_n
     .4byte  2
 
-entry   D_280464
+entry   kuma_opening_2_zang
     .space  16
 
-entry   D_280474
+entry   kuma_opening_2_zang_n
     .4byte  1
 
-entry   D_280478
+entry   nage_6_mirror_x
     .float  0.0, 0.0, 0.0, 19.810204, 3.033333, 0.0
     .float  0.0, 28.02661
 
-entry   D_280498
+entry   nage_6_mirror_x_n
     .4byte  2
 
-entry   D_28049C
+entry   nage_6_mirror_y
     .float  0.0, 0.0, 0.0, 31.251959, 3.033333, 0.0
     .float  0.0, 15.795074
 
-entry   D_2804BC
+entry   nage_6_mirror_y_n
     .4byte  2
 
-entry   D_2804C0
+entry   nage_6_mirror_z
     .float  0.0, 0.0, 0.0, -53.272205, 3.033333, 0.0
     .float  0.0, -61.743702
 
-entry   D_2804E0
+entry   nage_6_mirror_z_n
     .4byte  2
 
-entry   D_2804E4
+entry   nage_6_mirror_at_x
     .float  0.0, 0.0, 0.0, -0.04125, 3.033333, 0.0
     .float  0.0, -0.04125
 
-entry   D_280504
+entry   nage_6_mirror_at_x_n
     .4byte  2
 
-entry   D_280508
+entry   nage_6_mirror_at_y
     .float  0.0, 0.0, 0.0, 11.074183, 3.033333, 0.0
     .float  0.0, 9.347418
 
-entry   D_280528
+entry   nage_6_mirror_at_y_n
     .4byte  2
 
-entry   D_28052C
+entry   nage_6_mirror_at_z
     .float  0.0, 0.0, 0.0, -5.856567, 0.705812, -23.0741
     .float  -23.0741, -14.46835, 3.033333, -0.343391, -0.343391, -36.299618
 
-entry   D_28055C
+entry   nage_6_mirror_at_z_n
     .4byte  3
 
-entry   D_280560
+entry   nage_6_mirror_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.033333, 0.0
     .float  0.0, 45.0
 
-entry   D_280580
+entry   nage_6_mirror_view_ang_n
     .4byte  2
 
-entry   D_280584
+entry   nage_6_mirror_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.033333, 0.0
     .float  0.0, 0.0
 
-entry   D_2805A4
+entry   nage_6_mirror_zang_n
     .4byte  2
 
-entry   D_2805A8
+entry   nage_6_x
     .float  0.0, 0.0, 0.0, -20.518337, 3.033333, 0.0
     .float  0.0, -28.11704
 
-entry   D_2805C8
+entry   nage_6_x_n
     .4byte  2
 
-entry   D_2805CC
+entry   nage_6_y
     .float  0.0, 0.0, 0.0, 31.251959, 3.033333, 0.0
     .float  0.0, 15.795074
 
-entry   D_2805EC
+entry   nage_6_y_n
     .4byte  2
 
-entry   D_2805F0
+entry   nage_6_z
     .float  0.0, 0.0, 0.0, -53.272205, 3.033333, 0.0
     .float  0.0, -61.743702
 
-entry   D_280610
+entry   nage_6_z_n
     .4byte  2
 
-entry   D_280614
+entry   nage_6_at_x
     .float  0.0, 0.0, 0.0, -0.04125, 3.033333, 0.0
     .float  0.0, -0.04125
 
-entry   D_280634
+entry   nage_6_at_x_n
     .4byte  2
 
-entry   D_280638
+entry   nage_6_at_y
     .float  0.0, 0.0, 0.0, 11.074183, 3.033333, 0.0
     .float  0.0, 9.347418
 
-entry   D_280658
+entry   nage_6_at_y_n
     .4byte  2
 
-entry   D_28065C
+entry   nage_6_at_z
     .float  0.0, 0.0, 0.0, -5.856567, 0.705812, -23.0741
     .float  -23.0741, -14.46835, 3.033333, -0.343391, -0.343391, -36.299618
 
-entry   D_28068C
+entry   nage_6_at_z_n
     .4byte  3
 
-entry   D_280690
+entry   nage_6_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.033333, 0.0
     .float  0.0, 45.0
 
-entry   D_2806B0
+entry   nage_6_view_ang_n
     .4byte  2
 
-entry   D_2806B4
+entry   nage_6_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.033333, 0.0
     .float  0.0, 0.0
 
-entry   D_2806D4
+entry   nage_6_zang_n
     .4byte  2
 
-entry   D_2806D8
+entry   nage_5_mirror_x
     .float  0.6, 0.0, 0.0, 26.841707, 1.5, 0.05528
     .float  0.05528, 21.754515, 1.533333, -0.079246, -0.079246, -40.175583
     .float  4.166667, 0.0, 0.0, -50.164837
 
-entry   D_280718
+entry   nage_5_mirror_x_n
     .4byte  4
 
-entry   D_28071C
+entry   nage_5_mirror_y
     .float  0.6, 0.0, 0.0, 43.23979, 1.5, 0.060614
     .float  0.060614, 40.26593, 1.533333, -0.005064, -0.005064, 5.859123
     .float  4.166667, 0.0, 0.0, 5.34461
 
-entry   D_28075C
+entry   nage_5_mirror_y_n
     .4byte  4
 
-entry   D_280760
+entry   nage_5_mirror_z
     .float  0.6, 0.0, 0.0, -22.266615, 1.5, -0.086503
     .float  -0.086503, -18.074562, 1.539085, -0.046384, -0.046384, 37.06102
     .float  4.166667, 0.0, 0.0, 35.229736
 
-entry   D_2807A0
+entry   nage_5_mirror_z_n
     .4byte  4
 
-entry   D_2807A4
+entry   nage_5_mirror_at_x
     .float  0.6, 0.0, 0.0, -0.045758, 4.166667, 0.0
     .float  0.0, 0.323577
 
-entry   D_2807C4
+entry   nage_5_mirror_at_x_n
     .4byte  2
 
-entry   D_2807C8
+entry   nage_5_mirror_at_y
     .float  0.6, 0.0, 0.0, 7.836577, 4.166667, 0.0
     .float  0.0, 7.836577
 
-entry   D_2807E8
+entry   nage_5_mirror_at_y_n
     .4byte  2
 
-entry   D_2807EC
+entry   nage_5_mirror_at_z
     .float  0.6, 0.0, 0.0, -0.134281, 4.166667, 0.0
     .float  0.0, 15.747114
 
-entry   D_28080C
+entry   nage_5_mirror_at_z_n
     .4byte  2
 
-entry   D_280810
+entry   nage_5_mirror_view_ang
     .float  0.6, 0.0, 0.0, 45.0, 4.166667, 0.0
     .float  0.0, 45.0
 
-entry   D_280830
+entry   nage_5_mirror_view_ang_n
     .4byte  2
 
-entry   D_280834
+entry   nage_5_mirror_zang
     .float  0.6, 0.0, 0.0, 0.0
 
-entry   D_280844
+entry   nage_5_mirror_zang_n
     .4byte  1
 
-entry   D_280848
+entry   nage_5_x
     .float  0.6, 0.0, 0.0, -24.720491, 1.5, 0.05528
     .float  0.05528, -20.917645, 1.533333, -0.079246, -0.079246, 40.427395
     .float  4.166667, 0.0, 0.0, 49.699894
 
-entry   D_280888
+entry   nage_5_x_n
     .4byte  4
 
-entry   D_28088C
+entry   nage_5_y
     .float  0.6, 0.0, 0.0, 43.23979, 1.5, 0.060614
     .float  0.060614, 40.26593, 1.533333, -0.005064, -0.005064, 5.859123
     .float  4.166667, 0.0, 0.0, 5.34461
 
-entry   D_2808CC
+entry   nage_5_y_n
     .4byte  4
 
-entry   D_2808D0
+entry   nage_5_z
     .float  0.6, 0.0, 0.0, -22.266615, 1.5, -0.086503
     .float  -0.086503, -18.074562, 1.539085, -0.046384, -0.046384, 37.06102
     .float  4.166667, 0.0, 0.0, 35.229736
 
-entry   D_280910
+entry   nage_5_z_n
     .4byte  4
 
-entry   D_280914
+entry   nage_5_at_x
     .float  0.6, 0.0, 0.0, -0.045758, 4.166667, 0.0
     .float  0.0, 0.323577
 
-entry   D_280934
+entry   nage_5_at_x_n
     .4byte  2
 
-entry   D_280938
+entry   nage_5_at_y
     .float  0.6, 0.0, 0.0, 7.836577, 4.166667, 0.0
     .float  0.0, 7.836577
 
-entry   D_280958
+entry   nage_5_at_y_n
     .4byte  2
 
-entry   D_28095C
+entry   nage_5_at_z
     .float  0.6, 0.0, 0.0, -0.134281, 4.166667, 0.0
     .float  0.0, 15.747114
 
-entry   D_28097C
+entry   nage_5_at_z_n
     .4byte  2
 
-entry   D_280980
+entry   nage_5_view_ang
     .float  0.6, 0.0, 0.0, 45.0, 4.166667, 0.0
     .float  0.0, 45.0
 
-entry   D_2809A0
+entry   nage_5_view_ang_n
     .4byte  2
 
-entry   D_2809A4
+entry   nage_5_zang
     .float  0.6, 0.0, 0.0, 0.0
 
-entry   D_2809B4
+entry   nage_5_zang_n
     .4byte  1
 
-entry   D_2809B8
+entry   grace_opening_1_x
     .float  0.0, 0.0, 0.0, -0.025168, 2.3, -0.011039
     .float  -0.011039, -0.025168, 2.333333, 0.285244, 0.285244, -10.470762
     .float  3.633333, -0.191567, -0.191567, -10.470762, 3.666667, 4.793186
     .float  4.793186, 14.29025, 8.0, 0.0, 0.0, 10.459483
 
-entry   D_280A18
+entry   grace_opening_1_x_n
     .4byte  6
 
-entry   D_280A1C
+entry   grace_opening_1_y
     .float  0.0, 0.0, 0.0, 10.906467, 2.3, -0.010974
     .float  -0.010974, 10.906467, 2.333333, -0.277645, -0.277645, 3.064667
     .float  3.633333, 0.128434, 0.128434, 3.064667, 3.666667, 2.351363
     .float  2.351363, 15.711939, 8.0, 0.0, 0.0, 13.332288
 
-entry   D_280A7C
+entry   grace_opening_1_y_n
     .4byte  6
 
-entry   D_280A80
+entry   grace_opening_1_z
     .float  0.0, 0.0, 0.0, -12.894612, 2.3, -0.002677
     .float  -0.002677, -12.894612, 2.333333, -0.214454, -0.214454, -14.929883
     .float  3.633333, -0.020332, -0.020332, -14.929883, 3.666667, 0.932175
     .float  0.932175, -15.595852, 8.0, 0.0, 0.0, -10.859386
 
-entry   D_280AE0
+entry   grace_opening_1_z_n
     .4byte  6
 
-entry   D_280AE4
+entry   grace_opening_1_at_x
     .float  0.0, 0.0, 0.0, 2.618402, 2.3, 0.0
     .float  0.0, 2.618402, 2.333333, 0.0, 0.0, 0.047
     .float  3.633333, 0.0, 0.0, 0.047, 3.666667, -0.009077
     .float  -0.009077, 0.047, 8.0, 0.0, 0.0, 0.007363
 
-entry   D_280B44
+entry   grace_opening_1_at_x_n
     .4byte  6
 
-entry   D_280B48
+entry   grace_opening_1_at_y
     .float  0.0, 0.0, 0.0, 7.369727, 2.3, 0.0
     .float  0.0, 7.369727, 2.333333, 0.0, 0.0, 4.541185
     .float  3.633333, 0.018346, 0.018346, 4.541185, 3.666667, 3.718672
     .float  3.718672, 7.253192, 8.0, 0.0, 0.0, 12.421711
 
-entry   D_280BA8
+entry   grace_opening_1_at_y_n
     .4byte  6
 
-entry   D_280BAC
+entry   grace_opening_1_at_z
     .float  0.0, 0.0, 0.0, -3.091378, 2.3, -0.001262
     .float  -0.001262, -3.091378, 2.333333, -0.027581, -0.027581, 2.266919
     .float  3.633333, 0.010558, 0.010558, 2.266919, 3.666667, -2.263373
     .float  -2.263373, 2.266919, 8.0, 0.0, 0.0, -1.086725
 
-entry   D_280C0C
+entry   grace_opening_1_at_z_n
     .4byte  6
 
-entry   D_280C10
+entry   grace_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 0.966667, 0.0
     .float  0.0, 45.0, 8.0, 0.0, 0.0, 45.0
 
-entry   D_280C40
+entry   grace_opening_1_view_ang_n
     .4byte  3
 
-entry   D_280C44
+entry   grace_opening_1_zang
     .space  16
 
-entry   D_280C54
+entry   grace_opening_1_zang_n
     .4byte  1
 
-entry   D_280C58
+entry   grace_opening_2_x
     .float  0.0, 0.0, 0.0, 21.141474, 3.477319, 0.0
     .float  0.0, 20.891352, 7.333333, 0.0, 0.0, 13.57661
 
-entry   D_280C88
+entry   grace_opening_2_x_n
     .4byte  3
 
-entry   D_280C8C
+entry   grace_opening_2_y
     .float  0.0, 0.0, 0.0, 22.171482, 3.29871, 0.045796
     .float  0.045796, 22.202595, 7.333333, 0.0, 0.0, 14.555367
 
-entry   D_280CBC
+entry   grace_opening_2_y_n
     .4byte  3
 
-entry   D_280CC0
+entry   grace_opening_2_z
     .float  0.0, 0.0, 0.0, -4.291228, 7.333333, 0.0
     .float  0.0, -4.291228
 
-entry   D_280CE0
+entry   grace_opening_2_z_n
     .4byte  2
 
-entry   D_280CE4
+entry   grace_opening_2_at_x
     .float  0.0, 0.0, 0.0, -0.089, 7.333333, 0.0
     .float  0.0, -0.089
 
-entry   D_280D04
+entry   grace_opening_2_at_x_n
     .4byte  2
 
-entry   D_280D08
+entry   grace_opening_2_at_y
     .float  0.0, 0.0, 0.0, 9.887396, 4.233333, 0.008603
     .float  0.008603, 9.887255, 7.333333, 0.0, 0.0, 12.973
 
-entry   D_280D38
+entry   grace_opening_2_at_y_n
     .4byte  3
 
-entry   D_280D3C
+entry   grace_opening_2_at_z
     .float  0.0, -0.000487, -0.000487, 7.420271, 4.668368, -0.002618
     .float  -0.002618, 7.420248, 7.333333, 0.0, 0.0, -1.505493
 
-entry   D_280D6C
+entry   grace_opening_2_at_z_n
     .4byte  3
 
-entry   D_280D70
+entry   grace_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 41.539, 7.333333, 0.0
     .float  0.0, 41.539
 
-entry   D_280D90
+entry   grace_opening_2_view_ang_n
     .4byte  2
 
-entry   D_280D94
+entry   grace_opening_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 7.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_280DB4
+entry   grace_opening_2_zang_n
     .4byte  2
 
-entry   D_280DB8
+entry   nage_11_mirror_x
     .float  0.033333, 0.0, 0.0, 33.886177, 2.705255, -4.532298
     .float  -4.532298, 46.313824, 5.0, 0.0, 0.0, 33.928078
 
-entry   D_280DE8
+entry   nage_11_mirror_x_n
     .4byte  3
 
-entry   D_280DEC
+entry   nage_11_mirror_y
     .float  0.033333, 0.0, 0.0, 35.632587, 5.0, 0.0
     .float  0.0, 20.338484
 
-entry   D_280E0C
+entry   nage_11_mirror_y_n
     .4byte  2
 
-entry   D_280E10
+entry   nage_11_mirror_z
     .float  0.033333, 0.0, 0.0, -0.332751, 5.0, 0.0
     .float  0.0, -23.98478
 
-entry   D_280E30
+entry   nage_11_mirror_z_n
     .4byte  2
 
-entry   D_280E34
+entry   nage_11_mirror_at_x
     .float  0.033333, 0.0, 0.0, 0.241388, 5.0, 0.0
     .float  0.0, 0.241388
 
-entry   D_280E54
+entry   nage_11_mirror_at_x_n
     .4byte  2
 
-entry   D_280E58
+entry   nage_11_mirror_at_y
     .float  0.033333, 0.094872, 0.094872, 15.790713, 5.0, 0.0
     .float  0.0, 7.75811
 
-entry   D_280E78
+entry   nage_11_mirror_at_y_n
     .4byte  2
 
-entry   D_280E7C
+entry   nage_11_mirror_at_z
     .float  0.033333, 0.0, 0.0, -8.272774, 5.0, 0.0
     .float  0.0, -8.272774
 
-entry   D_280E9C
+entry   nage_11_mirror_at_z_n
     .4byte  2
 
-entry   D_280EA0
+entry   nage_11_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_280EB0
+entry   nage_11_mirror_view_ang_n
     .4byte  1
 
-entry   D_280EB4
+entry   nage_11_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_280EC4
+entry   nage_11_mirror_zang_n
     .4byte  1
 
-entry   D_280EC8
+entry   nage_11_x
     .float  0.033333, 0.0, 0.0, -36.21921, 5.0, 0.0
     .float  0.0, -40.39437
 
-entry   D_280EE8
+entry   nage_11_x_n
     .4byte  2
 
-entry   D_280EEC
+entry   nage_11_y
     .float  0.033333, 0.0, 0.0, 35.632587, 5.0, 0.0
     .float  0.0, 20.338484
 
-entry   D_280F0C
+entry   nage_11_y_n
     .4byte  2
 
-entry   D_280F10
+entry   nage_11_z
     .float  0.033333, 0.0, 0.0, 22.334003, 5.0, 0.0
     .float  0.0, -2.108721
 
-entry   D_280F30
+entry   nage_11_z_n
     .4byte  2
 
-entry   D_280F34
+entry   nage_11_at_x
     .float  0.033333, 0.0, 0.0, 0.241388, 5.0, 0.0
     .float  0.0, 0.241388
 
-entry   D_280F54
+entry   nage_11_at_x_n
     .4byte  2
 
-entry   D_280F58
+entry   nage_11_at_y
     .float  0.033333, 0.094872, 0.094872, 15.790713, 5.0, 0.0
     .float  0.0, 7.834453
 
-entry   D_280F78
+entry   nage_11_at_y_n
     .4byte  2
 
-entry   D_280F7C
+entry   nage_11_at_z
     .float  0.033333, 0.0, 0.0, -8.272774, 5.0, 0.0
     .float  0.0, -8.272774
 
-entry   D_280F9C
+entry   nage_11_at_z_n
     .4byte  2
 
-entry   D_280FA0
+entry   nage_11_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_280FB0
+entry   nage_11_view_ang_n
     .4byte  1
 
-entry   D_280FB4
+entry   nage_11_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_280FC4
+entry   nage_11_zang_n
     .4byte  1
 
-entry   D_280FC8
+entry   nage_7_mirror_x
     .float  0.033333, 0.0, 0.0, -24.810173, 2.666667, 0.0
     .float  0.0, -24.810173
 
-entry   D_280FE8
+entry   nage_7_mirror_x_n
     .4byte  2
 
-entry   D_280FEC
+entry   nage_7_mirror_y
     .float  0.033333, 0.0, 0.0, 11.086111, 2.666667, 0.0
     .float  0.0, 11.086111
 
-entry   D_28100C
+entry   nage_7_mirror_y_n
     .4byte  2
 
-entry   D_281010
+entry   nage_7_mirror_z
     .float  0.033333, 0.0, 0.0, -27.346142, 2.666667, 0.0
     .float  0.0, -27.346142
 
-entry   D_281030
+entry   nage_7_mirror_z_n
     .4byte  2
 
-entry   D_281034
+entry   nage_7_mirror_at_x
     .float  2.666667, 0.0, 0.0, -0.000892
 
-entry   D_281044
+entry   nage_7_mirror_at_x_n
     .4byte  1
 
-entry   D_281048
+entry   nage_7_mirror_at_y
     .float  0.033333, 0.0, 0.0, 9.953296, 2.666667, 0.0
     .float  0.0, 9.953296
 
-entry   D_281068
+entry   nage_7_mirror_at_y_n
     .4byte  2
 
-entry   D_28106C
+entry   nage_7_mirror_at_z
     .float  0.033333, 0.0, 0.0, -6.924083, 1.769957, -0.096522
     .float  -0.096522, 6.239713, 2.666667, 0.0, 0.0, 4.09679
 
-entry   D_28109C
+entry   nage_7_mirror_at_z_n
     .4byte  3
 
-entry   D_2810A0
+entry   nage_7_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 0.666667, 0.0
     .float  0.0, 45.0
 
-entry   D_2810C0
+entry   nage_7_mirror_view_ang_n
     .4byte  2
 
-entry   D_2810C4
+entry   nage_7_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2810D4
+entry   nage_7_mirror_zang_n
     .4byte  1
 
-entry   D_2810D8
+entry   nage_7_x
     .float  0.033333, 0.0, 0.0, 24.293549, 2.666667, 0.0
     .float  0.0, 24.293549
 
-entry   D_2810F8
+entry   nage_7_x_n
     .4byte  2
 
-entry   D_2810FC
+entry   nage_7_y
     .float  0.033333, 0.0, 0.0, 11.086111, 2.666667, 0.0
     .float  0.0, 11.086111
 
-entry   D_28111C
+entry   nage_7_y_n
     .4byte  2
 
-entry   D_281120
+entry   nage_7_z
     .float  0.033333, 0.0, 0.0, -27.346142, 2.666667, 0.0
     .float  0.0, -27.346142
 
-entry   D_281140
+entry   nage_7_z_n
     .4byte  2
 
-entry   D_281144
+entry   nage_7_at_x
     .float  2.666667, 0.0, 0.0, -0.000892
 
-entry   D_281154
+entry   nage_7_at_x_n
     .4byte  1
 
-entry   D_281158
+entry   nage_7_at_y
     .float  0.033333, 0.0, 0.0, 9.953296, 2.666667, 0.0
     .float  0.0, 9.953296
 
-entry   D_281178
+entry   nage_7_at_y_n
     .4byte  2
 
-entry   D_28117C
+entry   nage_7_at_z
     .float  0.033333, 0.0, 0.0, -6.924083, 1.769957, -0.096522
     .float  -0.096522, 6.239713, 2.666667, 0.0, 0.0, 4.09679
 
-entry   D_2811AC
+entry   nage_7_at_z_n
     .4byte  3
 
-entry   D_2811B0
+entry   nage_7_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 0.666667, 0.0
     .float  0.0, 45.0
 
-entry   D_2811D0
+entry   nage_7_view_ang_n
     .4byte  2
 
-entry   D_2811D4
+entry   nage_7_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2811E4
+entry   nage_7_zang_n
     .4byte  1
 
-entry   D_2811E8
+entry   jane_opening_0_x
     .float  0.0, 0.0, 0.0, 2.95568, 3.0, 0.0
     .float  0.0, 2.946313, 6.0, 0.673537, 0.673537, 12.812675
     .float  7.333333, 0.0, 0.0, 11.158733
 
-entry   D_281228
+entry   jane_opening_0_x_n
     .4byte  4
 
-entry   D_28122C
+entry   jane_opening_0_y
     .float  0.033333, 12.522623, 12.522623, 1.686644, 2.2, 2.495856
     .float  2.495856, 13.61402, 7.333333, 0.0, 0.0, 16.813482
 
-entry   D_28125C
+entry   jane_opening_0_y_n
     .4byte  3
 
-entry   D_281260
+entry   jane_opening_0_z
     .float  0.0, -6.492897, -6.492897, -19.725292, 4.966667, 8.888993
     .float  8.888993, -16.213041, 7.333333, 0.0, 0.0, -8.666749
 
-entry   D_281290
+entry   jane_opening_0_z_n
     .4byte  3
 
-entry   D_281294
+entry   jane_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 7.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_2812B4
+entry   jane_opening_0_at_x_n
     .4byte  2
 
-entry   D_2812B8
+entry   jane_opening_0_at_y
     .float  0.033333, 0.0, 0.0, 12.698722, 7.333333, 0.0
     .float  0.0, 13.483253
 
-entry   D_2812D8
+entry   jane_opening_0_at_y_n
     .4byte  2
 
-entry   D_2812DC
+entry   jane_opening_0_at_z
     .float  0.0, 0.0, 0.0, -4.051717, 7.333333, 0.0
     .float  0.0, -0.655425
 
-entry   D_2812FC
+entry   jane_opening_0_at_z_n
     .4byte  2
 
-entry   D_281300
+entry   jane_victory_0_x
     .float  0.0, 0.0, 0.0, -10.117738, 2.8, 2.130256
     .float  2.130256, 6.277879, 2.833333, 3.57179, 3.57179, -4.082013
     .float  8.366667, 1.099948, 1.099948, 11.968812
 
-entry   D_281340
+entry   jane_victory_0_x_n
     .4byte  4
 
-entry   D_281344
+entry   jane_victory_0_y
     .float  0.0, 0.0, 0.0, 12.819368, 2.8, 0.842681
     .float  0.842681, 10.382696, 2.833333, -0.397872, -0.397872, 15.206964
     .float  8.366667, -0.077986, -0.077986, 13.663063
 
-entry   D_281384
+entry   jane_victory_0_y_n
     .4byte  4
 
-entry   D_281388
+entry   jane_victory_0_z
     .float  0.0, -4.744866, -4.744866, -14.03562, 2.8, 4.297095
     .float  4.297095, -13.903398, 2.833333, -0.197683, -0.197683, -30.324284
     .float  4.6, -0.026398, -0.026398, -30.551016, 8.366667, 0.0
     .float  0.0, -30.489067
 
-entry   D_2813D8
+entry   jane_victory_0_z_n
     .4byte  5
 
-entry   D_2813DC
+entry   jane_victory_0_at_x
     .float  0.0, 0.0, 0.0, -0.320429, 2.8, 0.0
     .float  0.0, 0.561822, 2.833333, 0.015618, 0.015618, -0.075697
     .float  8.366667, 0.0, 0.0, -0.015663
 
-entry   D_28141C
+entry   jane_victory_0_at_x_n
     .4byte  4
 
-entry   D_281420
+entry   jane_victory_0_at_y
     .float  0.0, 0.0, 0.0, 13.728737, 2.8, 0.0
     .float  0.0, 14.790342, 2.833333, -0.004851, -0.004851, 9.481412
     .float  8.366667, 0.0, 0.0, 9.458507
 
-entry   D_281460
+entry   jane_victory_0_at_y_n
     .4byte  4
 
-entry   D_281464
+entry   jane_victory_0_at_z
     .float  0.0, 0.0, 0.0, -1.278751, 2.8, 0.0
     .float  0.0, -0.932412, 2.833333, 0.006283, 0.006283, -0.33962
     .float  8.366667, 0.0, 0.0, -0.316559
 
-entry   D_2814A4
+entry   jane_victory_0_at_z_n
     .4byte  4
 
-entry   D_2814A8
+entry   jane_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 2.8, 0.0
     .float  0.0, 41.0, 2.833333, 0.0, 0.0, 41.0
     .float  8.366667, 0.0, 0.0, 41.0
 
-entry   D_2814E8
+entry   jane_victory_0_view_ang_n
     .4byte  4
 
-entry   D_2814EC
+entry   jane_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.8, 0.0
     .float  0.0, 0.0, 2.833333, 0.0, 0.0, 0.0
     .float  8.366667, 0.0, 0.0, 0.0
 
-entry   D_28152C
+entry   jane_victory_0_zang_n
     .4byte  4
 
-entry   D_281530
+entry   jane_victory_2_x
     .float  0.0, -7.871692, -7.871692, 34.12588, 5.9, -4.719507
     .float  -4.719507, -0.935705, 8.333333, 0.0, 0.0, -5.203337
 
-entry   D_281560
+entry   jane_victory_2_x_n
     .4byte  3
 
-entry   D_281564
+entry   jane_victory_2_y
     .float  0.0, -0.348991, -0.348991, 2.9837, 5.9, 3.040533
     .float  3.040533, 33.1018, 8.333333, 0.0, 0.0, 34.99635
 
-entry   D_281594
+entry   jane_victory_2_y_n
     .4byte  3
 
-entry   D_281598
+entry   jane_victory_2_z
     .float  0.0, -7.656214, -7.656214, -8.41297, 3.333333, -1.682891
     .float  -1.682891, -26.319508, 5.9, 5.519497, 5.519497, -18.344917
     .float  8.333333, 1.814428, 1.814428, -10.425335
 
-entry   D_2815D8
+entry   jane_victory_2_z_n
     .4byte  4
 
-entry   D_2815DC
+entry   jane_victory_2_at_x
     .float  0.0, 0.077245, 0.077245, 0.619177, 5.9, 0.066805
     .float  0.066805, 1.100062, 8.333333, 0.0, 0.0, 1.175883
 
-entry   D_28160C
+entry   jane_victory_2_at_x_n
     .4byte  3
 
-entry   D_281610
+entry   jane_victory_2_at_y
     .float  0.0, -0.487441, -0.487441, 8.078576, 5.9, -0.252479
     .float  -0.252479, 6.162792, 8.333333, 0.0, 0.0, 5.974586
 
-entry   D_281640
+entry   jane_victory_2_at_y_n
     .4byte  3
 
-entry   D_281644
+entry   jane_victory_2_at_z
     .float  0.0, 0.022815, 0.022815, -5.170987, 5.9, 0.021006
     .float  0.021006, -5.020521, 8.333333, 0.0, 0.0, -4.995938
 
-entry   D_281674
+entry   jane_victory_2_at_z_n
     .4byte  3
 
-entry   D_281678
+entry   jane_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 8.333333, 0.0
     .float  0.0, 41.0
 
-entry   D_281698
+entry   jane_victory_2_view_ang_n
     .4byte  2
 
-entry   D_28169C
+entry   jane_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_2816BC
+entry   jane_victory_2_zang_n
     .4byte  2
 
-entry   D_2816C0
+entry   nage_15_x
     .float  0.033333, 0.0, 0.0, 48.15002, 8.333333, 0.0
     .float  0.0, 60.089794
 
-entry   D_2816E0
+entry   nage_15_x_n
     .4byte  2
 
-entry   D_2816E4
+entry   nage_15_y
     .float  0.033333, 0.0, 0.0, 44.022457, 8.333333, 0.0
     .float  0.0, 5.239775
 
-entry   D_281704
+entry   nage_15_y_n
     .4byte  2
 
-entry   D_281708
+entry   nage_15_z
     .float  0.033333, 0.0, 0.0, -21.78579, 8.333333, 0.0
     .float  0.0, -49.754253
 
-entry   D_281728
+entry   nage_15_z_n
     .4byte  2
 
-entry   D_28172C
+entry   nage_15_at_x
     .float  0.033333, 0.0, 0.0, -0.024009, 8.333333, 0.0
     .float  0.0, 25.16397
 
-entry   D_28174C
+entry   nage_15_at_x_n
     .4byte  2
 
-entry   D_281750
+entry   nage_15_at_y
     .float  0.033333, 0.0, 0.0, 8.051431, 8.333333, 0.0
     .float  0.0, 8.051431
 
-entry   D_281770
+entry   nage_15_at_y_n
     .4byte  2
 
-entry   D_281774
+entry   nage_15_at_z
     .float  0.033333, 0.0, 0.0, -12.36075, 8.333333, 0.0
     .float  0.0, -12.36075
 
-entry   D_281794
+entry   nage_15_at_z_n
     .4byte  2
 
-entry   D_281798
+entry   nage_15_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_2817A8
+entry   nage_15_view_ang_n
     .4byte  1
 
-entry   D_2817AC
+entry   nage_15_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2817BC
+entry   nage_15_zang_n
     .4byte  1
 
-entry   D_2817C0
+entry   nage_15_mirror_x
     .float  0.033333, 0.0, 0.0, -36.18454, 8.333333, 0.0
     .float  0.0, -30.045794
 
-entry   D_2817E0
+entry   nage_15_mirror_x_n
     .4byte  2
 
-entry   D_2817E4
+entry   nage_15_mirror_y
     .float  0.033333, 0.0, 0.0, 44.022457, 8.333333, 0.0
     .float  0.0, 5.239775
 
-entry   D_281804
+entry   nage_15_mirror_y_n
     .4byte  2
 
-entry   D_281808
+entry   nage_15_mirror_z
     .float  0.033333, 0.0, 0.0, -41.649715, 8.333333, 0.0
     .float  0.0, -54.269573
 
-entry   D_281828
+entry   nage_15_mirror_z_n
     .4byte  2
 
-entry   D_28182C
+entry   nage_15_mirror_at_x
     .float  0.033333, 0.0, 0.0, -0.024009, 8.333333, 0.0
     .float  0.0, 4.975052
 
-entry   D_28184C
+entry   nage_15_mirror_at_x_n
     .4byte  2
 
-entry   D_281850
+entry   nage_15_mirror_at_y
     .float  0.033333, 0.0, 0.0, 8.051431, 8.333333, 0.0
     .float  0.0, 8.051431
 
-entry   D_281870
+entry   nage_15_mirror_at_y_n
     .4byte  2
 
-entry   D_281874
+entry   nage_15_mirror_at_z
     .float  0.033333, 0.0, 0.0, -12.36075, 8.333333, 0.0
     .float  0.0, -12.36075
 
-entry   D_281894
+entry   nage_15_mirror_at_z_n
     .4byte  2
 
-entry   D_281898
+entry   nage_15_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_2818A8
+entry   nage_15_mirror_view_ang_n
     .4byte  1
 
-entry   D_2818AC
+entry   nage_15_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2818BC
+entry   nage_15_mirror_zang_n
     .4byte  1
 
-entry   D_2818C0
+entry   kuhn_opening_1_x
     .float  0.0, 0.0, 0.0, -32.044636, 2.333333, -0.003859
     .float  -0.003859, -32.044636, 2.366667, -0.037104, -0.037104, 24.993347
     .float  6.33332, 0.011721, 0.011721, 24.944813, 6.366667, -0.024705
     .float  -0.024705, 13.457983, 8.0, 0.0, 0.0, 13.457983
 
-entry   D_281920
+entry   kuhn_opening_1_x_n
     .4byte  6
 
-entry   D_281924
+entry   kuhn_opening_1_y
     .float  0.0, 0.0, 0.0, 14.107636, 2.333333, -0.003195
     .float  -0.003195, 14.107636, 2.366667, -0.000841, -0.000841, 3.003005
     .float  6.332929, 0.012761, 0.012761, 3.050254, 6.366667, -0.01397
     .float  -0.01397, 14.323801, 8.0, 0.0, 0.0, 14.323801
 
-entry   D_281984
+entry   kuhn_opening_1_y_n
     .4byte  6
 
-entry   D_281988
+entry   kuhn_opening_1_z
     .float  0.0, 0.0, 0.0, -16.956324, 2.333333, 0.02901
     .float  0.02901, -16.956324, 2.366667, 0.024101, 0.024101, 12.790045
     .float  6.33332, -0.004429, -0.004429, 12.856679, 6.366362, -0.013292
     .float  -0.013292, 0.26854, 8.0, 0.0, 0.0, 0.263456
 
-entry   D_2819E8
+entry   kuhn_opening_1_z_n
     .4byte  6
 
-entry   D_2819EC
+entry   kuhn_opening_1_at_x
     .float  0.0, 0.0, 0.0, -5.219366, 1.566667, 1.053769
     .float  1.053769, -0.020772, 4.933333, -0.013468, -0.013468, -0.020772
     .float  8.0, 0.0, 0.0, -0.107415
 
-entry   D_281A2C
+entry   kuhn_opening_1_at_x_n
     .4byte  4
 
-entry   D_281A30
+entry   kuhn_opening_1_at_y
     .float  0.0, 0.0, 0.0, 9.331779, 1.566667, 0.115091
     .float  0.115091, 6.395662, 4.933333, 0.840339, 0.840339, 9.899564
     .float  8.0, 0.0, 0.0, 11.801841
 
-entry   D_281A70
+entry   kuhn_opening_1_at_y_n
     .4byte  4
 
-entry   D_281A74
+entry   kuhn_opening_1_at_z
     .float  0.0, 0.0, 0.0, 10.037067, 1.566667, -3.379351
     .float  -3.379351, -4.304152, 4.933333, 0.355893, 0.355893, -6.634401
     .float  8.0, 0.0, 0.0, -2.014573
 
-entry   D_281AB4
+entry   kuhn_opening_1_at_z_n
     .4byte  4
 
-entry   D_281AB8
+entry   kuhn_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_281AC8
+entry   kuhn_opening_1_view_ang_n
     .4byte  1
 
-entry   D_281ACC
+entry   kuhn_opening_1_zang
     .space  16
 
-entry   D_281ADC
+entry   kuhn_opening_1_zang_n
     .4byte  1
 
-entry   D_281AE0
+entry   kuhn_victory_1_x
     .float  0.033333, 0.0, 0.0, 0.0, 1.633333, 0.0
     .float  0.0, 0.0, 1.666667, 0.0, 0.0, 0.0
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_281B20
+entry   kuhn_victory_1_x_n
     .4byte  4
 
-entry   D_281B24
+entry   kuhn_victory_1_y
     .float  0.033333, 0.0, 0.0, 13.856909, 1.633333, 0.005657
     .float  0.005657, 24.947332, 1.666667, 0.007325, 0.007325, 14.888019
     .float  8.0, 0.0, 0.0, 11.151704
 
-entry   D_281B64
+entry   kuhn_victory_1_y_n
     .4byte  4
 
-entry   D_281B68
+entry   kuhn_victory_1_z
     .float  0.033333, 0.0, 0.0, -49.47354, 1.633333, 0.031014
     .float  0.031014, -49.47354, 1.666667, -0.073884, -0.073884, -6.577712
     .float  8.0, 0.0, 0.0, -6.577712
 
-entry   D_281BA8
+entry   kuhn_victory_1_z_n
     .4byte  4
 
-entry   D_281BAC
+entry   kuhn_victory_1_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 1.633333, 0.0
     .float  0.0, 0.0, 1.666667, 0.0, 0.0, 0.0
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_281BEC
+entry   kuhn_victory_1_at_x_n
     .4byte  4
 
-entry   D_281BF0
+entry   kuhn_victory_1_at_y
     .float  0.033333, 0.0, 0.0, 9.985125, 1.633333, 2.578897
     .float  2.578897, 9.985125, 1.666667, 0.661602, 0.661602, 14.197323
     .float  8.0, 0.0, 0.0, 14.197323
 
-entry   D_281C30
+entry   kuhn_victory_1_at_y_n
     .4byte  4
 
-entry   D_281C34
+entry   kuhn_victory_1_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 1.633333, 2.903417
     .float  2.903417, 0.0, 1.666667, 0.744856, 0.744856, 4.742248
     .float  8.0, 0.0, 0.0, 4.742248
 
-entry   D_281C74
+entry   kuhn_victory_1_at_z_n
     .4byte  4
 
-entry   D_281C78
+entry   kuhn_victory_1_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_281C88
+entry   kuhn_victory_1_view_ang_n
     .4byte  1
 
-entry   D_281C8C
+entry   kuhn_victory_1_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_281C9C
+entry   kuhn_victory_1_zang_n
     .4byte  1
 
-entry   D_281CA0
+entry   nage_26_mirror_x
     .float  0.033333, 0.0, 0.0, -23.235153, 3.833333, 0.0
     .float  0.0, -23.235153
 
-entry   D_281CC0
+entry   nage_26_mirror_x_n
     .4byte  2
 
-entry   D_281CC4
+entry   nage_26_mirror_y
     .float  0.033333, 0.0, 0.0, 17.973074, 3.833333, 0.0
     .float  0.0, 17.973074
 
-entry   D_281CE4
+entry   nage_26_mirror_y_n
     .4byte  2
 
-entry   D_281CE8
+entry   nage_26_mirror_z
     .float  0.033333, 0.0, 0.0, 39.45135, 3.833333, 0.0
     .float  0.0, 39.45135
 
-entry   D_281D08
+entry   nage_26_mirror_z_n
     .4byte  2
 
-entry   D_281D0C
+entry   nage_26_mirror_at_x
     .float  0.033333, 0.0, 0.0, -3.573421, 3.833333, 0.0
     .float  0.0, 1.261611
 
-entry   D_281D2C
+entry   nage_26_mirror_at_x_n
     .4byte  2
 
-entry   D_281D30
+entry   nage_26_mirror_at_y
     .float  0.033333, 0.0, 0.0, 9.321929, 3.833333, 0.0
     .float  0.0, 9.321929
 
-entry   D_281D50
+entry   nage_26_mirror_at_y_n
     .4byte  2
 
-entry   D_281D54
+entry   nage_26_mirror_at_z
     .float  0.033333, 0.0, 0.0, -2.512727, 3.833333, 0.0
     .float  0.0, -2.512727
 
-entry   D_281D74
+entry   nage_26_mirror_at_z_n
     .4byte  2
 
-entry   D_281D78
+entry   nage_26_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 41.528896, 1.581992, -13.696385
     .float  -13.696385, 41.437374, 1.8, -41.264645, -41.264645, 29.187725
     .float  1.966667, 3.531465, 3.531465, 30.630127, 3.833333, 0.0
     .float  0.0, 34.648865
 
-entry   D_281DC8
+entry   nage_26_mirror_view_ang_n
     .4byte  5
 
-entry   D_281DCC
+entry   nage_26_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_281DDC
+entry   nage_26_mirror_zang_n
     .4byte  1
 
-entry   D_281DE0
+entry   nage_26_x
     .float  0.033333, 0.0, 0.0, 22.919683, 3.833333, 0.0
     .float  0.0, 22.919683
 
-entry   D_281E00
+entry   nage_26_x_n
     .4byte  2
 
-entry   D_281E04
+entry   nage_26_y
     .float  0.033333, 0.0, 0.0, 17.973074, 3.833333, 0.0
     .float  0.0, 17.973074
 
-entry   D_281E24
+entry   nage_26_y_n
     .4byte  2
 
-entry   D_281E28
+entry   nage_26_z
     .float  0.033333, 0.0, 0.0, -39.49131, 3.833333, 0.0
     .float  0.0, -39.49131
 
-entry   D_281E48
+entry   nage_26_z_n
     .4byte  2
 
-entry   D_281E4C
+entry   nage_26_at_x
     .float  0.033333, 0.0, 0.0, 1.261611, 3.833333, 0.0
     .float  0.0, 1.261611
 
-entry   D_281E6C
+entry   nage_26_at_x_n
     .4byte  2
 
-entry   D_281E70
+entry   nage_26_at_y
     .float  0.033333, 0.0, 0.0, 9.321929, 3.833333, 0.0
     .float  0.0, 9.321929
 
-entry   D_281E90
+entry   nage_26_at_y_n
     .4byte  2
 
-entry   D_281E94
+entry   nage_26_at_z
     .float  0.033333, 0.0, 0.0, -2.512727, 3.833333, 0.0
     .float  0.0, -2.512727
 
-entry   D_281EB4
+entry   nage_26_at_z_n
     .4byte  2
 
-entry   D_281EB8
+entry   nage_26_view_ang
     .float  0.033333, 0.0, 0.0, 41.528896, 1.581992, -13.696385
     .float  -13.696385, 41.437374, 1.8, -41.264645, -41.264645, 29.187725
     .float  1.966667, 3.531465, 3.531465, 30.630127, 3.833333, 0.0
     .float  0.0, 34.648865
 
-entry   D_281F08
+entry   nage_26_view_ang_n
     .4byte  5
 
-entry   D_281F0C
+entry   nage_26_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_281F1C
+entry   nage_26_zang_n
     .4byte  1
 
-entry   D_281F20
+entry   mahler_victory_1_x
     .float  0.0, 0.0, 0.0, 7.552744, 8.333333, 0.0
     .float  0.0, 10.362899
 
-entry   D_281F40
+entry   mahler_victory_1_x_n
     .4byte  2
 
-entry   D_281F44
+entry   mahler_victory_1_y
     .float  0.0, -0.888467, -0.888467, 23.231117, 8.333333, -1.185219
     .float  -1.185219, 0.254825
 
-entry   D_281F64
+entry   mahler_victory_1_y_n
     .4byte  2
 
-entry   D_281F68
+entry   mahler_victory_1_z
     .float  0.0, 0.0, 0.0, -13.421494, 8.333333, 0.0
     .float  0.0, -23.93927
 
-entry   D_281F88
+entry   mahler_victory_1_z_n
     .4byte  2
 
-entry   D_281F8C
+entry   mahler_victory_1_at_x
     .float  0.0, 0.0, 0.0, 0.539674, 8.333333, 0.0
     .float  0.0, -0.916704
 
-entry   D_281FAC
+entry   mahler_victory_1_at_x_n
     .4byte  2
 
-entry   D_281FB0
+entry   mahler_victory_1_at_y
     .float  0.0, -0.204714, -0.204714, 15.173198, 8.333333, -0.572489
     .float  -0.572489, 9.767224
 
-entry   D_281FD0
+entry   mahler_victory_1_at_y_n
     .4byte  2
 
-entry   D_281FD4
+entry   mahler_victory_1_at_z
     .float  0.0, 0.0, 0.0, -2.911155, 8.333333, 0.0
     .float  0.0, -2.188785
 
-entry   D_281FF4
+entry   mahler_victory_1_at_z_n
     .4byte  2
 
-entry   D_281FF8
+entry   mahler_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 50.0, 8.333333, 0.0
     .float  0.0, 50.0
 
-entry   D_282018
+entry   mahler_victory_1_view_ang_n
     .4byte  2
 
-entry   D_28201C
+entry   mahler_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28203C
+entry   mahler_victory_1_zang_n
     .4byte  2
 
-entry   D_282040
+entry   nage_14_x
     .float  0.0, 0.0, 0.0, 45.169136
 
-entry   D_282050
+entry   nage_14_x_n
     .4byte  1
 
-entry   D_282054
+entry   nage_14_y
     .float  0.0, 0.0, 0.0, 35.7024, 6.0, 0.0
     .float  0.0, 14.441967
 
-entry   D_282074
+entry   nage_14_y_n
     .4byte  2
 
-entry   D_282078
+entry   nage_14_z
     .float  0.0, 0.0, 0.0, -28.49733
 
-entry   D_282088
+entry   nage_14_z_n
     .4byte  1
 
-entry   D_28208C
+entry   nage_14_at_x
     .float  0.0, 0.0, 0.0, -0.1351, 6.0, 0.0
     .float  0.0, -0.1351
 
-entry   D_2820AC
+entry   nage_14_at_x_n
     .4byte  2
 
-entry   D_2820B0
+entry   nage_14_at_y
     .float  0.0, 0.0, 0.0, 7.673509, 4.033333, 0.0
     .float  0.0, 7.673509, 6.0, 0.0, 0.0, 7.673509
 
-entry   D_2820E0
+entry   nage_14_at_y_n
     .4byte  3
 
-entry   D_2820E4
+entry   nage_14_at_z
     .float  0.0, 0.0, 0.0, -8.882754, 6.0, 0.0
     .float  0.0, 3.717785
 
-entry   D_282104
+entry   nage_14_at_z_n
     .4byte  2
 
-entry   D_282108
+entry   nage_14_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.4, 0.020076
     .float  0.020076, 45.0, 4.033333, -16.413986, -16.413986, 29.007404
     .float  4.378655, 0.0, 0.0, 28.936373, 6.0, 0.0
     .float  0.0, 29.007404
 
-entry   D_282158
+entry   nage_14_view_ang_n
     .4byte  5
 
-entry   D_28215C
+entry   nage_14_zang
     .space  16
 
-entry   D_28216C
+entry   nage_14_zang_n
     .4byte  1
 
-entry   D_282170
+entry   nage_14_mirror_x
     .float  0.0, 0.0, 0.0, -45.595753
 
-entry   D_282180
+entry   nage_14_mirror_x_n
     .4byte  1
 
-entry   D_282184
+entry   nage_14_mirror_y
     .float  0.0, 0.0, 0.0, 35.7024, 6.0, 0.0
     .float  0.0, 14.441967
 
-entry   D_2821A4
+entry   nage_14_mirror_y_n
     .4byte  2
 
-entry   D_2821A8
+entry   nage_14_mirror_z
     .float  0.0, 0.0, 0.0, -28.49733
 
-entry   D_2821B8
+entry   nage_14_mirror_z_n
     .4byte  1
 
-entry   D_2821BC
+entry   nage_14_mirror_at_x
     .float  0.0, 0.0, 0.0, -0.1351, 6.0, 0.0
     .float  0.0, -0.1351
 
-entry   D_2821DC
+entry   nage_14_mirror_at_x_n
     .4byte  2
 
-entry   D_2821E0
+entry   nage_14_mirror_at_y
     .float  0.0, 0.0, 0.0, 7.673509, 4.033333, 0.0
     .float  0.0, 7.673509, 6.0, 0.0, 0.0, 7.673509
 
-entry   D_282210
+entry   nage_14_mirror_at_y_n
     .4byte  3
 
-entry   D_282214
+entry   nage_14_mirror_at_z
     .float  0.0, 0.0, 0.0, -8.882754, 6.0, 0.0
     .float  0.0, 3.717785
 
-entry   D_282234
+entry   nage_14_mirror_at_z_n
     .4byte  2
 
-entry   D_282238
+entry   nage_14_mirror_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.4, 0.020076
     .float  0.020076, 45.0, 4.033333, -16.413986, -16.413986, 29.007404
     .float  4.378655, 0.0, 0.0, 28.936373, 6.0, 0.0
     .float  0.0, 29.007404
 
-entry   D_282288
+entry   nage_14_mirror_view_ang_n
     .4byte  5
 
-entry   D_28228C
+entry   nage_14_mirror_zang
     .space  16
 
-entry   D_28229C
+entry   nage_14_mirror_zang_n
     .4byte  1
 
-entry   D_2822A0
+entry   sanman_victory_2_x
     .float  0.0, -3.936907, -3.936907, -7.589031, 2.966667, -1.872638
     .float  -1.872638, -22.761988, 3.0, -2.049852, -2.049852, 25.531614
     .float  8.333333, 0.0, 0.0, -6.867577
 
-entry   D_2822E0
+entry   sanman_victory_2_x_n
     .4byte  4
 
-entry   D_2822E4
+entry   sanman_victory_2_y
     .float  0.0, 2.011827, 2.011827, 16.038567, 2.966667, 1.201262
     .float  1.201262, 20.51775, 3.0, -0.278346, -0.278346, 1.18161
     .float  8.333333, 0.0, 0.0, 32.24701
 
-entry   D_282324
+entry   sanman_victory_2_y_n
     .4byte  4
 
-entry   D_282328
+entry   sanman_victory_2_z
     .float  0.0, 0.911742, 0.911742, -18.521904, 2.966667, 0.159602
     .float  0.159602, -14.760345, 3.0, -5.538707, -5.538707, -15.020152
     .float  8.333333, 7.636099, 7.636099, -7.739703
 
-entry   D_282368
+entry   sanman_victory_2_z_n
     .4byte  4
 
-entry   D_28236C
+entry   sanman_victory_2_at_x
     .float  0.0, 0.0, 0.0, 0.11652, 2.966667, -0.107904
     .float  -0.107904, -0.650326, 3.0, -0.337608, -0.337608, 2.5301
     .float  8.333333, 1.256111, 1.256111, 2.718572
 
-entry   D_2823AC
+entry   sanman_victory_2_at_x_n
     .4byte  4
 
-entry   D_2823B0
+entry   sanman_victory_2_at_y
     .float  0.0, 0.0, 0.0, 9.189175, 2.966667, -0.345414
     .float  -0.345414, 7.835438, 3.0, 1.019635, 1.019635, 9.208101
     .float  8.333333, 0.0, 0.0, 11.113507
 
-entry   D_2823F0
+entry   sanman_victory_2_at_y_n
     .4byte  4
 
-entry   D_2823F4
+entry   sanman_victory_2_at_z
     .float  0.0, 0.0, 0.0, 0.68145, 2.966667, 0.007898
     .float  0.007898, 0.667721, 3.0, 0.043575, 0.043575, -0.199272
     .float  8.333333, 0.0, 0.0, 0.721678
 
-entry   D_282434
+entry   sanman_victory_2_at_z_n
     .4byte  4
 
-entry   D_282438
+entry   sanman_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 2.966667, 0.0
     .float  0.0, 41.53944, 3.0, 0.0, 0.0, 41.53944
     .float  8.333333, 0.0, 0.0, 41.53944
 
-entry   D_282478
+entry   sanman_victory_2_view_ang_n
     .4byte  4
 
-entry   D_28247C
+entry   sanman_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.966667, 0.0
     .float  0.0, 0.0, 3.0, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_2824BC
+entry   sanman_victory_2_zang_n
     .4byte  4
 
-entry   D_2824C0
+entry   nage_1_mirror_x
     .float  0.033333, 0.0, 0.0, -25.134087, 5.414621, -0.023607
     .float  -0.023607, -36.230198, 5.434915, 0.025902, 0.025902, 19.170412
     .float  8.566667, 0.0, 0.0, 19.170464
 
-entry   D_282500
+entry   nage_1_mirror_x_n
     .4byte  4
 
-entry   D_282504
+entry   nage_1_mirror_y
     .float  0.033333, 0.0, 0.0, 50.359737, 5.401416, -0.008027
     .float  -0.008027, 30.681198, 5.432236, -0.002682, -0.002682, 1.87336
     .float  8.566667, 0.0, 0.0, 1.867106
 
-entry   D_282544
+entry   nage_1_mirror_y_n
     .4byte  4
 
-entry   D_282548
+entry   nage_1_mirror_z
     .float  0.033333, 0.0, 0.0, -25.826626, 5.40112, -0.011855
     .float  -0.011855, -25.749596, 5.43754, 0.02379, 0.02379, -30.674118
     .float  8.566667, 0.0, 0.0, -30.675436
 
-entry   D_282588
+entry   nage_1_mirror_z_n
     .4byte  4
 
-entry   D_28258C
+entry   nage_1_mirror_at_x
     .float  0.033333, -3.607962, -3.607962, 0.216723, 5.4, -0.01639
     .float  -0.01639, -8.148739, 5.433333, -0.292788, -0.292788, -8.194082
     .float  7.3, -0.219016, -0.219016, -8.705036, 8.566667, 0.0
     .float  0.0, -8.880332
 
-entry   D_2825DC
+entry   nage_1_mirror_at_x_n
     .4byte  5
 
-entry   D_2825E0
+entry   nage_1_mirror_at_y
     .float  0.033333, 0.849963, 0.849963, 12.028239, 5.4, -0.034677
     .float  -0.034677, 13.70494, 5.433333, -0.010912, -0.010912, 13.923833
     .float  5.734811, 0.0, 0.0, 13.925685, 6.866221, -46.79639
     .float  -46.79639, 29.52245, 8.551114, 2.339806, 2.339806, 6.778273
 
-entry   D_282640
+entry   nage_1_mirror_at_y_n
     .4byte  6
 
-entry   D_282644
+entry   nage_1_mirror_at_z
     .float  0.033333, 0.499688, 0.499688, -6.80855, 7.3, 0.148209
     .float  0.148209, -5.628749, 8.566667, 0.0, 0.0, -5.543831
 
-entry   D_282674
+entry   nage_1_mirror_at_z_n
     .4byte  3
 
-entry   D_282678
+entry   nage_1_mirror_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.566667, 0.0
     .float  0.0, 45.0
 
-entry   D_282698
+entry   nage_1_mirror_view_ang_n
     .4byte  2
 
-entry   D_28269C
+entry   nage_1_mirror_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2826AC
+entry   nage_1_mirror_zang_n
     .4byte  1
 
-entry   D_2826B0
+entry   nage_1_x
     .float  0.033333, 0.0, 0.0, 22.839329, 5.414621, -0.023607
     .float  -0.023607, 22.84505, 5.434915, 0.025902, 0.025902, 19.865314
     .float  8.566667, 0.0, 0.0, 19.865368
 
-entry   D_2826F0
+entry   nage_1_x_n
     .4byte  4
 
-entry   D_2826F4
+entry   nage_1_y
     .float  0.033333, 0.0, 0.0, 60.43117, 5.401416, -0.008027
     .float  -0.008027, 35.443855, 5.432236, -0.002682, -0.002682, 1.87336
     .float  8.566667, 0.0, 0.0, 1.867106
 
-entry   D_282734
+entry   nage_1_y_n
     .4byte  4
 
-entry   D_282738
+entry   nage_1_z
     .float  0.033333, 0.0, 0.0, -25.826626, 5.40112, -0.011855
     .float  -0.011855, -25.749596, 5.43754, 0.02379, 0.02379, -35.709736
     .float  8.566667, 0.0, 0.0, -35.711052
 
-entry   D_282778
+entry   nage_1_z_n
     .4byte  4
 
-entry   D_28277C
+entry   nage_1_at_x
     .float  0.033333, -3.607962, -3.607962, 0.216723, 5.4, -0.01639
     .float  -0.01639, -8.148739, 5.433333, -0.292788, -0.292788, -8.194082
     .float  7.3, -0.219016, -0.219016, -8.705036, 8.566667, 0.0
     .float  0.0, -8.880332
 
-entry   D_2827CC
+entry   nage_1_at_x_n
     .4byte  5
 
-entry   D_2827D0
+entry   nage_1_at_y
     .float  0.033333, 0.849963, 0.849963, 13.490273, 5.4, -0.034677
     .float  -0.034677, 15.166975, 5.433333, -0.010912, -0.010912, 15.385868
     .float  5.734811, 0.0, 0.0, 15.38772, 6.866221, -46.79639
     .float  -46.79639, 29.52245, 8.551114, 2.339806, 2.339806, 6.778273
 
-entry   D_282830
+entry   nage_1_at_y_n
     .4byte  6
 
-entry   D_282834
+entry   nage_1_at_z
     .float  0.033333, 0.499688, 0.499688, -6.80855, 7.3, 0.148209
     .float  0.148209, -5.628749, 8.566667, 0.0, 0.0, -5.543831
 
-entry   D_282864
+entry   nage_1_at_z_n
     .4byte  3
 
-entry   D_282868
+entry   nage_1_view_ang
     .float  0.033333, 0.0, 0.0, 45.0, 4.566667, 0.0
     .float  0.0, 45.0
 
-entry   D_282888
+entry   nage_1_view_ang_n
     .4byte  2
 
-entry   D_28288C
+entry   nage_1_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_28289C
+entry   nage_1_zang_n
     .2byte  0, 1; .float  0.0, 0.0, 0.0, -29.828444, 5.666667, 0.0, 0.0, -29.828444; .4byte  2
         .float  0.0; .4byte  0, 0; .float  1.898117, 5.666667, 0.0, 0.0, 1.898117; .2byte  0, 2
         .float  0.0, 0.0, 0.0, -57.366222, 5.666667, 0.0, 0.0, -57.366222; .2byte  0, 2; .float  0.0
@@ -5374,241 +5372,241 @@ entry   D_28289C
         .float  -0.066127, 45.03342, 5.666667, 0.0, 0.0, 45.0; .2byte  0, 4; .float  0.0, 0.0, 0.0, 0.0
     .4byte  1
 
-entry   D_282C00
+entry   nage_19_mirror_x
     .float  0.0, 0.0, 0.0, -29.828444, 5.666667, 0.0
     .float  0.0, -29.828444
 
-entry   D_282C20
+entry   nage_19_mirror_x_n
     .4byte  2
 
-entry   D_282C24
+entry   nage_19_mirror_y
     .float  0.0, 0.0, 0.0, 1.898117, 5.666667, 0.0
     .float  0.0, 1.898117
 
-entry   D_282C44
+entry   nage_19_mirror_y_n
     .4byte  2
 
-entry   D_282C48
+entry   nage_19_mirror_z
     .float  0.0, 0.0, 0.0, -57.366222, 5.666667, 0.0
     .float  0.0, -57.366222
 
-entry   D_282C68
+entry   nage_19_mirror_z_n
     .4byte  2
 
-entry   D_282C6C
+entry   nage_19_mirror_at_x
     .float  0.0, 0.0, 0.0, -0.172381, 5.666667, 0.0
     .float  0.0, -0.172381
 
-entry   D_282C8C
+entry   nage_19_mirror_at_x_n
     .4byte  2
 
-entry   D_282C90
+entry   nage_19_mirror_at_y
     .float  0.0, 0.0, 0.0, 41.88258, 1.129202, 0.123657
     .float  0.123657, 41.85388, 2.466667, -1.414527, -1.414527, 85.84515
     .float  3.409983, -163.6298, -163.6298, 21.568573, 3.513265, -23.107008
     .float  -23.107008, 9.636039, 3.814499, 1.315184, 1.315184, 9.238288
     .float  5.656339, 0.0, 0.0, 9.636039
 
-entry   D_282D00
+entry   nage_19_mirror_at_y_n
     .4byte  7
 
-entry   D_282D04
+entry   nage_19_mirror_at_z
     .float  0.0, 0.0, 0.0, 7.172338, 1.233333, -6.604868
     .float  -6.604868, 7.172338, 2.466667, -16.543007, -16.543007, -9.119672
     .float  3.5, -9.501977, -9.501977, -30.325148, 5.666667, 0.0
     .float  0.0, -37.934998
 
-entry   D_282D54
+entry   nage_19_mirror_at_z_n
     .4byte  5
 
-entry   D_282D58
+entry   nage_19_mirror_view_ang
     .float  0.0, 0.0, 0.0, 32.50167, 1.338341, -0.005046
     .float  -0.005046, 32.55195, 3.092147, -0.066127, -0.066127, 45.03342
     .float  5.666667, 0.0, 0.0, 45.0
 
-entry   D_282D98
+entry   nage_19_mirror_view_ang_n
     .4byte  4
 
-entry   D_282D9C
+entry   nage_19_mirror_zang
     .space  16
 
-entry   D_282DAC
+entry   nage_19_mirror_zang_n
     .4byte  1
 
-entry   D_282DB0
+entry   nage_19_x
     .float  0.0, 0.0, 0.0, 30.13285, 5.666667, 0.0
     .float  0.0, 30.13285
 
-entry   D_282DD0
+entry   nage_19_x_n
     .4byte  2
 
-entry   D_282DD4
+entry   nage_19_y
     .float  0.0, 0.0, 0.0, 1.898117, 5.666667, 0.0
     .float  0.0, 1.898117
 
-entry   D_282DF4
+entry   nage_19_y_n
     .4byte  2
 
-entry   D_282DF8
+entry   nage_19_z
     .float  0.0, 0.0, 0.0, -57.366222, 5.666667, 0.0
     .float  0.0, -57.366222
 
-entry   D_282E18
+entry   nage_19_z_n
     .4byte  2
 
-entry   D_282E1C
+entry   nage_19_at_x
     .float  0.0, 0.0, 0.0, -0.172381, 5.666667, 0.0
     .float  0.0, -0.172381
 
-entry   D_282E3C
+entry   nage_19_at_x_n
     .4byte  2
 
-entry   D_282E40
+entry   nage_19_at_y
     .float  0.0, 0.0, 0.0, 41.88258, 1.129202, 0.123657
     .float  0.123657, 41.85388, 2.466667, -1.414527, -1.414527, 85.84515
     .float  3.409983, -163.6298, -163.6298, 21.568573, 3.513265, -23.107008
     .float  -23.107008, 9.636039, 3.814499, 1.315184, 1.315184, 9.238288
     .float  5.656339, 0.0, 0.0, 9.636039
 
-entry   D_282EB0
+entry   nage_19_at_y_n
     .4byte  7
 
-entry   D_282EB4
+entry   nage_19_at_z
     .float  0.0, 0.0, 0.0, 7.172338, 1.233333, -6.604868
     .float  -6.604868, 7.172338, 2.466667, -16.543007, -16.543007, -9.119672
     .float  3.5, -9.501977, -9.501977, -30.325148, 5.666667, 0.0
     .float  0.0, -37.934998
 
-entry   D_282F04
+entry   nage_19_at_z_n
     .4byte  5
 
-entry   D_282F08
+entry   nage_19_view_ang
     .float  0.0, 0.0, 0.0, 32.50167, 1.338341, -0.005046
     .float  -0.005046, 32.55195, 3.092147, -0.066127, -0.066127, 45.03342
     .float  5.666667, 0.0, 0.0, 45.0
 
-entry   D_282F48
+entry   nage_19_view_ang_n
     .4byte  4
 
-entry   D_282F4C
+entry   nage_19_zang
     .space  16
 
-entry   D_282F5C
+entry   nage_19_zang_n
     .4byte  1
 
-entry   D_282F60
+entry   tokio_victory_0_x
     .float  0.0, 0.0, 0.0, -15.923901, 4.833333, -0.024531
     .float  -0.024531, -5.541632, 4.866667, -2.493479, -2.493479, 1.068969
     .float  8.333333, 0.0, 0.0, -14.268808
 
-entry   D_282FA0
+entry   tokio_victory_0_x_n
     .4byte  4
 
-entry   D_282FA4
+entry   tokio_victory_0_y
     .float  0.0, 0.0, 0.0, 7.062166, 4.833333, -1.065461
     .float  -1.065461, 3.332715, 4.866667, 2.99335, 2.99335, 1.023404
     .float  8.333333, 0.0, 0.0, 13.809437
 
-entry   D_282FE4
+entry   tokio_victory_0_y_n
     .4byte  4
 
-entry   D_282FE8
+entry   tokio_victory_0_z
     .float  0.0, 0.0, 0.0, -22.455029, 4.833333, -1.023584
     .float  -1.023584, -24.009872, 4.866667, 4.363594, 4.363594, -27.436472
     .float  8.333333, 0.0, 0.0, -8.737295
 
-entry   D_283028
+entry   tokio_victory_0_z_n
     .4byte  4
 
-entry   D_28302C
+entry   tokio_victory_0_at_x
     .float  0.0, 0.0, 0.0, 0.64745, 4.833333, -0.010761
     .float  -0.010761, 0.638228, 4.866667, 0.0, 0.0, -1.381302
     .float  8.333333, 0.0, 0.0, -1.940781
 
-entry   D_28306C
+entry   tokio_victory_0_at_x_n
     .4byte  4
 
-entry   D_283070
+entry   tokio_victory_0_at_y
     .float  0.0, 0.0, 0.0, 7.192231, 4.833333, 0.050472
     .float  0.050472, 6.54276, 4.866667, 2.095429, 2.095429, 11.254446
     .float  8.333333, 0.0, 0.0, 13.876762
 
-entry   D_2830B0
+entry   tokio_victory_0_at_y_n
     .4byte  4
 
-entry   D_2830B4
+entry   tokio_victory_0_at_z
     .float  0.0, 0.0, 0.0, -3.775332, 4.833333, -0.054028
     .float  -0.054028, -3.720561, 4.866667, -0.323924, -0.323924, -4.038267
     .float  8.333333, 0.0, 0.0, -4.854296
 
-entry   D_2830F4
+entry   tokio_victory_0_at_z_n
     .4byte  4
 
-entry   D_2830F8
+entry   tokio_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 4.833333, 0.0
     .float  0.0, 41.0, 4.866667, 0.0, 0.0, 41.0
     .float  8.333333, 0.0, 0.0, 41.0
 
-entry   D_283138
+entry   tokio_victory_0_view_ang_n
     .4byte  4
 
-entry   D_28313C
+entry   tokio_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.833333, 0.0
     .float  0.0, 0.0, 4.866667, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_28317C
+entry   tokio_victory_0_zang_n
     .4byte  4
 
-entry   D_283180
+entry   dam_stage_x
     .float  0.016667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_2831A0
+entry   dam_stage_x_n
     .4byte  2
 
-entry   D_2831A4
+entry   dam_stage_y
     .float  0.016667, 0.0, 0.0, 10.0, 6.0, 0.0
     .float  0.0, 10.0
 
-entry   D_2831C4
+entry   dam_stage_y_n
     .4byte  2
 
-entry   D_2831C8
+entry   dam_stage_z
     .float  0.016667, 0.0, 0.0, 2900.0, 0.487677, 0.0
     .float  0.0, 2900.0, 6.0, -760.56934, -760.56934, 100.0
 
-entry   D_2831F8
+entry   dam_stage_z_n
     .4byte  3
 
-entry   D_2831FC
+entry   dam_stage_at_x
     .float  0.016667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28321C
+entry   dam_stage_at_x_n
     .4byte  2
 
-entry   D_283220
+entry   dam_stage_at_y
     .float  0.016667, 0.0, 0.0, 10.0, 6.0, 0.0
     .float  0.0, 10.0
 
-entry   D_283240
+entry   dam_stage_at_y_n
     .4byte  2
 
-entry   D_283244
+entry   dam_stage_at_z
     .float  0.016667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_283264
+entry   dam_stage_at_z_n
     .4byte  2
 
-entry   D_283268
+entry   dam_stage_view_ang
     .float  0.016667, 0.0, 0.0, 80.0
 
-entry   D_283278
+entry   dam_stage_view_ang_n
     .4byte  1
 
-entry   D_28327C
+entry   museum_stage_x
     .float  0.016667, 60.234753, 60.234753, -122.87423, 1.5, 0.0
     .float  0.0, -62.773132, 1.516667, -66.08957, -66.08957, 5.933588
     .float  3.0, 0.0, 0.0, -60.0, 3.016667, -54.032192
@@ -5616,10 +5614,10 @@ entry   D_28327C
     .float  4.516666, 49.56075, 49.56075, 1.014216, 6.0, 0.0
     .float  0.0, 50.0
 
-entry   D_2832FC
+entry   museum_stage_x_n
     .4byte  8
 
-entry   D_283300
+entry   museum_stage_y
     .float  0.016667, -0.016964, -0.016964, 22.937218, 1.5, 0.0
     .float  0.0, 22.92029, 1.516667, -27.983784, -27.983784, 50.119087
     .float  3.0, 0.0, 0.0, 22.2282, 3.016667, -1.376207
@@ -5627,10 +5625,10 @@ entry   D_283300
     .float  4.516666, 0.93271, 0.93271, 11.999997, 6.0, 0.0
     .float  0.0, 12.9266
 
-entry   D_283380
+entry   museum_stage_y_n
     .4byte  8
 
-entry   D_283384
+entry   museum_stage_z
     .float  0.016667, 16.341091, 16.341091, -7.84065, 1.5, 0.0
     .float  0.0, 8.456682, 1.516667, -51.12159, -51.12159, 105.99701
     .float  3.0, 0.0, 0.0, 55.0, 3.016667, -48.224392
@@ -5638,10 +5636,10 @@ entry   D_283384
     .float  4.516666, 41.37906, 41.37906, -96.25818, 6.0, 0.0
     .float  0.0, -55.0
 
-entry   D_283404
+entry   museum_stage_z_n
     .4byte  8
 
-entry   D_283408
+entry   museum_stage_at_x
     .float  0.016667, 3.060608, 3.060608, -173.40614, 1.5, 0.0
     .float  0.0, -170.35423, 1.516667, -8.999078, -8.999078, 22.022324
     .float  3.0, 0.0, 0.0, 13.051, 3.016667, -24.787783
@@ -5649,10 +5647,10 @@ entry   D_283408
     .float  4.516666, -9.558291, -9.558291, -9.555, 6.0, 0.0
     .float  0.0, -19.025
 
-entry   D_283488
+entry   museum_stage_at_x_n
     .4byte  8
 
-entry   D_28348C
+entry   museum_stage_at_y
     .float  0.016667, -8.964629, -8.964629, 15.033846, 1.5, 0.0
     .float  0.0, 6.094225, 1.516667, -6.027334, -6.027334, 34.57187
     .float  3.0, 0.0, 0.0, 28.576, 3.016667, 0.959623
@@ -5660,10 +5658,10 @@ entry   D_28348C
     .float  4.516666, 25.247139, 25.247139, 12.0, 6.0, 0.0
     .float  0.0, 35.0
 
-entry   D_28350C
+entry   museum_stage_at_y_n
     .4byte  8
 
-entry   D_283510
+entry   museum_stage_at_z
     .float  0.016667, 20.893919, 20.893919, -3.829774, 1.5, 0.0
     .float  0.0, 16.995722, 1.516667, -11.439176, -11.439176, 185.36392
     .float  3.0, 0.0, 0.0, 173.952, 3.016667, -38.10941
@@ -5671,16 +5669,16 @@ entry   D_283510
     .float  4.516666, -5.815505, -5.815505, -159.024, 6.0, 0.0
     .float  0.0, -164.824
 
-entry   D_283590
+entry   museum_stage_at_z_n
     .4byte  8
 
-entry   D_283594
+entry   museum_stage_view_ang
     .float  0.016667, 0.0, 0.0, 80.0
 
-entry   D_2835A4
+entry   museum_stage_view_ang_n
     .4byte  1
 
-entry   D_2835A8
+entry   museum_stage_zang
     .float  0.016667, 30.387693, 30.387693, 0.0, 1.5, 0.0
     .float  0.0, 30.0, 1.516667, 30.610775, 30.610775, 0.0
     .float  3.0, 0.0, 0.0, 30.0, 3.016667, 30.616018
@@ -5688,7 +5686,7 @@ entry   D_2835A8
     .float  4.516666, 30.579998, 30.579998, 0.0, 6.0, 0.0
     .float  0.0, 30.0
 
-entry   D_283628
+entry   museum_stage_zang_n
     .4byte  8, 0; .float  -40.0, 40.0, 0.0, 3.0, 23.333334, 23.333334, 105.0, 6.0, 0.0, 0.0, 140.0
         .float  9.0, -23.333334, -23.333334, 105.0, 12.0, -35.0, -35.0, 0.0, 15.0, -23.333334
         .float  -23.333334, -105.0, 18.0, 0.0, 0.0, -140.0, 21.0, 23.333334, 23.333334, -105.0, 24.0
@@ -5717,147 +5715,147 @@ entry   D_283628
         .float  2.5, 2.5, 2.0, 21.0, 1.333333, 1.333333, 10.0, 24.0, -1.0, -1.0, 10.0
     .4byte  9
 
-entry   D_283A38
+entry   ac_carrier_stage_x
     .float  0.033333, 0.0, 0.0, -600.0, 4.333333, 0.0
     .float  0.0, -333.0, 4.5, 0.0, 0.0, -333.0
     .float  4.533333, 0.0, 0.0, -100.0, 4.666667, 0.0
     .float  0.0, -100.0, 5.666667, 0.0, 0.0, -47.9
     .float  6.0, 0.0, 0.0, -47.9
 
-entry   D_283AA8
+entry   ac_carrier_stage_x_n
     .4byte  7
 
-entry   D_283AAC
+entry   ac_carrier_stage_y
     .float  0.033333, 0.0, 0.0, 128.0, 4.333333, 0.0
     .float  0.0, 78.0, 4.5, 0.0, 0.0, 78.0
     .float  4.533333, 0.0, 0.0, 60.0, 4.666667, 0.0
     .float  0.0, 60.0, 5.667175, -17.558329, -17.558329, 14.690231
     .float  6.0, 0.0, 0.0, 12.696
 
-entry   D_283B1C
+entry   ac_carrier_stage_y_n
     .4byte  7
 
-entry   D_283B20
+entry   ac_carrier_stage_z
     .float  0.033333, 0.0, 0.0, -100.0, 4.333333, 0.0
     .float  0.0, 106.0, 4.5, 0.0, 0.0, 106.0
     .float  4.533333, 0.0, 0.0, 0.0, 4.666667, 0.0
     .float  0.0, 0.0, 5.666667, 0.0, 0.0, 0.0
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_283B90
+entry   ac_carrier_stage_z_n
     .4byte  7
 
-entry   D_283B94
+entry   ac_carrier_stage_at_x
     .float  0.033333, 0.0, 0.0, -128.0, 4.333333, 0.0
     .float  0.0, -23.0, 4.5, 0.0, 0.0, -23.0
     .float  4.533333, 0.0, 0.0, 0.0, 4.666667, 0.0
     .float  0.0, 0.0, 5.666667, 0.0, 0.0, 0.0
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_283C04
+entry   ac_carrier_stage_at_x_n
     .4byte  7
 
-entry   D_283C08
+entry   ac_carrier_stage_at_y
     .float  0.033333, 0.0, 0.0, -8.0, 4.333333, 0.0
     .float  0.0, 11.1, 4.5, 0.0, 0.0, 11.1
     .float  4.533333, 0.0, 0.0, 13.0, 4.666667, 0.0
     .float  0.0, 13.0, 5.666667, 0.0, 0.0, 12.696
     .float  6.0, 0.0, 0.0, 12.696
 
-entry   D_283C78
+entry   ac_carrier_stage_at_y_n
     .4byte  7
 
-entry   D_283C7C
+entry   ac_carrier_stage_at_z
     .float  0.033333, 0.0, 0.0, 52.0, 4.333333, 0.0
     .float  0.0, 9.4, 4.5, 0.0, 0.0, 9.4
     .float  4.533333, 0.0, 0.0, 0.0, 4.666667, 0.0
     .float  0.0, 0.0, 5.666667, 0.0, 0.0, 0.0
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_283CEC
+entry   ac_carrier_stage_at_z_n
     .4byte  7
 
-entry   D_283CF0
+entry   capsule_stage_x
     .float  0.033333, 0.0, 0.0, 0.0, 4.333333, 0.0
     .float  0.0, 0.0, 5.333333, 0.0, 0.0, 0.0
     .float  5.666667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_283D40
+entry   capsule_stage_x_n
     .4byte  5
 
-entry   D_283D44
+entry   capsule_stage_y
     .float  0.033333, 0.0, 0.0, 10.0, 3.0, 0.0
     .float  0.0, 10.0, 4.333333, 1.011, 1.011, 10.0
     .float  5.666667, 0.0, 0.0, 12.696, 6.0, 0.0
     .float  0.0, 12.696
 
-entry   D_283D94
+entry   capsule_stage_y_n
     .4byte  5
 
-entry   D_283D98
+entry   capsule_stage_z
     .float  0.033333, 0.0, 0.0, 220.0, 4.333333, -30.550297
     .float  -30.550297, 72.85341, 5.666667, 0.0, 0.0, 47.9
     .float  6.0, 0.0, 0.0, 47.9
 
-entry   D_283DD8
+entry   capsule_stage_z_n
     .4byte  4
 
-entry   D_283DDC
+entry   capsule_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 2.333333, 0.0
     .float  0.0, 0.0, 5.333333, 0.0, 0.0, 0.0
     .float  5.666667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_283E2C
+entry   capsule_stage_at_x_n
     .4byte  5
 
-entry   D_283E30
+entry   capsule_stage_at_y
     .float  0.033333, 0.0, 0.0, 0.0, 2.333333, 0.0
     .float  0.0, 0.0, 4.013528, 5.470354, 5.470354, 6.710513
     .float  5.666667, 0.0, 0.0, 12.696, 6.0, 0.0
     .float  0.0, 12.696
 
-entry   D_283E80
+entry   capsule_stage_at_y_n
     .4byte  5
 
-entry   D_283E84
+entry   capsule_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 2.333333, 0.0
     .float  0.0, 0.0, 5.333333, 0.0, 0.0, 0.0
     .float  5.666667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_283ED4
+entry   capsule_stage_at_z_n
     .4byte  5
 
-entry   D_283ED8
+entry   hangar_stage_x
     .float  0.033333, 0.0, 0.0, 130.0, 3.333333, 0.0
     .float  0.0, 170.0, 3.566667, 0.0, 0.0, 170.0
     .float  5.733333, 0.0, 0.0, 47.9, 6.0, 0.0
     .float  0.0, 47.9
 
-entry   D_283F28
+entry   hangar_stage_x_n
     .4byte  5
 
-entry   D_283F2C
+entry   hangar_stage_y
     .float  0.033333, 0.0, 0.0, 41.5, 3.333333, 0.0
     .float  0.0, 25.0, 3.566667, 0.0, 0.0, 25.0
     .float  5.733333, 0.0, 0.0, 12.696, 6.0, 0.0
     .float  0.0, 12.696
 
-entry   D_283F7C
+entry   hangar_stage_y_n
     .4byte  5
 
-entry   D_283F80
+entry   hangar_stage_z
     .float  0.033333, 0.0, 0.0, -60.0, 3.333333, 0.0
     .float  0.0, 0.0, 3.566667, 0.0, 0.0, 0.0
     .float  5.733333, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_283FD0
+entry   hangar_stage_z_n
     .4byte  5
 
-entry   D_283FD4
+entry   hangar_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 2.666667, 0.0
     .float  0.0, 0.0, 2.8, 0.0, 0.0, 0.0
     .float  2.833333, 0.0, 0.0, 0.0, 3.0, 0.0
@@ -5865,10 +5863,10 @@ entry   D_283FD4
     .float  5.733333, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_284054
+entry   hangar_stage_at_x_n
     .4byte  8
 
-entry   D_284058
+entry   hangar_stage_at_y
     .float  0.033333, 0.0, 0.0, 20.0, 2.666667, 0.0
     .float  0.0, 20.0, 2.8, 0.0, 0.0, 20.0
     .float  2.833333, 0.0, 0.0, 20.0, 3.0, 0.0
@@ -5876,70 +5874,70 @@ entry   D_284058
     .float  4.233333, 0.0, 0.0, 20.0, 5.733333, 0.0
     .float  0.0, 11.109, 6.0, 0.0, 0.0, 11.109
 
-entry   D_2840E8
+entry   hangar_stage_at_y_n
     .4byte  9
 
-entry   D_2840EC
+entry   hangar_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 2.666667, 0.0
     .float  0.0, 0.0, 2.8, 0.0, 0.0, 0.0
     .float  3.966667, 0.0, 0.0, 0.0, 5.733333, 0.0
     .float  0.0, 0.0, 6.0, 0.0, 0.0, 0.0
 
-entry   D_28414C
+entry   hangar_stage_at_z_n
     .4byte  6
 
-entry   D_284150
+entry   store_stage_x
     .float  0.033333, 0.0, 0.0, -60.0, 3.666667, 0.0
     .float  0.0, 0.0, 3.866667, 0.0, 0.0, 0.0
     .float  4.5, 0.0, 0.0, 0.0, 5.666667, 0.0
     .float  0.0, 0.0
 
-entry   D_2841A0
+entry   store_stage_x_n
     .4byte  5
 
-entry   D_2841A4
+entry   store_stage_y
     .float  0.033333, 0.0, 0.0, 100.0, 3.666667, 0.0
     .float  0.0, 40.0, 3.866667, 0.0, 0.0, 40.0
     .float  4.5, -15.16889, -15.16889, 35.0, 5.666667, 0.0
     .float  0.0, 12.696
 
-entry   D_2841F4
+entry   store_stage_y_n
     .4byte  5
 
-entry   D_2841F8
+entry   store_stage_z
     .float  0.033333, 0.0, 0.0, 200.0, 3.666667, 0.0
     .float  0.0, 200.0, 3.866667, 0.0, 0.0, 200.0
     .float  4.5, -84.50001, -84.50001, 170.0, 5.666667, 0.0
     .float  0.0, 47.9
 
-entry   D_284248
+entry   store_stage_z_n
     .4byte  5
 
-entry   D_28424C
+entry   store_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 3.666667, 0.0
     .float  0.0, 0.0, 3.866667, 0.0, 0.0, 0.0
     .float  5.0, 0.0, 0.0, 0.0
 
-entry   D_28428C
+entry   store_stage_at_x_n
     .4byte  4
 
-entry   D_284290
+entry   store_stage_at_y
     .float  0.033333, 0.0, 0.0, 100.0, 3.666667, 0.0
     .float  0.0, 10.0, 3.866667, 0.0, 0.0, 10.0
     .float  5.0, 0.0, 0.0, 10.0
 
-entry   D_2842D0
+entry   store_stage_at_y_n
     .4byte  4
 
-entry   D_2842D4
+entry   store_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 3.666667, 0.0
     .float  0.0, 0.0, 3.866667, 0.0, 0.0, 0.0
     .float  5.0, 0.0, 0.0, 0.0
 
-entry   D_284314
+entry   store_stage_at_z_n
     .4byte  4
 
-entry   D_284318
+entry   western_stage_x
     .float  0.033333, 0.0, 0.0, 0.0, 3.633333, 0.0
     .float  0.0, 0.0, 3.666667, 0.0, 0.0, 0.0
     .float  4.0, 0.0, 0.0, 0.0, 4.033333, 0.0
@@ -5947,28 +5945,28 @@ entry   D_284318
     .float  5.333333, 0.0, 0.0, 0.0, 5.666667, 0.0
     .float  0.0, 0.0, 6.0, 0.0, 0.0, 0.0
 
-entry   D_2843A8
+entry   western_stage_x_n
     .4byte  9
 
-entry   D_2843AC
+entry   western_stage_y
     .float  0.033333, 0.0, 0.0, 40.0, 3.633333, 0.0
     .float  0.0, 40.0, 3.666667, 0.0, 0.0, 12.696
     .float  4.0, 0.0, 0.0, 12.696, 5.833333, 0.0
     .float  0.0, 12.696, 6.0, 0.0, 0.0, 12.696
 
-entry   D_28440C
+entry   western_stage_y_n
     .4byte  6
 
-entry   D_284410
+entry   western_stage_z
     .float  0.033333, 0.0, 0.0, 50.0, 3.633333, 0.0
     .float  0.0, 50.0, 3.666667, 0.0, 0.0, -60.0
     .float  4.0, 0.0, 0.0, -60.0, 5.833333, 0.0
     .float  0.0, 47.9, 6.0, 0.0, 0.0, 47.9
 
-entry   D_284470
+entry   western_stage_z_n
     .4byte  6
 
-entry   D_284474
+entry   western_stage_at_x
     .float  0.033333, 0.0, 0.0, -55.0, 0.333333, 0.0
     .float  0.0, -55.0, 3.333333, 0.0, 0.0, -100.0
     .float  3.633333, 0.0, 0.0, -100.0, 3.666667, 0.0
@@ -5978,10 +5976,10 @@ entry   D_284474
     .float  5.666667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_284524
+entry   western_stage_at_x_n
     .4byte  11
 
-entry   D_284528
+entry   western_stage_at_y
     .float  0.033333, 0.0, 0.0, 70.0, 0.333333, 0.0
     .float  0.0, 70.0, 1.377864, -13.320388, -13.320388, 41.213108
     .float  3.333333, 0.0, 0.0, 30.0, 3.633333, 0.0
@@ -5989,10 +5987,10 @@ entry   D_284528
     .float  4.0, 0.0, 0.0, 12.696, 5.666667, 0.0
     .float  0.0, 12.696, 6.0, 0.0, 0.0, 12.696
 
-entry   D_2845B8
+entry   western_stage_at_y_n
     .4byte  9
 
-entry   D_2845BC
+entry   western_stage_at_z
     .float  0.033333, 0.0, 0.0, 120.0, 0.333333, 0.0
     .float  0.0, 120.0, 3.333333, 0.0, 0.0, -40.0
     .float  3.633333, 0.0, 0.0, -40.0, 3.666667, 0.0
@@ -6000,10 +5998,10 @@ entry   D_2845BC
     .float  5.666667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28463C
+entry   western_stage_at_z_n
     .4byte  8
 
-entry   D_284640
+entry   building_stage_x
     .float  0.066667, 0.0, 18.276796, 24851.578, 0.266667, 183.22104
     .float  183.26108, 24871.701, 0.833333, -400.0092, -400.0054, 24901.145
     .float  1.133333, -1339.448, -1339.4359, 24646.82, 1.466667, -2536.62
@@ -6015,10 +6013,10 @@ entry   D_284640
     .float  5.933333, -93.201294, -93.19981, 132.02066, 6.0, -25.605564
     .float  0.0, 128.74332
 
-entry   D_284720
+entry   building_stage_x_n
     .4byte  14
 
-entry   D_284724
+entry   building_stage_y
     .float  0.066667, 0.0, -7.173915, 5231.2734, 0.766667, -527.992
     .float  -527.9885, 5081.867, 1.133333, -1001.0599, -1001.0594, 4802.9053
     .float  1.466667, -1413.4178, -1413.4209, 4398.7456, 1.766667, -1712.0516
@@ -6030,10 +6028,10 @@ entry   D_284724
     .float  5.466667, -19.14409, -19.143744, -146.61636, 6.0, -1.14362
     .float  0.0, -151.09222
 
-entry   D_284804
+entry   building_stage_y_n
     .4byte  14
 
-entry   D_284808
+entry   building_stage_z
     .float  0.066667, 0.0, -118.58777, 17432.54, 0.133333, -470.66965
     .float  -470.63705, 17416.785, 0.633333, -3681.8103, -3681.79, 16352.497
     .float  1.033333, -5664.4893, -5664.4907, 14461.089, 3.266667, -4915.883
@@ -6047,31 +6045,31 @@ entry   D_284808
     .float  5.933333, 294.48923, 294.49173, -829.92993, 6.0, 82.507385
     .float  0.0, -819.448
 
-entry   D_284918
+entry   building_stage_z_n
     .4byte  17
 
-entry   D_28491C
+entry   building_stage_at_x
     .float  0.066667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28493C
+entry   building_stage_at_x_n
     .4byte  2
 
-entry   D_284940
+entry   building_stage_at_y
     .float  0.066667, 0.0, 0.0, 50.0, 6.0, 0.0
     .float  0.0, 100.0
 
-entry   D_284960
+entry   building_stage_at_y_n
     .4byte  2
 
-entry   D_284964
+entry   building_stage_at_z
     .float  0.066667, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_284984
+entry   building_stage_at_z_n
     .4byte  2
 
-entry   D_284988
+entry   tower_stage_x
     .float  0.033333, 0.0, 0.098658, 3436.804, 0.7, -42.367302
     .float  -42.36317, 3431.9407, 1.266667, -348.49887, -348.4941, 3335.6216
     .float  1.3, -394.00076, -394.01184, 3323.704, 1.433333, -744.76715
@@ -6081,10 +6079,10 @@ entry   D_284988
     .float  2.966667, -1195.2823, -1195.2827, 323.81668, 3.133333, -874.9609
     .float  -874.96027, 162.231, 6.0, -0.044892, 0.0, -689.2314
 
-entry   D_284A48
+entry   tower_stage_x_n
     .4byte  12
 
-entry   D_284A4C
+entry   tower_stage_y
     .float  0.033333, 0.0, -2.42296, 2971.245, 0.633333, -212.65337
     .float  -212.65137, 2920.2788, 1.2, -587.29065, -587.2904, 2698.1282
     .float  1.333333, -780.82434, -780.8288, 2611.771, 1.533333, -1339.7203
@@ -6094,20 +6092,20 @@ entry   D_284A4C
     .float  4.5, -40.142605, -40.142754, 437.78696, 6.0, -0.004449
     .float  0.0, 420.4846
 
-entry   D_284AFC
+entry   tower_stage_y_n
     .4byte  11
 
-entry   D_284B00
+entry   tower_stage_z
     .float  0.033333, 0.0, 0.023801, 216.41466, 1.2, -16.17997
     .float  -16.180202, 212.81944, 1.7, -89.10964, -89.109314, 189.13805
     .float  2.233333, -156.22815, -156.22823, 121.47534, 3.0, -68.87963
     .float  -68.87951, 21.201864, 3.133333, -56.558468, -56.55846, 13.204639
     .float  6.0, -0.002875, 0.0, -42.22705
 
-entry   D_284B70
+entry   tower_stage_z_n
     .4byte  7
 
-entry   D_284B74
+entry   tower_stage_at_x
     .float  0.033333, 0.0, 1.15545, 4255.295, 0.6, 61.117462
     .float  61.117016, 4271.9517, 1.2, -67.24732, -67.26298, 4291.607
     .float  1.366667, -332.1577, -332.15057, 4263.015, 1.6, -1029.592
@@ -6116,10 +6114,10 @@ entry   D_284B74
     .float  -1268.1676, 1319.8077, 3.133333, -928.59546, -928.59607, 1148.2665
     .float  6.0, -0.043647, 0.0, 245.78464
 
-entry   D_284C14
+entry   tower_stage_at_x_n
     .4byte  10
 
-entry   D_284C18
+entry   tower_stage_at_y
     .float  0.033333, 0.0, -2.452833, 3542.1665, 1.066667, -595.9175
     .float  -595.9188, 3314.7256, 1.233333, -766.80383, -766.80566, 3201.1597
     .float  1.333333, -985.8736, -985.8754, 3117.5156, 1.6, -1866.0679
@@ -6129,20 +6127,20 @@ entry   D_284C18
     .float  4.9, -53.7309, -53.730934, 41.44893, 6.0, -0.038767
     .float  0.0, 19.68315
 
-entry   D_284CC8
+entry   tower_stage_at_y_n
     .4byte  11
 
-entry   D_284CCC
+entry   tower_stage_at_z
     .float  0.033333, 0.0, 0.091094, 276.80817, 1.266667, -4.83601
     .float  -4.837074, 280.7474, 1.8, -95.753944, -95.75384, 255.85208
     .float  2.3, -162.06052, -162.06038, 188.81102, 3.0, -73.36974
     .float  -73.3698, 94.39163, 3.166667, -58.95259, -58.952377, 83.88823
     .float  6.0, -0.003027, 0.0, 26.764387
 
-entry   D_284D3C
+entry   tower_stage_at_z_n
     .4byte  7
 
-entry   D_284D40
+entry   room_00_stage_x
     .float  0.0, 0.0, 1.807169, 0.0, 0.833333, 75.85038
     .float  75.85038, 33.943123, 1.5, 84.04539, 84.04542, 90.76249
     .float  1.866667, 44.574543, 44.574543, 115.325195, 3.0, -34.510765
@@ -6152,10 +6150,10 @@ entry   D_284D40
     .float  4.733333, -8.367145, -8.367087, 2.364238, 5.966667, 0.0
     .float  0.0, 0.0
 
-entry   D_284DF0
+entry   room_00_stage_x_n
     .4byte  11
 
-entry   D_284DF4
+entry   room_00_stage_y
     .float  0.0, 0.0, -0.146513, 12.0, 1.166667, 25.623129
     .float  25.623148, 15.055949, 1.7, 77.44115, 77.44105, 39.255066
     .float  2.366667, 102.43036, 102.43081, 113.2771, 2.733333, -56.585194
@@ -6164,10 +6162,10 @@ entry   D_284DF4
     .float  -36.42131, 32.30382, 5.7, 0.0, 0.0, 18.0
     .float  5.966667, 0.0, 0.0, 18.0
 
-entry   D_284E94
+entry   room_00_stage_y_n
     .4byte  10
 
-entry   D_284E98
+entry   room_00_stage_z
     .float  0.0, 0.0, 0.095913, -180.0, 1.2, 49.53246
     .float  49.53234, -163.98293, 1.933333, 81.95675, 81.95661, -109.80085
     .float  2.533333, 150.72322, 150.72348, -47.65775, 3.433333, 111.30274
@@ -6175,147 +6173,147 @@ entry   D_284E98
     .float  4.533333, -92.470314, -92.46952, 100.06231, 5.633333, -0.903714
     .float  -0.903748, 43.036293, 5.966667, 0.0, 0.0, 43.036293
 
-entry   D_284F28
+entry   room_00_stage_z_n
     .4byte  9
 
-entry   D_284F2C
+entry   room_00_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 5.966667, 0.0
     .float  0.0, 0.0
 
-entry   D_284F4C
+entry   room_00_stage_at_x_n
     .4byte  2
 
-entry   D_284F50
+entry   room_00_stage_at_y
     .float  0.0, 0.0, 0.0, 65.0, 0.0, 0.0
     .float  0.0, 65.0, 5.3, 0.0, 0.0, 15.0
     .float  5.966667, 0.0, 0.0, 15.0
 
-entry   D_284F90
+entry   room_00_stage_at_y_n
     .4byte  4
 
-entry   D_284F94
+entry   room_00_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 5.966667, 0.0
     .float  0.0, 0.0
 
-entry   D_284FB4
+entry   room_00_stage_at_z_n
     .4byte  2
 
-entry   D_284FB8
+entry   great_bm_stage_x
     .float  0.0, 0.0, -8.302703, -50.0, 1.5, 17.733032
     .float  17.733015, -42.727776, 2.733333, 17.489721, 17.489712, -11.45466
     .float  5.466667, 0.011702, 0.011702, 0.005793, 5.966667, -0.002947
     .float  0.0, 0.0
 
-entry   D_285008
+entry   great_bm_stage_x_n
     .4byte  5
 
-entry   D_28500C
+entry   great_bm_stage_y
     .float  0.0, 0.0, 203.27458, -400.0, 1.633333, 217.91115
     .float  217.91115, -30.168556, 1.966667, 186.455, 186.455, 37.876884
     .float  2.666667, 102.4117, 102.411804, 136.38133, 5.333333, 0.977882
     .float  0.978673, 170.19632, 5.966667, -0.056625, 0.0, 170.15997
 
-entry   D_28506C
+entry   great_bm_stage_y_n
     .4byte  6
 
-entry   D_285070
+entry   great_bm_stage_z
     .float  0.0, 0.0, 156.53413, 450.0, 1.633333, -30.157171
     .float  -30.15427, 562.0563, 2.166667, -118.98315, -118.98306, 521.1573
     .float  2.4, -138.66914, -138.66905, 490.76776, 3.8, -112.63711
     .float  -112.63709, 297.30743, 5.333333, 2.237745, 2.237847, 213.23965
     .float  5.966667, -0.130461, 0.0, 213.15654
 
-entry   D_2850E0
+entry   great_bm_stage_z_n
     .4byte  7
 
-entry   D_2850E4
+entry   great_bm_stage_at_x
     .float  0.033333, 0.0, -6.671791, 45.858578, 5.333333, 0.0
     .float  0.0, 1.877673, 5.966667, 0.0, 0.0, 1.877673
 
-entry   D_285114
+entry   great_bm_stage_at_x_n
     .4byte  3
 
-entry   D_285118
+entry   great_bm_stage_at_y
     .float  0.033333, 0.0, -29.693295, 199.62505, 5.266667, -1.032484
     .float  -1.032479, 3.901367, 5.966667, 0.0, 0.0, 3.884109
 
-entry   D_285148
+entry   great_bm_stage_at_y_n
     .4byte  3
 
-entry   D_28514C
+entry   great_bm_stage_at_z
     .float  0.033333, 0.0, 14.539499, -75.89752, 5.333333, 0.0
     .float  0.0, 19.947296, 5.966667, 0.0, 0.0, 19.947296
 
-entry   D_28517C
+entry   great_bm_stage_at_z_n
     .4byte  3
 
-entry   D_285180
+entry   furnace_stage_x
     .float  0.033333, 0.0, 0.0, 0.0, 4.3, 0.0
     .float  0.0, 0.0, 5.633334, 0.0, 0.0, 0.0
     .float  5.966667, 0.0, 0.0, 0.0
 
-entry   D_2851C0
+entry   furnace_stage_x_n
     .4byte  4
 
-entry   D_2851C4
+entry   furnace_stage_y
     .float  0.033333, 0.0, 0.0, 380.0, 4.3, 0.0
     .float  0.0, 120.0, 5.633334, 0.0, 0.0, 15.0
     .float  5.966667, 0.0, 0.0, 15.0
 
-entry   D_285204
+entry   furnace_stage_y_n
     .4byte  4
 
-entry   D_285208
+entry   furnace_stage_z
     .float  0.033333, 0.0, 0.0, 300.0, 4.3, 0.0
     .float  0.0, 300.0, 5.633334, 0.0, 0.0, 50.0
     .float  5.966667, 0.0, 0.0, 50.0
 
-entry   D_285248
+entry   furnace_stage_z_n
     .4byte  4
 
-entry   D_28524C
+entry   furnace_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 4.3, 0.0
     .float  0.0, 0.0, 5.633334, 0.0, 0.0, 0.0
     .float  5.966667, 0.0, 0.0, 0.0
 
-entry   D_28528C
+entry   furnace_stage_at_x_n
     .4byte  4
 
-entry   D_285290
+entry   furnace_stage_at_y
     .float  0.033333, 0.0, 0.0, 360.0, 4.3, 0.0
     .float  0.0, 20.0, 5.633334, 0.0, 0.0, 15.0
     .float  5.966667, 0.0, 0.0, 15.0
 
-entry   D_2852D0
+entry   furnace_stage_at_y_n
     .4byte  4
 
-entry   D_2852D4
+entry   furnace_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 4.3, 0.0
     .float  0.0, 0.0, 5.633334, 0.0, 0.0, 0.0
     .float  5.966667, 0.0, 0.0, 0.0
 
-entry   D_285314
+entry   furnace_stage_at_z_n
     .4byte  4
 
-entry   D_285318
+entry   scene_9_x
     .float  0.0, 0.0, 0.0, -5.614334, 4.666667, 0.0
     .float  0.0, -5.81989, 6.8, 0.0, 0.0, -4.657864
     .float  6.833333, 0.0, 0.0, 3.576535, 13.633333, 0.0
     .float  0.0, 2.859663
 
-entry   D_285368
+entry   scene_9_x_n
     .4byte  5
 
-entry   D_28536C
+entry   scene_9_y
     .float  0.0, 0.0, 0.0, 0.932802, 4.666667, 0.0
     .float  0.0, 0.42256, 6.8, 0.0, 0.0, 15.219139
     .float  6.833333, 0.0, 0.0, 12.466114, 13.633333, 0.0
     .float  0.0, 13.894015
 
-entry   D_2853BC
+entry   scene_9_y_n
     .4byte  5
 
-entry   D_2853C0
+entry   scene_9_z
     .float  0.0, 0.0, 0.0, 7.228378, 4.666667, 0.0
     .float  0.0, 6.873984, 6.8, 0.0, 0.0, 7.125625
     .float  6.833333, -79.35219, -79.35219, 79.302895, 7.333333, -39.03757
@@ -6323,377 +6321,377 @@ entry   D_2853C0
     .float  8.666667, -10.29988, -10.29988, 25.84446, 9.666667, -6.340219
     .float  -6.340219, 18.272102, 13.633333, -2.00019, -2.00019, 5.670148
 
-entry   D_285450
+entry   scene_9_z_n
     .4byte  9
 
-entry   D_285454
+entry   scene_9_at_x
     .float  0.0, 0.0, 0.0, -2.230563, 4.666667, 0.0
     .float  0.0, -4.301314, 6.8, 0.0, 0.0, -3.644
     .float  6.833333, -0.070003, -0.070003, 3.004, 13.633333, 0.0
     .float  0.0, 2.809
 
-entry   D_2854A4
+entry   scene_9_at_x_n
     .4byte  5
 
-entry   D_2854A8
+entry   scene_9_at_y
     .float  0.0, 0.0, 0.0, 1.582595, 4.666667, 0.0
     .float  0.0, 1.578057, 6.8, 0.0, 0.0, 16.318
     .float  6.833333, -0.062767, -0.062767, 14.172, 13.633333, 0.0
     .float  0.0, 14.046
 
-entry   D_2854F8
+entry   scene_9_at_y_n
     .4byte  5
 
-entry   D_2854FC
+entry   scene_9_at_z
     .float  0.0, 0.0, 0.0, 5.846672, 4.666667, 0.0
     .float  0.0, 1.236525, 6.8, 0.0, 0.0, 3.039
     .float  6.833333, 0.274175, 0.274175, -3.051, 13.633333, 0.0
     .float  0.0, -1.804
 
-entry   D_28554C
+entry   scene_9_at_z_n
     .4byte  5
 
-entry   D_285550
+entry   scene_9_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 4.666667, 0.0
     .float  0.0, 45.0, 6.8, 0.0, 0.0, 45.0
     .float  6.833333, 10.089186, 10.089186, 10.0, 13.633333, 10.156219
     .float  10.156219, 80.0
 
-entry   D_2855A0
+entry   scene_9_view_ang_n
     .4byte  5
 
-entry   D_2855A4
+entry   scene_9_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.666667, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
     .float  6.833333, 0.0, 0.0, 0.0, 13.633333, 0.0
     .float  0.0, 0.0
 
-entry   D_2855F4
+entry   scene_9_zang_n
     .4byte  5
 
-entry   D_2855F8
+entry   scene_13_x
     .float  0.0, -0.035274, -0.035274, 2.039311, 3.4, -0.03939
     .float  -0.03939, 1.903727, 3.433333, -8.559947, -8.559947, 36.331512
     .float  9.566667, 0.0, 0.0, 17.260979, 10.2, 0.0
     .float  0.0, 17.260979, 10.233334, 0.0, 0.0, 2.952324
     .float  13.633333, 0.0, 0.0, 2.952324
 
-entry   D_285668
+entry   scene_13_x_n
     .4byte  7
 
-entry   D_28566C
+entry   scene_13_y
     .float  0.0, 21.258276, 21.258276, 4949.025, 3.4, 21.268707
     .float  21.268707, 5022.7534, 3.433333, 0.13549, 0.13549, 5034.6553
     .float  9.566667, 0.0, 0.0, 5036.142, 10.2, -52.420017
     .float  -52.420017, 5021.494, 10.233334, 0.0, 0.0, 5017.455
     .float  13.633333, 0.0, 0.0, 5017.455
 
-entry   D_2856DC
+entry   scene_13_y_n
     .4byte  7
 
-entry   D_2856E0
+entry   scene_13_z
     .float  0.0, 78.92263, 78.92263, -313.29645, 3.4, 81.023994
     .float  81.023994, -33.185753, 3.433333, 12.887207, 12.887207, -3.087758
     .float  9.566667, 0.0, 0.0, 25.58609, 10.2, 0.0
     .float  0.0, 25.58609, 10.233334, 0.0, 0.0, 10142.362
     .float  13.633333, 0.0, 0.0, 10142.362
 
-entry   D_285750
+entry   scene_13_z_n
     .4byte  7
 
-entry   D_285754
+entry   scene_13_at_x
     .float  0.0, 0.020422, 0.020422, 1.812824, 3.4, 0.019308
     .float  0.019308, 1.881554, 3.433333, 0.0, 0.0, 3.545731
     .float  9.566667, 0.0, 0.0, 3.545731, 10.2, -14.190659
     .float  -14.190659, 0.126099, 10.233334, 0.0, 0.0, 2.919505
     .float  13.633333, 0.0, 0.0, 2.919505
 
-entry   D_2857C4
+entry   scene_13_at_x_n
     .4byte  7
 
-entry   D_2857C8
+entry   scene_13_at_y
     .float  0.0, 0.162183, 0.162183, 5030.087, 3.4, 0.170468
     .float  0.170468, 5030.6895, 3.433333, 0.0, 0.0, 5029.867
     .float  9.566667, 0.0, 0.0, 5029.867, 10.2, 47.151257
     .float  47.151257, 5039.3906, 10.233334, 0.0, 0.0, 5021.074
     .float  13.633333, 0.0, 0.0, 5021.074
 
-entry   D_285838
+entry   scene_13_at_y_n
     .4byte  7
 
-entry   D_28583C
+entry   scene_13_at_z
     .float  0.0, -0.042656, -0.042656, -2.613487, 3.4, -0.042222
     .float  -0.042222, -2.770281, 3.433333, 0.0, 0.0, -5.055053
     .float  9.566667, 0.0, 0.0, -5.055053, 10.2, 0.0
     .float  0.0, -5.055053, 10.233334, 0.0, 0.0, 10187.383
     .float  13.633333, 0.0, 0.0, 10187.383
 
-entry   D_2858AC
+entry   scene_13_at_z_n
     .4byte  7
 
-entry   D_2858B0
+entry   scene_13_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.4, 0.0
     .float  0.0, 45.0, 3.433333, 0.0, 0.0, 45.0
     .float  9.566667, 0.0, 0.0, 45.0, 10.2, 0.0
     .float  0.0, 45.0, 10.233334, 0.0, 0.0, 45.0
     .float  13.633333, 0.0, 0.0, 45.0
 
-entry   D_285920
+entry   scene_13_view_ang_n
     .4byte  7
 
-entry   D_285924
+entry   scene_13_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.4, 0.0
     .float  0.0, 0.0, 3.433333, 0.0, 0.0, 0.0
     .float  9.566667, 0.0, 0.0, 0.0, 10.2, 0.0
     .float  0.0, 0.0, 10.233334, 0.0, 0.0, 0.0
     .float  13.633333, 0.0, 0.0, 0.0
 
-entry   D_285994
+entry   scene_13_zang_n
     .4byte  7
 
-entry   D_285998
+entry   scene_10_x
     .float  0.0, 0.0, 0.0, -4.303327, 2.666667, 0.0
     .float  0.0, 50.116173, 2.7, -1.051775, -1.051775, 36.583355
     .float  3.6, -0.951184, -0.951184, 35.69587, 5.233333, 0.0
     .float  0.0, 36.700764, 5.266667, 0.0, 0.0, 56.78394
     .float  6.8, 0.0, 0.0, 47.13409
 
-entry   D_285A08
+entry   scene_10_x_n
     .4byte  7
 
-entry   D_285A0C
+entry   scene_10_y
     .float  0.0, -26.225004, -26.225004, 146.14507, 2.666667, 0.0
     .float  0.0, 103.70926, 2.7, 8.309806, 8.309806, 165.80386
     .float  3.6, 6.471218, 6.471218, 173.2392, 5.233333, 0.0
     .float  0.0, 154.14493, 5.266667, 0.0, 0.0, -56.496902
     .float  6.8, 0.0, 0.0, -59.337677
 
-entry   D_285A7C
+entry   scene_10_y_n
     .4byte  7
 
-entry   D_285A80
+entry   scene_10_z
     .float  0.0, 0.0, 0.0, -386.6702, 2.666667, 0.0
     .float  0.0, -413.2992, 2.7, 26.162188, 26.162188, -421.99472
     .float  3.6, 27.872906, 27.872906, -395.62686, 5.233333, 0.0
     .float  0.0, -371.4165, 5.266667, 0.0, 0.0, -233.2682
     .float  6.8, 0.0, 0.0, -247.35149
 
-entry   D_285AF0
+entry   scene_10_z_n
     .4byte  7
 
-entry   D_285AF4
+entry   scene_10_at_x
     .float  0.0, 0.0, 0.0, 30.425, 2.666667, 0.0
     .float  0.0, 29.423033, 2.7, -1.20311, -1.20311, 33.49729
     .float  3.6, -1.042071, -1.042071, 32.370705, 5.233333, 0.0
     .float  0.0, 30.700912, 5.266667, 0.0, 0.0, 15.022213
     .float  6.8, 0.0, 0.0, 43.27825
 
-entry   D_285B64
+entry   scene_10_at_x_n
     .4byte  7
 
-entry   D_285B68
+entry   scene_10_at_y
     .float  0.0, 0.0, 0.0, 115.677, 2.666667, 0.0
     .float  0.0, 116.36871, 2.7, 4.929104, 4.929104, 121.578094
     .float  3.6, 3.414504, 3.414504, 125.58696, 5.233333, 0.0
     .float  0.0, 79.39747, 5.266667, 0.0, 0.0, 68.192825
     .float  6.8, 0.0, 0.0, -45.730873
 
-entry   D_285BD8
+entry   scene_10_at_y_n
     .4byte  7
 
-entry   D_285BDC
+entry   scene_10_at_z
     .float  0.0, 0.0, 0.0, -429.336, 2.666667, 0.0
     .float  0.0, -427.27438, 2.7, 29.976099, 29.976099, -402.21796
     .float  3.6, 28.169794, 28.169794, -374.31787, 5.233333, 0.0
     .float  0.0, -332.96704, 5.266667, 0.0, 0.0, -374.86896
     .float  6.8, 0.0, 0.0, -262.03525
 
-entry   D_285C4C
+entry   scene_10_at_z_n
     .4byte  7
 
-entry   D_285C50
+entry   scene_10_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 2.666667, 0.0
     .float  0.0, 45.0, 2.7, 0.0, 0.0, 45.0
     .float  3.6, 0.0, 0.0, 45.0, 5.233333, 0.0
     .float  0.0, 45.0, 5.266667, 0.0, 0.0, 45.0
     .float  6.8, 0.0, 0.0, 45.0
 
-entry   D_285CC0
+entry   scene_10_view_ang_n
     .4byte  7
 
-entry   D_285CC4
+entry   scene_10_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.666667, 0.0
     .float  0.0, 0.0, 2.7, 0.0, 0.0, 0.0
     .float  3.6, 0.0, 0.0, 0.0, 5.233333, 0.0
     .float  0.0, 0.0, 5.266667, 0.0, 0.0, 0.0
     .float  6.8, 0.0, 0.0, 0.0
 
-entry   D_285D34
+entry   scene_10_zang_n
     .4byte  7
 
-entry   D_285D38
+entry   delsol_victory_2_x
     .float  0.033333, 0.0, 0.0, 7.973478, 8.0, 0.0
     .float  0.0, 7.973478
 
-entry   D_285D58
+entry   delsol_victory_2_x_n
     .4byte  2
 
-entry   D_285D5C
+entry   delsol_victory_2_y
     .float  0.033333, 0.0, 0.0, 13.90931, 8.0, 0.0
     .float  0.0, 13.90931
 
-entry   D_285D7C
+entry   delsol_victory_2_y_n
     .4byte  2
 
-entry   D_285D80
+entry   delsol_victory_2_z
     .float  0.033333, 0.0, 0.0, -15.74947, 8.0, 0.0
     .float  0.0, -15.74947
 
-entry   D_285DA0
+entry   delsol_victory_2_z_n
     .4byte  2
 
-entry   D_285DA4
+entry   delsol_victory_2_at_x
     .float  0.033333, 0.0, 0.0, -1.289914, 1.8, 0.049296
     .float  0.049296, -0.897188, 8.0, 0.0, 0.0, -0.897188
 
-entry   D_285DD4
+entry   delsol_victory_2_at_x_n
     .4byte  3
 
-entry   D_285DD8
+entry   delsol_victory_2_at_y
     .float  0.033333, 0.0, 0.0, 13.08427, 1.8, 0.0
     .float  0.0, 13.08427, 8.0, 0.0, 0.0, 13.08427
 
-entry   D_285E08
+entry   delsol_victory_2_at_y_n
     .4byte  3
 
-entry   D_285E0C
+entry   delsol_victory_2_at_z
     .float  0.033333, 0.0, 0.0, -1.809775, 1.8, 0.936626
     .float  0.936626, 5.652009, 8.0, 0.0, 0.0, 5.652009
 
-entry   D_285E3C
+entry   delsol_victory_2_at_z_n
     .4byte  3
 
-entry   D_285E40
+entry   delsol_victory_2_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_285E50
+entry   delsol_victory_2_view_ang_n
     .4byte  1
 
-entry   D_285E54
+entry   delsol_victory_2_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_285E64
+entry   delsol_victory_2_zang_n
     .4byte  1
 
-entry   D_285E68
+entry   delsol_victory_1_x
     .float  0.033333, 0.0, 0.0, 7.973478, 8.0, 0.0
     .float  0.0, 7.973478
 
-entry   D_285E88
+entry   delsol_victory_1_x_n
     .4byte  2
 
-entry   D_285E8C
+entry   delsol_victory_1_y
     .float  0.033333, 0.0, 0.0, 13.90931, 8.0, 0.0
     .float  0.0, 13.90931
 
-entry   D_285EAC
+entry   delsol_victory_1_y_n
     .4byte  2
 
-entry   D_285EB0
+entry   delsol_victory_1_z
     .float  0.033333, 0.0, 0.0, -15.74947, 8.0, 0.0
     .float  0.0, -15.74947
 
-entry   D_285ED0
+entry   delsol_victory_1_z_n
     .4byte  2
 
-entry   D_285ED4
+entry   delsol_victory_1_at_x
     .float  0.033333, 0.0, 0.0, -1.289914, 1.8, 0.049296
     .float  0.049296, -0.897188, 8.0, 0.0, 0.0, -0.897188
 
-entry   D_285F04
+entry   delsol_victory_1_at_x_n
     .4byte  3
 
-entry   D_285F08
+entry   delsol_victory_1_at_y
     .float  0.033333, 0.0, 0.0, 13.08427, 1.8, 0.0
     .float  0.0, 13.08427, 8.0, 0.0, 0.0, 13.08427
 
-entry   D_285F38
+entry   delsol_victory_1_at_y_n
     .4byte  3
 
-entry   D_285F3C
+entry   delsol_victory_1_at_z
     .float  0.033333, 0.0, 0.0, -1.809775, 1.8, 0.936626
     .float  0.936626, 5.652009, 8.0, 0.0, 0.0, 5.652009
 
-entry   D_285F6C
+entry   delsol_victory_1_at_z_n
     .4byte  3
 
-entry   D_285F70
+entry   delsol_victory_1_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_285F80
+entry   delsol_victory_1_view_ang_n
     .4byte  1
 
-entry   D_285F84
+entry   delsol_victory_1_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_285F94
+entry   delsol_victory_1_zang_n
     .4byte  1
 
-entry   D_285F98
+entry   delsol_victory_0_x
     .float  0.033333, 0.0, 0.0, 7.973478, 8.0, 0.0
     .float  0.0, 7.973478
 
-entry   D_285FB8
+entry   delsol_victory_0_x_n
     .4byte  2
 
-entry   D_285FBC
+entry   delsol_victory_0_y
     .float  0.033333, 0.0, 0.0, 13.90931, 8.0, 0.0
     .float  0.0, 13.90931
 
-entry   D_285FDC
+entry   delsol_victory_0_y_n
     .4byte  2
 
-entry   D_285FE0
+entry   delsol_victory_0_z
     .float  0.033333, 0.0, 0.0, -15.74947, 8.0, 0.0
     .float  0.0, -15.74947
 
-entry   D_286000
+entry   delsol_victory_0_z_n
     .4byte  2
 
-entry   D_286004
+entry   delsol_victory_0_at_x
     .float  0.033333, 0.0, 0.0, -1.289914, 1.8, 0.049296
     .float  0.049296, -0.897188, 8.0, 0.0, 0.0, -0.897188
 
-entry   D_286034
+entry   delsol_victory_0_at_x_n
     .4byte  3
 
-entry   D_286038
+entry   delsol_victory_0_at_y
     .float  0.033333, 0.0, 0.0, 13.08427, 1.8, 0.0
     .float  0.0, 13.08427, 8.0, 0.0, 0.0, 13.08427
 
-entry   D_286068
+entry   delsol_victory_0_at_y_n
     .4byte  3
 
-entry   D_28606C
+entry   delsol_victory_0_at_z
     .float  0.033333, 0.0, 0.0, -1.809775, 1.8, 0.936626
     .float  0.936626, 5.652009, 8.0, 0.0, 0.0, 5.652009
 
-entry   D_28609C
+entry   delsol_victory_0_at_z_n
     .4byte  3
 
-entry   D_2860A0
+entry   delsol_victory_0_view_ang
     .float  0.033333, 0.0, 0.0, 45.0
 
-entry   D_2860B0
+entry   delsol_victory_0_view_ang_n
     .4byte  1
 
-entry   D_2860B4
+entry   delsol_victory_0_zang
     .float  0.033333, 0.0, 0.0, 0.0
 
-entry   D_2860C4
+entry   delsol_victory_0_zang_n
     .4byte  1
 
-entry   D_2860C8
+entry   tower_flight_x
     .float  0.033333, 0.0, 0.04295, -5031.371, 25.066668, 64.77443
     .float  64.7745, -4195.2646, 32.733334, 79.25295, 79.25286, -3640.126
     .float  41.233334, 86.145065, 86.144966, -2926.908, 47.633335, 71.309395
@@ -6735,10 +6733,10 @@ entry   D_2860C8
     .float  430.93332, 0.134281, 0.134521, -632.63525, 456.4, 5.807058
     .float  5.807137, -509.64673, 500.0, 0.0, 0.0, -365.03336
 
-entry   D_286488
+entry   tower_flight_x_n
     .4byte  60
 
-entry   D_28648C
+entry   tower_flight_y
     .float  0.033333, 0.0, 0.000925, 465.48438, 53.833332, 1.594872
     .float  1.594854, 513.04065, 79.666664, 1.840231, 1.840223, 553.17816
     .float  93.6, -2.252248, -2.252419, 584.84406, 99.1, 1.511948
@@ -6765,10 +6763,10 @@ entry   D_28648C
     .float  0.9813, 7966.623, 399.0, -3.128051, -3.128281, 7896.4478
     .float  500.0, 0.0, 0.0, 7825.8574
 
-entry   D_2866DC
+entry   tower_flight_y_n
     .4byte  37
 
-entry   D_2866E0
+entry   tower_flight_z
     .float  0.033333, 0.0, 0.057222, -6060.848, 22.0, 54.222164
     .float  54.22212, -5434.4062, 35.366665, 85.50684, 85.50672, -4507.532
     .float  40.566666, 101.11225, 101.112335, -4024.003, 48.8, 139.07434
@@ -6812,10 +6810,10 @@ entry   D_2866E0
     .float  405.7, 18.176407, 18.177013, -500.97537, 442.26666, 12.389614
     .float  12.389775, 117.847855, 500.0, 0.0, 0.0, 421.58612
 
-entry   D_286AD0
+entry   tower_flight_z_n
     .4byte  63
 
-entry   D_286AD4
+entry   building_flight_x
     .float  0.033333, 0.0, 0.021783, -14045.001, 45.4, 68.85958
     .float  68.85911, -12420.606, 53.6, 78.95136, 78.95189, -11813.826
     .float  65.53333, 89.95747, 89.95766, -10799.667, 75.63333, 87.86249
@@ -6838,10 +6836,10 @@ entry   D_286AD4
     .float  8.084323, 7920.758, 468.23334, 4.967344, 4.96683, 8270.117
     .float  500.0, 0.0, 0.0, 8351.214
 
-entry   D_286CC4
+entry   building_flight_x_n
     .4byte  31
 
-entry   D_286CC8
+entry   building_flight_y
     .float  0.033333, 0.0, 0.0, 2261.0, 47.333332, -8.776451
     .float  -8.776359, 2039.1943, 71.2, -8.554718, -8.55479, 1813.5692
     .float  87.73333, 10.796763, 10.79653, 1790.3882, 112.0, 6.250913
@@ -6859,10 +6857,10 @@ entry   D_286CC8
     .float  420.13333, 0.404725, 0.404764, 1281.8148, 500.0, 0.0
     .float  0.0, 1287.3438
 
-entry   D_286E38
+entry   building_flight_y_n
     .4byte  23
 
-entry   D_286E3C
+entry   building_flight_z
     .float  0.033333, 0.0, 0.0, -17605.0, 38.666668, 19.776213
     .float  19.775684, -17225.164, 55.066666, 31.699467, 31.699474, -16811.852
     .float  69.46667, 53.584312, 53.584793, -16221.414, 81.46667, 100.44574
@@ -6888,10 +6886,10 @@ entry   D_286E3C
     .float  494.83334, -9.282443, -9.142858, -22910.293, 500.0, 0.0
     .float  0.0, -22933.752
 
-entry   D_28706C
+entry   building_flight_z_n
     .4byte  35
 
-entry   D_287070
+entry   adv_replay_0_x
     .float  0.033333, 0.0, 0.0, -80.0, 15.0, 4.671857
     .float  4.671857, -80.0, 30.0, 4.666667, 4.666667, 80.0
     .float  45.0, -4.666667, -4.666667, 80.0, 60.0, -4.333333
@@ -6905,17 +6903,17 @@ entry   D_287070
     .float  225.0, -4.333333, -4.333333, 80.0, 240.0, 0.0
     .float  0.0, -80.0
 
-entry   D_287180
+entry   adv_replay_0_x_n
     .4byte  17
 
-entry   D_287184
+entry   adv_replay_0_y
     .float  0.033333, 0.0, 0.0, 5.5, 240.0, 0.0
     .float  0.0, 5.5
 
-entry   D_2871A4
+entry   adv_replay_0_y_n
     .4byte  2
 
-entry   D_2871A8
+entry   adv_replay_0_z
     .float  0.033333, 0.0, 0.0, -80.0, 15.0, 4.004449
     .float  4.004449, 80.0, 30.0, -4.0, -4.0, 80.0
     .float  45.0, -4.0, -4.0, -80.0, 60.0, 4.0
@@ -6929,292 +6927,292 @@ entry   D_2871A8
     .float  225.0, -4.0, -4.0, -80.0, 240.0, 0.0
     .float  0.0, -80.0
 
-entry   D_2872B8
+entry   adv_replay_0_z_n
     .4byte  17
 
-entry   D_2872BC
+entry   adv_replay_0_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 240.0, 0.0
     .float  0.0, 0.0
 
-entry   D_2872DC
+entry   adv_replay_0_at_x_n
     .4byte  2
 
-entry   D_2872E0
+entry   adv_replay_0_at_y
     .float  0.033333, 0.0, 0.0, 0.0, 240.0, 0.0
     .float  0.0, 0.0
 
-entry   D_287300
+entry   adv_replay_0_at_y_n
     .4byte  2
 
-entry   D_287304
+entry   adv_replay_0_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 240.0, 0.0
     .float  0.0, 0.0
 
-entry   D_287324
+entry   adv_replay_0_at_z_n
     .4byte  2
 
-entry   D_287328
+entry   adv_replay_0_view_ang
     .float  0.033333, 0.0, 0.0, 41.539, 240.0, 0.0
     .float  0.0, 41.539
 
-entry   D_287348
+entry   adv_replay_0_view_ang_n
     .4byte  2
 
-entry   D_28734C
+entry   adv_replay_0_zang
     .float  0.033333, 0.0, 0.0, 0.0, 240.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28736C
+entry   adv_replay_0_zang_n
     .4byte  2
 
-entry   D_287370
+entry   adv_replay_1_x
     .float  0.033333, 0.0, 0.0, -121.02522, 2.666667, 0.0
     .float  0.0, -39.917366
 
-entry   D_287390
+entry   adv_replay_1_x_n
     .4byte  2
 
-entry   D_287394
+entry   adv_replay_1_y
     .float  0.033333, 0.0, 0.0, 2.825731, 2.666667, 0.0
     .float  0.0, 8.619168
 
-entry   D_2873B4
+entry   adv_replay_1_y_n
     .4byte  2
 
-entry   D_2873B8
+entry   adv_replay_1_z
     .float  0.033333, 0.0, 0.0, -562.07654, 2.666667, 0.0
     .float  0.0, -184.4929
 
-entry   D_2873D8
+entry   adv_replay_1_z_n
     .4byte  2
 
-entry   D_2873DC
+entry   adv_replay_1_at_x
     .float  0.129966, 0.048743, 0.048743, 20.0, 1.05915, -18.198753
     .float  -18.198753, 11.0, 2.666667, 0.0, 0.0, -0.48291
 
-entry   D_28740C
+entry   adv_replay_1_at_x_n
     .4byte  3
 
-entry   D_287410
+entry   adv_replay_1_at_y
     .float  0.033333, 0.0, 0.0, 11.435924, 2.666667, 0.0
     .float  0.0, 11.435924
 
-entry   D_287430
+entry   adv_replay_1_at_y_n
     .4byte  2
 
-entry   D_287434
+entry   adv_replay_1_at_z
     .float  0.033333, 0.0, 0.0, -0.912842, 2.666667, 0.0
     .float  0.0, -0.912842
 
-entry   D_287454
+entry   adv_replay_1_at_z_n
     .4byte  2
 
-entry   D_287458
+entry   raxel_victory_1_x
     .float  0.0, -1.139528, -1.139528, 5.923717, 2.1, 0.0
     .float  0.0, 5.161578, 2.133333, 3.109269, 3.109269, -4.778946
     .float  8.333333, 0.0, 0.0, 3.424373
 
-entry   D_287498
+entry   raxel_victory_1_x_n
     .4byte  4
 
-entry   D_28749C
+entry   raxel_victory_1_y
     .float  0.0, 0.269866, 0.269866, 3.344931, 2.1, 0.0
     .float  0.0, 3.997953, 2.133333, -0.041534, -0.041534, 10.72053
     .float  8.333333, 0.0, 0.0, 10.887434
 
-entry   D_2874DC
+entry   raxel_victory_1_y_n
     .4byte  4
 
-entry   D_2874E0
+entry   raxel_victory_1_z
     .float  0.0, 2.634264, 2.634264, -43.59233, 2.1, 0.0
     .float  0.0, -38.24572, 2.133333, 5.916262, 5.916262, -35.198257
     .float  8.333333, 0.0, 0.0, -24.472414
 
-entry   D_287520
+entry   raxel_victory_1_z_n
     .4byte  4
 
-entry   D_287524
+entry   raxel_victory_1_at_x
     .float  0.0, 0.0, 0.0, 2.368346, 2.1, 0.0
     .float  0.0, 2.368346, 2.133333, 0.032034, 0.032034, 1.671318
     .float  8.333333, 0.0, 0.0, 1.740417
 
-entry   D_287564
+entry   raxel_victory_1_at_x_n
     .4byte  4
 
-entry   D_287568
+entry   raxel_victory_1_at_y
     .float  0.0, 0.0, 0.0, 6.391287, 2.1, 0.0
     .float  0.0, 6.391287, 2.133333, 1.818622, 1.818622, 6.518413
     .float  8.333333, 0.0, 0.0, 9.970946
 
-entry   D_2875A8
+entry   raxel_victory_1_at_y_n
     .4byte  4
 
-entry   D_2875AC
+entry   raxel_victory_1_at_z
     .float  0.0, 0.0, 0.0, -18.650352, 2.1, 0.0
     .float  0.0, -18.650352, 2.133333, 0.035444, 0.035444, -17.979883
     .float  8.333333, 0.0, 0.0, -17.921032
 
-entry   D_2875EC
+entry   raxel_victory_1_at_z_n
     .4byte  4
 
-entry   D_2875F0
+entry   raxel_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 2.1, 1.622137
     .float  1.622137, 41.53944, 2.133333, 0.0, 0.0, 45.0
     .float  8.333333, 0.0, 0.0, 41.53944
 
-entry   D_287630
+entry   raxel_victory_1_view_ang_n
     .4byte  4
 
-entry   D_287634
+entry   raxel_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.1, 0.0
     .float  0.0, 0.0, 2.133333, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_287674
+entry   raxel_victory_1_zang_n
     .4byte  4
 
-entry   D_287678
+entry   scene_4_x
     .float  0.0, 0.0, 0.0, -1535.5421, 6.8, 0.0
     .float  0.0, -1535.5421, 6.833333, -61.83958, -61.83958, -1705.7955
     .float  10.166667, -61.193016, -61.193016, -1922.9937, 13.633333, -48.40694
     .float  -48.40694, -2105.4417, 13.666667, 0.0, 0.0, -7001.9033
     .float  20.433332, 0.0, 0.0, -7086.584
 
-entry   D_2876E8
+entry   scene_4_x_n
     .4byte  7
 
-entry   D_2876EC
+entry   scene_4_y
     .float  0.0, 0.0, 0.0, -32.16597, 6.8, 0.0
     .float  0.0, -32.16597, 6.833333, 26.163723, 26.163723, 96.30237
     .float  10.166667, 32.43371, 32.43371, 180.99045, 13.633333, 245.47623
     .float  245.47623, 933.31696, 13.666667, 0.0, 0.0, 16.33746
     .float  20.433332, 0.0, 0.0, 24.735466
 
-entry   D_28775C
+entry   scene_4_y_n
     .4byte  7
 
-entry   D_287760
+entry   scene_4_z
     .float  0.0, -221.65459, -221.65459, 13663.861, 6.8, -223.95453
     .float  -223.95453, 12163.861, 6.833333, -592.4588, -592.4588, 13311.142
     .float  10.166667, -526.2188, -526.2188, 11481.359, 13.633333, -486.38724
     .float  -486.38724, 9873.7295, 13.666667, 0.0, 0.0, -6682.353
     .float  20.433332, 0.0, 0.0, -6617.9
 
-entry   D_2877D0
+entry   scene_4_z_n
     .4byte  7
 
-entry   D_2877D4
+entry   scene_4_at_x
     .float  0.0, 0.0, 0.0, -1606.172, 6.8, 0.0
     .float  0.0, -1606.172, 6.833333, -9.706659, -9.706659, -1523.2026
     .float  10.166667, -1.950851, -1.950851, -1551.2223, 13.633333, 0.0
     .float  0.0, -1552.7507, 13.666667, 0.0, 0.0, -6963.3545
     .float  20.433332, 0.0, 0.0, -6963.3545
 
-entry   D_287844
+entry   scene_4_at_x_n
     .4byte  7
 
-entry   D_287848
+entry   scene_4_at_y
     .float  0.0, 0.0, 0.0, 158.32278, 6.8, 0.0
     .float  0.0, 158.32278, 6.833333, -3.144336, -3.144336, 201.65335
     .float  10.166667, -0.97229, -0.97229, 196.39725, 13.633333, 164.83047
     .float  164.83047, 695.8371, 13.666667, 0.0, 0.0, 60.82316
     .float  20.433332, 0.0, 0.0, 60.82316
 
-entry   D_2878B8
+entry   scene_4_at_y_n
     .4byte  7
 
-entry   D_2878BC
+entry   scene_4_at_z
     .float  0.0, -220.12413, -220.12413, 12488.088, 6.8, -213.91833
     .float  -213.91833, 10988.088, 6.833333, -581.1509, -581.1509, 13522.892
     .float  10.166667, -616.6368, -616.6368, 11568.095, 13.633333, -642.5708
     .float  -642.5708, 9378.323, 13.666667, 0.0, 0.0, -6549.101
     .float  20.433332, 0.0, 0.0, -6549.101
 
-entry   D_28792C
+entry   scene_4_at_z_n
     .4byte  7
 
-entry   D_287930
+entry   scene_4_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 6.8, 0.0
     .float  0.0, 45.0, 6.833333, 0.0, 0.0, 45.0
     .float  10.166667, 0.0, 0.0, 45.0, 13.633333, 0.0
     .float  0.0, 45.0, 13.666667, 0.0, 0.0, 45.0
     .float  20.433332, 0.0, 0.0, 45.0
 
-entry   D_2879A0
+entry   scene_4_view_ang_n
     .4byte  7
 
-entry   D_2879A4
+entry   scene_4_zang
     .float  0.0, 0.0, 0.0, 0.0, 6.8, 0.0
     .float  0.0, 0.0, 6.833333, 0.0, 0.0, 0.0
     .float  10.166667, 0.0, 0.0, 0.0, 13.633333, 0.0
     .float  0.0, 0.0, 13.666667, 0.0, 0.0, 0.0
     .float  20.433332, 0.0, 0.0, 0.0
 
-entry   D_287A14
+entry   scene_4_zang_n
     .4byte  7
 
-entry   D_287A18
+entry   scene_14_x
     .float  0.0, 0.0, 0.0, 22.97189, 2.0, 0.0
     .float  0.0, 39.499508, 2.033333, 0.0, 0.0, 34.571808
     .float  3.4, -69.81057, -69.81057, -16.14159
 
-entry   D_287A58
+entry   scene_14_x_n
     .4byte  4
 
-entry   D_287A5C
+entry   scene_14_y
     .float  0.0, 0.0, 0.0, 0.581534, 2.0, 0.0
     .float  0.0, -10.647734, 2.033333, 0.0, 0.0, -5.32051
     .float  3.4, 161.59512, 161.59512, 97.9361
 
-entry   D_287A9C
+entry   scene_14_y_n
     .4byte  4
 
-entry   D_287AA0
+entry   scene_14_z
     .float  0.0, 0.0, 0.0, -9.15169, 2.0, 0.0
     .float  0.0, -8.108771, 2.033333, 0.0, 0.0, 18.482925
     .float  3.4, -323.34747, -323.34747, -236.5858
 
-entry   D_287AE0
+entry   scene_14_z_n
     .4byte  4
 
-entry   D_287AE4
+entry   scene_14_at_x
     .float  0.0, 0.0, 0.0, 28.88156, 2.0, 0.0
     .float  0.0, 29.961332, 2.033333, 0.0, 0.0, -16.869213
     .float  3.4, 0.0, 0.0, -16.869213
 
-entry   D_287B24
+entry   scene_14_at_x_n
     .4byte  4
 
-entry   D_287B28
+entry   scene_14_at_y
     .float  0.0, 0.0, 0.0, -4.273731, 2.0, 0.0
     .float  0.0, -2.087484, 2.033333, 0.0, 0.0, 100.319115
     .float  3.4, 0.0, 0.0, 100.319115
 
-entry   D_287B68
+entry   scene_14_at_y_n
     .4byte  4
 
-entry   D_287B6C
+entry   scene_14_at_z
     .float  0.0, 0.0, 0.0, 2.521453, 2.0, 0.0
     .float  0.0, 2.101985, 2.033333, 0.0, 0.0, -248.65044
     .float  3.4, 0.0, 0.0, -248.65044
 
-entry   D_287BAC
+entry   scene_14_at_z_n
     .4byte  4
 
-entry   D_287BB0
+entry   scene_14_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 2.0, 0.0
     .float  0.0, 45.0, 2.033333, 0.0, 0.0, 45.0
     .float  3.4, 0.0, 0.0, 45.0
 
-entry   D_287BF0
+entry   scene_14_view_ang_n
     .4byte  4
 
-entry   D_287BF4
+entry   scene_14_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.0, 0.0
     .float  0.0, 0.0, 2.033333, 0.0, 0.0, 0.0
     .float  3.4, 0.0, 0.0, 0.0
 
-entry   D_287C34
+entry   scene_14_zang_n
     .2byte  0, 4; .float  0.033333, 0.0, 0.0, -70.0, 15.0, 4.671857, 4.671857, -70.0
         .4byte  0x41F00000; .float  4.666667, 4.666667, 70.0, 45.0, -4.666667, -4.666667, 70.0, 60.0
         .float  -4.333333, -4.333333, -70.0, 75.0, 4.333333, 4.333333, -70.0, 90.0, 4.0, 4.0, 70.0
@@ -7255,129 +7253,129 @@ entry   D_287C34
     .float  0.0, 225.0, 0.0, 0.0, 0.0, 240.0
     .4byte  0, 0, 0, 17
 
-entry   D_2883E8
+entry   scene_1_x
     .float  0.0, 0.0, 0.0, -72.78061, 1.266667, 0.0
     .float  0.0, -72.78061, 1.3, 57.432438, 57.432438, -145.39325
     .float  2.566667, 60.627308, 60.627308, -68.29123, 2.6, 2.915469
     .float  2.915469, 11.296242, 6.8, 0.0, 0.0, 18.298443
 
-entry   D_288448
+entry   scene_1_x_n
     .4byte  6
 
-entry   D_28844C
+entry   scene_1_y
     .float  0.0, -2.197594, -2.197594, 216.70856, 1.266667, 0.0
     .float  0.0, 214.95161, 1.3, -20.553873, -20.553873, 272.52045
     .float  2.566667, -24.602907, -24.602907, 239.34819, 2.6, 3.638811
     .float  3.638811, 206.0875, 6.8, 0.0, 0.0, 215.86647
 
-entry   D_2884AC
+entry   scene_1_y_n
     .4byte  6
 
-entry   D_2884B0
+entry   scene_1_z
     .float  0.0, 0.0, 0.0, 341.6457, 1.266667, 0.0
     .float  0.0, 341.6457, 1.3, 13.355305, 13.355305, 306.36807
     .float  2.566667, 13.507263, 13.507263, 324.36783, 2.6, 0.714123
     .float  0.714123, 318.64868, 6.8, 0.0, 0.0, 320.46942
 
-entry   D_288510
+entry   scene_1_z_n
     .4byte  6
 
-entry   D_288514
+entry   scene_1_at_x
     .float  0.0, 0.0, 0.0, -92.524155, 1.266667, 0.0
     .float  0.0, -92.524155, 1.3, 38.936954, 38.936954, -89.4649
     .float  2.566667, 36.758183, 36.758183, -39.338055, 2.6, 2.173438
     .float  2.173438, -13.682034, 6.8, 0.0, 0.0, -8.12072
 
-entry   D_288574
+entry   scene_1_at_x_n
     .4byte  6
 
-entry   D_288578
+entry   scene_1_at_y
     .float  0.0, 0.0, 0.0, 220.94972, 1.266667, 0.0
     .float  0.0, 220.94972, 1.3, -1.526047, -1.526047, 225.05542
     .float  2.566667, -1.45548, -1.45548, 222.93378, 2.6, 2.130295
     .float  2.130295, 222.98587, 6.8, 0.0, 0.0, 230.5847
 
-entry   D_2885D8
+entry   scene_1_at_y_n
     .4byte  6
 
-entry   D_2885DC
+entry   scene_1_at_z
     .float  0.0, 0.0, 0.0, 341.1494, 1.266667, 0.0
     .float  0.0, 341.1494, 1.3, -2.802635, -2.802635, 339.6447
     .float  2.566667, -2.873685, -2.873685, 335.82233, 2.6, 0.524284
     .float  0.524284, 336.28796, 6.8, 0.0, 0.0, 337.9627
 
-entry   D_28863C
+entry   scene_1_at_z_n
     .4byte  6
 
-entry   D_288640
+entry   scene_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 1.266667, 0.0
     .float  0.0, 45.0, 1.3, 0.0, 0.0, 45.0
     .float  2.566667, 0.0, 0.0, 45.0, 2.6, 0.0
     .float  0.0, 45.0, 6.8, 0.0, 0.0, 45.0
 
-entry   D_2886A0
+entry   scene_1_view_ang_n
     .4byte  6
 
-entry   D_2886A4
+entry   scene_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.266667, 0.0
     .float  0.0, 0.0, 1.3, 0.0, 0.0, 0.0
     .float  2.566667, 0.0, 0.0, 0.0, 2.6, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
 
-entry   D_288704
+entry   scene_1_zang_n
     .4byte  6
 
-entry   D_288708
+entry   scene_5_x
     .float  0.0, -23.738895, -23.738895, 7952.5156, 1.7, -27.097536
     .float  -27.097536, 7910.1943, 3.4, -29.98689, -29.98689, 7855.947
     .float  3.433333, 0.0, 0.0, 7900.952, 5.766667, 0.0
     .float  0.0, 7862.081, 5.8, -4.777956, -4.777956, 7845.809
     .float  6.8, -4.211947, -4.211947, 7840.532
 
-entry   D_288778
+entry   scene_5_x_n
     .4byte  7
 
-entry   D_28877C
+entry   scene_5_y
     .float  0.0, 0.0, 0.0, 2.421521, 1.7, 3.384846
     .float  3.384846, 7.76007, 3.4, 0.0, 0.0, 11.385603
     .float  3.433333, 0.0, 0.0, 32.476696, 5.766667, 0.0
     .float  0.0, 0.647517, 5.8, -2.165977, -2.165977, 15.931327
     .float  6.8, 0.0, 0.0, 13.849796
 
-entry   D_2887EC
+entry   scene_5_y_n
     .4byte  7
 
-entry   D_2887F0
+entry   scene_5_z
     .float  0.0, 36.903713, 36.903713, -5785.1636, 1.7, 35.376343
     .float  35.376343, -5720.215, 3.4, 33.81323, 33.81323, -5663.835
     .float  3.433333, 0.0, 0.0, -5712.432, 5.766667, 0.0
     .float  0.0, -5715.7617, 5.8, -4.362666, -4.362666, -5681.851
     .float  6.8, -4.822423, -4.822423, -5686.6367
 
-entry   D_288860
+entry   scene_5_z_n
     .4byte  7
 
-entry   D_288864
+entry   scene_5_at_x
     .float  0.0, -17.221209, -17.221209, 7922.5425, 1.7, -18.414753
     .float  -18.414753, 7891.5996, 3.4, -18.950174, -18.950174, 7857.8774
     .float  3.433333, 0.0, 0.0, 7859.827, 5.766667, 0.0
     .float  0.0, 7848.047, 5.8, -0.234504, -0.234504, 7851.0903
     .float  6.8, -0.261004, -0.261004, 7850.807
 
-entry   D_2888D4
+entry   scene_5_at_x_n
     .4byte  7
 
-entry   D_2888D8
+entry   scene_5_at_y
     .float  0.0, 0.0, 0.0, 9.94222, 1.7, 0.02109
     .float  0.02109, 12.447243, 3.4, 0.0, 0.0, 10.013927
     .float  3.433333, 0.0, 0.0, 20.833847, 5.766667, 0.0
     .float  0.0, 8.818839, 5.8, -0.207624, -0.207624, 14.163193
     .float  6.8, -0.200877, -0.200877, 13.923346
 
-entry   D_288948
+entry   scene_5_at_y_n
     .4byte  7
 
-entry   D_28894C
+entry   scene_5_at_z
     .float  0.0, 29.811186, 29.811186, -5775.9185, 1.296147, 18.382439
     .float  18.382439, -5744.4155, 1.7, 24.718979, 24.718979, -5735.9023
     .float  3.4, 25.141582, 25.141582, -5691.3623, 3.433333, 0.0
@@ -7385,182 +7383,182 @@ entry   D_28894C
     .float  5.8, -0.832321, -0.832321, -5694.3394, 6.8, -1.04763
     .float  -1.04763, -5695.845
 
-entry   D_2889CC
+entry   scene_5_at_z_n
     .4byte  8
 
-entry   D_2889D0
+entry   scene_5_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 1.7, 0.0
     .float  0.0, 45.0, 3.4, 0.0, 0.0, 45.0
     .float  3.433333, 0.0, 0.0, 45.0, 5.766667, 0.0
     .float  0.0, 45.0, 5.8, 0.0, 0.0, 45.0
     .float  6.8, 0.0, 0.0, 45.0
 
-entry   D_288A40
+entry   scene_5_view_ang_n
     .4byte  7
 
-entry   D_288A44
+entry   scene_5_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.7, 0.0
     .float  0.0, 0.0, 3.4, 0.0, 0.0, 0.0
     .float  3.433333, 0.0, 0.0, 0.0, 5.766667, 0.0
     .float  0.0, 0.0, 5.8, 0.0, 0.0, 0.0
     .float  6.8, 0.0, 0.0, 0.0
 
-entry   D_288AB4
+entry   scene_5_zang_n
     .4byte  7
 
-entry   D_288AB8
+entry   scene_6_x
     .float  0.0, -18.886576, -18.886576, -1347.261, 3.4, -12.159719
     .float  -12.159719, -1410.9089, 6.8, 147.45595, 147.45595, -1234.9222
     .float  6.833333, -96.67861, -96.67861, 218.5182, 13.633333, -91.34772
     .float  -91.34772, -444.35974, 13.666667, 0.0, 0.0, -278.1146
     .float  20.433332, 0.0, 0.0, -365.35748
 
-entry   D_288B28
+entry   scene_6_x_n
     .4byte  7
 
-entry   D_288B2C
+entry   scene_6_y
     .float  0.0, 0.0, 0.0, 1994.2307, 3.4, -2.257367
     .float  -2.257367, 2002.6107, 6.8, -14.006124, -14.006124, 1978.8806
     .float  6.833333, 0.0, 0.0, 3542.6191, 13.633333, 0.0
     .float  0.0, 3483.5686, 13.666667, 0.0, 0.0, 3409.3677
     .float  20.433332, 0.0, 0.0, 3370.2312
 
-entry   D_288B9C
+entry   scene_6_y_n
     .4byte  7
 
-entry   D_288BA0
+entry   scene_6_z
     .float  0.0, 0.0, 0.0, -4490.2153, 3.4, 26.1671
     .float  26.1671, -4461.9224, 6.8, 98.03715, 98.03715, -4212.9277
     .float  6.833333, -5.126711, -5.126711, 756.75964, 13.633333, -4.40347
     .float  -4.40347, 722.3881, 13.666667, 0.0, 0.0, 732.8331
     .float  20.433332, 0.0, 0.0, 467.9642
 
-entry   D_288C10
+entry   scene_6_z_n
     .4byte  7
 
-entry   D_288C14
+entry   scene_6_at_x
     .float  0.0, 0.0, 0.0, -1269.9985, 3.4, 0.0
     .float  0.0, -1269.9985, 6.8, 100.35561, 100.35561, -974.6057
     .float  6.833333, -63.61448, -63.61448, 147.34457, 13.633333, -64.770096
     .float  -64.770096, -366.70538, 13.666667, 0.0, 0.0, -366.70538
     .float  20.433332, 0.0, 0.0, -366.70538
 
-entry   D_288C84
+entry   scene_6_at_x_n
     .4byte  7
 
-entry   D_288C88
+entry   scene_6_at_y
     .float  0.0, 0.0, 0.0, 1966.8192, 3.4, 0.0
     .float  0.0, 1966.8192, 6.8, 42.925602, 42.925602, 2068.9534
     .float  6.841742, -1.96867, -1.96867, 3364.5376, 13.641742, 4.059579
     .float  4.059579, 3369.627, 13.666667, 0.0, 0.0, 3369.627
     .float  20.433332, 0.0, 0.0, 3369.627
 
-entry   D_288CF8
+entry   scene_6_at_y_n
     .4byte  7
 
-entry   D_288CFC
+entry   scene_6_at_z
     .float  0.0, 0.0, 0.0, -4221.307, 3.4, 0.0
     .float  0.0, -4221.307, 6.8, 6.309343, 6.309343, -4194.4106
     .float  6.833333, -9.074282, -9.074282, 516.66724, 13.633333, -8.355964
     .float  -8.355964, 463.87213, 13.666667, 0.0, 0.0, 463.87213
     .float  20.433332, 0.0, 0.0, 463.87213
 
-entry   D_288D6C
+entry   scene_6_at_z_n
     .4byte  7
 
-entry   D_288D70
+entry   scene_6_view_ang
     .float  0.0, 0.0, 0.0, 42.857147, 3.4, 0.0
     .float  0.0, 42.857147, 6.8, 0.0, 0.0, 42.857147
     .float  6.833333, 0.0, 0.0, 42.857147, 13.633333, 0.0
     .float  0.0, 42.857147, 13.666667, 0.0, 0.0, 42.857147
     .float  20.433332, 0.0, 0.0, 42.857147
 
-entry   D_288DE0
+entry   scene_6_view_ang_n
     .4byte  7
 
-entry   D_288DE4
+entry   scene_6_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.4, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
     .float  6.833333, 0.0, 0.0, 0.0, 13.633333, 0.0
     .float  0.0, 0.0, 13.666667, 0.0, 0.0, 0.0
     .float  20.433332, 0.0, 0.0, 0.0
 
-entry   D_288E54
+entry   scene_6_zang_n
     .4byte  7
 
-entry   D_288E58
+entry   scene_2_x
     .float  0.0, 0.0, 0.0, 469.65823, 2.566667, -19.42926
     .float  -19.42926, 472.3836, 2.6, 3.365932, 3.365932, 419.14215
     .float  4.7, 3.835399, 3.835399, 427.98077, 4.733333, 0.383239
     .float  0.383239, 422.27432, 6.8, 0.20993, 0.20993, 423.01688
 
-entry   D_288EB8
+entry   scene_2_x_n
     .4byte  6
 
-entry   D_288EBC
+entry   scene_2_y
     .float  0.0, 0.0, 0.0, 427.76294, 2.566667, 6.51271
     .float  6.51271, 387.16806, 2.6, -6.747678, -6.747678, 444.69598
     .float  4.7, -6.146641, -6.146641, 429.94812, 4.733333, 0.677707
     .float  0.677707, 401.18808, 6.8, 0.805522, 0.805522, 402.34622
 
-entry   D_288F1C
+entry   scene_2_y_n
     .4byte  6
 
-entry   D_288F20
+entry   scene_2_z
     .float  0.0, 0.0, 0.0, -68.11781, 2.566667, 18.89087
     .float  18.89087, -116.55233, 2.6, -7.464372, -7.464372, -19.001558
     .float  4.7, -7.993318, -7.993318, -36.048046, 4.733333, 1.896086
     .float  1.896086, -91.769485, 6.8, 2.141502, 2.141502, -88.880325
 
-entry   D_288F80
+entry   scene_2_z_n
     .4byte  6
 
-entry   D_288F84
+entry   scene_2_at_x
     .float  0.0, 0.0, 0.0, 440.74902, 2.566667, -3.39974
     .float  -3.39974, 433.95526, 2.6, -0.071126, -0.071126, 431.9097
     .float  4.7, -0.011786, -0.011786, 431.77396, 4.733333, 0.0
     .float  0.0, 430.40356, 6.8, 0.0, 0.0, 430.40356
 
-entry   D_288FE4
+entry   scene_2_at_x_n
     .4byte  6
 
-entry   D_288FE8
+entry   scene_2_at_y
     .float  0.0, 0.0, 0.0, 415.85953, 2.566667, 1.48449
     .float  1.48449, 419.52307, 2.6, 1.254578, 1.254578, 419.7192
     .float  4.7, 1.251893, 1.251893, 422.52768, 4.733333, 0.0
     .float  0.0, 413.86603, 6.8, 0.0, 0.0, 413.86603
 
-entry   D_289048
+entry   scene_2_at_y_n
     .4byte  6
 
-entry   D_28904C
+entry   scene_2_at_z
     .float  0.0, 0.0, 0.0, -45.717957, 2.566667, 0.84311
     .float  0.84311, -41.19781, 2.6, -0.108131, -0.108131, -43.525875
     .float  4.7, -0.003282, -0.003282, -43.33407, 4.733333, 0.0
     .float  0.0, -60.142963, 6.8, 0.0, 0.0, -60.142963
 
-entry   D_2890AC
+entry   scene_2_at_z_n
     .4byte  6
 
-entry   D_2890B0
+entry   scene_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 2.566667, 0.0
     .float  0.0, 45.0, 2.6, 0.0, 0.0, 45.0
     .float  4.7, 0.0, 0.0, 45.0, 4.733333, 0.0
     .float  0.0, 45.0, 6.8, 0.0, 0.0, 45.0
 
-entry   D_289110
+entry   scene_2_view_ang_n
     .4byte  6
 
-entry   D_289114
+entry   scene_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.566667, 0.0
     .float  0.0, 0.0, 2.6, 0.0, 0.0, 0.0
     .float  4.7, 0.0, 0.0, 0.0, 4.733333, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
 
-entry   D_289174
+entry   scene_2_zang_n
     .4byte  6
 
-entry   D_289178
+entry   scene_8_x
     .float  0.0, 0.0, 0.0, -6.051834, 0.166667, 0.0
     .float  0.0, -6.051834, 0.2, 0.0, 0.0, 1.547517
     .float  0.366667, 0.0, 0.0, 1.547517, 0.4, 0.0
@@ -7574,10 +7572,10 @@ entry   D_289178
     .float  2.533333, 0.0, 0.0, -0.982472, 2.566667, 0.0
     .float  0.0, -8.279875, 3.4, 0.0, 0.0, -8.279875
 
-entry   D_289298
+entry   scene_8_x_n
     .4byte  18
 
-entry   D_28929C
+entry   scene_8_y
     .float  0.0, 0.0, 0.0, 10.391739, 0.166667, 0.0
     .float  0.0, 10.391739, 0.2, 0.0, 0.0, 0.161491
     .float  0.366667, 0.0, 0.0, 0.161491, 0.4, 0.0
@@ -7591,10 +7589,10 @@ entry   D_28929C
     .float  2.533333, 0.0, 0.0, 9.362315, 2.566667, 0.0
     .float  0.0, 14.898953, 3.4, 0.0, 0.0, 14.898953
 
-entry   D_2893BC
+entry   scene_8_y_n
     .4byte  18
 
-entry   D_2893C0
+entry   scene_8_z
     .float  0.0, 0.0, 0.0, 2.19183, 0.166667, 0.0
     .float  0.0, 2.19183, 0.2, 0.0, 0.0, 5.396167
     .float  0.366667, 0.0, 0.0, 5.396167, 0.4, 0.0
@@ -7608,10 +7606,10 @@ entry   D_2893C0
     .float  2.533333, 0.0, 0.0, -6.290053, 2.566667, 0.0
     .float  0.0, -2.62289, 3.4, 0.0, 0.0, -2.62289
 
-entry   D_2894E0
+entry   scene_8_z_n
     .4byte  18
 
-entry   D_2894E4
+entry   scene_8_at_x
     .float  0.0, 0.0, 0.0, -2.115232, 0.166667, 0.0
     .float  0.0, -2.115232, 0.2, 0.0, 0.0, -0.882532
     .float  0.366667, 0.0, 0.0, -0.882532, 0.4, 0.0
@@ -7625,10 +7623,10 @@ entry   D_2894E4
     .float  2.533333, 0.0, 0.0, -0.214283, 2.566667, 0.0
     .float  0.0, -0.453568, 3.4, 0.0, 0.0, -0.453568
 
-entry   D_289604
+entry   scene_8_at_x_n
     .4byte  18
 
-entry   D_289608
+entry   scene_8_at_y
     .float  0.0, 0.0, 0.0, 11.07556, 0.166667, 0.0
     .float  0.0, 11.07556, 0.2, 0.0, 0.0, 4.153148
     .float  0.366667, 0.0, 0.0, 4.153148, 0.4, 0.0
@@ -7642,10 +7640,10 @@ entry   D_289608
     .float  2.533333, 0.0, 0.0, 8.395758, 2.566667, 0.0
     .float  0.0, 11.006826, 3.4, 0.0, 0.0, 11.006826
 
-entry   D_289728
+entry   scene_8_at_y_n
     .4byte  18
 
-entry   D_28972C
+entry   scene_8_at_z
     .float  0.0, 0.0, 0.0, 0.301941, 0.166667, 0.0
     .float  0.0, 0.301941, 0.2, 0.0, 0.0, 2.178341
     .float  0.366667, 0.0, 0.0, 2.178341, 0.4, 0.0
@@ -7659,10 +7657,10 @@ entry   D_28972C
     .float  2.533333, 0.0, 0.0, -4.412502, 2.566667, 0.0
     .float  0.0, -1.1532, 3.4, 0.0, 0.0, -1.1532
 
-entry   D_28984C
+entry   scene_8_at_z_n
     .4byte  18
 
-entry   D_289850
+entry   scene_8_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 0.166667, 0.0
     .float  0.0, 45.0, 0.2, 0.0, 0.0, 60.0
     .float  0.366667, 0.0, 0.0, 60.0, 0.4, 0.0
@@ -7676,10 +7674,10 @@ entry   D_289850
     .float  2.533333, 0.0, 0.0, 65.0, 2.566667, 0.0
     .float  0.0, 45.0, 3.4, 0.0, 0.0, 45.0
 
-entry   D_289970
+entry   scene_8_view_ang_n
     .4byte  18
 
-entry   D_289974
+entry   scene_8_zang
     .float  0.0, 0.0, 0.0, 0.0, 0.166667, 0.0
     .float  0.0, 0.0, 0.2, 0.0, 0.0, 0.0
     .float  0.366667, 0.0, 0.0, 0.0, 0.4, 0.0
@@ -7693,941 +7691,941 @@ entry   D_289974
     .float  2.533333, 0.0, 0.0, 0.0, 2.566667, 0.0
     .float  0.0, 0.0, 3.4, 0.0, 0.0, 0.0
 
-entry   D_289A94
+entry   scene_8_zang_n
     .4byte  18
 
-entry   D_289A98
+entry   scene_3_x
     .float  0.0, -0.105952, -0.105952, 1330.2543, 1.9, -0.114437
     .float  -0.114437, 1330.0664, 1.933333, 0.0, 0.0, 1349.0209
     .float  4.333333, 0.0, 0.0, 1349.0209, 4.366667, 0.0
     .float  0.0, 1342.8193, 6.8, 0.0, 0.0, 1342.8193
 
-entry   D_289AF8
+entry   scene_3_x_n
     .4byte  6
 
-entry   D_289AFC
+entry   scene_3_y
     .float  0.0, 1.31359, 1.31359, 9.376816, 1.9, 1.183284
     .float  1.183284, 11.925897, 1.933333, 0.0, 0.0, 4.375888
     .float  4.333333, 0.0, 0.0, 4.375888, 4.366667, 0.0
     .float  0.0, 5.631048, 6.8, 0.0, 0.0, 5.631048
 
-entry   D_289B5C
+entry   scene_3_y_n
     .4byte  6
 
-entry   D_289B60
+entry   scene_3_z
     .float  0.0, 2.68033, 2.68033, -7818.404, 1.9, 2.651547
     .float  2.651547, -7812.8857, 1.933333, 0.0, 0.0, -7817.231
     .float  4.333333, 0.0, 0.0, -7817.231, 4.366667, 0.0
     .float  0.0, -7847.0146, 6.8, 0.0, 0.0, -7847.0146
 
-entry   D_289BC0
+entry   scene_3_z_n
     .4byte  6
 
-entry   D_289BC4
+entry   scene_3_at_x
     .float  0.0, 0.0, 0.0, 1329.7916, 1.9, 0.0
     .float  0.0, 1329.7916, 1.933333, 0.0, 0.0, 1330.5198
     .float  4.333333, 0.0, 0.0, 1330.5198, 4.366667, 0.0
     .float  0.0, 1336.9426, 6.8, 0.0, 0.0, 1336.9426
 
-entry   D_289C24
+entry   scene_3_at_x_n
     .4byte  6
 
-entry   D_289C28
+entry   scene_3_at_y
     .float  0.0, 0.0, 0.0, 15.659241, 1.9, 0.0
     .float  0.0, 15.659241, 1.933333, 0.0, 0.0, 23.905695
     .float  4.333333, 0.0, 0.0, 23.905695, 4.366667, 0.0
     .float  0.0, 20.83246, 6.8, 0.0, 0.0, 20.83246
 
-entry   D_289C88
+entry   scene_3_at_y_n
     .4byte  6
 
-entry   D_289C8C
+entry   scene_3_at_z
     .float  0.0, 0.0, 0.0, -7804.806, 1.9, 0.0
     .float  0.0, -7804.806, 1.933333, 0.0, 0.0, -7813.109
     .float  4.333333, 0.0, 0.0, -7813.109, 4.366667, 0.0
     .float  0.0, -7829.3735, 6.8, 0.0, 0.0, -7829.3735
 
-entry   D_289CEC
+entry   scene_3_at_z_n
     .4byte  6
 
-entry   D_289CF0
+entry   scene_3_view_ang
     .float  0.0, 0.0, 0.0, 127.58939, 1.9, 0.0
     .float  0.0, 127.58939, 1.933333, 0.0, 0.0, 45.0
     .float  4.333333, 0.0, 0.0, 45.0, 4.366667, 0.0
     .float  0.0, 45.0, 6.8, 0.0, 0.0, 45.0
 
-entry   D_289D50
+entry   scene_3_view_ang_n
     .4byte  6
 
-entry   D_289D54
+entry   scene_3_zang
     .float  0.0, 0.0, 0.0, 10.091338, 1.9, 0.0
     .float  0.0, 10.091338, 1.933333, 0.0, 0.0, 0.0
     .float  4.333333, 0.0, 0.0, 0.0, 4.366667, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
 
-entry   D_289DB4
+entry   scene_3_zang_n
     .4byte  6
 
-entry   D_289DB8
+entry   scene_12_x
     .float  0.0, -25.220165, -25.220165, -1961.129, 1.8, 0.0
     .float  0.0, -1978.1447, 3.633333, 18.836668, 18.836668, -1965.3406
     .float  3.666667, 0.0, 0.0, -1900.5845, 11.333333, 0.0
     .float  0.0, -1900.6068, 11.366667, 0.027577, 0.027577, -1924.0442
     .float  13.633333, 0.042651, 0.042651, -1923.9636
 
-entry   D_289E28
+entry   scene_12_x_n
     .4byte  7
 
-entry   D_289E2C
+entry   scene_12_y
     .float  0.0, -1.475968, -1.475968, 1936.726, 1.8, -1.015172
     .float  -1.015172, 1933.4795, 3.633333, -0.025137, -0.025137, 1932.4899
     .float  3.666667, 0.0, 0.0, 1933.0741, 11.333333, 0.0
     .float  0.0, 1931.5482, 11.366667, -2.337176, -2.337176, 1948.5962
     .float  13.633333, -2.104223, -2.104223, 1942.8304
 
-entry   D_289E9C
+entry   scene_12_y_n
     .4byte  7
 
-entry   D_289EA0
+entry   scene_12_z
     .float  0.0, 0.0, 0.0, -4846.592, 1.8, -16.287382
     .float  -16.287382, -4881.034, 3.633333, 0.142343, 0.142343, -4888.3384
     .float  3.666667, 0.0, 0.0, -4804.2817, 11.333333, 0.0
     .float  0.0, -4804.3223, 11.366667, 4.395883, 4.395883, -4850.2607
     .float  13.633333, 5.145086, 5.145086, -4838.4365
 
-entry   D_289F10
+entry   scene_12_z_n
     .4byte  7
 
-entry   D_289F14
+entry   scene_12_at_x
     .float  0.0, -0.206598, -0.206598, -1957.701, 1.8, 0.467714
     .float  0.467714, -1957.8966, 3.633333, 3.211502, 3.211502, -1954.3044
     .float  3.666667, 0.0, 0.0, -1915.32, 11.333333, 0.0
     .float  0.0, -1915.32, 11.366667, -0.416531, -0.416531, -1918.4434
     .float  13.633333, 0.0, 0.0, -1918.4773
 
-entry   D_289F84
+entry   scene_12_at_x_n
     .4byte  7
 
-entry   D_289F88
+entry   scene_12_at_y
     .float  0.0, 1.761881, 1.761881, 1933.177, 1.8, 1.451366
     .float  1.451366, 1936.1161, 3.633333, 1.349945, 1.349945, 1938.833
     .float  3.666667, 0.0, 0.0, 1933.2367, 11.333333, 0.0
     .float  0.0, 1933.2367, 11.366667, 0.0, 0.0, 1937.6127
     .float  13.633333, 0.0, 0.0, 1937.6605
 
-entry   D_289FF8
+entry   scene_12_at_y_n
     .4byte  7
 
-entry   D_289FFC
+entry   scene_12_at_z
     .float  0.0, -0.036174, -0.036174, -4875.913, 1.8, 0.621748
     .float  0.621748, -4875.7437, 3.633333, 2.725325, 2.725325, -4872.7236
     .float  3.666667, 0.0, 0.0, -4831.0244, 11.333333, 0.0
     .float  0.0, -4831.0244, 11.366667, 0.0, 0.0, -4828.7925
     .float  13.633333, 0.0, 0.0, -4828.7466
 
-entry   D_28A06C
+entry   scene_12_at_z_n
     .4byte  7
 
-entry   D_28A070
+entry   scene_12_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 1.8, 0.0
     .float  0.0, 45.0, 3.633333, 0.0, 0.0, 45.0
     .float  3.666667, 0.0, 0.0, 45.0, 11.333333, 0.0
     .float  0.0, 45.0, 11.366667, 0.0, 0.0, 45.0
     .float  13.633333, 0.0, 0.0, 45.0
 
-entry   D_28A0E0
+entry   scene_12_view_ang_n
     .4byte  7
 
-entry   D_28A0E4
+entry   scene_12_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.8, 0.0
     .float  0.0, 0.0, 3.633333, 0.0, 0.0, 0.0
     .float  3.666667, 0.0, 0.0, 0.0, 11.333333, 0.0
     .float  0.0, 0.0, 11.366667, 0.0, 0.0, 0.0
     .float  13.633333, 0.0, 0.0, 0.0
 
-entry   D_28A154
+entry   scene_12_zang_n
     .4byte  7
 
-entry   D_28A158
+entry   scene_11_x
     .float  0.0, -78.793655, -78.793655, -129.58528, 6.8, 0.0
     .float  0.0, -389.70996
 
-entry   D_28A178
+entry   scene_11_x_n
     .4byte  2
 
-entry   D_28A17C
+entry   scene_11_y
     .float  0.0, 0.0, 0.0, 142.88673, 6.8, 0.0
     .float  0.0, 207.98932
 
-entry   D_28A19C
+entry   scene_11_y_n
     .4byte  2
 
-entry   D_28A1A0
+entry   scene_11_z
     .float  0.0, -95.97543, -95.97543, 457.55588, 6.8, 0.0
     .float  0.0, 125.155426
 
-entry   D_28A1C0
+entry   scene_11_z_n
     .4byte  2
 
-entry   D_28A1C4
+entry   scene_11_at_x
     .float  0.0, -0.136777, -0.136777, -410.72855, 6.8, 0.0
     .float  0.0, -411.2224
 
-entry   D_28A1E4
+entry   scene_11_at_x_n
     .4byte  2
 
-entry   D_28A1E8
+entry   scene_11_at_y
     .float  0.0, -1.321314, -1.321314, 229.82591, 6.8, 0.0
     .float  0.0, 221.58826
 
-entry   D_28A208
+entry   scene_11_at_y_n
     .4byte  2
 
-entry   D_28A20C
+entry   scene_11_at_z
     .float  0.0, 0.16542, 0.16542, 139.70062, 6.8, 0.0
     .float  0.0, 140.29967
 
-entry   D_28A22C
+entry   scene_11_at_z_n
     .4byte  2
 
-entry   D_28A230
+entry   scene_11_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 6.8, 0.0
     .float  0.0, 45.0
 
-entry   D_28A250
+entry   scene_11_view_ang_n
     .4byte  2
 
-entry   D_28A254
+entry   scene_11_zang
     .float  0.0, 0.0, 0.0, 0.0, 6.8, 0.0
     .float  0.0, 0.0
 
-entry   D_28A274
+entry   scene_11_zang_n
     .4byte  2
 
-entry   D_28A278
+entry   scene_7_x
     .float  0.0, 3.486445, 3.486445, 78.856, 3.4, 5.106187
     .float  5.106187, 119.04536, 3.433333, 0.092945, 0.092945, 99.75256
     .float  6.8, 0.090345, 0.090345, 100.080414
 
-entry   D_28A2B8
+entry   scene_7_x_n
     .4byte  4
 
-entry   D_28A2BC
+entry   scene_7_y
     .float  0.0, 0.0, 0.0, 1755.3304, 3.4, 4.17025
     .float  4.17025, 1769.8357, 3.433333, 0.0, 0.0, 1769.6483
     .float  6.8, 0.0, 0.0, 1771.2097
 
-entry   D_28A2FC
+entry   scene_7_y_n
     .4byte  4
 
-entry   D_28A300
+entry   scene_7_z
     .float  0.0, 3.578401, 3.578401, 1057.0566, 3.4, -11.55237
     .float  -11.55237, 1051.7001, 3.433333, 2.491027, 2.491027, 1017.3935
     .float  6.8, 2.428478, 2.428478, 1025.9352
 
-entry   D_28A340
+entry   scene_7_z_n
     .4byte  4
 
-entry   D_28A344
+entry   scene_7_at_x
     .float  0.0, 0.836741, 0.836741, 98.82508, 3.4, 0.844014
     .float  0.844014, 101.71591, 3.433333, 0.038405, 0.038405, 99.71097
     .float  6.8, 0.038695, 0.038695, 99.87391
 
-entry   D_28A384
+entry   scene_7_at_x_n
     .4byte  4
 
-entry   D_28A388
+entry   scene_7_at_y
     .float  0.0, 0.465964, 0.465964, 1764.2377, 3.4, 0.470501
     .float  0.470501, 1765.8792, 3.433333, 0.683962, 0.683962, 1767.6962
     .float  6.8, 0.689174, 0.689174, 1770.0563
 
-entry   D_28A3C8
+entry   scene_7_at_y_n
     .4byte  4
 
-entry   D_28A3CC
+entry   scene_7_at_z
     .float  0.0, 0.527229, 0.527229, 1043.076, 3.4, 0.540864
     .float  0.540864, 1044.9628, 3.433333, -0.358025, -0.358025, 1043.4891
     .float  6.8, 0.0, 0.0, 1043.7455
 
-entry   D_28A40C
+entry   scene_7_at_z_n
     .4byte  4
 
-entry   D_28A410
+entry   scene_7_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 3.4, 0.0
     .float  0.0, 45.0, 3.433333, 0.0, 0.0, 45.0
     .float  6.8, 0.0, 0.0, 45.0
 
-entry   D_28A450
+entry   scene_7_view_ang_n
     .4byte  4
 
-entry   D_28A454
+entry   scene_7_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.4, 0.0
     .float  0.0, 0.0, 3.433333, 0.0, 0.0, 0.0
     .float  6.8, 0.0, 0.0, 0.0
 
-entry   D_28A494
+entry   scene_7_zang_n
     .4byte  4
 
-entry   D_28A498
+entry   scene_0_x
     .float  0.0, 0.0, 0.0, -2017.139, 1.266667, 0.0
     .float  0.0, -2017.139, 1.3, -7.049672, -7.049672, -1993.4825
     .float  2.566667, -6.772606, -6.772606, -2002.2947, 2.6, 0.0
     .float  0.0, -2024.4596, 6.8, 0.0, 0.0, -2022.2966
 
-entry   D_28A4F8
+entry   scene_0_x_n
     .4byte  6
 
-entry   D_28A4FC
+entry   scene_0_y
     .float  0.0, -4.328043, -4.328043, 1928.229, 1.266667, 0.0
     .float  0.0, 1925.229, 1.3, 11.127786, 11.127786, 1887.7764
     .float  2.566667, 12.516905, 12.516905, 1902.5432, 2.6, 0.0
     .float  0.0, 1950.8016, 6.8, 0.0, 0.0, 1937.7512
 
-entry   D_28A55C
+entry   scene_0_y_n
     .4byte  6
 
-entry   D_28A560
+entry   scene_0_z
     .float  0.0, 0.0, 0.0, -4462.434, 1.266667, 0.0
     .float  0.0, -4462.434, 1.3, -8.46734, -8.46734, -4428.138
     .float  2.566667, -8.096437, -8.096437, -4439.2617, 2.6, 0.0
     .float  0.0, -4516.7534, 6.8, 0.0, 0.0, -4480.568
 
-entry   D_28A5C0
+entry   scene_0_z_n
     .4byte  6
 
-entry   D_28A5C4
+entry   scene_0_at_x
     .float  0.0, 0.0, 0.0, -2011.767, 1.266667, 0.0
     .float  0.0, -2011.767, 1.3, 0.0, 0.0, -2019.3062
     .float  2.566667, 0.0, 0.0, -2019.3062, 2.6, 0.0
     .float  0.0, -2019.4939, 6.8, 0.0, 0.0, -2019.3857
 
-entry   D_28A624
+entry   scene_0_at_x_n
     .4byte  6
 
-entry   D_28A628
+entry   scene_0_at_y
     .float  0.0, 0.0, 0.0, 1931.248, 1.266667, 0.0
     .float  0.0, 1931.248, 1.3, 0.0, 0.0, 1931.0524
     .float  2.566667, 0.0, 0.0, 1931.0524, 2.6, 1.413689
     .float  1.413689, 1931.2416, 6.8, 0.0, 0.0, 1937.037
 
-entry   D_28A688
+entry   scene_0_at_y_n
     .4byte  6
 
-entry   D_28A68C
+entry   scene_0_at_z
     .float  0.0, 0.0, 0.0, -4484.385, 1.266667, 0.0
     .float  0.0, -4484.385, 1.3, 0.0, 0.0, -4460.7334
     .float  2.566667, 0.0, 0.0, -4460.7334, 2.6, 0.0
     .float  0.0, -4460.724, 6.8, 0.0, 0.0, -4470.7563
 
-entry   D_28A6EC
+entry   scene_0_at_z_n
     .4byte  6
 
-entry   D_28A6F0
+entry   scene_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 1.266667, 0.0
     .float  0.0, 45.0, 1.3, 0.0, 0.0, 45.0
     .float  2.566667, 0.0, 0.0, 45.0, 2.6, 0.0
     .float  0.0, 45.0, 6.8, 0.0, 0.0, 45.0
 
-entry   D_28A750
+entry   scene_0_view_ang_n
     .4byte  6
 
-entry   D_28A754
+entry   scene_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.266667, 0.0
     .float  0.0, 0.0, 1.3, 0.0, 0.0, 0.0
     .float  2.566667, 0.0, 0.0, 0.0, 2.6, 0.0
     .float  0.0, 0.0, 6.8, 0.0, 0.0, 0.0
 
-entry   D_28A7B4
+entry   scene_0_zang_n
     .4byte  6
 
-entry   D_28A7B8
+entry   sko_3_x
     .float  0.0, 0.0, 0.0, -3758.648, 2.0, 721.7033
     .float  721.7033, -3758.6477, 2.033333, 188.67392, 188.67392, -2291.1846
     .float  6.666667, 0.0, 0.0, -2878.1694
 
-entry   D_28A7F8
+entry   sko_3_x_n
     .4byte  4
 
-entry   D_28A7FC
+entry   sko_3_y
     .float  0.0, 0.0, 0.0, 2.0, 2.0, 1670.1771
     .float  1670.1771, 2.0, 2.033333, 916.39374, 916.39374, 3398.0269
     .float  6.666667, 0.0, 0.0, 4278.504
 
-entry   D_28A83C
+entry   sko_3_y_n
     .4byte  4
 
-entry   D_28A840
+entry   sko_3_z
     .float  0.0, 0.0, 0.0, 18508.482, 2.0, -7895.2964
     .float  -7895.2964, 18508.482, 2.033333, -3817.4412, -3817.4412, 2454.7134
     .float  6.666667, 0.0, 0.0, 693.75793
 
-entry   D_28A880
+entry   sko_3_z_n
     .4byte  4
 
-entry   D_28A884
+entry   sko_3_at_x
     .float  0.0, 0.0, 0.0, -5485.593, 2.0, 2887.245
     .float  2887.245, -5485.5933, 2.033333, 0.0, 0.0, 385.1389
 
-entry   D_28A8B4
+entry   sko_3_at_x_n
     .4byte  3
 
-entry   D_28A8B8
+entry   sko_3_at_y
     .float  0.0, 0.0, 0.0, 0.0, 2.0, -893.01764
     .float  -893.01764, 0.0, 2.033333, 0.0, 0.0, -1815.8025
 
-entry   D_28A8E8
+entry   sko_3_at_y_n
     .4byte  3
 
-entry   D_28A8EC
+entry   sko_3_at_z
     .float  0.0, 0.0, 0.0, 22043.957, 2.0, -20868.785
     .float  -20868.785, 22043.957, 2.033333, 0.0, 0.0, -20389.24
 
-entry   D_28A91C
+entry   sko_3_at_z_n
     .4byte  3
 
-entry   D_28A920
+entry   sko_3_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28A930
+entry   sko_3_view_ang_n
     .4byte  1
 
-entry   D_28A934
+entry   sko_3_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.033333, -2.030661
     .float  -2.030661, 23.320156, 6.666667, 0.0, 0.0, -13.537738
 
-entry   D_28A964
+entry   sko_3_zang_n
     .4byte  3
 
-entry   D_28A968
+entry   raxel_opening_0_x
     .float  0.0, 0.0, 0.0, 0.0, 4.666667, 0.036116
     .float  0.036116, 0.0, 4.7, -0.066406, -0.066406, 17.997055
     .float  8.0, 0.0, 0.0, 12.040156
 
-entry   D_28A9A8
+entry   raxel_opening_0_x_n
     .4byte  4
 
-entry   D_28A9AC
+entry   raxel_opening_0_y
     .float  0.0, 0.0, 0.0, 17.152777, 4.666667, 0.52592
     .float  0.52592, 17.152777, 4.7, 0.000493, 0.000493, 2.1506
     .float  8.0, 0.0, 0.0, 11.825289
 
-entry   D_28A9EC
+entry   raxel_opening_0_y_n
     .4byte  4
 
-entry   D_28A9F0
+entry   raxel_opening_0_z
     .float  0.0, -1.32032, -1.32032, -12.234098, 4.666667, 0.040078
     .float  0.040078, -33.76897, 4.7, -0.048019, -0.048019, 27.932838
     .float  8.0, 0.0, 0.0, -7.978015
 
-entry   D_28AA30
+entry   raxel_opening_0_z_n
     .4byte  4
 
-entry   D_28AA34
+entry   raxel_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 4.666667, 0.0
     .float  0.0, 0.0, 4.7, -0.346521, -0.346521, 0.0
     .float  8.0, 0.0, 0.0, -1.155071
 
-entry   D_28AA74
+entry   raxel_opening_0_at_x_n
     .4byte  4
 
-entry   D_28AA78
+entry   raxel_opening_0_at_y
     .float  0.0, 0.0, 0.0, 13.156215, 4.666667, 0.0
     .float  0.0, 13.156215, 4.7, -0.532749, -0.532749, 13.156215
     .float  8.0, 0.0, 0.0, 11.380383
 
-entry   D_28AAB8
+entry   raxel_opening_0_at_y_n
     .4byte  4
 
-entry   D_28AABC
+entry   raxel_opening_0_at_z
     .float  0.0, 0.0, 0.0, 0.558695, 4.666667, 0.0
     .float  0.0, 0.558695, 4.7, -0.836746, -0.836746, 0.558695
     .float  8.0, 0.0, 0.0, -2.230459
 
-entry   D_28AAFC
+entry   raxel_opening_0_at_z_n
     .4byte  4
 
-entry   D_28AB00
+entry   raxel_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_28AB20
+entry   raxel_opening_0_view_ang_n
     .4byte  2
 
-entry   D_28AB24
+entry   raxel_opening_0_zang
     .float  8.0, 0.0, 0.0, 0.0
 
-entry   D_28AB34
+entry   raxel_opening_0_zang_n
     .4byte  1
 
-entry   D_28AB38
+entry   bm_opening_0_x
     .float  0.0, 0.0, 0.0, 0.0, 3.633333, 0.0
     .float  0.0, 0.0, 3.666667, 0.0, 0.0, 0.0
     .float  5.833333, -0.182343, -0.182343, 0.0, 5.866667, -0.185148
     .float  -0.185148, -0.401154, 8.0, 0.0, 0.0, -0.401154
 
-entry   D_28AB98
+entry   bm_opening_0_x_n
     .4byte  6
 
-entry   D_28AB9C
+entry   bm_opening_0_y
     .float  0.0, 0.0, 0.0, -80.0, 3.633333, 27.877625
     .float  27.877625, 353.27786, 3.666667, -0.159648, -0.159648, 22.217953
     .float  5.833333, 0.187316, 0.187316, 22.217953, 5.866667, -0.872342
     .float  -0.872342, 14.272082, 8.0, 0.0, 0.0, 14.272082
 
-entry   D_28ABFC
+entry   bm_opening_0_y_n
     .4byte  6
 
-entry   D_28AC00
+entry   bm_opening_0_z
     .float  0.0, 0.0, 0.0, -450.0, 3.633333, 115.07004
     .float  115.07004, -304.7852, 3.666667, 0.970846, 0.970846, -28.076508
     .float  5.833333, 0.088605, 0.088605, -28.076508, 5.866667, 0.093673
     .float  0.093673, -8.850613, 8.0, 0.0, 0.0, -8.850613
 
-entry   D_28AC60
+entry   bm_opening_0_z_n
     .4byte  6
 
-entry   D_28AC64
+entry   bm_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 5.833333, -0.000275
     .float  -0.000275, 0.0, 5.866667, 0.001693, 0.001693, -0.48474
     .float  8.0, 0.0, 0.0, -0.48474
 
-entry   D_28ACA4
+entry   bm_opening_0_at_x_n
     .4byte  4
 
-entry   D_28ACA8
+entry   bm_opening_0_at_y
     .float  0.0, 0.0, 0.0, 11.402293, 5.833333, -0.002964
     .float  -0.002964, 11.402293, 5.866667, 0.024227, 0.024227, 15.007657
     .float  8.0, 0.0, 0.0, 15.007657
 
-entry   D_28ACE8
+entry   bm_opening_0_at_y_n
     .4byte  4
 
-entry   D_28ACEC
+entry   bm_opening_0_at_z
     .float  0.0, 0.0, 0.0, -3.442059, 5.833333, 0.003035
     .float  0.003035, -3.442059, 5.866667, -0.003648, -0.003648, -2.067812
     .float  8.0, 0.0, 0.0, -2.067812
 
-entry   D_28AD2C
+entry   bm_opening_0_at_z_n
     .4byte  4
 
-entry   D_28AD30
+entry   bm_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_28AD50
+entry   bm_opening_0_view_ang_n
     .4byte  2
 
-entry   D_28AD54
+entry   bm_opening_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28AD74
+entry   bm_opening_0_zang_n
     .4byte  2
 
-entry   D_28AD78
+entry   raxel_opening_2_zang
     .space  16
 
-entry   D_28AD88
+entry   raxel_opening_2_zang_n
     .4byte  1
 
-entry   D_28AD8C
+entry   picky_opening_1_zang
     .space  16
 
-entry   D_28AD9C
+entry   picky_opening_1_zang_n
     .4byte  1
 
-entry   D_28ADA0
+entry   charlie_opening_2_zang
     .space  16
 
-entry   D_28ADB0
+entry   charlie_opening_2_zang_n
     .4byte  1
 
-entry   D_28ADB4
+entry   charlie_victory_1_zang
     .space  16
 
-entry   D_28ADC4
+entry   charlie_victory_1_zang_n
     .4byte  1
 
-entry   D_28ADC8
+entry   charlie_victory_2_zang
     .space  16
 
-entry   D_28ADD8
+entry   charlie_victory_2_zang_n
     .4byte  1
 
-entry   D_28ADDC
+entry   charlie_victory_1_x
     .float  0.033333, 0.0, 0.0, -11.046344, 8.0, 0.0
     .float  0.0, -26.216879
 
-entry   D_28ADFC
+entry   charlie_victory_1_x_n
     .4byte  2
 
-entry   D_28AE00
+entry   charlie_victory_1_y
     .float  0.033333, -7.986899, -7.986899, 45.02043, 8.0, -0.182852
     .float  -0.182852, 15.807607
 
-entry   D_28AE20
+entry   charlie_victory_1_y_n
     .4byte  2
 
-entry   D_28AE24
+entry   charlie_victory_1_z
     .float  0.033333, 0.0, 0.0, -33.387627, 8.0, 0.0
     .float  0.0, -34.364025
 
-entry   D_28AE44
+entry   charlie_victory_1_z_n
     .4byte  2
 
-entry   D_28AE48
+entry   charlie_victory_1_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28AE68
+entry   charlie_victory_1_at_x_n
     .4byte  2
 
-entry   D_28AE6C
+entry   charlie_victory_1_at_y
     .float  0.033333, 0.0, 0.0, 9.099997, 8.0, 0.0
     .float  0.0, 0.7
 
-entry   D_28AE8C
+entry   charlie_victory_1_at_y_n
     .4byte  2
 
-entry   D_28AE90
+entry   charlie_victory_1_at_z
     .float  0.033333, 0.0, 0.0, -5.452754, 8.0, 0.0
     .float  0.0, -5.452754
 
-entry   D_28AEB0
+entry   charlie_victory_1_at_z_n
     .4byte  2
 
-entry   D_28AEB4
+entry   charlie_victory_1_view_ang
     .float  0.033333, 0.0, 0.0, 41.539, 6.25044, -0.000751
     .float  -0.000751, 41.541588, 7.21242, -13.999151, -13.999151, 16.184996
     .float  7.637637, 0.0, 0.0, 16.569057, 8.004445, 0.0
     .float  0.0, 16.169634
 
-entry   D_28AF04
+entry   charlie_victory_1_view_ang_n
     .4byte  5
 
-entry   D_28AF08
+entry   charlie_victory_2_x
     .float  0.033333, 0.0, 0.0, 27.848639, 3.8, -0.0516
     .float  -0.0516, 27.848639, 3.833333, -0.002058, -0.002058, 2.115067
     .float  8.007903, 0.0, 0.0, 2.071095
 
-entry   D_28AF48
+entry   charlie_victory_2_x_n
     .4byte  4
 
-entry   D_28AF4C
+entry   charlie_victory_2_y
     .float  0.033333, 0.0, 0.0, 6.754436, 3.8, 0.007266
     .float  0.007266, 6.754436, 3.833333, -8.865619, -8.865619, 29.579773
     .float  8.0, 0.0, 0.0, 5.01349
 
-entry   D_28AF8C
+entry   charlie_victory_2_y_n
     .4byte  4
 
-entry   D_28AF90
+entry   charlie_victory_2_z
     .float  0.033333, 0.0, 0.0, 28.76285, 3.8, -0.005042
     .float  -0.005042, 28.76285, 3.833333, -0.000683, -0.000683, -23.10238
     .float  7.996724, 0.0, 0.0, -23.086151
 
-entry   D_28AFD0
+entry   charlie_victory_2_z_n
     .4byte  4
 
-entry   D_28AFD4
+entry   charlie_victory_2_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, -26.868698
 
-entry   D_28AFF4
+entry   charlie_victory_2_at_x_n
     .4byte  2
 
-entry   D_28AFF8
+entry   charlie_victory_2_at_y
     .float  0.033333, 0.0, 0.0, 8.800002, 8.0, 0.0
     .float  0.0, 6.754858
 
-entry   D_28B018
+entry   charlie_victory_2_at_y_n
     .4byte  2
 
-entry   D_28B01C
+entry   charlie_victory_2_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 1.159976
 
-entry   D_28B03C
+entry   charlie_victory_2_at_z_n
     .4byte  2
 
-entry   D_28B040
+entry   charlie_victory_2_view_ang
     .float  0.033333, 0.0, 0.0, 31.98066, 3.8, -3.255329
     .float  -3.255329, 22.728056, 3.833333, 0.101343, 0.101343, 41.0
     .float  8.0, 0.0, 0.0, 25.170443
 
-entry   D_28B080
+entry   charlie_victory_2_view_ang_n
     .4byte  4
 
-entry   D_28B084
+entry   picky_opening_1_x
     .float  0.0, 0.0, 0.0, -44.728, 3.466667, -0.149324
     .float  -0.149324, -44.728, 3.5, 4.551705, 4.551705, 9.10943
     .float  8.0, 0.0, 0.0, 16.877588
 
-entry   D_28B0C4
+entry   picky_opening_1_x_n
     .4byte  4
 
-entry   D_28B0C8
+entry   picky_opening_1_y
     .float  0.0, 0.0, 0.0, 52.463, 3.466667, -0.030434
     .float  -0.030434, 52.463, 3.5, 6.371729, 6.371729, 5.085268
     .float  8.0, 0.0, 0.0, 14.874128
 
-entry   D_28B108
+entry   picky_opening_1_y_n
     .4byte  4
 
-entry   D_28B10C
+entry   picky_opening_1_z
     .float  0.0, 0.0, 0.0, -38.514, 3.466667, 0.039647
     .float  0.039647, -38.514, 3.5, 2.799323, 2.799323, -21.932268
     .float  8.0, 0.0, 0.0, -18.844543
 
-entry   D_28B14C
+entry   picky_opening_1_z_n
     .4byte  4
 
-entry   D_28B150
+entry   picky_opening_1_at_x
     .float  0.0, 0.0, 0.0, 0.333, 3.466667, 0.0
     .float  0.0, 0.333, 3.5, -0.035548, -0.035548, 0.333
     .float  8.0, 0.0, 0.0, 0.171847
 
-entry   D_28B190
+entry   picky_opening_1_at_x_n
     .4byte  4
 
-entry   D_28B194
+entry   picky_opening_1_at_y
     .float  0.0, 0.0, 0.0, 4.1, 8.0, 0.0
     .float  0.0, 11.542447
 
-entry   D_28B1B4
+entry   picky_opening_1_at_y_n
     .4byte  2
 
-entry   D_28B1B8
+entry   picky_opening_1_at_z
     .float  0.0, 0.0, 0.0, 1.999, 3.466667, 0.0
     .float  0.0, 1.999, 3.5, -1.089596, -1.089596, 1.999
     .float  8.0, 0.0, 0.0, -2.9405
 
-entry   D_28B1F8
+entry   picky_opening_1_at_z_n
     .4byte  4
 
-entry   D_28B1FC
+entry   picky_opening_1_view_ang
     .float  0.0, 0.280966, 0.280966, 12.713, 3.466667, 7.427853
     .float  7.427853, 22.158419, 3.5, -1.384897, -1.384897, 45.0
     .float  8.0, -0.490401, -0.490401, 22.728056
 
-entry   D_28B23C
+entry   picky_opening_1_view_ang_n
     .4byte  4
 
-entry   D_28B240
+entry   raxel_opening_2_x
     .float  0.0, 0.0, 0.0, 25.458296, 2.466667, -0.062852
     .float  -0.062852, 25.458296, 2.5, -0.040139, -0.040139, -0.045417
     .float  4.137691, 0.0, 0.0, -0.014344, 4.166667, 6.595183
     .float  6.595183, 25.458296, 8.0, 0.0, 0.0, 25.458296
 
-entry   D_28B2A0
+entry   raxel_opening_2_x_n
     .4byte  6
 
-entry   D_28B2A4
+entry   raxel_opening_2_y
     .float  0.0, 0.0, 0.0, 12.741218, 2.466667, 0.041306
     .float  0.041306, 12.741218, 2.481369, -0.048194, -0.048194, 14.035791
     .float  4.13381, 0.0, 0.0, 14.035791, 4.166667, -0.334845
     .float  -0.334845, 12.741218, 8.0, 0.0, 0.0, 12.741218
 
-entry   D_28B304
+entry   raxel_opening_2_y_n
     .4byte  6
 
-entry   D_28B308
+entry   raxel_opening_2_z
     .float  0.0, 0.0, 0.0, -4.918561, 2.466667, -0.007345
     .float  -0.007345, -4.918561, 2.5, 0.063947, 0.063947, -23.025116
     .float  4.13386, 0.021206, 0.021206, -23.012468, 4.166667, 4.680096
     .float  4.680096, -4.918561, 8.0, 0.0, 0.0, -4.918561
 
-entry   D_28B368
+entry   raxel_opening_2_z_n
     .4byte  6
 
-entry   D_28B36C
+entry   raxel_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.007081, 8.0, 0.0
     .float  0.0, -0.3045
 
-entry   D_28B38C
+entry   raxel_opening_2_at_x_n
     .4byte  2
 
-entry   D_28B390
+entry   raxel_opening_2_at_y
     .float  0.0, 0.0, 0.0, 11.936473, 2.466403, -0.047479
     .float  -0.047479, 11.936913, 2.5, -0.042457, -0.042457, 14.417545
     .float  4.134063, 0.0, 0.0, 14.398374, 4.166667, 0.216977
     .float  0.216977, 11.445083, 8.0, 0.0, 0.0, 11.83345
 
-entry   D_28B3F0
+entry   raxel_opening_2_at_y_n
     .4byte  6
 
-entry   D_28B3F4
+entry   raxel_opening_2_at_z
     .float  0.0, 0.0, 0.0, 4.953506, 2.467646, 0.009847
     .float  0.009847, 4.942464, 2.5, -0.043535, -0.043535, 6.025465
     .float  4.133429, 0.0, 0.0, 6.055652, 4.166667, -1.899099
     .float  -1.899099, 1.908566, 8.0, 0.0, 0.0, -1.28735
 
-entry   D_28B454
+entry   raxel_opening_2_at_z_n
     .4byte  6
 
-entry   D_28B458
+entry   raxel_opening_2_view_ang
     .float  0.0, 0.1171, 0.1171, 41.0, 2.466667, -3.189642
     .float  -3.189642, 37.488342, 2.5, 0.014571, 0.014571, 20.839611
     .float  4.149039, -0.047062, -0.047062, 20.814026, 4.166667, -3.375504
     .float  -3.375504, 33.208675, 8.019231, 0.0, 0.0, 22.389454
 
-entry   D_28B4B8
+entry   raxel_opening_2_view_ang_n
     .4byte  6
 
-entry   D_28B4BC
+entry   sko_5_x
     .float  0.0, 0.0, 0.0, 762.447, 6.666667, 0.0
     .float  0.0, -1010.958
 
-entry   D_28B4DC
+entry   sko_5_x_n
     .4byte  2
 
-entry   D_28B4E0
+entry   sko_5_y
     .float  0.0, 0.0, 0.0, -467.49, 3.333333, 63.39746
     .float  63.39746, 87.671295, 6.666667, -113.32193, -113.32193, -44.840256
 
-entry   D_28B510
+entry   sko_5_y_n
     .4byte  3
 
-entry   D_28B514
+entry   sko_5_z
     .float  0.0, 0.0, 0.0, 281.479, 3.333333, 68.73208
     .float  68.73208, 921.66626, 6.666667, -167.53569, -167.53569, 739.6929
 
-entry   D_28B544
+entry   sko_5_z_n
     .4byte  3
 
-entry   D_28B548
+entry   sko_5_at_x
     .float  0.0, 0.0, 0.0, 60.778
 
-entry   D_28B558
+entry   sko_5_at_x_n
     .4byte  1
 
-entry   D_28B55C
+entry   sko_5_at_y
     .float  0.0, 0.0, 0.0, 174.9
 
-entry   D_28B56C
+entry   sko_5_at_y_n
     .4byte  1
 
-entry   D_28B570
+entry   sko_5_at_z
     .float  0.0, 0.0, 0.0, -292.018
 
-entry   D_28B580
+entry   sko_5_at_z_n
     .4byte  1
 
-entry   D_28B584
+entry   sko_5_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28B594
+entry   sko_5_view_ang_n
     .4byte  1
 
-entry   D_28B598
+entry   sko_5_zang
     .space  16
 
-entry   D_28B5A8
+entry   sko_5_zang_n
     .4byte  1
 
-entry   D_28B5AC
+entry   sko_4_x
     .float  0.0, 0.0, 0.0, -8.4, 8.0, 0.0
     .float  0.0, -6.2
 
-entry   D_28B5CC
+entry   sko_4_x_n
     .4byte  2
 
-entry   D_28B5D0
+entry   sko_4_y
     .float  0.0, 0.0, 0.0, -6.2, 8.0, 0.0
     .float  0.0, -3.6
 
-entry   D_28B5F0
+entry   sko_4_y_n
     .4byte  2
 
-entry   D_28B5F4
+entry   sko_4_z
     .float  0.0, 0.0, 0.0, 26.2, 8.0, 0.0
     .float  0.0, 16.9
 
-entry   D_28B614
+entry   sko_4_z_n
     .4byte  2
 
-entry   D_28B618
+entry   sko_4_at_x
     .float  0.0, 0.0, 0.0, -5.181, 8.0, 0.0
     .float  0.0, -4.634798
 
-entry   D_28B638
+entry   sko_4_at_x_n
     .4byte  2
 
-entry   D_28B63C
+entry   sko_4_at_y
     .float  0.0, 0.0, 0.0, -0.081, 8.0, 0.0
     .float  0.0, -0.529543
 
-entry   D_28B65C
+entry   sko_4_at_y_n
     .4byte  2
 
-entry   D_28B660
+entry   sko_4_at_z
     .float  0.0, 0.0, 0.0, -19.41, 8.0, 0.0
     .float  0.0, -19.486254
 
-entry   D_28B680
+entry   sko_4_at_z_n
     .4byte  2
 
-entry   D_28B684
+entry   sko_4_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28B694
+entry   sko_4_view_ang_n
     .4byte  1
 
-entry   D_28B698
+entry   sko_4_zang
     .space  16
 
-entry   D_28B6A8
+entry   sko_4_zang_n
     .4byte  1
 
-entry   D_28B6AC
+entry   sko_2_x
     .float  0.0, 0.0, 0.0, -43.0, 4.0, 0.0
     .float  0.0, 91.8
 
-entry   D_28B6CC
+entry   sko_2_x_n
     .4byte  2
 
-entry   D_28B6D0
+entry   sko_2_y
     .float  0.0, 0.0, 0.0, -20.0, 4.0, 0.0
     .float  0.0, -20.0
 
-entry   D_28B6F0
+entry   sko_2_y_n
     .4byte  2
 
-entry   D_28B6F4
+entry   sko_2_z
     .float  0.0, 0.0, 0.0, 1730.0, 4.0, 0.0
     .float  0.0, 1730.0
 
-entry   D_28B714
+entry   sko_2_z_n
     .4byte  2
 
-entry   D_28B718
+entry   sko_2_at_x
     .float  0.0, 0.0, 0.0, 557.0
 
-entry   D_28B728
+entry   sko_2_at_x_n
     .4byte  1
 
-entry   D_28B72C
+entry   sko_2_at_y
     .float  0.0, 0.0, 0.0, 1025.0
 
-entry   D_28B73C
+entry   sko_2_at_y_n
     .4byte  1
 
-entry   D_28B740
+entry   sko_2_at_z
     .float  0.0, 0.0, 0.0, -3005.0
 
-entry   D_28B750
+entry   sko_2_at_z_n
     .4byte  1
 
-entry   D_28B754
+entry   sko_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28B764
+entry   sko_2_view_ang_n
     .4byte  1
 
-entry   D_28B768
+entry   sko_2_zang
     .space  16
 
-entry   D_28B778
+entry   sko_2_zang_n
     .4byte  1, 0, 0
     .float  2.192718, -243.7078, 1.45, 238.90717, 238.90718, -34.359833
     .float  2.616667, 167.85336, 167.85262, 231.11267, 2.75, -92.663895
@@ -8669,7 +8667,7 @@ entry   D_28B778
     .float  183.2646, 270.5934, 3.166667, -67.8095, -67.8095, 270.5934
     .4byte  4
 
-entry   D_28BA98
+entry   building_harrier_1_x
     .float  0.033333, 0.0, -14.934876, -63.42084, 3.566667, -16.653105
     .float  -16.653131, -125.65082, 6.233333, -5.251879, -5.251966, -155.7507
     .float  9.1, 10.978776, 10.978773, -146.81233, 11.433333, 18.237528
@@ -8677,64 +8675,64 @@ entry   D_28BA98
     .float  18.733334, -9.318727, -9.318613, -47.881516, 20.0, -14.804131
     .float  0.0, -63.42084
 
-entry   D_28BB18
+entry   building_harrier_1_x_n
     .4byte  8
 
-entry   D_28BB1C
+entry   building_harrier_1_y
     .float  0.033333, 0.0, -9.733658, 59.382313, 3.733333, -1.548185
     .float  -1.548145, 35.748444, 5.5, 3.912237, 3.912227, 37.88299
     .float  6.5, 6.624187, 6.624193, 42.92758, 13.833333, 1.243761
     .float  1.243616, 98.89947, 17.2, -8.081377, -8.081367, 86.14549
     .float  20.0, -9.762997, 0.0, 59.382313
 
-entry   D_28BB8C
+entry   building_harrier_1_y_n
     .4byte  7
 
-entry   D_28BB90
+entry   building_harrier_1_z
     .float  0.033333, 0.0, 1.597743, 245.91321, 2.9, 11.699021
     .float  11.699027, 266.23944, 5.533333, 13.265155, 13.2651, 300.17435
     .float  9.433333, 1.134008, 1.133793, 332.56012, 12.4, -10.324356
     .float  -10.324474, 317.79926, 17.8, -7.520691, -7.520693, 252.8638
     .float  20.0, 1.438129, 0.0, 245.91321
 
-entry   D_28BC00
+entry   building_harrier_1_z_n
     .4byte  7, 0, 0, 0, 0
     .float  6.666667, 0.0, 0.0, 20.0, 13.333333, 0.0
     .float  0.0, -40.0, 20.0
     .4byte  0, 0, 0, 4
 
-entry   D_28BC48
+entry   building_harrier_2_x
     .float  0.033333, 0.0, 15.281538, 123.03172, 7.733333, -4.795433
     .float  -4.795498, 200.52707, 16.766666, -0.091322, -0.091348, 98.52184
     .float  19.7, 12.648807, 12.648803, 119.16455, 20.0, 12.150229
     .float  0.0, 122.926865
 
-entry   D_28BC98
+entry   building_harrier_2_x_n
     .4byte  5
 
-entry   D_28BC9C
+entry   building_harrier_2_y
     .float  0.033333, 0.0, 2.544696, 95.6512, 4.4, -7.903044
     .float  -7.903064, 86.19391, 12.466666, 3.091705, 3.091665, 37.370224
     .float  19.5, 5.56763, 5.567594, 92.848694, 20.0, 5.803111
     .float  0.0, 95.59956
 
-entry   D_28BCEC
+entry   building_harrier_2_y_n
     .4byte  5
 
-entry   D_28BCF0
+entry   building_harrier_2_z
     .float  0.033333, 0.0, -14.292245, 375.139, 4.4, 7.693251
     .float  7.693205, 351.74146, 13.133333, 0.050429, 0.05037, 474.5564
     .float  18.5, -19.967472, -19.967531, 403.4224, 20.0, -18.397776
     .float  0.0, 375.3007
 
-entry   D_28BD40
+entry   building_harrier_2_z_n
     .4byte  5
     .float  0.033333, 0.0, 0.0, 0.0, 6.666667, 0.0
     .float  0.0, 20.0, 13.333333, 0.0, 0.0, -30.0
     .float  20.0
     .4byte  0, 0, 0, 4
 
-entry   D_28BD88
+entry   picky_victory_0_x
     .float  0.0, 5.678894, 5.678894, -21.1489, 2.1, 8.496207
     .float  8.496207, -6.38759, 2.133333, 0.0, 0.0, 30.010084
     .float  3.5, 0.0, 0.0, 30.010084, 3.533333, 0.0
@@ -8742,10 +8740,10 @@ entry   D_28BD88
     .float  5.666667, 0.0, 0.0, 27.634827, 8.333333, 0.0
     .float  0.0, 19.8143
 
-entry   D_28BE08
+entry   picky_victory_0_x_n
     .4byte  8
 
-entry   D_28BE0C
+entry   picky_victory_0_y
     .float  0.0, -7.959429, -7.959429, 37.98655, 2.1, -9.473077
     .float  -9.473077, 18.235977, 2.133333, 0.0, 0.0, 0.520034
     .float  3.5, 0.0, 0.0, 0.520034, 3.533333, 0.0
@@ -8753,10 +8751,10 @@ entry   D_28BE0C
     .float  5.666667, 0.0, 0.0, 12.105745, 8.333333, 0.0
     .float  0.0, 14.815112
 
-entry   D_28BE8C
+entry   picky_victory_0_y_n
     .4byte  8
 
-entry   D_28BE90
+entry   picky_victory_0_z
     .float  0.0, -3.286342, -3.286342, -31.966251, 2.1, -3.230965
     .float  -3.230965, -40.469566, 2.133333, 0.0, 0.0, -34.81339
     .float  3.5, 0.0, 0.0, -34.81339, 3.533333, 0.0
@@ -8764,10 +8762,10 @@ entry   D_28BE90
     .float  5.033333, -8.003752, -8.003752, -42.146637, 5.666667, 0.0
     .float  0.0, -45.528618, 8.333333, 0.0, 0.0, -43.68324
 
-entry   D_28BF20
+entry   picky_victory_0_z_n
     .4byte  9
 
-entry   D_28BF24
+entry   picky_victory_0_at_x
     .float  0.0, -0.919455, -0.919455, 5.701773, 2.1, -0.926346
     .float  -0.926346, 3.330019, 2.133333, 0.0, 0.0, 7.386357
     .float  3.5, 0.0, 0.0, 7.386357, 3.533333, 0.0
@@ -8775,10 +8773,10 @@ entry   D_28BF24
     .float  5.666667, 0.0, 0.0, 15.685736, 8.333333, 0.0
     .float  0.0, 15.137839
 
-entry   D_28BFA4
+entry   picky_victory_0_at_x_n
     .4byte  8
 
-entry   D_28BFA8
+entry   picky_victory_0_at_y
     .float  0.0, -0.530994, -0.530994, 11.500237, 2.1, -0.556501
     .float  -0.556501, 10.169198, 2.133333, 0.0, 0.0, 11.519453
     .float  3.5, 0.0, 0.0, 11.519453, 3.533333, 0.0
@@ -8786,10 +8784,10 @@ entry   D_28BFA8
     .float  5.666667, 0.0, 0.0, 15.811774, 8.333333, 0.0
     .float  0.0, 15.829744
 
-entry   D_28C028
+entry   picky_victory_0_at_y_n
     .4byte  8
 
-entry   D_28C02C
+entry   picky_victory_0_at_z
     .float  0.0, -8.048944, -8.048944, 11.27712, 2.1, -9.934381
     .float  -9.934381, -9.673582, 2.133333, 0.0, 0.0, -18.44059
     .float  3.5, 0.0, 0.0, -18.44059, 3.533333, 0.0
@@ -8797,10 +8795,10 @@ entry   D_28C02C
     .float  5.0, -6.779463, -6.779463, -36.19373, 5.666667, -4.081399
     .float  0.0, -40.099686, 8.333333, 0.0, 0.0, -40.0803
 
-entry   D_28C0BC
+entry   picky_victory_0_at_z_n
     .4byte  9
 
-entry   D_28C0C0
+entry   picky_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 2.1, 0.0
     .float  0.0, 41.0, 2.133333, 0.0, 0.0, 41.0
     .float  3.5, 0.0, 0.0, 41.0, 3.533333, 0.0
@@ -8808,10 +8806,10 @@ entry   D_28C0C0
     .float  5.666667, 0.0, 0.0, 41.0, 8.333333, 0.0
     .float  0.0, 41.0
 
-entry   D_28C140
+entry   picky_victory_0_view_ang_n
     .4byte  8
 
-entry   D_28C144
+entry   picky_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.1, 0.0
     .float  0.0, 0.0, 2.133333, 0.0, 0.0, 0.0
     .float  3.5, 0.0, 0.0, 0.0, 3.533333, 0.0
@@ -8819,347 +8817,347 @@ entry   D_28C144
     .float  5.666667, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28C1C4
+entry   picky_victory_0_zang_n
     .4byte  8
 
-entry   D_28C1C8
+entry   picky_victory_1_x
     .float  0.0, -2.038812, -2.038812, -6.429006, 3.966667, -1.482074
     .float  -1.482074, -15.050683, 4.0, 0.0, 0.0, 29.230343
     .float  6.666667, -2.871667, -2.871667, 21.215858, 8.333333, 0.0
     .float  0.0, 19.008314
 
-entry   D_28C218
+entry   picky_victory_1_x_n
     .4byte  5
 
-entry   D_28C21C
+entry   picky_victory_1_y
     .float  0.0, 0.0, 0.0, 0.635037, 3.966667, -0.020444
     .float  -0.020444, 0.635037, 4.0, 0.0, 0.0, 9.068605
     .float  6.466667, 1.417354, 1.417354, 13.9, 8.333333, 0.0
     .float  0.0, 15.087138
 
-entry   D_28C26C
+entry   picky_victory_1_y_n
     .4byte  5
 
-entry   D_28C270
+entry   picky_victory_1_z
     .float  0.0, 0.706064, 0.706064, -37.84211, 3.966667, 0.726562
     .float  0.726562, -34.49117, 4.0, 0.0, 0.0, -45.613823
     .float  6.666667, 2.558846, 2.558846, -36.49106, 8.333333, 0.0
     .float  0.0, -34.577904
 
-entry   D_28C2C0
+entry   picky_victory_1_z_n
     .4byte  5
 
-entry   D_28C2C4
+entry   picky_victory_1_at_x
     .float  0.0, 0.0, 0.0, 1.595554, 3.966667, 0.001403
     .float  0.001403, 1.595554, 4.0, 0.0, 0.0, 4.655127
     .float  8.333333, 0.0, 0.0, 5.427708
 
-entry   D_28C304
+entry   picky_victory_1_at_x_n
     .4byte  4
 
-entry   D_28C308
+entry   picky_victory_1_at_y
     .float  0.0, 0.0, 0.0, 10.337366, 3.966667, 0.000955
     .float  0.000955, 10.337366, 4.0, 0.0, 0.0, 7.758824
     .float  6.433333, 1.335668, 1.335668, 13.099999, 8.333333, 0.0
     .float  0.0, 14.363331
 
-entry   D_28C358
+entry   picky_victory_1_at_y_n
     .4byte  5
 
-entry   D_28C35C
+entry   picky_victory_1_at_z
     .float  0.0, 0.0, 0.0, -4.428718, 3.966667, -0.042881
     .float  -0.042881, -4.428718, 4.0, 0.0, 0.0, -23.775772
     .float  6.666667, 0.094248, 0.094248, -22.511497, 8.333333, 0.0
     .float  0.0, -22.509865
 
-entry   D_28C3AC
+entry   picky_victory_1_at_z_n
     .4byte  5
 
-entry   D_28C3B0
+entry   picky_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 40.0, 3.966667, 0.0
     .float  0.0, 40.0, 4.0, 0.0, 0.0, 40.0
     .float  6.666667, 0.0, 0.0, 40.0, 8.333333, 0.0
     .float  0.0, 40.0
 
-entry   D_28C400
+entry   picky_victory_1_view_ang_n
     .4byte  5
 
-entry   D_28C404
+entry   picky_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.966667, 0.0
     .float  0.0, 0.0, 4.0, 0.0, 0.0, 0.0
     .float  6.666667, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28C454
+entry   picky_victory_1_zang_n
     .4byte  5
 
-entry   D_28C458
+entry   mahler_victory_0_x
     .float  0.0, 0.0, 0.0, -0.050179, 3.0, 0.106315
     .float  0.106315, 0.164737, 3.033333, -1.086622, -1.086622, 11.130936
     .float  5.666667, -1.558907, -1.558907, 8.887556, 5.7, 0.0
     .float  0.0, -5.719207, 8.333333, 0.0, 0.0, -5.719207
 
-entry   D_28C4B8
+entry   mahler_victory_0_x_n
     .4byte  6
 
-entry   D_28C4BC
+entry   mahler_victory_0_y
     .float  0.0, 0.0, 0.0, 2.141036, 3.0, 0.95162
     .float  0.95162, 4.799918, 3.033333, 0.302473, 0.302473, 4.987454
     .float  5.666667, 0.429255, 0.429255, 5.619205, 5.7, 0.0
     .float  0.0, 11.441377, 8.333333, 0.0, 0.0, 11.441377
 
-entry   D_28C51C
+entry   mahler_victory_0_y_n
     .4byte  6
 
-entry   D_28C520
+entry   mahler_victory_0_z
     .float  0.0, 3.904405, 3.904405, -57.110966, 3.0, 12.547938
     .float  12.547938, -26.690647, 3.033333, 1.724547, 1.724547, -17.62657
     .float  5.666667, 1.297338, 1.297338, -14.926102, 5.7, 0.0
     .float  0.0, -10.641436, 8.333333, 0.0, 0.0, -10.641436
 
-entry   D_28C580
+entry   mahler_victory_0_z_n
     .4byte  6
 
-entry   D_28C584
+entry   mahler_victory_0_at_x
     .float  0.0, 0.0, 0.0, 0.583238, 3.0, 0.007745
     .float  0.007745, 0.598889, 3.033333, -0.063164, -0.063164, 0.528547
     .float  5.666667, -0.068576, -0.068576, 0.423183, 5.7, 0.0
     .float  0.0, 0.535637, 8.333333, 0.0, 0.0, 0.535637
 
-entry   D_28C5E4
+entry   mahler_victory_0_at_x_n
     .4byte  6
 
-entry   D_28C5E8
+entry   mahler_victory_0_at_y
     .float  0.0, 0.0, 0.0, 11.258018, 3.0, -0.0909
     .float  -0.0909, 11.048802, 3.033333, 0.27151, 0.27151, 10.064646
     .float  5.666667, 0.307536, 0.307536, 10.520273, 5.7, 0.0
     .float  0.0, 11.443735, 8.333333, 0.0, 0.0, 11.443735
 
-entry   D_28C648
+entry   mahler_victory_0_at_y_n
     .4byte  6
 
-entry   D_28C64C
+entry   mahler_victory_0_at_z
     .float  0.0, 0.0, 0.0, -2.47418, 3.0, -0.997266
     .float  -0.997266, -5.012179, 3.033333, -0.224902, -0.224902, -5.499221
     .float  5.666667, -0.216832, -0.216832, -5.811162, 5.7, 0.0
     .float  0.0, -7.230864, 8.333333, 0.0, 0.0, -7.230864
 
-entry   D_28C6AC
+entry   mahler_victory_0_at_z_n
     .4byte  6
 
-entry   D_28C6B0
+entry   mahler_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 3.0, 0.0
     .float  0.0, 41.53944, 3.033333, 0.0, 0.0, 41.53944
     .float  5.666667, 0.0, 0.0, 41.53944, 5.7, 0.0
     .float  0.0, 41.53944, 8.333333, 0.0, 0.0, 41.53944
 
-entry   D_28C710
+entry   mahler_victory_0_view_ang_n
     .4byte  6
 
-entry   D_28C714
+entry   mahler_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.0, 0.0
     .float  0.0, 0.0, 3.033333, 0.0, 0.0, 0.0
     .float  5.666667, 0.0, 0.0, 0.0, 5.7, 0.0
     .float  0.0, 0.0, 8.333333, 0.0, 0.0, 0.0
 
-entry   D_28C774
+entry   mahler_victory_0_zang_n
     .4byte  6
 
-entry   D_28C778
+entry   grace_victory_0_x
     .float  0.0, 12.366821, 12.366821, -24.331522, 3.0, 14.761908
     .float  14.761908, 18.977713, 3.033333, 1.266061, 1.266061, -0.21063
     .float  8.333333, 0.0, 0.0, 4.659646
 
-entry   D_28C7B8
+entry   grace_victory_0_x_n
     .4byte  4
 
-entry   D_28C7BC
+entry   grace_victory_0_y
     .float  0.0, 0.0, 0.0, 0.773476, 3.0, -0.35013
     .float  -0.35013, 0.581768, 3.033333, -5.071483, -5.071483, 22.069246
     .float  8.333333, 0.0, 0.0, 15.798446
 
-entry   D_28C7FC
+entry   grace_victory_0_y_n
     .4byte  4
 
-entry   D_28C800
+entry   grace_victory_0_z
     .float  0.0, -16.349045, -16.349045, -15.691056, 3.0, 11.67707
     .float  11.67707, -18.168976, 3.033333, 0.195425, 0.195425, 40.029675
     .float  8.333333, 0.0, 0.0, 32.550377
 
-entry   D_28C840
+entry   grace_victory_0_z_n
     .4byte  4
 
-entry   D_28C844
+entry   grace_victory_0_at_x
     .float  0.0, -0.439268, -0.439268, 1.477722, 3.0, -0.472159
     .float  -0.472159, -0.063194, 3.033333, 0.23983, 0.23983, 0.200559
     .float  8.333333, 0.0, 0.0, 0.185865
 
-entry   D_28C884
+entry   grace_victory_0_at_x_n
     .4byte  4
 
-entry   D_28C888
+entry   grace_victory_0_at_y
     .float  0.0, -0.264248, -0.264248, 9.321882, 3.0, 0.035104
     .float  0.035104, 9.107649, 3.033333, -2.795193, -2.795193, 12.593136
     .float  8.333333, 0.0, 0.0, 14.284205
 
-entry   D_28C8C8
+entry   grace_victory_0_at_y_n
     .4byte  4
 
-entry   D_28C8CC
+entry   grace_victory_0_at_z
     .float  0.0, 1.003329, 1.003329, 0.104465, 3.0, 1.787594
     .float  1.787594, 4.510395, 3.033333, 0.303178, 0.303178, 15.577484
     .float  8.333333, 0.0, 0.0, 20.778635
 
-entry   D_28C90C
+entry   grace_victory_0_at_z_n
     .4byte  4
 
-entry   D_28C910
+entry   grace_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 3.0, 0.0
     .float  0.0, 41.53944, 3.033333, 0.0, 0.0, 41.53944
     .float  8.333333, 0.0, 0.0, 41.53944
 
-entry   D_28C950
+entry   grace_victory_0_view_ang_n
     .4byte  4
 
-entry   D_28C954
+entry   grace_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.0, 0.0
     .float  0.0, 0.0, 3.033333, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_28C994
+entry   grace_victory_0_zang_n
     .4byte  4
 
-entry   D_28C998
+entry   grace_victory_1_x
     .float  0.0, 0.0, 0.0, -20.83019, 3.7, 0.0
     .float  0.0, -23.990608, 8.333333, 0.0, 0.0, -7.243866
 
-entry   D_28C9C8
+entry   grace_victory_1_x_n
     .4byte  3
 
-entry   D_28C9CC
+entry   grace_victory_1_y
     .float  0.0, 0.0, 0.0, 0.450274, 3.033333, 6.649394
     .float  6.649394, 11.221418, 3.7, 1.062886, 1.062886, 14.71713
     .float  8.333333, 0.0, 0.0, 16.581453
 
-entry   D_28CA0C
+entry   grace_victory_1_y_n
     .4byte  4
 
-entry   D_28CA10
+entry   grace_victory_1_z
     .float  0.0, 0.171598, 0.171598, 37.1263, 2.0, -9.303054
     .float  -9.303054, 30.6113, 3.7, 4.594639, 4.594639, 10.602133
     .float  8.333333, 0.0, 0.0, 34.80916
 
-entry   D_28CA50
+entry   grace_victory_1_z_n
     .4byte  4
 
-entry   D_28CA54
+entry   grace_victory_1_at_x
     .float  0.0, 0.0, 0.0, -3.675226, 3.333333, 1.112553
     .float  1.112553, -2.392, 3.7, 0.182505, 0.182505, -1.994396
     .float  4.166667, -0.412326, -0.412326, -2.179582, 8.333333, 0.0
     .float  0.0, -2.648609
 
-entry   D_28CAA4
+entry   grace_victory_1_at_x_n
     .4byte  5
 
-entry   D_28CAA8
+entry   grace_victory_1_at_y
     .float  0.0, 1.169581, 1.169581, 8.706235, 3.7, 0.270753
     .float  1.008757, 11.294927, 8.333333, 0.0, 0.0, 16.275133
 
-entry   D_28CAD8
+entry   grace_victory_1_at_y_n
     .4byte  3
 
-entry   D_28CADC
+entry   grace_victory_1_at_z
     .float  0.0, 0.0, 0.0, 12.05097, 3.466667, 6.973905
     .float  6.973905, 19.511564, 4.366667, 5.246328, 5.246328, 24.511045
     .float  8.333333, 0.0, 0.0, 38.91496
 
-entry   D_28CB1C
+entry   grace_victory_1_at_z_n
     .4byte  4
 
-entry   D_28CB20
+entry   grace_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 3.7, 0.0
     .float  0.0, 41.53944, 8.333333, 0.0, 0.0, 41.53944
 
-entry   D_28CB50
+entry   grace_victory_1_view_ang_n
     .4byte  3
 
-entry   D_28CB54
+entry   grace_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.7, 0.0
     .float  0.0, 0.0, 8.333333, 0.0, 0.0, 0.0
 
-entry   D_28CB84
+entry   grace_victory_1_zang_n
     .4byte  3
 
-entry   D_28CB88
+entry   grace_victory_2_x
     .float  0.0, 0.0, 0.0, -28.356659, 3.0, 2.831722
     .float  2.831722, -10.962991, 3.033333, -0.61927, -0.61927, 18.921251
     .float  5.8, 0.857675, 0.857675, 15.262976, 8.333333, 6.476651
     .float  6.476651, 23.466928
 
-entry   D_28CBD8
+entry   grace_victory_2_x_n
     .4byte  5
 
-entry   D_28CBDC
+entry   grace_victory_2_y
     .float  0.0, 0.0, 0.0, 29.915003, 1.8, -13.401196
     .float  -13.401196, 9.503341, 3.0, 0.0, 0.0, 0.837385
     .float  3.033333, -1.093055, -1.093055, 1.464352, 5.8, 1.740541
     .float  1.740541, 1.922263, 8.333333, 0.0, 0.0, 10.689219
 
-entry   D_28CC3C
+entry   grace_victory_2_y_n
     .4byte  6
 
-entry   D_28CC40
+entry   grace_victory_2_z
     .float  0.0, 0.0, 0.0, 45.606873, 3.0, 0.0
     .float  0.0, 58.369156, 3.033333, 0.0, 0.0, -5.57597
     .float  5.8, 5.957529, 5.957529, 8.244034, 8.333333, 6.408967
     .float  6.408967, 25.998932
 
-entry   D_28CC90
+entry   grace_victory_2_z_n
     .4byte  5
 
-entry   D_28CC94
+entry   grace_victory_2_at_x
     .float  0.0, 0.0, 0.0, -2.323463, 3.0, 2.69435
     .float  2.69435, 0.203657, 3.033333, 4.088974, 4.088974, 7.109756
     .float  5.8, 3.688434, 3.688434, 17.084467, 7.333333, 4.280504
     .float  4.280504, 22.478014, 8.333333, 6.465638, 6.465638, 27.928408
 
-entry   D_28CCF4
+entry   grace_victory_2_at_x_n
     .4byte  6
 
-entry   D_28CCF8
+entry   grace_victory_2_at_y
     .float  0.0, 0.0, 0.0, 12.978819, 1.8, 0.843157
     .float  0.843157, 15.249578, 3.0, 0.0, 0.0, 13.874403
     .float  3.033333, -0.77256, -0.77256, 10.882393, 5.8, 0.588575
     .float  0.588575, 9.000153, 8.333333, 0.0, 0.0, 14.001838
 
-entry   D_28CD58
+entry   grace_victory_2_at_y_n
     .4byte  6
 
-entry   D_28CD5C
+entry   grace_victory_2_at_z
     .float  0.0, -0.510483, -0.510483, 17.277504, 3.0, 2.908152
     .float  2.908152, 19.996538, 3.033333, 1.378508, 1.378508, 33.77631
     .float  5.8, 0.328054, 0.328054, 35.282867, 8.333333, 0.0
     .float  0.0, 35.514996
 
-entry   D_28CDAC
+entry   grace_victory_2_at_z_n
     .4byte  5
 
-entry   D_28CDB0
+entry   grace_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 3.0, 0.0
     .float  0.0, 41.53944, 3.033333, 0.0, 0.0, 41.53944
     .float  5.8, 0.0, 0.0, 41.53944, 8.333333, 0.0
     .float  0.0, 41.53944
 
-entry   D_28CE00
+entry   grace_victory_2_view_ang_n
     .4byte  5
 
-entry   D_28CE04
+entry   grace_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.0, 0.0
     .float  0.0, 0.0, 3.033333, 0.0, 0.0, 0.0
     .float  5.8, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28CE54
+entry   grace_victory_2_zang_n
     .4byte  5; .float  0.0, -0.117512, -0.117512, 0.357456, 3.3, -0.060626, -0.060626, 0.11707
         .float  3.333333, 0.0
     .4byte  0; .float  -3.893902, 4.033333, 0.0, 0.0, -3.893902, 4.066667, 0.0, 0.0, 4.319631
@@ -9199,165 +9197,165 @@ entry   D_28CE54
     .4byte  0; .float  0.0, 0.0, 4.8, 0.0, 0.0, 0.0, 8.333333, 0.0, 0.0, 0.0
     .4byte  8
 
-entry   D_28D278
+entry   mahler_victory_2_x
     .float  0.0, 0.194864, 0.194864, -0.369453, 8.333333, 0.0
     .float  0.0, 0.843
 
-entry   D_28D298
+entry   mahler_victory_2_x_n
     .4byte  2
 
-entry   D_28D29C
+entry   mahler_victory_2_y
     .float  0.0, 0.902899, 0.902899, 10.199827, 8.333333, 0.0
     .float  0.0, 16.696
 
-entry   D_28D2BC
+entry   mahler_victory_2_y_n
     .4byte  2
 
-entry   D_28D2C0
+entry   mahler_victory_2_z
     .float  0.0, 4.88237, 4.88237, -31.87262, 8.333333, 0.0
     .float  0.0, 8.503
 
-entry   D_28D2E0
+entry   mahler_victory_2_z_n
     .4byte  2
 
-entry   D_28D2E4
+entry   mahler_victory_2_at_x
     .float  0.0, 0.077928, 0.077928, 0.191862, 8.333333, 0.0
     .float  0.0, 0.718
 
-entry   D_28D304
+entry   mahler_victory_2_at_x_n
     .4byte  2
 
-entry   D_28D308
+entry   mahler_victory_2_at_y
     .float  0.0, 1.07259, 1.07259, 9.659065, 8.333333, 0.0
     .float  0.0, 16.643
 
-entry   D_28D328
+entry   mahler_victory_2_at_y_n
     .4byte  2
 
-entry   D_28D32C
+entry   mahler_victory_2_at_z
     .float  0.0, 0.990347, 0.990347, 4.999779, 8.333333, 0.0
     .float  0.0, 12.109
 
-entry   D_28D34C
+entry   mahler_victory_2_at_z_n
     .4byte  2
 
-entry   D_28D350
+entry   mahler_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.539, 8.333333, 0.0
     .float  0.0, 41.539
 
-entry   D_28D370
+entry   mahler_victory_2_view_ang_n
     .4byte  2
 
-entry   D_28D374
+entry   mahler_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 8.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28D394
+entry   mahler_victory_2_zang_n
     .4byte  2
 
-entry   D_28D398
+entry   raxel_victory_0_x
     .float  0.0, -21.573835, -21.573835, -22.671553, 3.566667, 33.28757
     .float  33.28757, -4.724881, 3.6, 4.206995, 4.206995, 22.016497
     .float  8.333333, 3.207712, 3.207712, 35.40329
 
-entry   D_28D3D8
+entry   raxel_victory_0_x_n
     .4byte  4
 
-entry   D_28D3DC
+entry   raxel_victory_0_y
     .float  0.0, 0.0, 0.0, 4.218715, 3.566667, -0.264489
     .float  -0.264489, 16.962217, 3.6, -2.254469, -2.254469, 3.266556
     .float  8.333333, 0.0, 0.0, 0.226045
 
-entry   D_28D41C
+entry   raxel_victory_0_y_n
     .4byte  4
 
-entry   D_28D420
+entry   raxel_victory_0_z
     .float  0.0, -17.617165, -17.617165, 30.695915, 3.566667, 0.0
     .float  0.0, -22.612041, 3.6, -2.186818, -2.186818, -10.344258
     .float  8.333333, -1.176093, -1.176093, -19.177204
 
-entry   D_28D460
+entry   raxel_victory_0_z_n
     .4byte  4
 
-entry   D_28D464
+entry   raxel_victory_0_at_x
     .float  0.0, 0.0, 0.0, -2.661287, 3.566667, 0.0
     .float  0.0, -2.004379, 3.6, 0.0, 0.0, -2.697737
     .float  8.333333, 0.0, 0.0, -2.529694
 
-entry   D_28D4A4
+entry   raxel_victory_0_at_x_n
     .4byte  4
 
-entry   D_28D4A8
+entry   raxel_victory_0_at_y
     .float  0.0, 0.0, 0.0, 9.420109, 3.566667, 0.0
     .float  0.0, 10.299438, 3.6, 0.09216, 0.09216, 9.484107
     .float  8.333333, 0.0, 0.0, 9.769142
 
-entry   D_28D4E8
+entry   raxel_victory_0_at_y_n
     .4byte  4
 
-entry   D_28D4EC
+entry   raxel_victory_0_at_z
     .float  0.0, 0.0, 0.0, 4.150283, 3.566667, 0.0
     .float  0.0, 5.740475, 3.6, 0.0, 0.0, 6.435366
     .float  8.333333, 0.0, 0.0, 6.577251
 
-entry   D_28D52C
+entry   raxel_victory_0_at_z_n
     .4byte  4
 
-entry   D_28D530
+entry   raxel_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 3.566667, 0.0
     .float  0.0, 41.0, 3.6, 0.0, 0.0, 41.0
     .float  8.333333, 0.0, 0.0, 41.0
 
-entry   D_28D570
+entry   raxel_victory_0_view_ang_n
     .4byte  4
 
-entry   D_28D574
+entry   raxel_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.566667, 0.0
     .float  0.0, 0.0, 3.6, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_28D5B4
+entry   raxel_victory_0_zang_n
     .4byte  4
 
-entry   D_28D5B8
+entry   raxel_victory_2_x
     .float  0.0, 0.0, 0.0, -1.865929, 1.7, 0.0
     .float  0.0, -1.865929, 1.733333, -2.75678, -2.75678, 15.949396
     .float  4.333333, -2.998356, -2.998356, 7.43398, 4.366667, 6.306109
     .float  6.306109, 2.342592, 6.133333, -4.718455, -4.718455, 9.124566
     .float  8.333333, 0.0, 0.0, -16.443886
 
-entry   D_28D628
+entry   raxel_victory_2_x_n
     .4byte  7
 
-entry   D_28D62C
+entry   raxel_victory_2_y
     .float  0.0, 0.0, 0.0, 0.498955, 1.7, 0.0
     .float  0.0, 0.498955, 1.733333, 1.057934, 1.057934, 8.224241
     .float  4.333333, 1.627806, 1.627806, 10.092148, 4.366667, 0.0
     .float  0.0, 36.229046, 8.333333, 0.0, 0.0, 0.09637
 
-entry   D_28D68C
+entry   raxel_victory_2_y_n
     .4byte  6
 
-entry   D_28D690
+entry   raxel_victory_2_z
     .float  0.0, 0.0, 0.0, -29.43497, 1.7, 0.0
     .float  0.0, -29.43497, 1.733333, 3.727041, 3.727041, -31.253828
     .float  4.333333, 7.476619, 7.476619, -16.322092, 4.366667, 0.0
     .float  0.0, -1.066608, 8.333333, 0.0, 0.0, -18.575409
 
-entry   D_28D6F0
+entry   raxel_victory_2_z_n
     .4byte  6
 
-entry   D_28D6F4
+entry   raxel_victory_2_at_x
     .float  0.0, 0.0, 0.0, 0.453023, 1.7, 0.0
     .float  0.0, 0.453023, 1.733333, 0.458007, 0.458007, 2.137729
     .float  4.333333, 0.357353, 0.357353, 3.308831, 4.366667, 0.222552
     .float  0.222552, 0.373889, 5.466667, 0.285007, 0.285007, 1.029899
     .float  8.333333, 0.284496, 0.284496, 1.504417
 
-entry   D_28D764
+entry   raxel_victory_2_at_x_n
     .4byte  7
 
-entry   D_28D768
+entry   raxel_victory_2_at_y
     .float  0.0, 0.0, 0.0, 11.149718, 1.7, 0.0
     .float  0.0, 11.149718, 1.733333, 0.227585, 0.227585, 9.366539
     .float  4.333333, 0.405001, 0.405001, 10.020363, 4.366667, -0.029868
@@ -9365,244 +9363,244 @@ entry   D_28D768
     .float  6.7, -0.240955, -0.240955, 11.066407, 8.333333, -0.015985
     .float  -0.015985, 9.944308
 
-entry   D_28D7E8
+entry   raxel_victory_2_at_y_n
     .4byte  8
 
-entry   D_28D7EC
+entry   raxel_victory_2_at_z
     .float  0.0, 0.0, 0.0, 0.080322, 1.7, 0.0
     .float  0.0, 0.080322, 1.733333, 0.235742, 0.235742, -2.036911
     .float  4.333333, 0.264278, 0.264278, -1.508701, 4.366667, -0.27729
     .float  -0.27729, -1.068197, 5.733333, -0.262093, -0.262093, -1.115199
     .float  8.333333, -0.195674, -0.195674, -2.107833
 
-entry   D_28D85C
+entry   raxel_victory_2_at_z_n
     .4byte  7
 
-entry   D_28D860
+entry   raxel_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 1.7, 0.0
     .float  0.0, 41.53944, 1.733333, 0.0, 0.0, 41.53944
     .float  4.333333, 0.0, 0.0, 41.53944, 4.366667, 0.0
     .float  0.0, 41.53944, 8.333333, 0.0, 0.0, 41.53944
 
-entry   D_28D8C0
+entry   raxel_victory_2_view_ang_n
     .4byte  6
 
-entry   D_28D8C4
+entry   raxel_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.7, 0.0
     .float  0.0, 0.0, 1.733333, 0.0, 0.0, 0.0
     .float  4.333333, 0.0, 0.0, 0.0, 4.366667, 0.0
     .float  0.0, 0.0, 8.333333, 0.0, 0.0, 0.0
 
-entry   D_28D924
+entry   raxel_victory_2_zang_n
     .4byte  6
 
-entry   D_28D928
+entry   kuhn_victory_0_x
     .float  0.0, 0.0, 0.0, 1.918969, 3.433333, 0.825186
     .float  0.825186, 4.78213, 3.466667, 2.425252, 2.425252, -20.620909
     .float  8.133333, 8.307799, 8.307799, 16.180813, 8.166667, -2.80792
     .float  -2.80792, 18.425755, 11.0, 0.0, 0.0, 8.81261
 
-entry   D_28D988
+entry   kuhn_victory_0_x_n
     .4byte  6
 
-entry   D_28D98C
+entry   kuhn_victory_0_y
     .float  0.0, 0.0, 0.0, 0.064759, 3.433333, 0.803948
     .float  0.803948, 2.539366, 3.466667, 0.0, 0.0, 2.818783
     .float  8.133333, 0.0, 0.0, 0.385138, 8.166667, -1.506828
     .float  -1.506828, 22.57252, 11.0, 0.0, 0.0, 18.8597
 
-entry   D_28D9EC
+entry   kuhn_victory_0_y_n
     .4byte  6
 
-entry   D_28D9F0
+entry   kuhn_victory_0_z
     .float  0.0, 0.0, 0.0, -35.085075, 3.433333, 3.860232
     .float  3.860232, -22.562174, 3.466667, -6.110273, -6.110273, -22.432842
     .float  8.133333, 1.552452, 1.552452, -29.095928, 8.166667, 4.553686
     .float  4.553686, -28.907928, 11.0, 0.0, 0.0, -17.42394
 
-entry   D_28DA50
+entry   kuhn_victory_0_z_n
     .4byte  6
 
-entry   D_28DA54
+entry   kuhn_victory_0_at_x
     .float  0.0, -0.092472, -0.092472, 1.574475, 3.433333, -0.157137
     .float  -0.157137, 0.906503, 3.466667, 0.572074, 0.572074, -1.953216
     .float  8.133333, 0.665301, 0.665301, 1.400679, 8.166667, -0.433531
     .float  -0.433531, 1.82294, 11.0, 0.0, 0.0, 0.384001
 
-entry   D_28DAB4
+entry   kuhn_victory_0_at_x_n
     .4byte  6
 
-entry   D_28DAB8
+entry   kuhn_victory_0_at_y
     .float  0.0, 0.0, 0.0, 9.924219, 1.7, -1.143224
     .float  -1.143224, 11.624056, 3.433333, 0.0, 0.0, 5.999151
     .float  3.466667, 0.27681, 0.27681, 7.916516, 8.133333, 0.342998
     .float  0.342998, 9.240268, 8.166667, 0.888262, 0.888262, 10.026147
     .float  11.0, 0.0, 0.0, 13.210225
 
-entry   D_28DB28
+entry   kuhn_victory_0_at_y_n
     .4byte  7
 
-entry   D_28DB2C
+entry   kuhn_victory_0_at_z
     .float  0.0, 0.140213, 0.140213, -5.368208, 3.433333, 0.185561
     .float  0.185561, -4.519859, 3.466667, -0.245259, -0.245259, -5.646324
     .float  8.133333, -0.127945, -0.127945, -6.417583, 8.166667, 0.132131
     .float  0.132131, -6.212736, 11.0, 0.0, 0.0, -5.902473
 
-entry   D_28DB8C
+entry   kuhn_victory_0_at_z_n
     .4byte  6
 
-entry   D_28DB90
+entry   kuhn_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 3.433333, 0.0
     .float  0.0, 41.53944, 3.466667, 0.0, 0.0, 41.53944
     .float  8.133333, 0.0, 0.0, 41.53944, 8.166667, 0.0
     .float  0.0, 41.53944, 11.0, 0.0, 0.0, 41.53944
 
-entry   D_28DBF0
+entry   kuhn_victory_0_view_ang_n
     .4byte  6
 
-entry   D_28DBF4
+entry   kuhn_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 3.433333, 0.0
     .float  0.0, 0.0, 3.466667, 0.0, 0.0, 0.0
     .float  8.133333, 0.0, 0.0, 0.0, 8.166667, 0.0
     .float  0.0, 0.0, 11.0, 0.0, 0.0, 0.0
 
-entry   D_28DC54
+entry   kuhn_victory_0_zang_n
     .4byte  6
 
-entry   D_28DC58
+entry   kuhn_victory_2_x
     .float  0.0, -0.445745, -0.445745, 9.972422, 4.7, -0.723649
     .float  -0.723649, 7.404872, 4.733333, 6.332237, 6.332237, -17.61261
     .float  7.633333, 6.341805, 6.341805, 2.85264, 7.666667, -14.181291
     .float  -14.181291, 9.498351, 11.666667, 0.0, 0.0, -14.255136
 
-entry   D_28DCB8
+entry   kuhn_victory_2_x_n
     .4byte  6
 
-entry   D_28DCBC
+entry   kuhn_victory_2_y
     .float  0.0, 0.0, 0.0, 2.234488, 4.7, -0.135154
     .float  -0.135154, 2.057654, 4.733333, 0.0, 0.0, 0.206742
     .float  7.633333, 0.0, 0.0, 0.63935, 7.666667, -10.987093
     .float  -10.987093, 30.59796, 11.666667, 0.0, 0.0, 1.739772
 
-entry   D_28DD1C
+entry   kuhn_victory_2_y_n
     .4byte  6
 
-entry   D_28DD20
+entry   kuhn_victory_2_z
     .float  0.0, 2.335386, 2.335386, -32.025337, 4.7, 0.804052
     .float  0.804052, -25.088999, 4.733333, -4.921657, -4.921657, -18.164062
     .float  7.633333, 0.497927, 0.497927, -25.618689, 7.666667, -9.27121
     .float  -9.27121, -20.680437, 11.666667, 0.0, 0.0, -30.02605
 
-entry   D_28DD80
+entry   kuhn_victory_2_z_n
     .4byte  6
 
-entry   D_28DD84
+entry   kuhn_victory_2_at_x
     .float  0.0, -0.09407, -0.09407, -1.099127, 4.7, -0.093223
     .float  -0.093223, -1.616141, 4.733333, 0.497929, 0.497929, -0.988247
     .float  7.633333, 0.437329, 0.437329, 0.352048, 7.666667, -0.042428
     .float  -0.042428, 0.56978, 11.666667, 0.0, 0.0, -1.156639
 
-entry   D_28DDE4
+entry   kuhn_victory_2_at_x_n
     .4byte  6
 
-entry   D_28DDE8
+entry   kuhn_victory_2_at_y
     .float  0.0, 0.0, 0.0, 12.933772, 4.7, 0.0
     .float  0.0, 10.775351, 4.733333, 0.134692, 0.134692, 9.96933
     .float  7.633333, 0.320176, 0.320176, 10.668362, 7.666667, 0.129799
     .float  0.129799, 11.261599, 11.666667, 0.0, 0.0, 12.440482
 
-entry   D_28DE48
+entry   kuhn_victory_2_at_y_n
     .4byte  6
 
-entry   D_28DE4C
+entry   kuhn_victory_2_at_z
     .float  0.0, 0.143375, 0.143375, 2.728287, 4.7, -0.000328
     .float  -0.000328, 3.227995, 4.733333, -0.11492, -0.11492, 2.75104
     .float  7.633333, -0.05166, -0.05166, 2.592464, 7.666667, -0.714803
     .float  -0.714803, 3.155422, 11.666667, 0.0, 0.0, 2.617344
 
-entry   D_28DEAC
+entry   kuhn_victory_2_at_z_n
     .4byte  6
 
-entry   D_28DEB0
+entry   kuhn_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 4.7, 0.0
     .float  0.0, 41.53944, 4.733333, 0.0, 0.0, 41.53944
     .float  7.633333, 0.0, 0.0, 41.53944, 7.666667, 0.0
     .float  0.0, 41.53944, 11.666667, 0.0, 0.0, 41.53944
 
-entry   D_28DF10
+entry   kuhn_victory_2_view_ang_n
     .4byte  6
 
-entry   D_28DF14
+entry   kuhn_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.7, 0.0
     .float  0.0, 0.0, 4.733333, 0.0, 0.0, 0.0
     .float  7.633333, 0.0, 0.0, 0.0, 7.666667, 0.0
     .float  0.0, 0.0, 11.666667, 0.0, 0.0, 0.0
 
-entry   D_28DF74
+entry   kuhn_victory_2_zang_n
     .4byte  6
 
-entry   D_28DF78
+entry   sanman_victory_1_x
     .float  0.0, 2.377923, 2.377923, -25.989029, 1.833333, 4.706234
     .float  4.706234, -18.780396, 1.866667, -0.325979, -0.325979, -0.374512
     .float  8.333333, -0.273245, -0.273245, -1.90428
 
-entry   D_28DFB8
+entry   sanman_victory_1_x_n
     .4byte  4
 
-entry   D_28DFBC
+entry   sanman_victory_1_y
     .float  0.0, -0.443475, -0.443475, 2.323255, 1.833333, -0.399019
     .float  -0.399019, 1.214863, 1.866667, -0.004895, -0.004895, 9.880713
     .float  8.333333, 0.0, 0.0, 7.868176
 
-entry   D_28DFFC
+entry   sanman_victory_1_y_n
     .4byte  4
 
-entry   D_28E000
+entry   sanman_victory_1_z
     .float  0.0, -0.396924, -0.396924, -30.391747, 1.833333, 6.416222
     .float  6.416222, -22.468641, 1.866667, -6.325422, -6.325422, -14.437906
     .float  8.333333, -5.399961, -5.399961, -55.20611
 
-entry   D_28E040
+entry   sanman_victory_1_z_n
     .4byte  4
 
-entry   D_28E044
+entry   sanman_victory_1_at_x
     .float  0.0, 0.040908, 0.040908, 0.238536, 1.833333, 0.041041
     .float  0.041041, 0.323661, 1.866667, 0.000218, 0.000218, 0.295457
     .float  8.333333, 0.0, 0.0, 0.295457
 
-entry   D_28E084
+entry   sanman_victory_1_at_x_n
     .4byte  4
 
-entry   D_28E088
+entry   sanman_victory_1_at_y
     .float  0.0, -0.388202, -0.388202, 9.923598, 1.833333, -1.028706
     .float  -1.028706, 8.518502, 1.866667, -0.025585, -0.025585, 9.886201
     .float  8.333333, 0.0, 0.0, 7.886201
 
-entry   D_28E0C8
+entry   sanman_victory_1_at_y_n
     .4byte  4
 
-entry   D_28E0CC
+entry   sanman_victory_1_at_z
     .float  0.0, 0.047915, 0.047915, -2.327536, 1.833333, 0.041874
     .float  0.041874, -2.026785, 1.866667, 0.019088, 0.019088, -2.335106
     .float  8.333333, 0.0, 0.0, -2.335106
 
-entry   D_28E10C
+entry   sanman_victory_1_at_z_n
     .4byte  4
 
-entry   D_28E110
+entry   sanman_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 35.0, 1.833333, 0.0
     .float  0.0, 35.0, 1.866667, 0.0, 0.0, 35.0
     .float  8.333333, 0.0, 0.0, 35.0
 
-entry   D_28E150
+entry   sanman_victory_1_view_ang_n
     .4byte  4
 
-entry   D_28E154
+entry   sanman_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.833333, 0.0
     .float  0.0, 0.0, 1.866667, 0.0, 0.0, 0.0
     .float  8.333333, 0.0, 0.0, 0.0
 
-entry   D_28E194
+entry   sanman_victory_1_zang_n
     .4byte  4, 0; .float  -3.936907, -3.936907, -7.589031, 2.966667, -1.872638, -1.872638
         .float  -22.761988, 3.0, -5.301863, -5.301863, 37.997257, 8.333333; .4byte  0, 0
         .float  10.581297
@@ -9622,119 +9620,119 @@ entry   D_28E194
         .4byte  0, 0; .float  0.0
     .4byte  4
 
-entry   D_28E3B8
+entry   scene_0_b_x
     .float  0.0, 0.0, 0.0, -21.294313, 4.046173, 7.596848
     .float  7.596848, 33.332886, 9.696233, -16.881868, -16.881868, -0.51292
     .float  15.37667, 1.947904, 1.947904, -27.051107, 19.993923, 0.0
     .float  0.0, -0.128308
 
-entry   D_28E408
+entry   scene_0_b_x_n
     .4byte  5
 
-entry   D_28E40C
+entry   scene_0_b_y
     .float  0.0, 0.417024, 0.417024, 40.0, 9.756987, -1.836688
     .float  -1.836688, 14.486925, 19.963549, 0.0, 0.0, 3.333194
 
-entry   D_28E43C
+entry   scene_0_b_y_n
     .4byte  3
 
-entry   D_28E440
+entry   scene_0_b_z
     .float  0.0, 0.0, 0.0, 50.0, 9.513973, 0.0
     .float  0.0, -39.743286, 19.872416, -0.26378, -0.26378, 20.640709
 
-entry   D_28E470
+entry   scene_0_b_z_n
     .4byte  3
 
-entry   D_28E474
+entry   scene_0_b_at_x
     .float  0.0, 0.0, 0.0, 0.56, 20.0, 0.0
     .float  0.0, 0.56
 
-entry   D_28E494
+entry   scene_0_b_at_x_n
     .4byte  2
 
-entry   D_28E498
+entry   scene_0_b_at_y
     .float  0.0, 0.0, 0.0, 9.421, 20.0, 0.0
     .float  0.0, 9.421
 
-entry   D_28E4B8
+entry   scene_0_b_at_y_n
     .4byte  2
 
-entry   D_28E4BC
+entry   scene_0_b_at_z
     .float  0.0, 0.0, 0.0, -0.704, 20.0, 0.0
     .float  0.0, -0.704
 
-entry   D_28E4DC
+entry   scene_0_b_at_z_n
     .4byte  2
 
-entry   D_28E4E0
+entry   scene_0_b_view_ang
     .float  0.0, 0.0, 0.0, 45.309, 20.0, 0.0
     .float  0.0, 57.691
 
-entry   D_28E500
+entry   scene_0_b_view_ang_n
     .4byte  2
 
-entry   D_28E504
+entry   scene_0_b_zang
     .float  0.0, 0.0, 0.0, 0.0, 20.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28E524
+entry   scene_0_b_zang_n
     .4byte  2
 
-entry   D_28E528
+entry   bm_victory_0_x
     .float  0.0, 0.0, 0.0, -3.723893, 2.733333, 0.241733
     .float  0.241733, -3.570807, 8.333333, 0.0, 0.0, -1.70945
 
-entry   D_28E558
+entry   bm_victory_0_x_n
     .4byte  3
 
-entry   D_28E55C
+entry   bm_victory_0_y
     .float  0.0, -18.194736, -18.194736, 48.87497, 2.733333, -4.63598
     .float  -4.63598, 14.14956, 8.333333, 0.0, 0.0, 10.241802
 
-entry   D_28E58C
+entry   bm_victory_0_y_n
     .4byte  3
 
-entry   D_28E590
+entry   bm_victory_0_z
     .float  0.0, 6.59432, 6.59432, -50.44548, 2.733333, 4.024257
     .float  4.024257, -37.337673, 8.333333, 0.0, 0.0, -16.910006
 
-entry   D_28E5C0
+entry   bm_victory_0_z_n
     .4byte  3
 
-entry   D_28E5C4
+entry   bm_victory_0_at_x
     .float  0.0, 0.0, 0.0, -0.114517, 2.733333, -0.029125
     .float  -0.029125, -0.031117, 8.333333, 0.0, 0.0, -0.357223
 
-entry   D_28E5F4
+entry   bm_victory_0_at_x_n
     .4byte  3
 
-entry   D_28E5F8
+entry   bm_victory_0_at_y
     .float  0.0, 0.0, 0.0, 11.688184, 1.333333, -0.038609
     .float  -0.038609, 11.664515, 2.733333, 0.352511, 0.352511, 11.42025
     .float  8.333333, 0.0, 0.0, 14.13209
 
-entry   D_28E638
+entry   bm_victory_0_at_y_n
     .4byte  4
 
-entry   D_28E63C
+entry   bm_victory_0_at_z
     .float  0.0, 0.0, 0.0, -4.506696, 2.733333, -0.231664
     .float  -0.231664, -4.614246, 8.333333, 0.0, 0.0, -6.437229
 
-entry   D_28E66C
+entry   bm_victory_0_at_z_n
     .4byte  3
 
-entry   D_28E670
+entry   bm_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 6.666667, 0.0
     .float  0.0, 41.53944
 
-entry   D_28E690
+entry   bm_victory_0_view_ang_n
     .4byte  2
 
-entry   D_28E694
+entry   bm_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 6.666667, 0.0
     .float  0.0, 0.0
 
-entry   D_28E6B4
+entry   bm_victory_0_zang_n
     .4byte  2, 0, 0; .float  0.0, -2.16559, 3.733333, -0.056963, -0.056963, -4.687268, 3.766667
         .float  -1.287566, -1.287566, -12.213764, 8.333333; .4byte  0, 0; .float  -10.610069
     .4byte  4, 0, 0; .float  0.0, 2.800994, 3.733333, 0.023004, 0.023004, 8.739942, 3.766667
@@ -9754,200 +9752,200 @@ entry   D_28E6B4
     .float  3.766667, 0.0, 0.0, 0.0, 8.333333
     .4byte  0, 0, 0, 5
 
-entry   D_28E8F8
+entry   honey_victory_0_x
     .float  0.0, 2.817569, 2.817569, -18.941217, 8.333333, 0.0
     .float  0.0, 12.719378
 
-entry   D_28E918
+entry   honey_victory_0_x_n
     .4byte  2
 
-entry   D_28E91C
+entry   honey_victory_0_y
     .float  0.0, 0.0, 0.0, 1.233433, 8.333333, 0.0
     .float  0.0, 7.734234
 
-entry   D_28E93C
+entry   honey_victory_0_y_n
     .4byte  2
 
-entry   D_28E940
+entry   honey_victory_0_z
     .float  0.0, -3.306621, -3.306621, -20.301798, 8.333333, 0.0
     .float  0.0, -12.199787
 
-entry   D_28E960
+entry   honey_victory_0_z_n
     .4byte  2
 
-entry   D_28E964
+entry   honey_victory_0_at_x
     .float  0.0, -0.010824, -0.010824, 0.811314, 6.0, -0.01121
     .float  -0.01121, 0.72548
 
-entry   D_28E984
+entry   honey_victory_0_at_x_n
     .4byte  2
 
-entry   D_28E988
+entry   honey_victory_0_at_y
     .float  0.0, -1.350071, -1.350071, 7.378158, 6.0, 0.0
     .float  0.0, 3.584131
 
-entry   D_28E9A8
+entry   honey_victory_0_at_y_n
     .4byte  2
 
-entry   D_28E9AC
+entry   honey_victory_0_at_z
     .float  0.0, -0.022682, -0.022682, -1.269388, 6.0, 0.0
     .float  0.0, -1.697354
 
-entry   D_28E9CC
+entry   honey_victory_0_at_z_n
     .4byte  2
 
-entry   D_28E9D0
+entry   honey_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 6.0, 0.0
     .float  0.0, 34.999996
 
-entry   D_28E9F0
+entry   honey_victory_0_view_ang_n
     .4byte  2
 
-entry   D_28E9F4
+entry   honey_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, 0.0
 
-entry   D_28EA14
+entry   honey_victory_0_zang_n
     .4byte  2
 
-entry   D_28EA18
+entry   honey_victory_1_x
     .float  0.0, 0.0, 0.0, -18.754276, 1.933333, 8.519058
     .float  8.519058, 19.173185, 3.5, -11.907363, -11.907363, 11.062427
     .float  3.533333, -0.13119, -0.13119, 0.121406, 8.333333, 0.0
     .float  0.0, 0.109499
 
-entry   D_28EA68
+entry   honey_victory_1_x_n
     .4byte  5
 
-entry   D_28EA6C
+entry   honey_victory_1_y
     .float  0.0, 0.0, 0.0, 24.951136, 1.933333, -4.076778
     .float  -4.076778, 18.88198, 3.5, -2.811309, -2.811309, 10.682413
     .float  3.533333, -0.08222, -0.08222, 14.383886, 8.333333, 0.0
     .float  0.0, 13.772116
 
-entry   D_28EABC
+entry   honey_victory_1_y_n
     .4byte  5
 
-entry   D_28EAC0
+entry   honey_victory_1_z
     .float  0.0, 0.0, 0.0, -25.646393, 1.933333, 11.664892
     .float  11.664892, -13.99034, 3.5, 4.119904, 4.119904, 15.180728
     .float  3.533333, -5.405797, -5.405797, -7.398494, 8.333333, 0.0
     .float  0.0, -16.336895
 
-entry   D_28EB10
+entry   honey_victory_1_z_n
     .4byte  5
 
-entry   D_28EB14
+entry   honey_victory_1_at_x
     .float  0.0, 0.0, 0.0, 0.087291, 1.933333, 0.047615
     .float  0.047615, -0.194529, 3.5, 0.000565, 0.000565, 0.253943
     .float  3.533333, -0.012273, -0.012273, 0.194624, 8.333333, 0.0
     .float  0.0, 0.194624
 
-entry   D_28EB64
+entry   honey_victory_1_at_x_n
     .4byte  5
 
-entry   D_28EB68
+entry   honey_victory_1_at_y
     .float  0.0, 0.0, 0.0, 10.339202, 1.933333, 0.238278
     .float  0.238278, 10.746117, 3.5, -0.011706, -0.011706, 11.173175
     .float  3.533333, -0.002727, -0.002727, 14.786958, 8.333333, 0.0
     .float  0.0, 14.786958
 
-entry   D_28EBB8
+entry   honey_victory_1_at_y_n
     .4byte  5
 
-entry   D_28EBBC
+entry   honey_victory_1_at_z
     .float  0.0, 0.0, 0.0, -0.230112, 1.933333, -0.394865
     .float  -0.394865, -0.150188, 3.5, -0.049278, -0.049278, -1.612139
     .float  3.533333, 0.021268, 0.021268, -1.509342, 8.333333, 0.0
     .float  0.0, -1.509342
 
-entry   D_28EC0C
+entry   honey_victory_1_at_z_n
     .4byte  5
 
-entry   D_28EC10
+entry   honey_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 6.333333, 0.0
     .float  0.0, 34.999996
 
-entry   D_28EC30
+entry   honey_victory_1_view_ang_n
     .4byte  2
 
-entry   D_28EC34
+entry   honey_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 6.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28EC54
+entry   honey_victory_1_zang_n
     .4byte  2
 
-entry   D_28EC58
+entry   honey_victory_2_x
     .float  0.0, -0.439574, -0.439574, -0.290876, 1.7, -0.438861
     .float  -0.438861, -1.213904, 1.733333, -6.208492, -6.208492, -9.453766
     .float  3.666667, 0.0, 0.0, -20.24788, 5.7, 3.083595
     .float  3.083595, -26.238737, 8.333333, 0.0, 0.0, -12.534408
 
-entry   D_28ECB8
+entry   honey_victory_2_x_n
     .4byte  6
 
-entry   D_28ECBC
+entry   honey_victory_2_y
     .float  0.0, 0.320906, 0.320906, 8.335785, 1.7, 0.545539
     .float  0.545539, 9.337811, 1.733333, -2.938663, -2.938663, 4.735898
     .float  3.666667, 0.0, 0.0, 0.49514, 8.333333, 0.0
     .float  0.0, 0.49514
 
-entry   D_28ED0C
+entry   honey_victory_2_y_n
     .4byte  5
 
-entry   D_28ED10
+entry   honey_victory_2_z
     .float  0.0, -2.08562, -2.08562, -12.645202, 1.7, -4.039353
     .float  -4.039353, -19.268215, 1.733333, -3.988334, -3.988334, -16.595768
     .float  3.666667, 0.0, 0.0, -21.249636, 8.333333, 0.0
     .float  0.0, 27.286327
 
-entry   D_28ED60
+entry   honey_victory_2_z_n
     .4byte  5
 
-entry   D_28ED64
+entry   honey_victory_2_at_x
     .float  0.0, 0.0, 0.0, -0.31012, 1.7, 0.000116
     .float  0.000116, -0.31012, 1.733333, -0.053118, -0.053118, -0.380722
     .float  3.666667, 0.0, 0.0, -0.463892, 8.333333, 0.0
     .float  0.0, -0.463892
 
-entry   D_28EDB4
+entry   honey_victory_2_at_x_n
     .4byte  5
 
-entry   D_28EDB8
+entry   honey_victory_2_at_y
     .float  0.0, 0.0, 0.0, 6.520907, 1.7, -0.008826
     .float  -0.008826, 6.520907, 1.733333, 0.659499, 0.659499, 7.348986
     .float  3.666667, 0.0, 0.0, 8.324484, 8.333333, 0.0
     .float  0.0, 8.324484
 
-entry   D_28EE08
+entry   honey_victory_2_at_y_n
     .4byte  5
 
-entry   D_28EE0C
+entry   honey_victory_2_at_z
     .float  0.0, 0.0, 0.0, -0.609952, 1.7, 0.001456
     .float  0.001456, -0.609952, 1.733333, 0.471837, 0.471837, -0.106241
     .float  3.666667, 0.0, 0.0, 0.487143, 8.333333, 0.0
     .float  0.0, 0.487143
 
-entry   D_28EE5C
+entry   honey_victory_2_at_z_n
     .4byte  5
 
-entry   D_28EE60
+entry   honey_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 1.7, 0.0
     .float  0.0, 34.999996, 1.733333, 0.0, 0.0, 34.999996
     .float  3.666667, 0.0, 0.0, 34.999996, 7.333333, 0.0
     .float  0.0, 34.999996
 
-entry   D_28EEB0
+entry   honey_victory_2_view_ang_n
     .4byte  5
 
-entry   D_28EEB4
+entry   honey_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.7, 0.0
     .float  0.0, 0.0, 1.733333, 0.0, 0.0, 0.0
     .float  3.666667, 0.0, 0.0, 0.0, 7.333333, 0.0
     .float  0.0, 0.0
 
-entry   D_28EF04
+entry   honey_victory_2_zang_n
     .4byte  5, 0, 0, 0; .float  -12.744153, 1.166667; .4byte  0, 0; .float  -12.744153, 1.2
         .float  -2.096557, -2.096557, -9.664982, 3.633333; .4byte  0, 0; .float  -17.91566, 3.666667
         .float  0.120676, 0.120676, -0.058845, 9.0; .4byte  0, 0; .float  -0.735013
@@ -9974,545 +9972,545 @@ entry   D_28EF04
         .float  0.0
     .4byte  6
 
-entry   D_28F228
+entry   picky_victory_2_x
     .float  0.0, 0.026345, 0.026345, -27.104412, 4.5, 0.164149
     .float  0.164149, -26.638226, 4.533333, -3.907897, -3.907897, 8.63995
     .float  8.333333, 0.0, 0.0, 3.604386
 
-entry   D_28F268
+entry   picky_victory_2_x_n
     .4byte  4
 
-entry   D_28F26C
+entry   picky_victory_2_y
     .float  0.0, 0.664557, 0.664557, 0.720754, 4.5, 0.68142
     .float  0.68142, 3.941711, 4.533333, -16.981697, -16.981697, 27.989964
     .float  8.333333, 0.0, 0.0, 8.70119
 
-entry   D_28F2AC
+entry   picky_victory_2_y_n
     .4byte  4
 
-entry   D_28F2B0
+entry   picky_victory_2_z
     .float  0.0, -3.848343, -3.848343, 4.932671, 4.5, -3.51087
     .float  -3.51087, -13.914879, 4.533333, 6.616171, 6.616171, -10.498731
     .float  8.333333, 0.0, 0.0, -3.283175
 
-entry   D_28F2F0
+entry   picky_victory_2_z_n
     .4byte  4
 
-entry   D_28F2F4
+entry   picky_victory_2_at_x
     .float  0.0, 0.0, 0.0, 1.280039, 4.5, -0.029535
     .float  -0.029535, 1.265785, 4.533333, -0.224094, -0.224094, 2.802647
     .float  8.333333, 0.0, 0.0, 2.127585
 
-entry   D_28F334
+entry   picky_victory_2_at_x_n
     .4byte  4
 
-entry   D_28F338
+entry   picky_victory_2_at_y
     .float  0.0, -0.404608, -0.404608, 9.986461, 4.5, -0.560103
     .float  -0.560103, 7.486328, 4.533333, -1.724983, -1.724983, 6.617895
     .float  8.333333, 0.0, 0.0, 3.776409
 
-entry   D_28F378
+entry   picky_victory_2_at_y_n
     .4byte  4
 
-entry   D_28F37C
+entry   picky_victory_2_at_z
     .float  0.0, 0.276, 0.276, -2.766205, 4.5, 0.195767
     .float  0.195767, -1.281395, 4.533333, 4.809865, 4.809865, -3.766787
     .float  8.333333, 0.0, 0.0, 1.652598
 
-entry   D_28F3BC
+entry   picky_victory_2_at_z_n
     .4byte  4
 
-entry   D_28F3C0
+entry   picky_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 41.0, 4.5, 0.0
     .float  0.0, 41.0, 4.533333, 0.0, 0.0, 41.0
     .float  6.0, 0.0, 0.0, 41.0
 
-entry   D_28F400
+entry   picky_victory_2_view_ang_n
     .4byte  4
 
-entry   D_28F404
+entry   picky_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.5, 0.0
     .float  0.0, 0.0, 4.533333, 0.0, 0.0, 0.0
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_28F444
+entry   picky_victory_2_zang_n
     .4byte  4
 
-entry   D_28F448
+entry   emi_victory_0_x
     .float  0.0, 0.576614, 0.576614, 0.183197, 2.666667, -0.379047
     .float  -0.379047, 1.702405, 2.7, -0.18771, -0.18771, -17.72282
     .float  8.333333, 0.0, 0.0, -12.164515
 
-entry   D_28F488
+entry   emi_victory_0_x_n
     .4byte  4
 
-entry   D_28F48C
+entry   emi_victory_0_y
     .float  0.0, 2.365705, 2.365705, 17.607983, 2.666667, 0.007959
     .float  0.007959, 27.90514, 2.7, 0.222173, 0.222173, 15.30457
     .float  8.333333, 0.0, 0.0, 7.212955
 
-entry   D_28F4CC
+entry   emi_victory_0_y_n
     .4byte  4
 
-entry   D_28F4D0
+entry   emi_victory_0_z
     .float  0.0, -0.337366, -0.337366, -3.644194, 2.666667, 0.089597
     .float  0.089597, -7.954323, 2.7, 0.063458, 0.063458, -12.457
     .float  8.333333, 0.0, 0.0, 5.068386
 
-entry   D_28F510
+entry   emi_victory_0_z_n
     .4byte  4
 
-entry   D_28F514
+entry   emi_victory_0_at_x
     .float  0.0, -0.02295, -0.02295, -0.138455, 2.666667, 0.023737
     .float  0.023737, -0.282181, 2.7, -0.030582, -0.030582, -0.949198
     .float  8.333333, 0.0, 0.0, -3.773209
 
-entry   D_28F554
+entry   emi_victory_0_at_x_n
     .4byte  4
 
-entry   D_28F558
+entry   emi_victory_0_at_y
     .float  0.0, -4.646717, -4.646717, 15.713243, 0.666022, 1.11487
     .float  1.11487, 15.254434, 2.666667, -0.225329, -0.225329, 17.42135
     .float  2.7, 0.023714, 0.023714, 2.9956, 8.333333, 0.0
     .float  0.0, 2.674946
 
-entry   D_28F5A8
+entry   emi_victory_0_at_y_n
     .4byte  5
 
-entry   D_28F5AC
+entry   emi_victory_0_at_z
     .float  0.0, -1.42798, -1.42798, 0.61776, 2.666667, 0.053127
     .float  0.053127, 3.248748, 2.7, -0.185566, -0.185566, 13.445
     .float  8.333333, 0.0, 0.0, 15.346595
 
-entry   D_28F5EC
+entry   emi_victory_0_at_z_n
     .4byte  4
 
-entry   D_28F5F0
+entry   emi_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 2.666667, 0.0
     .float  0.0, 34.999996, 2.7, 0.0, 0.0, 34.999996
     .float  6.0, 0.0, 0.0, 34.999996
 
-entry   D_28F630
+entry   emi_victory_0_view_ang_n
     .4byte  4
 
-entry   D_28F634
+entry   emi_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.666667, 0.0
     .float  0.0, 0.0, 2.7, 0.0, 0.0, 0.0
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_28F674
+entry   emi_victory_0_zang_n
     .4byte  4
 
-entry   D_28F678
+entry   emi_victory_2_x
     .float  0.0, 8.191104, 8.191104, -21.28245, 2.666667, 22.22549
     .float  22.22549, 26.236076, 2.7, 1.124572, 1.124572, -2.864954
     .float  8.333333, 0.0, 0.0, 2.790924
 
-entry   D_28F6B8
+entry   emi_victory_2_x_n
     .4byte  4
 
-entry   D_28F6BC
+entry   emi_victory_2_y
     .float  0.0, 0.0, 0.0, 6.743352, 2.666667, 0.479418
     .float  0.479418, 6.552268, 2.7, 1.446641, 1.446641, 3.524168
     .float  8.333333, 0.0, 0.0, 10.979456
 
-entry   D_28F6FC
+entry   emi_victory_2_y_n
     .4byte  4
 
-entry   D_28F700
+entry   emi_victory_2_z
     .float  0.0, -0.812005, -0.812005, -35.258503, 2.666667, 17.696535
     .float  17.696535, -27.869204, 2.7, 1.214767, 1.214767, -44.60566
     .float  8.333333, 0.0, 0.0, -25.393536
 
-entry   D_28F740
+entry   emi_victory_2_z_n
     .4byte  4
 
-entry   D_28F744
+entry   emi_victory_2_at_x
     .float  0.0, 0.0, 0.0, 0.956905, 2.666667, 0.036074
     .float  0.036074, 1.010339, 2.7, 0.326066, 0.326066, 0.869577
     .float  8.333333, 0.0, 0.0, 2.254878
 
-entry   D_28F784
+entry   emi_victory_2_at_x_n
     .4byte  4
 
-entry   D_28F788
+entry   emi_victory_2_at_y
     .float  0.0, 0.0, 0.0, 11.6166, 2.666667, 0.0
     .float  0.0, 10.855055, 2.7, 0.025418, 0.025418, 7.337763
     .float  8.333333, 0.0, 0.0, 10.798743
 
-entry   D_28F7C8
+entry   emi_victory_2_at_y_n
     .4byte  4
 
-entry   D_28F7CC
+entry   emi_victory_2_at_z
     .float  0.0, 0.0, 0.0, -2.862247, 2.666667, 0.129089
     .float  0.129089, -2.784389, 2.7, -3.669254, -3.669254, -2.356987
     .float  8.333333, 0.0, 0.0, -16.226082
 
-entry   D_28F80C
+entry   emi_victory_2_at_z_n
     .4byte  4
 
-entry   D_28F810
+entry   emi_victory_2_view_ang
     .float  0.0, 0.0, 0.0, 34.999996, 2.666667, 0.0
     .float  0.0, 34.999996, 2.7, 0.0, 0.0, 34.999996
     .float  6.666667, 0.0, 0.0, 34.999996
 
-entry   D_28F850
+entry   emi_victory_2_view_ang_n
     .4byte  4
 
-entry   D_28F854
+entry   emi_victory_2_zang
     .float  0.0, 0.0, 0.0, 0.0, 2.666667, 0.0
     .float  0.0, 0.0, 2.7, 0.0, 0.0, 0.0
     .float  6.666667, 0.0, 0.0, 0.0
 
-entry   D_28F894
+entry   emi_victory_2_zang_n
     .4byte  4
 
-entry   D_28F898
+entry   picky_opening_0_x
     .float  0.0, 18.104134, 18.104134, -27.484901, 4.399994, -0.024614
     .float  -0.024614, 0.005245, 4.433333, -0.115601, -0.115601, 10.48381
     .float  7.034571, -9.797573, -9.797573, 14.883822, 8.5, 0.0
     .float  0.0, 9.870761
 
-entry   D_28F8E8
+entry   picky_opening_0_x_n
     .4byte  5
 
-entry   D_28F8EC
+entry   picky_opening_0_y
     .float  0.0, 0.0, 0.0, 2.856577, 4.399407, -0.083196
     .float  -0.083196, 11.36421, 4.432559, 0.08963, 0.08963, 1.360599
     .float  8.5, 0.0, 0.0, 12.008298
 
-entry   D_28F92C
+entry   picky_opening_0_y_n
     .4byte  4
 
-entry   D_28F930
+entry   picky_opening_0_z
     .float  0.0, -12.933179, -12.933179, -3.135229, 4.398186, -0.049306
     .float  -0.049306, -20.592075, 4.433333, 0.385343, 0.385343, 21.20547
     .float  6.970411, -17.690063, -17.690063, 13.096339, 8.5, 0.0
     .float  0.0, -4.294301
 
-entry   D_28F980
+entry   picky_opening_0_z_n
     .4byte  5
 
-entry   D_28F984
+entry   picky_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.0, 8.5, 0.0
     .float  0.0, -0.064931
 
-entry   D_28F9A4
+entry   picky_opening_0_at_x_n
     .4byte  2
 
-entry   D_28F9A8
+entry   picky_opening_0_at_y
     .float  0.0, 0.0, 0.0, 11.086335, 4.4, 0.119331
     .float  0.119331, 8.947754, 8.5, 0.0, 0.0, 12.100653
 
-entry   D_28F9D8
+entry   picky_opening_0_at_y_n
     .4byte  3
 
-entry   D_28F9DC
+entry   picky_opening_0_at_z
     .float  0.0, 0.0, 0.0, -1.937888, 8.5, 0.0
     .float  0.0, -2.650845
 
-entry   D_28F9FC
+entry   picky_opening_0_at_z_n
     .4byte  2
 
-entry   D_28FA00
+entry   picky_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28FA10
+entry   picky_opening_0_view_ang_n
     .4byte  1
 
-entry   D_28FA14
+entry   picky_opening_0_zang
     .space  16
 
-entry   D_28FA24
+entry   picky_opening_0_zang_n
     .4byte  1
 
-entry   D_28FA28
+entry   emi_opening_0_x
     .float  0.0, 1.207523, 1.207523, 16.373344, 5.4, -4.739885
     .float  -4.739885, 10.974744, 6.0, 0.0, 0.0, 8.990526
 
-entry   D_28FA58
+entry   emi_opening_0_x_n
     .4byte  3
 
-entry   D_28FA5C
+entry   emi_opening_0_y
     .float  0.0, 0.0, 0.0, 15.097981, 6.0, 0.0
     .float  0.0, 13.016173
 
-entry   D_28FA7C
+entry   emi_opening_0_y_n
     .4byte  2
 
-entry   D_28FA80
+entry   emi_opening_0_z
     .float  0.0, 0.0, 0.0, 22.096277, 5.233333, -13.614182
     .float  -13.614182, -1.523936, 6.0, 0.0, 0.0, -9.681697
 
-entry   D_28FAB0
+entry   emi_opening_0_z_n
     .4byte  3
 
-entry   D_28FAB4
+entry   emi_opening_0_at_x
     .float  0.0, 0.0, 0.0, -5.800351, 6.0, 0.0
     .float  0.0, -0.004507
 
-entry   D_28FAD4
+entry   emi_opening_0_at_x_n
     .4byte  2
 
-entry   D_28FAD8
+entry   emi_opening_0_at_y
     .float  0.0, 0.0, 0.0, 12.242255, 6.0, 0.0
     .float  0.0, 11.74892
 
-entry   D_28FAF8
+entry   emi_opening_0_at_y_n
     .4byte  2
 
-entry   D_28FAFC
+entry   emi_opening_0_at_z
     .float  0.0, -3.335378, -3.335378, 14.361748, 3.833333, -2.491892
     .float  -2.491892, 0.010426, 6.0, 0.0, 0.0, -2.000112
 
-entry   D_28FB2C
+entry   emi_opening_0_at_z_n
     .4byte  3
 
-entry   D_28FB30
+entry   emi_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28FB40
+entry   emi_opening_0_view_ang_n
     .4byte  1
 
-entry   D_28FB44
+entry   emi_opening_0_zang
     .space  16
 
-entry   D_28FB54
+entry   emi_opening_0_zang_n
     .4byte  1
 
-entry   D_28FB58
+entry   emi_opening_1_x
     .float  0.0, 0.0, 0.0, 35.285423, 5.033333, -3.46253
     .float  -3.46253, 16.23037, 7.333333, 0.0, 0.0, 9.893545
 
-entry   D_28FB88
+entry   emi_opening_1_x_n
     .4byte  3
 
-entry   D_28FB8C
+entry   emi_opening_1_y
     .float  0.0, 0.0, 0.0, 24.313175, 5.033333, -1.46235
     .float  -1.46235, 15.759593, 7.333333, 0.0, 0.0, 13.589273
 
-entry   D_28FBBC
+entry   emi_opening_1_y_n
     .4byte  3
 
-entry   D_28FBC0
+entry   emi_opening_1_z
     .float  0.0, 0.0, 0.0, 9.366282, 5.033333, -2.090564
     .float  -2.090564, -3.925253, 7.333333, 0.0, 0.0, -5.964525
 
-entry   D_28FBF0
+entry   emi_opening_1_z_n
     .4byte  3
 
-entry   D_28FBF4
+entry   emi_opening_1_at_x
     .float  0.0, 0.0, 0.0, -1.636027, 7.333333, 0.0
     .float  0.0, -1.604555
 
-entry   D_28FC14
+entry   emi_opening_1_at_x_n
     .4byte  2
 
-entry   D_28FC18
+entry   emi_opening_1_at_y
     .float  0.0, 0.0, 0.0, 12.916911, 7.333333, 0.0
     .float  0.0, 11.768915
 
-entry   D_28FC38
+entry   emi_opening_1_at_y_n
     .4byte  2
 
-entry   D_28FC3C
+entry   emi_opening_1_at_z
     .float  0.0, 0.0, 0.0, 3.086778, 7.333333, 0.0
     .float  0.0, -1.8653
 
-entry   D_28FC5C
+entry   emi_opening_1_at_z_n
     .4byte  2
 
-entry   D_28FC60
+entry   emi_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28FC70
+entry   emi_opening_1_view_ang_n
     .4byte  1
 
-entry   D_28FC74
+entry   emi_opening_1_zang
     .space  16
 
-entry   D_28FC84
+entry   emi_opening_1_zang_n
     .4byte  1
 
-entry   D_28FC88
+entry   charlie_opening_0_x
     .float  0.033333, 0.0, 0.0, 6.67383, 3.673183, 0.0
     .float  0.0, 24.742727, 6.0, 0.0, 0.0, 14.698811
 
-entry   D_28FCB8
+entry   charlie_opening_0_x_n
     .4byte  3
 
-entry   D_28FCBC
+entry   charlie_opening_0_y
     .float  0.033333, 0.0, 0.0, 37.710724, 6.0, 0.0
     .float  0.0, 11.969625
 
-entry   D_28FCDC
+entry   charlie_opening_0_y_n
     .4byte  2
 
-entry   D_28FCE0
+entry   charlie_opening_0_z
     .float  0.033333, 0.0, 0.0, -13.069427, 3.712665, 7.112892
     .float  7.112892, -23.99373, 6.0, 0.0, 0.0, -12.486221
 
-entry   D_28FD10
+entry   charlie_opening_0_z_n
     .4byte  3
 
-entry   D_28FD14
+entry   charlie_opening_0_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 6.00466, 0.0
     .float  0.0, 0.007906
 
-entry   D_28FD34
+entry   charlie_opening_0_at_x_n
     .4byte  2
 
-entry   D_28FD38
+entry   charlie_opening_0_at_y
     .float  0.033333, 0.0, 0.0, 10.000002, 6.014193, 0.0
     .float  0.0, 11.286939
 
-entry   D_28FD58
+entry   charlie_opening_0_at_y_n
     .4byte  2
 
-entry   D_28FD5C
+entry   charlie_opening_0_at_z
     .float  0.033333, 0.0, 0.0, 15.750164, 1.3, -3.45026
     .float  -3.45026, 4.895725, 6.0118, 0.0, 0.0, -4.337695
 
-entry   D_28FD8C
+entry   charlie_opening_0_at_z_n
     .4byte  3
 
-entry   D_28FD90
+entry   charlie_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_28FDA0
+entry   charlie_opening_0_view_ang_n
     .4byte  1
 
-entry   D_28FDA4
+entry   charlie_opening_0_zang
     .space  16
 
-entry   D_28FDB4
+entry   charlie_opening_0_zang_n
     .4byte  1
 
-entry   D_28FDB8
+entry   charlie_victory_0_x
     .float  0.033333, 0.0, 0.0, -15.06035, 1.433333, 0.411427
     .float  0.411427, -9.312903, 1.466667, -9.857324, -9.857324, 30.803738
     .float  3.3, 0.017913, 0.017913, 25.158401, 3.333333, -0.050542
     .float  -0.050542, -17.437796, 5.433333, 5.922934, 5.922934, 4.73293
     .float  8.033334, 0.0, 0.0, 10.400001
 
-entry   D_28FE28
+entry   charlie_victory_0_x_n
     .4byte  7
 
-entry   D_28FE2C
+entry   charlie_victory_0_y
     .float  0.033333, 0.0, 0.0, 59.161877, 1.433333, -0.096186
     .float  -0.096186, 10.026688, 1.466667, 6.011845, 6.011845, 6.642118
     .float  3.3, 0.423869, 0.423869, 9.269607, 3.333333, 0.129064
     .float  0.129064, 2.078376, 5.4, 3.208205, 3.208205, 14.15
     .float  8.0, 0.0, 0.0, 17.050001
 
-entry   D_28FE9C
+entry   charlie_victory_0_y_n
     .4byte  7
 
-entry   D_28FEA0
+entry   charlie_victory_0_z
     .float  0.033333, 0.0, 0.0, -30.629429, 1.433333, 0.22481
     .float  0.22481, -21.174362, 1.466667, -5.390538, -5.390538, 23.920025
     .float  3.3, 0.128637, 0.128637, 18.090075, 3.333333, 0.128068
     .float  0.128068, -23.160408, 5.433333, 2.92723, 2.92723, -13.206893
     .float  8.0, 0.0, 0.0, -9.5
 
-entry   D_28FF10
+entry   charlie_victory_0_z_n
     .4byte  7
 
-entry   D_28FF14
+entry   charlie_victory_0_at_x
     .float  0.033333, 0.0, 0.0, -0.225663, 1.433333, 0.061764
     .float  0.061764, -0.14147, 1.466667, 0.172271, 0.172271, -0.137134
     .float  3.3, 0.172534, 0.172534, 0.180102, 3.333333, 0.359101
     .float  0.359101, 0.184928, 5.433333, 0.132593, 0.132593, 0.946184
     .float  8.0, 0.0, 0.0, 0.803696
 
-entry   D_28FF84
+entry   charlie_victory_0_at_x_n
     .4byte  7
 
-entry   D_28FF88
+entry   charlie_victory_0_at_y
     .float  0.033333, 0.0, 0.0, 8.992099, 1.433333, 2.09452
     .float  2.09452, 9.494829, 1.466667, 2.099294, 2.099294, 11.994245
     .float  3.3, -0.36804, -0.36804, 13.413511, 3.333333, 0.724005
     .float  0.724005, 11.307236, 5.433333, 0.821003, 0.821003, 14.958055
     .float  8.0, 0.0, 0.0, 15.138582
 
-entry   D_28FFF8
+entry   charlie_victory_0_at_y_n
     .4byte  7
 
-entry   D_28FFFC
+entry   charlie_victory_0_at_z
     .float  0.033333, 0.0, 0.0, -1.672518, 1.433333, 0.018549
     .float  0.018549, -1.647233, 1.466667, 0.051737, 0.051737, -1.64593
     .float  3.3, 0.051816, 0.051816, -1.550656, 3.333333, 0.187587
     .float  0.187587, -1.549207, 5.433333, 0.039821, 0.039821, -1.150469
     .float  8.0, 0.0, 0.0, -1.363375
 
-entry   D_29006C
+entry   charlie_victory_0_at_z_n
     .4byte  7
 
-entry   D_290070
+entry   charlie_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290080
+entry   charlie_victory_0_view_ang_n
     .4byte  1
 
-entry   D_290084
+entry   charlie_victory_0_zang
     .space  16
 
-entry   D_290094
+entry   charlie_victory_0_zang_n
     .4byte  1
 
-entry   D_290098
+entry   picky_opening_2_x
     .float  0.0, 0.0, 0.0, 21.16811, 4.938406, -5.441283
     .float  -5.441283, 17.469097, 6.0, -2.810178, -2.810178, 8.394042
 
-entry   D_2900C8
+entry   picky_opening_2_x_n
     .4byte  3
 
-entry   D_2900CC
+entry   picky_opening_2_y
     .float  0.0, 0.0, 0.0, 12.363164, 6.0, 0.0
     .float  0.0, 13.307645
 
-entry   D_2900EC
+entry   picky_opening_2_y_n
     .4byte  2
 
-entry   D_2900F0
+entry   picky_opening_2_z
     .float  0.0, 0.0, 0.0, 19.141418, 6.0, 0.0
     .float  0.0, -5.419819
 
-entry   D_290110
+entry   picky_opening_2_z_n
     .4byte  2
 
-entry   D_290114
+entry   picky_opening_2_at_x
     .float  0.0, 0.2688, 0.2688, -6.652949, 4.168478, 4.553727
     .float  4.553727, -1.93148, 6.0, 0.0, 0.0, -0.425348
 
-entry   D_290144
+entry   picky_opening_2_at_x_n
     .4byte  3
 
-entry   D_290148
+entry   picky_opening_2_at_y
     .float  0.0, 0.0, 0.0, 9.574722, 6.0, 0.0
     .float  0.0, 12.187312
 
-entry   D_290168
+entry   picky_opening_2_at_y_n
     .4byte  2
 
-entry   D_29016C
+entry   picky_opening_2_at_z
     .float  0.0, -3.404755, -3.404755, 17.904922, 2.972826, -0.280562
     .float  -0.280562, 11.719861, 3.67029, -3.621674, -3.621674, 10.924005
     .float  6.0, 0.0, 0.0, -2.105239
 
-entry   D_2901AC
+entry   picky_opening_2_at_z_n
     .4byte  4
 
-entry   D_2901B0
+entry   picky_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_2901C0
+entry   picky_opening_2_view_ang_n
     .4byte  1
 
-entry   D_2901C4
+entry   picky_opening_2_zang
     .space  16
 
-entry   D_2901D4
+entry   picky_opening_2_zang_n
     .4byte  1, 0, 0, 0
     .float  -3.072289, 3.0, 0.0, 0.0, -3.081656, 6.0
     .float  0.673537, 0.673537, 12.812675, 7.333333, 0.0, 0.0
@@ -10532,507 +10530,507 @@ entry   D_2901D4
     .4byte  2, 0, 0, 0, 0x42340000, 1, 0, 0
     .4byte  0, 0, 1
 
-entry   D_290318
+entry   jane_opening_2_x
     .float  0.0, 0.0, 0.0, 0.008219, 5.1, 2.166681
     .float  2.166681, 5.600663, 6.0, 0.0, 0.0, 13.008302
 
-entry   D_290348
+entry   jane_opening_2_x_n
     .4byte  3
 
-entry   D_29034C
+entry   jane_opening_2_y
     .float  0.0, 0.0, 0.0, 9.341997, 5.1, 0.472646
     .float  0.472646, 13.210254, 6.0, 0.0, 0.0, 12.177876
 
-entry   D_29037C
+entry   jane_opening_2_y_n
     .4byte  3
 
-entry   D_290380
+entry   jane_opening_2_z
     .float  0.0, -1.229711, -1.229711, -17.25877, 3.326087, -1.732611
     .float  -1.732611, -18.71438, 5.63587, 13.061221, 13.061221, -17.615803
     .float  6.0, 0.0, 0.0, -10.167274
 
-entry   D_2903C0
+entry   jane_opening_2_z_n
     .4byte  4
 
-entry   D_2903C4
+entry   jane_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 6.0, 0.0
     .float  0.0, -0.001153
 
-entry   D_2903E4
+entry   jane_opening_2_at_x_n
     .4byte  2
 
-entry   D_2903E8
+entry   jane_opening_2_at_y
     .float  0.0, 4.436045, 4.436045, 6.534297, 0.98913, 1.626656
     .float  1.626656, 9.896184, 6.0, 0.0, 0.0, 12.498906
 
-entry   D_290418
+entry   jane_opening_2_at_y_n
     .4byte  3
 
-entry   D_29041C
+entry   jane_opening_2_at_z
     .float  0.0, 0.0, 0.0, 9.497029, 1.533333, -2.463221
     .float  -2.463221, 9.406919, 4.856979, -2.703674, -2.703674, -2.466785
     .float  6.0, 0.910143, 0.910143, -1.908417
 
-entry   D_29045C
+entry   jane_opening_2_at_z_n
     .4byte  4
 
-entry   D_290460
+entry   jane_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290470
+entry   jane_opening_2_view_ang_n
     .4byte  1
 
-entry   D_290474
+entry   jane_opening_2_zang
     .space  16
 
-entry   D_290484
+entry   jane_opening_2_zang_n
     .4byte  1
 
-entry   D_290488
+entry   tokio_opening_0_x
     .float  0.009788, 0.651588, 0.651588, -4.462158, 3.07724, 2.390288
     .float  2.390288, 15.180779, 6.0, 0.0, 0.0, 9.856174
 
-entry   D_2904B8
+entry   tokio_opening_0_x_n
     .4byte  3
 
-entry   D_2904BC
+entry   tokio_opening_0_y
     .float  0.055064, 0.0, 0.0, 20.1533, 6.0, 0.0
     .float  0.0, 12.675627
 
-entry   D_2904DC
+entry   tokio_opening_0_y_n
     .4byte  2
 
-entry   D_2904E0
+entry   tokio_opening_0_z
     .float  0.019116, 1.236925, 1.236925, -26.493677, 6.0, 0.0
     .float  0.0, -5.86853
 
-entry   D_290500
+entry   tokio_opening_0_z_n
     .4byte  2
 
-entry   D_290504
+entry   tokio_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.088946, 6.0, 0.0
     .float  0.0, 0.088946
 
-entry   D_290524
+entry   tokio_opening_0_at_x_n
     .4byte  2
 
-entry   D_290528
+entry   tokio_opening_0_at_y
     .float  0.0, 0.0, 0.0, 11.099284, 4.068841, 0.324979
     .float  0.324979, 11.475034, 6.0, 0.0, 0.0, 13.049156
 
-entry   D_290558
+entry   tokio_opening_0_at_y_n
     .4byte  3
 
-entry   D_29055C
+entry   tokio_opening_0_at_z
     .float  0.0, 0.155553, 0.155553, -5.603611, 5.54529, 2.04162
     .float  2.04162, -1.899096, 6.0, 0.0, 0.0, -1.602948
 
-entry   D_29058C
+entry   tokio_opening_0_at_z_n
     .4byte  3
 
-entry   D_290590
+entry   tokio_opening_0_view_ang
     .float  6.0, 0.0, 0.0, 41.53944
 
-entry   D_2905A0
+entry   tokio_opening_0_view_ang_n
     .4byte  1
 
-entry   D_2905A4
+entry   tokio_opening_0_zang
     .float  6.0, 0.0, 0.0, 0.0
 
-entry   D_2905B4
+entry   tokio_opening_0_zang_n
     .4byte  1
 
-entry   D_2905B8
+entry   tokio_opening_2_x
     .float  0.733333, 0.0, 0.0, 16.605043, 6.166667, 0.0
     .float  0.0, 11.999264
 
-entry   D_2905D8
+entry   tokio_opening_2_x_n
     .4byte  2
 
-entry   D_2905DC
+entry   tokio_opening_2_y
     .float  0.733333, 0.0, 0.0, 19.458086, 6.166667, 0.0
     .float  0.0, 13.864921
 
-entry   D_2905FC
+entry   tokio_opening_2_y_n
     .4byte  2
 
-entry   D_290600
+entry   tokio_opening_2_z
     .float  0.733333, 0.0, 0.0, -18.265385, 6.166667, 0.0
     .float  0.0, -6.112072
 
-entry   D_290620
+entry   tokio_opening_2_z_n
     .4byte  2
 
-entry   D_290624
+entry   tokio_opening_2_at_x
     .float  0.0, 0.0, 0.0, 0.0, 6.166667, 0.0
     .float  0.0, 0.0
 
-entry   D_290644
+entry   tokio_opening_2_at_x_n
     .4byte  2
 
-entry   D_290648
+entry   tokio_opening_2_at_y
     .float  -0.007448, 0.0, 0.0, 10.487906, 4.638033, 0.327503
     .float  0.327503, 12.800345, 6.166667, 0.0, 0.0, 12.509946
 
-entry   D_290678
+entry   tokio_opening_2_at_y_n
     .4byte  3
 
-entry   D_29067C
+entry   tokio_opening_2_at_z
     .float  0.0, 0.0, 0.0, -1.222657, 0.733333, -0.010312
     .float  -0.010312, -4.440769, 6.166667, 0.0, 0.0, -1.286251
 
-entry   D_2906AC
+entry   tokio_opening_2_at_z_n
     .4byte  3
 
-entry   D_2906B0
+entry   tokio_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_2906C0
+entry   tokio_opening_2_view_ang_n
     .4byte  1
 
-entry   D_2906C4
+entry   tokio_opening_2_zang
     .space  16
 
-entry   D_2906D4
+entry   tokio_opening_2_zang_n
     .4byte  1
 
-entry   D_2906D8
+entry   emi_victory_1_x
     .float  0.0, 0.0, 0.0, 28.492214, 4.8, -2.345475
     .float  -2.345475, 23.19888, 4.833333, 0.0, 0.0, 6.632481
     .float  9.666667, 0.0, 0.0, 6.632481
 
-entry   D_290718
+entry   emi_victory_1_x_n
     .4byte  4
 
-entry   D_29071C
+entry   emi_victory_1_y
     .float  0.0, 0.0, 0.0, 9.49857, 4.8, -0.139251
     .float  -0.139251, 9.71461, 4.833333, 0.0, 0.0, 3.546213
     .float  9.666667, 0.0, 0.0, 3.546213
 
-entry   D_29075C
+entry   emi_victory_1_y_n
     .4byte  4
 
-entry   D_290760
+entry   emi_victory_1_z
     .float  0.0, -3.622391, -3.622391, 5.469246, 4.8, -7.361116
     .float  -7.361116, -22.391449, 4.833333, 0.0, 0.0, -32.70992
     .float  9.666667, 0.0, 0.0, -32.70992
 
-entry   D_2907A0
+entry   emi_victory_1_z_n
     .4byte  4
 
-entry   D_2907A4
+entry   emi_victory_1_at_x
     .float  0.0, 0.0, 0.0, 0.824765, 4.8, -0.010292
     .float  -0.010292, 0.890427, 4.833333, 0.0, 0.0, 1.947576
     .float  9.666667, 0.0, 0.0, 1.947576
 
-entry   D_2907E4
+entry   emi_victory_1_at_x_n
     .4byte  4
 
-entry   D_2907E8
+entry   emi_victory_1_at_y
     .float  0.0, 0.0, 0.0, 8.942369, 4.8, -0.03407
     .float  -0.03407, 8.790262, 4.833333, 0.0, 0.0, 3.354395
     .float  9.666667, 0.0, 0.0, 3.354395
 
-entry   D_290828
+entry   emi_victory_1_at_y_n
     .4byte  4
 
-entry   D_29082C
+entry   emi_victory_1_at_z
     .float  0.0, 0.0, 0.0, -0.358801, 4.8, -0.187695
     .float  -0.187695, -0.656006, 4.833333, 0.0, 0.0, -13.432812
     .float  9.666667, 0.0, 0.0, -13.432812
 
-entry   D_29086C
+entry   emi_victory_1_at_z_n
     .4byte  4
 
-entry   D_290870
+entry   emi_victory_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 4.8, 0.0
     .float  0.0, 41.53944, 4.833333, 0.0, 0.0, 41.53944
     .float  9.666667, 0.0, 0.0, 41.53944
 
-entry   D_2908B0
+entry   emi_victory_1_view_ang_n
     .4byte  4
 
-entry   D_2908B4
+entry   emi_victory_1_zang
     .float  0.0, 0.0, 0.0, 0.0, 4.8, 0.0
     .float  0.0, 0.0, 4.833333, 0.0, 0.0, 0.0
     .float  9.666667, 0.0, 0.0, 0.0
 
-entry   D_2908F4
+entry   emi_victory_1_zang_n
     .4byte  4
 
-entry   D_2908F8
+entry   tokio_opening_1_x
     .float  0.0, 0.0, 0.0, 15.064126, 2.133333, -1.618381
     .float  -1.618381, 15.064126, 6.0, 0.0, 0.0, 5.35384
 
-entry   D_290928
+entry   tokio_opening_1_x_n
     .4byte  3
 
-entry   D_29092C
+entry   tokio_opening_1_y
     .float  0.0, 0.0, 0.0, 39.400158, 2.133333, -4.825182
     .float  -4.825182, 39.400158, 6.0, 0.0, 0.0, 10.449067
 
-entry   D_29095C
+entry   tokio_opening_1_y_n
     .4byte  3
 
-entry   D_290960
+entry   tokio_opening_1_z
     .float  0.0, 0.0, 0.0, -29.311739, 2.133333, 2.80472
     .float  2.80472, -29.311739, 6.0, 0.0, 0.0, -12.483419
 
-entry   D_290990
+entry   tokio_opening_1_z_n
     .4byte  3
 
-entry   D_290994
+entry   tokio_opening_1_at_x
     .float  0.0, 0.0, 0.0, -1.161583, 2.133333, 0.137706
     .float  0.137706, 1.431695, 6.0, 0.0, 0.0, -0.335349
 
-entry   D_2909C4
+entry   tokio_opening_1_at_x_n
     .4byte  3
 
-entry   D_2909C8
+entry   tokio_opening_1_at_y
     .float  0.0, 0.0, 0.0, 10.466863, 2.133333, 0.318191
     .float  0.318191, 8.512934, 6.0, 0.0, 0.0, 12.37601
 
-entry   D_2909F8
+entry   tokio_opening_1_at_y_n
     .4byte  3
 
-entry   D_2909FC
+entry   tokio_opening_1_at_z
     .float  0.0, 0.0, 0.0, 5.153402, 2.133333, -0.949717
     .float  -0.949717, -11.992333, 6.0, 0.0, 0.0, -0.544897
 
-entry   D_290A2C
+entry   tokio_opening_1_at_z_n
     .4byte  3
 
-entry   D_290A30
+entry   tokio_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290A40
+entry   tokio_opening_1_view_ang_n
     .4byte  1
 
-entry   D_290A44
+entry   tokio_opening_1_zang
     .space  16
 
-entry   D_290A54
+entry   tokio_opening_1_zang_n
     .4byte  1
 
-entry   D_290A58
+entry   bahn_opening_0_x
     .float  0.0, 0.0, 0.0, -8.556915, 6.0, 0.0
     .float  0.0, 7.622356
 
-entry   D_290A78
+entry   bahn_opening_0_x_n
     .4byte  2
 
-entry   D_290A7C
+entry   bahn_opening_0_y
     .float  0.0, 0.0, 0.0, 5.252797, 6.0, 0.0
     .float  0.0, 12.781101
 
-entry   D_290A9C
+entry   bahn_opening_0_y_n
     .4byte  2
 
-entry   D_290AA0
+entry   bahn_opening_0_z
     .float  0.010869, 0.0, 0.0, -24.78681, 2.46558, 0.0
     .float  0.0, -24.738964, 4.781117, 4.390058, 4.390058, -5.049667
     .float  6.0, 0.0, 0.0, -3.557253
 
-entry   D_290AE0
+entry   bahn_opening_0_z_n
     .4byte  4
 
-entry   D_290AE4
+entry   bahn_opening_0_at_x
     .float  0.0, 0.0, 0.0, 0.042875, 6.0, 0.0
     .float  0.0, -0.779049
 
-entry   D_290B04
+entry   bahn_opening_0_at_x_n
     .4byte  2
 
-entry   D_290B08
+entry   bahn_opening_0_at_y
     .float  0.0, 0.0, 0.0, 10.310411, 2.466667, 0.422977
     .float  0.422977, 9.32602, 6.0, 0.0, 0.0, 12.848271
 
-entry   D_290B38
+entry   bahn_opening_0_at_y_n
     .4byte  3
 
-entry   D_290B3C
+entry   bahn_opening_0_at_z
     .float  0.0, 0.0, 0.0, -0.927313, 2.447464, 1.359205
     .float  1.359205, 4.162824, 4.938406, -4.820726, -4.820726, 2.176022
     .float  6.0, 0.0, 0.0, -1.888999
 
-entry   D_290B7C
+entry   bahn_opening_0_at_z_n
     .4byte  4
 
-entry   D_290B80
+entry   bahn_opening_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290B90
+entry   bahn_opening_0_view_ang_n
     .4byte  1
 
-entry   D_290B94
+entry   bahn_opening_0_zang
     .space  16
 
-entry   D_290BA4
+entry   bahn_opening_0_zang_n
     .4byte  1
 
-entry   D_290BA8
+entry   bahn_opening_1_x
     .float  0.0, 0.321338, 0.321338, -12.861917, 2.023401, 7.439568
     .float  7.439568, -2.835881, 7.333333, 0.0, 0.0, 8.900239
 
-entry   D_290BD8
+entry   bahn_opening_1_x_n
     .4byte  3
 
-entry   D_290BDC
+entry   bahn_opening_1_y
     .float  0.0, 0.0, 0.0, 0.831407, 7.333333, 0.0
     .float  0.0, 11.360963
 
-entry   D_290BFC
+entry   bahn_opening_1_y_n
     .4byte  2
 
-entry   D_290C00
+entry   bahn_opening_1_z
     .float  -0.006607, -0.212695, -0.212695, -40.31161, 2.245018, 0.821914
     .float  0.821914, -20.704885, 4.01795, 8.321928, 8.321928, -15.131067
     .float  7.333333, 0.0, 0.0, -6.987178
 
-entry   D_290C40
+entry   bahn_opening_1_z_n
     .4byte  4
 
-entry   D_290C44
+entry   bahn_opening_1_at_x
     .float  0.0, 0.0, 0.0, -0.272732, 2.066667, -0.126509
     .float  -0.126509, 0.124497, 7.333333, 0.0, 0.0, -1.200467
 
-entry   D_290C74
+entry   bahn_opening_1_at_x_n
     .4byte  3
 
-entry   D_290C78
+entry   bahn_opening_1_at_y
     .float  0.0, 0.0, 0.0, 9.309045, 2.238527, 0.288328
     .float  0.288328, 4.978354, 4.674114, 1.479611, 1.479611, 11.464587
     .float  7.333333, 0.0, 0.0, 12.516686
 
-entry   D_290CB8
+entry   bahn_opening_1_at_y_n
     .4byte  4
 
-entry   D_290CBC
+entry   bahn_opening_1_at_z
     .float  0.0, -0.125635, -0.125635, -3.121065, 7.342189, 0.0
     .float  0.0, -4.470097
 
-entry   D_290CDC
+entry   bahn_opening_1_at_z_n
     .4byte  2
 
-entry   D_290CE0
+entry   bahn_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290CF0
+entry   bahn_opening_1_view_ang_n
     .4byte  1
 
-entry   D_290CF4
+entry   bahn_opening_1_zang
     .space  16
 
-entry   D_290D04
+entry   bahn_opening_1_zang_n
     .4byte  1
 
-entry   D_290D08
+entry   bahn_opening_2_x
     .float  0.0, 0.0, 0.0, -17.339148, 2.2, 6.643846
     .float  6.643846, -0.220423, 6.0, 0.0, 0.0, 7.910447
 
-entry   D_290D38
+entry   bahn_opening_2_x_n
     .4byte  3
 
-entry   D_290D3C
+entry   bahn_opening_2_y
     .float  0.0, 0.0, 0.0, 17.534874, 6.0, 0.0
     .float  0.0, 12.568214
 
-entry   D_290D5C
+entry   bahn_opening_2_y_n
     .4byte  2
 
-entry   D_290D60
+entry   bahn_opening_2_z
     .float  0.0, 0.0, 0.0, -0.21802, 2.2, -1.424495
     .float  -1.424495, -15.546437, 3.8, 3.429221, 3.429221, -14.813326
     .float  6.0, 0.0, 0.0, -6.629176
 
-entry   D_290DA0
+entry   bahn_opening_2_z_n
     .4byte  4
 
-entry   D_290DA4
+entry   bahn_opening_2_at_x
     .float  0.0, 0.0, 0.0, -0.302482, 6.0, 0.0
     .float  0.0, -0.302482
 
-entry   D_290DC4
+entry   bahn_opening_2_at_x_n
     .4byte  2
 
-entry   D_290DC8
+entry   bahn_opening_2_at_y
     .float  0.0, 0.0, 0.0, 13.969279, 6.0, 0.0
     .float  0.0, 13.990045
 
-entry   D_290DE8
+entry   bahn_opening_2_at_y_n
     .4byte  2
 
-entry   D_290DEC
+entry   bahn_opening_2_at_z
     .float  0.0, 0.0, 0.0, 1.93123, 6.0, 0.0
     .float  0.0, -2.985017
 
-entry   D_290E0C
+entry   bahn_opening_2_at_z_n
     .4byte  2
 
-entry   D_290E10
+entry   bahn_opening_2_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290E20
+entry   bahn_opening_2_view_ang_n
     .4byte  1
 
-entry   D_290E24
+entry   bahn_opening_2_zang
     .space  16
 
-entry   D_290E34
+entry   bahn_opening_2_zang_n
     .4byte  1
 
-entry   D_290E38
+entry   jane_opening_1_x
     .float  0.024356, 0.536328, 0.536328, -11.528275, 3.102053, 10.847771
     .float  10.847771, 1.441902, 7.331119, 0.0, 0.0, 11.8901
 
-entry   D_290E68
+entry   jane_opening_1_x_n
     .4byte  3
 
-entry   D_290E6C
+entry   jane_opening_1_y
     .float  0.013285, 0.0, 0.0, 1.26176, 3.567029, 3.350053
     .float  3.350053, 3.87381, 7.333333, 0.0, 0.0, 13.385272
 
-entry   D_290E9C
+entry   jane_opening_1_y_n
     .4byte  3
 
-entry   D_290EA0
+entry   jane_opening_1_z
     .float  0.0, 0.0, 0.0, -11.013844, 3.113124, -0.18069
     .float  -0.18069, -14.320465, 7.333333, 0.0, 0.0, -7.282041
 
-entry   D_290ED0
+entry   jane_opening_1_z_n
     .4byte  3
 
-entry   D_290ED4
+entry   jane_opening_1_at_x
     .float  0.0, 0.0, 0.0, 0.0, 3.8, 0.0
     .float  0.0, 0.0, 7.333333, 0.0, 0.0, 0.0
 
-entry   D_290F04
+entry   jane_opening_1_at_x_n
     .4byte  3
 
-entry   D_290F08
+entry   jane_opening_1_at_y
     .float  0.0, 0.0, 0.0, 12.799479, 3.8, 0.0
     .float  0.0, 12.799479, 7.333333, 0.0, 0.0, 12.799479
 
-entry   D_290F38
+entry   jane_opening_1_at_y_n
     .4byte  3
 
-entry   D_290F3C
+entry   jane_opening_1_at_z
     .float  0.0, 2.285882, 2.285882, -7.988214, 3.8, 0.887821
     .float  0.887821, 1.330407, 7.333333, 0.0, 0.0, -1.47753
 
-entry   D_290F6C
+entry   jane_opening_1_at_z_n
     .4byte  3
 
-entry   D_290F70
+entry   jane_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_290F80
+entry   jane_opening_1_view_ang_n
     .4byte  1
 
-entry   D_290F84
+entry   jane_opening_1_zang
     .space  16
 
-entry   D_290F94
+entry   jane_opening_1_zang_n
     .4byte  1; .float  0.0, -2.33805, -2.33805, 4.151698; .4byte  0x3FEEEEF2; .float  -2.35756
         .float  -2.35756, 0.140483, 6.0; .4byte  0; .float  0.0, -9.993661; .2byte  0, 3; .float  0.0
         .2byte  0, 0; .float  0.0, 20.133774; .2byte  16366, -4366; .float  -1.012868, -1.012868
@@ -11082,65 +11080,65 @@ entry   D_290F94
     .float  0.0, 0.0, 41.53944
     .4byte  1, 0, 0, 0, 0, 1
 
-entry   D_2914E8
+entry   sanman_opening_1_x
     .float  0.0, 0.0, 0.0, -14.150589, 4.466667, 0.745704
     .float  0.745704, 3.794898, 4.493071, 0.018165, 0.018165, -10.80009
     .float  4.5, -0.00786, -0.00786, 8.987818, 6.0, 0.0
     .float  0.0, 10.307212
 
-entry   D_291538
+entry   sanman_opening_1_x_n
     .4byte  5
 
-entry   D_29153C
+entry   sanman_opening_1_y
     .float  0.0, 0.0, 0.0, 5.276385, 4.466667, 3.376627
     .float  3.376627, 3.478029, 4.5, -0.047673, -0.047673, 20.471207
     .float  6.0, 0.0, 0.0, 13.511613
 
-entry   D_29157C
+entry   sanman_opening_1_y_n
     .4byte  4
 
-entry   D_291580
+entry   sanman_opening_1_z
     .float  0.0, 0.0, 0.0, 17.958166, 4.466667, -6.138977
     .float  -6.138977, 8.87921, 4.5, -0.008029, -0.008029, -9.667232
     .float  6.0, 0.0, 0.0, -7.018424
 
-entry   D_2915C0
+entry   sanman_opening_1_z_n
     .4byte  4
 
-entry   D_2915C4
+entry   sanman_opening_1_at_x
     .float  0.0, 0.0, 0.0, -4.203261, 4.466667, 0.637578
     .float  0.637578, -3.067616, 4.5, 1.658943, 1.658943, -1.334159
     .float  6.0, 0.0, 0.0, -0.523905
 
-entry   D_291604
+entry   sanman_opening_1_at_x_n
     .4byte  4
 
-entry   D_291608
+entry   sanman_opening_1_at_y
     .float  0.0, 0.0, 0.0, 11.119916, 4.466667, 0.413418
     .float  0.413418, 12.787244, 4.5, -0.082705, -0.082705, 12.980296
     .float  6.0, 0.0, 0.0, 12.660429
 
-entry   D_291648
+entry   sanman_opening_1_at_y_n
     .4byte  4
 
-entry   D_29164C
+entry   sanman_opening_1_at_z
     .float  0.0, 0.0, 0.0, 2.31228, 4.466667, -0.68186
     .float  -0.68186, 0.91989, 4.5, -2.437673, -2.437673, -0.75609
     .float  6.0, 0.0, 0.0, -2.817876
 
-entry   D_29168C
+entry   sanman_opening_1_at_z_n
     .4byte  4
 
-entry   D_291690
+entry   sanman_opening_1_view_ang
     .float  0.0, 0.0, 0.0, 41.53944
 
-entry   D_2916A0
+entry   sanman_opening_1_view_ang_n
     .4byte  1
 
-entry   D_2916A4
+entry   sanman_opening_1_zang
     .space  16
 
-entry   D_2916B4
+entry   sanman_opening_1_zang_n
     .2byte  0, 1; .4byte  0; .float  0.0, 0.0, 0.135309, 4.005435, 0.0, 0.0, 0.081888, 4.422101
         .2byte  16792, -29042; .float  19.069607, 11.53158, 5.98913, 0.0; .2byte  0, 0
         .4byte  0x418D35BE, 4
@@ -11157,122 +11155,122 @@ entry   D_2916B4
         .2byte  0, 2; .float  0.0, 0.0, 0.0, 45.0; .2byte  0, 1; .4byte  0, 0
     .4byte  0, 0, 1
 
-entry   D_291828
+entry   sanman_victory_0_x
     .float  0.0, 2.196033, 2.196033, 24.533453, 1.9, -9.783278
     .float  -9.783278, 18.276844, 1.933333, -0.633425, -0.633425, 5.562843
     .float  6.666667, -0.406552, -0.406552, 1.975584
 
-entry   D_291868
+entry   sanman_victory_0_x_n
     .4byte  4
 
-entry   D_29186C
+entry   sanman_victory_0_y
     .float  0.0, -3.045141, -3.045141, 3.153029, 1.9, -1.31833
     .float  -1.31833, 0.854189, 1.933333, -5.008767, -5.008767, 35.393116
     .float  6.666667, -0.97501, -0.97501, 24.801546
 
-entry   D_2918AC
+entry   sanman_victory_0_y_n
     .4byte  4
 
-entry   D_2918B0
+entry   sanman_victory_0_z
     .float  0.0, 15.245067, 15.245067, -17.091753, 1.9, 1.754678
     .float  1.754678, 16.082773, 1.933333, 0.155456, 0.155456, -0.708847
     .float  6.666667, 0.0, 0.0, -0.084246
 
-entry   D_2918F0
+entry   sanman_victory_0_z_n
     .4byte  4
 
-entry   D_2918F4
+entry   sanman_victory_0_at_x
     .float  0.0, -0.523873, -0.523873, 0.505944, 1.9, 0.197778
     .float  0.197778, -0.888992, 1.933333, 0.02999, 0.02999, -1.01724
     .float  6.666667, 0.0, 0.0, -1.01724
 
-entry   D_291934
+entry   sanman_victory_0_at_x_n
     .4byte  4
 
-entry   D_291938
+entry   sanman_victory_0_at_y
     .float  0.0, 0.0, 0.0, 8.964504, 1.9, 0.0136
     .float  0.0136, 8.964504, 1.933333, 0.003635, 0.003635, 15.965063
     .float  6.666667, 0.0, 0.0, 15.965063
 
-entry   D_291978
+entry   sanman_victory_0_at_y_n
     .4byte  4
 
-entry   D_29197C
+entry   sanman_victory_0_at_z
     .float  0.0, -0.535191, -0.535191, 1.143912, 1.9, -0.290219
     .float  -0.290219, -0.417363, 1.933333, -0.025804, -0.025804, 0.436854
     .float  6.666667, 0.0, 0.0, 0.436854
 
-entry   D_2919BC
+entry   sanman_victory_0_at_z_n
     .4byte  4
 
-entry   D_2919C0
+entry   sanman_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 41.53944, 1.9, 0.0
     .float  0.0, 41.53944, 1.933333, 0.0, 0.0, 41.53944
     .float  6.666667, 0.0, 0.0, 41.53944
 
-entry   D_291A00
+entry   sanman_victory_0_view_ang_n
     .4byte  4
 
-entry   D_291A04
+entry   sanman_victory_0_zang
     .float  0.0, 0.0, 0.0, 0.0, 1.9, 0.0
     .float  0.0, 0.0, 1.933333, 0.0, 0.0, 0.0
     .float  6.666667, 0.0, 0.0, 0.0
 
-entry   D_291A44
+entry   sanman_victory_0_zang_n
     .4byte  4
 
-entry   D_291A48
+entry   kuma_victory_0_x
     .float  0.0, 0.0, 0.0, 13.989185, 8.0, 0.0
     .float  0.0, 13.989185
 
-entry   D_291A68
+entry   kuma_victory_0_x_n
     .4byte  2
 
-entry   D_291A6C
+entry   kuma_victory_0_y
     .float  0.0, 0.0, 0.0, 9.8835, 8.0, 0.0
     .float  0.0, 9.8835
 
-entry   D_291A8C
+entry   kuma_victory_0_y_n
     .4byte  2
 
-entry   D_291A90
+entry   kuma_victory_0_z
     .float  0.0, 0.0, 0.0, -43.448112, 8.0, 0.0
     .float  0.0, -43.448112
 
-entry   D_291AB0
+entry   kuma_victory_0_z_n
     .4byte  2
 
-entry   D_291AB4
+entry   kuma_victory_0_at_x
     .float  0.0, 0.0, 0.0, -2.108881, 8.0, 0.0
     .float  0.0, -2.108881
 
-entry   D_291AD4
+entry   kuma_victory_0_at_x_n
     .4byte  2
 
-entry   D_291AD8
+entry   kuma_victory_0_at_y
     .float  0.0, 0.0, 0.0, 11.656034, 8.0, 0.0
     .float  0.0, 11.656034
 
-entry   D_291AF8
+entry   kuma_victory_0_at_y_n
     .4byte  2
 
-entry   D_291AFC
+entry   kuma_victory_0_at_z
     .float  0.0, 0.0, 0.0, -2.577917, 8.0, 0.0
     .float  0.0, -2.577917
 
-entry   D_291B1C
+entry   kuma_victory_0_at_z_n
     .4byte  2
 
-entry   D_291B20
+entry   kuma_victory_0_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_291B30
+entry   kuma_victory_0_view_ang_n
     .4byte  1
 
-entry   D_291B34
+entry   kuma_victory_0_zang
     .space  16
 
-entry   D_291B44
+entry   kuma_victory_0_zang_n
     .4byte  1; .float  0.0; .2byte  0, 0; .4byte  0; .float  -23.878, 3.133333, 0.68337, 0.68337
         .float  -4.20799, 5.014682, 0.0, -0.295521, -4.158414, 6.381632, 0.0; .2byte  0, 0
         .float  -8.848236; .4byte  4, 0; .float  0.0; .2byte  0, 0; .float  11.318, 3.133333, 0.22391
@@ -11291,167 +11289,167 @@ entry   D_291B44
     .4byte  2, 0, 0, 0, 0, 0x4109999A, 0, 0
     .4byte  0, 2
 
-entry   D_291CF8
+entry   sko_0_x
     .float  0.0, 0.0, 0.0, 0.2, 6.333333, 0.0
     .float  0.0, 0.2
 
-entry   D_291D18
+entry   sko_0_x_n
     .4byte  2
 
-entry   D_291D1C
+entry   sko_0_y
     .float  0.0, 0.0, 0.0, -942.404, 6.333333, 0.0
     .float  0.0, 248.14478
 
-entry   D_291D3C
+entry   sko_0_y_n
     .4byte  2
 
-entry   D_291D40
+entry   sko_0_z
     .float  0.0, 0.0, 0.0, -6096.262, 6.333333, 0.0
     .float  0.0, -227.53409
 
-entry   D_291D60
+entry   sko_0_z_n
     .4byte  2
 
-entry   D_291D64
+entry   sko_0_at_x
     .space  16
 
-entry   D_291D74
+entry   sko_0_at_x_n
     .4byte  1
 
-entry   D_291D78
+entry   sko_0_at_y
     .float  0.0, 0.0, 0.0, -550.639
 
-entry   D_291D88
+entry   sko_0_at_y_n
     .4byte  1
 
-entry   D_291D8C
+entry   sko_0_at_z
     .float  0.0, 0.0, 0.0, -26857.402
 
-entry   D_291D9C
+entry   sko_0_at_z_n
     .4byte  1
 
-entry   D_291DA0
+entry   sko_0_view_ang
     .float  0.0, 0.0, 0.0, 43.0
 
-entry   D_291DB0
+entry   sko_0_view_ang_n
     .4byte  1
 
-entry   D_291DB4
+entry   sko_0_zang
     .space  16
 
-entry   D_291DC4
+entry   sko_0_zang_n
     .4byte  1
 
-entry   D_291DC8
+entry   sko_1_x
     .float  0.0, 0.0, 0.0, 76.77873, 1.966667, 81.18368
     .float  81.18368, 76.77873, 2.0, -34.546246, -34.546246, 239.14609
     .float  6.666667, 0.0, 0.0, -85.58861
 
-entry   D_291E08
+entry   sko_1_x_n
     .4byte  4
 
-entry   D_291E0C
+entry   sko_1_y
     .float  0.0, 0.0, 0.0, -1703.1753, 1.966667, 511.9396
     .float  511.9396, -1703.1753, 2.0, 312.1782, 312.1782, -679.2961
     .float  6.666667, 0.0, 0.0, -235.93787
 
-entry   D_291E4C
+entry   sko_1_y_n
     .4byte  4
 
-entry   D_291E50
+entry   sko_1_z
     .float  0.0, 0.0, 0.0, 1121.4655, 1.966667, -4051.1362
     .float  -4051.1362, 2294.9429, 2.0, -738.3786, -738.3786, -6980.807
     .float  6.666667, 0.0, 0.0, -1175.4365
 
-entry   D_291E90
+entry   sko_1_z_n
     .4byte  4
 
-entry   D_291E94
+entry   sko_1_at_x
     .float  0.0, 0.0, 0.0, -533.52966, 1.966667, 262.9292
     .float  262.9292, -533.52966, 2.0, 0.0, 0.0, -7.671295
 
-entry   D_291EC4
+entry   sko_1_at_x_n
     .4byte  3
 
-entry   D_291EC8
+entry   sko_1_at_y
     .float  0.0, 0.0, 0.0, -1656.9592, 1.966667, 0.0
     .float  0.0, -1656.9592, 2.0, 0.0, 0.0, -1656.9592
 
-entry   D_291EF8
+entry   sko_1_at_y_n
     .4byte  3
 
-entry   D_291EFC
+entry   sko_1_at_z
     .float  0.0, 0.0, 0.0, 14053.056, 1.966667, -26159.37
     .float  -26159.37, 14053.056, 2.0, 0.0, 0.0, -38265.684
 
-entry   D_291F2C
+entry   sko_1_at_z_n
     .4byte  3
 
-entry   D_291F30
+entry   sko_1_view_ang
     .float  0.0, 0.0, 0.0, 45.0
 
-entry   D_291F40
+entry   sko_1_view_ang_n
     .4byte  1
 
-entry   D_291F44
+entry   sko_1_zang
     .space  16
 
-entry   D_291F54
+entry   sko_1_zang_n
     .4byte  1
 
-entry   D_291F58
+entry   default_stage_x
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_291F78
+entry   default_stage_x_n
     .4byte  2
 
-entry   D_291F7C
+entry   default_stage_y
     .float  0.033333, 0.0, 0.0, 100.0, 8.0, 0.0
     .float  0.0, 9.3
 
-entry   D_291F9C
+entry   default_stage_y_n
     .4byte  2
 
-entry   D_291FA0
+entry   default_stage_z
     .float  0.033333, 0.0, 0.0, 200.0, 8.0, 0.0
     .float  0.0, 45.0
 
-entry   D_291FC0
+entry   default_stage_z_n
     .4byte  2
 
-entry   D_291FC4
+entry   default_stage_at_x
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_291FE4
+entry   default_stage_at_x_n
     .4byte  2
 
-entry   D_291FE8
+entry   default_stage_at_y
     .float  0.033333, 0.0, 0.0, 9.32, 8.0, 0.0
     .float  0.0, 11.5
 
-entry   D_292008
+entry   default_stage_at_y_n
     .4byte  2
 
-entry   D_29200C
+entry   default_stage_at_z
     .float  0.033333, 0.0, 0.0, 0.0, 8.0, 0.0
     .float  0.0, 0.0
 
-entry   D_29202C
+entry   default_stage_at_z_n
     .4byte  2
 
-entry   D_292030
+entry   default_stage_view_ang
     .float  0.033333, 0.0, 0.0, 41.539, 8.0, 0.0
     .float  0.0, 41.539
 
-entry   D_292050
+entry   default_stage_view_ang_n
     .4byte  2
 
-entry   D_292054
+entry   default_stage_zang
     .space  16
 
-entry   D_292064
+entry   default_stage_zang_n
     .4byte  1, 0, 0, 0
     .float  10.497544, 6.0, 0.0, 0.0, -19.915483
     .4byte  2, 0, 0, 0

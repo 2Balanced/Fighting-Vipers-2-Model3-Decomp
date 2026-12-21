@@ -353,7 +353,7 @@ func    pmg_end_frame
     li32    r4, 0x800740
     cmpw    r3, r4
     ble     .L_5254
-    addr    r3, D_74B90                     # "PMG ERROR:TOO MANY VIEWPORT"
+    addr    r3, pmg_error_too_many_text     # "PMG ERROR:TOO MANY VIEWPORT"
     putw    r3, pmg_error_text
 .L_5250:
     b       .L_5250
@@ -362,7 +362,7 @@ func    pmg_end_frame
     li32    r4, 0x802A80
     cmpw    r3, r4
     ble     .L_5280
-    addr    r3, D_74BAC                     # "PMG ERROR:TOO MANY CULLING NODE"
+    addr    r3, pmg_error_too_many_text_2   # "PMG ERROR:TOO MANY CULLING NODE"
     putw    r3, pmg_error_text
 .L_527C:
     b       .L_527C
@@ -371,7 +371,7 @@ func    pmg_end_frame
     li      r4, 750
     cmpw    r3, r4
     ble     .L_52A8
-    addr    r3, D_74BCC                     # "PMG ERROR:TOO MANY MATRIX"
+    addr    r3, pmg_error_too_many_text_3   # "PMG ERROR:TOO MANY MATRIX"
     putw    r3, pmg_error_text
 .L_52A4:
     b       .L_52A4
@@ -382,7 +382,7 @@ func    pmg_end_frame
     getw    r4, pmg_copy_next
     cmpw    r4, r3
     ble     .L_52E0
-    addr    r3, D_74BE6                     # "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
+    addr    r3, pmg_error_too_many_text_4   # "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
     putw    r3, pmg_error_text
 .L_52DC:
     b       .L_52DC
@@ -404,7 +404,7 @@ func    pmg_end_frame
     pop     r16, r17, r18, r19
     cmpw    r3, r4
     ble     .L_535C
-    addr    r3, D_74C07                     # "PMG ERROR:TOO MANY SIBTBL_?"
+    addr    r3, pmg_error_too_many_text_5   # "PMG ERROR:TOO MANY SIBTBL_?"
     putw    r3, pmg_error_text
 .L_5358:
     b       .L_5358
@@ -415,7 +415,7 @@ func    pmg_end_frame
     li32    r4, 0x805DA8
     cmpw    r3, r4
     ble     .L_5390
-    addr    r3, D_74C23                     # "PMG ERROR:TOO MANY SIBTBL_15"
+    addr    r3, pmg_error_too_many_text_6   # "PMG ERROR:TOO MANY SIBTBL_15"
     putw    r3, pmg_error_text
 .L_538C:
     b       .L_538C

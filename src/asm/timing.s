@@ -113,7 +113,7 @@ func    end_frame
     li      r3, 0x43E8
     subf    r31, r31, r3
     addi    r1, r1, -16
-    addr    r3, D_88190                     # "POWER:%8d"
+    addr    r3, power_text                  # "POWER:%8d"
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 42
@@ -121,7 +121,7 @@ func    end_frame
     addi    r1, r1, 16
     getb    r31, false_frames
     addi    r1, r1, -16
-    addr    r3, D_8819A                     # "FALSE:%8d"
+    addr    r3, false_text                  # "FALSE:%8d"
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 43
@@ -129,7 +129,7 @@ func    end_frame
     addi    r1, r1, 16
     getw    r31, poly_count
     addi    r1, r1, -16
-    addr    r3, D_881A4                     # " POLY:%8d"
+    addr    r3, poly_text                   # " POLY:%8d"
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 44
@@ -142,7 +142,7 @@ func    end_frame
     fmuls   f1, f1, f12
     ftoi    r31, f1
     addi    r1, r1, -16
-    addr    r3, D_881AE                     # "   GP:%8d"
+    addr    r3, gp_text                     # "   GP:%8d"
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 45
@@ -153,7 +153,7 @@ func    end_frame
     fmuls   f1, f1, f12
     ftoi    r31, f1
     addi    r1, r1, -16
-    addr    r3, D_881B8                     # "   DP:%8d"
+    addr    r3, dp_text                     # "   DP:%8d"
     addi    r4, r31, 0
     li      r5, 45
     li      r6, 46

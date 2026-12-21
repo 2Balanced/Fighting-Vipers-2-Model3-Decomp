@@ -684,7 +684,7 @@ func    update_debug_switches
     beq     .L_20B54
     lis     r3, 0x6500
     or      r31, r31, r3
-    print   D_8C9A4, 50, 0                  # "DEBUG MODE"
+    print   debug_mode_text, 50, 0          # "DEBUG MODE"
     b       .L_20BEC
 .L_20B54:
     lis     r3, 0x6500
@@ -777,102 +777,102 @@ entry   western_effects
     .byte   21, 28, 29, 30, 31, 32, 42, 43, 0
 
 # ROOM_00: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1154C9
+entry   room_00_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 12, 13, 14, 16, 18, 19, 20
     .byte   21, 28, 29, 30, 31, 32, 43, 0
 
 # FURNACE: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1154E1
+entry   furnace_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 10, 11, 13, 14, 16, 18, 19, 21
     .byte   23, 28, 29, 30, 31, 32, 43, 0
 
 # STORE: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1154F9
+entry   store_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 22
     .byte   21, 27, 28, 29, 30, 31, 32, 43, 0
 
 # DAM: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_115512
+entry   dam_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 21, 24
     .byte   26, 28, 29, 30, 31, 32, 43, 0
 
 # AC_CARRIER: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_11552A
+entry   ac_carrier_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 21
     .byte   27, 28, 29, 30, 31, 32, 43, 0
 
 # GREAT_BM: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_115542
+entry   great_bm_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 21
     .byte   28, 29, 30, 31, 32, 33, 43, 44, 0
 
 # MUSEUM: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_11555B
+entry   museum_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 21
     .byte   28, 29, 30, 31, 32, 36, 43, 0
 
 # HANGAR: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_115573
+entry   hangar_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 21
     .byte   28, 29, 30, 31, 32, 27, 43, 0
 
 # CAPSULE: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_11558B
+entry   capsule_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 20, 21
     .byte   28, 29, 30, 31, 32, 43, 0
 
 # TOWER, BUILDING: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155A2
+entry   tower_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 11, 13, 14, 16, 18, 19, 21, 28
     .byte   29, 30, 31, 32, 43, 0
 
 # FINISH00: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155B8
+entry   finish00_effects
     .byte   17, 0
 
 # FINISH01: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155BA
+entry   finish01_effects
     .byte   15, 0
 
 # FINISH02: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155BC
+entry   finish02_effects
     .byte   25, 0
 
 # FINISH03: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155BE
+entry   finish03_effects
     .byte   34, 0
 
 # FINISH04: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155C0
+entry   finish04_effects
     .byte   35, 0
 
 # FINISH05: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155C2
+entry   finish05_effects
     .byte   37, 0
 
 # ADV_SQUARE: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155C4
+entry   adv_square_effects
     .byte   38, 0
 
 # ADV_TOWER: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155C6
+entry   adv_tower_effects
     .byte   39, 0
 
 # ADV_DAM: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155C8
+entry   adv_dam_effects
     .byte   40, 0
 
 # ADV_BM: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155CA
+entry   adv_bm_effects
     .byte   41, 0
 
 # ADV_SQUARE2: effects of the stage, ended by 0; each number is the effect's plus 1.
-entry   D_1155CC
+entry   adv_square2_effects
     .byte   38, 0
 
 # TEST, ADV_TOWER2, ADV_DAM2, SELECT: effects of the stage, ended by 0; each number is the effect's
 # plus 1.
-entry   D_1155CE
+entry   no_stage_effects
     .space  2
 
 # The button words: held, just pressed, just let go.

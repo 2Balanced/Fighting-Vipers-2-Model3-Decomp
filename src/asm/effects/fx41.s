@@ -286,61 +286,61 @@ entry   fx41_shrink_step
 # The pieces of each thing a fighter can be thrown into, by its number (0x5DFC of the fighter).
 # Used by fx41_start_pieces.
 entry   fx41_piece_lists
-    .4byte  D_12EF10, D_12EF64, D_12EFB8, D_12F00C, D_12F034, D_12F034
-    .4byte  D_12F034, D_12F088, D_12F088, D_12F0CC, D_12F120, D_12F144
-    .4byte  D_12F158, D_12F170, D_12F1A0, D_12F1A8
+    .4byte  fx41_pieces_0, fx41_pieces_1, fx41_pieces_2, fx41_pieces_3, fx41_pieces_4, fx41_pieces_4
+    .4byte  fx41_pieces_4, fx41_pieces_7, fx41_pieces_7, fx41_pieces_9, fx41_pieces_10, fx41_pieces_11
+    .4byte  fx41_pieces_12, fx41_pieces_13, fx41_pieces_14, fx41_pieces_15
 
 # The lists: a model for each piece, ended by -1.
-entry   D_12EF10
+entry   fx41_pieces_0
     .4byte  1961, 1961, 1961, 1961, 1961, 1952, 1952, 1952
     .4byte  1952, 1952, 1952, 1952, 1952, 1945, 1938, 1938
     .4byte  1938, 1938, 1938, 1938, -1
 
-entry   D_12EF64
+entry   fx41_pieces_1
     .4byte  1960, 1960, 1960, 1960, 1960, 1960, 1951, 1951
     .4byte  1951, 1951, 1951, 1951, 1951, 1951, 1951, 1951
     .4byte  1944, 1944, 1937, 1937, -1
 
-entry   D_12EFB8
+entry   fx41_pieces_2
     .4byte  1963, 1963, 1963, 1963, 1963, 1963, 1955, 1955
     .4byte  1955, 1955, 1955, 1955, 1955, 1955, 1947, 1947
     .4byte  1940, 1940, 1940, 1940, -1
 
-entry   D_12F00C
+entry   fx41_pieces_3
     .4byte  1953, 1953, 1953, 1953, 1953, 1953, 1953, 1953
     .4byte  1953, -1
 
-entry   D_12F034
+entry   fx41_pieces_4
     .4byte  1958, 1958, 1958, 1949, 1949, 1949, 1949, 1949
     .4byte  1943, 1943, 1958, 1958, 1958, 1949, 1949, 1949
     .4byte  1949, 1949, 1943, 1943, -1
 
-entry   D_12F088
+entry   fx41_pieces_7
     .4byte  1959, 1959, 1959, 1950, 1950, 1950, 1950, 1950
     .4byte  1959, 1959, 1959, 1950, 1950, 1950, 1950, 1950
     .4byte  -1
 
-entry   D_12F0CC
+entry   fx41_pieces_9
     .4byte  1956, 1956, 1956, 1956, 1956, 1948, 1948, 1948
     .4byte  1948, 1948, 1948, 1948, 1948, 1941, 1934, 1927
     .4byte  1927, 1927, 1927, 1927, -1
 
-entry   D_12F120
+entry   fx41_pieces_10
     .4byte  1995, 1995, 1995, 1995, 1995, 1995, 1995, 1995
     .4byte  -1
 
-entry   D_12F144
+entry   fx41_pieces_11
     .4byte  1996, 1996, 1996, 1996, -1
 
-entry   D_12F158
+entry   fx41_pieces_12
     .4byte  1990, 1997, 1981, 1984, 1978, -1
 
-entry   D_12F170
+entry   fx41_pieces_13
     .4byte  1998, 1998, 1998, 1982, 1982, 1982, 1982, 1982
     .4byte  1982, 1982, 1982, -1
 
-entry   D_12F1A0
+entry   fx41_pieces_14
     .4byte  1993, -1
 
-entry   D_12F1A8
+entry   fx41_pieces_15
     .4byte  1994, -1

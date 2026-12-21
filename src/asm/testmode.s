@@ -64,8 +64,8 @@ entry   lbl_EA48                            # test state 2
     li      r3, 0
     putb    r3, test_step
     bl      clear_text_layer
-    print   D_881C2, 20, 5                  # "CPU ROM TEST"
-    print   D_881CF, 15, 45                 # "TESTING NOW"
+    print   cpu_rom_test_text, 20, 5        # "CPU ROM TEST"
+    print   testing_now_text_2, 15, 45      # "TESTING NOW"
     b       lbl_E6F4
 entry   lbl_EAC8                            # test state 3
     enter
@@ -85,7 +85,7 @@ entry   lbl_EAC8                            # test state 3
 func    cpu_rom_test_step
     enter
     bl      test_roms
-    print   D_881DB, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
+    print   press_test_button_to_text, 15, 45  # "PRESS TEST BUTTON TO CONTINUE"
     addb    test_step, 1
     return
 
@@ -101,8 +101,8 @@ func    cpu_ram_test_title
 .L_EBA0:
     addb    test_step, 1
     bl      clear_text_layer
-    print   D_881F9, 20, 5                  # "CPU RAM TEST"
-    print   D_88206, 15, 45                 # "TESTING NOW"
+    print   cpu_ram_test_text, 20, 5        # "CPU RAM TEST"
+    print   testing_now_text_3, 15, 45      # "TESTING NOW"
 .L_EC10:
     return
 
@@ -110,7 +110,7 @@ func    cpu_ram_test_title
 func    cpu_ram_test_step
     enter
     bl      test_rams
-    print   D_88212, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+    print   press_test_button_to_text_2, 15, 45  # "PRESS TEST BUTTON TO EXIT"
     addb    test_step, 1
     return
 
@@ -137,8 +137,8 @@ func    test_mode_video_states
     li      r3, 0
     putb    r3, test_step
     bl      clear_text_layer
-    print   D_8822C, 20, 5                  # "VIDEO ROM TEST"
-    print   D_8823B, 15, 45                 # "TESTING NOW"
+    print   video_rom_test_text, 20, 5      # "VIDEO ROM TEST"
+    print   testing_now_text_4, 15, 45      # "TESTING NOW"
     b       lbl_E6F4
 entry   lbl_ED4C                            # test state 5
     enter
@@ -158,7 +158,7 @@ entry   lbl_ED4C                            # test state 5
 func    video_rom_test_step
     enter
     bl      test_vroms
-    print   D_88247, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
+    print   press_test_button_to_text_3, 15, 45  # "PRESS TEST BUTTON TO CONTINUE"
     addb    test_step, 1
     return
 
@@ -174,8 +174,8 @@ func    video_ram_test_title
 .L_EE24:
     addb    test_step, 1
     bl      clear_text_layer
-    print   D_88265, 20, 5                  # "VIDEO RAM TEST"
-    print   D_88274, 15, 45                 # "TESTING NOW"
+    print   video_ram_test_text, 20, 5      # "VIDEO RAM TEST"
+    print   testing_now_text_5, 15, 45      # "TESTING NOW"
 .L_EE94:
     return
 
@@ -186,6 +186,6 @@ func    video_ram_test_step
     bl      test_memories
     bl      tilemap_show_crom_picture
     bl      send_layer_2
-    print   D_88280, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+    print   press_test_button_to_text_4, 15, 45  # "PRESS TEST BUTTON TO EXIT"
     addb    test_step, 1
     return

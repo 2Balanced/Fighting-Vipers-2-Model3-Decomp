@@ -5,7 +5,7 @@
 # The camera, and with it the whole picture: once a frame the task "camera" moves the camera and
 # then draws effects, fighters and stage in their order, with their light. What the camera does is
 # its mode, a number from 0 to 40 at 0xE2 of its record; cam_mode_routines has the routine for
-# each. The game has names for the modes, for its debug window CAMERA_INFO (D_7A47C), and the
+  # each. The game has names for the modes, for its debug window CAMERA_INFO (D_7A47C), and the
 # routines are named after them: cam_game follows the fight, cam_set shows the scene before it,
 # cam_s_replay and cam_replay the replays, cam_nage a throw, cam_victory the winner. Most modes
 # come in two halves: _init sets up and goes on to the other. PROTO1 and PROTO2 are trials; PROTO2
@@ -1664,67 +1664,67 @@ func    cam_test
     lfs     f16, 0xD0(r12)
     lfs     f17, 0xD4(r12)
     addi    r1, r1, -16
-    addr    r3, D_888BA                     # "xpos  %8f"
+    addr    r3, xpos_text                   # "xpos  %8f"
     fmr     f1, f12
     li      r4, 2
     li      r5, 7
     bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
-    addr    r3, D_888C4                     # "ypos  %8f"
+    addr    r3, ypos_text                   # "ypos  %8f"
     fmr     f1, f13
     li      r4, 2
     li      r5, 8
     bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
-    addr    r3, D_888CE                     # "zpos  %8f"
+    addr    r3, zpos_text                   # "zpos  %8f"
     fmr     f1, f14
     li      r4, 2
     li      r5, 9
     bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
-    addr    r3, D_888D8                     # "ixpos %8f"
+    addr    r3, ixpos_text                  # "ixpos %8f"
     fmr     f1, f15
     li      r4, 2
     li      r5, 10
     bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
-    addr    r3, D_888E2                     # "iypos %8f"
+    addr    r3, iypos_text                  # "iypos %8f"
     fmr     f1, f16
     li      r4, 2
     li      r5, 11
     bl      print_float
     addi    r1, r1, 16
     addi    r1, r1, -16
-    addr    r3, D_888EC                     # "izpos %8f"
+    addr    r3, izpos_text                  # "izpos %8f"
     fmr     f1, f17
     li      r4, 2
     li      r5, 12
     bl      print_float
     addi    r1, r1, 16
-    print   D_888F6, 2, 3                   # "camera test mode"
-    print   D_88907, 2, 4                   # "speed change(1p:G double click)"
+    print   camera_test_mode_text, 2, 3     # "camera test mode"
+    print   speed_change_1p_g_double_text_2, 2, 4  # "speed change(1p:G double click)"
     getf    f1, test_step_size
     addi    r1, r1, -16
-    addr    r3, D_88927                     # "SPD: %8f"
+    addr    r3, spd_text_2                  # "SPD: %8f"
     li      r4, 2
     li      r5, 5
     bl      print_float
     addi    r1, r1, 16
-    print   D_88930, 35, 3                  # "xpos        (1p: L  , R  )"
-    print   D_8894B, 35, 4                  # "ypos        (1p: U  , D  )"
-    print   D_88966, 35, 5                  # "zpos        (1p:PK+U,PK+D)"
-    print   D_88981, 35, 6                  # "ixpos       (2p: U  , D  )"
-    print   D_8899C, 35, 7                  # "iypos       (2p: L  , R  )"
-    print   D_889B7, 35, 8                  # "izpos       (2p:PK+L,PK+R)"
-    print   D_889D2, 35, 9                  # "speed up pos(1p: G       )"
-    print   D_889ED, 35, 11                 # "all pos clr (1p: PK+S    )"
-    print   D_88A08, 35, 13                 # "1P look     (2p: P+S     )"
-    print   D_88A23, 35, 14                 # "2P look     (2p: K+S     )"
-    print   D_88A3E, 35, 15                 # "center look (2p: PK+S    )"
+    print   xpos_1p_l_r_text_2, 35, 3       # "xpos        (1p: L  , R  )"
+    print   ypos_1p_u_d_text_2, 35, 4       # "ypos        (1p: U  , D  )"
+    print   zpos_1p_pk_u_pk_d_text_2, 35, 5  # "zpos        (1p:PK+U,PK+D)"
+    print   ixpos_2p_u_d_text, 35, 6        # "ixpos       (2p: U  , D  )"
+    print   iypos_2p_l_r_text, 35, 7        # "iypos       (2p: L  , R  )"
+    print   izpos_2p_pk_l_pk_r_text, 35, 8  # "izpos       (2p:PK+L,PK+R)"
+    print   speed_up_pos_1p_g_text_2, 35, 9  # "speed up pos(1p: G       )"
+    print   all_pos_clr_1p_pk_s_text, 35, 11  # "all pos clr (1p: PK+S    )"
+    print   text_1p_look_2p_p_s, 35, 13     # "1P look     (2p: P+S     )"
+    print   text_2p_look_2p_k_s, 35, 14     # "2P look     (2p: K+S     )"
+    print   center_look_2p_pk_s_text, 35, 15  # "center look (2p: PK+S    )"
     lfs     f1, 0xC0(r12)
     lfs     f2, 0xC4(r12)
     lfs     f3, 0xC8(r12)
@@ -5102,631 +5102,1291 @@ entry   cam_marker_size_time
 # The tracks of the camera for the pictures after a super K.O., by sko_camera_track.
 # Used by cam_super_ko.
 entry   sko_camera_tracks
-    .4byte  D_111874, D_1118B8, D_1118FC, D_111940, D_111984, D_1119C8
-    .4byte  D_1119C8
+    .4byte  sko_0_track, sko_1_track, sko_2_track, sko_3_track, sko_4_track, sko_5_track
+    .4byte  sko_5_track
 
 # Track 0 of sko_camera_tracks.
-entry   D_111874
-    .4byte  0, D_291CF8, D_291D18, D_291D1C, D_291D3C, D_291D40
-    .4byte  D_291D60, D_291D64, D_291D74, D_291D78, D_291D88, D_291D8C
-    .4byte  D_291D9C, D_291DA0, D_291DB0, D_291DB4, D_291DC4
+entry   sko_0_track
+    .4byte  0, sko_0_x, sko_0_x_n, sko_0_y, sko_0_y_n, sko_0_z
+    .4byte  sko_0_z_n, sko_0_at_x, sko_0_at_x_n, sko_0_at_y, sko_0_at_y_n, sko_0_at_z
+    .4byte  sko_0_at_z_n, sko_0_view_ang, sko_0_view_ang_n, sko_0_zang, sko_0_zang_n
 
 # Track 1 of sko_camera_tracks.
-entry   D_1118B8
-    .4byte  0, D_291DC8, D_291E08, D_291E0C, D_291E4C, D_291E50
-    .4byte  D_291E90, D_291E94, D_291EC4, D_291EC8, D_291EF8, D_291EFC
-    .4byte  D_291F2C, D_291F30, D_291F40, D_291F44, D_291F54
+entry   sko_1_track
+    .4byte  0, sko_1_x, sko_1_x_n, sko_1_y, sko_1_y_n, sko_1_z
+    .4byte  sko_1_z_n, sko_1_at_x, sko_1_at_x_n, sko_1_at_y, sko_1_at_y_n, sko_1_at_z
+    .4byte  sko_1_at_z_n, sko_1_view_ang, sko_1_view_ang_n, sko_1_zang, sko_1_zang_n
 
 # Track 2 of sko_camera_tracks.
-entry   D_1118FC
-    .4byte  0, D_28B6AC, D_28B6CC, D_28B6D0, D_28B6F0, D_28B6F4
-    .4byte  D_28B714, D_28B718, D_28B728, D_28B72C, D_28B73C, D_28B740
-    .4byte  D_28B750, D_28B754, D_28B764, D_28B768, D_28B778
+entry   sko_2_track
+    .4byte  0, sko_2_x, sko_2_x_n, sko_2_y, sko_2_y_n, sko_2_z
+    .4byte  sko_2_z_n, sko_2_at_x, sko_2_at_x_n, sko_2_at_y, sko_2_at_y_n, sko_2_at_z
+    .4byte  sko_2_at_z_n, sko_2_view_ang, sko_2_view_ang_n, sko_2_zang, sko_2_zang_n
 
 # Track 3 of sko_camera_tracks.
-entry   D_111940
-    .4byte  0, D_28A7B8, D_28A7F8, D_28A7FC, D_28A83C, D_28A840
-    .4byte  D_28A880, D_28A884, D_28A8B4, D_28A8B8, D_28A8E8, D_28A8EC
-    .4byte  D_28A91C, D_28A920, D_28A930, D_28A934, D_28A964
+entry   sko_3_track
+    .4byte  0, sko_3_x, sko_3_x_n, sko_3_y, sko_3_y_n, sko_3_z
+    .4byte  sko_3_z_n, sko_3_at_x, sko_3_at_x_n, sko_3_at_y, sko_3_at_y_n, sko_3_at_z
+    .4byte  sko_3_at_z_n, sko_3_view_ang, sko_3_view_ang_n, sko_3_zang, sko_3_zang_n
 
 # Track 4 of sko_camera_tracks.
-entry   D_111984
-    .4byte  0, D_28B5AC, D_28B5CC, D_28B5D0, D_28B5F0, D_28B5F4
-    .4byte  D_28B614, D_28B618, D_28B638, D_28B63C, D_28B65C, D_28B660
-    .4byte  D_28B680, D_28B684, D_28B694, D_28B698, D_28B6A8
+entry   sko_4_track
+    .4byte  0, sko_4_x, sko_4_x_n, sko_4_y, sko_4_y_n, sko_4_z
+    .4byte  sko_4_z_n, sko_4_at_x, sko_4_at_x_n, sko_4_at_y, sko_4_at_y_n, sko_4_at_z
+    .4byte  sko_4_at_z_n, sko_4_view_ang, sko_4_view_ang_n, sko_4_zang, sko_4_zang_n
 
 # Track 5 of sko_camera_tracks.
-entry   D_1119C8
-    .2byte  256, 0; .4byte  D_28B4BC, D_28B4DC, D_28B4E0, D_28B510, D_28B514, D_28B544, D_28B548
-        .4byte  D_28B558, D_28B55C, D_28B56C, D_28B570, D_28B580, D_28B584, D_28B594, D_28B598, D_28B5A8
-entry   D_111A0C
-    .2byte  256, 0; .4byte  D_285318, D_285368, D_28536C, D_2853BC, D_2853C0, D_285450, D_285454
-        .4byte  D_2854A4, D_2854A8, D_2854F8, D_2854FC, D_28554C, D_285550, D_2855A0, D_2855A4, D_2855F4
-entry   D_111A50
-    .2byte  256, 0; .4byte  D_287A18, D_287A58, D_287A5C, D_287A9C, D_287AA0, D_287AE0, D_287AE4
-        .4byte  D_287B24, D_287B28, D_287B68, D_287B6C, D_287BAC, D_287BB0, D_287BF0, D_287BF4, D_287C34
-entry   D_111A94
-    .2byte  256, 0; .4byte  D_2883E8, D_288448, D_28844C, D_2884AC, D_2884B0, D_288510, D_288514
-        .4byte  D_288574, D_288578, D_2885D8, D_2885DC, D_28863C, D_288640, D_2886A0, D_2886A4, D_288704
-entry   D_111AD8
-    .2byte  256, 0; .4byte  D_288708, D_288778, D_28877C, D_2887EC, D_2887F0, D_288860, D_288864
-        .4byte  D_2888D4, D_2888D8, D_288948, D_28894C, D_2889CC, D_2889D0, D_288A40, D_288A44, D_288AB4
-entry   D_111B1C
-    .2byte  256, 0; .4byte  D_287678, D_2876E8, D_2876EC, D_28775C, D_287760, D_2877D0, D_2877D4
-        .4byte  D_287844, D_287848, D_2878B8, D_2878BC, D_28792C, D_287930, D_2879A0, D_2879A4, D_287A14
-entry   D_111B60
-    .2byte  256, 0; .4byte  D_288AB8, D_288B28, D_288B2C, D_288B9C, D_288BA0, D_288C10, D_288C14
-        .4byte  D_288C84, D_288C88, D_288CF8, D_288CFC, D_288D6C, D_288D70, D_288DE0, D_288DE4, D_288E54
-entry   D_111BA4
-    .2byte  256, 0; .4byte  D_2855F8, D_285668, D_28566C, D_2856DC, D_2856E0, D_285750, D_285754
-        .4byte  D_2857C4, D_2857C8, D_285838, D_28583C, D_2858AC, D_2858B0, D_285920, D_285924, D_285994
-entry   D_111BE8
-    .2byte  256, 0; .4byte  D_288E58, D_288EB8, D_288EBC, D_288F1C, D_288F20, D_288F80, D_288F84
-        .4byte  D_288FE4, D_288FE8, D_289048, D_28904C, D_2890AC, D_2890B0, D_289110, D_289114, D_289174
-entry   D_111C2C
-    .2byte  256, 0; .4byte  D_289178, D_289298, D_28929C, D_2893BC, D_2893C0, D_2894E0, D_2894E4
-        .4byte  D_289604, D_289608, D_289728, D_28972C, D_28984C, D_289850, D_289970, D_289974, D_289A94
-entry   D_111C70
-    .2byte  256, 0; .4byte  D_285998, D_285A08, D_285A0C, D_285A7C, D_285A80, D_285AF0, D_285AF4
-        .4byte  D_285B64, D_285B68, D_285BD8, D_285BDC, D_285C4C, D_285C50, D_285CC0, D_285CC4, D_285D34
-entry   D_111CB4
-    .2byte  256, 0; .4byte  D_289A98, D_289AF8, D_289AFC, D_289B5C, D_289B60, D_289BC0, D_289BC4
-        .4byte  D_289C24, D_289C28, D_289C88, D_289C8C, D_289CEC, D_289CF0, D_289D50, D_289D54, D_289DB4
-entry   D_111CF8
-    .2byte  256, 0; .4byte  D_289DB8, D_289E28, D_289E2C, D_289E9C, D_289EA0, D_289F10, D_289F14
-        .4byte  D_289F84, D_289F88, D_289FF8, D_289FFC, D_28A06C, D_28A070, D_28A0E0, D_28A0E4, D_28A154
-entry   D_111D3C
-    .2byte  256, 0; .4byte  D_28A158, D_28A178, D_28A17C, D_28A19C, D_28A1A0, D_28A1C0, D_28A1C4
-        .4byte  D_28A1E4, D_28A1E8, D_28A208, D_28A20C, D_28A22C, D_28A230, D_28A250, D_28A254, D_28A274
-entry   D_111D80
-    .2byte  256, 0; .4byte  D_28A278, D_28A2B8, D_28A2BC, D_28A2FC, D_28A300, D_28A340, D_28A344
-        .4byte  D_28A384, D_28A388, D_28A3C8, D_28A3CC, D_28A40C, D_28A410, D_28A450, D_28A454, D_28A494
-entry   D_111DC4
-    .2byte  256, 0; .4byte  D_28A498, D_28A4F8, D_28A4FC, D_28A55C, D_28A560, D_28A5C0, D_28A5C4
-        .4byte  D_28A624, D_28A628, D_28A688, D_28A68C, D_28A6EC, D_28A6F0, D_28A750, D_28A754, D_28A7B4
-    .2byte  256, 0; .4byte  D_28E3B8, D_28E408, D_28E40C, D_28E43C, D_28E440, D_28E470, D_28E474
-        .4byte  D_28E494, D_28E498, D_28E4B8, D_28E4BC, D_28E4DC, D_28E4E0, D_28E500, D_28E504, D_28E524
+entry   sko_5_track
+    .2byte  256, 0; .4byte  sko_5_x, sko_5_x_n, sko_5_y, sko_5_y_n, sko_5_z, sko_5_z_n, sko_5_at_x
+        .4byte  sko_5_at_x_n, sko_5_at_y, sko_5_at_y_n, sko_5_at_z, sko_5_at_z_n, sko_5_view_ang
+        .4byte  sko_5_view_ang_n, sko_5_zang, sko_5_zang_n
+entry   scene_9_track
+    .2byte  256, 0
+        .4byte  scene_9_x, scene_9_x_n, scene_9_y, scene_9_y_n, scene_9_z, scene_9_z_n, scene_9_at_x
+        .4byte  scene_9_at_x_n, scene_9_at_y, scene_9_at_y_n, scene_9_at_z, scene_9_at_z_n
+        .4byte  scene_9_view_ang, scene_9_view_ang_n, scene_9_zang, scene_9_zang_n
+entry   scene_14_track
+    .2byte  256, 0
+        .4byte  scene_14_x, scene_14_x_n, scene_14_y, scene_14_y_n, scene_14_z, scene_14_z_n
+        .4byte  scene_14_at_x, scene_14_at_x_n, scene_14_at_y, scene_14_at_y_n, scene_14_at_z
+        .4byte  scene_14_at_z_n, scene_14_view_ang, scene_14_view_ang_n, scene_14_zang, scene_14_zang_n
+entry   scene_1_track
+    .2byte  256, 0
+        .4byte  scene_1_x, scene_1_x_n, scene_1_y, scene_1_y_n, scene_1_z, scene_1_z_n, scene_1_at_x
+        .4byte  scene_1_at_x_n, scene_1_at_y, scene_1_at_y_n, scene_1_at_z, scene_1_at_z_n
+        .4byte  scene_1_view_ang, scene_1_view_ang_n, scene_1_zang, scene_1_zang_n
+entry   scene_5_track
+    .2byte  256, 0
+        .4byte  scene_5_x, scene_5_x_n, scene_5_y, scene_5_y_n, scene_5_z, scene_5_z_n, scene_5_at_x
+        .4byte  scene_5_at_x_n, scene_5_at_y, scene_5_at_y_n, scene_5_at_z, scene_5_at_z_n
+        .4byte  scene_5_view_ang, scene_5_view_ang_n, scene_5_zang, scene_5_zang_n
+entry   scene_4_track
+    .2byte  256, 0
+        .4byte  scene_4_x, scene_4_x_n, scene_4_y, scene_4_y_n, scene_4_z, scene_4_z_n, scene_4_at_x
+        .4byte  scene_4_at_x_n, scene_4_at_y, scene_4_at_y_n, scene_4_at_z, scene_4_at_z_n
+        .4byte  scene_4_view_ang, scene_4_view_ang_n, scene_4_zang, scene_4_zang_n
+entry   scene_6_track
+    .2byte  256, 0
+        .4byte  scene_6_x, scene_6_x_n, scene_6_y, scene_6_y_n, scene_6_z, scene_6_z_n, scene_6_at_x
+        .4byte  scene_6_at_x_n, scene_6_at_y, scene_6_at_y_n, scene_6_at_z, scene_6_at_z_n
+        .4byte  scene_6_view_ang, scene_6_view_ang_n, scene_6_zang, scene_6_zang_n
+entry   scene_13_track
+    .2byte  256, 0
+        .4byte  scene_13_x, scene_13_x_n, scene_13_y, scene_13_y_n, scene_13_z, scene_13_z_n
+        .4byte  scene_13_at_x, scene_13_at_x_n, scene_13_at_y, scene_13_at_y_n, scene_13_at_z
+        .4byte  scene_13_at_z_n, scene_13_view_ang, scene_13_view_ang_n, scene_13_zang, scene_13_zang_n
+entry   scene_2_track
+    .2byte  256, 0
+        .4byte  scene_2_x, scene_2_x_n, scene_2_y, scene_2_y_n, scene_2_z, scene_2_z_n, scene_2_at_x
+        .4byte  scene_2_at_x_n, scene_2_at_y, scene_2_at_y_n, scene_2_at_z, scene_2_at_z_n
+        .4byte  scene_2_view_ang, scene_2_view_ang_n, scene_2_zang, scene_2_zang_n
+entry   scene_8_track
+    .2byte  256, 0
+        .4byte  scene_8_x, scene_8_x_n, scene_8_y, scene_8_y_n, scene_8_z, scene_8_z_n, scene_8_at_x
+        .4byte  scene_8_at_x_n, scene_8_at_y, scene_8_at_y_n, scene_8_at_z, scene_8_at_z_n
+        .4byte  scene_8_view_ang, scene_8_view_ang_n, scene_8_zang, scene_8_zang_n
+entry   scene_10_track
+    .2byte  256, 0
+        .4byte  scene_10_x, scene_10_x_n, scene_10_y, scene_10_y_n, scene_10_z, scene_10_z_n
+        .4byte  scene_10_at_x, scene_10_at_x_n, scene_10_at_y, scene_10_at_y_n, scene_10_at_z
+        .4byte  scene_10_at_z_n, scene_10_view_ang, scene_10_view_ang_n, scene_10_zang, scene_10_zang_n
+entry   scene_3_track
+    .2byte  256, 0
+        .4byte  scene_3_x, scene_3_x_n, scene_3_y, scene_3_y_n, scene_3_z, scene_3_z_n, scene_3_at_x
+        .4byte  scene_3_at_x_n, scene_3_at_y, scene_3_at_y_n, scene_3_at_z, scene_3_at_z_n
+        .4byte  scene_3_view_ang, scene_3_view_ang_n, scene_3_zang, scene_3_zang_n
+entry   scene_12_track
+    .2byte  256, 0
+        .4byte  scene_12_x, scene_12_x_n, scene_12_y, scene_12_y_n, scene_12_z, scene_12_z_n
+        .4byte  scene_12_at_x, scene_12_at_x_n, scene_12_at_y, scene_12_at_y_n, scene_12_at_z
+        .4byte  scene_12_at_z_n, scene_12_view_ang, scene_12_view_ang_n, scene_12_zang, scene_12_zang_n
+entry   scene_11_track
+    .2byte  256, 0
+        .4byte  scene_11_x, scene_11_x_n, scene_11_y, scene_11_y_n, scene_11_z, scene_11_z_n
+        .4byte  scene_11_at_x, scene_11_at_x_n, scene_11_at_y, scene_11_at_y_n, scene_11_at_z
+        .4byte  scene_11_at_z_n, scene_11_view_ang, scene_11_view_ang_n, scene_11_zang, scene_11_zang_n
+entry   scene_7_track
+    .2byte  256, 0
+        .4byte  scene_7_x, scene_7_x_n, scene_7_y, scene_7_y_n, scene_7_z, scene_7_z_n, scene_7_at_x
+        .4byte  scene_7_at_x_n, scene_7_at_y, scene_7_at_y_n, scene_7_at_z, scene_7_at_z_n
+        .4byte  scene_7_view_ang, scene_7_view_ang_n, scene_7_zang, scene_7_zang_n
+entry   scene_0_track
+    .2byte  256, 0
+        .4byte  scene_0_x, scene_0_x_n, scene_0_y, scene_0_y_n, scene_0_z, scene_0_z_n, scene_0_at_x
+        .4byte  scene_0_at_x_n, scene_0_at_y, scene_0_at_y_n, scene_0_at_z, scene_0_at_z_n
+        .4byte  scene_0_view_ang, scene_0_view_ang_n, scene_0_zang, scene_0_zang_n
+    .2byte  256, 0
+        .4byte  scene_0_b_x, scene_0_b_x_n, scene_0_b_y, scene_0_b_y_n, scene_0_b_z, scene_0_b_z_n
+        .4byte  scene_0_b_at_x, scene_0_b_at_x_n, scene_0_b_at_y, scene_0_b_at_y_n, scene_0_b_at_z
+        .4byte  scene_0_b_at_z_n, scene_0_b_view_ang, scene_0_b_view_ang_n, scene_0_b_zang
+        .4byte  scene_0_b_zang_n
 
 # The track of the replay in the attract mode; a second one follows that nothing uses.
 # Used by cam_adv_replay.
 entry   adv_replay_track
-    .byte   0, 0, 0, 0; .4byte  D_287070, D_287180, D_287184, D_2871A4, D_2871A8, D_2872B8, D_2872BC
-        .4byte  D_2872DC, D_2872E0, D_287300, D_287304, D_287324, D_287328, D_287348, D_28734C, D_28736C
-    .byte   1, 0, 0, 0; .4byte  D_287370, D_287390, D_287394, D_2873B4, D_2873B8, D_2873D8, D_2873DC
-        .4byte  D_28740C, D_287410, D_287430, D_287434, D_287454, D_279C08, D_279C18, D_279C1C, D_279C2C
+    .byte   0, 0, 0, 0
+        .4byte  adv_replay_0_x, adv_replay_0_x_n, adv_replay_0_y, adv_replay_0_y_n, adv_replay_0_z
+        .4byte  adv_replay_0_z_n, adv_replay_0_at_x, adv_replay_0_at_x_n, adv_replay_0_at_y
+        .4byte  adv_replay_0_at_y_n, adv_replay_0_at_z, adv_replay_0_at_z_n, adv_replay_0_view_ang
+        .4byte  adv_replay_0_view_ang_n, adv_replay_0_zang, adv_replay_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  adv_replay_1_x, adv_replay_1_x_n, adv_replay_1_y, adv_replay_1_y_n, adv_replay_1_z
+        .4byte  adv_replay_1_z_n, adv_replay_1_at_x, adv_replay_1_at_x_n, adv_replay_1_at_y
+        .4byte  adv_replay_1_at_y_n, adv_replay_1_at_z, adv_replay_1_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # Track 2 and its mirror image.
-entry   D_111ED4
-    .byte   1, 0, 0, 0; .4byte  D_27F0BC, D_27F0EC, D_27F0F0, D_27F120, D_27F124, D_27F144, D_27F148
-        .4byte  D_27F168, D_27F16C, D_27F1BC, D_27F1C0, D_27F1E0, D_27F1E4, D_27F1F4, D_27F1F8, D_27F208
-    .byte   1, 0, 0, 0; .4byte  D_27EF6C, D_27EF9C, D_27EFA0, D_27EFD0, D_27EFD4, D_27EFF4, D_27EFF8
-        .4byte  D_27F018, D_27F01C, D_27F06C, D_27F070, D_27F090, D_27F094, D_27F0A4, D_27F0A8, D_27F0B8
+entry   nage_2_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_2_x, nage_2_x_n, nage_2_y, nage_2_y_n, nage_2_z, nage_2_z_n, nage_2_at_x
+        .4byte  nage_2_at_x_n, nage_2_at_y, nage_2_at_y_n, nage_2_at_z, nage_2_at_z_n, nage_2_view_ang
+        .4byte  nage_2_view_ang_n, nage_2_zang, nage_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_2_mirror_x, nage_2_mirror_x_n, nage_2_mirror_y, nage_2_mirror_y_n, nage_2_mirror_z
+        .4byte  nage_2_mirror_z_n, nage_2_mirror_at_x, nage_2_mirror_at_x_n, nage_2_mirror_at_y
+        .4byte  nage_2_mirror_at_y_n, nage_2_mirror_at_z, nage_2_mirror_at_z_n, nage_2_mirror_view_ang
+        .4byte  nage_2_mirror_view_ang_n, nage_2_mirror_zang, nage_2_mirror_zang_n
 
 # Track 13 and its mirror image.
-entry   D_111F5C
-    .byte   1, 0, 0, 0; .4byte  D_27F20C, D_27F22C, D_27F230, D_27F250, D_27F254, D_27F274, D_27F278
-        .4byte  D_27F298, D_27F29C, D_27F2BC, D_27F2C0, D_27F2E0, D_27F2E4, D_27F2F4, D_27F2F8, D_27F308
-    .byte   1, 0, 0, 0; .4byte  D_27F30C, D_27F32C, D_27F330, D_27F350, D_27F354, D_27F374, D_27F378
-        .4byte  D_27F398, D_27F39C, D_27F3BC, D_27F3C0, D_27F3E0, D_27F3E4, D_27F3F4, D_27F3F8, D_27F408
+entry   nage_13_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_13_x, nage_13_x_n, nage_13_y, nage_13_y_n, nage_13_z, nage_13_z_n, nage_13_at_x
+        .4byte  nage_13_at_x_n, nage_13_at_y, nage_13_at_y_n, nage_13_at_z, nage_13_at_z_n
+        .4byte  nage_13_view_ang, nage_13_view_ang_n, nage_13_zang, nage_13_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_13_mirror_x, nage_13_mirror_x_n, nage_13_mirror_y, nage_13_mirror_y_n
+        .4byte  nage_13_mirror_z, nage_13_mirror_z_n, nage_13_mirror_at_x, nage_13_mirror_at_x_n
+        .4byte  nage_13_mirror_at_y, nage_13_mirror_at_y_n, nage_13_mirror_at_z, nage_13_mirror_at_z_n
+        .4byte  nage_13_mirror_view_ang, nage_13_mirror_view_ang_n, nage_13_mirror_zang
+        .4byte  nage_13_mirror_zang_n
 
 # Track 24 and its mirror image.
-entry   D_111FE4
-    .byte   1, 0, 0, 0; .4byte  D_27AFCC, D_27AFEC, D_27AFF0, D_27B010, D_27B014, D_27B034, D_27B038
-        .4byte  D_27B058, D_27B05C, D_27B07C, D_27B080, D_27B0A0, D_27B0A4, D_27B0E4, D_27B0E8, D_27B108
-    .byte   1, 0, 0, 0; .4byte  D_27AE8C, D_27AEAC, D_27AEB0, D_27AED0, D_27AED4, D_27AEF4, D_27AEF8
-        .4byte  D_27AF18, D_27AF1C, D_27AF3C, D_27AF40, D_27AF60, D_27AF64, D_27AFA4, D_27AFA8, D_27AFC8
+entry   nage_24_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_24_x, nage_24_x_n, nage_24_y, nage_24_y_n, nage_24_z, nage_24_z_n, nage_24_at_x
+        .4byte  nage_24_at_x_n, nage_24_at_y, nage_24_at_y_n, nage_24_at_z, nage_24_at_z_n
+        .4byte  nage_24_view_ang, nage_24_view_ang_n, nage_24_zang, nage_24_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_24_mirror_x, nage_24_mirror_x_n, nage_24_mirror_y, nage_24_mirror_y_n
+        .4byte  nage_24_mirror_z, nage_24_mirror_z_n, nage_24_mirror_at_x, nage_24_mirror_at_x_n
+        .4byte  nage_24_mirror_at_y, nage_24_mirror_at_y_n, nage_24_mirror_at_z, nage_24_mirror_at_z_n
+        .4byte  nage_24_mirror_view_ang, nage_24_mirror_view_ang_n, nage_24_mirror_zang
+        .4byte  nage_24_mirror_zang_n
 
 # Track 6 and its mirror image.
-entry   D_11206C
-    .byte   1, 0, 0, 0; .4byte  D_2805A8, D_2805C8, D_2805CC, D_2805EC, D_2805F0, D_280610, D_280614
-        .4byte  D_280634, D_280638, D_280658, D_28065C, D_28068C, D_280690, D_2806B0, D_2806B4, D_2806D4
-    .byte   1, 0, 0, 0; .4byte  D_280478, D_280498, D_28049C, D_2804BC, D_2804C0, D_2804E0, D_2804E4
-        .4byte  D_280504, D_280508, D_280528, D_28052C, D_28055C, D_280560, D_280580, D_280584, D_2805A4
+entry   nage_6_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_6_x, nage_6_x_n, nage_6_y, nage_6_y_n, nage_6_z, nage_6_z_n, nage_6_at_x
+        .4byte  nage_6_at_x_n, nage_6_at_y, nage_6_at_y_n, nage_6_at_z, nage_6_at_z_n, nage_6_view_ang
+        .4byte  nage_6_view_ang_n, nage_6_zang, nage_6_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_6_mirror_x, nage_6_mirror_x_n, nage_6_mirror_y, nage_6_mirror_y_n, nage_6_mirror_z
+        .4byte  nage_6_mirror_z_n, nage_6_mirror_at_x, nage_6_mirror_at_x_n, nage_6_mirror_at_y
+        .4byte  nage_6_mirror_at_y_n, nage_6_mirror_at_z, nage_6_mirror_at_z_n, nage_6_mirror_view_ang
+        .4byte  nage_6_mirror_view_ang_n, nage_6_mirror_zang, nage_6_mirror_zang_n
 
 # Track 4 and its mirror image.
-entry   D_1120F4
-    .byte   1, 0, 0, 0; .4byte  D_27B51C, D_27B53C, D_27B540, D_27B560, D_27B564, D_27B584, D_27B588
-        .4byte  D_27B5A8, D_27B5AC, D_27B5CC, D_27B5D0, D_27B610, D_27B614, D_27B634, D_27B638, D_27B658
-    .byte   1, 0, 0, 0; .4byte  D_27B65C, D_27B67C, D_27B680, D_27B6A0, D_27B6A4, D_27B6C4, D_27B6C8
-        .4byte  D_27B6E8, D_27B6EC, D_27B70C, D_27B710, D_27B750, D_27B754, D_27B774, D_27B778, D_27B798
+entry   nage_4_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_4_x, nage_4_x_n, nage_4_y, nage_4_y_n, nage_4_z, nage_4_z_n, nage_4_at_x
+        .4byte  nage_4_at_x_n, nage_4_at_y, nage_4_at_y_n, nage_4_at_z, nage_4_at_z_n, nage_4_view_ang
+        .4byte  nage_4_view_ang_n, nage_4_zang, nage_4_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_4_mirror_x, nage_4_mirror_x_n, nage_4_mirror_y, nage_4_mirror_y_n, nage_4_mirror_z
+        .4byte  nage_4_mirror_z_n, nage_4_mirror_at_x, nage_4_mirror_at_x_n, nage_4_mirror_at_y
+        .4byte  nage_4_mirror_at_y_n, nage_4_mirror_at_z, nage_4_mirror_at_z_n, nage_4_mirror_view_ang
+        .4byte  nage_4_mirror_view_ang_n, nage_4_mirror_zang, nage_4_mirror_zang_n
 
 # Track 5 and its mirror image.
-entry   D_11217C
-    .byte   1, 0, 0, 0; .4byte  D_280848, D_280888, D_28088C, D_2808CC, D_2808D0, D_280910, D_280914
-        .4byte  D_280934, D_280938, D_280958, D_28095C, D_28097C, D_280980, D_2809A0, D_2809A4, D_2809B4
-    .byte   1, 0, 0, 0; .4byte  D_2806D8, D_280718, D_28071C, D_28075C, D_280760, D_2807A0, D_2807A4
-        .4byte  D_2807C4, D_2807C8, D_2807E8, D_2807EC, D_28080C, D_280810, D_280830, D_280834, D_280844
+entry   nage_5_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_5_x, nage_5_x_n, nage_5_y, nage_5_y_n, nage_5_z, nage_5_z_n, nage_5_at_x
+        .4byte  nage_5_at_x_n, nage_5_at_y, nage_5_at_y_n, nage_5_at_z, nage_5_at_z_n, nage_5_view_ang
+        .4byte  nage_5_view_ang_n, nage_5_zang, nage_5_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_5_mirror_x, nage_5_mirror_x_n, nage_5_mirror_y, nage_5_mirror_y_n, nage_5_mirror_z
+        .4byte  nage_5_mirror_z_n, nage_5_mirror_at_x, nage_5_mirror_at_x_n, nage_5_mirror_at_y
+        .4byte  nage_5_mirror_at_y_n, nage_5_mirror_at_z, nage_5_mirror_at_z_n, nage_5_mirror_view_ang
+        .4byte  nage_5_mirror_view_ang_n, nage_5_mirror_zang, nage_5_mirror_zang_n
 
 # Track 9 and its mirror image.
-entry   D_112204
-    .byte   1, 0, 0, 0; .4byte  D_27B79C, D_27B7BC, D_27B7C0, D_27B7E0, D_27B7E4, D_27B804, D_27B808
-        .4byte  D_27B828, D_27B82C, D_27B87C, D_27B880, D_27B8A0, D_27B8A4, D_27B8B4, D_27B8B8, D_27B8C8
-    .byte   1, 0, 0, 0; .4byte  D_27B8CC, D_27B8EC, D_27B8F0, D_27B910, D_27B914, D_27B934, D_27B938
-        .4byte  D_27B958, D_27B95C, D_27B9AC, D_27B9B0, D_27B9D0, D_27B9D4, D_27B9E4, D_27B9E8, D_27B9F8
+entry   nage_9_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_9_x, nage_9_x_n, nage_9_y, nage_9_y_n, nage_9_z, nage_9_z_n, nage_9_at_x
+        .4byte  nage_9_at_x_n, nage_9_at_y, nage_9_at_y_n, nage_9_at_z, nage_9_at_z_n, nage_9_view_ang
+        .4byte  nage_9_view_ang_n, nage_9_zang, nage_9_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_9_mirror_x, nage_9_mirror_x_n, nage_9_mirror_y, nage_9_mirror_y_n, nage_9_mirror_z
+        .4byte  nage_9_mirror_z_n, nage_9_mirror_at_x, nage_9_mirror_at_x_n, nage_9_mirror_at_y
+        .4byte  nage_9_mirror_at_y_n, nage_9_mirror_at_z, nage_9_mirror_at_z_n, nage_9_mirror_view_ang
+        .4byte  nage_9_mirror_view_ang_n, nage_9_mirror_zang, nage_9_mirror_zang_n
 
 # Track 16 and its mirror image.
-entry   D_11228C
-    .byte   1, 0, 0, 0; .4byte  D_27C55C, D_27C57C, D_27C580, D_27C5A0, D_27C5A4, D_27C5C4, D_27C5C8
-        .4byte  D_27C5E8, D_27C5EC, D_27C60C, D_27C610, D_27C650, D_27C654, D_27C664, D_27C668, D_27C678
-    .byte   1, 0, 0, 0; .4byte  D_27C43C, D_27C45C, D_27C460, D_27C480, D_27C484, D_27C4A4, D_27C4A8
-        .4byte  D_27C4C8, D_27C4CC, D_27C4EC, D_27C4F0, D_27C530, D_27C534, D_27C544, D_27C548, D_27C558
+entry   nage_16_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_16_x, nage_16_x_n, nage_16_y, nage_16_y_n, nage_16_z, nage_16_z_n, nage_16_at_x
+        .4byte  nage_16_at_x_n, nage_16_at_y, nage_16_at_y_n, nage_16_at_z, nage_16_at_z_n
+        .4byte  nage_16_view_ang, nage_16_view_ang_n, nage_16_zang, nage_16_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_16_mirror_x, nage_16_mirror_x_n, nage_16_mirror_y, nage_16_mirror_y_n
+        .4byte  nage_16_mirror_z, nage_16_mirror_z_n, nage_16_mirror_at_x, nage_16_mirror_at_x_n
+        .4byte  nage_16_mirror_at_y, nage_16_mirror_at_y_n, nage_16_mirror_at_z, nage_16_mirror_at_z_n
+        .4byte  nage_16_mirror_view_ang, nage_16_mirror_view_ang_n, nage_16_mirror_zang
+        .4byte  nage_16_mirror_zang_n
 
 # Track 11 and its mirror image.
-entry   D_112314
-    .byte   1, 0, 0, 0; .4byte  D_280EC8, D_280EE8, D_280EEC, D_280F0C, D_280F10, D_280F30, D_280F34
-        .4byte  D_280F54, D_280F58, D_280F78, D_280F7C, D_280F9C, D_280FA0, D_280FB0, D_280FB4, D_280FC4
-    .byte   1, 0, 0, 0; .4byte  D_280DB8, D_280DE8, D_280DEC, D_280E0C, D_280E10, D_280E30, D_280E34
-        .4byte  D_280E54, D_280E58, D_280E78, D_280E7C, D_280E9C, D_280EA0, D_280EB0, D_280EB4, D_280EC4
+entry   nage_11_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_11_x, nage_11_x_n, nage_11_y, nage_11_y_n, nage_11_z, nage_11_z_n, nage_11_at_x
+        .4byte  nage_11_at_x_n, nage_11_at_y, nage_11_at_y_n, nage_11_at_z, nage_11_at_z_n
+        .4byte  nage_11_view_ang, nage_11_view_ang_n, nage_11_zang, nage_11_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_11_mirror_x, nage_11_mirror_x_n, nage_11_mirror_y, nage_11_mirror_y_n
+        .4byte  nage_11_mirror_z, nage_11_mirror_z_n, nage_11_mirror_at_x, nage_11_mirror_at_x_n
+        .4byte  nage_11_mirror_at_y, nage_11_mirror_at_y_n, nage_11_mirror_at_z, nage_11_mirror_at_z_n
+        .4byte  nage_11_mirror_view_ang, nage_11_mirror_view_ang_n, nage_11_mirror_zang
+        .4byte  nage_11_mirror_zang_n
 
 # Track 18 and its mirror image.
-entry   D_11239C
-    .byte   1, 0, 0, 0; .4byte  D_27C67C, D_27C69C, D_27C6A0, D_27C6C0, D_27C6C4, D_27C6E4, D_27C6E8
-        .4byte  D_27C728, D_27C72C, D_27C76C, D_27C770, D_27C7B0, D_27C7B4, D_27C7E4, D_27C7E8, D_27C7F8
-    .byte   1, 0, 0, 0; .4byte  D_27C7FC, D_27C81C, D_27C820, D_27C840, D_27C844, D_27C864, D_27C868
-        .4byte  D_27C8A8, D_27C8AC, D_27C8EC, D_27C8F0, D_27C930, D_27C934, D_27C964, D_27C968, D_27C978
+entry   nage_18_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_18_x, nage_18_x_n, nage_18_y, nage_18_y_n, nage_18_z, nage_18_z_n, nage_18_at_x
+        .4byte  nage_18_at_x_n, nage_18_at_y, nage_18_at_y_n, nage_18_at_z, nage_18_at_z_n
+        .4byte  nage_18_view_ang, nage_18_view_ang_n, nage_18_zang, nage_18_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_18_mirror_x, nage_18_mirror_x_n, nage_18_mirror_y, nage_18_mirror_y_n
+        .4byte  nage_18_mirror_z, nage_18_mirror_z_n, nage_18_mirror_at_x, nage_18_mirror_at_x_n
+        .4byte  nage_18_mirror_at_y, nage_18_mirror_at_y_n, nage_18_mirror_at_z, nage_18_mirror_at_z_n
+        .4byte  nage_18_mirror_view_ang, nage_18_mirror_view_ang_n, nage_18_mirror_zang
+        .4byte  nage_18_mirror_zang_n
 
 # Track 3 and its mirror image.
-entry   D_112424
-    .byte   1, 0, 0, 0; .4byte  D_27CB1C, D_27CB5C, D_27CB60, D_27CBA0, D_27CBA4, D_27CBE4, D_27CBE8
-        .4byte  D_27CC08, D_27CC0C, D_27CC4C, D_27CC50, D_27CC90, D_27CC94, D_27CCA4, D_27CCA8, D_27CCB8
-    .byte   1, 0, 0, 0; .4byte  D_27C97C, D_27C9BC, D_27C9C0, D_27CA00, D_27CA04, D_27CA44, D_27CA48
-        .4byte  D_27CA68, D_27CA6C, D_27CAAC, D_27CAB0, D_27CAF0, D_27CAF4, D_27CB04, D_27CB08, D_27CB18
+entry   nage_3_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_3_x, nage_3_x_n, nage_3_y, nage_3_y_n, nage_3_z, nage_3_z_n, nage_3_at_x
+        .4byte  nage_3_at_x_n, nage_3_at_y, nage_3_at_y_n, nage_3_at_z, nage_3_at_z_n, nage_3_view_ang
+        .4byte  nage_3_view_ang_n, nage_3_zang, nage_3_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_3_mirror_x, nage_3_mirror_x_n, nage_3_mirror_y, nage_3_mirror_y_n, nage_3_mirror_z
+        .4byte  nage_3_mirror_z_n, nage_3_mirror_at_x, nage_3_mirror_at_x_n, nage_3_mirror_at_y
+        .4byte  nage_3_mirror_at_y_n, nage_3_mirror_at_z, nage_3_mirror_at_z_n, nage_3_mirror_view_ang
+        .4byte  nage_3_mirror_view_ang_n, nage_3_mirror_zang, nage_3_mirror_zang_n
 
 # Track 7 and its mirror image.
-entry   D_1124AC
-    .byte   1, 0, 0, 0; .4byte  D_2810D8, D_2810F8, D_2810FC, D_28111C, D_281120, D_281140, D_281144
-        .4byte  D_281154, D_281158, D_281178, D_28117C, D_2811AC, D_2811B0, D_2811D0, D_2811D4, D_2811E4
-    .byte   1, 0, 0, 0; .4byte  D_280FC8, D_280FE8, D_280FEC, D_28100C, D_281010, D_281030, D_281034
-        .4byte  D_281044, D_281048, D_281068, D_28106C, D_28109C, D_2810A0, D_2810C0, D_2810C4, D_2810D4
+entry   nage_7_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_7_x, nage_7_x_n, nage_7_y, nage_7_y_n, nage_7_z, nage_7_z_n, nage_7_at_x
+        .4byte  nage_7_at_x_n, nage_7_at_y, nage_7_at_y_n, nage_7_at_z, nage_7_at_z_n, nage_7_view_ang
+        .4byte  nage_7_view_ang_n, nage_7_zang, nage_7_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_7_mirror_x, nage_7_mirror_x_n, nage_7_mirror_y, nage_7_mirror_y_n, nage_7_mirror_z
+        .4byte  nage_7_mirror_z_n, nage_7_mirror_at_x, nage_7_mirror_at_x_n, nage_7_mirror_at_y
+        .4byte  nage_7_mirror_at_y_n, nage_7_mirror_at_z, nage_7_mirror_at_z_n, nage_7_mirror_view_ang
+        .4byte  nage_7_mirror_view_ang_n, nage_7_mirror_zang, nage_7_mirror_zang_n
 
 # Track 15 and its mirror image.
-entry   D_112534
-    .byte   1, 0, 0, 0; .4byte  D_2816C0, D_2816E0, D_2816E4, D_281704, D_281708, D_281728, D_28172C
-        .4byte  D_28174C, D_281750, D_281770, D_281774, D_281794, D_281798, D_2817A8, D_2817AC, D_2817BC
-    .byte   1, 0, 0, 0; .4byte  D_2817C0, D_2817E0, D_2817E4, D_281804, D_281808, D_281828, D_28182C
-        .4byte  D_28184C, D_281850, D_281870, D_281874, D_281894, D_281898, D_2818A8, D_2818AC, D_2818BC
+entry   nage_15_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_15_x, nage_15_x_n, nage_15_y, nage_15_y_n, nage_15_z, nage_15_z_n, nage_15_at_x
+        .4byte  nage_15_at_x_n, nage_15_at_y, nage_15_at_y_n, nage_15_at_z, nage_15_at_z_n
+        .4byte  nage_15_view_ang, nage_15_view_ang_n, nage_15_zang, nage_15_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_15_mirror_x, nage_15_mirror_x_n, nage_15_mirror_y, nage_15_mirror_y_n
+        .4byte  nage_15_mirror_z, nage_15_mirror_z_n, nage_15_mirror_at_x, nage_15_mirror_at_x_n
+        .4byte  nage_15_mirror_at_y, nage_15_mirror_at_y_n, nage_15_mirror_at_z, nage_15_mirror_at_z_n
+        .4byte  nage_15_mirror_view_ang, nage_15_mirror_view_ang_n, nage_15_mirror_zang
+        .4byte  nage_15_mirror_zang_n
 
 # Track 10 and its mirror image.
-entry   D_1125BC
-    .byte   1, 0, 0, 0; .4byte  D_27D14C, D_27D16C, D_27D170, D_27D190, D_27D194, D_27D1B4, D_27D1B8
-        .4byte  D_27D1D8, D_27D1DC, D_27D1FC, D_27D200, D_27D220, D_27D224, D_27D274, D_27D278, D_27D298
-    .byte   1, 0, 0, 0; .4byte  D_27CFFC, D_27D01C, D_27D020, D_27D040, D_27D044, D_27D064, D_27D068
-        .4byte  D_27D088, D_27D08C, D_27D0AC, D_27D0B0, D_27D0D0, D_27D0D4, D_27D124, D_27D128, D_27D148
+entry   nage_10_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_10_x, nage_10_x_n, nage_10_y, nage_10_y_n, nage_10_z, nage_10_z_n, nage_10_at_x
+        .4byte  nage_10_at_x_n, nage_10_at_y, nage_10_at_y_n, nage_10_at_z, nage_10_at_z_n
+        .4byte  nage_10_view_ang, nage_10_view_ang_n, nage_10_zang, nage_10_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_10_mirror_x, nage_10_mirror_x_n, nage_10_mirror_y, nage_10_mirror_y_n
+        .4byte  nage_10_mirror_z, nage_10_mirror_z_n, nage_10_mirror_at_x, nage_10_mirror_at_x_n
+        .4byte  nage_10_mirror_at_y, nage_10_mirror_at_y_n, nage_10_mirror_at_z, nage_10_mirror_at_z_n
+        .4byte  nage_10_mirror_view_ang, nage_10_mirror_view_ang_n, nage_10_mirror_zang
+        .4byte  nage_10_mirror_zang_n
 
 # Track 26 and its mirror image.
-entry   D_112644
-    .byte   1, 0, 0, 0; .4byte  D_281DE0, D_281E00, D_281E04, D_281E24, D_281E28, D_281E48, D_281E4C
-        .4byte  D_281E6C, D_281E70, D_281E90, D_281E94, D_281EB4, D_281EB8, D_281F08, D_281F0C, D_281F1C
-    .byte   1, 0, 0, 0; .4byte  D_281CA0, D_281CC0, D_281CC4, D_281CE4, D_281CE8, D_281D08, D_281D0C
-        .4byte  D_281D2C, D_281D30, D_281D50, D_281D54, D_281D74, D_281D78, D_281DC8, D_281DCC, D_281DDC
+entry   nage_26_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_26_x, nage_26_x_n, nage_26_y, nage_26_y_n, nage_26_z, nage_26_z_n, nage_26_at_x
+        .4byte  nage_26_at_x_n, nage_26_at_y, nage_26_at_y_n, nage_26_at_z, nage_26_at_z_n
+        .4byte  nage_26_view_ang, nage_26_view_ang_n, nage_26_zang, nage_26_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_26_mirror_x, nage_26_mirror_x_n, nage_26_mirror_y, nage_26_mirror_y_n
+        .4byte  nage_26_mirror_z, nage_26_mirror_z_n, nage_26_mirror_at_x, nage_26_mirror_at_x_n
+        .4byte  nage_26_mirror_at_y, nage_26_mirror_at_y_n, nage_26_mirror_at_z, nage_26_mirror_at_z_n
+        .4byte  nage_26_mirror_view_ang, nage_26_mirror_view_ang_n, nage_26_mirror_zang
+        .4byte  nage_26_mirror_zang_n
 
 # Track 21 and its mirror image.
-entry   D_1126CC
-    .byte   1, 0, 0, 0; .4byte  D_27D54C, D_27D56C, D_27D570, D_27D590, D_27D594, D_27D5B4, D_27D5B8
-        .4byte  D_27D5D8, D_27D5DC, D_27D62C, D_27D630, D_27D670, D_27D674, D_27D6A4, D_27D6A8, D_27D6B8
-    .byte   1, 0, 0, 0; .4byte  D_27D6BC, D_27D6DC, D_27D6E0, D_27D700, D_27D704, D_27D724, D_27D728
-        .4byte  D_27D748, D_27D74C, D_27D79C, D_27D7A0, D_27D7E0, D_27D7E4, D_27D814, D_27D818, D_27D828
+entry   nage_21_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_21_x, nage_21_x_n, nage_21_y, nage_21_y_n, nage_21_z, nage_21_z_n, nage_21_at_x
+        .4byte  nage_21_at_x_n, nage_21_at_y, nage_21_at_y_n, nage_21_at_z, nage_21_at_z_n
+        .4byte  nage_21_view_ang, nage_21_view_ang_n, nage_21_zang, nage_21_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_21_mirror_x, nage_21_mirror_x_n, nage_21_mirror_y, nage_21_mirror_y_n
+        .4byte  nage_21_mirror_z, nage_21_mirror_z_n, nage_21_mirror_at_x, nage_21_mirror_at_x_n
+        .4byte  nage_21_mirror_at_y, nage_21_mirror_at_y_n, nage_21_mirror_at_z, nage_21_mirror_at_z_n
+        .4byte  nage_21_mirror_view_ang, nage_21_mirror_view_ang_n, nage_21_mirror_zang
+        .4byte  nage_21_mirror_zang_n
 
 # Track 25 and its mirror image.
-entry   D_112754
-    .byte   1, 0, 0, 0; .4byte  D_27D97C, D_27D99C, D_27D9A0, D_27D9C0, D_27D9C4, D_27D9E4, D_27D9E8
-        .4byte  D_27DA08, D_27DA0C, D_27DA2C, D_27DA30, D_27DA60, D_27DA64, D_27DAA4, D_27DAA8, D_27DAC8
-    .byte   1, 0, 0, 0; .4byte  D_27D82C, D_27D84C, D_27D850, D_27D870, D_27D874, D_27D894, D_27D898
-        .4byte  D_27D8B8, D_27D8BC, D_27D8DC, D_27D8E0, D_27D910, D_27D914, D_27D954, D_27D958, D_27D978
+entry   nage_25_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_25_x, nage_25_x_n, nage_25_y, nage_25_y_n, nage_25_z, nage_25_z_n, nage_25_at_x
+        .4byte  nage_25_at_x_n, nage_25_at_y, nage_25_at_y_n, nage_25_at_z, nage_25_at_z_n
+        .4byte  nage_25_view_ang, nage_25_view_ang_n, nage_25_zang, nage_25_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_25_mirror_x, nage_25_mirror_x_n, nage_25_mirror_y, nage_25_mirror_y_n
+        .4byte  nage_25_mirror_z, nage_25_mirror_z_n, nage_25_mirror_at_x, nage_25_mirror_at_x_n
+        .4byte  nage_25_mirror_at_y, nage_25_mirror_at_y_n, nage_25_mirror_at_z, nage_25_mirror_at_z_n
+        .4byte  nage_25_mirror_view_ang, nage_25_mirror_view_ang_n, nage_25_mirror_zang
+        .4byte  nage_25_mirror_zang_n
 
 # Track 14 and its mirror image.
-entry   D_1127DC
-    .byte   1, 0, 0, 0; .4byte  D_282040, D_282050, D_282054, D_282074, D_282078, D_282088, D_28208C
-        .4byte  D_2820AC, D_2820B0, D_2820E0, D_2820E4, D_282104, D_282108, D_282158, D_28215C, D_28216C
-    .byte   1, 0, 0, 0; .4byte  D_282170, D_282180, D_282184, D_2821A4, D_2821A8, D_2821B8, D_2821BC
-        .4byte  D_2821DC, D_2821E0, D_282210, D_282214, D_282234, D_282238, D_282288, D_28228C, D_28229C
+entry   nage_14_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_14_x, nage_14_x_n, nage_14_y, nage_14_y_n, nage_14_z, nage_14_z_n, nage_14_at_x
+        .4byte  nage_14_at_x_n, nage_14_at_y, nage_14_at_y_n, nage_14_at_z, nage_14_at_z_n
+        .4byte  nage_14_view_ang, nage_14_view_ang_n, nage_14_zang, nage_14_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_14_mirror_x, nage_14_mirror_x_n, nage_14_mirror_y, nage_14_mirror_y_n
+        .4byte  nage_14_mirror_z, nage_14_mirror_z_n, nage_14_mirror_at_x, nage_14_mirror_at_x_n
+        .4byte  nage_14_mirror_at_y, nage_14_mirror_at_y_n, nage_14_mirror_at_z, nage_14_mirror_at_z_n
+        .4byte  nage_14_mirror_view_ang, nage_14_mirror_view_ang_n, nage_14_mirror_zang
+        .4byte  nage_14_mirror_zang_n
 
 # Track 20 and its mirror image.
-entry   D_112864
-    .byte   1, 0, 0, 0; .4byte  D_27BCBC, D_27BCDC, D_27BCE0, D_27BD00, D_27BD04, D_27BD24, D_27BD28
-        .4byte  D_27BD48, D_27BD4C, D_27BD9C, D_27BDA0, D_27BDC0, D_27BDC4, D_27BE14, D_27BE18, D_27BE38
-    .byte   1, 0, 0, 0; .4byte  D_27BB3C, D_27BB5C, D_27BB60, D_27BB80, D_27BB84, D_27BBA4, D_27BBA8
-        .4byte  D_27BBC8, D_27BBCC, D_27BC1C, D_27BC20, D_27BC40, D_27BC44, D_27BC94, D_27BC98, D_27BCB8
+entry   nage_20_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_20_x, nage_20_x_n, nage_20_y, nage_20_y_n, nage_20_z, nage_20_z_n, nage_20_at_x
+        .4byte  nage_20_at_x_n, nage_20_at_y, nage_20_at_y_n, nage_20_at_z, nage_20_at_z_n
+        .4byte  nage_20_view_ang, nage_20_view_ang_n, nage_20_zang, nage_20_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_20_mirror_x, nage_20_mirror_x_n, nage_20_mirror_y, nage_20_mirror_y_n
+        .4byte  nage_20_mirror_z, nage_20_mirror_z_n, nage_20_mirror_at_x, nage_20_mirror_at_x_n
+        .4byte  nage_20_mirror_at_y, nage_20_mirror_at_y_n, nage_20_mirror_at_z, nage_20_mirror_at_z_n
+        .4byte  nage_20_mirror_view_ang, nage_20_mirror_view_ang_n, nage_20_mirror_zang
+        .4byte  nage_20_mirror_zang_n
 
 # Track 17 and its mirror image.
-entry   D_1128EC
-    .byte   1, 0, 0, 0; .4byte  D_27BE3C, D_27BE5C, D_27BE60, D_27BE80, D_27BE84, D_27BEA4, D_27BEA8
-        .4byte  D_27BEC8, D_27BECC, D_27BF0C, D_27BF10, D_27BF30, D_27BF34, D_27BF54, D_27BF58, D_27BF78
-    .byte   1, 0, 0, 0; .4byte  D_27BF7C, D_27BF9C, D_27BFA0, D_27BFC0, D_27BFC4, D_27BFE4, D_27BFE8
-        .4byte  D_27C008, D_27C00C, D_27C04C, D_27C050, D_27C070, D_27C074, D_27C094, D_27C098, D_27C0B8
+entry   nage_17_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_17_x, nage_17_x_n, nage_17_y, nage_17_y_n, nage_17_z, nage_17_z_n, nage_17_at_x
+        .4byte  nage_17_at_x_n, nage_17_at_y, nage_17_at_y_n, nage_17_at_z, nage_17_at_z_n
+        .4byte  nage_17_view_ang, nage_17_view_ang_n, nage_17_zang, nage_17_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_17_mirror_x, nage_17_mirror_x_n, nage_17_mirror_y, nage_17_mirror_y_n
+        .4byte  nage_17_mirror_z, nage_17_mirror_z_n, nage_17_mirror_at_x, nage_17_mirror_at_x_n
+        .4byte  nage_17_mirror_at_y, nage_17_mirror_at_y_n, nage_17_mirror_at_z, nage_17_mirror_at_z_n
+        .4byte  nage_17_mirror_view_ang, nage_17_mirror_view_ang_n, nage_17_mirror_zang
+        .4byte  nage_17_mirror_zang_n
 
 # Track 1 and its mirror image.
-entry   D_112974
-    .byte   1, 0, 0, 0; .4byte  D_2826B0, D_2826F0, D_2826F4, D_282734, D_282738, D_282778, D_28277C
-        .4byte  D_2827CC, D_2827D0, D_282830, D_282834, D_282864, D_282868, D_282888, D_28288C, D_28289C
-    .byte   1, 0, 0, 0; .4byte  D_2824C0, D_282500, D_282504, D_282544, D_282548, D_282588, D_28258C
-        .4byte  D_2825DC, D_2825E0, D_282640, D_282644, D_282674, D_282678, D_282698, D_28269C, D_2826AC
+entry   nage_1_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_1_x, nage_1_x_n, nage_1_y, nage_1_y_n, nage_1_z, nage_1_z_n, nage_1_at_x
+        .4byte  nage_1_at_x_n, nage_1_at_y, nage_1_at_y_n, nage_1_at_z, nage_1_at_z_n, nage_1_view_ang
+        .4byte  nage_1_view_ang_n, nage_1_zang, nage_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_1_mirror_x, nage_1_mirror_x_n, nage_1_mirror_y, nage_1_mirror_y_n, nage_1_mirror_z
+        .4byte  nage_1_mirror_z_n, nage_1_mirror_at_x, nage_1_mirror_at_x_n, nage_1_mirror_at_y
+        .4byte  nage_1_mirror_at_y_n, nage_1_mirror_at_z, nage_1_mirror_at_z_n, nage_1_mirror_view_ang
+        .4byte  nage_1_mirror_view_ang_n, nage_1_mirror_zang, nage_1_mirror_zang_n
 
 # Track 19 and its mirror image.
-entry   D_1129FC
-    .byte   1, 0, 0, 0; .4byte  D_282DB0, D_282DD0, D_282DD4, D_282DF4, D_282DF8, D_282E18, D_282E1C
-        .4byte  D_282E3C, D_282E40, D_282EB0, D_282EB4, D_282F04, D_282F08, D_282F48, D_282F4C, D_282F5C
-    .byte   1, 0, 0, 0; .4byte  D_282C00, D_282C20, D_282C24, D_282C44, D_282C48, D_282C68, D_282C6C
-        .4byte  D_282C8C, D_282C90, D_282D00, D_282D04, D_282D54, D_282D58, D_282D98, D_282D9C, D_282DAC
+entry   nage_19_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_19_x, nage_19_x_n, nage_19_y, nage_19_y_n, nage_19_z, nage_19_z_n, nage_19_at_x
+        .4byte  nage_19_at_x_n, nage_19_at_y, nage_19_at_y_n, nage_19_at_z, nage_19_at_z_n
+        .4byte  nage_19_view_ang, nage_19_view_ang_n, nage_19_zang, nage_19_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_19_mirror_x, nage_19_mirror_x_n, nage_19_mirror_y, nage_19_mirror_y_n
+        .4byte  nage_19_mirror_z, nage_19_mirror_z_n, nage_19_mirror_at_x, nage_19_mirror_at_x_n
+        .4byte  nage_19_mirror_at_y, nage_19_mirror_at_y_n, nage_19_mirror_at_z, nage_19_mirror_at_z_n
+        .4byte  nage_19_mirror_view_ang, nage_19_mirror_view_ang_n, nage_19_mirror_zang
+        .4byte  nage_19_mirror_zang_n
 
 # Track 22 and its mirror image.
-entry   D_112A84
-    .byte   1, 0, 0, 0; .4byte  D_27DACC, D_27DAEC, D_27DAF0, D_27DB10, D_27DB14, D_27DB34, D_27DB38
-        .4byte  D_27DB58, D_27DB5C, D_27DB8C, D_27DB90, D_27DBB0, D_27DBB4, D_27DC04, D_27DC08, D_27DC18
-    .byte   1, 0, 0, 0; .4byte  D_27DC1C, D_27DC3C, D_27DC40, D_27DC60, D_27DC64, D_27DC84, D_27DC88
-        .4byte  D_27DCA8, D_27DCAC, D_27DCDC, D_27DCE0, D_27DD00, D_27DD04, D_27DD54, D_27DD58, D_27DD68
+entry   nage_22_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_22_x, nage_22_x_n, nage_22_y, nage_22_y_n, nage_22_z, nage_22_z_n, nage_22_at_x
+        .4byte  nage_22_at_x_n, nage_22_at_y, nage_22_at_y_n, nage_22_at_z, nage_22_at_z_n
+        .4byte  nage_22_view_ang, nage_22_view_ang_n, nage_22_zang, nage_22_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_22_mirror_x, nage_22_mirror_x_n, nage_22_mirror_y, nage_22_mirror_y_n
+        .4byte  nage_22_mirror_z, nage_22_mirror_z_n, nage_22_mirror_at_x, nage_22_mirror_at_x_n
+        .4byte  nage_22_mirror_at_y, nage_22_mirror_at_y_n, nage_22_mirror_at_z, nage_22_mirror_at_z_n
+        .4byte  nage_22_mirror_view_ang, nage_22_mirror_view_ang_n, nage_22_mirror_zang
+        .4byte  nage_22_mirror_zang_n
 
 # Track 12 and its mirror image.
-entry   D_112B0C
-    .byte   1, 0, 0, 0; .4byte  D_27DD6C, D_27DD8C, D_27DD90, D_27DDB0, D_27DDB4, D_27DDD4, D_27DDD8
-        .4byte  D_27DDF8, D_27DDFC, D_27DE1C, D_27DE20, D_27DE40, D_27DE44, D_27DE54, D_27DE58, D_27DE68
-    .byte   1, 0, 0, 0; .4byte  D_27DE6C, D_27DE8C, D_27DE90, D_27DEB0, D_27DEB4, D_27DED4, D_27DED8
-        .4byte  D_27DEF8, D_27DEFC, D_27DF1C, D_27DF20, D_27DF40, D_27DF44, D_27DF54, D_27DF58, D_27DF68
+entry   nage_12_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_12_x, nage_12_x_n, nage_12_y, nage_12_y_n, nage_12_z, nage_12_z_n, nage_12_at_x
+        .4byte  nage_12_at_x_n, nage_12_at_y, nage_12_at_y_n, nage_12_at_z, nage_12_at_z_n
+        .4byte  nage_12_view_ang, nage_12_view_ang_n, nage_12_zang, nage_12_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_12_mirror_x, nage_12_mirror_x_n, nage_12_mirror_y, nage_12_mirror_y_n
+        .4byte  nage_12_mirror_z, nage_12_mirror_z_n, nage_12_mirror_at_x, nage_12_mirror_at_x_n
+        .4byte  nage_12_mirror_at_y, nage_12_mirror_at_y_n, nage_12_mirror_at_z, nage_12_mirror_at_z_n
+        .4byte  nage_12_mirror_view_ang, nage_12_mirror_view_ang_n, nage_12_mirror_zang
+        .4byte  nage_12_mirror_zang_n
 
 # Track 23 and its mirror image.
-entry   D_112B94
-    .byte   1, 0, 0, 0; .4byte  D_27E35C, D_27E37C, D_27E380, D_27E3A0, D_27E3A4, D_27E3C4, D_27E3C8
-        .4byte  D_27E3E8, D_27E3EC, D_27E41C, D_27E420, D_27E440, D_27E444, D_27E494, D_27E498, D_27E4A8
-    .byte   1, 0, 0, 0; .4byte  D_27E20C, D_27E22C, D_27E230, D_27E250, D_27E254, D_27E274, D_27E278
-        .4byte  D_27E298, D_27E29C, D_27E2CC, D_27E2D0, D_27E2F0, D_27E2F4, D_27E344, D_27E348, D_27E358
+entry   nage_23_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_23_x, nage_23_x_n, nage_23_y, nage_23_y_n, nage_23_z, nage_23_z_n, nage_23_at_x
+        .4byte  nage_23_at_x_n, nage_23_at_y, nage_23_at_y_n, nage_23_at_z, nage_23_at_z_n
+        .4byte  nage_23_view_ang, nage_23_view_ang_n, nage_23_zang, nage_23_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_23_mirror_x, nage_23_mirror_x_n, nage_23_mirror_y, nage_23_mirror_y_n
+        .4byte  nage_23_mirror_z, nage_23_mirror_z_n, nage_23_mirror_at_x, nage_23_mirror_at_x_n
+        .4byte  nage_23_mirror_at_y, nage_23_mirror_at_y_n, nage_23_mirror_at_z, nage_23_mirror_at_z_n
+        .4byte  nage_23_mirror_view_ang, nage_23_mirror_view_ang_n, nage_23_mirror_zang
+        .4byte  nage_23_mirror_zang_n
 
 # Track 8 and its mirror image.
-entry   D_112C1C
-    .byte   1, 0, 0, 0; .4byte  D_27E4AC, D_27E4EC, D_27E4F0, D_27E530, D_27E534, D_27E574, D_27E578
-        .4byte  D_27E598, D_27E59C, D_27E5DC, D_27E5E0, D_27E620, D_27E624, D_27E644, D_27E648, D_27E658
-    .byte   1, 0, 0, 0; .4byte  D_27E65C, D_27E69C, D_27E6A0, D_27E6E0, D_27E6E4, D_27E724, D_27E728
-        .4byte  D_27E748, D_27E74C, D_27E78C, D_27E790, D_27E7D0, D_27E7D4, D_27E7F4, D_27E7F8, D_27E808
+entry   nage_8_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_8_x, nage_8_x_n, nage_8_y, nage_8_y_n, nage_8_z, nage_8_z_n, nage_8_at_x
+        .4byte  nage_8_at_x_n, nage_8_at_y, nage_8_at_y_n, nage_8_at_z, nage_8_at_z_n, nage_8_view_ang
+        .4byte  nage_8_view_ang_n, nage_8_zang, nage_8_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_8_mirror_x, nage_8_mirror_x_n, nage_8_mirror_y, nage_8_mirror_y_n, nage_8_mirror_z
+        .4byte  nage_8_mirror_z_n, nage_8_mirror_at_x, nage_8_mirror_at_x_n, nage_8_mirror_at_y
+        .4byte  nage_8_mirror_at_y_n, nage_8_mirror_at_z, nage_8_mirror_at_z_n, nage_8_mirror_view_ang
+        .4byte  nage_8_mirror_view_ang_n, nage_8_mirror_zang, nage_8_mirror_zang_n
 
 # Track 27 and its mirror image.
-entry   D_112CA4
-    .byte   1, 0, 0, 0; .4byte  D_27FD1C, D_27FD3C, D_27FD40, D_27FD60, D_27FD64, D_27FD84, D_27FD88
-        .4byte  D_27FDB8, D_27FDBC, D_27FDEC, D_27FDF0, D_27FE20, D_27FE24, D_27FE34, D_27FE38, D_27FE48
-    .byte   1, 0, 0, 0; .4byte  D_27FE4C, D_27FE6C, D_27FE70, D_27FE90, D_27FE94, D_27FEB4, D_27FEB8
-        .4byte  D_27FEE8, D_27FEEC, D_27FF1C, D_27FF20, D_27FF50, D_27FF54, D_27FF64, D_27FF68, D_27FF78
+entry   nage_27_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_27_x, nage_27_x_n, nage_27_y, nage_27_y_n, nage_27_z, nage_27_z_n, nage_27_at_x
+        .4byte  nage_27_at_x_n, nage_27_at_y, nage_27_at_y_n, nage_27_at_z, nage_27_at_z_n
+        .4byte  nage_27_view_ang, nage_27_view_ang_n, nage_27_zang, nage_27_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_27_mirror_x, nage_27_mirror_x_n, nage_27_mirror_y, nage_27_mirror_y_n
+        .4byte  nage_27_mirror_z, nage_27_mirror_z_n, nage_27_mirror_at_x, nage_27_mirror_at_x_n
+        .4byte  nage_27_mirror_at_y, nage_27_mirror_at_y_n, nage_27_mirror_at_z, nage_27_mirror_at_z_n
+        .4byte  nage_27_mirror_view_ang, nage_27_mirror_view_ang_n, nage_27_mirror_zang
+        .4byte  nage_27_mirror_zang_n
 
 # Track 28 and its mirror image.
-entry   D_112D2C
-    .byte   1, 0, 0, 0; .4byte  D_27CE5C, D_27CE9C, D_27CEA0, D_27CEE0, D_27CEE4, D_27CF24, D_27CF28
-        .4byte  D_27CF58, D_27CF5C, D_27CF8C, D_27CF90, D_27CFC0, D_27CFC4, D_27CFE4, D_27CFE8, D_27CFF8
-    .byte   1, 0, 0, 0; .4byte  D_27CCBC, D_27CCFC, D_27CD00, D_27CD40, D_27CD44, D_27CD84, D_27CD88
-        .4byte  D_27CDB8, D_27CDBC, D_27CDEC, D_27CDF0, D_27CE20, D_27CE24, D_27CE44, D_27CE48, D_27CE58
+entry   nage_28_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_28_x, nage_28_x_n, nage_28_y, nage_28_y_n, nage_28_z, nage_28_z_n, nage_28_at_x
+        .4byte  nage_28_at_x_n, nage_28_at_y, nage_28_at_y_n, nage_28_at_z, nage_28_at_z_n
+        .4byte  nage_28_view_ang, nage_28_view_ang_n, nage_28_zang, nage_28_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_28_mirror_x, nage_28_mirror_x_n, nage_28_mirror_y, nage_28_mirror_y_n
+        .4byte  nage_28_mirror_z, nage_28_mirror_z_n, nage_28_mirror_at_x, nage_28_mirror_at_x_n
+        .4byte  nage_28_mirror_at_y, nage_28_mirror_at_y_n, nage_28_mirror_at_z, nage_28_mirror_at_z_n
+        .4byte  nage_28_mirror_view_ang, nage_28_mirror_view_ang_n, nage_28_mirror_zang
+        .4byte  nage_28_mirror_zang_n
 
 # Track 29 and its mirror image.
-entry   D_112DB4
-    .byte   1, 0, 0, 0; .4byte  D_27E0BC, D_27E0DC, D_27E0E0, D_27E100, D_27E104, D_27E124, D_27E128
-        .4byte  D_27E148, D_27E14C, D_27E16C, D_27E170, D_27E190, D_27E194, D_27E1E4, D_27E1E8, D_27E208
-    .byte   1, 0, 0, 0; .4byte  D_27DF6C, D_27DF8C, D_27DF90, D_27DFB0, D_27DFB4, D_27DFD4, D_27DFD8
-        .4byte  D_27DFF8, D_27DFFC, D_27E01C, D_27E020, D_27E040, D_27E044, D_27E094, D_27E098, D_27E0B8
+entry   nage_29_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_29_x, nage_29_x_n, nage_29_y, nage_29_y_n, nage_29_z, nage_29_z_n, nage_29_at_x
+        .4byte  nage_29_at_x_n, nage_29_at_y, nage_29_at_y_n, nage_29_at_z, nage_29_at_z_n
+        .4byte  nage_29_view_ang, nage_29_view_ang_n, nage_29_zang, nage_29_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_29_mirror_x, nage_29_mirror_x_n, nage_29_mirror_y, nage_29_mirror_y_n
+        .4byte  nage_29_mirror_z, nage_29_mirror_z_n, nage_29_mirror_at_x, nage_29_mirror_at_x_n
+        .4byte  nage_29_mirror_at_y, nage_29_mirror_at_y_n, nage_29_mirror_at_z, nage_29_mirror_at_z_n
+        .4byte  nage_29_mirror_view_ang, nage_29_mirror_view_ang_n, nage_29_mirror_zang
+        .4byte  nage_29_mirror_zang_n
 
 # Track 30 and its mirror image.
-entry   D_112E3C
-    .byte   1, 0, 0, 0; .4byte  D_27C27C, D_27C2AC, D_27C2B0, D_27C2E0, D_27C2E4, D_27C314, D_27C318
-        .4byte  D_27C358, D_27C35C, D_27C39C, D_27C3A0, D_27C3E0, D_27C3E4, D_27C424, D_27C428, D_27C438
-    .byte   1, 0, 0, 0; .4byte  D_27C0BC, D_27C0EC, D_27C0F0, D_27C120, D_27C124, D_27C154, D_27C158
-        .4byte  D_27C198, D_27C19C, D_27C1DC, D_27C1E0, D_27C220, D_27C224, D_27C264, D_27C268, D_27C278
+entry   nage_30_tracks
+    .byte   1, 0, 0, 0
+        .4byte  nage_30_x, nage_30_x_n, nage_30_y, nage_30_y_n, nage_30_z, nage_30_z_n, nage_30_at_x
+        .4byte  nage_30_at_x_n, nage_30_at_y, nage_30_at_y_n, nage_30_at_z, nage_30_at_z_n
+        .4byte  nage_30_view_ang, nage_30_view_ang_n, nage_30_zang, nage_30_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  nage_30_mirror_x, nage_30_mirror_x_n, nage_30_mirror_y, nage_30_mirror_y_n
+        .4byte  nage_30_mirror_z, nage_30_mirror_z_n, nage_30_mirror_at_x, nage_30_mirror_at_x_n
+        .4byte  nage_30_mirror_at_y, nage_30_mirror_at_y_n, nage_30_mirror_at_z, nage_30_mirror_at_z_n
+        .4byte  nage_30_mirror_view_ang, nage_30_mirror_view_ang_n, nage_30_mirror_zang
+        .4byte  nage_30_mirror_zang_n
 
 # The tracks for replays and throws by number, 32; each is followed by its mirror image.
 # Used by cam_nage_init, cam_nage.
 entry   nage_camera_tracks
-    .4byte  0, D_112974, D_111ED4, D_112424, D_1120F4, D_11217C
-    .4byte  D_11206C, D_1124AC, D_112C1C, D_112204, D_1125BC, D_112314
-    .4byte  D_112B0C, D_111F5C, D_1127DC, D_112534, D_11228C, D_1128EC
-    .4byte  D_11239C, D_1129FC, D_112864, D_1126CC, D_112A84, D_112B94
-    .4byte  D_111FE4, D_112754, D_112644, D_112CA4, D_112D2C, D_112DB4
-    .4byte  D_112E3C, 0
+    .4byte  0, nage_1_tracks, nage_2_tracks, nage_3_tracks, nage_4_tracks, nage_5_tracks, nage_6_tracks
+    .4byte  nage_7_tracks, nage_8_tracks, nage_9_tracks, nage_10_tracks, nage_11_tracks, nage_12_tracks
+    .4byte  nage_13_tracks, nage_14_tracks, nage_15_tracks, nage_16_tracks, nage_17_tracks
+    .4byte  nage_18_tracks, nage_19_tracks, nage_20_tracks, nage_21_tracks, nage_22_tracks
+    .4byte  nage_23_tracks, nage_24_tracks, nage_25_tracks, nage_26_tracks, nage_27_tracks
+    .4byte  nage_28_tracks, nage_29_tracks, nage_30_tracks, 0
 
 # The track for each stage (0: default_stage_track), and seven more.
 # Used by cam_set.
 entry   stage_camera_tracks
-    .4byte  0, D_1132B8, D_1131EC, D_113164, D_113120, D_1131A8
-    .4byte  D_1132FC, D_113274, D_113230, D_113054, D_1130DC, D_113098
-    .4byte  D_113010
+    .4byte  0, western_stage_track, ac_carrier_stage_track, room_00_stage_track, great_bm_stage_track
+    .4byte  furnace_stage_track, store_stage_track, hangar_stage_track, capsule_stage_track
+    .4byte  dam_stage_track, tower_stage_track, building_stage_track, museum_stage_track
     .space  84
 
 # The track for stages without one of their own.
 # Used by cam_set.
 entry   default_stage_track
-    .byte   1, 0, 0, 0; .4byte  D_291F58, D_291F78, D_291F7C, D_291F9C, D_291FA0, D_291FC0, D_291FC4
-        .4byte  D_291FE4, D_291FE8, D_292008, D_29200C, D_29202C, D_292030, D_292050, D_292054, D_292064
+    .byte   1, 0, 0, 0
+        .4byte  default_stage_x, default_stage_x_n, default_stage_y, default_stage_y_n, default_stage_z
+        .4byte  default_stage_z_n, default_stage_at_x, default_stage_at_x_n, default_stage_at_y
+        .4byte  default_stage_at_y_n, default_stage_at_z, default_stage_at_z_n, default_stage_view_ang
+        .4byte  default_stage_view_ang_n, default_stage_zang, default_stage_zang_n
 
 # MUSEUM: the camera's way at the start of a match.
-entry   D_113010
-    .byte   1, 0, 0, 0; .4byte  D_28327C, D_2832FC, D_283300, D_283380, D_283384, D_283404, D_283408
-        .4byte  D_283488, D_28348C, D_28350C, D_283510, D_283590, D_283594, D_2835A4, D_2835A8, D_283628
+entry   museum_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  museum_stage_x, museum_stage_x_n, museum_stage_y, museum_stage_y_n, museum_stage_z
+        .4byte  museum_stage_z_n, museum_stage_at_x, museum_stage_at_x_n, museum_stage_at_y
+        .4byte  museum_stage_at_y_n, museum_stage_at_z, museum_stage_at_z_n, museum_stage_view_ang
+        .4byte  museum_stage_view_ang_n, museum_stage_zang, museum_stage_zang_n
 
 # DAM: the camera's way at the start of a match.
-entry   D_113054
-    .byte   1, 0, 0, 0; .4byte  D_283180, D_2831A0, D_2831A4, D_2831C4, D_2831C8, D_2831F8, D_2831FC
-        .4byte  D_28321C, D_283220, D_283240, D_283244, D_283264, D_283268, D_283278, D_279C1C, D_279C2C
+entry   dam_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  dam_stage_x, dam_stage_x_n, dam_stage_y, dam_stage_y_n, dam_stage_z, dam_stage_z_n
+        .4byte  dam_stage_at_x, dam_stage_at_x_n, dam_stage_at_y, dam_stage_at_y_n, dam_stage_at_z
+        .4byte  dam_stage_at_z_n, dam_stage_view_ang, dam_stage_view_ang_n, zang_0
+        .4byte  zang_0_n
 
 # BUILDING: the camera's way at the start of a match.
-entry   D_113098
-    .byte   1, 0, 0, 0; .4byte  D_284640, D_284720, D_284724, D_284804, D_284808, D_284918, D_28491C
-        .4byte  D_28493C, D_284940, D_284960, D_284964, D_284984, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   building_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  building_stage_x, building_stage_x_n, building_stage_y, building_stage_y_n
+        .4byte  building_stage_z, building_stage_z_n, building_stage_at_x, building_stage_at_x_n
+        .4byte  building_stage_at_y, building_stage_at_y_n, building_stage_at_z, building_stage_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
 
 # TOWER: the camera's way at the start of a match.
-entry   D_1130DC
-    .byte   1, 0, 0, 0; .4byte  D_284988, D_284A48, D_284A4C, D_284AFC, D_284B00, D_284B70, D_284B74
-        .4byte  D_284C14, D_284C18, D_284CC8, D_284CCC, D_284D3C, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   tower_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  tower_stage_x, tower_stage_x_n, tower_stage_y, tower_stage_y_n, tower_stage_z
+        .4byte  tower_stage_z_n, tower_stage_at_x, tower_stage_at_x_n, tower_stage_at_y
+        .4byte  tower_stage_at_y_n, tower_stage_at_z, tower_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # GREAT_BM: the camera's way at the start of a match.
-entry   D_113120
-    .byte   1, 0, 0, 0; .4byte  D_284FB8, D_285008, D_28500C, D_28506C, D_285070, D_2850E0, D_2850E4
-        .4byte  D_285114, D_285118, D_285148, D_28514C, D_28517C, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   great_bm_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  great_bm_stage_x, great_bm_stage_x_n, great_bm_stage_y, great_bm_stage_y_n
+        .4byte  great_bm_stage_z, great_bm_stage_z_n, great_bm_stage_at_x, great_bm_stage_at_x_n
+        .4byte  great_bm_stage_at_y, great_bm_stage_at_y_n, great_bm_stage_at_z, great_bm_stage_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
 
 # ROOM_00: the camera's way at the start of a match.
-entry   D_113164
-    .byte   1, 0, 0, 0; .4byte  D_284D40, D_284DF0, D_284DF4, D_284E94, D_284E98, D_284F28, D_284F2C
-        .4byte  D_284F4C, D_284F50, D_284F90, D_284F94, D_284FB4, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   room_00_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  room_00_stage_x, room_00_stage_x_n, room_00_stage_y, room_00_stage_y_n, room_00_stage_z
+        .4byte  room_00_stage_z_n, room_00_stage_at_x, room_00_stage_at_x_n, room_00_stage_at_y
+        .4byte  room_00_stage_at_y_n, room_00_stage_at_z, room_00_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # FURNACE: the camera's way at the start of a match.
-entry   D_1131A8
-    .byte   1, 0, 0, 0; .4byte  D_285180, D_2851C0, D_2851C4, D_285204, D_285208, D_285248, D_28524C
-        .4byte  D_28528C, D_285290, D_2852D0, D_2852D4, D_285314, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   furnace_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  furnace_stage_x, furnace_stage_x_n, furnace_stage_y, furnace_stage_y_n, furnace_stage_z
+        .4byte  furnace_stage_z_n, furnace_stage_at_x, furnace_stage_at_x_n, furnace_stage_at_y
+        .4byte  furnace_stage_at_y_n, furnace_stage_at_z, furnace_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # AC_CARRIER: the camera's way at the start of a match.
-entry   D_1131EC
-    .byte   1, 0, 0, 0; .4byte  D_283A38, D_283AA8, D_283AAC, D_283B1C, D_283B20, D_283B90, D_283B94
-        .4byte  D_283C04, D_283C08, D_283C78, D_283C7C, D_283CEC, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   ac_carrier_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  ac_carrier_stage_x, ac_carrier_stage_x_n, ac_carrier_stage_y, ac_carrier_stage_y_n
+        .4byte  ac_carrier_stage_z, ac_carrier_stage_z_n, ac_carrier_stage_at_x, ac_carrier_stage_at_x_n
+        .4byte  ac_carrier_stage_at_y, ac_carrier_stage_at_y_n, ac_carrier_stage_at_z
+        .4byte  ac_carrier_stage_at_z_n, view_ang_45, view_ang_45_n
+        .4byte  zang_0, zang_0_n
 
 # CAPSULE: the camera's way at the start of a match.
-entry   D_113230
-    .byte   1, 0, 0, 0; .4byte  D_283CF0, D_283D40, D_283D44, D_283D94, D_283D98, D_283DD8, D_283DDC
-        .4byte  D_283E2C, D_283E30, D_283E80, D_283E84, D_283ED4, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   capsule_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  capsule_stage_x, capsule_stage_x_n, capsule_stage_y, capsule_stage_y_n, capsule_stage_z
+        .4byte  capsule_stage_z_n, capsule_stage_at_x, capsule_stage_at_x_n, capsule_stage_at_y
+        .4byte  capsule_stage_at_y_n, capsule_stage_at_z, capsule_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # HANGAR: the camera's way at the start of a match.
-entry   D_113274
-    .byte   1, 0, 0, 0; .4byte  D_283ED8, D_283F28, D_283F2C, D_283F7C, D_283F80, D_283FD0, D_283FD4
-        .4byte  D_284054, D_284058, D_2840E8, D_2840EC, D_28414C, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   hangar_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  hangar_stage_x, hangar_stage_x_n, hangar_stage_y, hangar_stage_y_n, hangar_stage_z
+        .4byte  hangar_stage_z_n, hangar_stage_at_x, hangar_stage_at_x_n, hangar_stage_at_y
+        .4byte  hangar_stage_at_y_n, hangar_stage_at_z, hangar_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # WESTERN: the camera's way at the start of a match.
-entry   D_1132B8
-    .byte   1, 0, 0, 0; .4byte  D_284318, D_2843A8, D_2843AC, D_28440C, D_284410, D_284470, D_284474
-        .4byte  D_284524, D_284528, D_2845B8, D_2845BC, D_28463C, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   western_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  western_stage_x, western_stage_x_n, western_stage_y, western_stage_y_n, western_stage_z
+        .4byte  western_stage_z_n, western_stage_at_x, western_stage_at_x_n, western_stage_at_y
+        .4byte  western_stage_at_y_n, western_stage_at_z, western_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # STORE: the camera's way at the start of a match.
-entry   D_1132FC
-    .byte   1, 0, 0, 0; .4byte  D_284150, D_2841A0, D_2841A4, D_2841F4, D_2841F8, D_284248, D_28424C
-        .4byte  D_28428C, D_284290, D_2842D0, D_2842D4, D_284314, D_279C08, D_279C18, D_279C1C, D_279C2C
+entry   store_stage_track
+    .byte   1, 0, 0, 0
+        .4byte  store_stage_x, store_stage_x_n, store_stage_y, store_stage_y_n, store_stage_z
+        .4byte  store_stage_z_n, store_stage_at_x, store_stage_at_x_n, store_stage_at_y
+        .4byte  store_stage_at_y_n, store_stage_at_z, store_stage_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
 
 # A track of the attract mode.
 # Used by building_draw.
 entry   building_flight_track
-    .byte   1, 0, 0, 0; .4byte  D_286AD4, D_286CC4, D_286CC8, D_286E38, D_286E3C, D_28706C, D_279C30
-        .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
+    .byte   1, 0, 0, 0
+        .4byte  building_flight_x, building_flight_x_n, building_flight_y, building_flight_y_n
+        .4byte  building_flight_z, building_flight_z_n, building_flight_at_x, building_flight_at_x_n
+        .4byte  building_flight_at_y, building_flight_at_y_n, building_flight_at_z
+        .4byte  building_flight_at_z_n, view_ang_45, view_ang_45_n
+        .4byte  zang_0, zang_0_n
 
 # TOWER: the way of the helicopter. Camera mode SIC flies along it too.
 # Used by tower_draw, cam_sic.
 entry   tower_flight_track
-    .byte   1, 0, 0, 0; .4byte  D_2860C8, D_286488, D_28648C, D_2866DC, D_2866E0, D_286AD0, D_279C30
-        .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
+    .byte   1, 0, 0, 0
+        .4byte  tower_flight_x, tower_flight_x_n, tower_flight_y, tower_flight_y_n, tower_flight_z
+        .4byte  tower_flight_z_n, building_flight_at_x, building_flight_at_x_n, building_flight_at_y
+        .4byte  building_flight_at_y_n, building_flight_at_z, building_flight_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
 
 # The way of a model in the attract mode's stages.
 # Used by building_draw.
 entry   building_harrier_track_1
-    .byte   1, 0, 0, 0; .4byte  D_28BA98, D_28BB18, D_28BB1C, D_28BB8C, D_28BB90, D_28BC00, D_279C30
-        .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
+    .byte   1, 0, 0, 0
+        .4byte  building_harrier_1_x, building_harrier_1_x_n, building_harrier_1_y
+        .4byte  building_harrier_1_y_n, building_harrier_1_z, building_harrier_1_z_n
+        .4byte  building_flight_at_x, building_flight_at_x_n, building_flight_at_y
+        .4byte  building_flight_at_y_n, building_flight_at_z, building_flight_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
 
 # The way of the second model.
 # Used by building_draw.
 entry   building_harrier_track_2
-    .byte   1, 0, 0, 0; .4byte  D_28BC48, D_28BC98, D_28BC9C, D_28BCEC, D_28BCF0, D_28BD40, D_279C30
-        .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
+    .byte   1, 0, 0, 0
+        .4byte  building_harrier_2_x, building_harrier_2_x_n, building_harrier_2_y
+        .4byte  building_harrier_2_y_n, building_harrier_2_z, building_harrier_2_z_n
+        .4byte  building_flight_at_x, building_flight_at_x_n, building_flight_at_y
+        .4byte  building_flight_at_y_n, building_flight_at_z, building_flight_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
 
 # Three tracks for each fighter: 204 bytes.
 # Used by cam_set.
 entry   opening_camera_tracks
-    .byte   1, 0, 0, 0; .4byte  D_27A244, D_27A2A4, D_27A2A8, D_27A308, D_27A30C, D_27A36C, D_27A370
-        .4byte  D_27A3D0, D_27A3D4, D_27A434, D_27A438, D_27A498, D_27A49C, D_27A4AC, D_27A4B0, D_27A4D0
-    .byte   1, 0, 0, 0; .4byte  D_2809B8, D_280A18, D_280A1C, D_280A7C, D_280A80, D_280AE0, D_280AE4
-        .4byte  D_280B44, D_280B48, D_280BA8, D_280BAC, D_280C0C, D_280C10, D_280C40, D_280C44, D_280C54
-    .byte   1, 0, 0, 0; .4byte  D_280C58, D_280C88, D_280C8C, D_280CBC, D_280CC0, D_280CE0, D_280CE4
-        .4byte  D_280D04, D_280D08, D_280D38, D_280D3C, D_280D6C, D_280D70, D_280D90, D_280D94, D_280DB4
-    .byte   1, 0, 0, 0; .4byte  D_290A58, D_290A78, D_290A7C, D_290A9C, D_290AA0, D_290AE0, D_290AE4
-        .4byte  D_290B04, D_290B08, D_290B38, D_290B3C, D_290B7C, D_290B80, D_290B90, D_290B94, D_290BA4
-    .byte   1, 0, 0, 0; .4byte  D_290BA8, D_290BD8, D_290BDC, D_290BFC, D_290C00, D_290C40, D_290C44
-        .4byte  D_290C74, D_290C78, D_290CB8, D_290CBC, D_290CDC, D_290CE0, D_290CF0, D_290CF4, D_290D04
-    .byte   1, 0, 0, 0; .4byte  D_290D08, D_290D38, D_290D3C, D_290D5C, D_290D60, D_290DA0, D_290DA4
-        .4byte  D_290DC4, D_290DC8, D_290DE8, D_290DEC, D_290E0C, D_290E10, D_290E20, D_290E24, D_290E34
-    .byte   1, 0, 0, 0; .4byte  D_28A968, D_28A9A8, D_28A9AC, D_28A9EC, D_28A9F0, D_28AA30, D_28AA34
-        .4byte  D_28AA74, D_28AA78, D_28AAB8, D_28AABC, D_28AAFC, D_28AB00, D_28AB20, D_28AB24, D_28AB34
-    .byte   1, 0, 0, 0; .4byte  D_27A4D4, D_27A534, D_27A538, D_27A598, D_27A59C, D_27A5FC, D_27A600
-        .4byte  D_27A670, D_27A674, D_27A6D4, D_27A6D8, D_27A748, D_27A74C, D_27A76C, D_27A770, D_27A790
-    .byte   1, 0, 0, 0; .4byte  D_28B240, D_28B2A0, D_28B2A4, D_28B304, D_28B308, D_28B368, D_28B36C
-        .4byte  D_28B38C, D_28B390, D_28B3F0, D_28B3F4, D_28B454, D_28B458, D_28B4B8, D_28AD78, D_28AD88
-    .byte   1, 0, 0, 0; .4byte  D_290488, D_2904B8, D_2904BC, D_2904DC, D_2904E0, D_290500, D_290504
-        .4byte  D_290524, D_290528, D_290558, D_29055C, D_29058C, D_290590, D_2905A0, D_2905A4, D_2905B4
-    .byte   1, 0, 0, 0; .4byte  D_2908F8, D_290928, D_29092C, D_29095C, D_290960, D_290990, D_290994
-        .4byte  D_2909C4, D_2909C8, D_2909F8, D_2909FC, D_290A2C, D_290A30, D_290A40, D_290A44, D_290A54
-    .byte   1, 0, 0, 0; .4byte  D_2905B8, D_2905D8, D_2905DC, D_2905FC, D_290600, D_290620, D_290624
-        .4byte  D_290644, D_290648, D_290678, D_29067C, D_2906AC, D_2906B0, D_2906C0, D_2906C4, D_2906D4
-    .byte   1, 0, 0, 0; .4byte  D_27AC8C, D_27ACCC, D_27ACD0, D_27AD10, D_27AD14, D_27AD64, D_27AD68
-        .4byte  D_27ADA8, D_27ADAC, D_27ADFC, D_27AE00, D_27AE60, D_27AE64, D_27AE74, D_27AE78, D_27AE88
-    .byte   1, 0, 0, 0; .4byte  D_2914E8, D_291538, D_29153C, D_29157C, D_291580, D_2915C0, D_2915C4
-        .4byte  D_291604, D_291608, D_291648, D_29164C, D_29168C, D_291690, D_2916A0, D_2916A4, D_2916B4
-    .byte   1, 0, 0, 0; .4byte  D_27B38C, D_27B3CC, D_27B3D0, D_27B410, D_27B414, D_27B454, D_27B458
-        .4byte  D_27B488, D_27B48C, D_27B4BC, D_27B4C0, D_27B4F0, D_27B4F4, D_27B504, D_27B508, D_27B518
-    .byte   1, 0, 0, 0; .4byte  D_2811E8, D_281228, D_28122C, D_28125C, D_281260, D_281290, D_281294
-        .4byte  D_2812B4, D_2812B8, D_2812D8, D_2812DC, D_2812FC, D_279C08, D_279C18, D_279C1C, D_279C2C
-    .byte   1, 0, 0, 0; .4byte  D_290E38, D_290E68, D_290E6C, D_290E9C, D_290EA0, D_290ED0, D_290ED4
-        .4byte  D_290F04, D_290F08, D_290F38, D_290F3C, D_290F6C, D_290F70, D_290F80, D_290F84, D_290F94
-    .byte   1, 0, 0, 0; .4byte  D_290318, D_290348, D_29034C, D_29037C, D_290380, D_2903C0, D_2903C4
-        .4byte  D_2903E4, D_2903E8, D_290418, D_29041C, D_29045C, D_290460, D_290470, D_290474, D_290484
-    .byte   1, 0, 0, 0; .4byte  D_279E3C, D_279E7C, D_279E80, D_279EC0, D_279EC4, D_279F04, D_279F08
-        .4byte  D_279F28, D_279F2C, D_279FBC, D_279FC0, D_27A000, D_27A004, D_27A024, D_27A028, D_27A0A8
-    .byte   1, 0, 0, 0; .4byte  D_279C6C, D_279CAC, D_279CB0, D_279CF0, D_279CF4, D_279D44, D_279D48
-        .4byte  D_279D88, D_279D8C, D_279DCC, D_279DD0, D_279E10, D_279E14, D_279E24, D_279E28, D_279E38
-    .byte   1, 0, 0, 0; .4byte  D_27A0AC, D_27A10C, D_27A110, D_27A170, D_27A174, D_27A1D4, D_27A1D8
-        .4byte  D_27A1F8, D_27A1FC, D_27A21C, D_27A220, D_27A240, D_279C08, D_279C18, D_279C1C, D_279C2C
-    .byte   1, 0, 0, 0; .4byte  D_28F898, D_28F8E8, D_28F8EC, D_28F92C, D_28F930, D_28F980, D_28F984
-        .4byte  D_28F9A4, D_28F9A8, D_28F9D8, D_28F9DC, D_28F9FC, D_28FA00, D_28FA10, D_28FA14, D_28FA24
-    .byte   1, 0, 0, 0; .4byte  D_28B084, D_28B0C4, D_28B0C8, D_28B108, D_28B10C, D_28B14C, D_28B150
-        .4byte  D_28B190, D_28B194, D_28B1B4, D_28B1B8, D_28B1F8, D_28B1FC, D_28B23C, D_28AD8C, D_28AD9C
-    .byte   1, 0, 0, 0; .4byte  D_290098, D_2900C8, D_2900CC, D_2900EC, D_2900F0, D_290110, D_290114
-        .4byte  D_290144, D_290148, D_290168, D_29016C, D_2901AC, D_2901B0, D_2901C0, D_2901C4, D_2901D4
-    .byte   1, 0, 0, 0; .4byte  D_27B9FC, D_27BA2C, D_27BA30, D_27BA70, D_27BA74, D_27BA94, D_27BA98
-        .4byte  D_27BAB8, D_27BABC, D_27BADC, D_27BAE0, D_27BB00, D_27BB04, D_27BB24, D_27BB28, D_27BB38
-    .byte   1, 0, 0, 0; .4byte  D_27A92C, D_27A96C, D_27A970, D_27A9B0, D_27A9B4, D_27A9F4, D_27A9F8
-        .4byte  D_27AA18, D_27AA1C, D_27AA3C, D_27AA40, D_27AA80, D_27AA84, D_27AAA4, D_27AAA8, D_27AAB8
-    .byte   1, 0, 0, 0; .4byte  D_27AABC, D_27AB0C, D_27AB10, D_27AB50, D_27AB54, D_27AB94, D_27AB98
-        .4byte  D_27ABD8, D_27ABDC, D_27AC1C, D_27AC20, D_27AC60, D_27AC64, D_27AC74, D_27AC78, D_27AC88
-    .byte   1, 0, 0, 0; .4byte  D_28AB38, D_28AB98, D_28AB9C, D_28ABFC, D_28AC00, D_28AC60, D_28AC64
-        .4byte  D_28ACA4, D_28ACA8, D_28ACE8, D_28ACEC, D_28AD2C, D_28AD30, D_28AD50, D_28AD54, D_28AD74
-    .byte   1, 0, 0, 0; .4byte  D_28AB38, D_28AB98, D_28AB9C, D_28ABFC, D_28AC00, D_28AC60, D_28AC64
-        .4byte  D_28ACA4, D_28ACA8, D_28ACE8, D_28ACEC, D_28AD2C, D_28AD30, D_28AD50, D_28AD54, D_28AD74
-    .byte   1, 0, 0, 0; .4byte  D_28AB38, D_28AB98, D_28AB9C, D_28ABFC, D_28AC00, D_28AC60, D_28AC64
-        .4byte  D_28ACA4, D_28ACA8, D_28ACE8, D_28ACEC, D_28AD2C, D_28AD30, D_28AD50, D_28AD54, D_28AD74
-    .byte   1, 0, 0, 0; .4byte  D_28FC88, D_28FCB8, D_28FCBC, D_28FCDC, D_28FCE0, D_28FD10, D_28FD14
-        .4byte  D_28FD34, D_28FD38, D_28FD58, D_28FD5C, D_28FD8C, D_28FD90, D_28FDA0, D_28FDA4, D_28FDB4
-    .byte   1, 0, 0, 0; .4byte  D_27FF7C, D_27FFBC, D_27FFC0, D_280000, D_280004, D_280044, D_280048
-        .4byte  D_280088, D_28008C, D_2800CC, D_2800D0, D_280110, D_280114, D_280164, D_280168, D_280178
-    .byte   1, 0, 0, 0; .4byte  D_28017C, D_2801BC, D_2801C0, D_280200, D_280204, D_280244, D_280248
-        .4byte  D_280288, D_28028C, D_2802CC, D_2802D0, D_280310, D_280314, D_280334, D_28ADA0, D_28ADB0
-    .byte   1, 0, 0, 0; .4byte  D_28FA28, D_28FA58, D_28FA5C, D_28FA7C, D_28FA80, D_28FAB0, D_28FAB4
-        .4byte  D_28FAD4, D_28FAD8, D_28FAF8, D_28FAFC, D_28FB2C, D_28FB30, D_28FB40, D_28FB44, D_28FB54
-    .byte   1, 0, 0, 0; .4byte  D_28FB58, D_28FB88, D_28FB8C, D_28FBBC, D_28FBC0, D_28FBF0, D_28FBF4
-        .4byte  D_28FC14, D_28FC18, D_28FC38, D_28FC3C, D_28FC5C, D_28FC60, D_28FC70, D_28FC74, D_28FC84
-    .byte   1, 0, 0, 0; .4byte  D_27A794, D_27A7D4, D_27A7D8, D_27A818, D_27A81C, D_27A85C, D_27A860
-        .4byte  D_27A890, D_27A894, D_27A8D4, D_27A8D8, D_27A928, D_279C08, D_279C18, D_279C1C, D_279C2C
-    .byte   1, 0, 0, 0; .4byte  D_27D3FC, D_27D41C, D_27D420, D_27D440, D_27D444, D_27D464, D_27D468
-        .4byte  D_27D498, D_27D49C, D_27D4CC, D_27D4D0, D_27D510, D_27D514, D_27D524, D_27D528, D_27D548
-    .byte   1, 0, 0, 0; .4byte  D_2818C0, D_281920, D_281924, D_281984, D_281988, D_2819E8, D_2819EC
-        .4byte  D_281A2C, D_281A30, D_281A70, D_281A74, D_281AB4, D_281AB8, D_281AC8, D_281ACC, D_281ADC
-    .byte   1, 0, 0, 0; .4byte  D_27D29C, D_27D2BC, D_27D2C0, D_27D2E0, D_27D2E4, D_27D304, D_27D308
-        .4byte  D_27D328, D_27D32C, D_27D34C, D_27D350, D_27D3A0, D_27D3A4, D_27D3D4, D_27D3D8, D_27D3F8
-    .byte   1, 0, 0, 0; .4byte  D_27D3FC, D_27D41C, D_27D420, D_27D440, D_27D444, D_27D464, D_27D468
-        .4byte  D_27D498, D_27D49C, D_27D4CC, D_27D4D0, D_27D510, D_27D514, D_27D524, D_27D528, D_27D548
-    .byte   1, 0, 0, 0; .4byte  D_2818C0, D_281920, D_281924, D_281984, D_281988, D_2819E8, D_2819EC
-        .4byte  D_281A2C, D_281A30, D_281A70, D_281A74, D_281AB4, D_281AB8, D_281AC8, D_281ACC, D_281ADC
-    .byte   1, 0, 0, 0; .4byte  D_27D29C, D_27D2BC, D_27D2C0, D_27D2E0, D_27D2E4, D_27D304, D_27D308
-        .4byte  D_27D328, D_27D32C, D_27D34C, D_27D350, D_27D3A0, D_27D3A4, D_27D3D4, D_27D3D8, D_27D3F8
-    .byte   1, 0, 0, 0; .4byte  D_290488, D_2904B8, D_2904BC, D_2904DC, D_2904E0, D_290500, D_290504
-        .4byte  D_290524, D_290528, D_290558, D_29055C, D_29058C, D_290590, D_2905A0, D_2905A4, D_2905B4
-    .byte   1, 0, 0, 0; .4byte  D_2908F8, D_290928, D_29092C, D_29095C, D_290960, D_290990, D_290994
-        .4byte  D_2909C4, D_2909C8, D_2909F8, D_2909FC, D_290A2C, D_290A30, D_290A40, D_290A44, D_290A54
-    .byte   1, 0, 0, 0; .4byte  D_2905B8, D_2905D8, D_2905DC, D_2905FC, D_290600, D_290620, D_290624
-        .4byte  D_290644, D_290648, D_290678, D_29067C, D_2906AC, D_2906B0, D_2906C0, D_2906C4, D_2906D4
-    .byte   1, 0, 0, 0; .4byte  D_290488, D_2904B8, D_2904BC, D_2904DC, D_2904E0, D_290500, D_290504
-        .4byte  D_290524, D_290528, D_290558, D_29055C, D_29058C, D_290590, D_2905A0, D_2905A4, D_2905B4
-    .byte   1, 0, 0, 0; .4byte  D_2908F8, D_290928, D_29092C, D_29095C, D_290960, D_290990, D_290994
-        .4byte  D_2909C4, D_2909C8, D_2909F8, D_2909FC, D_290A2C, D_290A30, D_290A40, D_290A44, D_290A54
-    .byte   1, 0, 0, 0; .4byte  D_280338, D_280368, D_28036C, D_28039C, D_2803A0, D_2803D0, D_2803D4
-        .4byte  D_2803F4, D_2803F8, D_280418, D_28041C, D_28043C, D_280440, D_280460, D_280464, D_280474
-    .byte   1, 0, 0, 0; .4byte  D_290488, D_2904B8, D_2904BC, D_2904DC, D_2904E0, D_290500, D_290504
-        .4byte  D_290524, D_290528, D_290558, D_29055C, D_29058C, D_290590, D_2905A0, D_2905A4, D_2905B4
-    .byte   1, 0, 0, 0; .4byte  D_2908F8, D_290928, D_29092C, D_29095C, D_290960, D_290990, D_290994
-        .4byte  D_2909C4, D_2909C8, D_2909F8, D_2909FC, D_290A2C, D_290A30, D_290A40, D_290A44, D_290A54
-    .byte   1, 0, 0, 0; .4byte  D_2905B8, D_2905D8, D_2905DC, D_2905FC, D_290600, D_290620, D_290624
-        .4byte  D_290644, D_290648, D_290678, D_29067C, D_2906AC, D_2906B0, D_2906C0, D_2906C4, D_2906D4
+    .byte   1, 0, 0, 0
+        .4byte  grace_opening_0_x, grace_opening_0_x_n, grace_opening_0_y, grace_opening_0_y_n
+        .4byte  grace_opening_0_z, grace_opening_0_z_n, grace_opening_0_at_x, grace_opening_0_at_x_n
+        .4byte  grace_opening_0_at_y, grace_opening_0_at_y_n, grace_opening_0_at_z
+        .4byte  grace_opening_0_at_z_n, grace_opening_0_view_ang, grace_opening_0_view_ang_n
+        .4byte  grace_opening_0_zang, grace_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  grace_opening_1_x, grace_opening_1_x_n, grace_opening_1_y, grace_opening_1_y_n
+        .4byte  grace_opening_1_z, grace_opening_1_z_n, grace_opening_1_at_x, grace_opening_1_at_x_n
+        .4byte  grace_opening_1_at_y, grace_opening_1_at_y_n, grace_opening_1_at_z
+        .4byte  grace_opening_1_at_z_n, grace_opening_1_view_ang, grace_opening_1_view_ang_n
+        .4byte  grace_opening_1_zang, grace_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  grace_opening_2_x, grace_opening_2_x_n, grace_opening_2_y, grace_opening_2_y_n
+        .4byte  grace_opening_2_z, grace_opening_2_z_n, grace_opening_2_at_x, grace_opening_2_at_x_n
+        .4byte  grace_opening_2_at_y, grace_opening_2_at_y_n, grace_opening_2_at_z
+        .4byte  grace_opening_2_at_z_n, grace_opening_2_view_ang, grace_opening_2_view_ang_n
+        .4byte  grace_opening_2_zang, grace_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_opening_0_x, bahn_opening_0_x_n, bahn_opening_0_y, bahn_opening_0_y_n
+        .4byte  bahn_opening_0_z, bahn_opening_0_z_n, bahn_opening_0_at_x, bahn_opening_0_at_x_n
+        .4byte  bahn_opening_0_at_y, bahn_opening_0_at_y_n, bahn_opening_0_at_z, bahn_opening_0_at_z_n
+        .4byte  bahn_opening_0_view_ang, bahn_opening_0_view_ang_n, bahn_opening_0_zang
+        .4byte  bahn_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_opening_1_x, bahn_opening_1_x_n, bahn_opening_1_y, bahn_opening_1_y_n
+        .4byte  bahn_opening_1_z, bahn_opening_1_z_n, bahn_opening_1_at_x, bahn_opening_1_at_x_n
+        .4byte  bahn_opening_1_at_y, bahn_opening_1_at_y_n, bahn_opening_1_at_z, bahn_opening_1_at_z_n
+        .4byte  bahn_opening_1_view_ang, bahn_opening_1_view_ang_n, bahn_opening_1_zang
+        .4byte  bahn_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_opening_2_x, bahn_opening_2_x_n, bahn_opening_2_y, bahn_opening_2_y_n
+        .4byte  bahn_opening_2_z, bahn_opening_2_z_n, bahn_opening_2_at_x, bahn_opening_2_at_x_n
+        .4byte  bahn_opening_2_at_y, bahn_opening_2_at_y_n, bahn_opening_2_at_z, bahn_opening_2_at_z_n
+        .4byte  bahn_opening_2_view_ang, bahn_opening_2_view_ang_n, bahn_opening_2_zang
+        .4byte  bahn_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_opening_0_x, raxel_opening_0_x_n, raxel_opening_0_y, raxel_opening_0_y_n
+        .4byte  raxel_opening_0_z, raxel_opening_0_z_n, raxel_opening_0_at_x, raxel_opening_0_at_x_n
+        .4byte  raxel_opening_0_at_y, raxel_opening_0_at_y_n, raxel_opening_0_at_z
+        .4byte  raxel_opening_0_at_z_n, raxel_opening_0_view_ang, raxel_opening_0_view_ang_n
+        .4byte  raxel_opening_0_zang, raxel_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_opening_1_x, raxel_opening_1_x_n, raxel_opening_1_y, raxel_opening_1_y_n
+        .4byte  raxel_opening_1_z, raxel_opening_1_z_n, raxel_opening_1_at_x, raxel_opening_1_at_x_n
+        .4byte  raxel_opening_1_at_y, raxel_opening_1_at_y_n, raxel_opening_1_at_z
+        .4byte  raxel_opening_1_at_z_n, raxel_opening_1_view_ang, raxel_opening_1_view_ang_n
+        .4byte  raxel_opening_1_zang, raxel_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_opening_2_x, raxel_opening_2_x_n, raxel_opening_2_y, raxel_opening_2_y_n
+        .4byte  raxel_opening_2_z, raxel_opening_2_z_n, raxel_opening_2_at_x, raxel_opening_2_at_x_n
+        .4byte  raxel_opening_2_at_y, raxel_opening_2_at_y_n, raxel_opening_2_at_z
+        .4byte  raxel_opening_2_at_z_n, raxel_opening_2_view_ang, raxel_opening_2_view_ang_n
+        .4byte  raxel_opening_2_zang, raxel_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_0_x, tokio_opening_0_x_n, tokio_opening_0_y, tokio_opening_0_y_n
+        .4byte  tokio_opening_0_z, tokio_opening_0_z_n, tokio_opening_0_at_x, tokio_opening_0_at_x_n
+        .4byte  tokio_opening_0_at_y, tokio_opening_0_at_y_n, tokio_opening_0_at_z
+        .4byte  tokio_opening_0_at_z_n, tokio_opening_0_view_ang, tokio_opening_0_view_ang_n
+        .4byte  tokio_opening_0_zang, tokio_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_1_x, tokio_opening_1_x_n, tokio_opening_1_y, tokio_opening_1_y_n
+        .4byte  tokio_opening_1_z, tokio_opening_1_z_n, tokio_opening_1_at_x, tokio_opening_1_at_x_n
+        .4byte  tokio_opening_1_at_y, tokio_opening_1_at_y_n, tokio_opening_1_at_z
+        .4byte  tokio_opening_1_at_z_n, tokio_opening_1_view_ang, tokio_opening_1_view_ang_n
+        .4byte  tokio_opening_1_zang, tokio_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_2_x, tokio_opening_2_x_n, tokio_opening_2_y, tokio_opening_2_y_n
+        .4byte  tokio_opening_2_z, tokio_opening_2_z_n, tokio_opening_2_at_x, tokio_opening_2_at_x_n
+        .4byte  tokio_opening_2_at_y, tokio_opening_2_at_y_n, tokio_opening_2_at_z
+        .4byte  tokio_opening_2_at_z_n, tokio_opening_2_view_ang, tokio_opening_2_view_ang_n
+        .4byte  tokio_opening_2_zang, tokio_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_opening_0_x, sanman_opening_0_x_n, sanman_opening_0_y, sanman_opening_0_y_n
+        .4byte  sanman_opening_0_z, sanman_opening_0_z_n, sanman_opening_0_at_x, sanman_opening_0_at_x_n
+        .4byte  sanman_opening_0_at_y, sanman_opening_0_at_y_n, sanman_opening_0_at_z
+        .4byte  sanman_opening_0_at_z_n, sanman_opening_0_view_ang, sanman_opening_0_view_ang_n
+        .4byte  sanman_opening_0_zang, sanman_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_opening_1_x, sanman_opening_1_x_n, sanman_opening_1_y, sanman_opening_1_y_n
+        .4byte  sanman_opening_1_z, sanman_opening_1_z_n, sanman_opening_1_at_x, sanman_opening_1_at_x_n
+        .4byte  sanman_opening_1_at_y, sanman_opening_1_at_y_n, sanman_opening_1_at_z
+        .4byte  sanman_opening_1_at_z_n, sanman_opening_1_view_ang, sanman_opening_1_view_ang_n
+        .4byte  sanman_opening_1_zang, sanman_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_opening_2_x, sanman_opening_2_x_n, sanman_opening_2_y, sanman_opening_2_y_n
+        .4byte  sanman_opening_2_z, sanman_opening_2_z_n, sanman_opening_2_at_x, sanman_opening_2_at_x_n
+        .4byte  sanman_opening_2_at_y, sanman_opening_2_at_y_n, sanman_opening_2_at_z
+        .4byte  sanman_opening_2_at_z_n, sanman_opening_2_view_ang, sanman_opening_2_view_ang_n
+        .4byte  sanman_opening_2_zang, sanman_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_opening_0_x, jane_opening_0_x_n, jane_opening_0_y, jane_opening_0_y_n
+        .4byte  jane_opening_0_z, jane_opening_0_z_n, jane_opening_0_at_x, jane_opening_0_at_x_n
+        .4byte  jane_opening_0_at_y, jane_opening_0_at_y_n, jane_opening_0_at_z, jane_opening_0_at_z_n
+        .4byte  view_ang_45, view_ang_45_n, zang_0
+        .4byte  zang_0_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_opening_1_x, jane_opening_1_x_n, jane_opening_1_y, jane_opening_1_y_n
+        .4byte  jane_opening_1_z, jane_opening_1_z_n, jane_opening_1_at_x, jane_opening_1_at_x_n
+        .4byte  jane_opening_1_at_y, jane_opening_1_at_y_n, jane_opening_1_at_z, jane_opening_1_at_z_n
+        .4byte  jane_opening_1_view_ang, jane_opening_1_view_ang_n, jane_opening_1_zang
+        .4byte  jane_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_opening_2_x, jane_opening_2_x_n, jane_opening_2_y, jane_opening_2_y_n
+        .4byte  jane_opening_2_z, jane_opening_2_z_n, jane_opening_2_at_x, jane_opening_2_at_x_n
+        .4byte  jane_opening_2_at_y, jane_opening_2_at_y_n, jane_opening_2_at_z, jane_opening_2_at_z_n
+        .4byte  jane_opening_2_view_ang, jane_opening_2_view_ang_n, jane_opening_2_zang
+        .4byte  jane_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_opening_0_x, honey_opening_0_x_n, honey_opening_0_y, honey_opening_0_y_n
+        .4byte  honey_opening_0_z, honey_opening_0_z_n, honey_opening_0_at_x, honey_opening_0_at_x_n
+        .4byte  honey_opening_0_at_y, honey_opening_0_at_y_n, honey_opening_0_at_z
+        .4byte  honey_opening_0_at_z_n, honey_opening_0_view_ang, honey_opening_0_view_ang_n
+        .4byte  honey_opening_0_zang, honey_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_opening_1_x, honey_opening_1_x_n, honey_opening_1_y, honey_opening_1_y_n
+        .4byte  honey_opening_1_z, honey_opening_1_z_n, honey_opening_1_at_x, honey_opening_1_at_x_n
+        .4byte  honey_opening_1_at_y, honey_opening_1_at_y_n, honey_opening_1_at_z
+        .4byte  honey_opening_1_at_z_n, honey_opening_1_view_ang, honey_opening_1_view_ang_n
+        .4byte  honey_opening_1_zang, honey_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_opening_2_x, honey_opening_2_x_n, honey_opening_2_y, honey_opening_2_y_n
+        .4byte  honey_opening_2_z, honey_opening_2_z_n, honey_opening_2_at_x, honey_opening_2_at_x_n
+        .4byte  honey_opening_2_at_y, honey_opening_2_at_y_n, honey_opening_2_at_z
+        .4byte  honey_opening_2_at_z_n, view_ang_45, view_ang_45_n
+        .4byte  zang_0, zang_0_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_opening_0_x, picky_opening_0_x_n, picky_opening_0_y, picky_opening_0_y_n
+        .4byte  picky_opening_0_z, picky_opening_0_z_n, picky_opening_0_at_x, picky_opening_0_at_x_n
+        .4byte  picky_opening_0_at_y, picky_opening_0_at_y_n, picky_opening_0_at_z
+        .4byte  picky_opening_0_at_z_n, picky_opening_0_view_ang, picky_opening_0_view_ang_n
+        .4byte  picky_opening_0_zang, picky_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_opening_1_x, picky_opening_1_x_n, picky_opening_1_y, picky_opening_1_y_n
+        .4byte  picky_opening_1_z, picky_opening_1_z_n, picky_opening_1_at_x, picky_opening_1_at_x_n
+        .4byte  picky_opening_1_at_y, picky_opening_1_at_y_n, picky_opening_1_at_z
+        .4byte  picky_opening_1_at_z_n, picky_opening_1_view_ang, picky_opening_1_view_ang_n
+        .4byte  picky_opening_1_zang, picky_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_opening_2_x, picky_opening_2_x_n, picky_opening_2_y, picky_opening_2_y_n
+        .4byte  picky_opening_2_z, picky_opening_2_z_n, picky_opening_2_at_x, picky_opening_2_at_x_n
+        .4byte  picky_opening_2_at_y, picky_opening_2_at_y_n, picky_opening_2_at_z
+        .4byte  picky_opening_2_at_z_n, picky_opening_2_view_ang, picky_opening_2_view_ang_n
+        .4byte  picky_opening_2_zang, picky_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_opening_0_x, mahler_opening_0_x_n, mahler_opening_0_y, mahler_opening_0_y_n
+        .4byte  mahler_opening_0_z, mahler_opening_0_z_n, mahler_opening_0_at_x, mahler_opening_0_at_x_n
+        .4byte  mahler_opening_0_at_y, mahler_opening_0_at_y_n, mahler_opening_0_at_z
+        .4byte  mahler_opening_0_at_z_n, mahler_opening_0_view_ang, mahler_opening_0_view_ang_n
+        .4byte  mahler_opening_0_zang, mahler_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_opening_1_x, mahler_opening_1_x_n, mahler_opening_1_y, mahler_opening_1_y_n
+        .4byte  mahler_opening_1_z, mahler_opening_1_z_n, mahler_opening_1_at_x, mahler_opening_1_at_x_n
+        .4byte  mahler_opening_1_at_y, mahler_opening_1_at_y_n, mahler_opening_1_at_z
+        .4byte  mahler_opening_1_at_z_n, mahler_opening_1_view_ang, mahler_opening_1_view_ang_n
+        .4byte  mahler_opening_1_zang, mahler_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_opening_2_x, mahler_opening_2_x_n, mahler_opening_2_y, mahler_opening_2_y_n
+        .4byte  mahler_opening_2_z, mahler_opening_2_z_n, mahler_opening_2_at_x, mahler_opening_2_at_x_n
+        .4byte  mahler_opening_2_at_y, mahler_opening_2_at_y_n, mahler_opening_2_at_z
+        .4byte  mahler_opening_2_at_z_n, mahler_opening_2_view_ang, mahler_opening_2_view_ang_n
+        .4byte  mahler_opening_2_zang, mahler_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_opening_0_x, bm_opening_0_x_n, bm_opening_0_y, bm_opening_0_y_n, bm_opening_0_z
+        .4byte  bm_opening_0_z_n, bm_opening_0_at_x, bm_opening_0_at_x_n, bm_opening_0_at_y
+        .4byte  bm_opening_0_at_y_n, bm_opening_0_at_z, bm_opening_0_at_z_n, bm_opening_0_view_ang
+        .4byte  bm_opening_0_view_ang_n, bm_opening_0_zang, bm_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_opening_0_x, bm_opening_0_x_n, bm_opening_0_y, bm_opening_0_y_n, bm_opening_0_z
+        .4byte  bm_opening_0_z_n, bm_opening_0_at_x, bm_opening_0_at_x_n, bm_opening_0_at_y
+        .4byte  bm_opening_0_at_y_n, bm_opening_0_at_z, bm_opening_0_at_z_n, bm_opening_0_view_ang
+        .4byte  bm_opening_0_view_ang_n, bm_opening_0_zang, bm_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_opening_0_x, bm_opening_0_x_n, bm_opening_0_y, bm_opening_0_y_n, bm_opening_0_z
+        .4byte  bm_opening_0_z_n, bm_opening_0_at_x, bm_opening_0_at_x_n, bm_opening_0_at_y
+        .4byte  bm_opening_0_at_y_n, bm_opening_0_at_z, bm_opening_0_at_z_n, bm_opening_0_view_ang
+        .4byte  bm_opening_0_view_ang_n, bm_opening_0_zang, bm_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_opening_0_x, charlie_opening_0_x_n, charlie_opening_0_y, charlie_opening_0_y_n
+        .4byte  charlie_opening_0_z, charlie_opening_0_z_n, charlie_opening_0_at_x
+        .4byte  charlie_opening_0_at_x_n, charlie_opening_0_at_y, charlie_opening_0_at_y_n
+        .4byte  charlie_opening_0_at_z, charlie_opening_0_at_z_n, charlie_opening_0_view_ang
+        .4byte  charlie_opening_0_view_ang_n, charlie_opening_0_zang, charlie_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_opening_1_x, charlie_opening_1_x_n, charlie_opening_1_y, charlie_opening_1_y_n
+        .4byte  charlie_opening_1_z, charlie_opening_1_z_n, charlie_opening_1_at_x
+        .4byte  charlie_opening_1_at_x_n, charlie_opening_1_at_y, charlie_opening_1_at_y_n
+        .4byte  charlie_opening_1_at_z, charlie_opening_1_at_z_n, charlie_opening_1_view_ang
+        .4byte  charlie_opening_1_view_ang_n, charlie_opening_1_zang, charlie_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_opening_2_x, charlie_opening_2_x_n, charlie_opening_2_y, charlie_opening_2_y_n
+        .4byte  charlie_opening_2_z, charlie_opening_2_z_n, charlie_opening_2_at_x
+        .4byte  charlie_opening_2_at_x_n, charlie_opening_2_at_y, charlie_opening_2_at_y_n
+        .4byte  charlie_opening_2_at_z, charlie_opening_2_at_z_n, charlie_opening_2_view_ang
+        .4byte  charlie_opening_2_view_ang_n, charlie_opening_2_zang, charlie_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_opening_0_x, emi_opening_0_x_n, emi_opening_0_y, emi_opening_0_y_n, emi_opening_0_z
+        .4byte  emi_opening_0_z_n, emi_opening_0_at_x, emi_opening_0_at_x_n, emi_opening_0_at_y
+        .4byte  emi_opening_0_at_y_n, emi_opening_0_at_z, emi_opening_0_at_z_n, emi_opening_0_view_ang
+        .4byte  emi_opening_0_view_ang_n, emi_opening_0_zang, emi_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_opening_1_x, emi_opening_1_x_n, emi_opening_1_y, emi_opening_1_y_n, emi_opening_1_z
+        .4byte  emi_opening_1_z_n, emi_opening_1_at_x, emi_opening_1_at_x_n, emi_opening_1_at_y
+        .4byte  emi_opening_1_at_y_n, emi_opening_1_at_z, emi_opening_1_at_z_n, emi_opening_1_view_ang
+        .4byte  emi_opening_1_view_ang_n, emi_opening_1_zang, emi_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_opening_2_x, emi_opening_2_x_n, emi_opening_2_y, emi_opening_2_y_n, emi_opening_2_z
+        .4byte  emi_opening_2_z_n, emi_opening_2_at_x, emi_opening_2_at_x_n, emi_opening_2_at_y
+        .4byte  emi_opening_2_at_y_n, emi_opening_2_at_z, emi_opening_2_at_z_n, view_ang_45
+        .4byte  view_ang_45_n, zang_0, zang_0_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_0_x, kuhn_opening_0_x_n, kuhn_opening_0_y, kuhn_opening_0_y_n
+        .4byte  kuhn_opening_0_z, kuhn_opening_0_z_n, kuhn_opening_0_at_x, kuhn_opening_0_at_x_n
+        .4byte  kuhn_opening_0_at_y, kuhn_opening_0_at_y_n, kuhn_opening_0_at_z, kuhn_opening_0_at_z_n
+        .4byte  kuhn_opening_0_view_ang, kuhn_opening_0_view_ang_n, kuhn_opening_0_zang
+        .4byte  kuhn_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_1_x, kuhn_opening_1_x_n, kuhn_opening_1_y, kuhn_opening_1_y_n
+        .4byte  kuhn_opening_1_z, kuhn_opening_1_z_n, kuhn_opening_1_at_x, kuhn_opening_1_at_x_n
+        .4byte  kuhn_opening_1_at_y, kuhn_opening_1_at_y_n, kuhn_opening_1_at_z, kuhn_opening_1_at_z_n
+        .4byte  kuhn_opening_1_view_ang, kuhn_opening_1_view_ang_n, kuhn_opening_1_zang
+        .4byte  kuhn_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_2_x, kuhn_opening_2_x_n, kuhn_opening_2_y, kuhn_opening_2_y_n
+        .4byte  kuhn_opening_2_z, kuhn_opening_2_z_n, kuhn_opening_2_at_x, kuhn_opening_2_at_x_n
+        .4byte  kuhn_opening_2_at_y, kuhn_opening_2_at_y_n, kuhn_opening_2_at_z, kuhn_opening_2_at_z_n
+        .4byte  kuhn_opening_2_view_ang, kuhn_opening_2_view_ang_n, kuhn_opening_2_zang
+        .4byte  kuhn_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_0_x, kuhn_opening_0_x_n, kuhn_opening_0_y, kuhn_opening_0_y_n
+        .4byte  kuhn_opening_0_z, kuhn_opening_0_z_n, kuhn_opening_0_at_x, kuhn_opening_0_at_x_n
+        .4byte  kuhn_opening_0_at_y, kuhn_opening_0_at_y_n, kuhn_opening_0_at_z, kuhn_opening_0_at_z_n
+        .4byte  kuhn_opening_0_view_ang, kuhn_opening_0_view_ang_n, kuhn_opening_0_zang
+        .4byte  kuhn_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_1_x, kuhn_opening_1_x_n, kuhn_opening_1_y, kuhn_opening_1_y_n
+        .4byte  kuhn_opening_1_z, kuhn_opening_1_z_n, kuhn_opening_1_at_x, kuhn_opening_1_at_x_n
+        .4byte  kuhn_opening_1_at_y, kuhn_opening_1_at_y_n, kuhn_opening_1_at_z, kuhn_opening_1_at_z_n
+        .4byte  kuhn_opening_1_view_ang, kuhn_opening_1_view_ang_n, kuhn_opening_1_zang
+        .4byte  kuhn_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_opening_2_x, kuhn_opening_2_x_n, kuhn_opening_2_y, kuhn_opening_2_y_n
+        .4byte  kuhn_opening_2_z, kuhn_opening_2_z_n, kuhn_opening_2_at_x, kuhn_opening_2_at_x_n
+        .4byte  kuhn_opening_2_at_y, kuhn_opening_2_at_y_n, kuhn_opening_2_at_z, kuhn_opening_2_at_z_n
+        .4byte  kuhn_opening_2_view_ang, kuhn_opening_2_view_ang_n, kuhn_opening_2_zang
+        .4byte  kuhn_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_0_x, tokio_opening_0_x_n, tokio_opening_0_y, tokio_opening_0_y_n
+        .4byte  tokio_opening_0_z, tokio_opening_0_z_n, tokio_opening_0_at_x, tokio_opening_0_at_x_n
+        .4byte  tokio_opening_0_at_y, tokio_opening_0_at_y_n, tokio_opening_0_at_z
+        .4byte  tokio_opening_0_at_z_n, tokio_opening_0_view_ang, tokio_opening_0_view_ang_n
+        .4byte  tokio_opening_0_zang, tokio_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_1_x, tokio_opening_1_x_n, tokio_opening_1_y, tokio_opening_1_y_n
+        .4byte  tokio_opening_1_z, tokio_opening_1_z_n, tokio_opening_1_at_x, tokio_opening_1_at_x_n
+        .4byte  tokio_opening_1_at_y, tokio_opening_1_at_y_n, tokio_opening_1_at_z
+        .4byte  tokio_opening_1_at_z_n, tokio_opening_1_view_ang, tokio_opening_1_view_ang_n
+        .4byte  tokio_opening_1_zang, tokio_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_2_x, tokio_opening_2_x_n, tokio_opening_2_y, tokio_opening_2_y_n
+        .4byte  tokio_opening_2_z, tokio_opening_2_z_n, tokio_opening_2_at_x, tokio_opening_2_at_x_n
+        .4byte  tokio_opening_2_at_y, tokio_opening_2_at_y_n, tokio_opening_2_at_z
+        .4byte  tokio_opening_2_at_z_n, tokio_opening_2_view_ang, tokio_opening_2_view_ang_n
+        .4byte  tokio_opening_2_zang, tokio_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_0_x, tokio_opening_0_x_n, tokio_opening_0_y, tokio_opening_0_y_n
+        .4byte  tokio_opening_0_z, tokio_opening_0_z_n, tokio_opening_0_at_x, tokio_opening_0_at_x_n
+        .4byte  tokio_opening_0_at_y, tokio_opening_0_at_y_n, tokio_opening_0_at_z
+        .4byte  tokio_opening_0_at_z_n, tokio_opening_0_view_ang, tokio_opening_0_view_ang_n
+        .4byte  tokio_opening_0_zang, tokio_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_1_x, tokio_opening_1_x_n, tokio_opening_1_y, tokio_opening_1_y_n
+        .4byte  tokio_opening_1_z, tokio_opening_1_z_n, tokio_opening_1_at_x, tokio_opening_1_at_x_n
+        .4byte  tokio_opening_1_at_y, tokio_opening_1_at_y_n, tokio_opening_1_at_z
+        .4byte  tokio_opening_1_at_z_n, tokio_opening_1_view_ang, tokio_opening_1_view_ang_n
+        .4byte  tokio_opening_1_zang, tokio_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuma_opening_2_x, kuma_opening_2_x_n, kuma_opening_2_y, kuma_opening_2_y_n
+        .4byte  kuma_opening_2_z, kuma_opening_2_z_n, kuma_opening_2_at_x, kuma_opening_2_at_x_n
+        .4byte  kuma_opening_2_at_y, kuma_opening_2_at_y_n, kuma_opening_2_at_z, kuma_opening_2_at_z_n
+        .4byte  kuma_opening_2_view_ang, kuma_opening_2_view_ang_n, kuma_opening_2_zang
+        .4byte  kuma_opening_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_0_x, tokio_opening_0_x_n, tokio_opening_0_y, tokio_opening_0_y_n
+        .4byte  tokio_opening_0_z, tokio_opening_0_z_n, tokio_opening_0_at_x, tokio_opening_0_at_x_n
+        .4byte  tokio_opening_0_at_y, tokio_opening_0_at_y_n, tokio_opening_0_at_z
+        .4byte  tokio_opening_0_at_z_n, tokio_opening_0_view_ang, tokio_opening_0_view_ang_n
+        .4byte  tokio_opening_0_zang, tokio_opening_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_1_x, tokio_opening_1_x_n, tokio_opening_1_y, tokio_opening_1_y_n
+        .4byte  tokio_opening_1_z, tokio_opening_1_z_n, tokio_opening_1_at_x, tokio_opening_1_at_x_n
+        .4byte  tokio_opening_1_at_y, tokio_opening_1_at_y_n, tokio_opening_1_at_z
+        .4byte  tokio_opening_1_at_z_n, tokio_opening_1_view_ang, tokio_opening_1_view_ang_n
+        .4byte  tokio_opening_1_zang, tokio_opening_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_opening_2_x, tokio_opening_2_x_n, tokio_opening_2_y, tokio_opening_2_y_n
+        .4byte  tokio_opening_2_z, tokio_opening_2_z_n, tokio_opening_2_at_x, tokio_opening_2_at_x_n
+        .4byte  tokio_opening_2_at_y, tokio_opening_2_at_y_n, tokio_opening_2_at_z
+        .4byte  tokio_opening_2_at_z_n, tokio_opening_2_view_ang, tokio_opening_2_view_ang_n
+        .4byte  tokio_opening_2_zang, tokio_opening_2_zang_n
 
 # The track for all fighters when the byte 0x5DD4 is 3.
 # Used by cam_set.
 entry   opening_camera_track_3
-    .byte   1, 0, 0, 0; .4byte  D_27B10C, D_27B16C, D_27B170, D_27B1D0, D_27B1D4, D_27B234, D_27B238
-        .4byte  D_27B278, D_27B27C, D_27B2BC, D_27B2C0, D_27B300, D_27B304, D_27B324, D_27B328, D_27B388
+    .byte   1, 0, 0, 0
+        .4byte  opening_3_x, opening_3_x_n, opening_3_y, opening_3_y_n, opening_3_z, opening_3_z_n
+        .4byte  opening_3_at_x, opening_3_at_x_n, opening_3_at_y, opening_3_at_y_n, opening_3_at_z
+        .4byte  opening_3_at_z_n, opening_3_view_ang, opening_3_view_ang_n, opening_3_zang
+        .4byte  opening_3_zang_n
 
 # The same at the end of a match, when tetsuzan_finish is 2.
 # Used by cam_victory.
 entry   tetsuzan_camera_track
-    .byte   1, 0, 0, 0; .4byte  D_27F97C, D_27F9EC, D_27F9F0, D_27FA60, D_27FA64, D_27FAD4, D_27FAD8
-        .4byte  D_27FB48, D_27FB4C, D_27FBBC, D_27FBC0, D_27FC30, D_27FC34, D_27FCA4, D_27FCA8, D_27FD18
+    .byte   1, 0, 0, 0
+        .4byte  tetsuzan_x, tetsuzan_x_n, tetsuzan_y, tetsuzan_y_n, tetsuzan_z, tetsuzan_z_n
+        .4byte  tetsuzan_at_x, tetsuzan_at_x_n, tetsuzan_at_y, tetsuzan_at_y_n, tetsuzan_at_z
+        .4byte  tetsuzan_at_z_n, tetsuzan_view_ang, tetsuzan_view_ang_n, tetsuzan_zang, tetsuzan_zang_n
 
 # GRACE: three camera tracks for the end of a match, by the byte 0x5DD4.
 # Used by cam_victory.
 entry   victory_camera_tracks
-    .byte   1, 0, 0, 0; .4byte  D_28C778, D_28C7B8, D_28C7BC, D_28C7FC, D_28C800, D_28C840, D_28C844
-        .4byte  D_28C884, D_28C888, D_28C8C8, D_28C8CC, D_28C90C, D_28C910, D_28C950, D_28C954, D_28C994
-    .byte   1, 0, 0, 0; .4byte  D_28C998, D_28C9C8, D_28C9CC, D_28CA0C, D_28CA10, D_28CA50, D_28CA54
-        .4byte  D_28CAA4, D_28CAA8, D_28CAD8, D_28CADC, D_28CB1C, D_28CB20, D_28CB50, D_28CB54, D_28CB84
-    .byte   1, 0, 0, 0; .4byte  D_28CB88, D_28CBD8, D_28CBDC, D_28CC3C, D_28CC40, D_28CC90, D_28CC94
-        .4byte  D_28CCF4, D_28CCF8, D_28CD58, D_28CD5C, D_28CDAC, D_28CDB0, D_28CE00, D_28CE04, D_28CE54
-    .byte   1, 0, 0, 0; .4byte  D_27F40C, D_27F44C, D_27F450, D_27F490, D_27F494, D_27F4D4, D_27F4D8
-        .4byte  D_27F518, D_27F51C, D_27F55C, D_27F560, D_27F5A0, D_27F5A4, D_27F5E4, D_27F5E8, D_27F628
-    .byte   1, 0, 0, 0; .4byte  D_27F62C, D_27F66C, D_27F670, D_27F6B0, D_27F6B4, D_27F6F4, D_27F6F8
-        .4byte  D_27F738, D_27F73C, D_27F77C, D_27F780, D_27F7C0, D_27F7C4, D_27F804, D_27F808, D_27F848
-    .byte   1, 0, 0, 0; .4byte  D_27F84C, D_27F86C, D_27F870, D_27F890, D_27F894, D_27F8B4, D_27F8B8
-        .4byte  D_27F8D8, D_27F8DC, D_27F90C, D_27F910, D_27F930, D_27F934, D_27F954, D_27F958, D_27F978
-    .byte   1, 0, 0, 0; .4byte  D_28D398, D_28D3D8, D_28D3DC, D_28D41C, D_28D420, D_28D460, D_28D464
-        .4byte  D_28D4A4, D_28D4A8, D_28D4E8, D_28D4EC, D_28D52C, D_28D530, D_28D570, D_28D574, D_28D5B4
-    .byte   1, 0, 0, 0; .4byte  D_287458, D_287498, D_28749C, D_2874DC, D_2874E0, D_287520, D_287524
-        .4byte  D_287564, D_287568, D_2875A8, D_2875AC, D_2875EC, D_2875F0, D_287630, D_287634, D_287674
-    .byte   1, 0, 0, 0; .4byte  D_28D5B8, D_28D628, D_28D62C, D_28D68C, D_28D690, D_28D6F0, D_28D6F4
-        .4byte  D_28D764, D_28D768, D_28D7E8, D_28D7EC, D_28D85C, D_28D860, D_28D8C0, D_28D8C4, D_28D924
-    .byte   1, 0, 0, 0; .4byte  D_282F60, D_282FA0, D_282FA4, D_282FE4, D_282FE8, D_283028, D_28302C
-        .4byte  D_28306C, D_283070, D_2830B0, D_2830B4, D_2830F4, D_2830F8, D_283138, D_28313C, D_28317C
-    .byte   1, 0, 0, 0; .4byte  D_27E80C, D_27E84C, D_27E850, D_27E890, D_27E894, D_27E8D4, D_27E8D8
-        .4byte  D_27E918, D_27E91C, D_27E95C, D_27E960, D_27E9A0, D_27E9A4, D_27E9E4, D_27E9E8, D_27EA28
-    .byte   1, 0, 0, 0; .4byte  D_27ED4C, D_27ED8C, D_27ED90, D_27EDD0, D_27EDD4, D_27EE14, D_27EE18
-        .4byte  D_27EE58, D_27EE5C, D_27EE9C, D_27EEA0, D_27EEE0, D_27EEE4, D_27EF24, D_27EF28, D_27EF68
-    .byte   1, 0, 0, 0; .4byte  D_291828, D_291868, D_29186C, D_2918AC, D_2918B0, D_2918F0, D_2918F4
-        .4byte  D_291934, D_291938, D_291978, D_29197C, D_2919BC, D_2919C0, D_291A00, D_291A04, D_291A44
-    .byte   1, 0, 0, 0; .4byte  D_28DF78, D_28DFB8, D_28DFBC, D_28DFFC, D_28E000, D_28E040, D_28E044
-        .4byte  D_28E084, D_28E088, D_28E0C8, D_28E0CC, D_28E10C, D_28E110, D_28E150, D_28E154, D_28E194
-    .byte   1, 0, 0, 0; .4byte  D_2822A0, D_2822E0, D_2822E4, D_282324, D_282328, D_282368, D_28236C
-        .4byte  D_2823AC, D_2823B0, D_2823F0, D_2823F4, D_282434, D_282438, D_282478, D_28247C, D_2824BC
-    .byte   1, 0, 0, 0; .4byte  D_281300, D_281340, D_281344, D_281384, D_281388, D_2813D8, D_2813DC
-        .4byte  D_28141C, D_281420, D_281460, D_281464, D_2814A4, D_2814A8, D_2814E8, D_2814EC, D_28152C
-    .byte   1, 0, 0, 0; .4byte  D_27EA2C, D_27EA8C, D_27EA90, D_27EAF0, D_27EAF4, D_27EB54, D_27EB58
-        .4byte  D_27EBB8, D_27EBBC, D_27EC1C, D_27EC20, D_27EC80, D_27EC84, D_27ECE4, D_27ECE8, D_27ED48
-    .byte   1, 0, 0, 0; .4byte  D_281530, D_281560, D_281564, D_281594, D_281598, D_2815D8, D_2815DC
-        .4byte  D_28160C, D_281610, D_281640, D_281644, D_281674, D_281678, D_281698, D_28169C, D_2816BC
-    .byte   1, 0, 0, 0; .4byte  D_28E8F8, D_28E918, D_28E91C, D_28E93C, D_28E940, D_28E960, D_28E964
-        .4byte  D_28E984, D_28E988, D_28E9A8, D_28E9AC, D_28E9CC, D_28E9D0, D_28E9F0, D_28E9F4, D_28EA14
-    .byte   1, 0, 0, 0; .4byte  D_28EA18, D_28EA68, D_28EA6C, D_28EABC, D_28EAC0, D_28EB10, D_28EB14
-        .4byte  D_28EB64, D_28EB68, D_28EBB8, D_28EBBC, D_28EC0C, D_28EC10, D_28EC30, D_28EC34, D_28EC54
-    .byte   1, 0, 0, 0; .4byte  D_28EC58, D_28ECB8, D_28ECBC, D_28ED0C, D_28ED10, D_28ED60, D_28ED64
-        .4byte  D_28EDB4, D_28EDB8, D_28EE08, D_28EE0C, D_28EE5C, D_28EE60, D_28EEB0, D_28EEB4, D_28EF04
-    .byte   1, 0, 0, 0; .4byte  D_28BD88, D_28BE08, D_28BE0C, D_28BE8C, D_28BE90, D_28BF20, D_28BF24
-        .4byte  D_28BFA4, D_28BFA8, D_28C028, D_28C02C, D_28C0BC, D_28C0C0, D_28C140, D_28C144, D_28C1C4
-    .byte   1, 0, 0, 0; .4byte  D_28C1C8, D_28C218, D_28C21C, D_28C26C, D_28C270, D_28C2C0, D_28C2C4
-        .4byte  D_28C304, D_28C308, D_28C358, D_28C35C, D_28C3AC, D_28C3B0, D_28C400, D_28C404, D_28C454
-    .byte   1, 0, 0, 0; .4byte  D_28F228, D_28F268, D_28F26C, D_28F2AC, D_28F2B0, D_28F2F0, D_28F2F4
-        .4byte  D_28F334, D_28F338, D_28F378, D_28F37C, D_28F3BC, D_28F3C0, D_28F400, D_28F404, D_28F444
-    .byte   1, 0, 0, 0; .4byte  D_28C458, D_28C4B8, D_28C4BC, D_28C51C, D_28C520, D_28C580, D_28C584
-        .4byte  D_28C5E4, D_28C5E8, D_28C648, D_28C64C, D_28C6AC, D_28C6B0, D_28C710, D_28C714, D_28C774
-    .byte   1, 0, 0, 0; .4byte  D_281F20, D_281F40, D_281F44, D_281F64, D_281F68, D_281F88, D_281F8C
-        .4byte  D_281FAC, D_281FB0, D_281FD0, D_281FD4, D_281FF4, D_281FF8, D_282018, D_28201C, D_28203C
-    .byte   1, 0, 0, 0; .4byte  D_28D278, D_28D298, D_28D29C, D_28D2BC, D_28D2C0, D_28D2E0, D_28D2E4
-        .4byte  D_28D304, D_28D308, D_28D328, D_28D32C, D_28D34C, D_28D350, D_28D370, D_28D374, D_28D394
-    .byte   1, 0, 0, 0; .4byte  D_28E528, D_28E558, D_28E55C, D_28E58C, D_28E590, D_28E5C0, D_28E5C4
-        .4byte  D_28E5F4, D_28E5F8, D_28E638, D_28E63C, D_28E66C, D_28E670, D_28E690, D_28E694, D_28E6B4
-    .byte   1, 0, 0, 0; .4byte  D_28E528, D_28E558, D_28E55C, D_28E58C, D_28E590, D_28E5C0, D_28E5C4
-        .4byte  D_28E5F4, D_28E5F8, D_28E638, D_28E63C, D_28E66C, D_28E670, D_28E690, D_28E694, D_28E6B4
-    .byte   1, 0, 0, 0; .4byte  D_28E528, D_28E558, D_28E55C, D_28E58C, D_28E590, D_28E5C0, D_28E5C4
-        .4byte  D_28E5F4, D_28E5F8, D_28E638, D_28E63C, D_28E66C, D_28E670, D_28E690, D_28E694, D_28E6B4
-    .byte   1, 0, 0, 0; .4byte  D_28FDB8, D_28FE28, D_28FE2C, D_28FE9C, D_28FEA0, D_28FF10, D_28FF14
-        .4byte  D_28FF84, D_28FF88, D_28FFF8, D_28FFFC, D_29006C, D_290070, D_290080, D_290084, D_290094
-    .byte   1, 0, 0, 0; .4byte  D_28ADDC, D_28ADFC, D_28AE00, D_28AE20, D_28AE24, D_28AE44, D_28AE48
-        .4byte  D_28AE68, D_28AE6C, D_28AE8C, D_28AE90, D_28AEB0, D_28AEB4, D_28AF04, D_28ADB4, D_28ADC4
-    .byte   1, 0, 0, 0; .4byte  D_28AF08, D_28AF48, D_28AF4C, D_28AF8C, D_28AF90, D_28AFD0, D_28AFD4
-        .4byte  D_28AFF4, D_28AFF8, D_28B018, D_28B01C, D_28B03C, D_28B040, D_28B080, D_28ADC8, D_28ADD8
-    .byte   1, 0, 0, 0; .4byte  D_28F448, D_28F488, D_28F48C, D_28F4CC, D_28F4D0, D_28F510, D_28F514
-        .4byte  D_28F554, D_28F558, D_28F5A8, D_28F5AC, D_28F5EC, D_28F5F0, D_28F630, D_28F634, D_28F674
-    .byte   1, 0, 0, 0; .4byte  D_2906D8, D_290718, D_29071C, D_29075C, D_290760, D_2907A0, D_2907A4
-        .4byte  D_2907E4, D_2907E8, D_290828, D_29082C, D_29086C, D_290870, D_2908B0, D_2908B4, D_2908F4
-    .byte   1, 0, 0, 0; .4byte  D_28F678, D_28F6B8, D_28F6BC, D_28F6FC, D_28F700, D_28F740, D_28F744
-        .4byte  D_28F784, D_28F788, D_28F7C8, D_28F7CC, D_28F80C, D_28F810, D_28F850, D_28F854, D_28F894
-    .byte   1, 0, 0, 0; .4byte  D_28D928, D_28D988, D_28D98C, D_28D9EC, D_28D9F0, D_28DA50, D_28DA54
-        .4byte  D_28DAB4, D_28DAB8, D_28DB28, D_28DB2C, D_28DB8C, D_28DB90, D_28DBF0, D_28DBF4, D_28DC54
-    .byte   1, 0, 0, 0; .4byte  D_281AE0, D_281B20, D_281B24, D_281B64, D_281B68, D_281BA8, D_281BAC
-        .4byte  D_281BEC, D_281BF0, D_281C30, D_281C34, D_281C74, D_281C78, D_281C88, D_281C8C, D_281C9C
-    .byte   1, 0, 0, 0; .4byte  D_28DC58, D_28DCB8, D_28DCBC, D_28DD1C, D_28DD20, D_28DD80, D_28DD84
-        .4byte  D_28DDE4, D_28DDE8, D_28DE48, D_28DE4C, D_28DEAC, D_28DEB0, D_28DF10, D_28DF14, D_28DF74
-    .byte   1, 0, 0, 0; .4byte  D_28D928, D_28D988, D_28D98C, D_28D9EC, D_28D9F0, D_28DA50, D_28DA54
-        .4byte  D_28DAB4, D_28DAB8, D_28DB28, D_28DB2C, D_28DB8C, D_28DB90, D_28DBF0, D_28DBF4, D_28DC54
-    .byte   1, 0, 0, 0; .4byte  D_281AE0, D_281B20, D_281B24, D_281B64, D_281B68, D_281BA8, D_281BAC
-        .4byte  D_281BEC, D_281BF0, D_281C30, D_281C34, D_281C74, D_281C78, D_281C88, D_281C8C, D_281C9C
-    .byte   1, 0, 0, 0; .4byte  D_28DC58, D_28DCB8, D_28DCBC, D_28DD1C, D_28DD20, D_28DD80, D_28DD84
-        .4byte  D_28DDE4, D_28DDE8, D_28DE48, D_28DE4C, D_28DEAC, D_28DEB0, D_28DF10, D_28DF14, D_28DF74
-    .byte   1, 0, 0, 0; .4byte  D_285F98, D_285FB8, D_285FBC, D_285FDC, D_285FE0, D_286000, D_286004
-        .4byte  D_286034, D_286038, D_286068, D_28606C, D_28609C, D_2860A0, D_2860B0, D_2860B4, D_2860C4
-    .byte   1, 0, 0, 0; .4byte  D_285E68, D_285E88, D_285E8C, D_285EAC, D_285EB0, D_285ED0, D_285ED4
-        .4byte  D_285F04, D_285F08, D_285F38, D_285F3C, D_285F6C, D_285F70, D_285F80, D_285F84, D_285F94
-    .byte   1, 0, 0, 0; .4byte  D_285D38, D_285D58, D_285D5C, D_285D7C, D_285D80, D_285DA0, D_285DA4
-        .4byte  D_285DD4, D_285DD8, D_285E08, D_285E0C, D_285E3C, D_285E40, D_285E50, D_285E54, D_285E64
-    .byte   1, 0, 0, 0; .4byte  D_291A48, D_291A68, D_291A6C, D_291A8C, D_291A90, D_291AB0, D_291AB4
-        .4byte  D_291AD4, D_291AD8, D_291AF8, D_291AFC, D_291B1C, D_291B20, D_291B30, D_291B34, D_291B44
-    .byte   1, 0, 0, 0; .4byte  D_291A48, D_291A68, D_291A6C, D_291A8C, D_291A90, D_291AB0, D_291AB4
-        .4byte  D_291AD4, D_291AD8, D_291AF8, D_291AFC, D_291B1C, D_291B20, D_291B30, D_291B34, D_291B44
-    .byte   1, 0, 0, 0; .4byte  D_291A48, D_291A68, D_291A6C, D_291A8C, D_291A90, D_291AB0, D_291AB4
-        .4byte  D_291AD4, D_291AD8, D_291AF8, D_291AFC, D_291B1C, D_291B20, D_291B30, D_291B34, D_291B44
+    .byte   1, 0, 0, 0
+        .4byte  grace_victory_0_x, grace_victory_0_x_n, grace_victory_0_y, grace_victory_0_y_n
+        .4byte  grace_victory_0_z, grace_victory_0_z_n, grace_victory_0_at_x, grace_victory_0_at_x_n
+        .4byte  grace_victory_0_at_y, grace_victory_0_at_y_n, grace_victory_0_at_z
+        .4byte  grace_victory_0_at_z_n, grace_victory_0_view_ang, grace_victory_0_view_ang_n
+        .4byte  grace_victory_0_zang, grace_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  grace_victory_1_x, grace_victory_1_x_n, grace_victory_1_y, grace_victory_1_y_n
+        .4byte  grace_victory_1_z, grace_victory_1_z_n, grace_victory_1_at_x, grace_victory_1_at_x_n
+        .4byte  grace_victory_1_at_y, grace_victory_1_at_y_n, grace_victory_1_at_z
+        .4byte  grace_victory_1_at_z_n, grace_victory_1_view_ang, grace_victory_1_view_ang_n
+        .4byte  grace_victory_1_zang, grace_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  grace_victory_2_x, grace_victory_2_x_n, grace_victory_2_y, grace_victory_2_y_n
+        .4byte  grace_victory_2_z, grace_victory_2_z_n, grace_victory_2_at_x, grace_victory_2_at_x_n
+        .4byte  grace_victory_2_at_y, grace_victory_2_at_y_n, grace_victory_2_at_z
+        .4byte  grace_victory_2_at_z_n, grace_victory_2_view_ang, grace_victory_2_view_ang_n
+        .4byte  grace_victory_2_zang, grace_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_victory_0_x, bahn_victory_0_x_n, bahn_victory_0_y, bahn_victory_0_y_n
+        .4byte  bahn_victory_0_z, bahn_victory_0_z_n, bahn_victory_0_at_x, bahn_victory_0_at_x_n
+        .4byte  bahn_victory_0_at_y, bahn_victory_0_at_y_n, bahn_victory_0_at_z, bahn_victory_0_at_z_n
+        .4byte  bahn_victory_0_view_ang, bahn_victory_0_view_ang_n, bahn_victory_0_zang
+        .4byte  bahn_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_victory_1_x, bahn_victory_1_x_n, bahn_victory_1_y, bahn_victory_1_y_n
+        .4byte  bahn_victory_1_z, bahn_victory_1_z_n, bahn_victory_1_at_x, bahn_victory_1_at_x_n
+        .4byte  bahn_victory_1_at_y, bahn_victory_1_at_y_n, bahn_victory_1_at_z, bahn_victory_1_at_z_n
+        .4byte  bahn_victory_1_view_ang, bahn_victory_1_view_ang_n, bahn_victory_1_zang
+        .4byte  bahn_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bahn_victory_2_x, bahn_victory_2_x_n, bahn_victory_2_y, bahn_victory_2_y_n
+        .4byte  bahn_victory_2_z, bahn_victory_2_z_n, bahn_victory_2_at_x, bahn_victory_2_at_x_n
+        .4byte  bahn_victory_2_at_y, bahn_victory_2_at_y_n, bahn_victory_2_at_z, bahn_victory_2_at_z_n
+        .4byte  bahn_victory_2_view_ang, bahn_victory_2_view_ang_n, bahn_victory_2_zang
+        .4byte  bahn_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_victory_0_x, raxel_victory_0_x_n, raxel_victory_0_y, raxel_victory_0_y_n
+        .4byte  raxel_victory_0_z, raxel_victory_0_z_n, raxel_victory_0_at_x, raxel_victory_0_at_x_n
+        .4byte  raxel_victory_0_at_y, raxel_victory_0_at_y_n, raxel_victory_0_at_z
+        .4byte  raxel_victory_0_at_z_n, raxel_victory_0_view_ang, raxel_victory_0_view_ang_n
+        .4byte  raxel_victory_0_zang, raxel_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_victory_1_x, raxel_victory_1_x_n, raxel_victory_1_y, raxel_victory_1_y_n
+        .4byte  raxel_victory_1_z, raxel_victory_1_z_n, raxel_victory_1_at_x, raxel_victory_1_at_x_n
+        .4byte  raxel_victory_1_at_y, raxel_victory_1_at_y_n, raxel_victory_1_at_z
+        .4byte  raxel_victory_1_at_z_n, raxel_victory_1_view_ang, raxel_victory_1_view_ang_n
+        .4byte  raxel_victory_1_zang, raxel_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  raxel_victory_2_x, raxel_victory_2_x_n, raxel_victory_2_y, raxel_victory_2_y_n
+        .4byte  raxel_victory_2_z, raxel_victory_2_z_n, raxel_victory_2_at_x, raxel_victory_2_at_x_n
+        .4byte  raxel_victory_2_at_y, raxel_victory_2_at_y_n, raxel_victory_2_at_z
+        .4byte  raxel_victory_2_at_z_n, raxel_victory_2_view_ang, raxel_victory_2_view_ang_n
+        .4byte  raxel_victory_2_zang, raxel_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_victory_0_x, tokio_victory_0_x_n, tokio_victory_0_y, tokio_victory_0_y_n
+        .4byte  tokio_victory_0_z, tokio_victory_0_z_n, tokio_victory_0_at_x, tokio_victory_0_at_x_n
+        .4byte  tokio_victory_0_at_y, tokio_victory_0_at_y_n, tokio_victory_0_at_z
+        .4byte  tokio_victory_0_at_z_n, tokio_victory_0_view_ang, tokio_victory_0_view_ang_n
+        .4byte  tokio_victory_0_zang, tokio_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_victory_1_x, tokio_victory_1_x_n, tokio_victory_1_y, tokio_victory_1_y_n
+        .4byte  tokio_victory_1_z, tokio_victory_1_z_n, tokio_victory_1_at_x, tokio_victory_1_at_x_n
+        .4byte  tokio_victory_1_at_y, tokio_victory_1_at_y_n, tokio_victory_1_at_z
+        .4byte  tokio_victory_1_at_z_n, tokio_victory_1_view_ang, tokio_victory_1_view_ang_n
+        .4byte  tokio_victory_1_zang, tokio_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  tokio_victory_2_x, tokio_victory_2_x_n, tokio_victory_2_y, tokio_victory_2_y_n
+        .4byte  tokio_victory_2_z, tokio_victory_2_z_n, tokio_victory_2_at_x, tokio_victory_2_at_x_n
+        .4byte  tokio_victory_2_at_y, tokio_victory_2_at_y_n, tokio_victory_2_at_z
+        .4byte  tokio_victory_2_at_z_n, tokio_victory_2_view_ang, tokio_victory_2_view_ang_n
+        .4byte  tokio_victory_2_zang, tokio_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_victory_0_x, sanman_victory_0_x_n, sanman_victory_0_y, sanman_victory_0_y_n
+        .4byte  sanman_victory_0_z, sanman_victory_0_z_n, sanman_victory_0_at_x, sanman_victory_0_at_x_n
+        .4byte  sanman_victory_0_at_y, sanman_victory_0_at_y_n, sanman_victory_0_at_z
+        .4byte  sanman_victory_0_at_z_n, sanman_victory_0_view_ang, sanman_victory_0_view_ang_n
+        .4byte  sanman_victory_0_zang, sanman_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_victory_1_x, sanman_victory_1_x_n, sanman_victory_1_y, sanman_victory_1_y_n
+        .4byte  sanman_victory_1_z, sanman_victory_1_z_n, sanman_victory_1_at_x, sanman_victory_1_at_x_n
+        .4byte  sanman_victory_1_at_y, sanman_victory_1_at_y_n, sanman_victory_1_at_z
+        .4byte  sanman_victory_1_at_z_n, sanman_victory_1_view_ang, sanman_victory_1_view_ang_n
+        .4byte  sanman_victory_1_zang, sanman_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  sanman_victory_2_x, sanman_victory_2_x_n, sanman_victory_2_y, sanman_victory_2_y_n
+        .4byte  sanman_victory_2_z, sanman_victory_2_z_n, sanman_victory_2_at_x, sanman_victory_2_at_x_n
+        .4byte  sanman_victory_2_at_y, sanman_victory_2_at_y_n, sanman_victory_2_at_z
+        .4byte  sanman_victory_2_at_z_n, sanman_victory_2_view_ang, sanman_victory_2_view_ang_n
+        .4byte  sanman_victory_2_zang, sanman_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_victory_0_x, jane_victory_0_x_n, jane_victory_0_y, jane_victory_0_y_n
+        .4byte  jane_victory_0_z, jane_victory_0_z_n, jane_victory_0_at_x, jane_victory_0_at_x_n
+        .4byte  jane_victory_0_at_y, jane_victory_0_at_y_n, jane_victory_0_at_z, jane_victory_0_at_z_n
+        .4byte  jane_victory_0_view_ang, jane_victory_0_view_ang_n, jane_victory_0_zang
+        .4byte  jane_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_victory_1_x, jane_victory_1_x_n, jane_victory_1_y, jane_victory_1_y_n
+        .4byte  jane_victory_1_z, jane_victory_1_z_n, jane_victory_1_at_x, jane_victory_1_at_x_n
+        .4byte  jane_victory_1_at_y, jane_victory_1_at_y_n, jane_victory_1_at_z, jane_victory_1_at_z_n
+        .4byte  jane_victory_1_view_ang, jane_victory_1_view_ang_n, jane_victory_1_zang
+        .4byte  jane_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  jane_victory_2_x, jane_victory_2_x_n, jane_victory_2_y, jane_victory_2_y_n
+        .4byte  jane_victory_2_z, jane_victory_2_z_n, jane_victory_2_at_x, jane_victory_2_at_x_n
+        .4byte  jane_victory_2_at_y, jane_victory_2_at_y_n, jane_victory_2_at_z, jane_victory_2_at_z_n
+        .4byte  jane_victory_2_view_ang, jane_victory_2_view_ang_n, jane_victory_2_zang
+        .4byte  jane_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_victory_0_x, honey_victory_0_x_n, honey_victory_0_y, honey_victory_0_y_n
+        .4byte  honey_victory_0_z, honey_victory_0_z_n, honey_victory_0_at_x, honey_victory_0_at_x_n
+        .4byte  honey_victory_0_at_y, honey_victory_0_at_y_n, honey_victory_0_at_z
+        .4byte  honey_victory_0_at_z_n, honey_victory_0_view_ang, honey_victory_0_view_ang_n
+        .4byte  honey_victory_0_zang, honey_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_victory_1_x, honey_victory_1_x_n, honey_victory_1_y, honey_victory_1_y_n
+        .4byte  honey_victory_1_z, honey_victory_1_z_n, honey_victory_1_at_x, honey_victory_1_at_x_n
+        .4byte  honey_victory_1_at_y, honey_victory_1_at_y_n, honey_victory_1_at_z
+        .4byte  honey_victory_1_at_z_n, honey_victory_1_view_ang, honey_victory_1_view_ang_n
+        .4byte  honey_victory_1_zang, honey_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  honey_victory_2_x, honey_victory_2_x_n, honey_victory_2_y, honey_victory_2_y_n
+        .4byte  honey_victory_2_z, honey_victory_2_z_n, honey_victory_2_at_x, honey_victory_2_at_x_n
+        .4byte  honey_victory_2_at_y, honey_victory_2_at_y_n, honey_victory_2_at_z
+        .4byte  honey_victory_2_at_z_n, honey_victory_2_view_ang, honey_victory_2_view_ang_n
+        .4byte  honey_victory_2_zang, honey_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_victory_0_x, picky_victory_0_x_n, picky_victory_0_y, picky_victory_0_y_n
+        .4byte  picky_victory_0_z, picky_victory_0_z_n, picky_victory_0_at_x, picky_victory_0_at_x_n
+        .4byte  picky_victory_0_at_y, picky_victory_0_at_y_n, picky_victory_0_at_z
+        .4byte  picky_victory_0_at_z_n, picky_victory_0_view_ang, picky_victory_0_view_ang_n
+        .4byte  picky_victory_0_zang, picky_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_victory_1_x, picky_victory_1_x_n, picky_victory_1_y, picky_victory_1_y_n
+        .4byte  picky_victory_1_z, picky_victory_1_z_n, picky_victory_1_at_x, picky_victory_1_at_x_n
+        .4byte  picky_victory_1_at_y, picky_victory_1_at_y_n, picky_victory_1_at_z
+        .4byte  picky_victory_1_at_z_n, picky_victory_1_view_ang, picky_victory_1_view_ang_n
+        .4byte  picky_victory_1_zang, picky_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  picky_victory_2_x, picky_victory_2_x_n, picky_victory_2_y, picky_victory_2_y_n
+        .4byte  picky_victory_2_z, picky_victory_2_z_n, picky_victory_2_at_x, picky_victory_2_at_x_n
+        .4byte  picky_victory_2_at_y, picky_victory_2_at_y_n, picky_victory_2_at_z
+        .4byte  picky_victory_2_at_z_n, picky_victory_2_view_ang, picky_victory_2_view_ang_n
+        .4byte  picky_victory_2_zang, picky_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_victory_0_x, mahler_victory_0_x_n, mahler_victory_0_y, mahler_victory_0_y_n
+        .4byte  mahler_victory_0_z, mahler_victory_0_z_n, mahler_victory_0_at_x, mahler_victory_0_at_x_n
+        .4byte  mahler_victory_0_at_y, mahler_victory_0_at_y_n, mahler_victory_0_at_z
+        .4byte  mahler_victory_0_at_z_n, mahler_victory_0_view_ang, mahler_victory_0_view_ang_n
+        .4byte  mahler_victory_0_zang, mahler_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_victory_1_x, mahler_victory_1_x_n, mahler_victory_1_y, mahler_victory_1_y_n
+        .4byte  mahler_victory_1_z, mahler_victory_1_z_n, mahler_victory_1_at_x, mahler_victory_1_at_x_n
+        .4byte  mahler_victory_1_at_y, mahler_victory_1_at_y_n, mahler_victory_1_at_z
+        .4byte  mahler_victory_1_at_z_n, mahler_victory_1_view_ang, mahler_victory_1_view_ang_n
+        .4byte  mahler_victory_1_zang, mahler_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  mahler_victory_2_x, mahler_victory_2_x_n, mahler_victory_2_y, mahler_victory_2_y_n
+        .4byte  mahler_victory_2_z, mahler_victory_2_z_n, mahler_victory_2_at_x, mahler_victory_2_at_x_n
+        .4byte  mahler_victory_2_at_y, mahler_victory_2_at_y_n, mahler_victory_2_at_z
+        .4byte  mahler_victory_2_at_z_n, mahler_victory_2_view_ang, mahler_victory_2_view_ang_n
+        .4byte  mahler_victory_2_zang, mahler_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_victory_0_x, bm_victory_0_x_n, bm_victory_0_y, bm_victory_0_y_n, bm_victory_0_z
+        .4byte  bm_victory_0_z_n, bm_victory_0_at_x, bm_victory_0_at_x_n, bm_victory_0_at_y
+        .4byte  bm_victory_0_at_y_n, bm_victory_0_at_z, bm_victory_0_at_z_n, bm_victory_0_view_ang
+        .4byte  bm_victory_0_view_ang_n, bm_victory_0_zang, bm_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_victory_0_x, bm_victory_0_x_n, bm_victory_0_y, bm_victory_0_y_n, bm_victory_0_z
+        .4byte  bm_victory_0_z_n, bm_victory_0_at_x, bm_victory_0_at_x_n, bm_victory_0_at_y
+        .4byte  bm_victory_0_at_y_n, bm_victory_0_at_z, bm_victory_0_at_z_n, bm_victory_0_view_ang
+        .4byte  bm_victory_0_view_ang_n, bm_victory_0_zang, bm_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  bm_victory_0_x, bm_victory_0_x_n, bm_victory_0_y, bm_victory_0_y_n, bm_victory_0_z
+        .4byte  bm_victory_0_z_n, bm_victory_0_at_x, bm_victory_0_at_x_n, bm_victory_0_at_y
+        .4byte  bm_victory_0_at_y_n, bm_victory_0_at_z, bm_victory_0_at_z_n, bm_victory_0_view_ang
+        .4byte  bm_victory_0_view_ang_n, bm_victory_0_zang, bm_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_victory_0_x, charlie_victory_0_x_n, charlie_victory_0_y, charlie_victory_0_y_n
+        .4byte  charlie_victory_0_z, charlie_victory_0_z_n, charlie_victory_0_at_x
+        .4byte  charlie_victory_0_at_x_n, charlie_victory_0_at_y, charlie_victory_0_at_y_n
+        .4byte  charlie_victory_0_at_z, charlie_victory_0_at_z_n, charlie_victory_0_view_ang
+        .4byte  charlie_victory_0_view_ang_n, charlie_victory_0_zang, charlie_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_victory_1_x, charlie_victory_1_x_n, charlie_victory_1_y, charlie_victory_1_y_n
+        .4byte  charlie_victory_1_z, charlie_victory_1_z_n, charlie_victory_1_at_x
+        .4byte  charlie_victory_1_at_x_n, charlie_victory_1_at_y, charlie_victory_1_at_y_n
+        .4byte  charlie_victory_1_at_z, charlie_victory_1_at_z_n, charlie_victory_1_view_ang
+        .4byte  charlie_victory_1_view_ang_n, charlie_victory_1_zang, charlie_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  charlie_victory_2_x, charlie_victory_2_x_n, charlie_victory_2_y, charlie_victory_2_y_n
+        .4byte  charlie_victory_2_z, charlie_victory_2_z_n, charlie_victory_2_at_x
+        .4byte  charlie_victory_2_at_x_n, charlie_victory_2_at_y, charlie_victory_2_at_y_n
+        .4byte  charlie_victory_2_at_z, charlie_victory_2_at_z_n, charlie_victory_2_view_ang
+        .4byte  charlie_victory_2_view_ang_n, charlie_victory_2_zang, charlie_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_victory_0_x, emi_victory_0_x_n, emi_victory_0_y, emi_victory_0_y_n, emi_victory_0_z
+        .4byte  emi_victory_0_z_n, emi_victory_0_at_x, emi_victory_0_at_x_n, emi_victory_0_at_y
+        .4byte  emi_victory_0_at_y_n, emi_victory_0_at_z, emi_victory_0_at_z_n, emi_victory_0_view_ang
+        .4byte  emi_victory_0_view_ang_n, emi_victory_0_zang, emi_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_victory_1_x, emi_victory_1_x_n, emi_victory_1_y, emi_victory_1_y_n, emi_victory_1_z
+        .4byte  emi_victory_1_z_n, emi_victory_1_at_x, emi_victory_1_at_x_n, emi_victory_1_at_y
+        .4byte  emi_victory_1_at_y_n, emi_victory_1_at_z, emi_victory_1_at_z_n, emi_victory_1_view_ang
+        .4byte  emi_victory_1_view_ang_n, emi_victory_1_zang, emi_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  emi_victory_2_x, emi_victory_2_x_n, emi_victory_2_y, emi_victory_2_y_n, emi_victory_2_z
+        .4byte  emi_victory_2_z_n, emi_victory_2_at_x, emi_victory_2_at_x_n, emi_victory_2_at_y
+        .4byte  emi_victory_2_at_y_n, emi_victory_2_at_z, emi_victory_2_at_z_n, emi_victory_2_view_ang
+        .4byte  emi_victory_2_view_ang_n, emi_victory_2_zang, emi_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_0_x, kuhn_victory_0_x_n, kuhn_victory_0_y, kuhn_victory_0_y_n
+        .4byte  kuhn_victory_0_z, kuhn_victory_0_z_n, kuhn_victory_0_at_x, kuhn_victory_0_at_x_n
+        .4byte  kuhn_victory_0_at_y, kuhn_victory_0_at_y_n, kuhn_victory_0_at_z, kuhn_victory_0_at_z_n
+        .4byte  kuhn_victory_0_view_ang, kuhn_victory_0_view_ang_n, kuhn_victory_0_zang
+        .4byte  kuhn_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_1_x, kuhn_victory_1_x_n, kuhn_victory_1_y, kuhn_victory_1_y_n
+        .4byte  kuhn_victory_1_z, kuhn_victory_1_z_n, kuhn_victory_1_at_x, kuhn_victory_1_at_x_n
+        .4byte  kuhn_victory_1_at_y, kuhn_victory_1_at_y_n, kuhn_victory_1_at_z, kuhn_victory_1_at_z_n
+        .4byte  kuhn_victory_1_view_ang, kuhn_victory_1_view_ang_n, kuhn_victory_1_zang
+        .4byte  kuhn_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_2_x, kuhn_victory_2_x_n, kuhn_victory_2_y, kuhn_victory_2_y_n
+        .4byte  kuhn_victory_2_z, kuhn_victory_2_z_n, kuhn_victory_2_at_x, kuhn_victory_2_at_x_n
+        .4byte  kuhn_victory_2_at_y, kuhn_victory_2_at_y_n, kuhn_victory_2_at_z, kuhn_victory_2_at_z_n
+        .4byte  kuhn_victory_2_view_ang, kuhn_victory_2_view_ang_n, kuhn_victory_2_zang
+        .4byte  kuhn_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_0_x, kuhn_victory_0_x_n, kuhn_victory_0_y, kuhn_victory_0_y_n
+        .4byte  kuhn_victory_0_z, kuhn_victory_0_z_n, kuhn_victory_0_at_x, kuhn_victory_0_at_x_n
+        .4byte  kuhn_victory_0_at_y, kuhn_victory_0_at_y_n, kuhn_victory_0_at_z, kuhn_victory_0_at_z_n
+        .4byte  kuhn_victory_0_view_ang, kuhn_victory_0_view_ang_n, kuhn_victory_0_zang
+        .4byte  kuhn_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_1_x, kuhn_victory_1_x_n, kuhn_victory_1_y, kuhn_victory_1_y_n
+        .4byte  kuhn_victory_1_z, kuhn_victory_1_z_n, kuhn_victory_1_at_x, kuhn_victory_1_at_x_n
+        .4byte  kuhn_victory_1_at_y, kuhn_victory_1_at_y_n, kuhn_victory_1_at_z, kuhn_victory_1_at_z_n
+        .4byte  kuhn_victory_1_view_ang, kuhn_victory_1_view_ang_n, kuhn_victory_1_zang
+        .4byte  kuhn_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuhn_victory_2_x, kuhn_victory_2_x_n, kuhn_victory_2_y, kuhn_victory_2_y_n
+        .4byte  kuhn_victory_2_z, kuhn_victory_2_z_n, kuhn_victory_2_at_x, kuhn_victory_2_at_x_n
+        .4byte  kuhn_victory_2_at_y, kuhn_victory_2_at_y_n, kuhn_victory_2_at_z, kuhn_victory_2_at_z_n
+        .4byte  kuhn_victory_2_view_ang, kuhn_victory_2_view_ang_n, kuhn_victory_2_zang
+        .4byte  kuhn_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  delsol_victory_0_x, delsol_victory_0_x_n, delsol_victory_0_y, delsol_victory_0_y_n
+        .4byte  delsol_victory_0_z, delsol_victory_0_z_n, delsol_victory_0_at_x, delsol_victory_0_at_x_n
+        .4byte  delsol_victory_0_at_y, delsol_victory_0_at_y_n, delsol_victory_0_at_z
+        .4byte  delsol_victory_0_at_z_n, delsol_victory_0_view_ang, delsol_victory_0_view_ang_n
+        .4byte  delsol_victory_0_zang, delsol_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  delsol_victory_1_x, delsol_victory_1_x_n, delsol_victory_1_y, delsol_victory_1_y_n
+        .4byte  delsol_victory_1_z, delsol_victory_1_z_n, delsol_victory_1_at_x, delsol_victory_1_at_x_n
+        .4byte  delsol_victory_1_at_y, delsol_victory_1_at_y_n, delsol_victory_1_at_z
+        .4byte  delsol_victory_1_at_z_n, delsol_victory_1_view_ang, delsol_victory_1_view_ang_n
+        .4byte  delsol_victory_1_zang, delsol_victory_1_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  delsol_victory_2_x, delsol_victory_2_x_n, delsol_victory_2_y, delsol_victory_2_y_n
+        .4byte  delsol_victory_2_z, delsol_victory_2_z_n, delsol_victory_2_at_x, delsol_victory_2_at_x_n
+        .4byte  delsol_victory_2_at_y, delsol_victory_2_at_y_n, delsol_victory_2_at_z
+        .4byte  delsol_victory_2_at_z_n, delsol_victory_2_view_ang, delsol_victory_2_view_ang_n
+        .4byte  delsol_victory_2_zang, delsol_victory_2_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuma_victory_0_x, kuma_victory_0_x_n, kuma_victory_0_y, kuma_victory_0_y_n
+        .4byte  kuma_victory_0_z, kuma_victory_0_z_n, kuma_victory_0_at_x, kuma_victory_0_at_x_n
+        .4byte  kuma_victory_0_at_y, kuma_victory_0_at_y_n, kuma_victory_0_at_z, kuma_victory_0_at_z_n
+        .4byte  kuma_victory_0_view_ang, kuma_victory_0_view_ang_n, kuma_victory_0_zang
+        .4byte  kuma_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuma_victory_0_x, kuma_victory_0_x_n, kuma_victory_0_y, kuma_victory_0_y_n
+        .4byte  kuma_victory_0_z, kuma_victory_0_z_n, kuma_victory_0_at_x, kuma_victory_0_at_x_n
+        .4byte  kuma_victory_0_at_y, kuma_victory_0_at_y_n, kuma_victory_0_at_z, kuma_victory_0_at_z_n
+        .4byte  kuma_victory_0_view_ang, kuma_victory_0_view_ang_n, kuma_victory_0_zang
+        .4byte  kuma_victory_0_zang_n
+    .byte   1, 0, 0, 0
+        .4byte  kuma_victory_0_x, kuma_victory_0_x_n, kuma_victory_0_y, kuma_victory_0_y_n
+        .4byte  kuma_victory_0_z, kuma_victory_0_z_n, kuma_victory_0_at_x, kuma_victory_0_at_x_n
+        .4byte  kuma_victory_0_at_y, kuma_victory_0_at_y_n, kuma_victory_0_at_z, kuma_victory_0_at_z_n
+        .4byte  kuma_victory_0_view_ang, kuma_victory_0_view_ang_n, kuma_victory_0_zang
+        .4byte  kuma_victory_0_zang_n

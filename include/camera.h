@@ -28,7 +28,7 @@ typedef struct {
                                            every other frame */
     float shake_y;                      /* 0xA4 */
     char padA8[0xE2 - 0xA8];
-    unsigned char cam_mode;             /* 0xE2 0 to 40, D_7A47C has the names */
+    unsigned char cam_mode;             /* 0xE2 0 to 40, cam_mode_words has the names */
     char padE3[0xE8 - 0xE3];
     unsigned char old_mode;             /* 0xE8 the mode before a switch on the board put it into mode TEST */
     float view[12];                     /* 0xEC the view matrix */

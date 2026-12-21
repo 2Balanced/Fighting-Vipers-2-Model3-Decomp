@@ -53,7 +53,7 @@ func    fatal_error
     lbz     r30, 0(r16)
     addi    r16, r16, 1
     addi    r1, r1, -16
-    addr    r3, D_87E28                     # "ERROR : (%02x)  "
+    addr    r3, error_text                  # "ERROR : (%02x)  "
     li      r5, 4
     li      r6, 30
     bl      print_int
@@ -81,8 +81,12 @@ func    fatal_error
 
 # Used by fatal_error.
 entry   fatal_error_texts
-    .4byte  D_87E39, D_87E50, D_87E64, D_87E80, D_87E98, D_87EB8
-    .4byte  D_87ECC, D_87EE4, D_87EF8, D_87F20, D_87F38, D_87F44
-    .4byte  D_87F50, D_87F68, D_87F7C, D_87F88, D_87F94, D_87FBC
-    .4byte  D_87FE4, D_8800C, D_88038, D_88058, D_88080, D_880A4
-    .4byte  D_880C8, D_880EC, D_88114
+    .4byte  unknown_error_code_text, reset_exception_text, machine_check_exception_text
+    .4byte  data_access_exception_text, instruction_access_text, external_interrupt_text
+    .4byte  alignment_exception_text, program_exception_text, floating_point_text
+    .4byte  decrementer_interrupt_text, reserved_text, reserved_text_2, system_call_exception_text
+    .4byte  trace_exception_text, reserved_text_3, reserved_text_4, instruction_translation_text
+    .4byte  data_load_translation_text, data_store_translation_text, instruction_address_text
+    .4byte  system_management_text, mercury_asic_has_a_text, venus_asic_has_a_text
+    .4byte  earth_asic_has_a_text, mars_asic_has_a_text, jupiter_asic_has_a_text
+    .4byte  video_board_abnormal_text

@@ -5,7 +5,7 @@
 
 extern const TextLine bookkeep_stage_lines[];
 extern const char D_B3E38[];       /* "%6d" */
-extern const char D_B3E3C[];       /* "%4dD %2dH %2dM %2dS" */
+extern const char d_h_m_s_text[];       /* "%4dD %2dH %2dM %2dS" */
 extern NameNumber stage_numbers[];
 extern Bookkeeping bookkeep;
 extern Clock time_parts;
@@ -28,10 +28,12 @@ void draw_bookkeeping_stages(void)
     sprintf(buf, D_B3E38, bookkeep.games_1p);
     draw_text(buf, text_layer, bookkeep_stage_lines[0].x + 0x12, bookkeep_stage_lines[0].y, 0, 0);
     split_time(bookkeep.time_1p);
-    sprintf(buf, D_B3E3C, time_parts.days, time_parts.hours, time_parts.minutes, time_parts.seconds);
+    sprintf(buf, d_h_m_s_text, time_parts.days, time_parts.hours, time_parts.minutes,
+            time_parts.seconds);
     draw_text(buf, text_layer, bookkeep_stage_lines[2].x + 0x14, bookkeep_stage_lines[2].y, 0, 0);
     split_time(bookkeep.time_1p / bookkeep.games_1p);
-    sprintf(buf, D_B3E3C, time_parts.days, time_parts.hours, time_parts.minutes, time_parts.seconds);
+    sprintf(buf, d_h_m_s_text, time_parts.days, time_parts.hours, time_parts.minutes,
+            time_parts.seconds);
     draw_text(buf, text_layer, bookkeep_stage_lines[3].x + 0x14, bookkeep_stage_lines[3].y, 0, 0);
     sum = 0;
     for (i = 0, e = stage_numbers; i <= 0xC; i++, e++) {

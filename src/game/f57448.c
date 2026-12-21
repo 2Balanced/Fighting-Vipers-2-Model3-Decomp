@@ -6,31 +6,31 @@
 extern signed char stage_no;
 extern int find_area(int, Area *, float, float);
 
-extern Area D_275280[];
-extern Area D_275478[];
-extern Area D_275940[];
-extern Area D_275F4C[];
+extern Area western_breakables[];
+extern Area ac_carrier_breakables[];
+extern Area hangar_obstacles[];
+extern Area museum_obstacles[];
 extern AreaList obstacle_lists[];
-extern Area D_275DC0[];
-extern Area D_275A60[];
-extern Area D_2756DC[];
-extern Area D_27621C[];
+extern Area store_breakables[];
+extern Area hangar_breakables[];
+extern Area room_00_obstacles[];
+extern Area museum_breakables[];
 
 /* What such a fighter knocks down, by stage: the areas and how many there are. */
 AreaList breakable_lists[27] = {
     {0},
-    {D_275280, 11},
-    {D_275478, 5},
-    {D_275940},
-    {D_275F4C},
+    {western_breakables, 11},
+    {ac_carrier_breakables, 5},
+    {hangar_obstacles},
+    {museum_obstacles},
     {(Area *)obstacle_lists},
-    {D_275DC0, 6},
-    {D_275A60, 6},
-    {D_2756DC},
+    {store_breakables, 6},
+    {hangar_breakables, 6},
+    {room_00_obstacles},
     {0},
     {0},
     {0},
-    {D_27621C, 4},
+    {museum_breakables, 4},
 };
 
 /* The names of the shapes, which nothing uses. */

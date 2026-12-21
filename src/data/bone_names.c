@@ -44,7 +44,7 @@ char *mirror_angle_pair_names[] = {
 
 char *mirror_place_pair_names[] = {"n_hara", "c_hara", "l_mune", "l_kubi", "l_te_r", "k_buki_r", "l_asi_r"};
 
-char *D_274CC4[] = {"Nothng", "Negative", "Neg&0x8000", "const ZERO"};
+char *x_rot_words[] = {"Nothng", "Negative", "Neg&0x8000", "const ZERO"};
 
 char *mirror_sign_names[] = {"Nothng", "Neg X", "Neg Y", "Neg XY", "Neg Z", "Neg XZ", "Neg YZ", "Neg XYZ"};
 

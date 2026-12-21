@@ -13,22 +13,22 @@ entry   D_74B80
     .4byte  0x4E800021, 0x00000000, 0x00000000, 0x00000000
 
 # Used by pmg_end_frame.
-string  D_74B90, "PMG ERROR:TOO MANY VIEWPORT"
+string  pmg_error_too_many_text, "PMG ERROR:TOO MANY VIEWPORT"
 
 # Used by pmg_end_frame.
-string  D_74BAC, "PMG ERROR:TOO MANY CULLING NODE"
+string  pmg_error_too_many_text_2, "PMG ERROR:TOO MANY CULLING NODE"
 
 # Used by pmg_end_frame.
-string  D_74BCC, "PMG ERROR:TOO MANY MATRIX"
+string  pmg_error_too_many_text_3, "PMG ERROR:TOO MANY MATRIX"
 
 # Used by pmg_end_frame.
-string  D_74BE6, "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
+string  pmg_error_too_many_text_4, "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
 
 # Used by pmg_end_frame.
-string  D_74C07, "PMG ERROR:TOO MANY SIBTBL_?"
+string  pmg_error_too_many_text_5, "PMG ERROR:TOO MANY SIBTBL_?"
 
 # Used by pmg_end_frame.
-string  D_74C23, "PMG ERROR:TOO MANY SIBTBL_15"
+string  pmg_error_too_many_text_6, "PMG ERROR:TOO MANY SIBTBL_15"
 
 # The places of 28 points in a fighter's record, three numbers each: copy_player_vectors copies from
 # here.

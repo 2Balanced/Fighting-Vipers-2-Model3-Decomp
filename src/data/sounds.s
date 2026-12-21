@@ -141,143 +141,178 @@ entry   test_sounds
 
 # Used by snd_test_select_entry, draw_sound_test.
 entry   test_sound_names
-    .4byte  D_106018, D_106029, D_106034, D_10603E, D_106047, D_106055
-    .4byte  D_106061, D_10606E, D_10607A, D_106084, D_106091, D_10609B
-    .4byte  D_1060A6, D_1060B3, D_1060BC, D_1060C3, D_1060CE, D_1060DD
-    .4byte  D_1060EA, D_1060F6, D_106102, D_106113, D_10611D, D_106129
-    .4byte  D_106136, D_106145, D_10614F, D_10615C, D_10616C, D_106178
-    .4byte  D_106186, D_106194, D_10619D, D_1061A6, D_1061AF, D_1061B9
-    .4byte  D_1061C3, D_1061CD, D_1061D7, D_1061E1, D_1061EB, D_1061F5
-    .4byte  D_1061FF, D_106209, D_106214, D_10621F, D_10622A, D_106238
-    .4byte  D_106249, D_106255, D_106261, D_10626D, D_10627A, D_106287
-    .4byte  D_106294, D_1062A1, D_1062AE, D_1062BB, D_1062C8, D_1062D5
-    .4byte  D_1062E2, D_1062F0, D_1062FE, D_10630C, D_10631D, D_10632B
-    .4byte  D_106334, D_10633E, D_106348, D_106352, D_10635C, D_106366
-    .4byte  D_106370, D_10637A, D_106387, D_106394, D_10639F, D_1063AA
-    .4byte  D_1063B5, D_1063C0, D_1063CB, D_1063DC, D_1063E8, D_1063F5
-    .4byte  D_106402, D_10640F, D_10641C, D_106429, D_106436, D_106443
-    .4byte  D_106453, D_106463, D_106471, D_10647F, D_10648D, D_10649B
-    .4byte  D_1064A9, D_1064B7, D_1064C0, D_1064C9, D_1064D2, D_1064DB
-    .4byte  D_1064E4, D_1064EE, D_1064F8, D_106501, D_10650B, D_106514
-    .4byte  D_10651D, D_106526, D_106530, D_106541, D_10654D, D_106559
-    .4byte  D_106565, D_106571, D_10657D, D_10658A, D_106597, D_1065A3
-    .4byte  D_1065B0, D_1065BC, D_1065C8, D_1065D4, D_1065E1, D_1065EF
-    .4byte  D_1065F8, D_106602, D_10660C, D_106616, D_106620, D_10662A
-    .4byte  D_106634, D_10663E, D_106649, D_106654, D_10665F, D_10666A
-    .4byte  D_106675, D_106680, D_10668B, D_106696, D_1066A1, D_1066AB
-    .4byte  D_1066BC, D_1066C8, D_1066D5, D_1066E2, D_1066EF, D_1066FC
-    .4byte  D_106709, D_106716, D_106723, D_106731, D_10673F, D_10674D
-    .4byte  D_10675B, D_106769, D_106777, D_106785, D_106793, D_1067A1
-    .4byte  D_1067AE, D_1067BD, D_1067C7, D_1067D1, D_1067DB, D_1067E5
-    .4byte  D_1067EF, D_1067F9, D_106803, D_10680D, D_106817, D_106821
-    .4byte  D_10682C, D_106837, D_106842, D_10684D, D_106858, D_106865
-    .4byte  D_106872, D_10687F, D_106891, D_10689E, D_1068AB, D_1068B8
-    .4byte  D_1068C5, D_1068D2, D_1068DF, D_1068EC, D_1068F9, D_106906
-    .4byte  D_106913, D_106921, D_10692F, D_10693D, D_10694B, D_106959
-    .4byte  D_106969, D_106979, D_106989, D_106996, D_10699E, D_1069A6
-    .4byte  D_1069AE, D_1069B6, D_1069BE, D_1069C6, D_1069CE, D_1069D6
-    .4byte  D_1069E6, D_1069F1, D_1069FC, D_106A07, D_106A12, D_106A1D
-    .4byte  D_106A28, D_106A33, D_106A3E, D_106A4D, D_106A57, D_106A61
-    .4byte  D_106A6B, D_106A75, D_106A7F, D_106A89, D_106A93, D_106A9D
-    .4byte  D_106AA7, D_106AB1, D_106ABB, D_106AC5, D_106ACF, D_106AD9
-    .4byte  D_106AE3, D_106AED, D_106AFF, D_106B0C, D_106B19, D_106B26
-    .4byte  D_106B33, D_106B40, D_106B4D, D_106B5A, D_106B67, D_106B74
-    .4byte  D_106B81, D_106B8E, D_106B9B, D_106BA8, D_106BB5, D_106BC2
-    .4byte  D_106BCF, D_106BDE, D_106BE8, D_106BF2, D_106BFC, D_106C06
-    .4byte  D_106C10, D_106C1A, D_106C24, D_106C2E, D_106C38, D_106C42
-    .4byte  D_106C4C, D_106C56, D_106C60, D_106C6A, D_106C74, D_106C7E
-    .4byte  D_106C88, D_106C92, D_106C9C, D_106CA5, D_106CB2, D_106CBC
-    .4byte  D_106CCA, D_106CDC, D_106CE9, D_106CF6, D_106D03, D_106D10
-    .4byte  D_106D1D, D_106D2A, D_106D37, D_106D44, D_106D51, D_106D5E
-    .4byte  D_106D6B, D_106D78, D_106D85, D_106D92, D_106D9F, D_106DAC
-    .4byte  D_106DB9, D_106DC6, D_106DD3, D_106DDF, D_106DEF, D_106DFC
-    .4byte  D_106E0D, D_106E17, D_106E23, D_106E2D, D_106E36, D_106E3C
-    .4byte  D_106E42, D_106E48, D_106E4E, D_106E54, D_106E5A, D_106E60
-    .4byte  D_106E66, D_106E6C, D_106E72, D_106E82, D_106E88, D_106E8E
-    .4byte  D_106E97, D_106EA3, D_106EAE, D_106EB7, D_106EBD, D_106EC5
-    .4byte  D_106ED0, D_106EDC, D_106EE8, D_106EF2, D_106EFB, D_106F07
-    .4byte  D_106F13, D_106F1F, D_106F2B, D_106F37, D_106F42, D_106F4F
-    .4byte  D_106F5C, D_106F6F, D_106F81, D_106F94, D_106FA7, D_106FB7
-    .4byte  D_106FC2, D_106FCF, D_106FDC, D_106FEA, D_106FF9, D_107008
-    .4byte  D_107019, D_107023, D_10702E, D_107038, D_107040, D_10704F
-    .4byte  D_10705B, D_107069, D_107077, D_107085, D_107094, D_1070A2
-    .4byte  D_1070B0, D_1070BF, D_1070CB, D_1070D7, D_1070E9, D_1070F9
-    .4byte  D_107108, D_107114, D_107124, D_107137, D_10714B, D_10715C
-    .4byte  D_107171, D_107183, D_107195, D_1071A2, D_1071B1, D_1071BF
-    .4byte  D_1071CF, D_1071DF, D_1071F1, D_107203, D_107213, D_107224
-    .4byte  D_107235, D_107249, D_107261, D_10726C, D_10727B, D_107286
-    .4byte  D_107293, D_1072A3, D_1072AF, D_1072BD, D_1072CB, D_1072D9
-    .4byte  D_1072E8, D_1072F8, D_107308, D_107316, D_107327, D_107339
-    .4byte  D_10734F, D_10735A, D_107369, D_107378, D_107384, D_107395
-    .4byte  D_1073A4, D_1073B7, D_1073CA, D_1073DF, D_1073E9, D_1073F7
-    .4byte  D_107405, D_107414, D_107423, D_107430, D_10743A, D_10744A
-    .4byte  D_10745C, D_10746E, D_10747D, D_10748C, D_107499, D_1074AA
-    .4byte  D_1074B9, D_1074C7, D_1074D6, D_1074E0, D_1074EA, D_1074F4
-    .4byte  D_1074FE, D_107508, D_107512, D_10751C, D_107526, D_107530
-    .4byte  D_10753B, D_107546, D_107551, D_10755C, D_107567, D_107572
-    .4byte  D_10757F, D_10758C, D_107599, D_1075A6, D_1075B3, D_1075C5
-    .4byte  D_1075D2, D_1075DF, D_1075EC, D_1075F9, D_107606, D_107613
-    .4byte  D_107620, D_10762D, D_10763A, D_107648, D_107656, D_107664
-    .4byte  D_107672, D_107680, D_10768E, D_10769E, D_1076AE, D_1076BE
-    .4byte  D_1076CE, D_1076DE, D_1076ED, D_1076F7, D_107701, D_10770B
-    .4byte  D_107715, D_10771F, D_107729, D_107733, D_10773D, D_107747
-    .4byte  D_107751, D_10775B, D_107768, D_107773, D_10777E, D_107789
-    .4byte  D_107794, D_10779F, D_1077B1, D_1077BE, D_1077CB, D_1077D8
-    .4byte  D_1077E5, D_1077F2, D_1077FF, D_107809, D_107816, D_107823
-    .4byte  D_107830, D_10783D, D_10784D, D_10785B, D_107869, D_107877
-    .4byte  D_107885, D_107893, D_1078A1, D_1078AA, D_1078B4, D_1078BE
-    .4byte  D_1078C8, D_1078D2, D_1078DC, D_1078E6, D_1078F1, D_1078FC
-    .4byte  D_107907, D_107912, D_10791D, D_107928, D_107933, D_10793E
-    .4byte  D_107949, D_10795A, D_107966, D_107973, D_107980, D_10798D
-    .4byte  D_10799A, D_1079A7, D_1079B4, D_1079C2, D_1079D0, D_1079DE
-    .4byte  D_1079EC, D_1079FA, D_107A08, D_107A16, D_107A24, D_107A32
-    .4byte  D_107A41, D_107A4B, D_107A55, D_107A5F, D_107A69, D_107A73
-    .4byte  D_107A7D, D_107A87, D_107A91, D_107A9B, D_107AA5, D_107AAF
-    .4byte  D_107AB9, D_107AC3, D_107ACD, D_107AD7, D_107AE1, D_107AEB
-    .4byte  D_107AF5, D_107AFF, D_107B09, D_107B13, D_107B1D, D_107B27
-    .4byte  D_107B31, D_107B3B, D_107B4D, D_107B5A, D_107B67, D_107B74
-    .4byte  D_107B81, D_107B8E, D_107B9B, D_107BA8, D_107BB5, D_107BC2
-    .4byte  D_107BCF, D_107BDC, D_107BE9, D_107BF6, D_107C03, D_107C10
-    .4byte  D_107C1D, D_107C2A, D_107C37, D_107C44, D_107C51, D_107C5E
-    .4byte  D_107C6B, D_107C78, D_107C85, D_107C92, D_107CA1, D_107CAB
-    .4byte  D_107CB5, D_107CBF, D_107CC9, D_107CD2, D_107CDB, D_107CE4
-    .4byte  D_107CF1, D_107CFE, D_107D09, D_107D13, D_107D1E, D_107D2B
-    .4byte  D_107D38, D_107D41, D_107D4C, D_107D57, D_107D62, D_107D6D
-    .4byte  D_107D7F, D_107D8C, D_107D99, D_107DA6, D_107DB3, D_107DBF
-    .4byte  D_107DCB, D_107DD7, D_107DE7, D_107DF7, D_107E05, D_107E12
-    .4byte  D_107E20, D_107E30, D_107E40, D_107E4C, D_107E5A, D_107E68
-    .4byte  D_107E76
+    .4byte  sd_all_sound_off_text, sd_bgm_off_text, sd_se_off_text, sd_pause_text, sd_bgm_volume_text
+    .4byte  sd_fade_out_text, sd_dspcc_def_text, sd_dspcc_on_text, sd_cv_off_text, sd_cv_off_2p_text
+    .4byte  sd_choose_text, sd_western_text, sd_nightcall_text, sd_ravin_text, sd_lsd_text
+    .4byte  sd_inspire_text, sd_nonstopbass_text, sd_beginning_text, sd_continue_text, sd_gameover_text
+    .4byte  sd_braincreanser_text, sd_deeper_text, sd_tripback_text, sd_3rdsignal_text
+    .4byte  sd_underthesun_text, sd_ending_text, sd_goodnoise_text, sd_thenextphase_text
+    .4byte  sd_ufodiner_text, sd_porkerface_text, sd_gra_0_base_text, sd_gra_0_text, sd_gra_7_text
+    .4byte  sd_gra_8_text, sd_gra_00_text, sd_gra_01_text, sd_gra_02_text, sd_gra_04_text
+    .4byte  sd_gra_08_text, sd_gra_10_text, sd_gra_13_text, sd_gra_26_text, sd_gra_su_text
+    .4byte  sd_gra_w01_text, sd_gra_w06_text, sd_gra_yah_text, sd_gra_yeah00_text, sd_gra_0_2p_base_text
+    .4byte  sd_gra_0_2p_text, sd_gra_7_2p_text, sd_gra_8_2p_text, sd_gra_00_2p_text, sd_gra_01_2p_text
+    .4byte  sd_gra_02_2p_text, sd_gra_04_2p_text, sd_gra_08_2p_text, sd_gra_10_2p_text
+    .4byte  sd_gra_13_2p_text, sd_gra_26_2p_text, sd_gra_su_2p_text, sd_gra_w01_2p_text
+    .4byte  sd_gra_w06_2p_text, sd_gra_yah_2p_text, sd_gra_yeah00_2p_text, sd_pky_5_base_text
+    .4byte  sd_pky_5_text, sd_pky_00_text, sd_pky_03_text, sd_pky_05_text, sd_pky_06_text
+    .4byte  sd_pky_16_text, sd_pky_19_text, sd_pky_26_text, sd_pky_win01_text, sd_pky_win02_text
+    .4byte  sd_pky_w02_text, sd_pky_w03_text, sd_pky_w04_text, sd_pky_w05_text, sd_pky_w06_text
+    .4byte  sd_pky_5_2p_base_text, sd_pky_5_2p_text, sd_pky_00_2p_text, sd_pky_03_2p_text
+    .4byte  sd_pky_05_2p_text, sd_pky_06_2p_text, sd_pky_16_2p_text, sd_pky_19_2p_text
+    .4byte  sd_pky_26_2p_text, sd_pky_win01_2p_text, sd_pky_win02_2p_text, sd_pky_w02_2p_text
+    .4byte  sd_pky_w03_2p_text, sd_pky_w04_2p_text, sd_pky_w05_2p_text, sd_pky_w06_2p_text
+    .4byte  sd_jan_0_base_text, sd_jan_0_text, sd_jan_3_text, sd_jan_6_text, sd_jan_7_text
+    .4byte  sd_jan_8_text, sd_jan_9a_text, sd_jan_9b_text, sd_jan_a_text, sd_jan_ba_text, sd_jan_c_text
+    .4byte  sd_jan_d_text, sd_jan_i_text, sd_jan_te_text, sd_jan_0_2p_base_text, sd_jan_0_2p_text
+    .4byte  sd_jan_3_2p_text, sd_jan_6_2p_text, sd_jan_7_2p_text, sd_jan_8_2p_text, sd_jan_9a_2p_text
+    .4byte  sd_jan_9b_2p_text, sd_jan_a_2p_text, sd_jan_ba_2p_text, sd_jan_c_2p_text, sd_jan_d_2p_text
+    .4byte  sd_jan_i_2p_text, sd_jan_te_2p_text, sd_rax_8_base_text, sd_rax_8_text, sd_rax_04_text
+    .4byte  sd_rax_06_text, sd_rax_07_text, sd_rax_10_text, sd_rax_14_text, sd_rax_20_text
+    .4byte  sd_rax_24_text, sd_rax_t00_text, sd_rax_t02_text, sd_rax_w01_text, sd_rax_w02_text
+    .4byte  sd_rax_w05_text, sd_rax_w06_text, sd_rax_w09_text, sd_rax_w12_text, sd_rax_w13_text
+    .4byte  sd_rax_ba_text, sd_rax_8_2p_base_text, sd_rax_8_2p_text, sd_rax_04_2p_text
+    .4byte  sd_rax_06_2p_text, sd_rax_07_2p_text, sd_rax_10_2p_text, sd_rax_14_2p_text
+    .4byte  sd_rax_20_2p_text, sd_rax_24_2p_text, sd_rax_t00_2p_text, sd_rax_t02_2p_text
+    .4byte  sd_rax_w01_2p_text, sd_rax_w02_2p_text, sd_rax_w05_2p_text, sd_rax_w06_2p_text
+    .4byte  sd_rax_w09_2p_text, sd_rax_w12_2p_text, sd_rax_w13_2p_text, sd_rax_ba_2p_text
+    .4byte  sd_san_00_base_text, sd_san_00_text, sd_san_01_text, sd_san_03_text, sd_san_06_text
+    .4byte  sd_san_07_text, sd_san_11_text, sd_san_14_text, sd_san_20_text, sd_san_21_text
+    .4byte  sd_san_23_text, sd_san_eng_text, sd_san_t00_text, sd_san_t01_text, sd_san_t02_text
+    .4byte  sd_san_t03_text, sd_san_win00_text, sd_san_win01_text, sd_san_win03_text
+    .4byte  sd_san_00_2p_base_text, sd_san_00_2p_text, sd_san_01_2p_text, sd_san_03_2p_text
+    .4byte  sd_san_06_2p_text, sd_san_07_2p_text, sd_san_11_2p_text, sd_san_14_2p_text
+    .4byte  sd_san_20_2p_text, sd_san_21_2p_text, sd_san_23_2p_text, sd_san_eng_2p_text
+    .4byte  sd_san_t00_2p_text, sd_san_t01_2p_text, sd_san_t02_2p_text, sd_san_t03_2p_text
+    .4byte  sd_san_win00_2p_text, sd_san_win01_2p_text, sd_san_win03_2p_text, sd_bm_1_base_text
+    .4byte  sd_bm_1_text, sd_bm_2_text, sd_bm_3_text, sd_bm_4_text, sd_bm_5_text, sd_bm_6_text
+    .4byte  sd_bm_7_text, sd_bm_8_text, sd_bm_1_2p_base_text, sd_bm_1_2p_text, sd_bm_2_2p_text
+    .4byte  sd_bm_3_2p_text, sd_bm_4_2p_text, sd_bm_5_2p_text, sd_bm_6_2p_text, sd_bm_7_2p_text
+    .4byte  sd_bm_8_2p_text, sd_mah_00_base_text, sd_mah_00_text, sd_mah_01_text, sd_mah_03_text
+    .4byte  sd_mah_04_text, sd_mah_05_text, sd_mah_06_text, sd_mah_09_text, sd_mah_12_text
+    .4byte  sd_mah_13_text, sd_mah_19_text, sd_mah_22_text, sd_mah_23_text, sd_mah_25_text
+    .4byte  sd_mah_26_text, sd_mah_27_text, sd_mah_28_text, sd_mah_00_2p_base_text, sd_mah_00_2p_text
+    .4byte  sd_mah_01_2p_text, sd_mah_03_2p_text, sd_mah_04_2p_text, sd_mah_05_2p_text
+    .4byte  sd_mah_06_2p_text, sd_mah_09_2p_text, sd_mah_12_2p_text, sd_mah_13_2p_text
+    .4byte  sd_mah_19_2p_text, sd_mah_22_2p_text, sd_mah_23_2p_text, sd_mah_25_2p_text
+    .4byte  sd_mah_26_2p_text, sd_mah_27_2p_text, sd_mah_28_2p_text, sd_cha_00_base_text, sd_cha_00_text
+    .4byte  sd_cha_01_text, sd_cha_02_text, sd_cha_03_text, sd_cha_04_text, sd_cha_05_text
+    .4byte  sd_cha_08_text, sd_cha_09_text, sd_cha_0a_text, sd_cha_0b_text, sd_cha_0c_text
+    .4byte  sd_cha_0d_text, sd_cha_10_text, sd_cha_11_text, sd_cha_12_text, sd_cha_13_text
+    .4byte  sd_cha_14_text, sd_cha_15_text, sd_cha_16_text, sd_cha_b_text, sd_cha_b_off_text
+    .4byte  sd_cha_b1_text, sd_cha_b1_off_text, sd_cha_00_2p_base_text, sd_cha_00_2p_text
+    .4byte  sd_cha_01_2p_text, sd_cha_02_2p_text, sd_cha_03_2p_text, sd_cha_04_2p_text
+    .4byte  sd_cha_05_2p_text, sd_cha_08_2p_text, sd_cha_09_2p_text, sd_cha_0a_2p_text
+    .4byte  sd_cha_0b_2p_text, sd_cha_0c_2p_text, sd_cha_0d_2p_text, sd_cha_10_2p_text
+    .4byte  sd_cha_11_2p_text, sd_cha_12_2p_text, sd_cha_13_2p_text, sd_cha_14_2p_text
+    .4byte  sd_cha_15_2p_text, sd_cha_16_2p_text, sd_cha_b_2p_text, sd_cha_b_off_2p_text
+    .4byte  sd_cha_b1_2p_text, sd_cha_b1_off_2p_text, sd_tittle_text, sd_tittle_2_text, sd_select_text
+    .4byte  sd_round_text, sd_01_text, sd_02_text, sd_03_text, sd_04_text, sd_05_text, sd_06_text
+    .4byte  sd_07_text, sd_08_text, sd_09_text, sd_10_text, sd_actionbigine_text, sd_go_text, sd_ko_text
+    .4byte  sd_draw2_text, sd_gameover_text_2, sd_perfect_text, sd_great_text, sd_ok_text, sd_wins_text
+    .4byte  sd_youlose_text, sd_timeisup_text, sd_timeover_text, sd_hit_03_text, sd_hit07_text
+    .4byte  sd_hit09_22_text, sd_khit1_22_text, sd_khit6_22_text, sd_phit4_22_text, sd_phit6_16_text
+    .4byte  sd_slap_22_text, sd_newhit_01_text, sd_summer_03_text, sd_submission01_22_text
+    .4byte  sd_submission01_8_text, sd_specialhit4e_22_text, sd_specialhit2e_22_text
+    .4byte  sd_bicycle00_22_text, sd_stab_01_text, sd_murder_01_text, sd_murder_02_text
+    .4byte  sd_kuhnhit_22_text, sd_kuhnhit2_22_text, sd_scrape00_22_text, sd_bahnwall00_22_text
+    .4byte  sd_oshiri_text, sd_oshiri2_text, sd_beam16_text, sd_ax16_text, sd_punchd_2_22_text
+    .4byte  sd_panel_11_text, sd_armer1e_22_text, sd_armer3e_22_text, sd_armer4e_22_text
+    .4byte  sd_bakuten1_22_text, sd_glass1e_22_text, sd_kaiten1_22_text, sd_motion4e_44_text
+    .4byte  sd_net1e_22_text, sd_net2e_22_text, sd_wallbreak1e_22_text, sd_armerbreak01_text
+    .4byte  sd_fencefall00_text, sd_fire_16k_text, sd_fire_16k_off_text, sd_harrier00_off16_text
+    .4byte  sd_harrier01_pass16_text, sd_volcano00_16k_text, sd_volcano00_16k_off_text
+    .4byte  sd_explosion00_16_text, sd_explosion01_16_text, sd_down05_16_text, sd_cannon02_16_text
+    .4byte  sd_water00_16_text, sd_bigswing1_16_text, sd_bigswing2_16_text, sd_fallinmagma_16_text
+    .4byte  sd_chainfall00_16_text, sd_explosion_03_text, sd_woodfall00_16_text, sd_woodfall01_16_text
+    .4byte  sd_harrier_idling16_text, sd_harrier_idling16_off_text, sd_heli_16_text, sd_heli_16_off_text
+    .4byte  sd_sign_16_text, sd_select_16_text, sd_loading00_11_text, sd_ketsu_00_text
+    .4byte  sd_sonic00_11_text, sd_sonic02_11_text, sd_sonic03_16_text, sd_whiteout_01_text
+    .4byte  sd_friction1_11_text, sd_friction3_16_text, sd_bigfall_16_text, sd_charie_ride01_text
+    .4byte  sd_waterfall00_22_text, sd_waterfall00_22_off_text, sd_gusts01_text, sd_gusts01_off_text
+    .4byte  sd_truckroll22_text, sd_scream22_text, sd_satellite_22k_text, sd_space01_22k_text
+    .4byte  sd_space01_22k_off_text, sd_mountainexplo22_text, sd_mountainexplo2_22_text, sd_trex02_text
+    .4byte  sd_musium1_22_text, sd_musium2_16_text, sd_thunder1_22_text, sd_thunder2_22_text
+    .4byte  sd_strike_16_text, sd_bike22_text, sd_guitarfill16_text, sd_guitarfill1_11_text
+    .4byte  sd_guiterfill3_11_text, sd_gtrhit01_22_text, sd_gtrhit02_22_text, sd_bowling22_text
+    .4byte  sd_bowling22_off_text, sd_segalogo_22_text, sd_jglwin1_22_text, sd_tko_01_base_text
+    .4byte  sd_tko_01_text, sd_tko_02_text, sd_tko_05_text, sd_tko_06_text, sd_tko_07_text
+    .4byte  sd_tko_09_text, sd_tko_13_text, sd_tko_14_text, sd_tko_17_text, sd_tko_w00_text
+    .4byte  sd_tko_w02_text, sd_tko_w04_text, sd_tko_w05_text, sd_tko_w09_text, sd_tko_w10_text
+    .4byte  sd_tko_d5s01_text, sd_tko_d5s02_text, sd_tko_d5s03_text, sd_tko_d5s04_text
+    .4byte  sd_tko_d5s05_text, sd_tko_01_2p_base_text, sd_tko_01_2p_text, sd_tko_02_2p_text
+    .4byte  sd_tko_05_2p_text, sd_tko_06_2p_text, sd_tko_07_2p_text, sd_tko_09_2p_text
+    .4byte  sd_tko_13_2p_text, sd_tko_14_2p_text, sd_tko_17_2p_text, sd_tko_w00_2p_text
+    .4byte  sd_tko_w02_2p_text, sd_tko_w04_2p_text, sd_tko_w05_2p_text, sd_tko_w09_2p_text
+    .4byte  sd_tko_w10_2p_text, sd_tko_d5s01_2p_text, sd_tko_d5s02_2p_text, sd_tko_d5s03_2p_text
+    .4byte  sd_tko_d5s04_2p_text, sd_tko_d5s05_2p_text, sd_hny_00_base_text, sd_hny_00_text
+    .4byte  sd_hny_02_text, sd_hny_03_text, sd_hny_04_text, sd_hny_07_text, sd_hny_08_text
+    .4byte  sd_hny_12_text, sd_hny_13_text, sd_hny_14_text, sd_hny_15_text, sd_hny_17_text
+    .4byte  sd_hny_dam16_text, sd_hny_l00_text, sd_hny_l01_text, sd_hny_w00_text, sd_hny_w01_text
+    .4byte  sd_hny_w03_text, sd_hny_00_2p_base_text, sd_hny_00_2p_text, sd_hny_02_2p_text
+    .4byte  sd_hny_03_2p_text, sd_hny_04_2p_text, sd_hny_07_2p_text, sd_hny_08_2p_text, sd_hny_10_text
+    .4byte  sd_hny_13_2p_text, sd_hny_14_2p_text, sd_hny_15_2p_text, sd_hny_17_2p_text
+    .4byte  sd_hny_dam16_2p_text, sd_hny_l00_2p_text, sd_hny_l01_2p_text, sd_hny_w00_2p_text
+    .4byte  sd_hny_w01_2p_text, sd_hny_w03_2p_text, sd_bah_8_base_text, sd_bah_8_text, sd_bah_00_text
+    .4byte  sd_bah_01_text, sd_bah_04_text, sd_bah_07_text, sd_bah_10_text, sd_bah_17_text
+    .4byte  sd_bah_w07_text, sd_bah_w16_text, sd_bah_w17_text, sd_bah_w20_text, sd_bah_w26_text
+    .4byte  sd_bah_w27_text, sd_bah_w29_text, sd_bah_w30_text, sd_bah_w31_text, sd_bah_8_2p_base_text
+    .4byte  sd_bah_8_2p_text, sd_bah_00_2p_text, sd_bah_01_2p_text, sd_bah_04_2p_text, sd_bah_07_2p_text
+    .4byte  sd_bah_10_2p_text, sd_bah_17_2p_text, sd_bah_w07_2p_text, sd_bah_w16_2p_text
+    .4byte  sd_bah_w17_2p_text, sd_bah_w20_2p_text, sd_bah_w26_2p_text, sd_bah_w27_2p_text
+    .4byte  sd_bah_w29_2p_text, sd_bah_w30_2p_text, sd_bah_w31_2p_text, sd_emi_00_base_text
+    .4byte  sd_emi_00_text, sd_emi_01_text, sd_emi_02_text, sd_emi_09_text, sd_emi_0a_text
+    .4byte  sd_emi_0b_text, sd_emi_0c_text, sd_emi_0d_text, sd_emi_0e_text, sd_emi_10_text
+    .4byte  sd_emi_11_text, sd_emi_13_text, sd_emi_14_text, sd_emi_17_text, sd_emi_18_text
+    .4byte  sd_emi_1a_text, sd_emi_1d_text, sd_emi_1e_text, sd_emi_20_text, sd_emi_21_text
+    .4byte  sd_emi_24_text, sd_emi_25_text, sd_emi_26_text, sd_emi_27_text, sd_emi_28_text
+    .4byte  sd_emi_00_2p_base_text, sd_emi_00_2p_text, sd_emi_01_2p_text, sd_emi_02_2p_text
+    .4byte  sd_emi_09_2p_text, sd_emi_0a_2p_text, sd_emi_0c_2p_text, sd_emi_0b_2p_text
+    .4byte  sd_emi_0d_2p_text, sd_emi_0e_2p_text, sd_emi_10_2p_text, sd_emi_11_2p_text
+    .4byte  sd_emi_13_2p_text, sd_emi_14_2p_text, sd_emi_17_2p_text, sd_emi_18_2p_text
+    .4byte  sd_emi_1a_2p_text, sd_emi_1d_2p_text, sd_emi_1e_2p_text, sd_emi_20_2p_text
+    .4byte  sd_emi_21_2p_text, sd_emi_24_2p_text, sd_emi_25_2p_text, sd_emi_26_2p_text
+    .4byte  sd_emi_27_2p_text, sd_emi_28_2p_text, sd_del_03_base_text, sd_del_03_text, sd_del_04_text
+    .4byte  sd_del_05_text, sd_del_06_text, sd_del_h_text, sd_del_m_text, sd_del_l_text
+    .4byte  sd_del_sun00_text, sd_del_sun01_text, sd_del_c01_text, sd_del_he_text, sd_del_l00_text
+    .4byte  sd_del_win00_text, sd_del_win01_text, sd_del_t_text, sd_del_w00_text, sd_del_w01_text
+    .4byte  sd_del_w02_text, sd_del_w03_text, sd_del_03_2p_base_text, sd_del_03_2p_text
+    .4byte  sd_del_04_2p_text, sd_del_05_2p_text, sd_del_06_2p_text, sd_del_h_2p_text, sd_del_m_2p_text
+    .4byte  sd_del_l_2p_text, sd_del_sun00_2p_text, sd_del_sun01_2p_text, sd_del_c01_2p_text
+    .4byte  sd_del_he_2p_text, sd_del_l00_2p_text, sd_del_win00_2p_text, sd_del_win01_2p_text
+    .4byte  sd_del_t_2p_text, sd_del_w00_2p_text, sd_del_w01_2p_text, sd_del_w02_2p_text
+    .4byte  sd_del_w03_2p_text
 
 # Used by apply_attack_hit.
 entry   hit_sound_lists
-    .4byte  D_ED418, D_ED418, D_ED450, D_ED434, D_ED43C, D_ED444
-    .4byte  D_ED428, D_ED458, D_ED400, D_ED408
+    .4byte  hit_sounds_0, hit_sounds_0, hit_sounds_2, hit_sounds_3, hit_sounds_4, hit_sounds_5
+    .4byte  hit_sounds_6, hit_sounds_7, hit_sounds_8, hit_sounds_9
 
-entry   D_ED400
+entry   hit_sounds_8
     .4byte  sd_Murder_01, 0
 
-entry   D_ED408
+entry   hit_sounds_9
     .4byte  sd_summer_03, sd_Murder_01, sd_Murder_02, 0
 
-entry   D_ED418
+entry   hit_sounds_0
     .4byte  sd_Specialhit4e_22, sd_Specialhit2e_22, sd_Khit1_22, 0
 
-entry   D_ED428
+entry   hit_sounds_6
     .4byte  sd_Phit6_16, sd_oshiri, 0
 
-entry   D_ED434
+entry   hit_sounds_3
     .4byte  sd_Ax16, 0
 
-entry   D_ED43C
+entry   hit_sounds_4
     .4byte  sd_Newhit_01, 0
 
-entry   D_ED444
+entry   hit_sounds_5
     .4byte  sd_Newhit_01, sd_oshiri2, 0
 
-entry   D_ED450
+entry   hit_sounds_2
     .4byte  sd_Slap_22, 0
 
-entry   D_ED458
+entry   hit_sounds_7
     .4byte  sd_Khit1_22, 0
 
 # Used by play_char_sound_noted, play_char_sound.

@@ -10,12 +10,12 @@
     .section .rodata
 
 # Stage 0, TEST.
-entry   D_7516C
-    .4byte  3, D_887D9                                      # name
-    .4byte  D_75D3C, D_79D58                                # models drawn as parts, sounds
+entry   test_stage
+    .4byte  3, test_text_3                                  # name
+    .4byte  no_stage_models, test_stage_sounds              # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155CE, D_761B0                               # effects, what effect 8 (the fence) needs
+    .4byte  no_stage_effects, test_stage_fence              # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 0.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -28,12 +28,12 @@ entry   D_7516C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 1, WESTERN.
-entry   D_751DC
-    .4byte  3, D_887DE                                      # name
-    .4byte  D_75D3E, D_79D78                                # models drawn as parts, sounds
+entry   western_stage
+    .4byte  3, western_text                                 # name
+    .4byte  western_models, western_sounds                  # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  western_draw, western_light                                # called after and before its parts are drawn
-    .4byte  western_effects, D_763A8                        # effects, what effect 8 (the fence) needs
+    .4byte  western_effects, western_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 0.2, 2.8                                   # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -46,12 +46,12 @@ entry   D_751DC
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 2, AC_CARRIER.
-entry   D_7524C
-    .4byte  3, D_887E6                                      # name
-    .4byte  D_75D42, D_79D98                                # models drawn as parts, sounds
+entry   ac_carrier_stage
+    .4byte  3, ac_carrier_text                              # name
+    .4byte  ac_carrier_models, ac_carrier_sounds            # models drawn as parts, sounds
     .4byte  0, ac_carrier_start                                      # called for a new match or a replay, for a round
     .4byte  ac_carrier_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_11552A, D_765A0                               # effects, what effect 8 (the fence) needs
+    .4byte  ac_carrier_effects, ac_carrier_fence            # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 0.0, 2.86                                  # half the width of the ring, drop outside, height of the fence
     .float  2.99, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -64,12 +64,12 @@ entry   D_7524C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 3, ROOM_00.
-entry   D_752BC
-    .4byte  3, D_887F1                                      # name
-    .4byte  D_75D3C, D_79DD8                                # models drawn as parts, sounds
+entry   room_00_stage
+    .4byte  3, room_00_text                                 # name
+    .4byte  no_stage_models, room_00_sounds                 # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  room_00_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1154C9, D_76798                               # effects, what effect 8 (the fence) needs
+    .4byte  room_00_effects, room_00_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 0.25, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  2.79, 0.03                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -82,12 +82,12 @@ entry   D_752BC
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 4, GREAT_BM.
-entry   D_7532C
-    .4byte  3, D_887F9                                      # name
-    .4byte  D_75D46, D_79DB8                                # models drawn as parts, sounds
+entry   great_bm_stage
+    .4byte  3, great_bm_text                                # name
+    .4byte  great_bm_models, great_bm_sounds                # models drawn as parts, sounds
     .4byte  0, great_bm_start                                      # called for a new match or a replay, for a round
     .4byte  great_bm_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_115542, D_76990                               # effects, what effect 8 (the fence) needs
+    .4byte  great_bm_effects, great_bm_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.9, 0.05                                       # where a fighter hangs on a wall: height, how far outside the ring
@@ -100,12 +100,12 @@ entry   D_7532C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 5, FURNACE.
-entry   D_7539C
-    .4byte  3, D_88802                                      # name
-    .4byte  D_75D48, D_79DF8                                # models drawn as parts, sounds
+entry   furnace_stage
+    .4byte  3, furnace_text                                 # name
+    .4byte  furnace_models, furnace_sounds                  # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  furnace_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1154E1, D_76B88                               # effects, what effect 8 (the fence) needs
+    .4byte  furnace_effects, furnace_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  3.01, 0.07                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -118,12 +118,12 @@ entry   D_7539C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 6, STORE.
-entry   D_7540C
-    .4byte  3, D_8880A                                      # name
-    .4byte  D_75D4E, D_79E18                                # models drawn as parts, sounds
+entry   store_stage
+    .4byte  3, store_text                                   # name
+    .4byte  store_models, store_sounds                      # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  store_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1154F9, D_76D80                               # effects, what effect 8 (the fence) needs
+    .4byte  store_effects, store_fence                      # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.03, 0.09                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -136,12 +136,12 @@ entry   D_7540C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 7, HANGAR.
-entry   D_7547C
-    .4byte  3, D_88810                                      # name
-    .4byte  D_75D52, D_79E38                                # models drawn as parts, sounds
+entry   hangar_stage
+    .4byte  3, hangar_text                                  # name
+    .4byte  hangar_models, hangar_sounds                    # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  hangar_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_115573, D_76F78                               # effects, what effect 8 (the fence) needs
+    .4byte  hangar_effects, hangar_fence                    # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 0.2, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.02, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -154,12 +154,12 @@ entry   D_7547C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 8, CAPSULE.
-entry   D_754EC
-    .4byte  3, D_88817                                      # name
-    .4byte  D_75D56, D_79E58                                # models drawn as parts, sounds
+entry   capsule_stage
+    .4byte  3, capsule_text                                 # name
+    .4byte  capsule_models, capsule_sounds                  # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  capsule_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_11558B, D_77170                               # effects, what effect 8 (the fence) needs
+    .4byte  capsule_effects, capsule_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.1                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -172,12 +172,12 @@ entry   D_754EC
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 9, DAM.
-entry   D_7555C
-    .4byte  3, D_8881F                                      # name
-    .4byte  D_75D5A, D_79ED8                                # models drawn as parts, sounds
+entry   dam_stage
+    .4byte  3, dam_text                                     # name
+    .4byte  dam_models, dam_sounds                          # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  dam_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_115512, D_77368                               # effects, what effect 8 (the fence) needs
+    .4byte  dam_effects, dam_fence                          # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.08                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -190,12 +190,12 @@ entry   D_7555C
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 10, TOWER.
-entry   D_755CC
-    .4byte  3, D_88823                                      # name
-    .4byte  D_75D3C, D_79E78                                # models drawn as parts, sounds
+entry   tower_stage
+    .4byte  3, tower_text                                   # name
+    .4byte  no_stage_models, tower_sounds                   # models drawn as parts, sounds
     .4byte  tower_start, 0                                      # called for a new match or a replay, for a round
     .4byte  tower_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155A2, D_77560                               # effects, what effect 8 (the fence) needs
+    .4byte  tower_effects, tower_fence                      # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -208,12 +208,12 @@ entry   D_755CC
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 11, BUILDING.
-entry   D_7563C
-    .4byte  3, D_88829                                      # name
-    .4byte  D_75D3C, D_79E98                                # models drawn as parts, sounds
+entry   building_stage
+    .4byte  3, building_text                                # name
+    .4byte  no_stage_models, building_sounds                # models drawn as parts, sounds
     .4byte  building_start, 0                                      # called for a new match or a replay, for a round
     .4byte  building_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155A2, D_77758                               # effects, what effect 8 (the fence) needs
+    .4byte  tower_effects, building_fence                   # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
@@ -226,12 +226,12 @@ entry   D_7563C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 12, MUSEUM.
-entry   D_756AC
-    .4byte  3, D_88832                                      # name
-    .4byte  D_75D3C, D_79EB8                                # models drawn as parts, sounds
+entry   museum_stage
+    .4byte  3, museum_text                                  # name
+    .4byte  no_stage_models, museum_sounds                  # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  museum_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_11555B, D_77950                               # effects, what effect 8 (the fence) needs
+    .4byte  museum_effects, museum_fence                    # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.1                                       # where a fighter hangs on a wall: height, how far outside the ring
@@ -244,12 +244,12 @@ entry   D_756AC
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 13, FINISH00.
-entry   D_7571C
-    .4byte  3, D_88839                                      # name
-    .4byte  D_75D5E, D_79F38                                # models drawn as parts, sounds
+entry   finish00_stage
+    .4byte  3, finish00_text                                # name
+    .4byte  finish00_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155B8, D_77D40                               # effects, what effect 8 (the fence) needs
+    .4byte  finish00_effects, finish00_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -262,12 +262,12 @@ entry   D_7571C
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 14, FINISH01.
-entry   D_7578C
-    .4byte  3, D_88842                                      # name
-    .4byte  D_75D62, D_79F38                                # models drawn as parts, sounds
+entry   finish01_stage
+    .4byte  3, finish01_text                                # name
+    .4byte  finish01_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155BA, D_77F38                               # effects, what effect 8 (the fence) needs
+    .4byte  finish01_effects, finish01_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -280,12 +280,12 @@ entry   D_7578C
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 15, FINISH02.
-entry   D_757FC
-    .4byte  3, D_8884B                                      # name
-    .4byte  D_75D66, D_79EF8                                # models drawn as parts, sounds
+entry   finish02_stage
+    .4byte  3, finish02_text                                # name
+    .4byte  finish02_models, finish02_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155BC, D_78130                               # effects, what effect 8 (the fence) needs
+    .4byte  finish02_effects, finish02_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -298,12 +298,12 @@ entry   D_757FC
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 16, FINISH03.
-entry   D_7586C
-    .4byte  3, D_88854                                      # name
-    .4byte  D_75D6A, D_79F18                                # models drawn as parts, sounds
+entry   finish03_stage
+    .4byte  3, finish03_text                                # name
+    .4byte  finish03_models, finish03_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155BE, D_78328                               # effects, what effect 8 (the fence) needs
+    .4byte  finish03_effects, finish03_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -316,12 +316,12 @@ entry   D_7586C
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 17, FINISH04.
-entry   D_758DC
-    .4byte  3, D_8885D                                      # name
-    .4byte  D_75D6E, D_79F38                                # models drawn as parts, sounds
+entry   finish04_stage
+    .4byte  3, finish04_text                                # name
+    .4byte  finish04_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155C0, D_78520                               # effects, what effect 8 (the fence) needs
+    .4byte  finish04_effects, finish04_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -334,12 +334,12 @@ entry   D_758DC
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 18, FINISH05.
-entry   D_7594C
-    .4byte  3, D_88866                                      # name
-    .4byte  D_75D3C, D_79F38                                # models drawn as parts, sounds
+entry   finish05_stage
+    .4byte  3, finish05_text                                # name
+    .4byte  no_stage_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  finish05_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155C2, D_77B48                               # effects, what effect 8 (the fence) needs
+    .4byte  finish05_effects, finish05_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.9, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -352,12 +352,12 @@ entry   D_7594C
     .byte   0, 1, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 19, ADV_SQUARE.
-entry   D_759BC
-    .4byte  3, D_8886F                                      # name
-    .4byte  D_75D72, D_79F38                                # models drawn as parts, sounds
+entry   adv_square_stage
+    .4byte  3, adv_square_text                              # name
+    .4byte  adv_square_models, finish00_sounds              # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155C4, D_78718                               # effects, what effect 8 (the fence) needs
+    .4byte  adv_square_effects, adv_square_fence            # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -370,12 +370,12 @@ entry   D_759BC
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 20, ADV_SQUARE2.
-entry   D_75A2C
-    .4byte  3, D_8887A                                      # name
-    .4byte  D_75D72, D_79F38                                # models drawn as parts, sounds
+entry   adv_square2_stage
+    .4byte  3, adv_square2_text                             # name
+    .4byte  adv_square_models, finish00_sounds              # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155CC, D_78EF8                               # effects, what effect 8 (the fence) needs
+    .4byte  adv_square2_effects, adv_square2_fence          # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -388,12 +388,12 @@ entry   D_75A2C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 21, ADV_TOWER.
-entry   D_75A9C
-    .4byte  3, D_88886                                      # name
-    .4byte  D_75D76, D_79F38                                # models drawn as parts, sounds
+entry   adv_tower_stage
+    .4byte  3, adv_tower_text                               # name
+    .4byte  adv_tower_models, finish00_sounds               # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_tower_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155C6, D_78910                               # effects, what effect 8 (the fence) needs
+    .4byte  adv_tower_effects, adv_tower_fence              # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -406,12 +406,12 @@ entry   D_75A9C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 22, ADV_TOWER2.
-entry   D_75B0C
-    .4byte  3, D_88890                                      # name
-    .4byte  D_75DC4, D_79F38                                # models drawn as parts, sounds
+entry   adv_tower2_stage
+    .4byte  3, adv_tower2_text                              # name
+    .4byte  adv_tower2_models, finish00_sounds              # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155CE, D_790F0                               # effects, what effect 8 (the fence) needs
+    .4byte  no_stage_effects, adv_tower2_fence              # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -424,12 +424,12 @@ entry   D_75B0C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 23, ADV_DAM.
-entry   D_75B7C
-    .4byte  3, D_8889B                                      # name
-    .4byte  D_75DC6, D_79F38                                # models drawn as parts, sounds
+entry   adv_dam_stage
+    .4byte  3, adv_dam_text                                 # name
+    .4byte  adv_dam_models, finish00_sounds                 # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155C8, D_78B08                               # effects, what effect 8 (the fence) needs
+    .4byte  adv_dam_effects, adv_dam_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -442,12 +442,12 @@ entry   D_75B7C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 24, ADV_DAM2.
-entry   D_75BEC
-    .4byte  3, D_888A3                                      # name
-    .4byte  D_75DF0, D_79F38                                # models drawn as parts, sounds
+entry   adv_dam2_stage
+    .4byte  3, adv_dam2_text                                # name
+    .4byte  adv_dam2_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155CE, D_792E8                               # effects, what effect 8 (the fence) needs
+    .4byte  no_stage_effects, adv_dam2_fence                # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -460,12 +460,12 @@ entry   D_75BEC
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 25, ADV_BM.
-entry   D_75C5C
-    .4byte  3, D_888AC                                      # name
-    .4byte  D_75E1A, D_79F38                                # models drawn as parts, sounds
+entry   adv_bm_stage
+    .4byte  3, adv_bm_text                                  # name
+    .4byte  adv_bm_models, finish00_sounds                  # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
-    .4byte  D_1155CA, D_78D00                               # effects, what effect 8 (the fence) needs
+    .4byte  adv_bm_effects, adv_bm_fence                    # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -478,12 +478,12 @@ entry   D_75C5C
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # Stage 26, SELECT.
-entry   D_75CCC
-    .4byte  3, D_888B3                                      # name
-    .4byte  D_75D3C, D_79F38                                # models drawn as parts, sounds
+entry   select_stage
+    .4byte  3, select_text                                  # name
+    .4byte  no_stage_models, finish00_sounds                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
-    .4byte  D_1155CE, D_794E0                               # effects, what effect 8 (the fence) needs
+    .4byte  no_stage_effects, select_fence                  # effects, what effect 8 (the fence) needs
     .4byte  wind_settings, wind_settings
     .float  0.0, 0.0, 0.0                                   # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
@@ -496,88 +496,88 @@ entry   D_75CCC
     .byte   0, 0, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
 
 # TEST, ROOM_00, TOWER, BUILDING and 3 more: models the stage draws as parts, ended by -1.
-entry   D_75D3C
+entry   no_stage_models
     .2byte  -1
 
 # WESTERN: models the stage draws as parts, ended by -1.
-entry   D_75D3E
+entry   western_models
     .2byte  1579, -1
 
 # AC_CARRIER: models the stage draws as parts, ended by -1.
-entry   D_75D42
+entry   ac_carrier_models
     .2byte  1715, -1
 
 # GREAT_BM: models the stage draws as parts, ended by -1.
-entry   D_75D46
+entry   great_bm_models
     .2byte  -1
 
 # FURNACE: models the stage draws as parts, ended by -1.
-entry   D_75D48
+entry   furnace_models
     .2byte  2534, 4851, -1
 
 # STORE: models the stage draws as parts, ended by -1.
-entry   D_75D4E
+entry   store_models
     .2byte  1540, -1
 
 # HANGAR: models the stage draws as parts, ended by -1.
-entry   D_75D52
+entry   hangar_models
     .2byte  1527, -1
 
 # CAPSULE: models the stage draws as parts, ended by -1.
-entry   D_75D56
+entry   capsule_models
     .2byte  1496, -1
 
 # DAM: models the stage draws as parts, ended by -1.
-entry   D_75D5A
+entry   dam_models
     .2byte  1601, -1
 
 # FINISH00: models the stage draws as parts, ended by -1.
-entry   D_75D5E
+entry   finish00_models
     .2byte  4488, -1
 
 # FINISH01: models the stage draws as parts, ended by -1.
-entry   D_75D62
+entry   finish01_models
     .2byte  4502, -1
 
 # FINISH02: models the stage draws as parts, ended by -1.
-entry   D_75D66
+entry   finish02_models
     .2byte  4513, -1
 
 # FINISH03: models the stage draws as parts, ended by -1.
-entry   D_75D6A
+entry   finish03_models
     .2byte  4516, -1
 
 # FINISH04: models the stage draws as parts, ended by -1.
-entry   D_75D6E
+entry   finish04_models
     .2byte  4520, -1
 
 # ADV_SQUARE, ADV_SQUARE2: models the stage draws as parts, ended by -1.
-entry   D_75D72
+entry   adv_square_models
     .2byte  2001, -1
 
 # ADV_TOWER: models the stage draws as parts, ended by -1.
-entry   D_75D76
+entry   adv_tower_models
     .2byte  1900, 2256, 2458, 2550, 2551, 2552, 2553, 2554, 2555, 2556, 2557, 2558
     .2byte  2559, 2560, 2561, 2562, 2563, 2564, 2565, 2566, 2567, 2568, 2569, 2570
     .2byte  2571, 2572, 2573, 2574, 2575, 2576, 2577, 2578, 2579, 2580, 2581, 2582
     .2byte  2583, 2584, 2585
 
 # ADV_TOWER2: models the stage draws as parts, ended by -1.
-entry   D_75DC4
+entry   adv_tower2_models
     .2byte  -1
 
 # ADV_DAM: models the stage draws as parts, ended by -1.
-entry   D_75DC6
+entry   adv_dam_models
     .2byte  1836, 2463, 2468, 2469, 2470, 2475, 2476, 2477, 2480, 2481, 2486, 2487
     .2byte  2491, 2492, 2496, 2497, 2502, 2505, 2506, 2510, -1
 
 # ADV_DAM2: models the stage draws as parts, ended by -1.
-entry   D_75DF0
+entry   adv_dam2_models
     .2byte  1840, 2463, 2468, 2469, 2470, 2475, 2476, 2477, 2480, 2481, 2486, 2487
     .2byte  2491, 2492, 2496, 2497, 2502, 2505, 2506, 2510, -1
 
 # ADV_BM: models the stage draws as parts, ended by -1.
-entry   D_75E1A
+entry   adv_bm_models
     .2byte  2464, 2465, 2466, 2467, 2471, 2472, 2473, 2474, 2478, 2479, 2482, 2483
     .2byte  2484, 2485, 2488, 2489, 2490, 2493, 2494, 2495, 2498, 2499, 2500, 2501
     .2byte  2503, 2504, 2507, 2508, 2509, 2511, 2512, 2513, -1
@@ -586,152 +586,152 @@ entry   D_75E1A
 # beyond the picture a corner still counts as in view (Ground in include/stage.h).
 # Used by draw_ground, ground_draw_one, room_00_draw.
 entry   ground_layer_1
-    .4byte  D_8D184; .float  0.0, 1.0                       # 0 TEST
-    .4byte  D_8D1CC; .float  100.0, 1.0                     # 1 WESTERN
-    .4byte  D_8D214; .float  310.0, 1.0                     # 2 AC_CARRIER
-    .4byte  D_8D25C; .float  0.0, 10.0                      # 3 ROOM_00
-    .4byte  D_8D2A4; .float  7778.0, 1.0                    # 4 GREAT_BM
-    .4byte  D_8D2EC; .float  2715.0, 1.0                    # 5 FURNACE
-    .4byte  D_8D334; .float  260.0, 2.0                     # 6 STORE
-    .4byte  D_8D37C; .float  220.0, 1.0                     # 7 HANGAR
-    .4byte  D_8D3C4; .float  0.0, 1.0                       # 8 CAPSULE
-    .4byte  D_8D40C; .float  2121.0, 1.0                    # 9 DAM
-    .4byte  D_8D454; .float  0.0, 1.0                       # 10 TOWER
-    .4byte  D_8D49C; .float  0.0, 1.0                       # 11 BUILDING
-    .4byte  D_8D4E4; .float  54.0, 1.0                      # 12 MUSEUM
-    .4byte  D_8D52C; .float  0.0, 1.0                       # 13 FINISH00
-    .4byte  D_8D574; .float  0.0, 1.0                       # 14 FINISH01
-    .4byte  D_8D5BC; .float  0.0, 1.0                       # 15 FINISH02
-    .4byte  D_8D604; .float  0.0, 1.0                       # 16 FINISH03
-    .4byte  D_8D64C; .float  0.0, 1.0                       # 17 FINISH04
-    .4byte  D_8D2A4; .float  7778.0, 1.0                    # 18 FINISH05
-    .4byte  D_8D694; .float  0.0, 1.0                       # 19 ADV_SQUARE
-    .4byte  D_8D694; .float  0.0, 1.0                       # 20 ADV_SQUARE2
-    .4byte  D_8D6DC; .float  10000.0, 1.0                   # 21 ADV_TOWER
-    .4byte  D_8D694; .float  0.0, 1.0                       # 22 ADV_TOWER2
-    .4byte  D_8D724; .float  420.0, 1.0                     # 23 ADV_DAM
-    .4byte  D_8D724; .float  420.0, 1.0                     # 24 ADV_DAM2
-    .4byte  D_8D76C; .float  11000.0, 1.0                   # 25 ADV_BM
-    .4byte  D_8D7B4; .float  0.0, 1.0                       # 26 SELECT
+    .4byte  test_stage_ground_1; .float  0.0, 1.0           # 0 TEST
+    .4byte  western_ground_1; .float  100.0, 1.0            # 1 WESTERN
+    .4byte  ac_carrier_ground_1; .float  310.0, 1.0         # 2 AC_CARRIER
+    .4byte  room_00_ground_1; .float  0.0, 10.0             # 3 ROOM_00
+    .4byte  great_bm_ground_1; .float  7778.0, 1.0          # 4 GREAT_BM
+    .4byte  furnace_ground_1; .float  2715.0, 1.0           # 5 FURNACE
+    .4byte  store_ground_1; .float  260.0, 2.0              # 6 STORE
+    .4byte  hangar_ground_1; .float  220.0, 1.0             # 7 HANGAR
+    .4byte  capsule_ground_1; .float  0.0, 1.0              # 8 CAPSULE
+    .4byte  dam_ground_1; .float  2121.0, 1.0               # 9 DAM
+    .4byte  tower_ground_1; .float  0.0, 1.0                # 10 TOWER
+    .4byte  building_ground_1; .float  0.0, 1.0             # 11 BUILDING
+    .4byte  museum_ground_1; .float  54.0, 1.0              # 12 MUSEUM
+    .4byte  finish00_ground_1; .float  0.0, 1.0             # 13 FINISH00
+    .4byte  finish01_ground_1; .float  0.0, 1.0             # 14 FINISH01
+    .4byte  finish02_ground_1; .float  0.0, 1.0             # 15 FINISH02
+    .4byte  finish03_ground_1; .float  0.0, 1.0             # 16 FINISH03
+    .4byte  finish04_ground_1; .float  0.0, 1.0             # 17 FINISH04
+    .4byte  great_bm_ground_1; .float  7778.0, 1.0          # 18 FINISH05
+    .4byte  no_ground_1; .float  0.0, 1.0                   # 19 ADV_SQUARE
+    .4byte  no_ground_1; .float  0.0, 1.0                   # 20 ADV_SQUARE2
+    .4byte  adv_tower_ground_1; .float  10000.0, 1.0        # 21 ADV_TOWER
+    .4byte  no_ground_1; .float  0.0, 1.0                   # 22 ADV_TOWER2
+    .4byte  adv_dam_ground_1; .float  420.0, 1.0            # 23 ADV_DAM
+    .4byte  adv_dam_ground_1; .float  420.0, 1.0            # 24 ADV_DAM2
+    .4byte  adv_bm_ground_1; .float  11000.0, 1.0           # 25 ADV_BM
+    .4byte  select_ground_1; .float  0.0, 1.0               # 26 SELECT
 
 # The second layer of squares by stage.
 # Used by draw_ground, ground_draw_one, room_00_draw.
 entry   ground_layer_2
-    .4byte  D_8D7FC; .float  0.0, 1.0                       # 0 TEST
-    .4byte  D_8D844; .float  48.0, 1.0                      # 1 WESTERN
-    .4byte  D_8D88C; .float  100.0, 1.0                     # 2 AC_CARRIER
-    .4byte  D_8D8D4; .float  0.0, 10.0                      # 3 ROOM_00
-    .4byte  D_8D91C; .float  44.0, 1.0                      # 4 GREAT_BM
-    .4byte  D_8D964; .float  62.0, 1.0                      # 5 FURNACE
-    .4byte  D_8D9AC; .float  730.0, 2.0                     # 6 STORE
-    .4byte  D_8D9F4; .float  40.0, 1.0                      # 7 HANGAR
-    .4byte  D_8DA3C; .float  37.0, 1.0                      # 8 CAPSULE
-    .4byte  D_8DA84; .float  0.0, 1.0                       # 9 DAM
-    .4byte  D_8DACC; .float  0.0, 1.0                       # 10 TOWER
-    .4byte  D_8DB14; .float  0.0, 1.0                       # 11 BUILDING
-    .4byte  D_8DB5C; .float  0.0, 1.0                       # 12 MUSEUM
-    .4byte  D_8DBA4; .float  0.0, 1.0                       # 13 FINISH00
-    .4byte  D_8DBEC; .float  0.0, 1.0                       # 14 FINISH01
-    .4byte  D_8DC34; .float  0.0, 1.0                       # 15 FINISH02
-    .4byte  D_8DC7C; .float  0.0, 1.0                       # 16 FINISH03
-    .4byte  D_8DCC4; .float  0.0, 1.0                       # 17 FINISH04
-    .4byte  D_8DD0C; .float  44.0, 1.0                      # 18 FINISH05
-    .4byte  D_8DD54; .float  0.0, 1.0                       # 19 ADV_SQUARE
-    .4byte  D_8DD9C; .float  0.0, 1.0                       # 20 ADV_SQUARE2
-    .4byte  D_8DDE4; .float  0.0, 1.0                       # 21 ADV_TOWER
-    .4byte  D_8DE2C; .float  0.0, 1.0                       # 22 ADV_TOWER2
-    .4byte  D_8DE74; .float  0.0, 1.0                       # 23 ADV_DAM
-    .4byte  D_8DEBC; .float  0.0, 1.0                       # 24 ADV_DAM2
-    .4byte  D_8DF04; .float  0.0, 1.0                       # 25 ADV_BM
-    .4byte  D_8DF4C; .float  0.0, 1.0                       # 26 SELECT
+    .4byte  test_stage_ground_2; .float  0.0, 1.0           # 0 TEST
+    .4byte  western_ground_2; .float  48.0, 1.0             # 1 WESTERN
+    .4byte  ac_carrier_ground_2; .float  100.0, 1.0         # 2 AC_CARRIER
+    .4byte  room_00_ground_2; .float  0.0, 10.0             # 3 ROOM_00
+    .4byte  great_bm_ground_2; .float  44.0, 1.0            # 4 GREAT_BM
+    .4byte  furnace_ground_2; .float  62.0, 1.0             # 5 FURNACE
+    .4byte  store_ground_2; .float  730.0, 2.0              # 6 STORE
+    .4byte  hangar_ground_2; .float  40.0, 1.0              # 7 HANGAR
+    .4byte  capsule_ground_2; .float  37.0, 1.0             # 8 CAPSULE
+    .4byte  dam_ground_2; .float  0.0, 1.0                  # 9 DAM
+    .4byte  tower_ground_2; .float  0.0, 1.0                # 10 TOWER
+    .4byte  building_ground_2; .float  0.0, 1.0             # 11 BUILDING
+    .4byte  museum_ground_2; .float  0.0, 1.0               # 12 MUSEUM
+    .4byte  finish00_ground_2; .float  0.0, 1.0             # 13 FINISH00
+    .4byte  finish01_ground_2; .float  0.0, 1.0             # 14 FINISH01
+    .4byte  finish02_ground_2; .float  0.0, 1.0             # 15 FINISH02
+    .4byte  finish03_ground_2; .float  0.0, 1.0             # 16 FINISH03
+    .4byte  finish04_ground_2; .float  0.0, 1.0             # 17 FINISH04
+    .4byte  finish05_ground_2; .float  44.0, 1.0            # 18 FINISH05
+    .4byte  adv_square_ground_2; .float  0.0, 1.0           # 19 ADV_SQUARE
+    .4byte  adv_square2_ground_2; .float  0.0, 1.0          # 20 ADV_SQUARE2
+    .4byte  adv_tower_ground_2; .float  0.0, 1.0            # 21 ADV_TOWER
+    .4byte  adv_tower2_ground_2; .float  0.0, 1.0           # 22 ADV_TOWER2
+    .4byte  adv_dam_ground_2; .float  0.0, 1.0              # 23 ADV_DAM
+    .4byte  adv_dam2_ground_2; .float  0.0, 1.0             # 24 ADV_DAM2
+    .4byte  adv_bm_ground_2; .float  0.0, 1.0               # 25 ADV_BM
+    .4byte  select_ground_2; .float  0.0, 1.0               # 26 SELECT
 
 # More models by stage.
 # Used by draw_stage_extras.
 entry   stage_extra_models
-    .4byte  D_76150                                         # 0 TEST
-    .4byte  D_76152                                         # 1 WESTERN
-    .4byte  D_76156                                         # 2 AC_CARRIER
-    .4byte  D_76150                                         # 3 ROOM_00
-    .4byte  D_7615A                                         # 4 GREAT_BM
-    .4byte  D_76168                                         # 5 FURNACE
-    .4byte  D_76150                                         # 6 STORE
-    .4byte  D_76174                                         # 7 HANGAR
-    .4byte  D_76172                                         # 8 CAPSULE
-    .4byte  D_76150                                         # 9 DAM
-    .4byte  D_76150                                         # 10 TOWER
-    .4byte  D_76150                                         # 11 BUILDING
-    .4byte  D_76178                                         # 12 MUSEUM
-    .4byte  D_76150                                         # 13 FINISH00
-    .4byte  D_76150                                         # 14 FINISH01
-    .4byte  D_76150                                         # 15 FINISH02
-    .4byte  D_76150                                         # 16 FINISH03
-    .4byte  D_76150                                         # 17 FINISH04
-    .4byte  D_7617E                                         # 18 FINISH05
-    .4byte  D_76150                                         # 19 ADV_SQUARE
-    .4byte  D_76150                                         # 20 ADV_SQUARE2
-    .4byte  D_7618C                                         # 21 ADV_TOWER
-    .4byte  D_76198                                         # 22 ADV_TOWER2
-    .4byte  D_7619A                                         # 23 ADV_DAM
-    .4byte  D_7619A                                         # 24 ADV_DAM2
-    .4byte  D_761A2                                         # 25 ADV_BM
-    .4byte  D_76150                                         # 26 SELECT
+    .4byte  no_extra_models                                 # 0 TEST
+    .4byte  western_extra_models                            # 1 WESTERN
+    .4byte  ac_carrier_extra_models                         # 2 AC_CARRIER
+    .4byte  no_extra_models                                 # 3 ROOM_00
+    .4byte  great_bm_extra_models                           # 4 GREAT_BM
+    .4byte  furnace_extra_models                            # 5 FURNACE
+    .4byte  no_extra_models                                 # 6 STORE
+    .4byte  hangar_extra_models                             # 7 HANGAR
+    .4byte  capsule_extra_models                            # 8 CAPSULE
+    .4byte  no_extra_models                                 # 9 DAM
+    .4byte  no_extra_models                                 # 10 TOWER
+    .4byte  no_extra_models                                 # 11 BUILDING
+    .4byte  museum_extra_models                             # 12 MUSEUM
+    .4byte  no_extra_models                                 # 13 FINISH00
+    .4byte  no_extra_models                                 # 14 FINISH01
+    .4byte  no_extra_models                                 # 15 FINISH02
+    .4byte  no_extra_models                                 # 16 FINISH03
+    .4byte  no_extra_models                                 # 17 FINISH04
+    .4byte  finish05_extra_models                           # 18 FINISH05
+    .4byte  no_extra_models                                 # 19 ADV_SQUARE
+    .4byte  no_extra_models                                 # 20 ADV_SQUARE2
+    .4byte  adv_tower_extra_models                          # 21 ADV_TOWER
+    .4byte  adv_tower2_extra_models                         # 22 ADV_TOWER2
+    .4byte  adv_dam_extra_models                            # 23 ADV_DAM
+    .4byte  adv_dam_extra_models                            # 24 ADV_DAM2
+    .4byte  adv_bm_extra_models                             # 25 ADV_BM
+    .4byte  no_extra_models                                 # 26 SELECT
 
 # TEST, ROOM_00, STORE, DAM and 10 more: more models of the stage, ended by 0.
-entry   D_76150
+entry   no_extra_models
     .space  2
 
 # WESTERN: more models of the stage, ended by 0.
-entry   D_76152
+entry   western_extra_models
     .2byte  1541, 0
 
 # AC_CARRIER: more models of the stage, ended by 0.
-entry   D_76156
+entry   ac_carrier_extra_models
     .2byte  1706, 0
 
 # GREAT_BM: more models of the stage, ended by 0.
-entry   D_7615A
+entry   great_bm_extra_models
     .2byte  1906, 1905, 1904, 1903, 1902, 1901, 0
 
 # FURNACE: more models of the stage, ended by 0.
-entry   D_76168
+entry   furnace_extra_models
     .2byte  1580, 1581, 1582, 1584, 0
 
 # CAPSULE: more models of the stage, ended by 0.
-entry   D_76172
+entry   capsule_extra_models
     .space  2
 
 # HANGAR: more models of the stage, ended by 0.
-entry   D_76174
+entry   hangar_extra_models
     .2byte  1523, 0
 
 # MUSEUM: more models of the stage, ended by 0.
-entry   D_76178
+entry   museum_extra_models
     .2byte  2089, 2087, 0
 
 # FINISH05: more models of the stage, ended by 0.
-entry   D_7617E
+entry   finish05_extra_models
     .2byte  1906, 1905, 1904, 1903, 1902, 1901, 0
 
 # ADV_TOWER: more models of the stage, ended by 0.
-entry   D_7618C
+entry   adv_tower_extra_models
     .2byte  1833, 1826, 1829, 1838, 1842, 1899
 
 # ADV_TOWER2: more models of the stage, ended by 0.
-entry   D_76198
+entry   adv_tower2_extra_models
     .space  2
 
 # ADV_DAM, ADV_DAM2: more models of the stage, ended by 0.
-entry   D_7619A
+entry   adv_dam_extra_models
     .2byte  1831, 1823, 1827, 0
 
 # ADV_BM: more models of the stage, ended by 0.
-entry   D_761A2
+entry   adv_bm_extra_models
     .2byte  1832, 1824, 1828, 1837, 1841, 1834, 0
 
 # TEST: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_761B0
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   test_stage_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.01, 0.02, 0.03, 0.04, 0.05, 0.06
     .float  0.07, 0.08, 0.09, 0.1, 0.11, 0.12
     .float  0.13, 0.14, 0.15, 0.16, 0.17, 0.18
@@ -755,8 +755,8 @@ entry   D_761B0
 
 # WESTERN: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_763A8
-    .4byte  D_796D8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   western_fence
+    .4byte  western_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.05, 1.083, -0.05, 0.05, 1.183, -0.05
     .float  0.05, 1.083, 0.05, -0.05, 1.183, 0.05
     .float  -0.05, -1.083, 0.05, 0.05, -1.083, 0.05
@@ -780,8 +780,8 @@ entry   D_763A8
 
 # AC_CARRIER: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_765A0
-    .4byte  D_79758; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   ac_carrier_fence
+    .4byte  ac_carrier_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.02, 1.66, -0.02, 0.02, 1.66, -0.02
     .float  0.02, 1.66, 0.02, -0.02, 1.66, 0.02
     .float  -0.02, -1.66, 0.02, 0.02, -1.66, 0.02
@@ -805,8 +805,8 @@ entry   D_765A0
 
 # ROOM_00: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_76798
-    .4byte  D_797D8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   room_00_fence
+    .4byte  room_00_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.07, 0.34, 0.21, 0.067, 0.34, 0.21
     .float  0.067, 0.34, -0.21, -0.07, 0.34, -0.21
     .float  -0.07, -0.34, -0.21, 0.067, -0.34, -0.21
@@ -830,8 +830,8 @@ entry   D_76798
 
 # GREAT_BM: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_76990
-    .4byte  D_79858; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   great_bm_fence
+    .4byte  great_bm_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -855,8 +855,8 @@ entry   D_76990
 
 # FURNACE: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_76B88
-    .4byte  D_798D8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   furnace_fence
+    .4byte  furnace_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -880,8 +880,8 @@ entry   D_76B88
 
 # STORE: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_76D80
-    .4byte  D_79958; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   store_fence
+    .4byte  store_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.04, 1.0, 0.016, 0.04, 1.0, 0.016
     .float  0.04, 1.0, -0.083, -0.04, 1.0, -0.083
     .float  -0.04, -1.0, -0.083, -0.04, -1.0, 0.016
@@ -905,8 +905,8 @@ entry   D_76D80
 
 # HANGAR: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_76F78
-    .4byte  D_799D8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   hangar_fence
+    .4byte  hangar_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.053, 1.583, -0.053, 0.053, 1.583, -0.053
     .float  0.053, 1.583, 0.053, -0.053, 1.583, 0.053
     .float  -0.053, -1.583, 0.053, 0.053, -1.583, 0.053
@@ -930,8 +930,8 @@ entry   D_76F78
 
 # CAPSULE: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_77170
-    .4byte  D_79A58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   capsule_fence
+    .4byte  capsule_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -955,8 +955,8 @@ entry   D_77170
 
 # DAM: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_77368
-    .4byte  D_79AD8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   dam_fence
+    .4byte  dam_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -980,8 +980,8 @@ entry   D_77368
 
 # TOWER: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_77560
-    .4byte  D_79B58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   tower_fence
+    .4byte  tower_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1005,8 +1005,8 @@ entry   D_77560
 
 # BUILDING: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_77758
-    .4byte  D_79BD8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   building_fence
+    .4byte  building_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1030,8 +1030,8 @@ entry   D_77758
 
 # MUSEUM: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_77950
-    .4byte  D_79C58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   museum_fence
+    .4byte  museum_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  -0.0025, 1.4, 0.05, 0.0025, 1.4, 0.05
     .float  -0.0025, 1.4, -0.05, 0.0025, 1.4, -0.05
     .float  -0.0025, -1.4, 0.05, 0.025, -1.4, 0.05
@@ -1055,8 +1055,8 @@ entry   D_77950
 
 # FINISH05: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_77B48
-    .4byte  D_79CD8; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish05_fence
+    .4byte  finish05_fence_models; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1080,8 +1080,8 @@ entry   D_77B48
 
 # FINISH00: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_77D40
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish00_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1105,8 +1105,8 @@ entry   D_77D40
 
 # FINISH01: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_77F38
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish01_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1130,8 +1130,8 @@ entry   D_77F38
 
 # FINISH02: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78130
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish02_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1155,8 +1155,8 @@ entry   D_78130
 
 # FINISH03: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78328
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish03_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1180,8 +1180,8 @@ entry   D_78328
 
 # FINISH04: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78520
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   finish04_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1205,8 +1205,8 @@ entry   D_78520
 
 # ADV_SQUARE: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78718
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_square_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1230,8 +1230,8 @@ entry   D_78718
 
 # ADV_TOWER: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78910
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_tower_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1255,8 +1255,8 @@ entry   D_78910
 
 # ADV_DAM: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78B08
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_dam_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1280,8 +1280,8 @@ entry   D_78B08
 
 # ADV_BM: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_78D00
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_bm_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1305,8 +1305,8 @@ entry   D_78D00
 
 # ADV_SQUARE2: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_78EF8
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_square2_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1330,8 +1330,8 @@ entry   D_78EF8
 
 # ADV_TOWER2: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_790F0
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_tower2_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1355,8 +1355,8 @@ entry   D_790F0
 
 # ADV_DAM2: what effect 8 needs for the pieces of the fence: their models, five values for their
 # flight, then points.
-entry   D_792E8
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   adv_dam2_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1380,8 +1380,8 @@ entry   D_792E8
 
 # SELECT: what effect 8 needs for the pieces of the fence: their models, five values for their flight,
 # then points.
-entry   D_794E0
-    .4byte  D_79D58; .float  0.4, 0.823, 0.433, 0.85, 20.0
+entry   select_fence
+    .4byte  test_stage_sounds; .float  0.4, 0.823, 0.433, 0.85, 20.0
     .float  0.05, -0.05, 1.183, -1.083, 0.05, 0.05
     .float  1.183, -1.083, 0.05, 0.05, 1.183, -1.083
     .float  0.05, 0.05, 1.183, -1.083, 0.05, 0.05
@@ -1404,7 +1404,7 @@ entry   D_794E0
     .float  0.19, 0.2, 0.21, 0.22, 0.23, 0.24
 
 # WESTERN: models of the pieces the fence breaks into.
-entry   D_796D8
+entry   western_fence_models
     .2byte  1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0
     .2byte  1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0
     .2byte  1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0, 1574, 0
@@ -1413,7 +1413,7 @@ entry   D_796D8
     .2byte  1574, 0, 1574, 0
 
 # AC_CARRIER: models of the pieces the fence breaks into.
-entry   D_79758
+entry   ac_carrier_fence_models
     .2byte  1710, 1, 1712, 0, 1712, 0, 1712, 0, 1712, 0, 1712, 0
     .2byte  1712, 0, 1712, 0, 1712, 0, 1712, 0, 1710, 1, 1712, 0
     .2byte  1712, 0, 1712, 0, 1712, 0, 1712, 0, 1712, 0, 1712, 0
@@ -1422,7 +1422,7 @@ entry   D_79758
     .2byte  1712, 0, 1710, 1
 
 # ROOM_00: models of the pieces the fence breaks into.
-entry   D_797D8
+entry   room_00_fence_models
     .2byte  1498, 1, 1503, 0, 1503, 0, 1503, 0, 1503, 0, 1503, 0
     .2byte  1503, 0, 1503, 0, 1503, 0, 1503, 0, 1498, 1, 1503, 0
     .2byte  1503, 0, 1503, 0, 1503, 0, 1503, 0, 1503, 0, 1503, 0
@@ -1431,7 +1431,7 @@ entry   D_797D8
     .2byte  1503, 0, 1498, 1
 
 # GREAT_BM: models of the pieces the fence breaks into.
-entry   D_79858
+entry   great_bm_fence_models
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
@@ -1440,7 +1440,7 @@ entry   D_79858
     .2byte  1518, 0, 1518, 0
 
 # FURNACE: models of the pieces the fence breaks into.
-entry   D_798D8
+entry   furnace_fence_models
     .2byte  1585, 0, 1586, 0, 1587, 0, 1588, 0, 1585, 0, 1585, 0
     .2byte  1586, 0, 1587, 0, 1588, 0, 1585, 0, 1585, 0, 1586, 0
     .2byte  1587, 0, 1588, 0, 1585, 0, 1585, 0, 1586, 0, 1587, 0
@@ -1449,7 +1449,7 @@ entry   D_798D8
     .2byte  1585, 0, 1586, 0
 
 # STORE: models of the pieces the fence breaks into.
-entry   D_79958
+entry   store_fence_models
     .2byte  1532, 0, 1532, 0, 1531, 1, 1531, 1, 1531, 1, 1532, 0
     .2byte  1532, 0, 1531, 1, 1531, 1, 1531, 1, 1532, 0, 1532, 0
     .2byte  1531, 1, 1531, 1, 1531, 1, 1532, 0, 1532, 0, 1531, 1
@@ -1458,7 +1458,7 @@ entry   D_79958
     .2byte  1532, 0, 1532, 0
 
 # HANGAR: models of the pieces the fence breaks into.
-entry   D_799D8
+entry   hangar_fence_models
     .2byte  1652, 3, 1654, 1, 1654, 1, 1654, 1, 1653, 2, 1655, 0
     .2byte  1654, 1, 1654, 1, 1654, 1, 1654, 1, 1654, 1, 1652, 3
     .2byte  1653, 2, 1655, 0, 1654, 1, 1654, 1, 1654, 1, 1654, 1
@@ -1467,7 +1467,7 @@ entry   D_799D8
     .2byte  1654, 1, 1655, 0
 
 # CAPSULE: models of the pieces the fence breaks into.
-entry   D_79A58
+entry   capsule_fence_models
     .2byte  1648, 0, 1645, 0, 1631, 0, 1632, 0, 1629, 0, 1630, 0
     .2byte  1627, 0, 1628, 0, 1643, 0, 1646, 0, 1648, 0, 1645, 0
     .2byte  1642, 0, 1641, 0, 1640, 0, 1639, 0, 1638, 0, 1637, 0
@@ -1476,7 +1476,7 @@ entry   D_79A58
     .2byte  1643, 0, 1646, 0
 
 # DAM: models of the pieces the fence breaks into.
-entry   D_79AD8
+entry   dam_fence_models
     .2byte  1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0
     .2byte  1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0
     .2byte  1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0, 1664, 0
@@ -1485,7 +1485,7 @@ entry   D_79AD8
     .2byte  1664, 0, 1664, 0
 
 # TOWER: models of the pieces the fence breaks into.
-entry   D_79B58
+entry   tower_fence_models
     .2byte  1678, 0, 1676, 0, 1675, 0, 1677, 0, 1675, 0, 1677, 0
     .2byte  1675, 0, 1677, 0, 1675, 0, 1677, 0, 1678, 0, 1676, 0
     .2byte  1675, 0, 1677, 0, 1675, 0, 1677, 0, 1675, 0, 1677, 0
@@ -1494,7 +1494,7 @@ entry   D_79B58
     .2byte  1678, 0, 1676, 0
 
 # BUILDING: models of the pieces the fence breaks into.
-entry   D_79BD8
+entry   building_fence_models
     .2byte  1689, 0, 1686, 0, 1684, 0, 1691, 0, 1684, 0, 1691, 0
     .2byte  1684, 0, 1691, 0, 1684, 0, 1691, 0, 1689, 0, 1686, 0
     .2byte  1684, 0, 1691, 0, 1684, 0, 1691, 0, 1684, 0, 1691, 0
@@ -1503,7 +1503,7 @@ entry   D_79BD8
     .2byte  1689, 0, 1686, 0
 
 # MUSEUM: models of the pieces the fence breaks into.
-entry   D_79C58
+entry   museum_fence_models
     .2byte  2083, 0, 2084, 1, 2082, 2, 2083, 0, 2084, 1, 2082, 2
     .2byte  2083, 0, 2084, 1, 2082, 2, 2082, 2, 2083, 0, 2084, 1
     .2byte  2082, 2, 2083, 0, 2084, 1, 2082, 2, 2083, 0, 2084, 1
@@ -1512,7 +1512,7 @@ entry   D_79C58
     .2byte  2082, 2, 2082, 2
 
 # FINISH05: models of the pieces the fence breaks into.
-entry   D_79CD8
+entry   finish05_fence_models
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
     .2byte  1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0, 1518, 0
@@ -1523,96 +1523,96 @@ entry   D_79CD8
 # TEST: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor. TEST, FINISH00, FINISH01, FINISH02 and 10 more: models of the pieces
 # the fence breaks into.
-entry   D_79D58
+entry   test_stage_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, 0, 0
     .4byte  0, sd_DSPCC_DEF, 0
 
 # WESTERN: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79D78
+entry   western_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_Western, sd_Fire_16k
     .4byte  sd_Fire_16k_off, sd_DSPCC_DEF, 0
 
 # AC_CARRIER: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79D98
+entry   ac_carrier_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_Ravin, sd_Harrier_Idling16
     .4byte  sd_Harrier_Idling16_off, sd_DSPCC_DEF, 0
 
 # GREAT_BM: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79DB8
+entry   great_bm_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_UFOdiner, 0
     .4byte  0, sd_DSPCC_ON, 0
 
 # ROOM_00: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79DD8
+entry   room_00_sounds
     .4byte  sd_GtrHit02_22, sd_ChainFall00_16, sd_Glass1e_22, sd_TripBack, 0
     .4byte  0, sd_DSPCC_ON, 0
 
 # FURNACE: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79DF8
+entry   furnace_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_NightCall, sd_volcano00_16k
     .4byte  sd_volcano00_16k_off, sd_DSPCC_DEF, 0
 
 # STORE: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79E18
+entry   store_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_3rdSignal, 0
     .4byte  0, sd_DSPCC_DEF, 0
 
 # HANGAR: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79E38
+entry   hangar_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_Inspire, sd_Harrier_Idling16
     .4byte  sd_Harrier_Idling16_off, sd_DSPCC_DEF, 0
 
 # CAPSULE: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79E58
+entry   capsule_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_LSD, 0
     .4byte  0, sd_DSPCC_ON, 0
 
 # TOWER: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79E78
+entry   tower_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_GoodNoise, sd_Heli_16
     .4byte  sd_Heli_16_off, sd_DSPCC_DEF, 0
 
 # BUILDING: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79E98
+entry   building_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_Deeper, sd_Heli_16
     .4byte  sd_Heli_16_off, sd_DSPCC_DEF, 0
 
 # MUSEUM: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79EB8
+entry   museum_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_BrainCreanser, 0
     .4byte  0, sd_DSPCC_ON, 0
 
 # DAM: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end, setting
 # of the sound processor.
-entry   D_79ED8
+entry   dam_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, sd_UnderTheSun, sd_WaterFall00_22
     .4byte  sd_WaterFall00_22_off, sd_DSPCC_DEF, 0
 
 # FINISH02: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79EF8
+entry   finish02_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, 0, sd_Gusts01
     .4byte  sd_Gusts01_off, sd_DSPCC_DEF, 0
 
 # FINISH03: sounds of the stage: the fence hit, the fence falls, glass, music, background, its end,
 # setting of the sound processor.
-entry   D_79F18
+entry   finish03_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, 0, sd_Space01_22k
     .4byte  sd_Space01_22k_off, sd_DSPCC_DEF, 0
 
 # FINISH00, FINISH01, FINISH04, FINISH05 and 8 more: sounds of the stage: the fence hit, the fence
 # falls, glass, music, background, its end, setting of the sound processor.
-entry   D_79F38
+entry   finish00_sounds
     .4byte  sd_Net1e_22, sd_FenceFall00, sd_Glass1e_22, 0, 0
     .4byte  0, sd_DSPCC_DEF, 0

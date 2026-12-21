@@ -688,4 +688,4 @@ entry   empty_node
     .float  1.0, 0.0, 0.0, 0.0, 1.0, 0.0
     .float  0.0, 0.0, 1.0, 0.0, 0.0, 0.0
     .byte   77, 51, 50, 0
-    .4byte  D_88134, D_88148, D_8816C
+    .4byte  rtc_is_broken_down_text, battery_voltage_is_less_text, battery_voltage_is_less_text_2

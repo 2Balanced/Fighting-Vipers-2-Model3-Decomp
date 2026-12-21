@@ -564,27 +564,28 @@ entry   fx26_starts_z
 # (fx26_starts_x), 0 if along Z (fx26_starts_z).
 # Used by fx26_start.
 entry   fx26_rows_by_stage
-    .4byte  D_128018, D_127FF8, D_128008, D_128018, D_128018, D_128018
-    .4byte  D_12800C, D_128010, D_128018, D_128018, D_128018, D_128018
-    .4byte  D_128018, D_128018, D_128018, D_128018, D_128018, D_128018
+    .4byte  no_fx26_rows, western_fx26_rows, ac_carrier_fx26_rows, no_fx26_rows, no_fx26_rows
+    .4byte  no_fx26_rows, store_fx26_rows, hangar_fx26_rows, no_fx26_rows, no_fx26_rows, no_fx26_rows
+    .4byte  no_fx26_rows, no_fx26_rows, no_fx26_rows, no_fx26_rows, no_fx26_rows, no_fx26_rows
+    .4byte  no_fx26_rows
 
-entry   D_127FF8
+entry   western_fx26_rows
     .byte   0, 1, 0, 0
     .byte   0, 1, 0, 0
     .byte   0, 1, 0, 0
     .byte   0, 1, 0, 0
 
-entry   D_128008
+entry   ac_carrier_fx26_rows
     .space  4
 
-entry   D_12800C
+entry   store_fx26_rows
     .byte   0, 0, 0, 1
 
-entry   D_128010
+entry   hangar_fx26_rows
     .byte   1, 1, 1, 0
     .byte   0, 0, 0, 0
 
-entry   D_128018
+entry   no_fx26_rows
     .space  4
 
 # Two angles for each piece. They are loaded, but 0 is stored instead.
@@ -596,26 +597,28 @@ entry   fx26_piece_angles
 # The models of the ten pieces, for each arena.
 # Used by fx26_start_pieces.
 entry   fx26_models_by_stage
-    .4byte  D_128124, D_128084, D_1280AC, D_128124, D_128124, D_128124
-    .4byte  D_1280D4, D_1280FC, D_128124, D_128124, D_128124, D_128124
-    .4byte  D_128124, D_128124, D_128124, D_128124
+    .4byte  test_stage_fx26_models, western_fx26_models, ac_carrier_fx26_models, test_stage_fx26_models
+    .4byte  test_stage_fx26_models, test_stage_fx26_models, store_fx26_models, hangar_fx26_models
+    .4byte  test_stage_fx26_models, test_stage_fx26_models, test_stage_fx26_models
+    .4byte  test_stage_fx26_models, test_stage_fx26_models, test_stage_fx26_models
+    .4byte  test_stage_fx26_models, test_stage_fx26_models
 
-entry   D_128084
+entry   western_fx26_models
     .4byte  1952, 1952, 1961, 1952, 1961, 1961, 1961, 1952
     .4byte  1952, 1952
 
-entry   D_1280AC
+entry   ac_carrier_fx26_models
     .4byte  1722, 1717, 1720, 1719, 1722, 1721, 1723, 2286
     .4byte  2286, 2286
 
-entry   D_1280D4
+entry   store_fx26_models
     .4byte  1535, 1535, 1534, 1535, 1535, 1535, 1535, 1535
     .4byte  1534, 1535
 
-entry   D_1280FC
+entry   hangar_fx26_models
     .4byte  1796, 1799, 1800, 1801, 1796, 1794, 1796, 1800
     .4byte  1799, 1796
 
-entry   D_128124
+entry   test_stage_fx26_models
     .4byte  1535, 1535, 1534, 1535, 1535, 1535, 1535, 1535
     .4byte  1534, 1535

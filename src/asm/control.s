@@ -2624,9 +2624,10 @@ entry   stick_angles
 
 # Used by control_step_player.
 entry   command_scripts
-    .4byte  D_F2460, D_EE0C4, D_FC3E4, D_FFA1C, D_FDE54, D_F5AE8
-    .4byte  D_F3EC0, D_FA89C, D_F9070, D_EF5DC, D_101558, D_F74B0
-    .4byte  D_F0C44, D_104980, D_102F3C, D_EE0C4
+    .4byte  grace_command_script, bahn_command_script, raxel_command_script, tokio_command_script
+    .4byte  sanman_command_script, jane_command_script, honey_command_script, picky_command_script
+    .4byte  mahler_command_script, bm_command_script, charlie_command_script, emi_command_script
+    .4byte  kuhn12_command_script, kuhn13_command_script, delsol_command_script, bahn_command_script
 
 # A short command script of its own, used only by run_fixed_command.
 # Used by run_fixed_command.

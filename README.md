@@ -103,7 +103,7 @@ checked to assemble back to the same word.
 |---|---|
 | `config/fvipers2/regions.txt` | The address map: every byte in one region, with kind (code/data), language (asm/C) and progress category |
 | `config/fvipers2/symbols.txt` | Units and names: `func` and `data` symbols split the code into units; `label` names a place inside one. Rename, split or merge here |
-| `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM, the tables, numbers and variables in the program and the places in its 2D graphics: address, name, type, what each holds. Those in memory, on the board, in the CROM and in the graphics have their address only here; for the others the build checks that the sources put them there |
+| `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM, the tables, numbers, variables and texts in the program and the places in its 2D graphics: address, name, type, what each holds. Those in memory, on the board, in the CROM and in the graphics have their address only here; for the others the build checks that the sources put them there |
 | `config/fvipers2/categories.txt` | Category names, in report order |
 | `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
 | `config/fvipers2/shared.txt` | Constants that several files use, and which file holds each |
@@ -162,7 +162,10 @@ those are empty. They are named by address (`F_67900`). The variables in memory 
 have the tables, numbers and variables inside the program that code reads, and the places in the 2D
 graphics that it draws; `variables.txt` says what each holds. The few without one are written
 somewhere and never read, or the other way round, or are a number that is only a factor or a size.
-The texts, and the tables that only other tables point to, are still named by address (`D_291F58`).
+The texts, and what only other tables point to, are named by rule: from the table that points to
+them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_text`; WAVES.md,
+"Names by rule"). Empty texts, signs and a few lists that nothing uses keep their address
+(`D_7AA58`).
 
 Some names are the original's: the program holds lists that pair names with routines, such as the
 tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,

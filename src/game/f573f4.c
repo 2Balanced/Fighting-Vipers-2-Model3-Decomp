@@ -5,31 +5,31 @@
 extern signed char stage_no;
 extern int find_area(int, Area *, float, float);
 
-extern Area D_275118[];
-extern Area D_27540C[];
-extern Area D_2756DC[];
-extern Area D_275E98[];
-extern Area D_2762AC[];
-extern Area D_275B38[];
-extern Area D_275940[];
-extern Area D_27552C[];
-extern Area D_275F4C[];
+extern Area western_obstacles[];
+extern Area ac_carrier_obstacles[];
+extern Area room_00_obstacles[];
+extern Area great_bm_obstacles[];
+extern Area furnace_obstacles[];
+extern Area store_obstacles[];
+extern Area hangar_obstacles[];
+extern Area capsule_obstacles[];
+extern Area museum_obstacles[];
 
 /* What stops a fighter who flies out of the arena, by stage: the areas and how many there are. */
 AreaList obstacle_lists[27] = {
     {0},
-    {D_275118, 10},
-    {D_27540C, 3},
-    {D_2756DC, 17},
-    {D_275E98},
-    {D_2762AC, 10},
-    {D_275B38, 18},
-    {D_275940, 8},
-    {D_27552C, 12},
+    {western_obstacles, 10},
+    {ac_carrier_obstacles, 3},
+    {room_00_obstacles, 17},
+    {great_bm_obstacles},
+    {furnace_obstacles, 10},
+    {store_obstacles, 18},
+    {hangar_obstacles, 8},
+    {capsule_obstacles, 12},
     {0},
     {0},
     {0},
-    {D_275F4C, 20},
+    {museum_obstacles, 20},
 };
 
 /* The area of the stage that stops a fighter at this place, -1 if none does. x and y pass on to

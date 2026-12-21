@@ -807,12 +807,12 @@ entry   fx35_light_4_z
 # Where the pieces are in each of the five exhibits.
 # Used by fx35_place_pieces.
 entry   fx35_piece_places
-    .4byte  D_128CE0, D_128CE0, D_128FB0, D_1291C0, D_12940C
+    .4byte  fx35_places_0, fx35_places_0, fx35_places_2, fx35_places_3, fx35_places_4
 
 # The models of the pieces.
 # Used by fx35_place_pieces.
 entry   fx35_piece_models
-    .4byte  D_1296D0, D_1296D0, D_129748, D_1297A0, D_129802
+    .4byte  fx35_models_0, fx35_models_0, fx35_models_2, fx35_models_3, fx35_models_4
 
 # Where the exhibits stand.
 # Used by fx35_build_pieces.
@@ -827,7 +827,7 @@ entry   fx35_exhibit_angles
     .2byte  -8192, -8192, -24576, -24576, 24576, 0, 0, 0, 0, 0
 
 # Exhibits 0 and 1: the places of their 60 pieces.
-entry   D_128CE0
+entry   fx35_places_0
     .float  0.0, 6.18, 6.48, 0.0, 5.19, 6.0
     .float  0.0, 6.66, 5.22, 0.0, 6.06, 4.98
     .float  0.0, 6.0, 4.8, 0.0, 5.73, 4.65
@@ -860,7 +860,7 @@ entry   D_128CE0
     .float  1.18, 1.95, 0.75, 1.56, 0.66, 0.99
 
 # Exhibit 2, 44 pieces.
-entry   D_128FB0
+entry   fx35_places_2
     .float  0.0, 2.78, 4.29, 0.0, 2.78, 3.31
     .float  0.0, 2.78, 2.09, 0.0, 2.78, 0.81
     .float  0.0, 2.78, -0.53, 0.0, 2.78, -2.12
@@ -885,7 +885,7 @@ entry   D_128FB0
     .float  0.0, 1.06, -2.29, 0.0, 1.06, -4.67
 
 # Exhibit 3, 49 pieces.
-entry   D_1291C0
+entry   fx35_places_3
     .float  -6.55, 1.9, 0.55, -5.93, 1.86, 0.4
     .float  -5.0, 1.9, 0.55, -4.37, 1.86, 0.39
     .float  -6.55, 5.42, -0.39, -5.93, 5.38, -0.55
@@ -913,7 +913,7 @@ entry   D_1291C0
     .float  1.61, 1.22, -0.49
 
 # Exhibit 4, 59 pieces.
-entry   D_12940C
+entry   fx35_places_4
     .float  0.11, 2.3, 2.89, 0.23, 1.84, 2.89
     .float  -1.08, 1.76, 3.2, -0.43, 1.94, 3.2
     .float  -0.03, 2.05, 3.2, 0.36, 2.15, 3.2
@@ -946,7 +946,7 @@ entry   D_12940C
     .float  0.66, 2.48, -0.24
 
 # Exhibits 0 and 1: the models of their pieces.
-entry   D_1296D0
+entry   fx35_models_0
     .2byte  1753, 1747, 1740, 1733, 1777, 1771, 1765, 1759, 1789, 1783, 1754, 1748
     .2byte  1741, 1734, 1778, 1772, 1766, 1760, 1790, 1784, 1751, 1745, 1738, 1731
     .2byte  1775, 1769, 1763, 1757, 1787, 1781, 1752, 1746, 1739, 1732, 1776, 1770
@@ -954,20 +954,20 @@ entry   D_1296D0
     .2byte  1791, 1785, 1756, 1750, 1743, 1736, 1780, 1774, 1768, 1762, 1792, 1786
 
 # Exhibit 2.
-entry   D_129748
+entry   fx35_models_2
     .2byte  2239, 2234, 2229, 2224, 2219, 2214, 2209, 2205, 2247, 2243, 2238, 2233
     .2byte  2228, 2213, 2208, 2204, 2246, 2242, 2237, 2232, 2227, 2222, 2217, 2212
     .2byte  2207, 2203, 2245, 2241, 2236, 2231, 2226, 2221, 2216, 2211, 2206, 2202
     .2byte  2244, 2240, 2235, 2230, 2225, 2220, 2215, 2210
 
 # Exhibit 3, followed by exhibit 4.
-entry   D_1297A0
+entry   fx35_models_3
     .2byte  2176, 2181, 2186, 2191, 2156, 2161, 2166, 2171, 2196, 2200, 2177, 2182
     .2byte  2187, 2192, 2157, 2162, 2167, 2172, 2197, 2201, 2174, 2179, 2184, 2189
     .2byte  2154, 2159, 2164, 2169, 2194, 2198, 2175, 2180, 2185, 2190, 2155, 2160
     .2byte  2165, 2170, 2195, 2199, 2173, 2178, 2183, 2188, 2153, 2158, 2163, 2168
     .2byte  2193
-entry   D_129802
+entry   fx35_models_4
     .2byte  2140, 2134, 2128, 2122, 2116, 2110, 2104, 2098, 2152, 2146, 2139, 2133
     .2byte  2127, 2121, 2115, 2109, 2103, 2097, 2151, 2145, 2138, 2132, 2126, 2120
     .2byte  2114, 2108, 2102, 2096, 2150, 2144, 2137, 2131, 2125, 2119, 2113, 2107
@@ -978,10 +978,10 @@ entry   D_129802
 # The eight corners of each piece, for each exhibit.
 # Used by fx35_build_pieces.
 entry   fx35_piece_corners
-    .4byte  D_129894, D_129894, D_12AF14, D_12BF94, D_12D1F4
+    .4byte  fx35_corners_0, fx35_corners_0, fx35_corners_2, fx35_corners_3, fx35_corners_4
 
 # Exhibits 0 and 1.
-entry   D_129894
+entry   fx35_corners_0
     .float  -0.255, -0.975, 1.35, 0.255, -0.975, 1.35
     .float  -0.66, -0.352, -1.43, 0.66, -0.352, -1.43
     .float  -0.66, 0.997, -1.43, 0.66, 0.997, -1.43
@@ -1224,7 +1224,7 @@ entry   D_129894
     .float  -0.717, 0.66, -0.646, -0.243, 0.66, -0.646
 
 # Exhibit 2.
-entry   D_12AF14
+entry   fx35_corners_2
     .float  -0.945, 0.946, 0.408, 0.945, 0.946, 0.408
     .float  -0.945, 0.946, -0.402, 0.945, 0.946, -0.402
     .float  0.945, -0.944, -0.402, -0.945, -0.944, -0.402
@@ -1403,7 +1403,7 @@ entry   D_12AF14
     .float  -1.566, -0.106, -0.097, 1.566, -0.106, -0.097
 
 # Exhibit 3.
-entry   D_12BF94
+entry   fx35_corners_3
     .float  -0.234, 1.346, -0.209, -0.275, 1.307, -0.355
     .float  0.227, 1.272, -0.485, 0.267, 1.311, -0.339
     .float  -0.234, -1.265, 0.49, -0.275, -1.304, 0.344
@@ -1602,7 +1602,7 @@ entry   D_12BF94
     .float  -0.912, -0.267, -0.147, 0.912, -0.267, -0.147
 
 # Exhibit 4.
-entry   D_12D1F4
+entry   fx35_corners_4
     .float  -1.923, -0.441, 0.459, 1.899, 0.579, 0.459
     .float  -1.923, -0.441, -0.492, 1.899, 0.579, -0.492
     .float  -1.923, -0.741, 0.459, 1.899, 0.272, 0.459

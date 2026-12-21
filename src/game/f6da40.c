@@ -3,8 +3,8 @@
 #include "text.h"
 
 extern const TextLine output_test_lines[];
-extern char D_B2A84[];             /* "OUTPUT TEST" */
-extern char D_B2D10[];             /* "AND PRESS TEST BUTTON" */
+extern char output_test_text_2[];             /* "OUTPUT TEST" */
+extern char and_press_test_button_text[];             /* "AND PRESS TEST BUTTON" */
 extern char test_cursor_text[];
 extern unsigned char text_layer[];
 extern unsigned char test_page_cursor, sub_mode_request;
@@ -22,11 +22,11 @@ void billboard_test(void)
     signed char sel = -1;
 
     clear_text_layer();
-    draw_text(D_B2A84, text_layer, 0x19, 3, 0, 0);
+    draw_text(output_test_text_2, text_layer, 0x19, 3, 0, 0);
     draw_text(test_cursor_text, text_layer, output_test_lines[0].x - 2, output_test_lines[test_page_cursor].y,
               0, 0);
     draw_text("PRESS SERVICE BUTTON TO SELECT", text_layer, 0x10, 0x2D, 0, 0);
-    draw_text(D_B2D10, text_layer, 0x14, 0x2E, 0, 0);
+    draw_text(and_press_test_button_text, text_layer, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 4; i++)
         draw_text(output_test_lines[i].text, text_layer, output_test_lines[i].x, output_test_lines[i].y, 0,
                   0);

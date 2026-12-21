@@ -2529,14 +2529,18 @@ entry   osage_picky_gust
 # the end.
 # Used by osage_get_list.
 entry   osage_lists
-    .4byte  D_121710, D_12194C, D_121AB8, D_121C5C, D_121DDC, D_121DDC
-    .4byte  D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC
-    .4byte  D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC
-    .4byte  D_121DDC, D_121DDC, D_121D30, D_121D9C, D_121D30, D_121D9C
-    .4byte  D_120FA0, D_12143C, D_120FA0, D_12143C, D_121DD4, D_121DD8
-    .4byte  D_121DD4, D_121DD8, D_12229C, D_12229C, D_12229C, D_12229C
-    .4byte  D_122390, 0, D_122390, 0, D_121DDC, D_121DDC
-    .4byte  D_121DDC, D_121DDC, D_121DE0, D_121F34, D_122008, D_122144
+    .4byte  grace_osage, grace_osage_upper_off, grace_osage_lower_off, grace_osage_all_off
+    .4byte  no_osage, no_osage, no_osage, no_osage
+    .4byte  no_osage, no_osage, no_osage, no_osage
+    .4byte  no_osage, no_osage, no_osage, no_osage
+    .4byte  no_osage, no_osage, no_osage, no_osage
+    .4byte  jane_osage, jane_osage_upper_off, jane_osage, jane_osage_upper_off
+    .4byte  honey_osage, honey_osage_upper_off, honey_osage, honey_osage_upper_off
+    .4byte  picky_osage, picky_osage_upper_off, picky_osage, picky_osage_upper_off
+    .4byte  mahler_osage, mahler_osage, mahler_osage, mahler_osage
+    .4byte  bm_osage, 0, bm_osage, 0
+    .4byte  no_osage, no_osage, no_osage, no_osage
+    .4byte  emi_osage, emi_osage_upper_off, emi_osage_lower_off, emi_osage_all_off
     .space  64
 
 # No list: for EMI while bit 1 of the task's flags is set.
@@ -2544,7 +2548,7 @@ entry   osage_lists
 entry   osage_no_list
     .space  16
 
-entry   D_120FA0
+entry   honey_osage
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.087, 0.102, 0.151
     .4byte  3; .2byte  0, 144; .float  0.0, 0.0, 0.105, 0.13
     .4byte  3; .2byte  0, 144; .float  0.0, 0.0, -0.025, 0.085
@@ -2591,7 +2595,7 @@ entry   D_120FA0
     .4byte  2; .float  0.07, 1.0; .2byte  1346, 1346; .float  0.01; .2byte  19456, 0; .4byte  0
     .space  4
 
-entry   D_12143C
+entry   honey_osage_upper_off
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.087, 0.102, 0.151
     .4byte  3; .2byte  0, 144; .float  0.0, 0.0, 0.105, 0.13
     .4byte  3; .2byte  0, 144; .float  0.0, 0.0, -0.025, 0.085
@@ -2621,7 +2625,7 @@ entry   D_12143C
     .4byte  2; .float  0.1, 2.6; .2byte  867, 867; .float  0.0; .2byte  0, 0; .4byte  0
     .space  4
 
-entry   D_121710
+entry   grace_osage
     .4byte  1; .2byte  144, 0, -32768, 2; .float  -0.07, 0.0, 0.16
     .4byte  2; .float  0.1, 2.6; .2byte  1364, 1364; .float  0.12; .2byte  -2560, -14848
         .4byte  0
@@ -2648,7 +2652,7 @@ entry   D_121710
     .4byte  2; .float  0.0, 1.0; .2byte  1164, 1164; .float  0.1; .2byte  0, 16384; .4byte  0
     .space  4
 
-entry   D_12194C
+entry   grace_osage_upper_off
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.006, 0.058, 0.026
     .4byte  2; .float  0.1, 2.6; .2byte  1159, 1160; .float  0.0; .2byte  0, 0; .4byte  0
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.006, 0.058, 0.026
@@ -2665,7 +2669,7 @@ entry   D_12194C
     .4byte  2; .float  0.0, 1.0; .2byte  1164, 1164; .float  0.1; .2byte  0, 16384; .4byte  0
     .space  4
 
-entry   D_121AB8
+entry   grace_osage_lower_off
     .4byte  1; .2byte  144, 0, -32768, 2; .float  -0.07, 0.0, 0.16
     .4byte  2; .float  0.1, 2.6; .2byte  1364, 1364; .float  0.12; .2byte  -2560, -14848
         .4byte  0
@@ -2686,7 +2690,7 @@ entry   D_121AB8
     .4byte  2; .float  0.1, 2.6; .2byte  1162, 1162; .float  0.0; .2byte  0, 0; .4byte  0
     .space  4
 
-entry   D_121C5C
+entry   grace_osage_all_off
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.006, 0.058, 0.026
     .4byte  2; .float  0.1, 2.6; .2byte  1159, 1160; .float  0.0; .2byte  0, 0; .4byte  0
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.006, 0.058, 0.026
@@ -2697,28 +2701,28 @@ entry   D_121C5C
     .4byte  2; .float  0.1, 2.6; .2byte  1162, 1162; .float  0.0; .2byte  0, 0; .4byte  0
     .space  4
 
-entry   D_121D30
+entry   jane_osage
     .4byte  1; .2byte  144, 0, 0, 0; .float  0.015, 0.07, 0.06
     .4byte  2; .float  0.1, 2.6; .2byte  1256, 1256; .float  0.0; .2byte  0, 0; .4byte  0
     .4byte  1; .2byte  48, 0, 16384, 0; .float  0.132, -0.204, 0.0
     .4byte  2; .float  0.1, 2.6; .2byte  1281, 1281; .float  0.0; .2byte  0, 0; .4byte  0
     .space  4
 
-entry   D_121D9C
+entry   jane_osage_upper_off
     .4byte  1; .2byte  144, 0, 0, 0; .float  0.015, 0.07, 0.06
     .4byte  2; .float  0.1, 2.6; .2byte  1256, 1256; .float  0.0; .2byte  0, 0; .4byte  0
     .space  4
 
-entry   D_121DD4
+entry   picky_osage
     .space  4
 
-entry   D_121DD8
+entry   picky_osage_upper_off
     .space  4
 
-entry   D_121DDC
+entry   no_osage
     .space  4
 
-entry   D_121DE0
+entry   emi_osage
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, 0.16
     .4byte  2; .float  0.1, 1.0; .2byte  862, 862; .float  0.06; .2byte  9728, -6144; .4byte  0
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, -0.16
@@ -2734,7 +2738,7 @@ entry   D_121DE0
     .4byte  2; .float  0.1, 2.6; .2byte  1292, 1292; .float  0.04; .2byte  0, 1024; .4byte  0
     .space  4
 
-entry   D_121F34
+entry   emi_osage_upper_off
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, 0.16
     .4byte  2; .float  0.1, 1.0; .2byte  897, 897; .float  0.06; .2byte  9728, -6144; .4byte  0
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, -0.16
@@ -2745,7 +2749,7 @@ entry   D_121F34
     .4byte  2; .float  0.1, 1.0; .2byte  863, 863; .float  0.06; .2byte  16384, 21504; .4byte  0
     .space  4
 
-entry   D_122008
+entry   emi_osage_lower_off
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, 0.16
     .4byte  2; .float  0.1, 1.0; .2byte  862, 862; .float  0.06; .2byte  9728, -6144; .4byte  0
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, -0.16
@@ -2760,7 +2764,7 @@ entry   D_122008
     .4byte  2; .float  0.1, 2.6; .2byte  1292, 1292; .float  0.04; .2byte  0, 1024; .4byte  0
     .space  4
 
-entry   D_122144
+entry   emi_osage_all_off
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, 0.16
     .4byte  2; .float  0.1, 1.0; .2byte  897, 897; .float  0.06; .2byte  9728, -6144; .4byte  0
     .4byte  1; .2byte  48, 0, 0, 1; .float  0.14, 0.18, -0.16
@@ -2777,7 +2781,7 @@ entry   D_122144
     .2byte  15959, 2621, 0, 0; .float  0.1; .2byte  0, 2, 15820, -13107; .float  2.6; .2byte  1292
         .2byte  1292, 15651, -10486; .4byte  1024, 0; .float  0.0
 
-entry   D_12229C
+entry   mahler_osage
     .4byte  1; .2byte  144, 0, 0, 0; .float  -0.24, 0.0, 0.07
     .4byte  3; .2byte  0, 144; .float  0.0, 0.0, 0.065, 0.155
     .4byte  3; .2byte  1, 48; .float  0.16, 0.01, 0.0, 0.21
@@ -2789,7 +2793,7 @@ entry   D_12229C
     .4byte  2; .float  0.053, 1.0; .2byte  798, 798; .float  0.02; .2byte  0, -20480; .4byte  0
     .space  4
 
-entry   D_122390
+entry   bm_osage
     .4byte  1; .2byte  144, 0, -32768, 0; .float  -0.188, 0.0, -0.006736
     .4byte  3; .2byte  0, 144; .float  -0.05, 0.0, 0.045, 0.21
     .4byte  3; .2byte  1, 48; .float  0.185, 0.0, 0.0, 0.255

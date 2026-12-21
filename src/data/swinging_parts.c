@@ -11,7 +11,7 @@
 extern Solid cloth_test_shapes[];
 
 /* What BAHN's cloth cannot go through. */
-Solid D_27667C[] = {
+Solid bahn_cloth_solids[] = {
     {0, 13, 0.35, 0.2, 0, 0.33},
     {2, 1, 0, 0, 0, 0.25, 0, 0.4},
     {4},
@@ -19,30 +19,30 @@ Solid D_27667C[] = {
 
 /* BAHN. */
 Swing bahn_cloth[] = {
-    {1275, 13, 0, 0.023, 0.8, 0.008, 0.24, D_27667C},
+    {1275, 13, 0, 0.023, 0.8, 0.008, 0.24, bahn_cloth_solids},
 };
 
 /* What RAXEL's first piece cannot go through. */
-Solid D_2766E8[] = {
+Solid raxel_cloth_0_solids[] = {
     {0, 3, 0, 0, -0.04, 0.11},
     {4},
 };
 
 /* RAXEL, three pieces. */
 Swing raxel_cloth_0[] = {
-    {1282, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
+    {1282, 3, 0, 0.015, 0.7, 0, 0.24, raxel_cloth_0_solids},
 };
 
 Swing raxel_cloth_1[] = {
-    {1283, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
+    {1283, 3, 0, 0.015, 0.7, 0, 0.24, raxel_cloth_0_solids},
 };
 
 Swing raxel_cloth_2[] = {
-    {1284, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
+    {1284, 3, 0, 0.015, 0.7, 0, 0.24, raxel_cloth_0_solids},
 };
 
 /* What TOKIO's first piece cannot go through. */
-Solid D_276768[] = {
+Solid tokio_cloth_0_solids[] = {
     {2, 1, -0.18, 0, 0, 0.13, -0.15, 1.0},
     {0, 13, 0.12, 0.01, 0, 0.18},
     {0, 13, 0.11, 0.01, -0.08, 0.12},
@@ -52,7 +52,7 @@ Solid D_276768[] = {
 
 /* TOKIO, with the upper armour or without. */
 Swing tokio_cloth_0[] = {
-    {1388, 12, 0, 0.021, 0.75, 0.011, 0.1, D_276768},
+    {1388, 12, 0, 0.021, 0.75, 0.011, 0.1, tokio_cloth_0_solids},
 };
 
 /* What it cannot go through. */
@@ -66,7 +66,7 @@ Swing tokio_cloth_1[] = {
 };
 
 /* What EMI's first piece cannot go through. */
-Solid D_27685C[] = {
+Solid emi_cloth_0_solids[] = {
     {0, 13, 0.11, -0.05, 0, 0.18},
     {2, 20, 0, 0, 0, 0.095, -0.4, 0.4},
     {2, 15, 0, 0, 0, 0.095, -0.4, 0.4},
@@ -75,42 +75,42 @@ Solid D_27685C[] = {
 
 /* EMI, three pieces. */
 Swing emi_cloth_0[] = {
-    {1293, 13, 0, 0.004, 1.0, 0, 0.1, D_27685C},
+    {1293, 13, 0, 0.004, 1.0, 0, 0.1, emi_cloth_0_solids},
 };
 
 /* What the second piece cannot go through. */
-Solid D_2768E4[] = {
+Solid emi_cloth_1_solids[] = {
     {2, 20, 0, 0, 0, 0.09, -0.4, 0.4},
     {4},
 };
 
 /* What the third piece cannot go through. */
-Solid D_27691C[] = {
+Solid emi_cloth_2_solids[] = {
     {2, 15, 0, 0, 0, 0.09, -0.4, 0.4},
     {4},
 };
 
 Swing emi_cloth_1[] = {
-    {1296, 13, 0, 0.005, 1.0, 0, 0.045, D_2768E4},
+    {1296, 13, 0, 0.005, 1.0, 0, 0.045, emi_cloth_1_solids},
 };
 
 Swing emi_cloth_2[] = {
-    {1297, 13, 0, 0.005, 1.0, 0, 0.045, D_27691C},
+    {1297, 13, 0, 0.005, 1.0, 0, 0.045, emi_cloth_2_solids},
 };
 
 /* What GRACE's ribbon cannot go through. */
-Solid D_276984[] = {
+Solid grace_cloth_solids[] = {
     {0, 1, 0.23, 0, 0, 0.15},
     {4},
 };
 
 /* GRACE, once the upper armour is lost. */
 Swing grace_cloth[] = {
-    {1298, 3, 0, 0.04, 0.7, 0, 0.24, D_276984},
+    {1298, 3, 0, 0.04, 0.7, 0, 0.24, grace_cloth_solids},
 };
 
 /* What HONEY's first piece cannot go through. */
-Solid D_2769D4[] = {
+Solid honey_cloth_0_solids[] = {
     {0, 13, 0.2, -0.03, 0, 0.17},
     {2, 13, 0, 0.03, 0, 0.1},
     {2, 20, 0, 0, 0, 0.14, 0, 0.4},
@@ -120,11 +120,11 @@ Solid D_2769D4[] = {
 
 /* HONEY, two pieces. */
 Swing honey_cloth_0[] = {
-    {1317, 13, 1, 0.06, 0.7, 0, 0.3, D_2769D4},
+    {1317, 13, 1, 0.06, 0.7, 0, 0.3, honey_cloth_0_solids},
 };
 
 /* What the second piece cannot go through. */
-Solid D_276A78[] = {
+Solid honey_cloth_1_solids[] = {
     {0, 13, 0.25, -0.08, 0, 0.28},
     {2, 20, 0, 0, 0, 0.13, 0, 0.4},
     {2, 15, 0, 0, 0, 0.13, 0, 0.4},
@@ -132,5 +132,5 @@ Solid D_276A78[] = {
 };
 
 Swing honey_cloth_1[] = {
-    {5293, 13, 0, 0.02, 0.7, 0, 0.14, D_276A78},
+    {5293, 13, 0, 0.02, 0.7, 0, 0.14, honey_cloth_1_solids},
 };

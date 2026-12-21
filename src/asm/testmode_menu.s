@@ -38,7 +38,7 @@ func    video_test_end
 func    test_mode_screens
     bl      save_regs
     bl      show_board_test
-    print   D_8829A, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
+    print   press_test_button_to_text_5, 15, 45  # "PRESS TEST BUTTON TO EXIT"
 .L_EF8C:
     getw    r17, irq_buttons
     btst    r17, 2
@@ -884,30 +884,30 @@ entry   lbl_FA94                            # test state 37
     getf    f1, test_step_size
     bl      save_regs
     addi    r1, r1, -16
-    addr    r3, D_882B4                     # "SPD: %8f"
+    addr    r3, spd_text                    # "SPD: %8f"
     li      r4, 2
     li      r5, 5
     bl      print_float
     addi    r1, r1, 16
-    print   D_882BD, 2, 4                   # "speed change(1p:G double click)"
+    print   speed_change_1p_g_double_text, 2, 4  # "speed change(1p:G double click)"
     bl      restore_regs
     addi    r1, r1, -16
-    addr    r3, D_882DD                     # "OBJECT NO.: %4d"
+    addr    r3, object_no_text              # "OBJECT NO.: %4d"
     addi    r4, r16, 0
     li      r5, 2
     li      r6, 2
     bl      print_int
     addi    r1, r1, 16
-    print   D_882ED, 35, 2                  # "obj change  (1p: P+U, P+D)"
-    print   D_88308, 35, 3                  # "xpos        (1p: L  , R  )"
-    print   D_88323, 35, 4                  # "ypos        (1p: U  , D  )"
-    print   D_8833E, 35, 5                  # "zpos        (1p:PK+U,PK+D)"
-    print   D_88359, 35, 6                  # "xang        (2p: U  , D  )"
-    print   D_88374, 35, 7                  # "yang        (2p: L  , R  )"
-    print   D_8838F, 35, 8                  # "zang        (2p:PK+L,PK+R)"
-    print   D_883AA, 35, 9                  # "speed up pos(1p: G       )"
-    print   D_883C5, 35, 10                 # "speed up ang(2p: G       )"
-    print   D_883E0, 35, 11                 # "pos ang clr (1p: PK+S    )"
+    print   obj_change_1p_p_u_p_d_text, 35, 2  # "obj change  (1p: P+U, P+D)"
+    print   xpos_1p_l_r_text, 35, 3         # "xpos        (1p: L  , R  )"
+    print   ypos_1p_u_d_text, 35, 4         # "ypos        (1p: U  , D  )"
+    print   zpos_1p_pk_u_pk_d_text, 35, 5   # "zpos        (1p:PK+U,PK+D)"
+    print   xang_2p_u_d_text, 35, 6         # "xang        (2p: U  , D  )"
+    print   yang_2p_l_r_text, 35, 7         # "yang        (2p: L  , R  )"
+    print   zang_2p_pk_l_pk_r_text, 35, 8   # "zang        (2p:PK+L,PK+R)"
+    print   speed_up_pos_1p_g_text, 35, 9   # "speed up pos(1p: G       )"
+    print   speed_up_ang_2p_g_text, 35, 10  # "speed up ang(2p: G       )"
+    print   pos_ang_clr_1p_pk_s_text, 35, 11  # "pos ang clr (1p: PK+S    )"
     b       lbl_E6F4
 entry   lbl_10168                           # test state 38
     obj_off control_ptr

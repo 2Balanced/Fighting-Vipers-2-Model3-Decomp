@@ -15,23 +15,23 @@
 func    draw_test_main_menu
     enter
     bl      clear_text_layer
-    print   D_883FB, 25, 3                  # "TEST MENU"
-    print   D_88405, 22, 6                  # "CPU MEMORY TEST"
-    print   D_88415, 22, 8                  # "VIDEO MEMORY TEST"
-    print   D_88427, 22, 10                 # "BOUNDARY SCAN TEST"
-    print   D_8843A, 22, 12                 # "INPUT TEST"
-    print   D_88445, 22, 14                 # "OUTPUT TEST"
-    print   D_88451, 22, 16                 # "SOUND TEST"
-    print   D_8845C, 22, 18                 # "C.R.T. TEST"
-    print   D_88468, 22, 20                 # "TIMER TEST"
-    print   D_88473, 22, 22                 # "GAME ASSIGNMENTS"
-    print   D_88484, 22, 24                 # "COIN ASSIGNMENTS"
-    print   D_88495, 22, 26                 # "BOOKKEEPING"
-    print   D_884A1, 22, 28                 # "VS DIAGRAM"
-    print   D_884AC, 22, 30                 # "BACKUP DATA CLEAR"
-    print   D_884BE, 22, 32                 # "ALL INITIALIZE"
-    print   D_884CD, 22, 34                 # "DISPLAY REG BACKUP"
-    print   D_884E0, 22, 37                 # "EXIT"
+    print   test_menu_text, 25, 3           # "TEST MENU"
+    print   cpu_memory_test_text, 22, 6     # "CPU MEMORY TEST"
+    print   video_memory_test_text, 22, 8   # "VIDEO MEMORY TEST"
+    print   boundary_scan_test_text, 22, 10  # "BOUNDARY SCAN TEST"
+    print   input_test_text, 22, 12         # "INPUT TEST"
+    print   output_test_text, 22, 14        # "OUTPUT TEST"
+    print   sound_test_text, 22, 16         # "SOUND TEST"
+    print   c_r_t_test_text, 22, 18         # "C.R.T. TEST"
+    print   timer_test_text, 22, 20         # "TIMER TEST"
+    print   game_assignments_text, 22, 22   # "GAME ASSIGNMENTS"
+    print   coin_assignments_text, 22, 24   # "COIN ASSIGNMENTS"
+    print   bookkeeping_text, 22, 26        # "BOOKKEEPING"
+    print   vs_diagram_text, 22, 28         # "VS DIAGRAM"
+    print   backup_data_clear_text, 22, 30  # "BACKUP DATA CLEAR"
+    print   all_initialize_text, 22, 32     # "ALL INITIALIZE"
+    print   display_reg_backup_text, 22, 34  # "DISPLAY REG BACKUP"
+    print   exit_text, 22, 37               # "EXIT"
     return
 
 table   D_10B10
@@ -43,22 +43,22 @@ func    draw_test_input_labels
     enter
     bl      clear_text_layer
     print   D_884E5, 25, 3
-    print   D_884E6, 18, 8                  # "PLAYER      1P       2P"
-    print   D_884FE, 18, 11                 # "PUNCH"
-    print   D_88504, 18, 13                 # "KICK"
-    print   D_88509, 18, 15                 # "GUARD"
-    print   D_8850F, 18, 17                 # "ESCAPE"
-    print   D_88516, 18, 20                 # "UP"
-    print   D_88519, 18, 22                 # "DOWN"
-    print   D_8851E, 18, 24                 # "LEFT"
-    print   D_88523, 18, 26                 # "RIGHT"
-    print   D_88529, 18, 29                 # "START"
-    print   D_8852F, 18, 32                 # "COIN CHUTE //1"
-    print   D_8853E, 18, 34                 # "COIN CHUTE //2"
-    print   D_8854D, 18, 36                 # "SERVICE"
-    print   D_88555, 18, 38                 # "TEST"
-    print   D_8855A, 18, 40                 # "B SERVICE"
-    print   D_88564, 18, 42                 # "B TEST"
+    print   player_1p_2p_text, 18, 8        # "PLAYER      1P       2P"
+    print   punch_text, 18, 11              # "PUNCH"
+    print   kick_text, 18, 13               # "KICK"
+    print   guard_text, 18, 15              # "GUARD"
+    print   escape_text, 18, 17             # "ESCAPE"
+    print   up_text, 18, 20                 # "UP"
+    print   down_text, 18, 22               # "DOWN"
+    print   left_text, 18, 24               # "LEFT"
+    print   right_text, 18, 26              # "RIGHT"
+    print   start_text, 18, 29              # "START"
+    print   coin_chute_1_text_2, 18, 32     # "COIN CHUTE //1"
+    print   coin_chute_2_text_2, 18, 34     # "COIN CHUTE //2"
+    print   service_text_2, 18, 36          # "SERVICE"
+    print   test_text_2, 18, 38             # "TEST"
+    print   b_service_text, 18, 40          # "B SERVICE"
+    print   b_test_text, 18, 42             # "B TEST"
     print   D_8856B, 15, 45
     return
 
@@ -84,34 +84,34 @@ entry   video_test_steps
     .4byte  video_test_end
 
 entry   clock_max
-    .4byte  D_10F38
-    .4byte  D_10F39
-    .4byte  D_10F3A
-    .4byte  D_10F48
-    .4byte  D_10F4A
-    .4byte  D_10F4A
+    .4byte  clock_max_year
+    .4byte  clock_max_month
+    .4byte  clock_max_day
+    .4byte  clock_max_hour
+    .4byte  clock_max_minute
+    .4byte  clock_max_minute
 
 entry   clock_min
-    .4byte  D_10F49
-    .4byte  D_10F47
-    .4byte  D_10F47
-    .4byte  D_10F49
-    .4byte  D_10F49
-    .4byte  D_10F49
+    .4byte  clock_min_year
+    .4byte  clock_min_month
+    .4byte  clock_min_month
+    .4byte  clock_min_year
+    .4byte  clock_min_year
+    .4byte  clock_min_year
 
-entry   D_10F38
+entry   clock_max_year
     .byte   0x63
-entry   D_10F39
+entry   clock_max_month
     .byte   0x0C
-entry   D_10F3A
+entry   clock_max_day
     .byte   0x00, 0x1F, 0x1C, 0x1F, 0x1E, 0x1F, 0x1E, 0x1F, 0x1F, 0x1E, 0x1F, 0x1E, 0x1F
-entry   D_10F47
+entry   clock_min_month
     .byte   0x01
-entry   D_10F48
+entry   clock_max_hour
     .byte   0x17
-entry   D_10F49
+entry   clock_min_year
     .byte   0x00
-entry   D_10F4A
+entry   clock_max_minute
     .byte   0x3B, 0x00
 
 # The settings of the game: how many matches, difficulty, energy, sound in the attract mode,
@@ -120,21 +120,21 @@ func    draw_test_options_menu
     enter
     bl      clear_text_layer
     print   D_8856C, 25, 3
-    print   D_8856D, 18, 6                  # "MATCH COUNT(1P)"
-    print   D_8857D, 18, 7                  # "MATCH COUNT(VS)"
-    print   D_8858D, 18, 9                  # "DIFFICULTY"
-    print   D_88598, 20, 11                 # "ENERGY MAX(1P)"
-    print   D_885A7, 20, 12                 # "ENERGY MAX(VS)"
-    print   D_885B6, 18, 15                 # "ADVERTISE SOUND"
-    print   D_885C6, 18, 17                 # "RANKING MODE"
-    print   D_885D3, 18, 19                 # "REPLAY CANCEL"
-    print   D_885E1, 18, 21                 # "COMMAND DISP"
-    print   D_885EE, 18, 23                 # "STAGE SELECT"
-    print   D_885FB, 18, 25                 # "DRINK"
-    print   D_88601, 18, 27                 # "NAKED"
-    print   D_88607, 18, 29                 # "COUNTRY"
-    print   D_8860F, 18, 31                 # "VS FINISH"
-    print   D_88619, 18, 36                 # "INITIALIZE"
+    print   match_count_1p_text, 18, 6      # "MATCH COUNT(1P)"
+    print   match_count_vs_text, 18, 7      # "MATCH COUNT(VS)"
+    print   difficulty_text, 18, 9          # "DIFFICULTY"
+    print   energy_max_1p_text, 20, 11      # "ENERGY MAX(1P)"
+    print   energy_max_vs_text, 20, 12      # "ENERGY MAX(VS)"
+    print   advertise_sound_text, 18, 15    # "ADVERTISE SOUND"
+    print   ranking_mode_text, 18, 17       # "RANKING MODE"
+    print   replay_cancel_text, 18, 19      # "REPLAY CANCEL"
+    print   command_disp_text, 18, 21       # "COMMAND DISP"
+    print   stage_select_text, 18, 23       # "STAGE SELECT"
+    print   drink_text, 18, 25              # "DRINK"
+    print   naked_text, 18, 27              # "NAKED"
+    print   country_text, 18, 29            # "COUNTRY"
+    print   vs_finish_text, 18, 31          # "VS FINISH"
+    print   initialize_text, 18, 36         # "INITIALIZE"
     print   D_88624, 18, 41
     print   D_88625, 20, 44
     print   D_88626, 20, 45
@@ -149,14 +149,14 @@ func    draw_coin_credit_settings
     enter
     bl      clear_text_layer
     print   D_88627, 23, 3
-    print   D_88628, 15, 6                  # "COIN CHUTE TYPE"
-    print   D_88638, 15, 8                  # "CREDIT TO 1P START       CREDIT(S)"
-    print   D_8865B, 25, 9                  # "1P CONTINUE    CREDIT(S)"
-    print   D_88674, 15, 10                 # "CREDIT TO VS START       CREDIT(S)"
-    print   D_88697, 25, 11                 # "VS CONTINUE    CREDIT(S)"
-    print   D_886B0, 15, 13                 # "COIN/CREDIT SETTING"
-    print   D_886C4, 21, 15                 # "COIN CHUTE   "
-    print   D_886D2, 15, 27                 # "MANUAL SETTING"
+    print   coin_chute_type_text, 15, 6     # "COIN CHUTE TYPE"
+    print   credit_to_1p_start_text, 15, 8  # "CREDIT TO 1P START       CREDIT(S)"
+    print   text_1p_continue_credit_s, 25, 9  # "1P CONTINUE    CREDIT(S)"
+    print   credit_to_vs_start_text, 15, 10  # "CREDIT TO VS START       CREDIT(S)"
+    print   vs_continue_credit_s_text, 25, 11  # "VS CONTINUE    CREDIT(S)"
+    print   coin_credit_setting_text, 15, 13  # "COIN/CREDIT SETTING"
+    print   coin_chute_text, 21, 15         # "COIN CHUTE   "
+    print   manual_setting_text, 15, 27     # "MANUAL SETTING"
     print   D_886E1, 15, 30
     print   D_886E2, 18, 33
     print   D_886E3, 18, 34
@@ -191,9 +191,9 @@ func    draw_coin_settings_labels
     bl      clear_text_layer
     print   D_886EE, 23, 3
     print   D_886EF, 24, 4
-    print   D_886F0, 15, 6                  # "COIN TO CREDIT"
-    print   D_886FF, 15, 8                  # "BONUS ADDER"
-    print   D_8870B, 15, 10                 # "COIN CHUTE    MULTIPLIER"
+    print   coin_to_credit_text, 15, 6      # "COIN TO CREDIT"
+    print   bonus_adder_text, 15, 8         # "BONUS ADDER"
+    print   coin_chute_multiplier_text, 15, 10  # "COIN CHUTE    MULTIPLIER"
     print   D_88724, 15, 26
     print   D_88725, 18, 29
     print   D_88726, 18, 30

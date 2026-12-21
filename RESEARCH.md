@@ -295,7 +295,7 @@ With the names in the ROMs that is where most names in the sources come from.
   the state within it. `main_mode_mask` and `sub_mode_mask` hold the same as a mask: state n is
   bit 31 - n. In the names a ROUND is a whole match and a SET one round of it.
 - **What a fighter is doing** is a number at 0x4C of the record (0 MOTION, 1 KAMAE, 2 SYAGAMI,
-  ... 10 DOWN, 11 RISE, 12 NAGE, 13 NAGERARE, 14 YARARE, 15 GUARD; D_7A958).
+  ... 10 DOWN, 11 RISE, 12 NAGE, 13 NAGERARE, 14 YARARE, 15 GUARD; act_name_words).
 - **Flags** of a fighter:
 
 | At | Name | Bits |
@@ -812,13 +812,18 @@ of them places in the graphics. 13 tables and variables keep their address, beca
 shows what they hold, and so do 145 single numbers: factors, sizes and steps whose value the
 comment beside them gives, 22 that do nothing, and the numbers of six errors.
 
+Done 2026-12-20: names by rule for what only other tables point to and for the texts (WAVES.md,
+"Names by rule"). 9,579 more have a name: 2,676 texts after their words, the others after the
+table that points to them and the index, or the name that index already has. 76 keep their
+address: empty texts, texts of signs only, and six lists that only an unused list points to.
+
 Next, in no fixed order:
 1. Source files as in the original, by their constant pools and by the order of the
    functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
    that functions of one such file shared.
-2. Names for the rest of the image, by rule and from a script: the 9,492 tables, texts and
-   places that only other tables point to, and the 166 texts that code reads, from the table
-   that points to them and the index, or from the text itself.
+2. The 34 tables and texts that nothing points to, which keep their address: what they were
+   for, such as a list of the stages' fences (`D_8DF94`) and a list of words like those of the
+   debug windows (`D_7ACF4`).
 3. The older revision (`fvipers2o`) against this one: which functions changed.
 4. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

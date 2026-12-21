@@ -11,7 +11,7 @@
     .section .rodata
 
 # BAHN and KUMA
-entry   D_EE0C4
+entry   bahn_command_script
     case 1, .L_EE2CC
     case 2, .L_EE7E8
     case 3, .L_EEC28
@@ -1019,7 +1019,7 @@ entry   D_EE0C4
     no_move
 
 # BM
-entry   D_EF5DC
+entry   bm_command_script
     case 1, .L_EF7E4
     case 2, .L_EFD1C
     case 3, .L_F0200
@@ -2057,7 +2057,7 @@ entry   D_EF5DC
     no_move
 
 # KUHN (12)
-entry   D_F0C44
+entry   kuhn12_command_script
     case 1, .L_F0E4C
     case 2, .L_F134C
     case 3, .L_F1770
@@ -3166,7 +3166,7 @@ entry   D_F0C44
     no_move
 
 # GRACE
-entry   D_F2460
+entry   grace_command_script
     case 1, .L_F2668
     case 2, .L_F2A98
     case 3, .L_F3180
@@ -4364,7 +4364,7 @@ entry   D_F2460
     no_move
 
 # HONEY
-entry   D_F3EC0
+entry   honey_command_script
     case 1, .L_F40C8
     case 2, .L_F4838
     case 3, .L_F4E10
@@ -5653,7 +5653,7 @@ entry   D_F3EC0
     no_move
 
 # JANE
-entry   D_F5AE8
+entry   jane_command_script
     case 1, .L_F5CF0
     case 2, .L_F6534
     case 3, .L_F6A7C
@@ -6844,7 +6844,7 @@ entry   D_F5AE8
     no_move
 
 # EMI
-entry   D_F74B0
+entry   emi_command_script
     case 1, .L_F7718
     case 2, .L_F7BC4
     case 3, .L_F81E4
@@ -8106,7 +8106,7 @@ entry   D_F74B0
     no_move
 
 # MAHLER
-entry   D_F9070
+entry   mahler_command_script
     case 1, .L_F9278
     case 2, .L_F9670
     case 3, .L_F9CD0
@@ -9221,7 +9221,7 @@ entry   D_F9070
     no_move
 
 # PICKY
-entry   D_FA89C
+entry   picky_command_script
     case 1, .L_FAAA4
     case 2, .L_FB0CC
     case 3, .L_FB698
@@ -10476,7 +10476,7 @@ entry   D_FA89C
     no_move
 
 # RAXEL
-entry   D_FC3E4
+entry   raxel_command_script
     case 1, .L_FC5EC
     case 2, .L_FCAF4
     case 3, .L_FD1BC
@@ -11704,7 +11704,7 @@ entry   D_FC3E4
     no_move
 
 # SANMAN
-entry   D_FDE54
+entry   sanman_command_script
     case 1, .L_FE05C
     case 2, .L_FE64C
     case 3, .L_FF028
@@ -12992,7 +12992,7 @@ entry   D_FDE54
     no_move
 
 # TOKIO
-entry   D_FFA1C
+entry   tokio_command_script
     case 1, .L_FFC24
     case 2, .L_100144
     case 3, .L_10095C
@@ -14236,7 +14236,7 @@ entry   D_FFA1C
     no_move
 
 # CHARLIE
-entry   D_101558
+entry   charlie_command_script
     case 1, .L_1017B4
     case 2, .L_101BE8
     case 3, .L_102258
@@ -15438,7 +15438,7 @@ entry   D_101558
     no_move
 
 # DELSOL
-entry   D_102F3C
+entry   delsol_command_script
     case 1, .L_103144
     case 2, .L_103688
     case 3, .L_103E1C
@@ -16653,7 +16653,7 @@ entry   D_102F3C
     no_move
 
 # KUHN (13)
-entry   D_104980
+entry   kuhn13_command_script
     case 1, .L_104B88
     case 2, .L_10500C
     case 3, .L_105478

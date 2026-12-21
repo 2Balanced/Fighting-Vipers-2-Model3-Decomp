@@ -497,46 +497,46 @@ entry   rom_sums_found
 
 # Used by test_roms.
 entry   rom_tests
-    .2byte  2569, 6; .4byte  D_874FE, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2570, 4; .4byte  D_87514, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2571, 2; .4byte  D_8752C, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2572, 0; .4byte  D_87544, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2573, 262; .4byte  D_8755C, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2574, 260; .4byte  D_87574, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2575, 258; .4byte  D_8758C, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2576, 256; .4byte  D_875A4, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2577, 518; .4byte  D_875BC, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2578, 516; .4byte  D_875D4, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2579, 514; .4byte  D_875EC, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2580, 512; .4byte  D_87604, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2581, 774; .4byte  D_8761C, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2582, 772; .4byte  D_87634, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2583, 770; .4byte  D_8764C, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2584, 768; .4byte  D_87664, 0xFF000000, 0x00100000, 0x00000000
-    .2byte  2585, -250; .4byte  D_8767C, 0xFF800000, 0x0007FFF0, 0x00000000
-    .2byte  2586, -252; .4byte  D_87694, 0xFF800000, 0x0007FFF0, 0x00000000
-    .2byte  2587, -254; .4byte  D_876AC, 0xFF800000, 0x0007FFF0, 0x00000000
-    .2byte  2588, -256; .4byte  D_876C4, 0xFF800000, 0x0007FFF0, 0x00000000
+    .2byte  2569, 6; .4byte  crom03_mask_ic_1_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2570, 4; .4byte  crom02_mask_ic_2_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2571, 2; .4byte  crom01_mask_ic_3_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2572, 0; .4byte  crom00_mask_ic_4_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2573, 262; .4byte  crom13_mask_ic_5_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2574, 260; .4byte  crom12_mask_ic_6_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2575, 258; .4byte  crom11_mask_ic_7_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2576, 256; .4byte  crom10_mask_ic_8_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2577, 518; .4byte  crom23_mask_ic_9_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2578, 516; .4byte  crom22_mask_ic_10_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2579, 514; .4byte  crom21_mask_ic_11_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2580, 512; .4byte  crom20_mask_ic_12_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2581, 774; .4byte  crom33_mask_ic_13_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2582, 772; .4byte  crom32_mask_ic_14_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2583, 770; .4byte  crom31_mask_ic_15_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2584, 768; .4byte  crom30_mask_ic_16_text, 0xFF000000, 0x00100000, 0x00000000
+    .2byte  2585, -250; .4byte  crom3_eprom_ic_17_text, 0xFF800000, 0x0007FFF0, 0x00000000
+    .2byte  2586, -252; .4byte  crom2_eprom_ic_18_text, 0xFF800000, 0x0007FFF0, 0x00000000
+    .2byte  2587, -254; .4byte  crom1_eprom_ic_19_text, 0xFF800000, 0x0007FFF0, 0x00000000
+    .2byte  2588, -256; .4byte  crom0_eprom_ic_20_text, 0xFF800000, 0x0007FFF0, 0x00000000
 
 entry   rom_test_count
     .4byte  20
 
 # Used by test_rams.
 entry   ram_tests
-    .2byte  2569, 0; .4byte  D_876DC; .2byte  0, 0, 7, -16384, -1, -1
-    .2byte  2570, 0; .4byte  D_876F8; .2byte  -500, 0, 0, -32768, -1, 0
-    .2byte  2571, 0; .4byte  D_87714; .2byte  -3840, 0, 4, 0, -1, -1
-    .2byte  2572, 0; .4byte  D_87738; .2byte  -3824, 0, 0, -32768, -1, 0
+    .2byte  2569, 0; .4byte  sdram_ic_13_ic_15_text; .2byte  0, 0, 7, -16384, -1, -1
+    .2byte  2570, 0; .4byte  backup_sram_ic_21_ic_22_text; .2byte  -500, 0, 0, -32768, -1, 0
+    .2byte  2571, 0; .4byte  scroll_sdram_ic_94_or_ic_text; .2byte  -3840, 0, 4, 0, -1, -1
+    .2byte  2572, 0; .4byte  scroll_sram_ic_17_ic_18_text; .2byte  -3824, 0, 0, -32768, -1, 0
 
 entry   ram_test_count
     .4byte  4
 
 # Used by test_rams.
 entry   ram_tests_mpc106
-    .2byte  2569, 0; .4byte  D_87754; .2byte  0, 0, 29, 0, -1, -1
-    .2byte  2570, 0; .4byte  D_8777C; .2byte  -500, 0, 0, -32768, -1, 0
-    .2byte  2571, 0; .4byte  D_87798; .2byte  -3840, 0, 4, 0, -1, -1
-    .2byte  2572, 0; .4byte  D_877BC; .2byte  -3824, 0, 0, -32768, -1, 0
+    .2byte  2569, 0; .4byte  sdram_ic_13_ic_14_ic_15_text; .2byte  0, 0, 29, 0, -1, -1
+    .2byte  2570, 0; .4byte  backup_sram_ic_21_ic_22_text_2; .2byte  -500, 0, 0, -32768, -1, 0
+    .2byte  2571, 0; .4byte  scroll_sdram_ic_94_or_ic_text_2; .2byte  -3840, 0, 4, 0, -1, -1
+    .2byte  2572, 0; .4byte  scroll_sram_ic_17_ic_18_text_2; .2byte  -3824, 0, 0, -32768, -1, 0
 
 # Used by test_rams.
 entry   ram_test_count_mpc106
@@ -544,109 +544,110 @@ entry   ram_test_count_mpc106
 
 # Used by input_test_old.
 entry   volume_lines_old
-    .byte   44, 3, 0, 0; .4byte  D_877D8, vol0
-    .byte   44, 5, 0, 0; .4byte  D_877E4, vol1
-    .byte   44, 7, 0, 0; .4byte  D_877F0, vol2
-    .byte   44, 9, 0, 0; .4byte  D_877FC, vol3
-    .byte   44, 11, 0, 0; .4byte  D_87808, vol4
-    .byte   44, 13, 0, 0; .4byte  D_87814, vol5
-    .byte   44, 15, 0, 0; .4byte  D_87820, vol6
-    .byte   44, 17, 0, 0; .4byte  D_8782C, vol7
+    .byte   44, 3, 0, 0; .4byte  volume_0_text, vol0
+    .byte   44, 5, 0, 0; .4byte  volume_1_text, vol1
+    .byte   44, 7, 0, 0; .4byte  volume_2_text, vol2
+    .byte   44, 9, 0, 0; .4byte  volume_3_text, vol3
+    .byte   44, 11, 0, 0; .4byte  volume_4_text, vol4
+    .byte   44, 13, 0, 0; .4byte  volume_5_text, vol5
+    .byte   44, 15, 0, 0; .4byte  volume_6_text, vol6
+    .byte   44, 17, 0, 0; .4byte  volume_7_text, vol7
 
 entry   volume_line_count_old
     .4byte  8
 
 # Used by input_test_old.
 entry   switch_lines_old
-    .byte   4, 3, 31, 0; .4byte  D_87838; .byte   4, 5, 30, 0; .4byte  D_87848
-    .byte   4, 7, 29, 0; .4byte  D_87858; .byte   4, 9, 28, 0; .4byte  D_87868
-    .byte   4, 11, 27, 0; .4byte  D_87878; .byte   4, 13, 26, 0; .4byte  D_87888
-    .byte   4, 15, 25, 0; .4byte  D_87898; .byte   4, 17, 24, 0; .4byte  D_878A8
-    .byte   4, 19, 0, 0; .4byte  D_878B8; .byte   4, 21, 1, 0; .4byte  D_878C8
-    .byte   4, 25, 23, 0; .4byte  D_878D8; .byte   4, 27, 22, 0; .4byte  D_878E8
-    .byte   4, 29, 21, 0; .4byte  D_878F8; .byte   4, 31, 20, 0; .4byte  D_87908
-    .byte   4, 33, 19, 0; .4byte  D_87918; .byte   4, 35, 18, 0; .4byte  D_87928
-    .byte   4, 37, 17, 0; .4byte  D_87938; .byte   4, 39, 16, 0; .4byte  D_87948
-    .byte   24, 25, 15, 0; .4byte  D_87958; .byte   24, 27, 14, 0; .4byte  D_87968
-    .byte   24, 29, 13, 0; .4byte  D_87978; .byte   24, 31, 12, 0; .4byte  D_87988
-    .byte   24, 33, 11, 0; .4byte  D_87998; .byte   24, 35, 10, 0; .4byte  D_879A8
-    .byte   24, 37, 9, 0; .4byte  D_879B8; .byte   24, 39, 8, 0; .4byte  D_879C8
-    .byte   24, 3, 24, 1; .4byte  D_879D8; .byte   24, 5, 25, 1; .4byte  D_879E8
-    .byte   24, 7, 26, 1; .4byte  D_879F8; .byte   24, 9, 27, 1; .4byte  D_87A08
-    .byte   24, 11, 28, 1; .4byte  D_87A18; .byte   24, 13, 29, 1; .4byte  D_87A28
-    .byte   24, 15, 30, 1; .4byte  D_87A38; .byte   24, 17, 31, 1; .4byte  D_87A48
+    .byte   4, 3, 31, 0; .4byte  coin_chute_1_text; .byte   4, 5, 30, 0; .4byte  coin_chute_2_text
+    .byte   4, 7, 29, 0; .4byte  test_text; .byte   4, 9, 28, 0; .4byte  service_text
+    .byte   4, 11, 27, 0; .4byte  start_1_text; .byte   4, 13, 26, 0; .4byte  start_2_text
+    .byte   4, 15, 25, 0; .4byte  sw_1_text; .byte   4, 17, 24, 0; .4byte  sw_2_text
+    .byte   4, 19, 0, 0; .4byte  sw_3_board_text; .byte   4, 21, 1, 0; .4byte  sw_4_board_text
+    .byte   4, 25, 23, 0; .4byte  shot_1_0_text; .byte   4, 27, 22, 0; .4byte  shot_1_1_text
+    .byte   4, 29, 21, 0; .4byte  shot_1_2_text; .byte   4, 31, 20, 0; .4byte  shot_1_3_text
+    .byte   4, 33, 19, 0; .4byte  down_1_text; .byte   4, 35, 18, 0; .4byte  up_1_text
+    .byte   4, 37, 17, 0; .4byte  right_1_text; .byte   4, 39, 16, 0; .4byte  left_1_text
+    .byte   24, 25, 15, 0; .4byte  shot_2_0_text; .byte   24, 27, 14, 0; .4byte  shot_2_1_text
+    .byte   24, 29, 13, 0; .4byte  shot_2_2_text; .byte   24, 31, 12, 0; .4byte  shot_2_3_text
+    .byte   24, 33, 11, 0; .4byte  down_2_text; .byte   24, 35, 10, 0; .4byte  up_2_text
+    .byte   24, 37, 9, 0; .4byte  right_2_text; .byte   24, 39, 8, 0; .4byte  left_2_text
+    .byte   24, 3, 24, 1; .4byte  dip_switch_1_text; .byte   24, 5, 25, 1; .4byte  dip_switch_2_text
+    .byte   24, 7, 26, 1; .4byte  dip_switch_3_text; .byte   24, 9, 27, 1; .4byte  dip_switch_4_text
+    .byte   24, 11, 28, 1; .4byte  dip_switch_5_text; .byte   24, 13, 29, 1; .4byte  dip_switch_6_text
+    .byte   24, 15, 30, 1; .4byte  dip_switch_7_text; .byte   24, 17, 31, 1; .4byte  dip_switch_8_text
 
 entry   switch_line_count_old
     .4byte  34
 
 # Used by sound_rom_test_old.
 entry   sound_rom_lines_old
-    .byte   20, 3, 0, 0; .4byte  D_87A58
-    .byte   20, 5, 0, 0; .4byte  D_87A70
-    .byte   20, 7, 0, 0; .4byte  D_87A88
-    .byte   20, 9, 0, 0; .4byte  D_87AA0
-    .byte   20, 11, 0, 0; .4byte  D_87AB8
+    .byte   20, 3, 0, 0; .4byte  srom0_ic_21_text
+    .byte   20, 5, 0, 0; .4byte  srom1_ic_22_text
+    .byte   20, 7, 0, 0; .4byte  srom2_ic_23_text
+    .byte   20, 9, 0, 0; .4byte  srom3_ic_24_text
+    .byte   20, 11, 0, 0; .4byte  srom4_ic_25_text
 
 entry   sound_rom_count
     .4byte  5
 
 # Used by test_vroms.
 entry   vrom_names
-    .4byte  D_87AD0, D_87AE8, D_87B00, D_87B18, D_87B30, D_87B48
-    .4byte  D_87B60, D_87B78, D_87B90, D_87BA8, D_87BC0, D_87BD8
-    .4byte  D_87BF0, D_87C08, D_87C20, D_87C38
+    .4byte  vrom01_ic_26_text, vrom00_ic_27_text, vrom03_ic_28_text, vrom02_ic_29_text
+    .4byte  vrom05_ic_30_text, vrom04_ic_31_text, vrom07_ic_32_text, vrom06_ic_33_text
+    .4byte  vrom11_ic_34_text, vrom10_ic_35_text, vrom13_ic_36_text, vrom12_ic_37_text
+    .4byte  vrom15_ic_38_text, vrom14_ic_39_text, vrom17_ic_40_text, vrom16_ic_41_text
 
 entry   sound_rom_good_text
-    .4byte  D_87C50
+    .4byte  good_text_2
 
 entry   sound_rom_bad_text
-    .4byte  D_87C58
+    .4byte  bad_text_2
 
 entry   good_text
-    .4byte  D_87C60
+    .4byte  good_text_3
 
 entry   bad_text
-    .4byte  D_87C68
+    .4byte  bad_text_3
 
 entry   on_text_old
-    .4byte  D_87C70
+    .4byte  on_text
 
 entry   off_text_old
-    .4byte  D_87C74
+    .4byte  off_text
 
 entry   eeprom_good_text_old
-    .4byte  D_87C78
+    .4byte  eeprom_good_text
 
 # Used by input_test_old.
 entry   eeprom_bad_text_old
-    .4byte  D_87C84, D_87C90
+    .4byte  eeprom_bad_text, testing_now_text
 
 entry   culling_chips_text
-    .4byte  D_87C9C
+    .4byte  culling_memory_ic68_ic69_text
 
 entry   polygon_chips_text
-    .4byte  D_87CC0
+    .4byte  polygon_memory_ic70_ic71_text
 
 entry   polygon_fifo_chips_text
-    .4byte  D_87CDC
+    .4byte  polygon_fifo_ic83_ic84_text
 
 entry   depth_chips_text
-    .4byte  D_87CF4
+    .4byte  depth_buffer_memory_ic61_text
 
 entry   video_chips_text
-    .4byte  D_87D14
+    .4byte  video_memory_ic85_ic91_text
 
 entry   texture_00_chips_text
-    .4byte  D_87D30
+    .4byte  texture_memory_00_ic86_text
 
 entry   texture_01_chips_text
-    .4byte  D_87D70
+    .4byte  texture_memory_01_ic63_text
 
 entry   texture_10_chips_text
-    .4byte  D_87DAC
+    .4byte  texture_memory_10_ic86_text
 
 entry   texture_11_chips_text
-    .4byte  D_87DEC
+    .4byte  texture_memory_11_ic63_text
 
 # Used by next_test_value.
 entry   test_menu_answers
