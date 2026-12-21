@@ -83,7 +83,8 @@ int database_load(int *p, int kind)
                 database_read_models((unsigned int *)p, n);
             if (a == lods_block_addr)
                 database_read_lods(p, n);
-            database_copy((int *)(a | 0x8E000000), p, n);
+            a |= 0x8E000000;
+            database_copy((int *)a, p, n);
         } else if (kind == 1 && (unsigned int)a >= 0x100000) {
             a |= 0x8C000000;
             database_copy((int *)a, p, n);

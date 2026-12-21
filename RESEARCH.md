@@ -294,8 +294,8 @@ The older image is 808 bytes shorter up to there: 232 in the assembly half, less
 
 **The C functions, as changes of our source.** Each changed file was written out with the changes
 below (`work/o1/variants.py`, not in the repository's sources) and compiled against the older
-image. `real3d.c`, `player.c`, `coli.c` and `motion.c` give it whole, all their functions,
-constants and data. `database.c` gives it but for 20 of the 90 words of `database_load`.
+image. All five give it whole, all their functions, constants and data: `real3d.c`, `database.c`,
+`player.c`, `coli.c` and `motion.c`. So each of the 9 changed C functions has its older form.
 
 ```c
 /* real3d_init */
@@ -332,14 +332,24 @@ constants and data. `database.c` gives it but for 20 of the 90 words of `databas
 +            }
 ```
 
-`database_load` is not solved: the variant's instructions are the older image's one for one, but
-the block's address and the pointer have each other's register (r31 and r30). The allocator hands
-out registers by `floor(log2(uses)) * uses / length of life`. The pointer has 32 uses over 62
-instructions and the address 24 over 42, which puts the pointer first; in the older image the
-address comes first. Some twenty forms of the same statements leave the counts as they are (the loop as
-`for` and as `do`, the start as a local or as the parameter, the test and the two stores in other
-orders, a copy before or after). So the older source had something more that left no instruction
-behind, and what is not known.
+`database_load` took a second look (2026-12-21). With these lines alone its instructions were the
+older image's one for one, but the block's address and the pointer had each other's register (r31
+and r30). The allocator hands out registers by `floor(log2(uses)) * uses / length of life`: the
+pointer had 32 uses over 62 instructions and the address 24 over 42, which put the pointer first,
+and the older image has the address first. The added lines use the pointer once more, and that
+tipped it. What puts it right is in the other branch, which the change between the revisions
+never touched: the tables' address written like the nodes',
+
+```c
+-            database_copy((int *)(a | 0x8E000000), p, n);
++            a |= 0x8E000000;
++            database_copy((int *)a, p, n);
+```
+
+Both forms give the same instructions, but the second counts the address four more times (28 uses,
+2.667 against the pointer's 2.581). Today's image does not tell the two forms apart, the older one
+does; so `src/game/database.c` has the second form now, and the older source is today's with the
+lines above added and the two numbers changed.
 
 **What the newer revision changed, as far as the code shows.**
 - *The time measurement is switched on.* The stopwatch routines, the three windows CHECK_TIMER0 to 2
@@ -380,8 +390,7 @@ behind, and what is not known.
   `D_279678`, and the 23 unused ones) are the same in the older revision, and nothing more uses them
   there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
 
-**What stays open.** The form of `database_load` in the older source; what the first two numbers of
-`real3d_send_memory_layout` are, which
+**What stays open.** What the first two numbers of `real3d_send_memory_layout` are, which
 would say what the five numbers are; and why the stamp's name gained a `p`.
 
 ### Slips of the original program
@@ -1050,9 +1059,9 @@ to them; `config/fvipers2/files.txt` is the map. 7 of the 55 borders are decided
 and the calls, 6 must exist somewhere in a range, 42 are by subject or by soft signs.
 
 Done 2026-12-21: the older revision against this one ("The older revision";
-`config/fvipers2/older.txt`). 17 functions and routines differ, five tables by a few bytes; four
-of the five changed C files give the older image from a variant of today's source, and
-`database_load` is 20 words short of it.
+`config/fvipers2/older.txt`). 17 functions and routines differ, five tables by a few bytes; all
+five changed C files give the older image from a variant of today's source (`database_load` since
+a second look the same day).
 
 Done 2026-12-21: the last 23 functions without a name. 8 have one now, 15 keep their address, and
 every one has a comment that says what is known. For each the evidence was: who calls it or points
@@ -1078,5 +1087,5 @@ The empty functions that are called are named after the caller, since nothing el
 them: the name says where, not what for. Four rows of `symbols.txt` said "reached only through a
 table" of empty functions; no table points to them, and the rows say so now.
 
-Next: nothing is left on this list. Open questions stand in the sections above (the older form of
-`database_load`, the 15 functions and the tables that keep their address, the 2D graphics).
+Next: nothing is left on this list. Open questions stand in the sections above (the 15 functions
+and the tables that keep their address, the 2D graphics).
