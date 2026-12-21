@@ -293,10 +293,17 @@ has no function, routine or table that the older lacks.
 The older image is 808 bytes shorter up to there: 232 in the assembly half, less 8 of padding, and
 584 in the C half.
 
-**The C functions, as changes of our source.** Each changed file was written out with the changes
-below (`work/o1/variants.py`, not in the repository's sources) and compiled against the older
-image. All five give it whole, all their functions, constants and data: `real3d.c`, `database.c`,
-`player.c`, `coli.c` and `motion.c`. So each of the 9 changed C functions has its older form.
+**The older revision builds from the same sources** (2026-12-21): `py -3.14 -I tools/build.py
+--older` gives its image byte for byte (sha1 `d74f9bdf7fbf579076f98df0558c616b251a538a`). Every
+difference in the table above is in the sources now, behind the name `FVIPERS2O`: 21 conditionals
+in 10 files, the 9 C functions, the 8 assembly routines, the build stamp, the four numbers of the
+moves and the zero bytes before `ramobj_reset` (MATCHING.md, "The older revision", lists them).
+The 808 zero bytes before 0x110000 need none: they are the linker's fill between two pieces. The
+places come from `config/fvipers2/older.txt`.
+
+**The C functions, as changes of our source.** Shown here as differences, older revision marked
+`+`; in the files they are conditionals. All five files give the older image whole, all their
+functions, constants and data: `real3d.c`, `database.c`, `player.c`, `coli.c` and `motion.c`.
 
 ```c
 /* real3d_init */
@@ -320,9 +327,6 @@ image. All five give it whole, all their functions, constants and data: `real3d.
 -    stopwatch1_start();
 
 /* database_load */
--int database_load(int *p, int kind)
-+int database_load(int *top, int kind)
-+    int *p = top;
 -        if (kind == 0 && (unsigned int)a < 0x80000) {
 +        if (kind == 0 && (unsigned int)a < 0x60000) {
 -        } else if (kind == 1 && (unsigned int)a >= 0x100000) {
@@ -349,8 +353,9 @@ never touched: the tables' address written like the nodes',
 
 Both forms give the same instructions, but the second counts the address four more times (28 uses,
 2.667 against the pointer's 2.581). Today's image does not tell the two forms apart, the older one
-does; so `src/game/database.c` has the second form now, and the older source is today's with the
-lines above added and the two numbers changed.
+does; so `src/game/database.c` has the second form, and the older source is today's with the
+lines above added and the two numbers changed. The parameter is `top` in both, with `int *p = top;`
+as the first line: only the older revision uses `top` again, and today's image is the same with it.
 
 **What the newer revision changed, as far as the code shows.**
 - *The time measurement is switched on.* The stopwatch routines, the three windows CHECK_TIMER0 to 2

@@ -22,7 +22,11 @@ func    fx13_init
     mr      r29, r12
     li      r3, 0
     addi    r29, r29, -4
+    .ifdef FVIPERS2O
+    li      r4, 128                         # half of the state
+    .else
     li      r4, 256
+    .endif
     mtctr   r4
 .L_2904C:
     stwu    r3, 4(r29)

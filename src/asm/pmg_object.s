@@ -30,6 +30,7 @@ func    pmg_draw_models_in_node
 .L_653C:
     lwz     r3, 0(r18)
     slwi    r3, r3, 2
+    .ifndef FVIPERS2O
     getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6574
@@ -39,6 +40,7 @@ func    pmg_draw_models_in_node
     add     r0, r0, r2
     addr    r2, poly_count
     stw     r0, 0(r2)
+    .endif
 .L_6574:
     lwzx    r3, r3, r4
     stwbrx  r3, 0, r18
@@ -228,6 +230,7 @@ func    pmg_draw_node_matrix
 # pmg_add_to_list. Nothing calls it.
 func    pmg_draw_model_in_node
     slwi    r3, r3, 2
+    .ifndef FVIPERS2O
     getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_68F4
@@ -237,6 +240,7 @@ func    pmg_draw_model_in_node
     add     r0, r0, r2
     addr    r2, poly_count
     stw     r0, 0(r2)
+    .endif
 .L_68F4:
     addr    r4, model_addresses
     lwzx    r3, r3, r4
@@ -266,7 +270,11 @@ func    pmg_end_list
     lwzx    r3, r2, r4
     cmpwi   r3, 0
     bne     .L_6968
+    .ifdef FVIPERS2O
+    lis     r3, 0x303
+    .else
     lis     r3, 0x304
+    .endif
     b       pmg_add_to_list
 .L_6968:
     addr    r2, pmg_next_list
@@ -322,6 +330,7 @@ func    pmg_clear_nodes
 # has x, y and z in it. Nothing calls it.
 func    pmg_draw_model_moved
     slwi    r3, r3, 2
+    .ifndef FVIPERS2O
     getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6A60
@@ -331,6 +340,7 @@ func    pmg_draw_model_moved
     add     r0, r0, r2
     addr    r2, poly_count
     stw     r0, 0(r2)
+    .endif
 .L_6A60:
     addr    r4, model_addresses
     lwzx    r4, r4, r3
@@ -383,6 +393,7 @@ func    pmg_draw_model_moved
 func    pmg_draw_model
     enter
     slwi    r3, r3, 2
+    .ifndef FVIPERS2O
     getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6B7C
@@ -392,6 +403,7 @@ func    pmg_draw_model
     add     r0, r0, r2
     addr    r2, poly_count
     stw     r0, 0(r2)
+    .endif
 .L_6B7C:
     addr    r4, model_addresses
     lwzx    r4, r4, r3

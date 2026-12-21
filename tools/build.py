@@ -2,6 +2,12 @@
 
     py -3.14 -I tools/build.py            build, compare, print progress
     py -3.14 -I tools/build.py -q         print only the result line and progress
+    py -3.14 -I tools/build.py --older    build the older revision (fvipers2o) from the same sources
+
+The older revision: the sources are compiled with FVIPERS2O defined, which switches the few places
+where the two differ, and every piece goes to the place config/<version>/older.txt gives for its
+address here. The result, build/fvipers2o/fvipers2o_ram.bin, must equal the older image. Progress
+and the page are about this revision only; the older build leaves them alone.
 
 Every byte comes from one of three places, laid down in address order by a linker
 script so each piece lands at its original address (the script sets the address before each
@@ -64,12 +70,15 @@ def nonmatching(path):
 
 
 # ---- compiling sources -------------------------------------------------------------
-def compile_sources(sources, objdir, jobs):
-    """C: cpp + cc1 in one WSL call for every changed file, then as. asm: as."""
+def compile_sources(sources, objdir, jobs, define=None):
+    """C: cpp + cc1 in one WSL call for every changed file, then as. asm: as. define: a name that cpp
+    and the assembler get as defined."""
     c_todo, plan = [], {}
-    inc_key = ""
+    inc_key = define or ""
+    cpp_define = f"-D{define} " if define else ""
+    as_define = ["--defsym", f"{define}=1"] if define else []
     if os.path.isdir(fv2.INCLUDE):
-        h = hashlib.sha1()
+        h = hashlib.sha1(inc_key.encode())
         for dp, _, fs in sorted(os.walk(fv2.INCLUDE)):
             for f in sorted(fs):
                 h.update(f.encode() + open(os.path.join(dp, f), "rb").read())
@@ -86,7 +95,7 @@ def compile_sources(sources, objdir, jobs):
         if s.lang == "c":
             c_todo.append((s, base, key))
         else:
-            fv2.run([fv2.tool("as"), *fv2.AS_GEN, "-I", fv2.INCLUDE, "-o", obj, s.path])
+            fv2.run([fv2.tool("as"), *fv2.AS_GEN, *as_define, "-I", fv2.INCLUDE, "-o", obj, s.path])
             open(base + ".key", "w").write(key)
     if c_todo:
         script = ["set -e"]
@@ -95,7 +104,7 @@ def compile_sources(sources, objdir, jobs):
             i, out = fv2.wsl_path(base + ".i"), fv2.wsl_path(base + ".s")
             script.append(f"echo '== {s.rel}' >&2")
             script.append(f"cpp -undef -nostdinc -P -I '{fv2.wsl_path(fv2.INCLUDE)}' -D__PPC__ -D_BIG_ENDIAN "
-                          f"'{fv2.wsl_path(s.path)}' -o '{i}'")
+                          f"{cpp_define}'{fv2.wsl_path(s.path)}' -o '{i}'")
             script.append(f"{cc1} -quiet {' '.join(s.flags)} '{i}' -o '{out}'")
         sh = os.path.join(objdir, "compile.sh")
         with open(sh, "w", newline="\n") as fh:
@@ -127,11 +136,11 @@ def open_names(objs):
     return {n: u for n, u in need.items() if n not in have}
 
 
-def check_variables(elf):
+def check_variables(elf, place=lambda a: a, older=False):
     """One name for one place: what variables.txt names lies there in the program, and nothing calls
-    it by its address any more."""
+    it by its address any more. The older revision: each name lies where place() puts its address."""
     variables = fv2.read_variables()
-    where = {v.name: v.addr for v in variables}
+    where = {v.name: place(v.addr) for v in variables}
     name_at = {v.addr: v.name for v in variables}
     for line in fv2.run([fv2.tool("nm"), elf]).splitlines():
         f = line.split()
@@ -140,16 +149,30 @@ def check_variables(elf):
         a, n = int(f[0], 16), f[2]
         if where.get(n, a) != a:
             raise BuildError(f"{n} is at {a:#x}, but variables.txt says {where[n]:#x}")
+        if older:
+            continue
         if re.fullmatch(r"D_[0-9A-F]+", n) and name_at.get(a, n) != n:
             raise BuildError(f"{n} is called {name_at[a]} in variables.txt, but something still says {n}")
 
 
 # ---- the build -------------------------------------------------------------------------
-def build(jobs=8, quiet=False):
+def build(jobs=8, quiet=False, older=False):
     say = (lambda *a: None) if quiet else print
     regions = fv2.read_regions()
     symbols = fv2.read_symbols()
     img = fv2.load_image()
+    version, orig_path, define, target = fv2.VERSION, fv2.ORIG, None, img
+
+    def place(a):
+        return a
+    if older:
+        # the same sources and the same map of this revision; only where a piece goes is another place
+        target = fv2.load_older_image()
+        if target is None:
+            return None
+        place = fv2.OlderMap()
+        fv2.BUILD = fv2.BUILD_OLDER
+        version, orig_path, define = fv2.OLDER, fv2.ORIG_OLDER, fv2.OLDER_DEFINE
     all_sources = fv2.scan_sources()
     sources = [s for s in all_sources if not nonmatching(s.path)]
     skipped = [s for s in all_sources if s not in sources]
@@ -163,7 +186,7 @@ def build(jobs=8, quiet=False):
 
     # 2. compile sources (NONMATCHING ones too, so they keep compiling)
     objdir = os.path.join(fv2.BUILD, "src")
-    objs = compile_sources(all_sources, objdir, jobs)
+    objs = compile_sources(all_sources, objdir, jobs, define)
     say(f"src: {len(sources)} files in the image" + (f", {len(skipped)} NONMATCHING left out" if skipped else ""))
 
     # 3. what each source covers
@@ -179,10 +202,18 @@ def build(jobs=8, quiet=False):
             if sec == ".text":
                 if s.text_addr < 0:
                     raise BuildError(f"{s.rel}: has code but no FUNC directive")
-                if 0 <= s.text_size != size:
-                    raise BuildError(f"{s.rel}: FUNC says {s.text_size:#x} bytes, .text is {size:#x}"
+                want = s.text_size
+                if older:
+                    if want < 0:
+                        raise BuildError(f"{s.rel}: the older revision needs the size in the FUNC directive")
+                    o0, o1 = place(s.text_addr), place(s.text_addr + want)
+                    if o0 is None or o1 is None:
+                        raise BuildError(f"{s.rel}: starts or ends inside something that differs in the older revision")
+                    want = o1 - o0
+                if 0 <= want != size:
+                    raise BuildError(f"{s.rel}: FUNC says {want:#x} bytes, .text is {size:#x}"
                                      f" (mark it NONMATCHING to keep the original meanwhile)")
-                a, e = s.text_addr, s.text_addr + size
+                a, e = s.text_addr, s.text_addr + (s.text_size if older else size)
                 if a not in starts:
                     raise BuildError(f"{s.rel}: {a:#x} is not the start of a unit in symbols.txt")
                 i = starts[a]
@@ -247,9 +278,11 @@ def build(jobs=8, quiet=False):
         a = r.start
         for s0, s1 in [t for t in taken if r.start <= t[0] < r.end] + [(r.end, r.end)]:
             if s0 > a and not (a in ends and s0 < r.end and s0 - a < 16 and not any(img[a:s0])):
+                if older and place.changed(a, s0):
+                    raise BuildError(f"original data at {a:#x}-{s0:#x} differs in the older revision: it needs a source")
                 path = os.path.join(rundir, f"data_{a:06X}.s")
                 text = (f'.section .fv2data, "a"\n'
-                        f'.incbin "{fv2.ORIG.replace(chr(92), "/")}", 0x{a:X}, 0x{s0 - a:X}\n')
+                        f'.incbin "{orig_path.replace(chr(92), "/")}", 0x{place(a):X}, 0x{s0 - a:X}\n')
                 changed = write_if_changed(path, text)
                 obj = path[:-2] + ".o"
                 if changed or not os.path.exists(obj):
@@ -273,10 +306,18 @@ def build(jobs=8, quiet=False):
 
     # 6. linker script
     placements.sort()
-    for (a0, n0, _, _, l0), (a1, _, _, _, l1) in zip(placements, placements[1:]):
+    laid = placements           # where each piece goes in the image that is built
+    if older:
+        laid = []
+        for a, n, obj, sec, label in placements:
+            if place(a) is None:
+                raise BuildError(f"{label}: {a:#x} lies inside something that differs in the older revision")
+            laid.append((place(a), n, obj, sec, label))
+        laid.sort()
+    for (a0, n0, _, _, l0), (a1, _, _, _, l1) in zip(laid, laid[1:]):
         if a0 + n0 > a1:
             raise BuildError(f"{l0} ({a0:#x}+{n0:#x}) overlaps {l1} at {a1:#x}")
-    if placements[0][0] != 0 or placements[-1][0] + placements[-1][1] != len(img):
+    if laid[0][0] != 0 or laid[-1][0] + laid[-1][1] != len(target):
         raise BuildError("placements do not cover the whole image")
     names = fv2.read_names()
     given = set()               # names a source gives a number by a SYM line: no place in the program
@@ -293,6 +334,10 @@ def build(jobs=8, quiet=False):
         if a < len(img) and n not in given and not any(q <= a < q + m and sec == ".fv2data"
                                                        for q, m, _, sec, _ in placements):
             lost.append(f"{n} ({', '.join(sorted(users)[:3])})")
+        if n not in given:
+            if place(a) is None:
+                raise BuildError(f"{n} ({a:#x}) lies inside something that differs in the older revision")
+            a = place(a)
         fixed.append((a, n))
     if lost:
         raise BuildError("names for places inside the program that no source defines: " + "; ".join(lost[:20])
@@ -302,7 +347,7 @@ def build(jobs=8, quiet=False):
           "ENTRY(ExcReset)"]
     ld += [f"{n} = 0x{a:X};" for a, n in sorted(fixed)]
     ld += ["SECTIONS", "{", "    .image 0 : {"]
-    for a, n, obj, sec, label in placements:
+    for a, n, obj, sec, label in laid:
         ld.append(f"        . = 0x{a:06X}; \"{obj.replace(chr(92), '/')}\"({sec})")
     ld.append("    } =0")                       # gaps are zeros, not nops
     for a, n, obj, sec, label in sorted(bss):
@@ -310,32 +355,32 @@ def build(jobs=8, quiet=False):
     ld += ["    /DISCARD/ : { *(.comment) *(.gnu.attributes) *(.note*) }", "}"]
     script = os.path.join(fv2.BUILD, "fv2.ld")
     write_if_changed(script, "\n".join(ld) + "\n")
-    elf = os.path.join(fv2.BUILD, fv2.VERSION + ".elf")
-    out = os.path.join(fv2.BUILD, fv2.VERSION + "_ram.bin")
+    elf = os.path.join(fv2.BUILD, version + ".elf")
+    out = os.path.join(fv2.BUILD, version + "_ram.bin")
     objects = sorted({p[2] for p in placements} | {b[2] for b in bss})
     rsp = os.path.join(fv2.BUILD, "objects.txt")
     write_if_changed(rsp, "\n".join(o.replace("\\", "/") for o in objects) + "\n")
     fv2.run([fv2.tool("ld"), "-T", script, "--no-warn-rwx-segments", "-Map",
-             os.path.join(fv2.BUILD, fv2.VERSION + ".map"), "-o", elf, "@" + rsp])
-    check_variables(elf)
+             os.path.join(fv2.BUILD, version + ".map"), "-o", elf, "@" + rsp])
+    check_variables(elf, place, older)
     fv2.run([fv2.tool("objcopy"), "-O", "binary", "-j", ".image", elf, out])
     built = open(out, "rb").read()
 
     # 7. compare
     diffs = []
-    n = min(len(built), len(img))
+    n = min(len(built), len(target))
     a = 0
     while a < n and len(diffs) < 50:
-        if built[a] != img[a]:
+        if built[a] != target[a]:
             s = a
-            while a < n and built[a] != img[a]:
+            while a < n and built[a] != target[a]:
                 a += 1
             diffs.append((s, a))
         a += 1
-    if len(built) != len(img):
-        diffs.append((n, max(len(built), len(img))))
+    if len(built) != len(target):
+        diffs.append((n, max(len(built), len(target))))
     owner_of = {}
-    for a0, n0, _, _, label in placements:
+    for a0, n0, _, _, label in laid:
         owner_of[(a0, a0 + n0)] = label
 
     def where(x):
@@ -345,6 +390,16 @@ def build(jobs=8, quiet=False):
                 return f"{label}" + (f" / {u.name}" if u else "")
         return "?"
     match = not diffs
+    if older:
+        # no progress and no page: both are about this revision
+        if match:
+            print(f"OK: {os.path.relpath(out, fv2.ROOT)} is byte-identical to the older original"
+                  f" (sha1 {fv2.sha1(built)})")
+        else:
+            print(f"MISMATCH with the older original: {len(diffs)} differing range(s); first ones (older addresses):")
+            for s0, s1 in diffs[:20]:
+                print(f"  0x{s0:06X}-0x{s1:06X}  {owner_of.get(next((k for k in owner_of if k[0] <= s0 < k[1]), None), '?')}")
+        return match
     # 8. progress
     bad_ranges = diffs
     report = progress.make_report(regions, units, owner, placements, img, built, bad_ranges)
@@ -371,9 +426,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-j", type=int, default=8, help="parallel assembler jobs")
     ap.add_argument("-q", action="store_true", help="quiet")
+    ap.add_argument("--older", action="store_true", help="build the older revision (fvipers2o) instead")
     a = ap.parse_args()
     try:
-        ok = build(a.j, a.q)
+        ok = build(a.j, a.q, a.older)
+        if ok is None:
+            sys.exit(0)                 # the older image is not there: said, and skipped
     except BuildError as e:
         print(f"build error: {e}")
         sys.exit(2)

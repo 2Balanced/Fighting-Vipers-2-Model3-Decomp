@@ -144,8 +144,13 @@ void real3d_init(void)
         draw_text("TWO PROCESSORS DETECTED", text_layer, 4, 3, 0, 0);
     else
         draw_text("INVALID CONFIG DETECTED", text_layer, 4, 3, 0, 0);
+#ifdef FVIPERS2O
+    gamma_load_default();
+    real3d_reset();
+#else
     real3d_reset();
     gamma_load_default();
+#endif
     jtag_check_chips();
 }
 
@@ -177,7 +182,11 @@ void real3d_start(int x)
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_video);
     wait_vblank();
     wait_vblank();
+#ifdef FVIPERS2O
+    real3d_send_memory_layout(2, 0x5FFC, 4, 0x18000);
+#else
     real3d_send_memory_layout(2, 0x7FFC, 4, 0x20000);
+#endif
     wait_vblank();
     real3d_flush(2);
     wait_vblank();
@@ -246,11 +255,17 @@ void real3d_loading_off_now(void)
 {
     int a[0x54];
     int b[0x54];
+#ifndef FVIPERS2O
     int c[0x54];
+#endif
 
     a[0] = 0;
+#ifdef FVIPERS2O
+    jtag_scan(b, a, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
+#else
     c[0] = 0xC;
     jtag_scan(b, a, c, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
+#endif
 }
 
 /* The entry load_dbase_ of the debug windows: ends the loading mode. */

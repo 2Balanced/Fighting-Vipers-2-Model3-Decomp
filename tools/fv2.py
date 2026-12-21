@@ -38,6 +38,14 @@ WSL = ["wsl.exe", "-d", "Ubuntu", "-e"]
 # Rev A program image (fvipers2.zip, CROM gzip stream inflated to RAM 0), 0x293A9E bytes
 ORIG_SHA1 = "53bfd49c8af322ed13fa61b870f5a1c3b4ca1e47"
 
+# The older revision (fvipers2o.zip), a second target of the build: the same sources with FVIPERS2O
+# defined, each piece at the place config/<version>/older.txt gives it.
+OLDER = "fvipers2o"
+OLDER_DEFINE = "FVIPERS2O"
+ORIG_OLDER = os.path.join(ROOT, "orig", "model3", OLDER + "_ram.bin")
+ORIG_OLDER_SHA1 = "d74f9bdf7fbf579076f98df0558c616b251a538a"
+BUILD_OLDER = os.path.join(ROOT, "build", OLDER)
+
 CC1_TAG = os.environ.get("FV2_CC1_TAG", "gcc-960510-sega")    # a build under /root/fv2gcc/build/
 # FV2's build keeps f12, f13 and f20-f31 out of allocation (cc1 numbers fN = 32 + N).
 FIXED_FPRS = [12, 13] + list(range(20, 32))
@@ -219,6 +227,43 @@ def load_image():
     if sha1(data) != ORIG_SHA1:
         raise SystemExit(f"{ORIG} is not the Rev A image (sha1 {sha1(data)}, want {ORIG_SHA1})")
     return data
+
+
+def load_older_image():
+    """The older revision's image, or None with a message when it is not there."""
+    if not os.path.exists(ORIG_OLDER):
+        print(f"{os.path.relpath(ORIG_OLDER, ROOT)} is missing, so the older revision is not built:"
+              f" run py -3.14 -I tools/setup_orig.py <{OLDER}.zip>")
+        return None
+    data = open(ORIG_OLDER, "rb").read()
+    if sha1(data) != ORIG_OLDER_SHA1:
+        raise SystemExit(f"{ORIG_OLDER} is not the older image (sha1 {sha1(data)}, want {ORIG_OLDER_SHA1})")
+    return data
+
+
+class OlderMap:
+    """config/<version>/older.txt: where a place of this revision's image lies in the older one."""
+
+    def __init__(self, path=None):
+        self.rows = []              # (from, to, shift, older length or None)
+        for line in open(path or os.path.join(CONFIG, "older.txt"), encoding="utf-8"):
+            f = line.split("#")[0].split(None, 4)
+            if len(f) >= 3:
+                self.rows.append((_int(f[0]), _int(f[1]), int(f[2]), int(f[3]) if len(f) > 3 else None))
+        self.end = self.rows[-1][1]
+
+    def __call__(self, addr):
+        """The older address: of any place where the two are the same, and of the start of a function or
+        table that differs. None inside one that differs."""
+        if addr >= self.end:
+            return addr                 # the end of the image, and the memory behind it
+        for a, b, shift, changed in self.rows:
+            if a <= addr < b:
+                return addr + shift if changed is None or addr == a else None
+
+    def changed(self, a, e):
+        """Does anything between a and e differ in the older revision?"""
+        return any(c is not None and r0 < e and r1 > a for r0, r1, _, c in self.rows)
 
 
 def words_of(data):

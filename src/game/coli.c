@@ -7,6 +7,7 @@
 #include "coli.h"
 #include "player.h"
 #include "vec.h"
+#include "stopwatch.h"
 
 register Coli *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
@@ -185,7 +186,7 @@ void coli(void)
         cur = coli_ptr;
         g = player0_ptr;
         g2 = player1_ptr;
-        stopwatch0_start();
+        STOPWATCH0_START();
         cur->nosink = 0;
         cur->ra_calc = 0;
         cur->old_coli_count = cur->wall_break = 0;
@@ -218,8 +219,7 @@ void coli(void)
         fill_word_block(g->points1, 0x240, 0);
         fill_word_block(g2->points1, 0x240, 0);
         cur->routine = coli_step;
-        stopwatch0_read(&check_timer0[0]);
-        stopwatch0_start();
+        STOPWATCH0_LAP(&check_timer0[0]);
     }
 }
 
@@ -228,7 +228,7 @@ void coli_step(void)
 {
     float zero = 0;
 
-    stopwatch0_start();
+    STOPWATCH0_START();
     if (debug_switches & 0x4000000)
         return;
     g = player0_ptr;
@@ -288,47 +288,33 @@ void coli_step(void)
     player_part_factors(g2);
     player_part_radii(g);
     player_part_radii(g2);
-    stopwatch0_read(&check_timer0[1]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[1]);
     coli_sidestep();
-    stopwatch0_read(&check_timer0[2]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[2]);
     coli_push_sideways();
-    stopwatch0_read(&check_timer0[3]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[3]);
     coli_set_direction();
-    stopwatch0_read(&check_timer0[4]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[4]);
     coli_set_dir_diff();
-    stopwatch0_read(&check_timer0[5]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[5]);
     coli_next_tables();
-    stopwatch0_read(&check_timer0[6]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[6]);
     coli_bodies();
-    stopwatch0_read(&check_timer0[7]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[7]);
     coli_heights();
-    stopwatch0_read(&check_timer0[8]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[8]);
     coli_walls();
-    stopwatch0_read(&check_timer0[9]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[9]);
     coli_push_from_walls();
-    stopwatch0_read(&check_timer0[10]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[10]);
     coli_move_matrices();
-    stopwatch0_read(&check_timer0[11]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[11]);
     coli_hits();
-    stopwatch0_read(&check_timer0[12]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[12]);
     player_meet_obstacles(player0_ptr);
-    stopwatch0_read(&check_timer0[13]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[13]);
     player_meet_obstacles(player1_ptr);
-    stopwatch0_read(&check_timer0[14]);
-    stopwatch0_start();
+    STOPWATCH0_LAP(&check_timer0[14]);
 }
 
 /* Starts new tables of touching parts: the two of this frame go together into the third, and the

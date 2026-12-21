@@ -67,15 +67,25 @@ void database_copy(int *dst, int *src, unsigned int count)
 
 /* Loads a file of blocks (address, length, words): kind 0 takes the tables, below address 0x80000,
    kind 1 the nodes of the models, from 0x100000 on. Both go to the culling memory. */
-int database_load(int *p, int kind)
+#ifdef FVIPERS2O
+#define TABLES_END 0x60000
+#define NODES_START 0xC0000
+extern int nodes_offset_set, nodes_offset;
+#else
+#define TABLES_END 0x80000
+#define NODES_START 0x100000
+#endif
+
+int database_load(int *top, int kind)
 {
     unsigned int a;
     unsigned int n;
+    int *p = top;
 
     while (*p != -1) {
         LOAD_LE32_TO(a, p++);
         LOAD_LE32_TO(n, p++);
-        if (kind == 0 && (unsigned int)a < 0x80000) {
+        if (kind == 0 && (unsigned int)a < TABLES_END) {
             a -= 0x10;
             if (a == 0)
                 database_read_header((char *)p);
@@ -85,7 +95,13 @@ int database_load(int *p, int kind)
                 database_read_lods(p, n);
             a |= 0x8E000000;
             database_copy((int *)a, p, n);
-        } else if (kind == 1 && (unsigned int)a >= 0x100000) {
+        } else if (kind == 1 && (unsigned int)a >= NODES_START) {
+#ifdef FVIPERS2O
+            if (nodes_offset_set == 0) {
+                nodes_offset = (int)p - (int)top;
+                nodes_offset_set = 1;
+            }
+#endif
             a |= 0x8C000000;
             database_copy((int *)a, p, n);
         }

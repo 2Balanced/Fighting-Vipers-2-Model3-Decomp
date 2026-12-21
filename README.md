@@ -60,7 +60,9 @@ The tools run on Windows; the compiler runs in WSL (a distribution named `Ubuntu
    py -3.14 -I tools/setup_orig.py <path to fvipers2.zip>
    ```
    This writes `orig/model3/fvipers2_ram.bin` (sha1
-   `53bfd49c8af322ed13fa61b870f5a1c3b4ca1e47`).
+   `53bfd49c8af322ed13fa61b870f5a1c3b4ca1e47`). The same command with `fvipers2o.zip` writes
+   the older revision's image, `orig/model3/fvipers2o_ram.bin` (sha1
+   `d74f9bdf7fbf579076f98df0558c616b251a538a`); only `build.py --older` needs it.
 5. Once per clone: `git config core.hooksPath tools/hooks`. The hook holds back a push
    whose `docs/progress/` was not made from the sources in it.
 
@@ -90,6 +92,18 @@ addresses of 2D pictures as numbers. The script sets the address before every pi
 layout does not depend on how the assembler rounds the size of a section: the zero bytes
 between two files' constants are the script's fill.
 
+**The older revision** (`fvipers2o`, built two weeks earlier) comes from the same sources:
+
+```
+py -3.14 -I tools/build.py --older
+```
+
+It prints `OK: build\fvipers2o\fvipers2o_ram.bin is byte-identical to the older original`. The
+sources are compiled with `FVIPERS2O` defined, which switches the 21 places where the two
+revisions differ (RESEARCH.md, "The older revision"), and each piece goes where
+`config/fvipers2/older.txt` says it stands in the older image. Without the older image the
+command says so and does nothing. Progress and `docs/progress/` are about this revision only.
+
 What no source file covers, say because you took one out to change it, comes from the
 original too: data as it is, code as assembly the build writes to
 `build/fvipers2/asm/<category>/<name>.s`. There every routine of the game has a listing,
@@ -106,7 +120,7 @@ checked to assemble back to the same word.
 | `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM, the tables, numbers, variables and texts in the program and the places in its 2D graphics: address, name, type, what each holds. Those in memory, on the board, in the CROM and in the graphics have their address only here; for the others the build checks that the sources put them there |
 | `config/fvipers2/categories.txt` | Category names, in report order |
 | `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
-| `config/fvipers2/older.txt` | Where each piece of the program stands in the older revision (`fvipers2o`), and which functions and tables differ there. Nothing in the build reads it |
+| `config/fvipers2/older.txt` | Where each piece of the program stands in the older revision (`fvipers2o`), and which functions and tables differ there. `build.py --older` and `match.py --older` lay the code out by it |
 | `config/fvipers2/files.txt` | The 56 files of `src/game/`: what each holds, and what shows where the original's files began and ended (7 borders decided by the constants and the calls, 6 that must exist somewhere in a range, 42 by subject or soft signs) |
 | `src/game/` | The game's C: 56 files as the original must have had them, each with its functions in address order and its constants, tables and variables among them. The names of the files are ours |
 | `src/libc/` | The C library's printf family, a file for each function |
@@ -114,10 +128,10 @@ checked to assemble back to the same word.
 | `src/data/` | Tables and texts that are no C file's own: the moves, the fighters' commands, the stages, the menus (assembly with macros), and three C files of tables only |
 | `include/` | The structures that the C files share, by subject: `player.h` is the record of a fighter, `task.h`, `camera.h`, `cpu.h` and `coli.h` those of other tasks, `move.h` and `moves.h` the moves, and so on. `ppc.h` has plain assembly for the C. The macros the assembly and the tables are written with (`asm.inc`, `model3.inc`, `move.inc`, `command.inc`, `window.inc`, `sound.inc`); `motions.inc`, the names of the 3,003 motions |
 | `docs/` | The interactive map; `docs/progress/` is written by the build |
-| `tools/build.py` | The build; `asmgen.py` writes the listings, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
+| `tools/build.py` | The build; `--older` builds the older revision; `asmgen.py` writes the listings, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
 | `tools/asmsrc.py`, `tools/flagnames.py` | Turned the listings into the files of `src/asm/`: macros for the fixed sequences, names for hardware and data; the game's own names for flags and states |
 | `tools/wave.py`, `tools/wsl_cc1_server.py` | Batches: local-model drafts checked by cc1, and `--check` for finished files ([WAVES.md](WAVES.md)) |
-| `tools/match.py`, `tools/score.py` | One file at a time: compile, a verdict for each function, side-by-side diff, score. `FILE.c:FUNCTION` looks at one function |
+| `tools/match.py`, `tools/score.py` | One file at a time: compile, a verdict for each function, side-by-side diff, score. `match.py --older` compares with the older revision. `FILE.c:FUNCTION` looks at one function |
 | `tools/side.py` | The original's listing next to ours, lined up, per function of a file |
 | `tools/funcs.py` | One function of a file as a source of its own, for the tools that search (the others become declarations) |
 | `tools/variants.py`, `tools/permute.py` | Near misses: compile every form a small script lists, or random changes |

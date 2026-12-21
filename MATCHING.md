@@ -15,7 +15,8 @@ Contents: [where to start](#where-to-start) ·
 [branches](#branches-and-conditions) · [switches](#switches) · [loops](#loops) ·
 [floats](#floats) · [stack frame](#stack-frame) ·
 [constants, strings, tables](#constants-strings-and-tables) ·
-[calls](#calls-and-prototypes) · [stand-ins](#stand-ins)
+[calls](#calls-and-prototypes) · [stand-ins](#stand-ins) ·
+[the older revision](#the-older-revision)
 
 ## Where to start
 
@@ -513,3 +514,48 @@ What the loop pass counts, for the next case like it:
   deleted instruction. Without `-g` there are no line notes at all.
 - When a loop hoists one address too many or too few, read the `.loop` dump (`-dL`) of the
   function *in its file* first, and check the prototypes of the calls in the loop.
+
+## The older revision
+
+The older revision (`fvipers2o`) is a second target of the same sources. What differs is
+behind one name, `FVIPERS2O`: `#ifdef FVIPERS2O` in C, `.ifdef FVIPERS2O` in assembly (the
+build passes `-DFVIPERS2O` to cpp and `--defsym FVIPERS2O=1` to the assembler). There are 21
+conditionals in 10 files:
+
+| File | Conditionals | What |
+|---|---|---|
+| `include/stopwatch.h` | 1 | the macros `STOPWATCH0_START`, `STOPWATCH0_LAP`, `STOPWATCH1_START`, `STOPWATCH1_LAP`, empty in the older revision; player.c, coli.c and motion.c use them 33 times |
+| `src/game/real3d.c` | 4 | the order of two calls, one call's numbers, and the mask of real3d_loading_off_now (its declaration and its use) |
+| `src/game/database.c` | 2 | the two borders (`TABLES_END`, `NODES_START`) with the declaration of `nodes_offset`, and the lines that set it |
+| `src/asm/pmg_node.s` | 1 | the level of detail in pmg_apply_light |
+| `src/asm/pmg_object.s` | 5 | the count of polygons in four routines, the word of pmg_end_list |
+| `src/asm/effects/fx13.s`, `fx34.s` | 1 each | how much of the state is cleared |
+| `src/asm/parts.s` | 1 | the zero bytes before ramobj_reset (24 or 16) |
+| `src/data/build_stamp.c` | 1 | the text |
+| `src/data/moves.s` | 4 | one number in each of four moves |
+
+Rules for them:
+- A conditional is as small as the difference, and both arms stand side by side. No file is
+  there twice.
+- A name keeps its name in both revisions, even where it was made from this one's words
+  (`prj29p_fv2_03_27_00_59_text` holds the older text in the older build).
+- Where the same lines would be switched many times, a macro in a header is switched once
+  (`stopwatch.h`). An empty macro leaves an empty statement, which compiles to nothing.
+- Where both revisions can share a form, they do: database_load has `int *top` and
+  `int *p = top;` in both, though only the older one uses `top` again.
+
+Building and checking:
+- `py -3.14 -I tools/build.py --older` builds `build/fvipers2o/fvipers2o_ram.bin` and compares it
+  with the older image (sha1 `d74f9bdf7fbf579076f98df0558c616b251a538a`). The addresses are not
+  worked out anew: every piece goes where `config/fvipers2/older.txt` puts its address of this
+  revision, and the build stops if a piece is not as long as the list says, starts inside
+  something that differs, or overlaps the next. The directives in the files (`FUNC`, `RODATA`,
+  `DATA`) and `variables.txt` stay those of this revision.
+- `py -3.14 -I tools/match.py --older FILE.c[:FUNCTION]` compiles a file with `FVIPERS2O` and
+  compares each function with the older image at its older address. Use it after changing
+  anything inside a conditional, and the plain form for the other arm.
+- A change outside the conditionals has to keep both images: run both builds. The check of
+  the progress page (`tools/tracker.py --check`, the pre-push hook) does not build the older
+  revision.
+- Code that grows or shrinks in the older revision only needs its row in `older.txt` changed
+  (the older length) and the shift of the rows behind it.

@@ -10,8 +10,12 @@ Each source file holds directives in comments:
 External symbols resolve to the address in symbols.txt, variables.txt or a comment
 /* SYM name 0xaddr */, and D_<hex> / F_<hex> to the one they are made of.
 
-usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] <file.c[:FUNCTION]|pattern>...
+usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] [--older] <file.c[:FUNCTION]|pattern>...
        e.g. src/game/*.c, or src/game/player.c:player_step   (default TAG: gcc-960510-sega)
+
+--older compares with the older revision instead: the file is compiled with FVIPERS2O defined and
+linked at the places config/<version>/older.txt gives, every name at its older address. The addresses
+in the listing are then the older ones.
 
 A file with several functions gets one verdict for each, compared at the function's own address,
 so one that came out longer or shorter does not spoil those after it; FILE.c:FUNCTION (a name
@@ -36,6 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAM = os.path.join(ROOT, "orig", "model3", "fvipers2_ram.bin")
 BIN = os.environ.get("FV2_BINUTILS", r"C:\devkitPro\msys2\opt\devkitpro\devkitPPC\bin")
 FLAGS_OVERRIDE = None
+OLDER = None            # fv2.OlderMap() with --older
 # FV2's build keeps FPRs f12, f13 and f20-f31 out of allocation: the C code never
 # touches f12/f13 (the hand-asm library uses them across calls) and only reaches
 # f20-f31 through local register variables, which the prologue still saves.
@@ -56,6 +61,16 @@ def run(cmd, **kw):
     return r.stdout
 
 
+def place(a):
+    """Where an address of this revision lies in the image compared with."""
+    if OLDER is None:
+        return a
+    o = OLDER(a)
+    if o is None:
+        raise RuntimeError(f"{a:#x} lies inside something that differs in the older revision")
+    return o
+
+
 def func_starts():
     return sorted(s.addr for s in fv2.read_symbols() if s.kind in ("func", "data"))
 
@@ -67,20 +82,27 @@ def build(src, tag, outdir):
         raise RuntimeError(f"{src}: no FUNC directive")
     addr = int(m.group(1), 16)
     size = int(m.group(2), 16) if m.group(2) else None
+    if OLDER is not None:
+        if size is None:
+            size = min(s for s in func_starts() if s > addr) - addr
+        size = place(addr + size) - place(addr)
+        addr = place(addr)
     rod = re.search(r"/\*\s*RODATA\s+(0x[0-9A-Fa-f]+)\s*\*/", text)
     fl = re.search(r"/\*\s*FLAGS\s+(.*?)\s*\*/", text)
     flags = fl.group(1).split() if fl else list(DEFAULT_FLAGS)
     if FLAGS_OVERRIDE:
         flags = FLAGS_OVERRIDE
     syms = fv2.read_names()
-    syms.update({n: int(a, 16) for n, a in re.findall(r"/\*\s*SYM\s+(\w+)\s+(0x[0-9A-Fa-f]+)\s*\*/", text)})
+    given = {n: int(a, 16) for n, a in re.findall(r"/\*\s*SYM\s+(\w+)\s+(0x[0-9A-Fa-f]+)\s*\*/", text)}
+    syms.update(given)
+    define = [f"-D{fv2.OLDER_DEFINE}"] if OLDER is not None else []
 
     base = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0])
     inc = wsl_path(INCLUDE)
     cc1 = f"/root/fv2gcc/build/{tag}/cc1"
     # preprocess with the host cpp (no system headers), compile with the old cc1
     run(["wsl.exe", "-d", "Ubuntu", "-e", "cpp", "-undef", "-nostdinc", "-P",
-         "-I", inc, "-D__PPC__", "-D_BIG_ENDIAN", wsl_path(src), "-o", wsl_path(base + ".i")])
+         "-I", inc, "-D__PPC__", "-D_BIG_ENDIAN", *define, wsl_path(src), "-o", wsl_path(base + ".i")])
     run(["wsl.exe", "-d", "Ubuntu", "-e", cc1, "-quiet", *flags,
          wsl_path(base + ".i"), "-o", wsl_path(base + ".s")])
     run([os.path.join(BIN, "powerpc-eabi-as.exe"), "-mppc", "-o", base + ".o", base + ".s"])
@@ -92,13 +114,15 @@ def build(src, tag, outdir):
         a = fv2.address(name, syms)
         if a is None:
             raise RuntimeError(f"{src}: unresolved symbol {name}")
+        if name not in given:
+            a = place(a)
         defs += ["--defsym", f"{name}=0x{a:X}"]
     ld = [os.path.join(BIN, "powerpc-eabi-ld.exe"), "-N", "-e", "0", "-Ttext", f"0x{addr:X}"]
     dat = re.search(r"/\*\s*DATA\s+(0x[0-9A-Fa-f]+)\s*\*/", text)
     if rod:
-        ld += ["--section-start", f".rodata=0x{int(rod.group(1), 16):X}"]
+        ld += ["--section-start", f".rodata=0x{place(int(rod.group(1), 16)):X}"]
     if dat:
-        ld += ["--section-start", f".data=0x{int(dat.group(1), 16):X}"]
+        ld += ["--section-start", f".data=0x{place(int(dat.group(1), 16)):X}"]
     run(ld + defs + ["-o", base + ".elf", base + ".o"])
     run([os.path.join(BIN, "powerpc-eabi-objcopy.exe"), "-O", "binary", "-j", ".text",
          base + ".elf", base + ".text.bin"])
@@ -107,7 +131,7 @@ def build(src, tag, outdir):
         if d:
             run([os.path.join(BIN, "powerpc-eabi-objcopy.exe"), "-O", "binary", "-j", sec,
                  base + ".elf", base + sec + ".bin"])
-            data.append((sec[1:], int(d.group(1), 16), open(base + sec + ".bin", "rb").read()))
+            data.append((sec[1:], place(int(d.group(1), 16)), open(base + sec + ".bin", "rb").read()))
     funcs = []
     for line in run([os.path.join(BIN, "powerpc-eabi-nm.exe"), "-n", base + ".elf"]).splitlines():
         f = line.split()
@@ -145,7 +169,8 @@ def by_function(src, only, got, data, funcs, names, starts, ram, md, verbose):
             bad.append((name, "is not in symbols.txt", None))
             continue
         nxt = [s for s in starts if s > at]
-        size = nxt[0] - at if nxt else end - off
+        size = place(nxt[0]) - place(at) if nxt else end - off
+        at = place(at)
         mine, want = got[off:end], ram[at:at + size]
         n = size // 4
         same = sum(1 for k in range(n) if mine[4 * k:4 * k + 4] == want[4 * k:4 * k + 4])
@@ -177,6 +202,7 @@ def main():
     ap.add_argument("--cc1", default="gcc-960510-sega")
     ap.add_argument("-v", action="store_true", help="show full listing even on match")
     ap.add_argument("--flags", help="override cc1 flags for every file")
+    ap.add_argument("--older", action="store_true", help="compare with the older revision (fvipers2o)")
     ap.add_argument("files", nargs="+")
     a = ap.parse_args()
     # PowerShell passes f*.c through unexpanded
@@ -185,9 +211,15 @@ def main():
     if a.flags:
         FLAGS_OVERRIDE = a.flags.split()
     ram = open(RAM, "rb").read()
+    if a.older:
+        global OLDER
+        ram = fv2.load_older_image()
+        if ram is None:
+            sys.exit(1)
+        OLDER = fv2.OlderMap()
     starts = func_starts()
     md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN)
-    outdir = os.path.join(ROOT, "work", "match", "build", a.cc1)
+    outdir = os.path.join(ROOT, "work", "match", "build", a.cc1 + ("-older" if a.older else ""))
     os.makedirs(outdir, exist_ok=True)
     summary = []
     names = fv2.read_names()

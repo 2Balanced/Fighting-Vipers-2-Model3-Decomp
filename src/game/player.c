@@ -11,6 +11,7 @@
 #include "skeleton.h"
 #include "camera.h"
 #include "coli.h"
+#include "stopwatch.h"
 
 register Player *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
@@ -278,7 +279,7 @@ void player(void)
     float *a, *b, *c;
     HitPlace *p;
 
-    stopwatch1_start();
+    STOPWATCH1_START();
     g = cur;
     g2 = g->enemy;
     g->routine = player_step;
@@ -527,8 +528,7 @@ void player(void)
         joint_load(joint_memory_2);
         task_start(cloth1_ptr, cloth1);
     }
-    stopwatch1_read(check_timer1);
-    stopwatch1_start();
+    STOPWATCH1_LAP(check_timer1);
 }
 
 /* Takes over what the data of the chosen character says: motions, models, joints, weight. */
@@ -658,51 +658,40 @@ void player_step(void)
                 g->answer_wait--;
         }
         g->flag = w;
-        stopwatch1_read(&check_timer1[1]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[1]);
         player_set_ground();
         player_jump_attack_hit();
         player_jump_frames();
         player_start_action();
         player_run_action();
         player_follow_up();
-        stopwatch1_read(&check_timer1[2]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[2]);
         player_run_motion();
-        stopwatch1_read(&check_timer1[3]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[3]);
         player_move_step();
-        stopwatch1_read(&check_timer1[4]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[4]);
         player_turn_to_foe();
-        stopwatch1_read(&check_timer1[5]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[5]);
         armor_pieces_step();
-        stopwatch1_read(&check_timer1[6]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[6]);
         player_shed_armor();
-        stopwatch1_read(&check_timer1[7]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[7]);
         player_after_move();
-        stopwatch1_read(&check_timer1[8]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[8]);
         player_slide();
-        stopwatch1_read(&check_timer1[9]);
-        stopwatch1_start();
+        STOPWATCH1_LAP(&check_timer1[9]);
         if (!(board_switches & 0x20))
             player_make_pose();
     }
     if (board_switches & 0x20)
         player_make_pose();
-    stopwatch1_read(&check_timer1[14]);
-    stopwatch1_start();
+    STOPWATCH1_LAP(&check_timer1[14]);
     t = g->points;
     g->points = g->old_points;
     g->old_points = t;
     transform_32_points(g->mtx[0], g->points);
     transform_32_points(g->mtx[1], g->mid_points);
-    stopwatch1_read(&check_timer1[15]);
-    stopwatch1_start();
+    STOPWATCH1_LAP(&check_timer1[15]);
     g->flag |= 0x1000000;
 }
 

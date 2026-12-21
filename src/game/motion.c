@@ -9,6 +9,7 @@
 #include "moves.h"
 #include "coli.h"
 #include "task.h"
+#include "stopwatch.h"
 
 #define SWAP(bit) \
     t = (f & bit) ? -*a : *a; \
@@ -1416,10 +1417,8 @@ float vec_length_xyz(float x, float y, float z)
 void motion_unpack(int n)
 {
     g->keys_used = 0;
-    stopwatch1_read(&check_timer1[10]);
-    stopwatch1_start();
-    stopwatch1_read(&check_timer1[11]);
-    stopwatch1_start();
+    STOPWATCH1_LAP(&check_timer1[10]);
+    STOPWATCH1_LAP(&check_timer1[11]);
     {
         /* named through a local pointer here, so the table address is
            built at the point of use and the -1 stays in the index */
@@ -1427,8 +1426,7 @@ void motion_unpack(int n)
 
         motion_unpack_keys(0, 0x40, (int)g->nodes, &e[n - 1]);
     }
-    stopwatch1_read(&check_timer1[12]);
-    stopwatch1_start();
+    STOPWATCH1_LAP(&check_timer1[12]);
 }
 
 /* Gets everything ready for the fighter's new motion: fading over from the last pose, then the

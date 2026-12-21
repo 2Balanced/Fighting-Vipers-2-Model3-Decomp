@@ -6,9 +6,9 @@
 #   A row with five fields is a function, routine or table that differs: it starts at from + shift in
 #   the older image and is `older length` bytes long there. RESEARCH.md, "The older revision", says
 #   what differs in each. Variables in memory (from 0x293AA0 on) have the same address in both.
-# Made by scripts from the two images and the build's relocations. It is here because a build of the
-# older revision would need the older address of every name, and a tool that checks a source file
-# against the older image needs it too; nothing in the build reads it.
+# Made by scripts from the two images and the build's relocations. The build of the older revision
+# (tools/build.py --older) puts every piece of the sources where this list says, and
+# tools/match.py --older gives every name its older address from it. Today's build does not read it.
 #
 0x000000 0x005D30 +0
 0x005D30 0x00611C +0 964 pmg_apply_light

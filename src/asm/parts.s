@@ -73,7 +73,11 @@ func    debug_display_noop
     lwz     r3, 8(r1)
     lwz     r11, 4(r1)
     return
+    .ifdef FVIPERS2O
+    .space  24
+    .else
     .space  16
+    .endif
 
 # Empties the list of RAM objects. In the graphics board's polygon RAM they go from word 0x800 on.
 func    ramobj_reset

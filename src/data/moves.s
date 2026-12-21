@@ -9812,7 +9812,11 @@ move_SY_KI_MDKIR:                       # 821
 move_SY_KI_SYO_L:                       # 822
     move 0x94800000, 0x80, 0x80
       frames 16, 17, 46
+      .ifdef FVIPERS2O
+      attack 15, 2, 12, 0, 0, 3, 0, 0, 18, 23
+      .else
       attack 15, 2, 12, 0, 0, 3, 0, 0, 18, 15
+      .endif
       blow_kind 0x10000
       cancel 10, 1, 1
       events
@@ -18314,7 +18318,11 @@ move_DOWN_HEAD:                         # 1596
 move_SLIP_ELBO:                         # 1620
     move 0x84800000, 0, 0
       frames 16, 17, 45
+      .ifdef FVIPERS2O
+      attack 4, 1, 19, 0, 0, 0x10011
+      .else
       attack 4, 1, 16, 0, 0, 0x10011
+      .endif
       blow_kind 0x84000
       events
     at_hand 1, 0, 1, 10
@@ -18325,7 +18333,11 @@ move_SLIP_ELBO:                         # 1620
 move_SLIP_ELBO_ELBO:                    # 1635
     move 0x85800000, 0, 0
       frames 17, 18, 40
+      .ifdef FVIPERS2O
+      attack 5, 0, 24, 0, 0, 0x400002B
+      .else
       attack 5, 0, 14, 0, 0, 0x400002B
+      .endif
       blow_kind 0x80A00000
       events
     at_hand 1, 0, 1, 10
@@ -18336,7 +18348,11 @@ move_SLIP_ELBO_ELBO:                    # 1635
 move_SLIP_ELBO_ELBO_DP:                 # 1599
     move 0x87800000, 0, 0
       frames 10, 14, 32
+      .ifdef FVIPERS2O
+      attack 27, 1, 19, 49152, 0, 0x1B, 10, 0, 0, 24
+      .else
       attack 27, 1, 8, 49152, 0, 0x1B, 10, 0, 0, 24
+      .endif
       blow_kind 0xA00000
       events
     at_trail 1, 0, 255, 16, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0

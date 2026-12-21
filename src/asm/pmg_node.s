@@ -487,6 +487,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFF
     stwbrx  r0, 0, r2
+    .ifndef FVIPERS2O
     getw    r4, view_lod
     slwi    r4, r4, 3
     li32    r3, 0x800740
@@ -495,6 +496,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFFFF
     stwbrx  r0, 0, r2
+    .endif
     popf    f16, f17, f18, f19
     popf    f12, f13, f14, f15
     return

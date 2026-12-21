@@ -28,7 +28,11 @@ func    fx34_init
     mr      r29, r12
     li      r3, 0
     addi    r29, r29, -4
+    .ifdef FVIPERS2O
+    li      r4, 222                         # of the state's 2,112 words
+    .else
     li      r4, 0x840
+    .endif
     mtctr   r4
 .L_2F010:
     stwu    r3, 4(r29)
