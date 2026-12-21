@@ -42,7 +42,7 @@ void split_match_time(unsigned int t);
    of wins (draw_vs_diagram_of). In stage_numbers the stages of 3-B and 4-B have changed
    places: in course (random.c) they are 11 and 10. */
 
-char D_2927E0[4] = "\034";
+char cursor_text_3[4] = "\034";
 
 /* The fighters in the order of the page. */
 NumberName chara_numbers[] = {

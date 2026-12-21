@@ -39,7 +39,7 @@ func    fight_states_after_round
     li      r3, 0
     putb    r3, D_581504
     putb    r3, D_581507
-    putb    r3, D_581505
+    putb    r3, no_replay
     putb    r3, D_5816E0
     getb    r3, round_winner
     cmplwi  r3, 2
@@ -60,7 +60,7 @@ func    fight_states_after_round
     obj_off cpu0_ptr
     obj_off cpu1_ptr
     li      r3, 1
-    putb    r3, D_581505
+    putb    r3, no_replay
     setb    sub_mode_request, 16            # REPLAY_DSP
     b       .L_D974
 .L_D7FC:

@@ -29,7 +29,7 @@ extern Bookkeeping bookkeep;
 extern signed char credit_to_start, entry_costumes[4], entry_kept_cursors[4], entry_last_costumes[4];
 extern signed char entry_last_cursors[4];
 extern const signed char individual_settings[];
-extern char rank_st[][4], rank_nd[][4], rank_rd[][4], rank_th[][4], D_2796AC[][4];
+extern char rank_st[][4], rank_nd[][4], rank_rd[][4], rank_th[][4], cursor_text_2[][4];
 extern Entry *entry1_ptr, *entry2_ptr;
 extern unsigned int entry_still_times[2];
 extern Player *player0_ptr, *player1_ptr;

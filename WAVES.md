@@ -803,7 +803,7 @@ an address up to 1 KB before each was traced to the index that picks the entry. 
 their own tables, by a bound in the code or by the values the index can take, but one:
 `start_move` reads `attk_factor_limits[attk_point]`, eight pairs, and eleven attacks have the point
 8 or 9, so the first four words of `D_7ACF4` are read as floats (RESEARCH, "Slips of the original
-program"). Two bases near an entry were something else: 4 bytes before `D_2927E0` is
+program"). Two bases near an entry were something else: 4 bytes before `cursor_text_3` is
 `chara_numbers[vs_diagram_chara - 1]`, and the one in `billboard_step` is its own jump table.
 `low_memory` (0 to 0xFF) is used by the boot code at fixed addresses, never by its name.
 
@@ -823,8 +823,8 @@ what that is:
 | `emi_two_bears` to `emi_seven_bears`, `emi_bear_lists` | lists of two to seven of EMI's bears, and the list of the lists of one to eight |
 
 The 23 that keep their address: three cursor signs ("\034"), words like those of the debug windows
-(`D_7ACF4`), the fences in another numbering of the stages (`D_8DF94`), "JAPANESE" and "AMERICAN"
-(`D_2924DC`), two tables of angles beside `wall_jumps`, the words of the old test screens without
+(`D_7ACF4`), the fences in another numbering of the stages (`stage_fences`), "JAPANESE" and "AMERICAN"
+(`japanese_american_texts`), two tables of angles beside `wall_jumps`, the words of the old test screens without
 labels, a marker (0x12345678), "TEST" and a map of 8 by 4 letters, and numbers and zeros whose use
 nothing shows.
 
@@ -912,3 +912,28 @@ labels in `find_effect_list` were only reached from inside it and are local now.
 
 Everything else was read use by use, in both halves and in the older revision's variants; what
 the uses did not show kept its address, with a row in `variables.txt`.
+
+## The 64 that kept an address (2026-12-21)
+
+One more pass over the 64 variables and tables the sweep had left, one name at a time. For each
+a work table took its size and values, every use in both halves and both revisions with what the
+code does next, its neighbours in the image and in its file, what indexes it, and whether a known
+table has the same shape or the same values shifted.
+
+| Outcome | How many | Which |
+|---|---|---|
+| Named by evidence | 4 | `stick_angles_opposite` (the values of `stick_angles`, each half a turn on), `no_replay` (set on the one way that shows no replay), `test_screen_no` (a number of its own from fourteen screens of the test mode), `stage_fences` (27 pointers to the stages' fences) |
+| Named by the rules for texts | 5 | `test_text_8`, `cursor_text`, `cursor_text_2`, `cursor_text_3`, `japanese_american_texts` |
+| Named by its place | 1 | `test_tiles` |
+| Split | 1 | the two words at the end of `D_12055C` are `cleared_ram_bounds`, the bounds `clear_ram` has in its code |
+| Joined | 0 | |
+| Keeps its address | 54 | 40 that code touches, 14 that nothing points to |
+
+82 names made of an address are left: 10 empty functions, 54 variables and tables, 18 unused
+moves. RESEARCH.md has what each new name rests on, and for those that stay what is known and
+what would decide them. Most of the 54 are variables this program only clears: 26 of the 32 that
+are written and never read get nothing but a 0.
+
+The local model was asked once, for agree or a better name on eleven proposals and three that
+were to stay. It agreed with eight and argued against two, which then kept their address; two of
+its own names were not taken.

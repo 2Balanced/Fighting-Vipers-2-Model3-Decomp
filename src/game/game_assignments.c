@@ -72,7 +72,7 @@ char *difficulty_texts[] = {"VERY EASY", "EASY     ", "NORMAL   ", "HARD     ", 
 /* The countries of the option COUNTRY. */
 char *country_texts[] = {"JAPAN ", "U.S.A.", "EXPORT", "ASIA  "};
 
-char *D_2924DC[] = {"JAPANESE", "AMERICAN"};
+char *japanese_american_texts[] = {"JAPANESE", "AMERICAN"};
 
 /* The page GAME ASSIGNMENTS of the test mode. */
 void draw_game_assignments(void)

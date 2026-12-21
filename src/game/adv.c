@@ -69,7 +69,7 @@ char rank_th[][4] = {
     "\013",
 };
 
-char D_2796AC[][4] = {
+char cursor_text_2[][4] = {
     "\034",
 };
 

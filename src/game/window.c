@@ -77,7 +77,7 @@ int window_get_top(void);
 int window_open(int a, int idx);
 int window_open_main(void);
 
-char D_2742E8[8] = "\034";
+char cursor_text[8] = "\034";
 
 char *main_mode_name = 0;
 

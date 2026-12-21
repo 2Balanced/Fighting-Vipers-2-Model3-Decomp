@@ -108,7 +108,11 @@ entry   vs_finish
 
 entry   D_12055C
     .2byte  8192, 0
-    .4byte  0x300000, 0x798000
+
+# The memory clear_ram clears, from jtag_mask_none up to dma_buffer. clear_ram has both bounds in its
+# own code, and nothing reads these.
+entry   cleared_ram_bounds
+    .4byte  jtag_mask_none, dma_buffer
 
 # What the book-keeping record holds at the first start. "SEGA", 0x8221 and 0x312 are checked at every
 # start.

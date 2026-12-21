@@ -233,9 +233,9 @@ const WallJump wall_jumps[] = {
     {0, 0, 1226 /* TA_JUMP_SAN */},
 };
 
-/* Not used: an angle by four bits, of which the highest one set decides. The bits come in opposite
-   pairs, 8 and 4, 2 and 1, as those of the stick do; what was to index it is not known. */
-const unsigned short D_A19F0[] = {
+/* Not used: by the four bits of the stick, of which the highest one set decides, the angle half a
+   turn from the one stick_angles (control.s) has for that direction. */
+const unsigned short stick_angles_opposite[] = {
     0, 0, 32768, 32768, 49152, 49152, 49152, 49152, 16384, 16384, 16384, 16384, 16384, 16384,
     16384, 16384,
 };

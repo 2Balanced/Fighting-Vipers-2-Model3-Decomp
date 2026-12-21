@@ -204,7 +204,7 @@ entry   test_state_25                       # test state 25
     b       test_state_done
     # state 16: prepares the clock
 entry   test_state_16                       # test state 16
-    setb    D_58FD9C, 92
+    setb    test_screen_no, 92
     li      r3, 3
     putb    r3, clock_cursor
     putb    r3, clock_cursor_old
@@ -348,7 +348,7 @@ entry   test_state_17                       # test state 17
     putb    r3, clock_cursor
     putb    r3, clock_cursor_old
     setb    test_page_no, 0
-    setb    D_58FD9C, 92
+    setb    test_screen_no, 92
     b       test_state_done
 .L_F528:
     li      r3, 90
@@ -364,15 +364,15 @@ entry   test_state_17                       # test state 17
     putb    r3, clock_cursor
     putb    r3, clock_cursor_old
     setb    test_page_no, 1
-    setb    D_58FD9C, 94
+    setb    test_screen_no, 94
     b       test_state_done
 .L_F594:
     setb    test_page_no, 2
-    setb    D_58FD9C, 96
+    setb    test_screen_no, 96
     b       test_state_done
 .L_F5B0:
     setb    test_page_no, 3
-    setb    D_58FD9C, 98
+    setb    test_screen_no, 98
     b       test_state_done
 .L_F5CC:
     setb    sub_mode_request, 0
@@ -403,7 +403,7 @@ entry   test_state_29                       # test state 29
     bl      draw_all_initialize
     b       test_state_done
 entry   test_state_30                       # test state 30
-    setb    D_58FD9C, 108
+    setb    test_screen_no, 108
     addb    sub_mode_request, 1
     b       test_state_done
     # state 31: clears the bookkeeping on the test button
@@ -443,7 +443,7 @@ entry   test_state_32                       # test state 32
     getw    r3, camera_ptr
     li      r4, 5
     stb     r4, 0xE2(r3)
-    setb    D_58FD9C, 50
+    setb    test_screen_no, 50
     obj_start control_ptr, control
     obj_start coli_ptr, coli
     bl      effects_restart
@@ -476,7 +476,7 @@ entry   test_state_34                       # test state 34
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
     putb    r4, who_plays
-    setb    D_58FD9C, 52
+    setb    test_screen_no, 52
     addb    sub_mode_request, 1
     # state 35: chooses the motion test_motion_no and plays it
 entry   test_state_35                       # test state 35
@@ -604,7 +604,7 @@ entry   test_state_36                       # test state 36
     putw    r16, test_model_no
     putb    r16, D_581726
     putb    r16, test_guard_frames
-    setb    D_58FD9C, 54
+    setb    test_screen_no, 54
     addb    sub_mode_request, 1
     # state 37: shows the model test_model_no, moved and turned by the buttons
 entry   test_state_37                       # test state 37
@@ -916,7 +916,7 @@ entry   test_state_38                       # test state 38
     obj_off player1_ptr
     getb    r3, stage_no
     putb    r3, test_stage_no
-    setb    D_58FD9C, 56
+    setb    test_screen_no, 56
     addb    sub_mode_request, 1
     # state 39: chooses the stage
 entry   test_state_39                       # test state 39
@@ -986,7 +986,7 @@ entry   test_state_40                       # test state 40
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
     putb    r4, who_plays
-    setb    D_58FD9C, 58
+    setb    test_screen_no, 58
     addb    sub_mode_request, 1
 entry   test_state_41                       # test state 41
     b       test_state_done
@@ -1015,7 +1015,7 @@ entry   test_state_42                       # test state 42
     stb     r5, 0x56(r3)
     stb     r5, 0x56(r4)
     putb    r5, who_plays
-    setb    D_58FD9C, 60
+    setb    test_screen_no, 60
     addb    sub_mode_request, 1
 entry   test_state_43                       # test state 43
     b       test_state_done
@@ -1045,14 +1045,14 @@ entry   test_state_44                       # test state 44
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
     putb    r4, who_plays
-    setb    D_58FD9C, 64
+    setb    test_screen_no, 64
     addb    sub_mode_request, 1
 entry   test_state_45                       # test state 45
     b       test_state_done
 entry   test_state_46                       # test state 46, test state 47
     blr
 entry   test_state_48                       # test state 48
-    setb    D_58FD9C, 68
+    setb    test_screen_no, 68
     addb    sub_mode_request, 1
     # state 49: changes bits of video_mode_bits and sends them to the graphics chips
     # (real3d_set_video_mode)
@@ -1128,7 +1128,7 @@ entry   test_state_49                       # test state 49
 entry   test_state_50                       # test state 50
     li      r3, 0
     putb    r3, D_581502
-    setb    D_58FD9C, 70
+    setb    test_screen_no, 70
     addb    sub_mode_request, 1
 entry   test_state_51                       # test state 51
     pushm   16

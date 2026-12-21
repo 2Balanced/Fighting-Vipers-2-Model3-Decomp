@@ -107,10 +107,10 @@ zero padding between them:
 - 34 tables and texts that nothing points to (WAVES.md, "Tables that nothing points to") look like
   what an earlier state of the program left: a skeleton FV2BASE that no fighter uses
   (`fv2base_joints`), the fences by stage in another numbering of the stages (FINISH05 before
-  FINISH00, the ADV stages as SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2; `D_8DF94`), copies of
+  FINISH00, the ADV stages as SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2; `stage_fences`), copies of
   `wall_jumps` and `quarter_yangs`, the rows and input bits of the old test screens, words like
   those of the debug windows that no code draws (`D_7ACF4`), "JAPANESE" and "AMERICAN" beside the
-  four countries (`D_2924DC`), lists of one to eight of EMI's bears (`emi_bear_lists`) and what
+  four countries (`japanese_american_texts`), lists of one to eight of EMI's bears (`emi_bear_lists`) and what
   TOKIO's second cloth would not go through (`tokio_cloth_1_solids`). `fvipers2o` has all of them
   too. The compiled code ends with the linker's global offset table, empty (`global_offset_table`:
   blrl and three zeros), and after the list of the tasks' work areas stands the size of all of them
@@ -398,7 +398,7 @@ as the first line: only the older revision uses `top` again, and today's image i
   constants in the first. And one place in the assembly half is aligned to 32 bytes
   (`ramobj_reset`): with a shift of 232 before it and 224 after it, nothing else between
   0x6C60 and there is aligned to 16 or more.
-- The tables whose names are still addresses (`D_A19F0`, `D_B1F68`, `D_B21D0`, `D_279678`, and the
+- The tables whose names are still addresses (`D_B1F68`, `D_B21D0`, `D_279678`, and the
   other unused ones) are the same in the older revision, and nothing more uses them
   there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
 
@@ -1141,8 +1141,9 @@ What keeps its address, and why:
   the light sign that nothing calls, `D_58FDB7` is always 3 and read once, `D_7AC38` exchanges a
   field that nothing sets, and nothing is read or written in `D_124E9C` and `D_1250D8`. No debug
   window shows any of them.
-- 22 tables and texts that nothing points to. `D_A19F0` holds four angles by a mask of four bits
-  in opposite pairs, as the stick's bits are, but nothing reads it in either revision. `D_B1F68`
+- 22 tables and texts that nothing points to. `D_A19F0` (since: `stick_angles_opposite`) holds
+  four angles by a mask of four bits in opposite pairs, as the stick's bits are, but nothing reads
+  it in either revision. `D_B1F68`
   is a vector 1 long and a triple that is 121, 231 and 2 of 255; no other table has those numbers.
   `D_B21D0` is two zeros and `D_279678` a zero in the state of the selection screen.
 - 18 moves in `src/data/moves.s` that no number leads to: a move has its name from the motion of
@@ -1150,6 +1151,61 @@ What keeps its address, and why:
 
 `symbols.txt` names its units as the sources do now, so `tools/fv2.py` lets a name stand in
 both lists at one address.
+
+Done 2026-12-21: the 64 variables and tables that kept an address, one at a time (WAVES.md, "The
+64 that kept an address"): for each its shape and values, every use in both revisions, its
+neighbours in the image and in its file, and known tables of the same shape. 10 have a name now,
+one more was split, and 54 keep their address.
+
+| Name | Was | What it rests on |
+|---|---|---|
+| `stick_angles_opposite` | `D_A19F0` | Sixteen angles by four bits in opposite pairs, the highest one set deciding. For each single bit the angle is the one of `stick_angles`, which `control_step_player` reads by the stick's four bits, turned half round: 0 for 0x8000, 0x8000 for 0, 0xC000 for 0x4000, 0x4000 for 0xC000 |
+| `no_replay` | `D_581505` | REPLAY_INT clears it and sets it to 1 only on the way that starts no replay and asks for VIC_INT at once. It lies beside `replay_done`. Nothing reads it |
+| `test_screen_no` | `D_58FD9C` | Fourteen screens and pages of the test mode put a number of their own there when they open (50 to 70, 92 to 98 for the clock and its pages, 108), and the unread block behind the old test screens begins with eight more of the kind, 74 to 88. It lies behind `sub_mode_request`. Nothing reads it |
+| `stage_fences` | `D_8DF94` | 27 pointers, each to the fence of one stage (`western_fence` ...), in another numbering of the stages; the stage records hold the pointers that are used |
+| `cleared_ram_bounds` | the two words at the end of `D_12055C` | 0x300000 and 0x798000, `jtag_mask_none` and `dma_buffer`: the two bounds `clear_ram` has in its own code. The source writes them as those two names. The two halves before them, 8192 and 0, stay `D_12055C` |
+| `test_text_8` | `D_1156D4` | By the rule for texts: "TEST", the eighth text of that word |
+| `cursor_text`, `cursor_text_2`, `cursor_text_3` | `D_2742E8`, `D_2796AC`, `D_2927E0` | By the rule for texts without words: each holds only the sign of the cursor, as `test_cursor_text` and the others that code draws |
+| `japanese_american_texts` | `D_2924DC` | Its two texts, as `off_on_texts` beside it is named; no option shows them |
+| `test_tiles` | `D_1156DC` | Positional: it follows `test_text_8` and has the shape of a tile map of 8 by 4. Nothing says who drew it |
+
+Nothing was joined: no two of the 64 are parts of one structure or array that the code shows.
+`D_279633` to `D_279636`, `D_581694` to `D_581697` and the pairs beside `rounds_won_1` are
+cleared one after another and never used together.
+
+What keeps its address, and what would decide it:
+
+- 32 variables that are written and never read (`D_27492C`, `D_27962A` ... `D_279636`,
+  `D_279652`, `D_581462`, `D_581463`, `D_58149F`, `D_581502`, `D_581504`, `D_581507`, `D_581689`,
+  `D_581694` ... `D_581697`, `D_5816BC`, `D_5816D4`, `D_5816D7`, `D_5816E0`, `D_581710`,
+  `D_581726`, `D_5817FB`, `D_5817FF`, `D_581814`, `D_581818`, `D_581834`). All but six get only
+  a 0; `D_279652` gets 15, `D_581689` 5, `D_5816D7` 2, `D_581814` and `D_581818` 0.01 and
+  `D_581834` 0.000026. Neither revision reads them by name and no debug window shows them. Only a reader could
+  say what they are, and this program has none: another version of the game might.
+- `D_581691` and `D_581693` are compared with each other where the second player joins or goes
+  on, and never written; `D_5816A6` and `D_5816B8` are read by `sign_build_message_queue`, which
+  nothing calls, and lie under `input_history_text`; `D_58FDB7` is always 3, and 1 would leave
+  out the worth of a SUPER K.O.; a writer would decide each.
+- `D_7AC38` exchanges the fighter's byte 0x1A78 for a mirrored fighter. Nothing sets that byte,
+  and the table is no exchange of pairs (2 gives 3, 3 gives 8), so it does not mirror a known
+  numbering as `attk_unit_mirrored` does. `D_124E9C` and `D_1250D8` are 16 bytes for each solid
+  and 12 for each swinging piece that the cloth routines step through without reading or
+  writing.
+- 14 tables that nothing points to. `D_1190C` is a mixed block, eight numbers and the words of
+  the old test screens; `D_7ACF4` is 22 words of hits, throws and stances of which only two
+  speak of damage, so no one word covers it; `D_7AAD0` is a 16 behind `pol_num_low`, perhaps its
+  old upper bound, with only its place to say so; `D_EE0C0` is 0x12345678 behind the last list of
+  sounds; `D_12055C` is 8192 and 0; `D_B1F68` is a vector 1 long and a triple of 121, 231 and 2
+  of 255, like a light's direction and colour, and no other table has those numbers; `D_279BEC` is
+  0x8000000 to 0xB000000 and `D_293A94` 0x10000000 and 0x1C000000, and nothing shows a use for
+  either; `D_274A20` is 1867, the motion M_ONLY_BUKI, among the settings of the motion
+  viewer, whose lines do not show it; `D_274FF4` is 0.8 between two numbers a debug window shows
+  (speed- and kao MAX); `D_11573C`, `D_274648`, `D_279678` and `D_B21D0` are zeros.
+
+The local model gave a second opinion on eleven proposed names and three that were to stay: it
+agreed with eight, and it was right that `D_7ACF4` and `D_1190C` should keep their address. Its
+`pol_num_high` for `D_7AAD0` was not taken, with one sign only, nor `test_map_data` for
+`test_tiles`: the tile maps here are named `tiles_`.
 
 Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
 and the tables that keep their address, the 2D graphics).

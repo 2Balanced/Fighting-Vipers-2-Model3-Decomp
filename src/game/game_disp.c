@@ -13,7 +13,7 @@ register Player *g asm("r14"), *g2 asm("r15");
 
 typedef void (*Fn)(void);
 
-extern char D_2742E8[], *main_mode_name, *sub_mode_name;
+extern char cursor_text[], *main_mode_name, *sub_mode_name;
 extern int irq_interval_ticks, irq_length_ticks, frame_delay_ticks, frame_length_ticks, irq_last_start;
 extern int irq_start, irq_end, frame_end, layer_priority, fight_tiles_requested, config_flags;
 extern int tile_colors_requested;
