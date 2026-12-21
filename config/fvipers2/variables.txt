@@ -5724,7 +5724,7 @@
 0x0A13D8 attk_scales f32[5] How much larger the balls of the part that strikes become (attk_scale), by the second byte of the command
 0x0A13EC move_command_sizes u8[28] How many bytes each command in the data of a motion takes
 0x0A1408 turn_rules TurnRule[10] The ten ways in which a fighter may turn: the most in a frame, the largest difference, and what happens beyond that
-0x0A1444 wall_jumps_2 WallJump[16] The same 16 entries as wall_jumps (fight_states.c), which jump_off_wall reads; nothing reads this copy, in fvipers2o neither
+0x0A1444 wall_jumps_2 WallJump[16] The same 16 entries as wall_jumps (action.c), which jump_off_wall reads; nothing reads this copy, in fvipers2o neither
 0x0A14C4 nearest_quarter s8[16] By the upper four bits of an angle, the nearest of the four directions in quarter_yangs
 0x0A14D4 quarter_yangs u16[4] The four directions as angles
 0x0A14DC grace_hand_film s16[8] The models of GRACE's hand in shape 7 of event_hand, shown in turn for two frames each; then the hand gets shape 1
@@ -5732,8 +5732,8 @@
 0x0A17D0 actions Action[52] What a fighter can do, by the numbers in command and action: the routine that starts it and the one that runs in every frame
 0x0A1970 wall_jumps WallJump[16] How a fighter comes off a wall, by kind: the speed that is left, how many frames longer it stays in the air, a motion
 0x0A19F0 D_A19F0 u16[16] Angles by the upper four bits of an angle: 0 for 0 and 1, 32768 for 2 and 3, 49152 for 4 to 7, 16384 for 8 to 15. Nothing reads it
-0x0A1A10 D_A1A10 u8[16] A quarter, 0 to 3, by the upper four bits of an angle, like nearest_quarter (turns.c) one step later: 0 for 0 to 2, 1 for 3 to 6, 2 for 7 to 10, 3 for 11 to 14, 0 for 15. Nothing reads it
-0x0A1A20 quarter_yangs_2 u16[4] The four directions as angles, 0, 16384, 32768 and 49152, the same as quarter_yangs (turns.c); nothing reads this copy
+0x0A1A10 D_A1A10 u8[16] A quarter, 0 to 3, by the upper four bits of an angle, like nearest_quarter (player.c) one step later: 0 for 0 to 2, 1 for 3 to 6, 2 for 7 to 10, 3 for 11 to 14, 0 for 15. Nothing reads it
+0x0A1A20 quarter_yangs_2 u16[4] The four directions as angles, 0, 16384, 32768 and 49152, the same as quarter_yangs (player.c); nothing reads this copy
 0x0A1A28 walls_behind u8[16] By the upper four bits of a fighter's direction, the walls behind it: 1, 2, 4 and 8 are the walls 0 to 3
 0x0A1DC8 chest_axes Vec3[2] The two axes of the chest that facing_of_axes looks at: the second one if the first points up or down
 0x0A1DE0 foot_axes Vec3[2] The same for a foot
@@ -7598,6 +7598,7 @@
 0x274394 window_open_pressed s32 Punch pressed twice opens the main window: 1 after the first time
 0x274398 window_open_frames s32 How many frames ago that was; after 30 it doesn't count any more
 0x27439C motion_names char** The names of the motions in the data ROM, by number
+0x2743A0 windows_unused_word s32 0, between motion_names and window_line_no; nothing reads or writes it
 0x2743A4 window_line_no u32 window_draw: the number of the line it draws; only written
 0x2743A8 windows_open s32 How many debug windows are open; only written
 0x2743AC window_front_no s32 The number of the debug window that has the keys, or -1; only written
@@ -7988,6 +7989,7 @@
 0x27963A round_timer_blink u8 The last seconds of a round: the time is hidden while the lowest bit is set
 0x27963B streak_line_text u8 The champion's line at the top, from the second win on: 0 CHAMPION, 1 the wins in a row
 0x27963C join_line_text u8 Which of its texts draw_join_line shows
+0x27963D status_unused_byte s8 0, between join_line_text and continue_blink; nothing reads or writes it
 0x27963E continue_blink u8 CONTINUE: changes every 64 frames; which of two texts is shown
 0x27963F flicker_colors_step u8 The lowest bit chooses flicker_colors_0 or _1
 0x279640 sudden_death_noted u8 1 once note_sudden_death was called, until the results of the rounds are cleared
@@ -8004,13 +8006,12 @@
 0x279656 name_glow_step u8 glow_name_colors: the place in name_glow
 0x279657 name_colors_loaded u8 1 once the colours for the name entry are loaded; from then on its letters glow
 0x279658 rank_marks_old char[4][4] A copy of the four signs rank_st to rank_th; nothing uses it
-0x279668 entry_cursors s8[2] By player: the place of the cursor on the selection screen, 0 to 14; fighter_at_cursor has the fighters
-0x279669 entry_cursor_2 s8 Player 2's place in entry_cursors, as entry_show_fighters reads it
-0x27966C entry_last_cursors BytePair[2] By player: entry_cursors in the last frame
-0x279670 entry_costumes BytePair[2] By player: the costume, 0 or 1
-0x279674 entry_last_costumes BytePair[2] By player: entry_costumes in the last frame
+0x279668 entry_cursors s8[4] By player: the place of the cursor on the selection screen, 0 to 14; fighter_at_cursor has the fighters. Two players, four bytes: the last two are never used
+0x27966C entry_last_cursors s8[4] By player: entry_cursors in the last frame; two players, four bytes
+0x279670 entry_costumes s8[4] By player: the costume, 0 or 1; two players, four bytes
+0x279674 entry_last_costumes s8[4] By player: entry_costumes in the last frame; two players, four bytes
 0x279678 D_279678 s32 0, in the state of the selection screen between entry_last_costumes and entry_kept_cursors; nothing reads it
-0x27967C entry_kept_cursors BytePair[2] By player: where entry_keep_cursors, which nothing calls, keeps entry_cursors
+0x27967C entry_kept_cursors s8[4] By player: where entry_keep_cursors, which nothing calls, keeps entry_cursors; two players, four bytes
 0x279680 entry_start_x f32[2] By player: select_start_x whenever another fighter is chosen; only written
 0x279688 entry_decide_times s32[2] By player: entry_timer when they decided, 0 before
 0x27968C entry_decide_time_2 s32 Player 2's time in entry_decide_times

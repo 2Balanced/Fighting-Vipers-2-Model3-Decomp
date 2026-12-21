@@ -146,9 +146,9 @@ Found while its routines were given names; the files say more.
   Every stage has a list of the ones it uses.
 
 ### What is where in the C half
-The C functions stand in the order of the original files, so neighbours belong together. Where
-one subject ends and the next begins is read off the names; the borders of the files themselves
-are not known.
+The C functions stand in the order of the original files, so neighbours belong together. This
+table is the first reading, by subject; "The files of the C half" below has what the constants
+and the calls show about the files themselves, and `src/game/` follows that.
 
 | From | What |
 |---|---|
@@ -184,6 +184,70 @@ are not known.
 | 0x7245C | The ending and its replays |
 | 0x72DA0 | The film of the attract mode |
 | 0x74410 | The errors the test port finds; the billboard on the cabinet |
+
+### The files of the C half
+`src/game/` has the game's C as 56 files, each with its functions in address order and its
+constants, tables and variables among them. `config/fvipers2/files.txt` is the map: what each file
+holds, and for each of the 55 borders what shows it.
+
+**What shows a border.** Each file of the original had its own `.rodata`, `.data` and `.bss`, laid
+out in the order of the files. This compiler keeps a text or the first values of an array once per
+file and a float once per function, and it puts a `crxor` before a call that has no prototype in
+sight; the assembler of the time rounded each section of a file up to its alignment. So a text that
+appears twice, a constant out of order, a block that does not end on its alignment, and a call
+with a prototype before one without all say where a file ended. 7 borders are decided that way
+(one place fits), 6 more must exist somewhere in a range, 6 have only soft signs (zero bytes that
+a border would explain), and 36 are by subject alone: there the rules allow one file, or the
+border anywhere in a range. Inside the files the rules rule out a border at 174 of the 1,068
+places between two functions. The names of the files are ours.
+
+**What putting the files together needed beyond the map.**
+- *The three register variables in every file.* `cur` (r12), `g` (r14) and `g2` (r15) are declared
+  at the top of all 56 files, also where no function uses them: every function gives its code
+  that way, 16 files hold functions that need each of the three, and the count of free registers
+  decides what the loop pass hoists. So the original's files all included one header with the
+  three. The flag `-ffixed-12`, which had stood in for it, is gone; no file has a `FLAGS` line.
+- *demo_draw_fighter_things* was the one function that seemed to need r12 free. It is in the file
+  in a form that gives its code with the three declared, a statement expression around one
+  variable: a stand-in, surely not the original (MATCHING.md, "Stand-ins", with what was tried).
+- *One declaration for each name.* The functions of the files had declared 549 names in two or
+  more ways while each was matched alone. A search tried, for each, every declaration in use
+  and kept one only when the file still gave the image; 542 came out that way, 7 by hand. Most
+  agree on one declaration as they stand. 20 functions got the return type their callers need.
+  76 names are still used through a cast in one function or more (98 pairs of a name and a
+  function, 41 of them calls): a call whose int and float arguments come in another order than
+  the definition takes them, an array read with another sign or as a structure. Each is a place
+  where the original's declaration is not known (MATCHING.md, "Calls and prototypes").
+- *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
+  jtag_shift_data are defined in the old style, because later functions of their files call them
+  without a prototype in sight. draw_model_if_visible declares pmg_draw_model inside its body for
+  the same reason, as it did before.
+- *First values that functions share.* glow_super_ko_page_colors and capsule_draw_surroundings had
+  reached another function's array by a name (`shared.txt`). Each now writes the values out
+  itself, and the compiler keeps them once. The 17 shared texts are plain texts again.
+  `shared.txt` is gone; the six error numbers that jtag_check_chips loads like addresses are `SYM`
+  lines in `jtag.c`.
+- *Zero bytes no border explains.* Two are variables nothing uses (`windows_unused_word`,
+  `status_unused_byte`). The third pair is the end of `entry_cursors`, an array of four bytes like
+  the four beside it, which are arrays of `signed char` now instead of pairs; `entry_cursor_2` was
+  its second byte.
+- *bookkeep_assignment* is the structure `Settings` in `game_assignments.c`, and the five
+  functions that had flipped a byte of it by its offset name the field.
+
+**What the build does about the rounding.** Today's assembler does not round a section up. The
+build never relied on that: every file names the address of its code, constants and data, and
+the link script sets the address before each block and fills what lies between with zeros.
+
+**How it was checked.** Each file was generated from the per-function sources and compiled
+before it went in, with every relocation resolved against the image (a compare that masks them
+misses a pointer to another element size; two such cases came out when the files went into the
+build, check_timer1 and player_pads). The files went in one at a time, or together where two of
+them shared an old file, with a build of the whole image after each. All 1,124 functions also give
+their code alone, cut out of their file by `tools/funcs.py`.
+
+**What stays open.** The 36 borders by subject and the 6 with soft signs; the files' names; the
+76 names behind a cast and the stand-in; and 532 bytes of constants and 70 of data that no rule
+and no use ties to a file (`place` in the map).
 
 ### Slips of the original program
 A matching build keeps these too. The routines' comments say more.
@@ -366,7 +430,7 @@ are in `include/player.h`.
 | `game_flags` | Flags of the game: 0 the copyright text is wrong, 1 the test button was pressed, 2 the survival mode can be chosen, 3 the ending follows, 5 the film runs, 22 there is a new champion, 23 and 24 the loser came back, 25 a single player went on and 26 start was pressed in the attract mode (both without effect), 27 the deciding round after a draw, 28 and 29 player 2 and player 1 have paid, 30 the match is over, 31 the time is up |
 | `who_plays`, `champion` | Who plays (1, 2, or 3 for both), and who won the last match of two players |
 | `last_player`, `last_player_before` | The player who began, went on or won last, and what stood there before |
-| `match_no`, `course_way` | Number of the match (8 the bonus stage, 9 the last one), and which way the course takes (`src/data/course.c`) |
+| `match_no`, `course_way` | Number of the match (8 the bonus stage, 9 the last one), and which way the course takes (`course` in `src/game/random.c`) |
 | `survival_mode` | Survival mode: the number of its player, else 0 |
 | `round_no`, `rounds_to_win` | Number of the round, and how many it takes to win. `rounds_won_1` and `rounds_won_2` count those won by player 1 and 2 |
 | `game_timer` | Time left in the round, 64 to the second |
@@ -667,8 +731,8 @@ Wave 3 added (0x84-0x100):
   `a - 15 - v` into `a - (v + 15)` (0x424E0).
 - The printf part of the libc (0x3DEF0-0x3F5FC) follows Berkeley's `doprnt.c` of 1988:
   0x3E930 is its `exponent()`.
-- r12 is reserved in the default flags (`-ffixed-12`): only demo_draw_fighter_things
-  uses it as a scratch register (see wave 4 below).
+- r12 was reserved in the default flags (`-ffixed-12`) while every function had a file of
+  its own. Now each file declares `cur`, and the flag is gone ("The files of the C half").
 - fold rewrites `x < C` as `x <= C-1` and `x >= C` as `x > C-1` for C > 0,
   so a `cmpwi 6` + `blt` was never `x < 6` on a constant: a range of modes
   tested that way is a switch with case lists (0x653BC), a single test a
@@ -725,10 +789,10 @@ Shared constant pools. Each original source file had one `.rodata` pool for
 all its functions, so a function's constants can sit after another
 function's: light_pulse's -0.01f follows light_swing_by_time's 1.0f at 0xB41B0. Compiled
 alone, light_pulse places them from its own start and cannot match; one file
-holding both functions (`src/game/f71994.c`, FUNC size covering the two)
+holding both functions (then `src/game/f71994.c`, FUNC size covering the two; `src/game/shadow.c` today)
 matches, and `wave.py` counts every unit inside a file's FUNC range as
 claimed. player_part_factors needed the same: its pool starts with coli_bodies's
-constant at 0xA1660, so `src/game/f455d4.c` holds the seven functions from there on.
+constant at 0xA1660, so one file held the seven functions from there on (then `src/game/f455d4.c`; `src/game/coli.c` today).
 
 The near misses of this wave (player_sidestep_limit, texture_page_word,
 event_throw_camera and event_run_to_foe) all match now; MATCHING.md names the cause of
@@ -741,7 +805,7 @@ the listing shows. In short, what was new about the compiler itself:
 
 - `-G0` is a default flag now. Without it this cc1 moves objects of up to 8 bytes
   to `.sdata`; the original keeps them in line in `.data` and `.rodata`
-  (0x292504 and 0xB2F20 in `f6e0e8.c`, the first file with its own `.data`). It
+  (0x292504 and 0xB2F20, draw_coin_settings in `src/game/coin_assignments.c`, the first with its own `.data`). It
   changes no other file.
 - r12 is kept free by the header's `register` declaration, not by a compiler
   flag: demo_draw_fighter_things matches only with r12 free, so its file did not include
@@ -749,6 +813,8 @@ the listing shows. In short, what was new about the compiler itself:
   that need it are draw_picture_clipped, draw_tiles, draw_tiles_clipped, pad_repeat,
   event_next_on_buttons, player_find_ground, texture_load, texture_load_first and
   random_fighters_reset. `-ffixed-12` stands in for the header.
+  (Corrected since: its file does include the header. The function's own form was the
+  cause; see "The files of the C half".)
 - Register allocation, scheduling and cse were read in the compiler's source, and
   most near misses then had one exact cause (reference counts, variables set
   once or twice, labels that stop cse, the local allocator's sort of three
@@ -763,10 +829,10 @@ the listing shows. In short, what was new about the compiler itself:
   now.
 
 ### How to run
-The 15 files now live in `src/game/` (see README.md for the full build).
+The 15 functions are in the files of `src/game/` now (see README.md for the full build).
 ```
-py -3.14 -I tools/match.py src/game/f*.c    # build + side-by-side diff
-py -3.14 -I tools/score.py src/game/f*.c    # table of exact words
+py -3.14 -I tools/match.py src/game/*.c    # build + a verdict for each function, with the words that differ
+py -3.14 -I tools/score.py src/game/*.c    # table of exact words, a row for each file
 ```
 Both default to `gcc-960510-sega`; `--cc1 TAG` picks another build.
 - `tools/gcc/build_hand.sh` (2.7-era trees) and `build_ac.sh` (2.8 / egcs):
@@ -843,10 +909,12 @@ read all the same: the boot code uses words of `low_memory` at fixed addresses, 
 reads the first words of `D_7ACF4` past the end of a table ("Slips of the original program"). The
 older revision has all 40, with the same bytes but for pointers that moved.
 
+Done 2026-12-20: source files as in the original ("The files of the C half"; WAVES.md, "The files
+of the C half"). `src/game/` has 56 files in place of 1,061, with the 55 table files that belonged
+to them; `config/fvipers2/files.txt` is the map. 7 of the 55 borders are decided by the constants
+and the calls, 6 must exist somewhere in a range, 42 are by subject or by soft signs.
+
 Next, in no fixed order:
-1. Source files as in the original, by their constant pools and by the order of the
-   functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
-   that functions of one such file shared.
-2. The older revision (`fvipers2o`) against this one: which functions changed.
-3. The last 23 functions without a name: 15 empty ones, three that send numbers to the
+1. The older revision (`fvipers2o`) against this one: which functions changed.
+2. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

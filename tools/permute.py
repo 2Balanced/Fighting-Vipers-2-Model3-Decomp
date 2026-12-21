@@ -7,14 +7,16 @@ makes such changes at random, compiles each result, keeps what comes closer to t
 original (and some of what stays level), and stops at a byte match. Whatever matches is
 then simplified: casts and temporaries that make no difference are taken out again.
 
-usage: py -3.14 -I tools/permute.py FILE.c ... [--seconds 120] [--workers 8] [--seed 1]
+usage: py -3.14 -I tools/permute.py FILE.c[:FUNCTION] ... [--seconds 120] [--workers 8] [--seed 1]
        py -3.14 -I tools/permute.py --wave 4 [--seconds 120]   every miss of a wave that has
                                                              no file yet, from all its drafts
        py -3.14 -I tools/permute.py --roundtrip FILE.c ...   parse and print back, then
                                                              compare (a test of the parser)
 Results go next to each file as FILE.perm.c (only when something better was found), or
 for a wave to build/fvipers2/wave<N>/perm/.
-The source must be one function definition after its typedefs and externs, as in src/.
+The source must be one function definition after its typedefs and externs. Of a file with many
+functions name one, as src/game/player.c:player_step: it is taken alone (tools/funcs.py), and the
+results go to build/<version>/alone/, to be carried over into the file by hand.
 New temporaries are declared with __typeof__; give them real types before keeping a file.
 """
 import argparse
@@ -30,6 +32,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import funcs  # noqa: E402
 import fv2  # noqa: E402
 import wave  # noqa: E402
 
@@ -1854,6 +1857,8 @@ def main():
     a = ap.parse_args()
     ctx = wave.Ctx()
     files = [f for pat in a.files for f in (sorted(glob.glob(pat)) or [pat])]
+    # FILE.c:FUNCTION is that function alone, written to build/<version>/alone/ (tools/funcs.py)
+    files = [funcs.alone(f, os.path.join(fv2.BUILD, "alone")) for f in files]
     work = os.path.join(fv2.BUILD, "permute", str(os.getpid()))     # its own: runs may overlap
     ccs = [wave.Compiler(ctx, os.path.join(work, f"w{i}")) for i in range(a.workers)]
     won = 0
@@ -1890,7 +1895,7 @@ def main():
             jobs.append((p, u, open(p, encoding="utf-8").read(), s.flags, s.syms))
         if a.wave:
             for p, u, drafts in wave_misses(ctx, a.wave, set((a.only or "").split(",")) - {""}):
-                jobs.append((p, u, drafts, list(fv2.DEFAULT_CFLAGS), None))
+                jobs.append((p, u, drafts, list(fv2.DRAFT_CFLAGS), None))
         files = jobs
         for p, u, code, flags, syms in jobs:
             t0 = time.time()

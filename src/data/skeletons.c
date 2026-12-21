@@ -5,7 +5,7 @@
 
    One for each set of models, with the names the bones had in the modelling program. A bone has
    its depth in the tree, how its angles are read, its place, angles and scale from the bone
-   before it, and the list of the bones that hang on it (bone_children.c). No fighter uses the
+   before it, and the list of the bones that hang on it (src/game/motion.c). No fighter uses the
    first one, FV2BASE. */
 
 extern unsigned char children_1[];

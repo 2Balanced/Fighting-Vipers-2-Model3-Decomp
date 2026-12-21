@@ -1,7 +1,9 @@
 """Score built functions against the ROM: exact words, words equal once register
 numbers are ignored, and whether the instruction multiset is the same (pure reorder).
 
-usage: py -3.14 -I tools/score.py [--cc1 TAG] src/game/f*.c   (run match.py first)
+usage: py -3.14 -I tools/score.py [--cc1 TAG] src/game/*.c   (run match.py first)
+
+One row for each file: a file with several functions is scored as a whole, at the file's address.
 """
 import glob, os, re, sys, collections
 from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN

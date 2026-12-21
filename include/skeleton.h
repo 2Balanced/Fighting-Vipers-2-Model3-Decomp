@@ -7,7 +7,7 @@
 
 #include "vec.h"
 
-/* A bone as it stands in the tables (src/data/skeletons.c, src/data/demo.c). Place, angles (radians) and
+/* A bone as it stands in the tables (src/data/skeletons.c, src/game/adv_demo.c). Place, angles (radians) and
    scale count from the bone before it. */
 typedef struct Joint {
     char *name;                         /* 0x0 */
@@ -18,7 +18,7 @@ typedef struct Joint {
     Vec3 ang;                           /* 0x1C */
     Vec3 scale;                         /* 0x28 */
     int count;                          /* 0x34 */
-    unsigned char *list;                /* 0x38 the bones that hang on it (src/data/bone_children.c) */
+    unsigned char *list;                /* 0x38 the bones that hang on it (src/game/motion.c) */
 } Joint;                                /* 0x3C */
 
 /* A key of a curve. Between two keys the curve is a cubic. */
@@ -61,7 +61,7 @@ typedef struct {
     float *values;                      /* 0x14 */
 } MotionData;                           /* 0x18 */
 
-/* Something that moves by a motion of its own (moving_objects, src/data/moving_objects.c): four
+/* Something that moves by a motion of its own (moving_objects, src/game/motion.c): four
    bones with a model each. */
 typedef struct Object {
     int on;                             /* 0x0 */

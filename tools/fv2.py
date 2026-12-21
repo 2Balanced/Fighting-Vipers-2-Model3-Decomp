@@ -46,19 +46,19 @@ FIXED_FPRS = [12, 13] + list(range(20, 32))
 # (caller-saves, part of -O2: coli_sidestep, coli_set_direction), never in f14-f19.
 # coli_test_bodies even saves f19 itself around a call.
 CALL_USED_FPRS = list(range(14, 20))
-# r12 is the game's global register variable for the current object (`register int
-# *cur asm("r12")`). It is kept out of allocation by that declaration, not by a flag: the
-# original files that include the header with it never use r12, while f73970.c
-# (demo_draw_fighter_things), which does not, matches only with r12 free. The sources here
-# declare only the registers they use, so the flag stands in for the header; a file that
-# needs r12 gives its own FLAGS line.
-FIXED_GPRS = [12]
+# r12 is the game's global register variable for the current object (`register Task *cur
+# asm("r12")`), and r14 and r15 those for the two fighters (g, g2). They are kept out of allocation
+# by their declarations, not by a flag: every file of src/game/ declares all three, as the header
+# every original file included must have, and each takes a register from the count the loop pass
+# works with. A draft of a single function declares only the registers it uses, so for drafts a
+# flag stands in for cur (DRAFT_CFLAGS, tools/wave.py and tools/permute.py).
 # No small-data sections: the original keeps objects of up to 8 bytes in line with the large
-# ones in .data and .rodata (0x292504 and 0xB2F20, f6e0e8.c); without -G0 this cc1 moves them
+# ones in .data and .rodata (0x292504 and 0xB2F20, draw_coin_settings); without -G0 this cc1 moves them
 # to .sdata.
-DEFAULT_CFLAGS = (["-O2", "-mcpu=603", "-G0"] + [f"-ffixed-{n}" for n in FIXED_GPRS]
+DEFAULT_CFLAGS = (["-O2", "-mcpu=603", "-G0"]
                   + [f"-ffixed-{32 + n}" for n in FIXED_FPRS]
                   + [f"-fcall-used-{32 + n}" for n in CALL_USED_FPRS])
+DRAFT_CFLAGS = DEFAULT_CFLAGS + ["-ffixed-12"]
 AS_C = ["-mppc"]                      # cc1 output (numeric registers)
 AS_GEN = ["-mppc", "-mregnames"]      # generated and hand-kept asm (r3, f1, cr1 names)
 
@@ -186,16 +186,6 @@ def address(name, names):
         return names[name]
     m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", name)
     return int(m.group(1), 16) if m else None
-
-
-def read_shared(path=None):
-    """{name: (source file, section, offset)} of config/.../shared.txt; a plain number has no file."""
-    out = {}
-    for line in open(path or os.path.join(CONFIG, "shared.txt"), encoding="utf-8"):
-        f = line.split(None, 4)
-        if f and not f[0].startswith("#"):
-            out[f[0]] = (None, None, _int(f[2])) if f[1] == "=" else (f[1].removeprefix("src/"), f[2], _int(f[3]))
-    return out
 
 
 def write_symbols(symbols, path=None, header=""):

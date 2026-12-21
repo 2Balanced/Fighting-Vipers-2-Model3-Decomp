@@ -1,0 +1,3114 @@
+/* FUNC 0x596A8 0x56A0 */
+/* RODATA 0xB0EC8 */
+/* DATA 0x276B24 */
+
+/* The screen during a fight: energy bars, timer, names, messages */
+
+#include "player.h"
+#include "book.h"
+#include "camera.h"
+#include "stage.h"
+#include "text.h"
+#include "task.h"
+
+#define CREDITS(p, x) { \
+    Bookkeeping *b = &bookkeep; \
+    if (b->left[p] < 10) { \
+        draw_picture(b->left[p] + 0x62, x, 0x2D, 0); \
+        if (credit_to_start > 1) { \
+            draw_picture(0x6C, x + 2, 0x2D, 0); \
+            draw_picture(credit_to_start + 0x62, x + 4, 0x2D, 0); \
+        } \
+    } else { \
+        hi = b->left[p] / 10; \
+        draw_picture(hi + 0x62, x, 0x2D, 0); \
+        lo = b->left[p] % 10; \
+        draw_picture(lo + 0x62, x + 2, 0x2D, 0); \
+        if (credit_to_start > 1) { \
+            draw_picture(0x6C, x + 4, 0x2D, 0); \
+            draw_picture(credit_to_start + 0x62, x + 6, 0x2D, 0); \
+        } \
+    } \
+}
+#define COINS(n, x) \
+    if (cr_rate > 1 && n != cr_rate && n != 0) { \
+        draw_big_text("COIN", x, 0x2D, 4); \
+        sprintf(buf, "%1d", n); \
+        draw_big_text(buf, x + 5, 0x2D, 4); \
+        draw_big_text("/", x + 6, 0x2D, 4); \
+        sprintf(buf, "%1d", cr_rate); \
+        draw_big_text(buf, x + 7, 0x2D, 4); \
+    } else { \
+        draw_big_text("        ", x, 0x2D, 4); \
+    }
+
+register Entry *cur asm("r12");
+register Player *g asm("r14"), *g2 asm("r15");
+
+/* Colours while armour is damaged
+
+   The colour sets 1 and 2 (player 1) or 3 and 4 (player 2) of the 2D pictures pulse in 30
+   steps, through these 16 tables and back. The tables come in pairs, for the upper and for the
+   lower half of the armour (glow_armor_colors). */
+
+typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
+
+typedef struct {
+    unsigned short x;
+    unsigned short y;
+} Place;
+
+extern unsigned char D_279634, D_279633, D_279636, D_279635, who_plays, champion, survival_mode;
+extern unsigned char round_timer_blink, sudden_death_noted, super_ko_option, round_winner, rounds_won_1;
+extern unsigned char rounds_won_2, round_no, round_results[], chute_type, continue_blink, match_no;
+extern unsigned char streak_line_text, round_end, match_winner, D_279632, join_line_text, main_mode;
+extern unsigned char sub_mode, adv_page, sko_state, over_colors_loaded, name_colors_loaded;
+extern unsigned char shake_stick_steps[], course_ways[], stage_no, sko_glow_step, rounds_won_before_1;
+extern unsigned char rounds_won_before_2, D_58FDB7, picture_fade_kind, flicker_colors_step, cr_rate;
+extern unsigned char credit_remain1, credit_remain2, slide_lines_state, credit1, credit2, country;
+extern unsigned char D_279652, ending_colors_state, ending_colors_step, bonus_stg_flag, entry_players;
+extern unsigned char smooth_paused;
+extern short D_27962A, armor_glow_step, D_27962E, D_27962C, super_ko_glow_step, light_yang, light_xang;
+extern unsigned short tiles_body_left_0[], tiles_body_left_1[], tiles_body_left_2[], tiles_body_left_3[];
+extern unsigned short tiles_body_left_4[], tiles_body_left_5[], tiles_body_left_6[], tiles_body_left_7[];
+extern unsigned short tiles_body_left_8[], tiles_body_left_9[], tiles_body_left_10[], tiles_body_right_0[];
+extern unsigned short tiles_body_right_1[], tiles_body_right_2[], tiles_body_right_3[];
+extern unsigned short tiles_body_right_4[], tiles_body_right_5[], tiles_body_right_6[];
+extern unsigned short tiles_body_right_7[], tiles_body_right_8[], tiles_body_right_9[];
+extern unsigned short tiles_body_right_10[], round_glow_step_1, round_glow_step_2, tiles_super_ko[];
+extern unsigned short tiles_line_challenger[], tiles_line_champion[], tiles_line_credits[];
+extern unsigned short tiles_line_free_play[], tiles_line_insert_coin[], tiles_line_insert_more[];
+extern unsigned short tiles_line_press_start[], tiles_line_streak_jp[], tiles_line_survival[];
+extern unsigned short tiles_line_waiting_jp[], tiles_line_waiting[], tiles_line_streak[];
+extern unsigned short tiles_staff_back[], tiles_staff_0[], tiles_staff_1[], tiles_staff_2[];
+extern unsigned short tiles_staff_3[], tiles_staff_4[], tiles_staff_5[], tiles_staff_6[], tiles_staff_7[];
+extern unsigned short tiles_staff_8[], tiles_staff_9[], tiles_rank_master[], tiles_rank_super_a[];
+extern unsigned short tiles_rank_a[], tiles_rank_b[], tiles_rank_c[], tiles_rank_d[], tiles_rank_e[];
+extern unsigned short tiles_rank_f[], slide_lines_timer;
+extern int body_figure_streak, game_timer, rounds_to_win, vblank_count, game_time, match_time;
+extern int streak_line_wins, pmg_flags, game_para_disp, tile_colors_requested, sko_image_timer;
+extern int main_mode_mask, survival_records[][2], frame_count, vipers_rank, game_flags, mode_timer;
+extern int sub_mode_mask, win_streak;
+extern const unsigned short energy_bar_ends_1[], energy_bar_ends_2[];
+extern Bookkeeping bookkeep;
+extern signed char credit_to_continue, credit_to_start, coin_setting_no;
+extern char tiles_judge_draw[], tiles_judge_time_is_up[], tiles_judge_perfect[], tiles_logo[];
+extern char tiles_sega[], tiles_sudden_death[], tiles_judge_ko[];
+extern Camera *camera_ptr;
+extern float light_ambient, light_direct, fog_ambient, picture_fade_fog;
+extern Colour energy_colors_yellow[], energy_colors_red[];
+extern Stage *cur_stage;
+extern Entry *entry1_ptr, *entry2_ptr;
+extern const signed char individual_settings[];
+extern Player *player0_ptr, *player1_ptr;
+extern SlidingTexts slide_lines_columns;
+
+extern void load_tile_colors(char *, int);
+extern void draw_digit_3x4(unsigned short, short, short, short);
+extern void draw_digit_2x4(unsigned short, short, short, short);
+extern void pmg_new_node(void);
+extern void mtx_push(void);
+extern void mtx_identity(void);
+extern void mtx_translate(float, float, float);
+extern void mtx_turn_x(int);
+extern void pmg_draw_model(int);
+extern void mtx_pop(void);
+extern void set_light_angles(int, int, int);
+extern void load_demo_colors(void);
+extern void load_adv_page_colors(void);
+extern void load_adv_colors(void);
+extern void load_select_colors(void);
+extern void load_fight_colors(void);
+extern void load_fighter_name_colors(Player *, Player *);
+extern void load_super_ko_colors(void);
+extern void load_after_super_ko_colors(void);
+extern void load_name_colors(void);
+extern void load_continue_colors(void);
+extern void load_over_colors(void);
+extern void load_fight_tiles(void);
+extern void load_fighter_name_tiles(void *, void *);
+extern void clear_text_layer(void);
+extern void fog_set_scroll(float, float);
+extern void light_set_ambient(float, float);
+extern void fog_set(int, int, int, float, float, float);
+extern void clear_layer_2(void);
+extern void clear_layer_2_copy(void);
+extern void light_set_direct(float);
+extern void draw_tiles_clipped();
+extern void load_tileset_colors(int, int);
+extern void draw_picture_clipped(int, short, short);
+extern void entry_step(void);
+extern void entry_init(void);
+extern void copy_tile_colors(void *, int, int, int);
+extern void draw_big_text(char *s, short x, short y, short mode);
+extern void draw_digit_3x2(short, short, short, short);
+extern void draw_picture(int, int, int, int);
+extern void draw_tiles(unsigned short *, short, short, short, short);
+extern void erase_picture(int, int, int, int);
+extern void erase_tiles(short, short, short, short, short);
+extern void erase_tiles_zero(short, short, short, short, short);
+extern int sprintf();
+
+void draw_sudden_death(void);
+void glow_super_ko_page_colors(void);
+void flicker_course_colors(void);
+void glow_armor_colors(void);
+void glow_super_ko_colors(void);
+void load_ending_colors_step(void);
+void flicker_ending_colors(void);
+void glow_name_colors(void);
+void glow_rank_colors(void);
+void draw_coins(void);
+void picture_fade_end(void);
+void draw_super_ko_signs_survival(void);
+void draw_slide_line(unsigned short n, short x);
+void draw_slide_number(short, short);
+unsigned char slide_lines(unsigned short a, unsigned short b);
+
+short body_figure_colors[384] = {
+    -1, 672, 704, 736, 768, 800, 832, 864, 896, 928, 960, 992, 2017, 3042, 4067, 8167, 10217,
+    16367, 32767, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 1057, 0, 0, 0, 3171, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11528, 10537, 0, 0,
+    12618, 0, 13675, 14699, 14732, 0, 15789, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 672, 704, 736, 768, 800, 832, 864, 896, 928, 960, 992, 2017, 3042, 4067, 0,
+    10217, 0, 32767, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 21, 22, 23, 24,
+    25, 26, 27, 28, 29, 30, 31, 1087, 2143, 3199, 7423, 9535, 15871, 32767, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1057, 0, 0, 0,
+    3171, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11528, 10537, 0, 0, 12618, 0, 13675, 14699,
+    14732, 0, 15789,
+};
+
+/* The first step, for the upper half of the armour. */
+Colour loose_armor_upper_0[] = {
+    0xFFFF, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380, 0x03A0, 0x03C0,
+    0x03E0, 0x07E1, 0x0BE2, 0x0FE3, 0x1FE7, 0x27E9, 0x3FEF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+/* The first step, for the lower half. */
+Colour loose_armor_lower_0[] = {
+    0x0000, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380, 0x03A0, 0x03C0,
+    0x03E0, 0x07E1, 0x0BE2, 0x0FE3, 0x0000, 0x27E9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_1[] = {
+    0xFFFF, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380, 0x03A0,
+    0x03C0, 0x03C0, 0x07C1, 0x07C1, 0x1BC6, 0x27C9, 0x3BCE, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_1[] = {
+    0x0000, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380, 0x03A0,
+    0x03C0, 0x03C0, 0x07C1, 0x07C1, 0x0000, 0x27C9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_2[] = {
+    0xFFFF, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380,
+    0x03A0, 0x03A0, 0x07A1, 0x07A1, 0x1BA6, 0x23A8, 0x3BAE, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_2[] = {
+    0x0000, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360, 0x0380,
+    0x03A0, 0x03A0, 0x07A1, 0x07A1, 0x0000, 0x23A8, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_3[] = {
+    0xFFFF, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360,
+    0x0380, 0x0380, 0x0781, 0x0781, 0x1B86, 0x2388, 0x3B8E, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_3[] = {
+    0x0000, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360,
+    0x0380, 0x0380, 0x0781, 0x0781, 0x0000, 0x2388, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_4[] = {
+    0xFFFF, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340,
+    0x0360, 0x0360, 0x0761, 0x0761, 0x1B66, 0x2368, 0x376D, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_4[] = {
+    0x0000, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340,
+    0x0360, 0x0360, 0x0761, 0x0761, 0x0000, 0x2368, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_5[] = {
+    0xFFFF, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320,
+    0x0340, 0x0340, 0x0741, 0x0741, 0x1B46, 0x1F47, 0x374D, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_5[] = {
+    0x0000, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320,
+    0x0340, 0x0340, 0x0741, 0x0741, 0x0000, 0x1F47, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_6[] = {
+    0xFFFF, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300,
+    0x0320, 0x0320, 0x0721, 0x0721, 0x1725, 0x1F27, 0x332C, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_6[] = {
+    0x0000, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300,
+    0x0320, 0x0320, 0x0721, 0x0721, 0x0000, 0x1F27, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_7[] = {
+    0xFFFF, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0,
+    0x0300, 0x0300, 0x0701, 0x0701, 0x1705, 0x1F07, 0x330C, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_7[] = {
+    0x0000, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0,
+    0x0300, 0x0300, 0x0701, 0x0701, 0x0000, 0x1F07, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_8[] = {
+    0xFFFF, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0,
+    0x02E0, 0x02E0, 0x06E1, 0x0AE2, 0x16E5, 0x1EE7, 0x2EEB, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_8[] = {
+    0x0000, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0,
+    0x02E0, 0x02E0, 0x06E1, 0x0AE2, 0x0000, 0x1EE7, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_9[] = {
+    0xFFFF, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0,
+    0x02C0, 0x02C0, 0x06C1, 0x0AC2, 0x16C5, 0x1AC6, 0x2ECB, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_9[] = {
+    0x0000, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0,
+    0x02C0, 0x02C0, 0x06C1, 0x0AC2, 0x0000, 0x1AC6, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_10[] = {
+    0xFFFF, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280,
+    0x02A0, 0x02A0, 0x06A1, 0x0AA2, 0x16A5, 0x1AA6, 0x2AAA, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_10[] = {
+    0x0000, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280,
+    0x02A0, 0x02A0, 0x06A1, 0x0AA2, 0x0000, 0x1AA6, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_11[] = {
+    0xFFFF, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260,
+    0x0280, 0x0280, 0x0681, 0x0A82, 0x1284, 0x1A86, 0x2A8A, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_11[] = {
+    0x0000, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260,
+    0x0280, 0x0280, 0x0681, 0x0A82, 0x0000, 0x1A86, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_12[] = {
+    0xFFFF, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240,
+    0x0260, 0x0260, 0x0661, 0x0A62, 0x1264, 0x1A66, 0x2669, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_12[] = {
+    0x0000, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240,
+    0x0260, 0x0260, 0x0661, 0x0A62, 0x0000, 0x1A66, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_13[] = {
+    0xFFFF, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220,
+    0x0240, 0x0240, 0x0641, 0x0A42, 0x1244, 0x1645, 0x2649, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_13[] = {
+    0x0000, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200, 0x0220,
+    0x0240, 0x0240, 0x0641, 0x0A42, 0x0000, 0x1645, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_14[] = {
+    0xFFFF, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200,
+    0x0220, 0x0220, 0x0621, 0x0A22, 0x1224, 0x1625, 0x2228, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_14[] = {
+    0x0000, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0, 0x0200,
+    0x0220, 0x0220, 0x0621, 0x0A22, 0x0000, 0x1625, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_upper_15[] = {
+    0xFFFF, 0x00C0, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0,
+    0x0200, 0x0200, 0x0601, 0x0E03, 0x1204, 0x1605, 0x2208, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour loose_armor_lower_15[] = {
+    0x0000, 0x00C0, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0, 0x01C0, 0x01E0,
+    0x0200, 0x0200, 0x0601, 0x0E03, 0x0000, 0x1605, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+/* Colours of the two body figures as at the start, and all counters of the status display at 0. */
+void fight_status_reset(void)
+{
+    load_tile_colors(body_figure_colors, 1);
+    load_tile_colors(body_figure_colors, 2);
+    load_tile_colors(body_figure_colors, 3);
+    load_tile_colors(body_figure_colors, 4);
+    D_279634 = 0;
+    D_279633 = 0;
+    D_27962A = 0;
+    armor_glow_step = 0;
+    D_279636 = 0;
+    D_279635 = 0;
+    D_27962E = 0;
+    D_27962C = 0;
+    super_ko_glow_step = 0;
+}
+
+/* The green figures in the upper corners, which show the state of the armour. The champion's takes
+   another pose with every third win in a row up to 24, and at 69 and 77. */
+void draw_body_figures(void)
+{
+    unsigned short n[2] = { 0, 0 };
+    unsigned short *left[11] = {
+        tiles_body_left_0, tiles_body_left_1, tiles_body_left_2, tiles_body_left_3, tiles_body_left_4,
+        tiles_body_left_5, tiles_body_left_6, tiles_body_left_7, tiles_body_left_8, tiles_body_left_9,
+        tiles_body_left_10
+    };
+    unsigned short *right[11] = {
+        tiles_body_right_0, tiles_body_right_1, tiles_body_right_2, tiles_body_right_3, tiles_body_right_4,
+        tiles_body_right_5, tiles_body_right_6, tiles_body_right_7, tiles_body_right_8, tiles_body_right_9,
+        tiles_body_right_10
+    };
+
+    if ((sub_mode_mask & 0x200000) || ((unsigned int)win_streak) <= 1)
+        body_figure_streak = ((unsigned int)win_streak);
+    switch (who_plays) {
+    case 1:
+        break;
+    case 2:
+        break;
+    case 3:
+        if (champion != 0) {
+            unsigned char k = champion - 1;
+
+            if (body_figure_streak == 0x4D)
+                n[k] = 10;
+            else if (body_figure_streak == 0x45)
+                n[k] = 9;
+            else if (body_figure_streak > 0x17)
+                n[k] = 8;
+            else if (body_figure_streak > 0x14)
+                n[k] = 7;
+            else if (body_figure_streak > 0x11)
+                n[k] = 6;
+            else if (body_figure_streak > 0xE)
+                n[k] = 5;
+            else if (body_figure_streak > 0xB)
+                n[k] = 4;
+            else if (body_figure_streak > 8)
+                n[k] = 3;
+            else if (body_figure_streak > 5)
+                n[k] = 2;
+            else if (body_figure_streak > 2)
+                n[k] = 1;
+        }
+        break;
+    case 4:
+        break;
+    }
+    draw_tiles(left[n[0]], 1, 0, 1, 0);
+    draw_tiles(right[n[1]], 3, 0x39, 1, 0);
+}
+
+/* Draws the time left in the round. */
+void draw_round_timer(void)
+{
+    unsigned short t = (unsigned short)(game_timer + 0x3F) / 64;
+    unsigned short c, b, a;
+
+    c = t / 100;
+    if (c == 1)
+        b = (t - 100) / 10;
+    else
+        b = t / 10;
+    a = t % 10;
+    if ((sub_mode_mask & 0x28000) || (b == 0 && a == 0)) {
+        round_timer_blink = 0;
+    } else {
+        if (game_timer < 0x40) {
+            if (!(game_timer & 1))
+                round_timer_blink++;
+        } else if (game_timer < 0x80) {
+            if (!(game_timer & 3))
+                round_timer_blink++;
+        } else if (game_timer < 0xC0) {
+            if (game_timer % 6 == 0)
+                round_timer_blink++;
+        } else if (game_timer < 0x100) {
+            if (!(game_timer & 7))
+                round_timer_blink++;
+        } else if (game_timer < 0x140) {
+            if (game_timer % 10 == 0)
+                round_timer_blink++;
+        } else if (game_timer < 0x280) {
+            if (game_timer % 12 == 0)
+                round_timer_blink++;
+        } else {
+            round_timer_blink = 0;
+        }
+    }
+    if (!(round_timer_blink & 1)) {
+        if (survival_mode == 0) {
+            draw_digit_3x4(b, 0x1C, 3, 0);
+            draw_digit_3x4(a, 0x1F, 3, 0);
+        } else {
+            if (c != 0)
+                draw_digit_2x4(c, 0x1C, 3, 0);
+            else
+                erase_tiles(2, 4, 0x1C, 3, 0);
+            draw_digit_2x4(b, 0x1E, 3, 0);
+            draw_digit_2x4(a, 0x20, 3, 0);
+        }
+    } else {
+        erase_tiles(6, 4, 0x1C, 3, 0);
+    }
+}
+
+/* Draws both energy bars. */
+void draw_energy_bars(void)
+{
+    unsigned short t[16] = {
+        0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E,
+        0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58
+    };
+    unsigned short i, n, r;
+    int w, w2;
+
+    draw_picture(0x50, 4, 3, 0);
+    draw_picture(0x5A, 0x22, 3, 0);
+    w = player0_ptr->energy;
+    w *= 0xB0;
+    w /= player0_ptr->energy_max;
+    n = w / 8;
+    r = w % 8;
+    if (n > 0x16)
+        n = 0x16;
+    for (i = 0; i < n; i++)
+        draw_picture(0x4F, 0x1A - i, 4, 0);
+    if (n < 0x16)
+        draw_picture(energy_bar_ends_1[r], 0x1A - i, 4, 0);
+    w2 = player1_ptr->energy;
+    w2 *= 0xB0;
+    w2 /= player1_ptr->energy_max;
+    n = w2 / 8;
+    r = w2 % 8;
+    if (n > 0x16)
+        n = 0x16;
+    for (i = 0; i < n; i++)
+        draw_picture(0x59, i + 0x23, 4, 0);
+    if (n < 0x16)
+        draw_picture(energy_bar_ends_2[r], i + 0x23, 4, 0);
+}
+
+/* The end of a life bar
+
+   A life bar is 22 pictures long. The last one shows how many eighths of it are left, from 0 to
+   7. */
+
+/* Player 1: the picture by eighths. */
+const unsigned short energy_bar_ends_1[] = {71, 72, 73, 74, 75, 76, 77, 78};
+
+/* Player 2: the picture by eighths. */
+const unsigned short energy_bar_ends_2[] = {81, 82, 83, 84, 85, 86, 87, 88};
+
+/* Draws a disc for each round won, or the sign SUPER K.O. in the place of two; those of the last winner
+   glow. */
+void draw_round_marks(void)
+{
+    unsigned short a[14] = { 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3 };
+    unsigned short b[14] = { 0xB, 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x11, 0x10, 0xF, 0xE, 0xD, 3 };
+    unsigned short x1 = 0x19, x2 = 0x23;
+    unsigned short i;
+
+    if (sub_mode_mask & 0x20000) {
+        if (vblank_count & 3) {
+            switch (round_winner) {
+            case 0:
+                round_glow_step_1++;
+                break;
+            case 1:
+                round_glow_step_2++;
+                break;
+            }
+            if (round_glow_step_1 > 0xD)
+                round_glow_step_1 = 0;
+            if (round_glow_step_2 > 0xD)
+                round_glow_step_2 = 0;
+        }
+    } else {
+        round_glow_step_2 = 0;
+        round_glow_step_1 = 0;
+    }
+    for (i = 0; i < rounds_to_win; i++)
+        draw_picture(0xA, 0x19 - i * 2, 7, 0);
+    for (i = 0; i < rounds_to_win; i++)
+        draw_picture(0xA, i * 2 + 0x23, 7, 0);
+    if (super_ko_option == 0) {
+        if (rounds_won_1 != 0) {
+            for (i = 0; i < rounds_won_1; i++)
+                draw_picture(a[round_glow_step_1], 0x19 - i * 2, 7, 0);
+        }
+        if (rounds_won_2 != 0) {
+            for (i = 0; i < rounds_won_2; i++)
+                draw_picture(a[round_glow_step_2], i * 2 + 0x23, 7, 0);
+        }
+    } else if (rounds_won_1 != 0 || rounds_won_2 != 0) {
+        for (i = 0; i < round_no; i++) {
+            switch (round_results[i + 1]) {
+            case 1:
+                draw_picture(a[round_glow_step_1], x1, 7, 0);
+                x1 -= 2;
+                break;
+            case 2:
+                draw_picture(b[round_glow_step_1], x1 - 2, 7, 0);
+                x1 -= 4;
+                break;
+            case 3:
+                draw_picture(a[round_glow_step_2], x2, 7, 0);
+                x2 += 2;
+                break;
+            case 4:
+                draw_picture(b[round_glow_step_2], x2, 7, 0);
+                x2 += 4;
+                break;
+            case 0xFF:
+                draw_picture(a[round_glow_step_1], x1, 7, 0);
+                draw_picture(a[round_glow_step_2], x2, 7, 0);
+                x1 -= 2;
+                x2 += 2;
+                break;
+            }
+        }
+        if ((game_flags & 0x8000000) && sudden_death_noted == 1) {
+            draw_picture(0xA, x1 + 2, 7, 0);
+            draw_picture(0xA, x2 - 2, 7, 0);
+            round_results[round_no] = 0;
+            sudden_death_noted = 0;
+        }
+    }
+}
+
+/* Puts the small names of both fighters under the energy bars. */
+void draw_fighter_names(void)
+{
+    unsigned short tbl[2][16] = {
+        {0xDC, 0xD8, 0xEE, 0xE3, 0xE2, 0xDE, 0xDD, 0xE0, 0xDF, 0xD9, 0xDA, 0xDB, 0xE5, 0xE5, 0xE4, 0xD9},
+        {0xE9, 0xE6, 0xE1, 0xF0, 0xEF, 0xEB, 0xEA, 0xED, 0xEC, 0xF1, 0xE7, 0xE8, 0xF3, 0xF3, 0xF2, 0xD9},
+    };
+
+    draw_picture(tbl[player0_ptr->color][player0_ptr->chara], 5, 7, 0);
+    draw_picture(tbl[player1_ptr->color][player1_ptr->chara], 0x2f, 7, 0);
+}
+
+/* Draws GAME OVER. */
+int draw_game_over(void)
+{
+    return ((int (*)(int, int, int, int))draw_picture)(0x2e, 0xc, 0x19, 0);
+}
+
+/* CONTINUE ?, the seconds left, and the credits on the side of the one who lost. */
+void draw_continue(void)
+{
+    unsigned short num[10] = { 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C };
+    unsigned short x[2] = { 2, 0x2A };
+    char buf[4];
+    unsigned char win[2] = { bookkeep.left[0], bookkeep.left[1] };
+    int n;
+    unsigned short t;
+
+    if (!(vblank_count & 0x3F))
+        continue_blink = continue_blink == 0;
+    switch (who_plays) {
+    case 1:
+        n = 0;
+        break;
+    case 2:
+        n = 1;
+        break;
+    default:
+        return;
+    }
+    t = (unsigned short)mode_timer >> 6;
+    draw_picture(0x3D, 0x11, 0x21, 0);
+    draw_picture(num[t], 0x1D, 0x27, 0);
+    if (chute_type == 0) {
+        if (coin_setting_no == 0x1B) {
+            if (continue_blink == 0)
+                draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
+            else
+                draw_big_text("FREE PLAY              ", x[n], 0x2D, 4);
+        } else if (bookkeep.left[0] == 0) {
+            if (continue_blink == 0)
+                draw_big_text("INSERT COIN(S)         ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%1d", bookkeep.left[0]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                if (credit_to_continue > 1) {
+                    draw_big_text("/", x[n] + 9, 0x2D, 4);
+                    sprintf(buf, "%1d", credit_to_continue);
+                    draw_big_text(buf, x[n] + 10, 0x2D, 4);
+                }
+            }
+        } else if (bookkeep.left[0] < credit_to_continue) {
+            if (continue_blink == 0)
+                draw_big_text("INSERT MORE COIN(S)    ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%1d", bookkeep.left[0]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                draw_big_text("/", x[n] + 9, 0x2D, 4);
+                sprintf(buf, "%1d", credit_to_continue);
+                draw_big_text(buf, x[n] + 10, 0x2D, 4);
+            }
+        } else {
+            if (continue_blink == 0)
+                draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%d", bookkeep.left[0]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                if (credit_to_continue > 1) {
+                    draw_big_text("/", x[n] + 9, 0x2D, 4);
+                    sprintf(buf, "%1d", credit_to_continue);
+                    draw_big_text(buf, x[n] + 10, 0x2D, 4);
+                }
+            }
+        }
+    } else {
+        if (individual_settings[coin_setting_no] == 0x1B) {
+            if (continue_blink == 0)
+                draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
+            else
+                draw_big_text("FREE PLAY              ", x[n], 0x2D, 4);
+        } else if (win[n] == 0) {
+            if (continue_blink == 0)
+                draw_big_text("INSERT COIN(S)         ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%1d", win[n]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                if (credit_to_continue > 1) {
+                    draw_big_text("/", x[n] + 9, 0x2D, 4);
+                    sprintf(buf, "%1d", credit_to_continue);
+                    draw_big_text(buf, x[n] + 10, 0x2D, 4);
+                }
+            }
+        } else if (win[n] < credit_to_continue) {
+            if (continue_blink == 0)
+                draw_big_text("INSERT MORE COIN(S)    ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%1d", win[n]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                draw_big_text("/", x[n] + 9, 0x2D, 4);
+                sprintf(buf, "%1d", credit_to_continue);
+                draw_big_text(buf, x[n] + 10, 0x2D, 4);
+            }
+        } else {
+            if (continue_blink == 0)
+                draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
+            else {
+                draw_big_text("CREDITS                ", x[n], 0x2D, 4);
+                sprintf(buf, "%d", win[n]);
+                draw_big_text(buf, x[n] + 8, 0x2D, 4);
+                if (credit_to_continue > 1) {
+                    draw_big_text("/", x[n] + 9, 0x2D, 4);
+                    sprintf(buf, "%1d", credit_to_continue);
+                    draw_big_text(buf, x[n] + 10, 0x2D, 4);
+                }
+            }
+        }
+    }
+}
+
+/* The time of all matches so far; not between two players, in the survival mode or in the bonus
+   stage. */
+void draw_total_time(void)
+{
+    unsigned short t, min, sec, frac, hi, lo;
+    int n;
+
+    if (who_plays == 3 || survival_mode != 0 || match_no == 8)
+        return;
+    n = (game_time + match_time) / 64;
+    if (n >= 0x176F)
+        n = 0x176F;
+    t = n;
+    min = t / 60;
+    sec = t % 60;
+    frac = (game_time + match_time) & 0x3F;
+    if (game_time + match_time > 0x5DBFE)
+        frac = 99;
+    else
+        frac = frac * 100 / 64;
+    if (min != 0) {
+        if (min < 10)
+            draw_digit_3x2(min % 10, 0x2C, 0x2C, 0);
+        else {
+            hi = min / 10;
+            lo = min % 10;
+            draw_digit_3x2(hi, 0x29, 0x2C, 0);
+            draw_digit_3x2(lo, 0x2C, 0x2C, 0);
+        }
+        draw_picture(0x43, 0x2F, 0x2C, 0);
+        hi = sec / 10;
+        lo = sec % 10;
+        draw_digit_3x2(hi, 0x30, 0x2C, 0);
+        draw_digit_3x2(lo, 0x33, 0x2C, 0);
+        draw_picture(0x44, 0x36, 0x2C, 0);
+    } else if (sec != 0) {
+        if (sec < 10)
+            draw_digit_3x2(sec % 10, 0x33, 0x2C, 0);
+        else {
+            hi = sec / 10;
+            lo = sec % 10;
+            draw_digit_3x2(hi, 0x30, 0x2C, 0);
+            draw_digit_3x2(lo, 0x33, 0x2C, 0);
+        }
+        draw_picture(0x44, 0x36, 0x2C, 0);
+    }
+    if (game_time + match_time != 0) {
+        hi = frac / 10;
+        lo = frac % 10;
+        draw_digit_3x2(hi, 0x37, 0x2C, 0);
+        draw_digit_3x2(lo, 0x3A, 0x2C, 0);
+    }
+}
+
+/* The line at the top between two players: CHAMPION and CHALLENGER, and the wins in a row. */
+void draw_streak_line(void)
+{
+    unsigned char n;
+
+    if (sub_mode_mask & 0x100000)
+        streak_line_wins = win_streak;
+    if (streak_line_wins != 0) {
+        if (streak_line_wins == 1) {
+            if (champion == 1)
+                slide_lines(0x92, 0x91);
+            else
+                slide_lines(0x91, 0x92);
+        } else if (streak_line_text == 0) {
+            if (champion == 1)
+                n = slide_lines(0x92, 0x91);
+            else
+                n = slide_lines(0x91, 0x92);
+            if (n == 1)
+                streak_line_text = 1;
+        } else {
+            if (champion == 1)
+                n = slide_lines(0x98, 0x91);
+            else
+                n = slide_lines(0x91, 0x98);
+            if (n == 1)
+                streak_line_text = 0;
+        }
+    }
+}
+
+/* STAGE and its number, FINAL STAGE or a blinking BONUS STAGE. */
+void draw_stage_number(void)
+{
+    if (who_plays == 3)
+        return;
+    if (match_no == 9) {
+        draw_picture(0x40, 1, 0x2c, 0);
+        draw_picture(0x42, 0xf, 0x2c, 0);
+    } else if (match_no == 8) {
+        if ((vblank_count & 0x1f) <= 0x18) {
+            draw_picture(0x3f, 1, 0x2c, 0);
+            draw_picture(0x42, 0x10, 0x2c, 0);
+        } else {
+            erase_picture(0x3f, 1, 0x2c, 0);
+            erase_picture(0x42, 0x10, 0x2c, 0);
+        }
+    } else {
+        draw_picture(0x42, 1, 0x2c, 0);
+        draw_digit_3x2(match_no, 0xe, 0x2c, 0);
+    }
+}
+
+/* DRAW, TIME IS UP, PERFECT or K.O. */
+void draw_judgement(void)
+{
+    Player *r;
+
+    if (round_winner == 2)
+        draw_tiles(tiles_judge_draw, 8, 0xc, 0x15, 0);
+    else if (round_end == 2)
+        draw_tiles(tiles_judge_time_is_up, 8, 0xc, 0x15, 0);
+    else {
+        if (round_winner == 0)
+            r = player0_ptr;
+        else
+            r = player1_ptr;
+        if (r->energy == r->energy_max)
+            draw_tiles(tiles_judge_perfect, 8, 0xc, 0x15, 0);
+        else
+            draw_tiles(tiles_judge_ko, 8, 0xc, 0x15, 0);
+    }
+}
+
+/* Covers the screen with the viper and the words FIGHTING VIPERS 2 while a match is prepared. */
+void draw_round_mask(void)
+{
+    draw_picture(0x5E, 0, 0, 0);
+}
+
+/* As draw_round_mask, on layer 2. Nothing calls it. */
+void draw_round_mask_layer_2(void)
+{
+    draw_picture(0x5E, 0, 0, 2);
+}
+
+/* The title: the logo and the copyright. */
+void draw_title(void)
+{
+    draw_tiles(tiles_logo, 0x26, 0, 0, 2);
+    if (chute_type == 0)
+        draw_picture(0x9e, 0x33, 0x29, 0);
+    else
+        draw_picture(0x9e, 0x33, 0x24, 0);
+}
+
+/* The background of SELECT YOUR VIPER. */
+void draw_select_back(void)
+{
+    draw_picture(0x17, 0, 0, 2);
+}
+
+/* ROUND and its number, in the survival mode the number of the opponent; or SUDDEN DEATH. */
+void draw_round_number(void)
+{
+    if (survival_mode == 0) {
+        if (game_flags & 0x8000000) {
+            draw_sudden_death();
+        } else {
+            draw_picture(0x2d, 0xd, 0xf, 0);
+            draw_picture(round_no + 0x18, 0x29, 0x17, 0);
+        }
+    } else {
+        unsigned char a = (unsigned)match_no / 10;
+        unsigned char b = (unsigned)match_no % 10;
+        draw_picture(0x2d, 0xd, 0xf, 0);
+        if (a == 0) {
+            draw_picture(b + 0x18, 0x29, 0x17, 0);
+        } else {
+            draw_picture(a + 0x18, 0x29, 0x17, 0);
+            draw_picture(b + 0x23, 0x30, 0x17, 0);
+        }
+    }
+}
+
+/* WINNER between two players, else YOU WIN or YOU LOSE. */
+void draw_winner(void)
+{
+    int v;
+
+    v = 0x2F;
+    if (who_plays != 3) {
+        if (who_plays == 1 && match_winner == 0)
+            v = 0x31;
+        else if (who_plays == 1 && match_winner == 1)
+            v = 0x30;
+        else if (who_plays == 2 && match_winner == 1)
+            v = 0x31;
+        else if (who_plays == 2 && match_winner == 0)
+            v = 0x30;
+    }
+    if (v == 0x30) {
+        if (match_no != 8 || survival_mode != 0)
+            draw_picture(0x30, 7, 0x25, 0);
+    } else
+        draw_picture(v, 7, 0x25, 0);
+}
+
+/* Draws CHALLENGER COMES. */
+int draw_challenger_comes(void)
+{
+    return ((int (*)(int, int, int, int))draw_picture)(0x32, 4, 0x17, 0);
+}
+
+/* The logo, FIGHTING VIPERS and the 2, as models in front of the camera. Nothing calls it. */
+void draw_logo_models(void)
+{
+    pmg_new_node();
+    mtx_push();
+    mtx_identity();
+    mtx_translate(0.0f, 0.0f, -2.6f);
+    mtx_turn_x(-0x1000);
+    pmg_draw_model(0x1279);
+    pmg_draw_model(0x1274);
+    mtx_pop();
+}
+
+/* The blinking REPLAY. */
+void draw_replay(void)
+{
+    int v = vblank_count & 0x1F;
+
+    if (v <= 0x18)
+        draw_picture(0x45, 0x15, 0x29, 0);
+    else
+        erase_picture(0x45, 0x15, 0x29, 0);
+}
+
+/* The SEGA logo at the start of the attract mode. */
+void draw_sega_logo(void)
+{
+    draw_tiles(tiles_sega, 3, 0, 0, 2);
+}
+
+/* Camera and light for looking at a model at the origin. Nothing calls it. */
+void set_view_for_model(void)
+{
+    Camera *o = camera_ptr;
+    float c, d, e, f1, f2, f3;
+
+    c = 0.0f;
+    d = 0.1f;
+    e = 3.1f;
+    f1 = 1.0f;
+    f2 = 1.0f;
+    f3 = 0.8f;
+    D_279632 = 0;
+    o->pos.y = d;
+    o->pos.z = e;
+    o->xang = 0;
+    o->yang = 0;
+    o->view_ang = 0x2000;
+    o->cam_mode = 0;
+    light_yang = 0x4000;
+    light_xang = 0x4000;
+    light_ambient = f3;
+    o->pos.x = c;
+    light_direct = f1;
+    fog_ambient = f2;
+    set_light_angles(-0x4000, -0x4000, 0);
+    pmg_flags |= 0x7000000;
+}
+
+void F_5B458(void)
+{
+}
+
+/* The line at the top against the computer: on the free side the credits or PRESS START BUTTON. */
+void draw_join_line(void)
+{
+    unsigned short v[2] = { 0x97, 0x97 };
+    int i = 0;
+    unsigned short last[2] = { 0x97, 0x94 };
+    unsigned char n[2] = { bookkeep.left[0], bookkeep.left[1] };
+    unsigned short first[3] = { 0x95, 0x93, 0x9A };
+    unsigned short more[2] = { 0x96, 0x93 };
+    unsigned short all[2] = { 0x97, 0x93 };
+    int k;
+    int c;                         /* also set below without being read: keeps the branches */
+
+    if (who_plays == 1) {
+        v[0] = 0;
+        i = 1;
+    } else {
+        v[1] = 0;
+    }
+    if (chute_type == 0) {
+        k = 0;
+        if (n[0] == 0) {
+            k = 1;
+        } else if (n[0] < credit_to_start) {
+            k = 2;
+            c = 2;
+        } else {
+            k = 3;
+        }
+        if (coin_setting_no == 0x1B)
+            k = 0;
+    } else {
+        k = 0;
+        if (n[i] == 0) {
+            k = 1;
+        } else if (n[i] < credit_to_start) {
+            k = 2;
+            c = 2;
+        } else {
+            k = 3;
+        }
+        if (individual_settings[coin_setting_no] == 0x1B)
+            k = 0;
+    }
+    switch (k) {
+    case 0:
+        v[i] = last[join_line_text];
+        break;
+    case 1:
+        v[i] = first[join_line_text];
+        break;
+    case 2:
+        v[i] = more[join_line_text];
+        break;
+    case 3:
+        v[i] = all[join_line_text];
+        break;
+    }
+    c = slide_lines(v[0], v[1]);
+    if (c == 1)
+        join_line_text++;
+    if (k == 1) {
+        if (join_line_text > 2)
+            join_line_text = 0;
+    } else {
+        if (join_line_text > 1)
+            join_line_text = 0;
+    }
+}
+
+/* The energy bar turns yellow when half of the armour is gone and red when all of it is. */
+void load_lost_armor_colors(void)
+{
+    int v;
+
+    v = player0_ptr->armor_flag & 0xC;
+    if (v)
+        copy_tile_colors(energy_colors_yellow, 5, 0, 0x50);
+    if (v == 0xC)
+        copy_tile_colors(energy_colors_red, 5, 0, 0x50);
+    v = player1_ptr->armor_flag & 0xC;
+    if (v)
+        copy_tile_colors(energy_colors_yellow, 6, 0, 0x50);
+    if (v == 0xC)
+        copy_tile_colors(energy_colors_red, 6, 0, 0x50);
+}
+
+Colour energy_colors_green[] = {
+    0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
+    0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
+    0x45CE, 0x45EF, 0x49EF, 0x4A10, 0x4E10, 0x4E31, 0x5231, 0x5252, 0x5652, 0x5673, 0x5A73,
+    0x5A94, 0x5E94, 0x5EB5, 0x62B5, 0x62D6, 0x66D6, 0x66F7, 0x6AF7, 0x6B18, 0x6F18, 0x6F39,
+    0x7339, 0x735A, 0x775A, 0x777B, 0x7B7B, 0x7B9C, 0x7F9C, 0x7FBD, 0x7FDE, 0x7FFF, 0x0000,
+    0x03E0, 0x4FF3, 0x3FEF, 0x0200, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+};
+
+Colour energy_colors_yellow[] = {
+    0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
+    0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
+    0x45CE, 0x45EF, 0x49EF, 0x4A10, 0x4E10, 0x4E31, 0x5231, 0x5252, 0x5652, 0x5673, 0x5A73,
+    0x5A94, 0x5E94, 0x5EB5, 0x62B5, 0x62D6, 0x66D6, 0x66F7, 0x6AF7, 0x6B18, 0x6F18, 0x6F39,
+    0x7339, 0x735A, 0x775A, 0x777B, 0x7B7B, 0x7B9C, 0x7F9C, 0x7FBD, 0x7FDE, 0x7FFF, 0x0000,
+    0x03FF, 0x4FFF, 0x3FFF, 0x0210, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+};
+
+Colour energy_colors_red[] = {
+    0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
+    0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
+    0x45CE, 0x45EF, 0x49EF, 0x4A10, 0x4E10, 0x4E31, 0x5231, 0x5252, 0x5652, 0x5673, 0x5A73,
+    0x5A94, 0x5E94, 0x5EB5, 0x62B5, 0x62D6, 0x66D6, 0x66F7, 0x6AF7, 0x6B18, 0x6F18, 0x6F39,
+    0x7339, 0x735A, 0x775A, 0x777B, 0x7B7B, 0x7B9C, 0x7F9C, 0x7FBD, 0x7FDE, 0x7FFF, 0x0000,
+    0x001F, 0x4E7F, 0x3DFF, 0x0010, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+};
+
+/* The first step, for the upper half of the armour. */
+Colour lost_armor_upper_0[] = {
+    0xFFFF, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C, 0x001D, 0x001E,
+    0x001F, 0x043F, 0x085F, 0x0C7F, 0x1CFF, 0x253F, 0x3DFF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+/* The first step, for the lower half. */
+Colour lost_armor_lower_0[] = {
+    0x0000, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C, 0x001D, 0x001E,
+    0x001F, 0x043F, 0x085F, 0x0C7F, 0x0000, 0x253F, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_1[] = {
+    0xFFFF, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C, 0x001D,
+    0x001E, 0x001E, 0x043E, 0x085E, 0x18DE, 0x211E, 0x39DE, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_1[] = {
+    0x0000, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C, 0x001D,
+    0x001E, 0x001E, 0x043E, 0x085E, 0x0000, 0x211E, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_2[] = {
+    0xFFFF, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C,
+    0x001D, 0x001D, 0x043D, 0x085D, 0x18DD, 0x211D, 0x39DD, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_2[] = {
+    0x0000, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B, 0x001C,
+    0x001D, 0x001D, 0x043D, 0x085D, 0x0000, 0x211D, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_3[] = {
+    0xFFFF, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B,
+    0x001C, 0x001C, 0x043C, 0x085C, 0x18DC, 0x211C, 0x35BC, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_3[] = {
+    0x0000, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A, 0x001B,
+    0x001C, 0x001C, 0x043C, 0x085C, 0x0000, 0x211C, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_4[] = {
+    0xFFFF, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A,
+    0x001B, 0x001B, 0x043B, 0x085B, 0x18DB, 0x1CFB, 0x35BB, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_4[] = {
+    0x0000, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019, 0x001A,
+    0x001B, 0x001B, 0x043B, 0x085B, 0x0000, 0x1CFB, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_5[] = {
+    0xFFFF, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019,
+    0x001A, 0x001A, 0x043A, 0x085A, 0x18DA, 0x1CFA, 0x319A, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_5[] = {
+    0x0000, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018, 0x0019,
+    0x001A, 0x001A, 0x043A, 0x085A, 0x0000, 0x1CFA, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_6[] = {
+    0xFFFF, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018,
+    0x0019, 0x0019, 0x0439, 0x0859, 0x14B9, 0x1CF9, 0x3199, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_6[] = {
+    0x0000, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017, 0x0018,
+    0x0019, 0x0019, 0x0439, 0x0859, 0x0000, 0x1CF9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_7[] = {
+    0xFFFF, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017,
+    0x0018, 0x0018, 0x0438, 0x0858, 0x14B8, 0x18D8, 0x2D78, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_7[] = {
+    0x0000, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017,
+    0x0018, 0x0018, 0x0438, 0x0858, 0x0000, 0x18D8, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_8[] = {
+    0xFFFF, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016,
+    0x0017, 0x0017, 0x0437, 0x0437, 0x14B7, 0x18D7, 0x2D77, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_8[] = {
+    0x0000, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016,
+    0x0017, 0x0017, 0x0437, 0x0437, 0x0000, 0x18D7, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_9[] = {
+    0xFFFF, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015,
+    0x0016, 0x0016, 0x0436, 0x0436, 0x14B6, 0x18D6, 0x2956, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_9[] = {
+    0x0000, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015,
+    0x0016, 0x0016, 0x0436, 0x0436, 0x0000, 0x18D6, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_10[] = {
+    0xFFFF, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014,
+    0x0015, 0x0015, 0x0435, 0x0435, 0x14B5, 0x14B5, 0x2535, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_10[] = {
+    0x0000, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013, 0x0014,
+    0x0015, 0x0015, 0x0435, 0x0435, 0x0000, 0x14B5, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_11[] = {
+    0xFFFF, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013,
+    0x0014, 0x0014, 0x0434, 0x0434, 0x1094, 0x14B4, 0x2534, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_11[] = {
+    0x0000, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012, 0x0013,
+    0x0014, 0x0014, 0x0434, 0x0434, 0x0000, 0x14B4, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_12[] = {
+    0xFFFF, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012,
+    0x0013, 0x0013, 0x0433, 0x0433, 0x1093, 0x14B3, 0x2113, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_12[] = {
+    0x0000, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011, 0x0012,
+    0x0013, 0x0013, 0x0433, 0x0433, 0x0000, 0x14B3, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_13[] = {
+    0xFFFF, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011,
+    0x0012, 0x0012, 0x0432, 0x0432, 0x1092, 0x1092, 0x2112, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_13[] = {
+    0x0000, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010, 0x0011,
+    0x0012, 0x0012, 0x0432, 0x0432, 0x0000, 0x1092, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_14[] = {
+    0xFFFF, 0x0007, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010,
+    0x0011, 0x0011, 0x0431, 0x0431, 0x1091, 0x1091, 0x1CF1, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_14[] = {
+    0x0000, 0x0007, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010,
+    0x0011, 0x0011, 0x0431, 0x0431, 0x0000, 0x1091, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_upper_15[] = {
+    0xFFFF, 0x0006, 0x0007, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F,
+    0x0010, 0x0010, 0x0430, 0x0430, 0x1090, 0x1090, 0x1CF0, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour lost_armor_lower_15[] = {
+    0x0000, 0x0006, 0x0007, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F,
+    0x0010, 0x0010, 0x0430, 0x0430, 0x0000, 0x1090, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+/* The first step, for the upper half of the armour. */
+Colour super_ko_upper_0[] = {
+    0xFFFF, 0x3EA0, 0x42C0, 0x46E0, 0x4B00, 0x4F20, 0x5340, 0x5360, 0x5780, 0x5BA0, 0x5FC0,
+    0x5FE0, 0x63E1, 0x63E2, 0x63E3, 0x67E7, 0x6BE9, 0x6FEF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+/* The first step, for the lower half. */
+Colour super_ko_lower_0[] = {
+    0x0000, 0x3EA0, 0x42C0, 0x46E0, 0x4B00, 0x4F20, 0x5340, 0x5360, 0x5780, 0x5BA0, 0x5FC0,
+    0x5FE0, 0x63E1, 0x63E2, 0x63E3, 0x0000, 0x6BE9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_1[] = {
+    0xFFFF, 0x56A0, 0x5AC0, 0x5EE0, 0x6300, 0x6720, 0x6B40, 0x6F60, 0x7380, 0x77A0, 0x7BC0,
+    0x7FE0, 0x7FE1, 0x7FE2, 0x7FE3, 0x7FE7, 0x7FE9, 0x7FEF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_1[] = {
+    0x0000, 0x56A0, 0x5AC0, 0x5EE0, 0x6300, 0x6720, 0x6B40, 0x6F60, 0x7380, 0x77A0, 0x7BC0,
+    0x7FE0, 0x7FE1, 0x7FE2, 0x7FE3, 0x0000, 0x7FE9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_2[] = {
+    0xFFFF, 0x55E0, 0x5A00, 0x5E20, 0x6240, 0x6660, 0x6A80, 0x6E80, 0x72A0, 0x76C0, 0x7AE0,
+    0x7EE0, 0x7F01, 0x7F02, 0x7F03, 0x7F27, 0x7F49, 0x7F6F, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_2[] = {
+    0x0000, 0x55E0, 0x5A00, 0x5E20, 0x6240, 0x6660, 0x6A80, 0x6E80, 0x72A0, 0x76C0, 0x7AE0,
+    0x7EE0, 0x7F01, 0x7F02, 0x7F03, 0x0000, 0x7F49, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_3[] = {
+    0xFFFF, 0x5540, 0x5960, 0x5D60, 0x6180, 0x6580, 0x69A0, 0x6DA0, 0x71C0, 0x75C0, 0x79E0,
+    0x7DE0, 0x7E01, 0x7E02, 0x7E23, 0x7E67, 0x7E89, 0x7EEF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_3[] = {
+    0x0000, 0x5540, 0x5960, 0x5D60, 0x6180, 0x6580, 0x69A0, 0x6DA0, 0x71C0, 0x75C0, 0x79E0,
+    0x7DE0, 0x7E01, 0x7E02, 0x7E23, 0x0000, 0x7E89, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_4[] = {
+    0xFFFF, 0x54A0, 0x58A0, 0x5CA0, 0x60C0, 0x64C0, 0x68C0, 0x6CC0, 0x70E0, 0x74E0, 0x78E0,
+    0x7CE0, 0x7D01, 0x7D22, 0x7D43, 0x7DA7, 0x7DC9, 0x7E6F, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_4[] = {
+    0x0000, 0x54A0, 0x58A0, 0x5CA0, 0x60C0, 0x64C0, 0x68C0, 0x6CC0, 0x70E0, 0x74E0, 0x78E0,
+    0x7CE0, 0x7D01, 0x7D22, 0x7D43, 0x0000, 0x7DC9, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_5[] = {
+    0xFFFF, 0x5400, 0x5800, 0x5C00, 0x6000, 0x6400, 0x6800, 0x6C00, 0x7000, 0x7400, 0x7800,
+    0x7C00, 0x7C21, 0x7C42, 0x7C63, 0x7CE7, 0x7D29, 0x7DEF, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_5[] = {
+    0x0000, 0x5400, 0x5800, 0x5C00, 0x6000, 0x6400, 0x6800, 0x6C00, 0x7000, 0x7400, 0x7800,
+    0x7C00, 0x7C21, 0x7C42, 0x7C63, 0x0000, 0x7D29, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_upper_6[] = {
+    0xFFFF, 0x5405, 0x5805, 0x5C05, 0x6006, 0x6406, 0x6806, 0x6C06, 0x7007, 0x7407, 0x7807,
+    0x7C07, 0x7C28, 0x7C49, 0x7C6A, 0x7CED, 0x7D2E, 0x7DF3, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour super_ko_lower_6[] = {
+    0x0000, 0x5405, 0x5805, 0x5C05, 0x6006, 0x6406, 0x6806, 0x6C06, 0x7007, 0x7407, 0x7807,
+    0x7C07, 0x7C28, 0x7C49, 0x7C6A, 0x0000, 0x7D2E, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000,
+};
+
+Colour flicker_colors_0[] = {
+    0xFFFF, 0x6800, 0x0000, 0x681A, 0x7C5F, 0x7C9F, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x03FF, 0x7CF1, 0x0000, 0x0000,
+    0x0000, 0x6800, 0x0000, 0x3FE0, 0x0000, 0x1540, 0x4200, 0x14A0, 0x0000, 0x0000, 0x0000,
+    0x7FFF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+};
+
+Colour flicker_colors_1[] = {
+    0xFFFF, 0x6800, 0x0000, 0x681A, 0x7C5F, 0x7C9F, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x03FF, 0x7CF1, 0x0000, 0x0000,
+    0x0000, 0x6800, 0x0000, 0x7FFF, 0x0000, 0x1540, 0x4200, 0x14A0, 0x0000, 0x0000, 0x0000,
+    0x001F, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0xFFFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xFFFF, 0x7FF2,
+    0x7FF1, 0x7FF0, 0x7FEF, 0x7FEE, 0x7FED, 0x7FEC, 0x7FEB, 0x7FEA, 0x7FE9, 0x7FE8, 0x7FE7,
+    0x77AB, 0x7FE6, 0x77AA, 0x7FE5, 0x77A9, 0x7FE4, 0x77A8, 0x7FE3, 0x77A7, 0x7FE2, 0x6F6B,
+    0x77A6, 0x7FE1, 0x6F6A, 0x77A5, 0x7FE0, 0x6F69, 0x77A4, 0x77A3, 0x7BC0, 0x6F67, 0x77A2,
+    0x6F66, 0x77A1, 0x6F65, 0x77A0, 0x6729, 0x6F64, 0x6728, 0x6F63, 0x7380, 0x6727, 0x6F62,
+    0x6726, 0x6F61, 0x6725, 0x6F60, 0x5EE9, 0x6724, 0x5EE8, 0x6723, 0x6B40, 0x5EE7, 0x6722,
+    0x5EE6, 0x6721, 0x5EE5, 0x6720, 0x5EE4, 0x56A8, 0x5EE3, 0x6300, 0x5EE2, 0x5EE1, 0x56A5,
+    0x5EE0, 0x56A4, 0x56A3, 0x5AC0, 0x56A2, 0x56A1, 0x56A0, 0x4E64, 0x4E63, 0x5280, 0x4E62,
+    0x4E61, 0x4625, 0x4E60, 0x4623, 0x4A40, 0x4622, 0x4204, 0x4621, 0x4620, 0x4202, 0x4201,
+    0x4200, 0x3DE0, 0x39C2, 0x39C1, 0x39C0, 0x35A0, 0x3181, 0x3180, 0x2D60, 0x2942, 0x2941,
+    0x2940, 0x2520, 0x2100, 0x1CE0, 0x18C0, 0x14A0, 0x1080, 0x0C60, 0x0840, 0x0420, 0x0000,
+    0xFFFF, 0x7FF2, 0x7FF1, 0x7FF0, 0x7FEF, 0x7FEE, 0x7FED, 0x7FEC, 0x7FEB, 0x7FEA, 0x7FE9,
+    0x7FE8, 0x7FE7, 0x77AB, 0x7FE6, 0x77AA, 0x7FE5, 0x77A9, 0x7FE4, 0x77A8, 0x7FE3, 0x77A7,
+    0x7FE2, 0x6F6B, 0x77A6, 0x7FE1, 0x6F6A, 0x77A5, 0x7FE0, 0x6F69, 0x77A4, 0x77A3, 0x7BC0,
+    0x6F67, 0x77A2, 0x6F66, 0x77A1, 0x6F65, 0x77A0, 0x6729, 0x6F64, 0x6728, 0x6F63, 0x7380,
+    0x6727, 0x6F62, 0x6726, 0x6F61, 0x6725, 0x6F60, 0x5EE9, 0x6724, 0x5EE8, 0x6723, 0x6B40,
+    0x5EE7, 0x6722, 0x5EE6, 0x6721, 0x5EE5, 0x6720, 0x5EE4, 0x56A8, 0x5EE3, 0x6300, 0x5EE2,
+    0x5EE1, 0x56A5, 0x5EE0, 0x56A4, 0x56A3, 0x5AC0, 0x56A2, 0x56A1, 0x56A0, 0x4E64, 0x4E63,
+    0x5280, 0x4E62, 0x4E61, 0x4625, 0x4E60, 0x4623, 0x4A40, 0x4622, 0x4204, 0x4621, 0x4620,
+    0x4202, 0x4201, 0x4200, 0x3DE0, 0x39C2, 0x39C1, 0x39C0, 0x35A0, 0x3181, 0x3180, 0x2D60,
+    0x2942, 0x2941, 0x2940, 0x2520, 0x2100, 0x1CC0, 0x18C0, 0x14A0, 0x1080, 0x0C40, 0x0840,
+    0x0420, 0x0000, 0xFFFF, 0x7FF2, 0x7FF1, 0x7FF0, 0x7FCF, 0x7FCE, 0x7FCD, 0x7FCC, 0x7FCB,
+    0x7FCA, 0x7FC9, 0x7FC8, 0x7FC7, 0x778B, 0x7FC6, 0x778A, 0x7FC5, 0x7789, 0x7FC4, 0x7788,
+    0x7FC3, 0x7787, 0x7FC2, 0x6F4B, 0x7786, 0x7FC1, 0x6F4A, 0x7785, 0x7FC0, 0x6F49, 0x7784,
+    0x7783, 0x7BA0, 0x6F47, 0x7782, 0x6F46, 0x7781, 0x6F45, 0x7780, 0x6709, 0x6F44, 0x6708,
+    0x6F43, 0x7360, 0x6707, 0x6F42, 0x6706, 0x6F41, 0x6705, 0x6F40, 0x5EC9, 0x6704, 0x5EC8,
+    0x6703, 0x6B20, 0x5EC7, 0x6702, 0x5EC6, 0x6701, 0x5EC5, 0x6700, 0x5EC4, 0x5688, 0x5EC3,
+    0x62E0, 0x5EC2, 0x5EC1, 0x5685, 0x5EC0, 0x5684, 0x5683, 0x5AA0, 0x5682, 0x5681, 0x5680,
+    0x4E44, 0x4E43, 0x5260, 0x4E42, 0x4E41, 0x4605, 0x4E40, 0x4603, 0x4A20, 0x4602, 0x41E4,
+    0x4601, 0x4600, 0x41E2, 0x41E1, 0x41E0, 0x3DC0, 0x39A2, 0x39A1, 0x39A0, 0x3580, 0x3161,
+    0x3160, 0x2D40, 0x2922, 0x2921, 0x2920, 0x2500, 0x20E0, 0x1CC0, 0x18A0, 0x1480, 0x1060,
+    0x0C40, 0x0820, 0x0420, 0x0000, 0xFFFF, 0x7FD2, 0x7FD1, 0x7FD0, 0x7FCF, 0x7FCE, 0x7FCD,
+    0x7FCC, 0x7FCB, 0x7FCA, 0x7FA9, 0x7FA8, 0x7FA7, 0x778B, 0x7FA6, 0x778A, 0x7FA5, 0x7789,
+    0x7FA4, 0x7788, 0x7FA3, 0x7767, 0x7FA2, 0x6F4B, 0x7766, 0x7FA1, 0x6F4A, 0x7765, 0x7FA0,
+    0x6F49, 0x7764, 0x7763, 0x7B80, 0x6F47, 0x7762, 0x6F26, 0x7761, 0x6F25, 0x7760, 0x6709,
+    0x6F24, 0x6708, 0x6F23, 0x7340, 0x6707, 0x6F22, 0x6706, 0x6F21, 0x6705, 0x6F20, 0x5EC9,
+    0x66E4, 0x5EC8, 0x66E3, 0x6B00, 0x5EC7, 0x66E2, 0x5EC6, 0x66E1, 0x5EC5, 0x66E0, 0x5EC4,
+    0x5688, 0x5EA3, 0x62C0, 0x5EA2, 0x5EA1, 0x5685, 0x5EA0, 0x5684, 0x5683, 0x5A80, 0x5662,
+    0x5661, 0x5660, 0x4E44, 0x4E43, 0x5240, 0x4E42, 0x4E21, 0x4605, 0x4E20, 0x4603, 0x4A00,
+    0x4602, 0x41E4, 0x4601, 0x4600, 0x41E2, 0x41E1, 0x41E0, 0x3DC0, 0x39A2, 0x39A1, 0x39A0,
+    0x3580, 0x3161, 0x3160, 0x2D40, 0x2922, 0x2921, 0x2920, 0x2500, 0x20E0, 0x1CC0, 0x18A0,
+    0x1480, 0x1060, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7FD2, 0x7FD1, 0x7FD0, 0x7FAF,
+    0x7FAE, 0x7FAD, 0x7FAC, 0x7FAB, 0x7FAA, 0x7FA9, 0x7FA8, 0x7FA7, 0x776B, 0x7F86, 0x776A,
+    0x7F85, 0x7769, 0x7F84, 0x7768, 0x7F83, 0x7767, 0x7F82, 0x6F2B, 0x7766, 0x7F81, 0x6F2A,
+    0x7765, 0x7F80, 0x6F29, 0x7744, 0x7743, 0x7B60, 0x6F27, 0x7742, 0x6F26, 0x7741, 0x6F25,
+    0x7740, 0x66E9, 0x6F24, 0x66E8, 0x6F03, 0x7320, 0x66E7, 0x6F02, 0x66E6, 0x6F01, 0x66E5,
+    0x6F00, 0x5EA9, 0x66E4, 0x5EA8, 0x66E3, 0x6AE0, 0x5EA7, 0x66E2, 0x5EA6, 0x66C1, 0x5EA5,
+    0x66C0, 0x5EA4, 0x5688, 0x5EA3, 0x62A0, 0x5EA2, 0x5EA1, 0x5665, 0x5E80, 0x5664, 0x5663,
+    0x5A80, 0x5662, 0x5661, 0x5660, 0x4E24, 0x4E23, 0x5240, 0x4E22, 0x4E21, 0x4605, 0x4E20,
+    0x45E3, 0x4A00, 0x45E2, 0x41E4, 0x45E1, 0x45E0, 0x41C2, 0x41C1, 0x41C0, 0x3DA0, 0x3982,
+    0x3981, 0x3980, 0x3560, 0x3161, 0x3140, 0x2D20, 0x2922, 0x2921, 0x2920, 0x2500, 0x20E0,
+    0x1CC0, 0x18A0, 0x1480, 0x1060, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7FB2, 0x7FB1,
+    0x7FB0, 0x7FAF, 0x7F8E, 0x7F8D, 0x7F8C, 0x7F8B, 0x7F8A, 0x7F69, 0x7F68, 0x7F67, 0x774B,
+    0x7F66, 0x774A, 0x7F65, 0x7749, 0x7F64, 0x7748, 0x7F43, 0x7727, 0x7F42, 0x6F0B, 0x7726,
+    0x7F41, 0x6F0A, 0x7725, 0x7F40, 0x6F09, 0x7724, 0x7723, 0x7B20, 0x6F07, 0x7722, 0x6EE6,
+    0x7701, 0x6EE5, 0x7700, 0x66C9, 0x6EE4, 0x66C8, 0x6EE3, 0x72E0, 0x66C7, 0x6EE2, 0x66C6,
+    0x6EE1, 0x66C5, 0x6EC0, 0x5EA9, 0x66A4, 0x5E88, 0x66A3, 0x6AC0, 0x5E87, 0x66A2, 0x5E86,
+    0x66A1, 0x5E85, 0x66A0, 0x5E84, 0x5668, 0x5E83, 0x6280, 0x5E62, 0x5E61, 0x5645, 0x5E60,
+    0x5644, 0x5643, 0x5A40, 0x5642, 0x5641, 0x5620, 0x4E04, 0x4E03, 0x5220, 0x4E02, 0x4E01,
+    0x45E5, 0x4E00, 0x45E3, 0x49E0, 0x45C2, 0x41C4, 0x45C1, 0x45C0, 0x41C2, 0x41A1, 0x41A0,
+    0x3D80, 0x3982, 0x3981, 0x3960, 0x3560, 0x3141, 0x3140, 0x2D20, 0x2902, 0x2901, 0x2900,
+    0x24E0, 0x20C0, 0x1CA0, 0x18A0, 0x1480, 0x1060, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF,
+    0x7FB2, 0x7F91, 0x7F90, 0x7F8F, 0x7F8E, 0x7F8D, 0x7F6C, 0x7F6B, 0x7F6A, 0x7F69, 0x7F68,
+    0x7F47, 0x774B, 0x7F46, 0x772A, 0x7F45, 0x7729, 0x7F44, 0x7728, 0x7F23, 0x7727, 0x7F22,
+    0x6F0B, 0x7726, 0x7F21, 0x6F0A, 0x7705, 0x7F20, 0x6EE9, 0x7704, 0x7703, 0x7B00, 0x6EE7,
+    0x7702, 0x6EE6, 0x76E1, 0x6EE5, 0x76E0, 0x66C9, 0x6EC4, 0x66C8, 0x6EC3, 0x72C0, 0x66A7,
+    0x6EC2, 0x66A6, 0x6EC1, 0x66A5, 0x6EC0, 0x5E89, 0x66A4, 0x5E88, 0x66A3, 0x6AA0, 0x5E87,
+    0x6682, 0x5E86, 0x6681, 0x5E65, 0x6680, 0x5E64, 0x5648, 0x5E63, 0x6260, 0x5E62, 0x5E41,
+    0x5645, 0x5E40, 0x5644, 0x5623, 0x5A20, 0x5622, 0x5621, 0x5620, 0x4E04, 0x4E03, 0x5200,
+    0x4DE2, 0x4DE1, 0x45C5, 0x4DE0, 0x45C3, 0x49C0, 0x45C2, 0x41A4, 0x45C1, 0x45A0, 0x41A2,
+    0x41A1, 0x41A0, 0x3D80, 0x3962, 0x3961, 0x3960, 0x3540, 0x3141, 0x3120, 0x2D00, 0x2902,
+    0x2901, 0x2900, 0x24E0, 0x20C0, 0x1CA0, 0x1880, 0x1480, 0x1060, 0x0C40, 0x0820, 0x0400,
+    0x0000, 0xFFFF, 0x7F92, 0x7F91, 0x7F90, 0x7F6F, 0x7F6E, 0x7F6D, 0x7F6C, 0x7F6B, 0x7F4A,
+    0x7F49, 0x7F48, 0x7F47, 0x772B, 0x7F26, 0x772A, 0x7F25, 0x7729, 0x7F24, 0x7708, 0x7F23,
+    0x7707, 0x7F02, 0x6EEB, 0x7706, 0x7F01, 0x6EEA, 0x7705, 0x7F00, 0x6EE9, 0x76E4, 0x76E3,
+    0x7AE0, 0x6EC7, 0x76E2, 0x6EC6, 0x76E1, 0x6EC5, 0x76C0, 0x66A9, 0x6EC4, 0x66A8, 0x6EA3,
+    0x72C0, 0x66A7, 0x6EA2, 0x66A6, 0x6EA1, 0x6685, 0x6EA0, 0x5E89, 0x6684, 0x5E88, 0x6683,
+    0x6A80, 0x5E67, 0x6682, 0x5E66, 0x6661, 0x5E65, 0x6660, 0x5E64, 0x5648, 0x5E43, 0x6240,
+    0x5E42, 0x5E41, 0x5625, 0x5E40, 0x5624, 0x5623, 0x5A20, 0x5602, 0x5601, 0x5600, 0x4DE4,
+    0x4DE3, 0x51E0, 0x4DE2, 0x4DE1, 0x45C5, 0x4DC0, 0x45C3, 0x49C0, 0x45A2, 0x41A4, 0x45A1,
+    0x45A0, 0x41A2, 0x4181, 0x4180, 0x3D60, 0x3962, 0x3961, 0x3940, 0x3540, 0x3121, 0x3120,
+    0x2D00, 0x2902, 0x2901, 0x28E0, 0x24E0, 0x20C0, 0x1CA0, 0x1880, 0x1460, 0x1060, 0x0C40,
+    0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F92, 0x7F91, 0x7F70, 0x7F6F, 0x7F6E, 0x7F6D, 0x7F4C,
+    0x7F4B, 0x7F4A, 0x7F29, 0x7F28, 0x7F27, 0x770B, 0x7F26, 0x770A, 0x7F05, 0x7709, 0x7F04,
+    0x7708, 0x7F03, 0x76E7, 0x7EE2, 0x6EEB, 0x76E6, 0x7EE1, 0x6EEA, 0x76E5, 0x7EE0, 0x6EC9,
+    0x76E4, 0x76C3, 0x7AC0, 0x6EC7, 0x76C2, 0x6EC6, 0x76C1, 0x6EA5, 0x76A0, 0x66A9, 0x6EA4,
+    0x66A8, 0x6EA3, 0x72A0, 0x6687, 0x6E82, 0x6686, 0x6E81, 0x6685, 0x6E80, 0x5E69, 0x6684,
+    0x5E68, 0x6663, 0x6A60, 0x5E67, 0x6662, 0x5E66, 0x6661, 0x5E45, 0x6640, 0x5E44, 0x5648,
+    0x5E43, 0x6240, 0x5E22, 0x5E21, 0x5625, 0x5E20, 0x5624, 0x5603, 0x5A00, 0x5602, 0x5601,
+    0x55E0, 0x4DE4, 0x4DE3, 0x51E0, 0x4DC2, 0x4DC1, 0x45C5, 0x4DC0, 0x45A3, 0x49A0, 0x45A2,
+    0x41A4, 0x45A1, 0x4580, 0x4182, 0x4181, 0x4180, 0x3D60, 0x3962, 0x3941, 0x3940, 0x3520,
+    0x3121, 0x3120, 0x2D00, 0x2902, 0x28E1, 0x28E0, 0x24C0, 0x20C0, 0x1CA0, 0x1880, 0x1460,
+    0x1060, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F72, 0x7F71, 0x7F70, 0x7F6F, 0x7F4E,
+    0x7F4D, 0x7F4C, 0x7F2B, 0x7F2A, 0x7F29, 0x7F08, 0x7F07, 0x770B, 0x7F06, 0x770A, 0x7EE5,
+    0x76E9, 0x7EE4, 0x76E8, 0x7EE3, 0x76E7, 0x7EE2, 0x6ECB, 0x76C6, 0x7EC1, 0x6ECA, 0x76C5,
+    0x7EC0, 0x6EC9, 0x76C4, 0x76A3, 0x7AA0, 0x6EA7, 0x76A2, 0x6EA6, 0x76A1, 0x6EA5, 0x76A0,
+    0x6689, 0x6E84, 0x6688, 0x6E83, 0x7280, 0x6687, 0x6E82, 0x6666, 0x6E61, 0x6665, 0x6E60,
+    0x5E69, 0x6664, 0x5E68, 0x6663, 0x6A40, 0x5E47, 0x6642, 0x5E46, 0x6641, 0x5E45, 0x6640,
+    0x5E24, 0x5628, 0x5E23, 0x6220, 0x5E22, 0x5E01, 0x5605, 0x5E00, 0x5604, 0x5603, 0x59E0,
+    0x55E2, 0x55E1, 0x55E0, 0x4DC4, 0x4DC3, 0x51C0, 0x4DC2, 0x4DC1, 0x45A5, 0x4DA0, 0x45A3,
+    0x49A0, 0x4582, 0x4184, 0x4581, 0x4580, 0x4182, 0x4161, 0x4160, 0x3D40, 0x3942, 0x3941,
+    0x3940, 0x3520, 0x3121, 0x3100, 0x2CE0, 0x28E2, 0x28E1, 0x28E0, 0x24C0, 0x20A0, 0x1CA0,
+    0x1880, 0x1460, 0x1040, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F72, 0x7F71, 0x7F50,
+    0x7F4F, 0x7F4E, 0x7F2D, 0x7F2C, 0x7F2B, 0x7F0A, 0x7F09, 0x7F08, 0x7EE7, 0x76EB, 0x7EE6,
+    0x76EA, 0x7EE5, 0x76E9, 0x7EC4, 0x76C8, 0x7EC3, 0x76C7, 0x7EC2, 0x6ECB, 0x76C6, 0x7EA1,
+    0x6ECA, 0x76A5, 0x7EA0, 0x6EA9, 0x76A4, 0x76A3, 0x7A80, 0x6EA7, 0x7682, 0x6E86, 0x7681,
+    0x6E85, 0x7680, 0x6689, 0x6E84, 0x6688, 0x6E63, 0x7260, 0x6667, 0x6E62, 0x6666, 0x6E61,
+    0x6665, 0x6E40, 0x5E49, 0x6644, 0x5E48, 0x6643, 0x6A40, 0x5E47, 0x6622, 0x5E26, 0x6621,
+    0x5E25, 0x6620, 0x5E24, 0x5628, 0x5E03, 0x6200, 0x5E02, 0x5E01, 0x5605, 0x5DE0, 0x55E4,
+    0x55E3, 0x59E0, 0x55E2, 0x55C1, 0x55C0, 0x4DC4, 0x4DC3, 0x51A0, 0x4DA2, 0x4DA1, 0x45A5,
+    0x4DA0, 0x4583, 0x4980, 0x4582, 0x4184, 0x4581, 0x4560, 0x4162, 0x4161, 0x4160, 0x3D40,
+    0x3942, 0x3941, 0x3920, 0x3520, 0x3101, 0x3100, 0x2CE0, 0x28E2, 0x28E1, 0x28C0, 0x24C0,
+    0x20A0, 0x1C80, 0x1880, 0x1460, 0x1040, 0x0C40, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F72,
+    0x7F51, 0x7F50, 0x7F4F, 0x7F2E, 0x7F2D, 0x7F0C, 0x7F0B, 0x7F0A, 0x7EE9, 0x7EE8, 0x7EE7,
+    0x76EB, 0x7EC6, 0x76CA, 0x7EC5, 0x76C9, 0x7EC4, 0x76C8, 0x7EA3, 0x76A7, 0x7EA2, 0x6EAB,
+    0x76A6, 0x7E81, 0x6EAA, 0x76A5, 0x7E80, 0x6EA9, 0x7684, 0x7683, 0x7A60, 0x6E87, 0x7662,
+    0x6E86, 0x7661, 0x6E65, 0x7660, 0x6669, 0x6E64, 0x6668, 0x6E43, 0x7240, 0x6667, 0x6E42,
+    0x6646, 0x6E41, 0x6645, 0x6E20, 0x5E49, 0x6644, 0x5E48, 0x6623, 0x6A20, 0x5E27, 0x6622,
+    0x5E26, 0x6601, 0x5E25, 0x6600, 0x5E04, 0x5608, 0x5E03, 0x61E0, 0x5DE2, 0x5DE1, 0x55E5,
+    0x5DE0, 0x55E4, 0x55E3, 0x59C0, 0x55C2, 0x55C1, 0x55A0, 0x4DC4, 0x4DA3, 0x51A0, 0x4DA2,
+    0x4D81, 0x45A5, 0x4D80, 0x4583, 0x4960, 0x4582, 0x4184, 0x4561, 0x4560, 0x4162, 0x4161,
+    0x4140, 0x3D20, 0x3942, 0x3921, 0x3920, 0x3500, 0x3101, 0x3100, 0x2CE0, 0x28E2, 0x28E1,
+    0x28C0, 0x24C0, 0x20A0, 0x1C80, 0x1880, 0x1460, 0x1040, 0x0C20, 0x0820, 0x0400, 0x0000,
+    0xFFFF, 0x7F52, 0x7F51, 0x7F30, 0x7F2F, 0x7F2E, 0x7F0D, 0x7F0C, 0x7EEB, 0x7EEA, 0x7EE9,
+    0x7EC8, 0x7EC7, 0x76CB, 0x7EA6, 0x76CA, 0x7EA5, 0x76A9, 0x7EA4, 0x76A8, 0x7E83, 0x76A7,
+    0x7E82, 0x6EAB, 0x7686, 0x7E61, 0x6EAA, 0x7685, 0x7E60, 0x6E89, 0x7664, 0x7663, 0x7A40,
+    0x6E67, 0x7662, 0x6E66, 0x7641, 0x6E65, 0x7640, 0x6669, 0x6E44, 0x6668, 0x6E43, 0x7220,
+    0x6647, 0x6E22, 0x6646, 0x6E21, 0x6625, 0x6E20, 0x5E49, 0x6624, 0x5E28, 0x6603, 0x6A00,
+    0x5E27, 0x6602, 0x5E06, 0x6601, 0x5E05, 0x65E0, 0x5E04, 0x5608, 0x5DE3, 0x61E0, 0x5DE2,
+    0x5DC1, 0x55E5, 0x5DC0, 0x55C4, 0x55C3, 0x59A0, 0x55C2, 0x55A1, 0x55A0, 0x4DA4, 0x4DA3,
+    0x5180, 0x4D82, 0x4D81, 0x4585, 0x4D60, 0x4563, 0x4960, 0x4562, 0x4164, 0x4561, 0x4540,
+    0x4142, 0x4141, 0x4140, 0x3D20, 0x3922, 0x3921, 0x3900, 0x3500, 0x3101, 0x30E0, 0x2CC0,
+    0x28E2, 0x28C1, 0x28C0, 0x24A0, 0x20A0, 0x1C80, 0x1860, 0x1460, 0x1040, 0x0C20, 0x0820,
+    0x0400, 0x0000, 0xFFFF, 0x7F52, 0x7F31, 0x7F30, 0x7F2F, 0x7F0E, 0x7F0D, 0x7EEC, 0x7EEB,
+    0x7ECA, 0x7EC9, 0x7EC8, 0x7EA7, 0x76CB, 0x7EA6, 0x76AA, 0x7E85, 0x76A9, 0x7E84, 0x7688,
+    0x7E63, 0x7687, 0x7E62, 0x6E8B, 0x7666, 0x7E41, 0x6E8A, 0x7665, 0x7E40, 0x6E89, 0x7664,
+    0x7643, 0x7A20, 0x6E67, 0x7642, 0x6E46, 0x7621, 0x6E45, 0x7620, 0x6649, 0x6E24, 0x6648,
+    0x6E23, 0x7200, 0x6627, 0x6E22, 0x6626, 0x6E01, 0x6625, 0x6E00, 0x5E29, 0x6604, 0x5E28,
+    0x6603, 0x69E0, 0x5E07, 0x65E2, 0x5E06, 0x65E1, 0x5DE5, 0x65E0, 0x5DE4, 0x5608, 0x5DE3,
+    0x61C0, 0x5DC2, 0x5DC1, 0x55C5, 0x5DA0, 0x55C4, 0x55A3, 0x59A0, 0x55A2, 0x55A1, 0x5580,
+    0x4DA4, 0x4D83, 0x5180, 0x4D82, 0x4D61, 0x4585, 0x4D60, 0x4563, 0x4940, 0x4562, 0x4164,
+    0x4541, 0x4540, 0x4142, 0x4141, 0x4120, 0x3D00, 0x3922, 0x3901, 0x3900, 0x34E0, 0x30E1,
+    0x30E0, 0x2CC0, 0x28C2, 0x28C1, 0x28C0, 0x24A0, 0x2080, 0x1C80, 0x1860, 0x1460, 0x1040,
+    0x0C20, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F32, 0x7F31, 0x7F10, 0x7F0F, 0x7EEE, 0x7EED,
+    0x7ECC, 0x7ECB, 0x7EAA, 0x7EA9, 0x7E88, 0x7E87, 0x76AB, 0x7E66, 0x768A, 0x7E65, 0x7689,
+    0x7E44, 0x7668, 0x7E43, 0x7667, 0x7E22, 0x6E6B, 0x7646, 0x7E21, 0x6E6A, 0x7645, 0x7E00,
+    0x6E49, 0x7624, 0x7623, 0x7A00, 0x6E27, 0x7602, 0x6E26, 0x7601, 0x6E05, 0x75E0, 0x6629,
+    0x6E04, 0x6628, 0x6DE3, 0x71E0, 0x6607, 0x6DE2, 0x6606, 0x6DE1, 0x65E5, 0x6DC0, 0x5E09,
+    0x65E4, 0x5E08, 0x65C3, 0x69C0, 0x5DE7, 0x65C2, 0x5DE6, 0x65A1, 0x5DC5, 0x65A0, 0x5DC4,
+    0x55E8, 0x5DA3, 0x6180, 0x5DA2, 0x5D81, 0x55A5, 0x5D80, 0x55A4, 0x5583, 0x5960, 0x5582,
+    0x5561, 0x5560, 0x4D84, 0x4D63, 0x5140, 0x4D62, 0x4D41, 0x4565, 0x4D40, 0x4543, 0x4920,
+    0x4542, 0x4144, 0x4521, 0x4520, 0x4122, 0x4121, 0x4100, 0x3D00, 0x3902, 0x3901, 0x38E0,
+    0x34E0, 0x30C1, 0x30C0, 0x2CA0, 0x28C2, 0x28A1, 0x28A0, 0x2480, 0x2080, 0x1C60, 0x1860,
+    0x1440, 0x1040, 0x0C20, 0x0820, 0x0400, 0x0000, 0xFFFF, 0x7F32, 0x7F11, 0x7F10, 0x7EEF,
+    0x7EEE, 0x7ECD, 0x7EAC, 0x7EAB, 0x7E8A, 0x7E89, 0x7E68, 0x7E67, 0x768B, 0x7E46, 0x766A,
+    0x7E45, 0x7669, 0x7E24, 0x7648, 0x7E23, 0x7647, 0x7E02, 0x6E6B, 0x7626, 0x7E01, 0x6E4A,
+    0x7625, 0x7DE0, 0x6E49, 0x7604, 0x7603, 0x79E0, 0x6E27, 0x75E2, 0x6E06, 0x75E1, 0x6E05,
+    0x75C0, 0x6629, 0x6DE4, 0x6608, 0x6DE3, 0x71C0, 0x6607, 0x6DC2, 0x65E6, 0x6DC1, 0x65E5,
+    0x6DA0, 0x5E09, 0x65C4, 0x5DE8, 0x65C3, 0x69A0, 0x5DE7, 0x65A2, 0x5DC6, 0x65A1, 0x5DC5,
+    0x6580, 0x5DA4, 0x55C8, 0x5DA3, 0x6180, 0x5D82, 0x5D81, 0x55A5, 0x5D60, 0x5584, 0x5583,
+    0x5960, 0x5562, 0x5561, 0x5540, 0x4D64, 0x4D63, 0x5140, 0x4D42, 0x4D41, 0x4565, 0x4D20,
+    0x4543, 0x4920, 0x4522, 0x4144, 0x4521, 0x4500, 0x4122, 0x4101, 0x4100, 0x3CE0, 0x3902,
+    0x38E1, 0x38E0, 0x34C0, 0x30C1, 0x30C0, 0x2CA0, 0x28C2, 0x28A1, 0x28A0, 0x2480, 0x2080,
+    0x1C60, 0x1860, 0x1440, 0x1040, 0x0C20, 0x0820, 0x0400, 0x0000,
+};
+
+/* The usual colours of the energy bars: the energy is green. */
+void load_energy_bar_colors(void)
+{
+    copy_tile_colors(energy_colors_green, 5, 0, 0x50);
+    copy_tile_colors(energy_colors_green, 6, 0, 0x50);
+}
+
+/* Loads the colours the main mode needs, and the next step of those that glow. Called between two
+   frames. */
+void send_mode_colors(void)
+{
+    Player *a = player0_ptr;
+    Player *b = player1_ptr;
+
+    switch (main_mode) {
+    case 3:
+        if (sub_mode == 0xA) {
+            if (adv_page == 2)
+                glow_super_ko_page_colors();
+        } else if (sub_mode == 0xB) {
+            load_demo_colors();
+            tile_colors_requested = 0;
+        } else if (sub_mode == 9) {
+            load_adv_page_colors();
+            tile_colors_requested = 0;
+        } else {
+            load_adv_colors();
+            tile_colors_requested = 0;
+        }
+        break;
+    case 5:
+        load_select_colors();
+        tile_colors_requested = 0;
+        break;
+    case 7:
+        if (game_para_disp & 0x4000)
+            flicker_course_colors();
+        switch (sub_mode) {
+        case 2:
+            load_fight_colors();
+            load_fighter_name_colors(a, b);
+            tile_colors_requested = 0;
+            break;
+        case 4:
+            fight_status_reset();
+            load_energy_bar_colors();
+            break;
+        case 14:
+            switch (sko_state) {
+            case 3:
+                load_super_ko_colors();
+                tile_colors_requested = 0;
+                break;
+            case 6:
+                load_after_super_ko_colors();
+                tile_colors_requested = 0;
+                break;
+            }
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+            glow_armor_colors();
+            glow_super_ko_colors();
+            load_lost_armor_colors();
+            break;
+        }
+        break;
+    case 12:
+        load_ending_colors_step();
+        break;
+    case 13:
+        flicker_ending_colors();
+        break;
+    case 15:
+        if (name_colors_loaded == 0) {
+            load_name_colors();
+            name_colors_loaded = 1;
+        } else {
+            glow_name_colors();
+        }
+        break;
+    case 9:
+        if (over_colors_loaded == 0) {
+            load_continue_colors();
+            over_colors_loaded = 1;
+        } else {
+            glow_rank_colors();
+        }
+        break;
+    case 23:
+        load_over_colors();
+        tile_colors_requested = 0;
+        break;
+    case 19:
+        if (over_colors_loaded == 0) {
+            load_over_colors();
+            over_colors_loaded = 1;
+        } else {
+            glow_rank_colors();
+        }
+        break;
+    }
+}
+
+/* Loads the tiles of the fight in its two main modes, 6 and 7. Called between two frames. A switch
+   with the two cases is two compares (> 7, < 6); an && of the same tests folds into one range
+   check. */
+void send_fight_tiles(void)
+{
+    void *a = player0_ptr;
+    void *b = player1_ptr;
+
+    switch (main_mode) {
+    case 6:
+    case 7:
+        load_fight_tiles();
+        load_fighter_name_tiles(a, b);
+        break;
+    }
+}
+
+/* The stick that goes left and right: the player of side c is to shake it. */
+void draw_shake_stick(unsigned char c)
+{
+    short b[2][2] = {{5, 9}, {0x35, 9}};
+    unsigned short a[2] = {0x5f, 0x60};
+
+    if ((mode_timer & 7) == 0)
+        shake_stick_steps[c]++;
+    ((void (*)(int, short, short, short))draw_picture)(a[shake_stick_steps[c] & 1], b[c][0], b[c][1], 0);
+}
+
+/* Takes the stick of side idx away. */
+void erase_shake_stick(unsigned char idx)
+{
+    Place tbl[2] = {{5, 9}, {53, 9}};
+
+    erase_picture(0x5f, tbl[idx].x, tbl[idx].y, 0);
+    shake_stick_steps[idx] = 0;
+}
+
+/* Before a fight: the stage, the opponent and the course so far; between two players both names. */
+void draw_match_title(void)
+{
+    unsigned short a[17] = {
+        0x0, 0x80, 0x77, 0x7B, 0x79, 0x78, 0x75, 0x7A,
+        0x7D, 0x76, 0x7E, 0x7F, 0x7C, 0x0, 0x0, 0x0,
+        0x0
+    };
+    unsigned short b[16] = {
+        0x86, 0x81, 0x8D, 0x8F, 0x8E, 0x88, 0x87, 0x8C,
+        0x8A, 0x82, 0x83, 0x85, 0x89, 0x89, 0x84, 0x82
+    };
+    unsigned short c[2][16] = {
+        { 0xBE, 0xC0, 0xC3, 0xC4, 0xC6, 0xC8, 0xCA, 0xCC,
+          0xCE, 0xCE, 0xD0, 0xD2, 0xD4, 0xD4, 0xD6, 0xCE },
+        { 0xBF, 0xC1, 0xC2, 0xC5, 0xC7, 0xC9, 0xCB, 0xCD,
+          0xCF, 0xCE, 0xD1, 0xD3, 0xD5, 0xD5, 0xD7, 0xCE }
+    };
+    Player *p;
+
+    clear_text_layer();
+    if (who_plays != 3) {
+        draw_picture(a[stage_no], 0, 4, 0);
+        draw_picture(0x8B, 0, 0x28, 0);
+        if (who_plays == 1)
+            p = player1_ptr;
+        else
+            p = player0_ptr;
+        draw_picture(b[p->chara], 0x20, 0x28, 0);
+        switch (match_no) {
+        case 0:
+            break;
+        case 1:
+            draw_picture(0xAA, 0x5, 0x28, 0);
+            break;
+        case 2:
+            draw_picture(0xAB, 0x5, 0x28, 0);
+            break;
+        case 3:
+            if (course_ways[3] == 0)
+                draw_picture(0xAC, 0x5, 0x28, 0);
+            else
+                draw_picture(0xAD, 0x5, 0x28, 0);
+            break;
+        case 4:
+            if (course_ways[4] == 0)
+                draw_picture(0xAE, 0x5, 0x28, 0);
+            else
+                draw_picture(0xAF, 0x5, 0x28, 0);
+            break;
+        case 5:
+            if (course_ways[4] == 0)
+                draw_picture(0xB2, 0x5, 0x28, 0);
+            else
+                draw_picture(0xB3, 0x5, 0x28, 0);
+            break;
+        case 6:
+            if (course_ways[4] == 0)
+                draw_picture(0xB0, 0x5, 0x28, 0);
+            else
+                draw_picture(0xB1, 0x5, 0x28, 0);
+            if (course_ways[6] == 0)
+                draw_picture(0xB4, 0x14, 0x28, 0);
+            else
+                draw_picture(0xB5, 0x14, 0x28, 0);
+            break;
+        case 7:
+            if (course_ways[4] == 0)
+                draw_picture(0xB0, 0x5, 0x28, 0);
+            else
+                draw_picture(0xB1, 0x5, 0x28, 0);
+            if (course_ways[6] == 0)
+                draw_picture(0xB6, 0x14, 0x28, 0);
+            else if (course_ways[7] == 0)
+                draw_picture(0xB7, 0x14, 0x28, 0);
+            else
+                draw_picture(0xB8, 0x14, 0x28, 0);
+            break;
+        case 8:
+            if (course_ways[4] == 0)
+                draw_picture(0xB0, 0x5, 0x28, 0);
+            else
+                draw_picture(0xB1, 0x5, 0x28, 0);
+            draw_picture(0xB9, 0x14, 0x28, 0);
+            break;
+        case 9:
+            if (course_ways[4] == 0)
+                draw_picture(0xB0, 0x5, 0x28, 0);
+            else
+                draw_picture(0xB1, 0x5, 0x28, 0);
+            if (course_ways[6] == 0)
+                draw_picture(0xBA, 0x14, 0x28, 0);
+            else if (course_ways[7] == 0)
+                draw_picture(0xBB, 0x14, 0x28, 0);
+            else if (course_ways[8] == 0)
+                draw_picture(0xBC, 0x14, 0x28, 0);
+            else
+                draw_picture(0xBD, 0x14, 0x28, 0);
+            break;
+        }
+        erase_tiles_zero(0x40, 4, 0, 0, 0);
+        erase_tiles_zero(0x40, 5, 0, 0x2C, 0);
+    } else {
+        p = player0_ptr;
+        draw_picture(c[p->color][p->chara], 1, 1, 0);
+        p = player1_ptr;
+        draw_picture(c[p->color][p->chara], 0x21, 0x27, 0);
+    }
+}
+
+/* Fourteen pictures by their addresses, shown in turn: up to the eighth and back down. */
+const int sko_win_glow[] = {
+    0x1A1304, 0x1A1428, 0x1A154C, 0x1A1670, 0x1A1794, 0x1A18B8, 0x1A19DC, 0x1A1B00, 0x1A19DC,
+    0x1A18B8, 0x1A1794, 0x1A1670, 0x1A154C, 0x1A1428,
+};
+
+/* Credits and INSERT COIN(S) or PRESS START BUTTON during the attract mode. */
+void draw_adv_credits(void)
+{
+    signed char hi, lo;
+    if (chute_type == 0) {
+        if (coin_setting_no == 0x1B) {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x73, 0x12, 0x2A, 0);
+            else
+                erase_picture(0x73, 0x12, 0x2A, 0);
+            draw_picture(0x70, 2, 0x2D, 0);
+        } else {
+            if (bookkeep.left[0] == 0) {
+                if ((vblank_count & 0x1F) <= 0x18)
+                    draw_picture(0x71, 0x16, 0x2A, 0);
+                else
+                    erase_picture(0x73, 0x12, 0x2A, 0);
+            } else if (bookkeep.left[0] < credit_to_start) {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x72, 0x12, 0x2A, 0);
+            else
+                erase_picture(0x73, 0x12, 0x2A, 0);
+            } else {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x73, 0x12, 0x2A, 0);
+            else
+                erase_picture(0x73, 0x12, 0x2A, 0);
+            }
+            draw_picture(0x6F, 1, 0x2D, 0);
+            CREDITS(0, 0xF)
+        }
+    } else {
+        if (individual_settings[coin_setting_no] == 0x1B) {
+            if ((vblank_count & 0x1F) <= 0x18) {
+                draw_picture(0x73, 2, 0x2A, 0);
+                draw_picture(0x73, 0x22, 0x2A, 0);
+            } else {
+                erase_picture(0x73, 2, 0x2A, 0);
+                erase_picture(0x73, 0x22, 0x2A, 0);
+            }
+            draw_picture(0x70, 2, 0x2D, 0);
+            draw_picture(0x70, 0x2E, 0x2D, 0);
+        } else {
+            if (bookkeep.left[0] == 0) {
+                if ((vblank_count & 0x1F) <= 0x18)
+                    draw_picture(0x71, 2, 0x2A, 0);
+                else
+                    erase_picture(0x73, 2, 0x2A, 0);
+            } else if (bookkeep.left[0] < credit_to_start) {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x72, 2, 0x2A, 0);
+            else
+                erase_picture(0x73, 2, 0x2A, 0);
+            } else {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x73, 2, 0x2A, 0);
+            else
+                erase_picture(0x73, 2, 0x2A, 0);
+            }
+            draw_picture(0x6F, 1, 0x2D, 0);
+            CREDITS(0, 0xF)
+            if (bookkeep.left[1] == 0) {
+                if ((vblank_count & 0x1F) <= 0x18)
+                    draw_picture(0x71, 0x2A, 0x2A, 0);
+                else
+                    erase_picture(0x73, 0x22, 0x2A, 0);
+            } else if (bookkeep.left[1] < credit_to_start) {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x72, 0x23, 0x2A, 0);
+            else
+                erase_picture(0x73, 0x22, 0x2A, 0);
+            } else {
+            if ((vblank_count & 0x1F) <= 0x18)
+                draw_picture(0x73, 0x22, 0x2A, 0);
+            else
+                erase_picture(0x73, 0x22, 0x2A, 0);
+            }
+            draw_picture(0x6F, 0x28, 0x2D, 0);
+            CREDITS(1, 0x36)
+        }
+    }
+    draw_coins();
+}
+
+/* PLAYER n WIN 2 ROUNDS! with the glowing SUPER K.O. */
+void draw_super_ko_win(void)
+{
+    int buf[14];
+
+    memcpy(buf, sko_win_glow, 0x38);
+    if (!round_winner)
+        draw_picture(0x9F, 9, 11, 0);
+    else
+        draw_picture(0xA0, 9, 11, 0);
+    if (sko_image_timer <= 0x60) {
+        draw_tiles(buf[sko_glow_step], 15, 22, 31, 0);
+        if (vblank_count & 3) {
+            if (++sko_glow_step > 13)
+                sko_glow_step = 0;
+        }
+    }
+}
+
+/* After a super K.O.: what is written over the picture, SUPER K.O. first and then its worth. */
+void draw_super_ko_judgement(void)
+{
+    int t;
+    unsigned char n;
+
+    if (!(main_mode_mask & 0xC0000)) {
+        clear_text_layer();
+        t = sko_image_timer;
+        if (t > 0xE0)
+            return;
+        if (t > 0x80 && t <= 0xE0) {
+            if (super_ko_option == 0 || D_58FDB7 == 1)
+                draw_tiles(tiles_judge_ko, 8, 0xC, 0x15, 0);
+            else
+                draw_picture(0x9D, 8, 0x12, 0);
+        } else if (t > 1 && t <= 0x80) {
+            if (super_ko_option != 0 && D_58FDB7 != 1) {
+                if (round_winner == 0)
+                    n = rounds_won_before_1;
+                else
+                    n = rounds_won_before_2;
+                if ((unsigned char)(rounds_to_win - n) > 1)
+                    draw_super_ko_win();
+            }
+        }
+    }
+}
+
+/* The body figure glows while a fighter can do the super K.O. */
+void glow_super_ko_colors(void)
+{
+    char *a[12] = { super_ko_upper_0, super_ko_upper_1, super_ko_upper_2, super_ko_upper_3, super_ko_upper_4,
+        super_ko_upper_5,
+                    super_ko_upper_6, super_ko_upper_5, super_ko_upper_4, super_ko_upper_3, super_ko_upper_2,
+                    super_ko_upper_1 };
+    char *b[12] = { super_ko_lower_0, super_ko_lower_1, super_ko_lower_2, super_ko_lower_3, super_ko_lower_4,
+        super_ko_lower_5,
+                    super_ko_lower_6, super_ko_lower_5, super_ko_lower_4, super_ko_lower_3, super_ko_lower_2,
+                    super_ko_lower_1 };
+
+    if (player0_ptr->flag & 0x800) {
+        copy_tile_colors(a[super_ko_glow_step], 1, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 1, 1, 0x14);
+        copy_tile_colors(a[super_ko_glow_step], 2, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 2, 1, 0x14);
+    }
+    if (player1_ptr->flag & 0x800) {
+        copy_tile_colors(a[super_ko_glow_step], 3, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 3, 1, 0x14);
+        copy_tile_colors(a[super_ko_glow_step], 4, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 4, 1, 0x14);
+    }
+    if (++super_ko_glow_step > 11)
+        super_ko_glow_step = 0;
+}
+
+/* One step of a fade. 1: the picture vanishes in white fog, then layer 2 is cleared. 2: it comes out
+   of the stage's fog again, and the light of the stage is restored; nothing asks for that. */
+void picture_fade_step(void)
+{
+    Stage *o = cur_stage;
+
+    switch (picture_fade_kind) {
+    case 1:
+        fog_set_scroll(0, picture_fade_fog);
+        light_set_ambient(1.0f, 1.0f);
+        fog_set(0xFF, 0xFF, 0xFF, picture_fade_fog, 0, 0);
+        pmg_new_node();
+        picture_fade_fog += 0.1;
+        if (picture_fade_fog > 1.0) {
+            picture_fade_kind = 0;
+            clear_layer_2();
+            clear_layer_2_copy();
+        }
+        break;
+    case 2:
+        fog_set_scroll(0, picture_fade_fog);
+        light_set_ambient(o->ambient, o->fog_ambient);
+        fog_set(o->fog_r, o->fog_g, o->fog_b, picture_fade_fog, 0, 0);
+        pmg_new_node();
+        picture_fade_fog -= 0.1;
+        if (picture_fade_fog <= 0.0)
+            picture_fade_end();
+        break;
+    }
+}
+
+/* Ends a fade: the light and the fog of the stage. */
+void picture_fade_end(void)
+{
+    Stage *p;
+
+    picture_fade_kind = 0;
+    fog_set_scroll(0.0f, 0.0f);
+    p = cur_stage;
+    light_set_direct(p->light);
+    light_set_ambient(p->ambient, p->fog_ambient);
+    fog_set(p->fog_r, p->fog_g, p->fog_b, p->fog_density, p->fog_attenuation, p->fog_density);
+    pmg_new_node();
+}
+
+/* The map of the matches changes between two sets of colours, every fourth tick. The table is set
+   up here each time: the compiler clears it, then stores the two addresses. */
+void flicker_course_colors(void)
+{
+    char *tbl[2] = { flicker_colors_0, flicker_colors_1 };
+
+    if ((mode_timer & 3) == 0)
+        flicker_colors_step++;
+    load_tile_colors(tbl[flicker_colors_step & 1], 0x1a);
+}
+
+/* The line SURVIVAL MODE at the top. */
+void draw_survival_line(void)
+{
+    if (who_plays == 1)
+        slide_lines(0x99, 0);
+    else
+        slide_lines(0, 0x99);
+    draw_super_ko_signs_survival();
+}
+
+/* ROUND and the number of the opponent in the survival mode. */
+void draw_survival_round(void)
+{
+    unsigned char v = match_no;
+    unsigned char tens = v / 10;
+    unsigned char ones = v % 10;
+
+    draw_picture(0x41, 1, 0x2c, 0);
+    if (tens == 0) {
+        draw_digit_3x2(ones, 0xf, 0x2c, 0);
+    } else {
+        draw_digit_3x2(tens, 0xf, 0x2c, 0);
+        draw_digit_3x2(ones, 0x12, 0x2c, 0);
+    }
+}
+
+/* The result of the survival mode: how many opponents were beaten, and BEST RECORD ! */
+void draw_survival_result(void)
+{
+    unsigned char n = match_no - 1;
+    unsigned char a = n / 10;
+    unsigned char b = n % 10;
+    Player *p = player0_ptr;
+
+    clear_text_layer();
+    draw_picture(0x101, 0xD, 4, 0);
+    draw_picture(0x102, 0x12, 0x19, 0);
+    draw_picture(0xF6, 3, 0x25, 0);
+    if (a != 0)
+        draw_picture(a + 0xF7, 0x1A, 0x1E, 0);
+    draw_picture(b + 0xF7, 0x1F, 0x1E, 0);
+    if (who_plays == 2)
+        p = player1_ptr;
+    if (survival_records[p->chara][0] < n) {
+        if ((vblank_count & 0x1F) <= 0x18)
+            draw_picture(0xF5, 0xD, 0x2A, 0);
+        else
+            erase_picture(0xF5, 0xD, 0x2A, 0);
+    }
+}
+
+/* Notes who won the round, and whether by a super K.O., for draw_round_marks. */
+void note_round_result(void)
+{
+    if (round_winner == 2)
+        round_results[round_no] = 0xFF;
+    else if (round_end == 3) {
+        if (round_winner == 0)
+            round_results[round_no] = 2;
+        else
+            round_results[round_no] = 4;
+    } else if (round_winner == 0)
+        round_results[round_no] = 1;
+    else
+        round_results[round_no] = 3;
+}
+
+/* Forgets who won the rounds. */
+void clear_round_results(void)
+{
+    unsigned char i;
+
+    for (i = 0; i <= 11; i++)
+        round_results[i] = 0;
+    sudden_death_noted = 0;
+}
+
+/* Both would have won: draw_round_marks takes back the last disc of each. */
+void note_sudden_death(void)
+{
+    sudden_death_noted = 1;
+}
+
+/* COIN n/m: the coins that do not make a credit yet. */
+void draw_coins(void)
+{
+    char buf[16];
+
+    if (chute_type == 0) {
+        if (coin_setting_no != 0x1B) {
+            COINS(credit_remain1, 0x17)
+        }
+    } else {
+        COINS(credit_remain1, 0x17)
+        COINS(credit_remain2, 0x20)
+    }
+}
+
+/* The halves of the body figure glow where the armour is loose or gone. */
+void glow_armor_colors(void)
+{
+    char *a[30] = {
+        loose_armor_upper_0, loose_armor_upper_1, loose_armor_upper_2, loose_armor_upper_3,
+        loose_armor_upper_4, loose_armor_upper_5,
+        loose_armor_upper_6, loose_armor_upper_7, loose_armor_upper_8, loose_armor_upper_9,
+        loose_armor_upper_10, loose_armor_upper_11,
+        loose_armor_upper_12, loose_armor_upper_13, loose_armor_upper_14, loose_armor_upper_15,
+        loose_armor_upper_14, loose_armor_upper_13,
+        loose_armor_upper_12, loose_armor_upper_11, loose_armor_upper_10, loose_armor_upper_9,
+        loose_armor_upper_8, loose_armor_upper_7,
+        loose_armor_upper_6, loose_armor_upper_5, loose_armor_upper_4, loose_armor_upper_3,
+        loose_armor_upper_2, loose_armor_upper_1,
+    };
+    char *b[30] = {
+        loose_armor_lower_0, loose_armor_lower_1, loose_armor_lower_2, loose_armor_lower_3,
+        loose_armor_lower_4, loose_armor_lower_5,
+        loose_armor_lower_6, loose_armor_lower_7, loose_armor_lower_8, loose_armor_lower_9,
+        loose_armor_lower_10, loose_armor_lower_11,
+        loose_armor_lower_12, loose_armor_lower_13, loose_armor_lower_14, loose_armor_lower_15,
+        loose_armor_lower_14, loose_armor_lower_13,
+        loose_armor_lower_12, loose_armor_lower_11, loose_armor_lower_10, loose_armor_lower_9,
+        loose_armor_lower_8, loose_armor_lower_7,
+        loose_armor_lower_6, loose_armor_lower_5, loose_armor_lower_4, loose_armor_lower_3,
+        loose_armor_lower_2, loose_armor_lower_1,
+    };
+    char *c[30] = {
+        lost_armor_upper_0, lost_armor_upper_1, lost_armor_upper_2, lost_armor_upper_3, lost_armor_upper_4,
+        lost_armor_upper_5,
+        lost_armor_upper_6, lost_armor_upper_7, lost_armor_upper_8, lost_armor_upper_9, lost_armor_upper_10,
+        lost_armor_upper_11,
+        lost_armor_upper_12, lost_armor_upper_13, lost_armor_upper_14, lost_armor_upper_15,
+        lost_armor_upper_14, lost_armor_upper_13,
+        lost_armor_upper_12, lost_armor_upper_11, lost_armor_upper_10, lost_armor_upper_9, lost_armor_upper_8,
+        lost_armor_upper_7,
+        lost_armor_upper_6, lost_armor_upper_5, lost_armor_upper_4, lost_armor_upper_3, lost_armor_upper_2,
+        lost_armor_upper_1,
+    };
+    char *e[30] = {
+        lost_armor_lower_0, lost_armor_lower_1, lost_armor_lower_2, lost_armor_lower_3, lost_armor_lower_4,
+        lost_armor_lower_5,
+        lost_armor_lower_6, lost_armor_lower_7, lost_armor_lower_8, lost_armor_lower_9, lost_armor_lower_10,
+        lost_armor_lower_11,
+        lost_armor_lower_12, lost_armor_lower_13, lost_armor_lower_14, lost_armor_lower_15,
+        lost_armor_lower_14, lost_armor_lower_13,
+        lost_armor_lower_12, lost_armor_lower_11, lost_armor_lower_10, lost_armor_lower_9, lost_armor_lower_8,
+        lost_armor_lower_7,
+        lost_armor_lower_6, lost_armor_lower_5, lost_armor_lower_4, lost_armor_lower_3, lost_armor_lower_2,
+        lost_armor_lower_1,
+    };
+    Player *p;
+    int n;
+
+    p = player0_ptr;
+    if (p->armor_flag & 4)
+        n = 2;
+    else
+        n = p->armor_flag & 1;
+    switch (n) {
+    case 1:
+        copy_tile_colors(a[armor_glow_step], 1, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 2, 0, 0x14);
+        break;
+    case 2:
+        copy_tile_colors(c[armor_glow_step], 1, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 2, 0, 0x14);
+        break;
+    }
+    if (p->armor_flag & 8)
+        n = 2;
+    else
+        n = (p->armor_flag >> 1) & 1;
+    switch (n) {
+    case 1:
+        copy_tile_colors(b[armor_glow_step], 1, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 2, 1, 0x14);
+        break;
+    case 2:
+        copy_tile_colors(e[armor_glow_step], 1, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 2, 1, 0x14);
+        break;
+    }
+    p = player1_ptr;
+    if (p->armor_flag & 4)
+        n = 2;
+    else
+        n = p->armor_flag & 1;
+    switch (n) {
+    case 1:
+        copy_tile_colors(a[armor_glow_step], 3, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 4, 0, 0x14);
+        break;
+    case 2:
+        copy_tile_colors(c[armor_glow_step], 3, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 4, 0, 0x14);
+        break;
+    }
+    if (p->armor_flag & 8)
+        n = 2;
+    else
+        n = (p->armor_flag >> 1) & 1;
+    switch (n) {
+    case 1:
+        copy_tile_colors(b[armor_glow_step], 3, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 4, 1, 0x14);
+        break;
+    case 2:
+        copy_tile_colors(e[armor_glow_step], 3, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 4, 1, 0x14);
+        break;
+    }
+    armor_glow_step++;
+    if (armor_glow_step > 0x1D)
+        armor_glow_step = 0;
+}
+
+/* The step after n of the thirty in which the body figure glows. Nothing calls it. */
+int next_armor_color(short n)
+{
+    n++;
+    if (n >= 0x1E)
+        n = 0;
+    return n;
+}
+
+/* Draws the Parental Advisory Warning. */
+int draw_advisory(void)
+{
+    return ((int (*)(int, int, int, int))draw_picture)(0x103, 0, 0, 0);
+}
+
+/* The blinking SUPER K.O. ! of each fighter who can do it. */
+void draw_super_ko_signs(void)
+{
+    int *p;
+
+    p = player0_ptr;
+    if ((*p & 0x4000800) == 0x800) {
+        erase_tiles(0x1E, 2, 0, 1, 0);
+        if ((frame_count & 0x1F) <= 0x18)
+            draw_tiles(tiles_super_ko, 0x2E, 6, 1, 0);
+        else
+            erase_tiles(0x18, 2, 5, 1, 0);
+    } else if (who_plays == 1 || (who_plays == 3 && win_streak == 0))
+        erase_tiles(0x18, 2, 5, 1, 0);
+    p = player1_ptr;
+    if ((*p & 0x4000800) == 0x800) {
+        if ((frame_count & 0x1F) <= 0x18)
+            draw_tiles(tiles_super_ko, 0x2E, 0x23, 1, 0);
+        else
+            erase_tiles(0x18, 2, 0x23, 1, 0);
+    } else if (who_plays == 2 || (who_plays == 3 && win_streak == 0))
+        erase_tiles(0x18, 2, 0x23, 1, 0);
+}
+
+/* The blinking SUPER K.O. ! in the survival mode. */
+void draw_super_ko_signs_survival(void)
+{
+    int *p;
+
+    p = player0_ptr;
+    if ((*p & 0x4000800) == 0x800) {
+        erase_tiles(0x1e, 2, 0, 1, 0);
+        if ((frame_count & 0x1f) <= 0x18)
+            draw_tiles(tiles_super_ko, 0x2e, 6, 1, 0);
+        else
+            erase_tiles(0x18, 2, 5, 1, 0);
+    } else if (who_plays == 2) {
+        erase_tiles(0x18, 2, 5, 1, 0);
+    }
+    p = player1_ptr;
+    if ((*p & 0x4000800) == 0x800) {
+        if ((frame_count & 0x1f) <= 0x18)
+            draw_tiles(tiles_super_ko, 0x2e, 0x23, 1, 0);
+        else
+            erase_tiles(0x18, 2, 0x23, 1, 0);
+    } else if (who_plays == 1) {
+        erase_tiles(0x18, 2, 0x23, 1, 0);
+    }
+}
+
+/* Two lines of text come in from the sides, stay and go out again; 1 when they are gone. */
+unsigned char slide_lines(unsigned short a, unsigned short b)
+{
+    erase_tiles(0x3E, 2, 0, 1, 0);
+    switch (slide_lines_state) {
+    case 0:
+        if (a)
+            draw_slide_line(a, slide_lines_columns.left);
+        if (b)
+            draw_slide_line(b, slide_lines_columns.right);
+        slide_lines_columns.left++;
+        slide_lines_columns.right--;
+        if (slide_lines_columns.left > 6) {
+            slide_lines_columns.left = 6;
+            slide_lines_columns.right = 0x24;
+            slide_lines_timer = 0;
+            slide_lines_state++;
+        }
+        break;
+    case 1:
+        if ((vblank_count & 0x1F) <= 0x18) {
+            if (a)
+                draw_slide_line(a, slide_lines_columns.left);
+            if (b)
+                draw_slide_line(b, slide_lines_columns.right);
+        } else {
+            erase_picture(0x97, 6, 1, 0);
+            erase_picture(0x97, 0x24, 1, 0);
+        }
+        if (++slide_lines_timer > 0x80) {
+            slide_lines_timer = 0;
+            slide_lines_state++;
+        }
+        break;
+    case 2:
+        if (a)
+            draw_slide_line(a, slide_lines_columns.left);
+        if (b)
+            draw_slide_line(b, slide_lines_columns.right);
+        slide_lines_columns.left--;
+        slide_lines_columns.right++;
+        if (slide_lines_columns.right > 0x42) {
+            slide_lines_columns.left = -0x18;
+            slide_lines_columns.right = 0x42;
+            slide_lines_state++;
+        }
+        break;
+    }
+    if (slide_lines_state == 3) {
+        slide_lines_state = 0;
+        return 1;
+    }
+    return 0;
+}
+
+/* Puts the two sliding lines of text back outside the screen. */
+void slide_lines_reset(void)
+{
+    short *p;
+    int zero = 0;
+
+    (*(short *)&slide_lines_columns) = -0x18;
+    p = &(*(short *)&slide_lines_columns);
+    p[1] = 0x42;
+    slide_lines_timer = 0;
+    slide_lines_state = zero;
+    join_line_text = zero;
+    streak_line_text = zero;
+}
+
+/* Draws one of the two sliding lines, with the credits or the number of wins in it. */
+void draw_slide_line(unsigned short no, short x)
+{
+    unsigned short *t[12] = {
+        tiles_line_challenger, tiles_line_champion, tiles_line_credits, tiles_line_free_play,
+        tiles_line_insert_coin, tiles_line_insert_more,
+        tiles_line_press_start, tiles_line_streak_jp, tiles_line_survival, tiles_line_waiting_jp,
+        tiles_line_waiting, tiles_line_streak
+    };
+    char buf[16];
+    short n, y;
+
+    switch (no) {
+    case 0x91:
+        no = 0;
+        break;
+    case 0x92:
+        no = 1;
+        break;
+    case 0x93:
+        no = 2;
+        break;
+    case 0x94:
+        no = 3;
+        break;
+    case 0x95:
+        no = 4;
+        break;
+    case 0x96:
+        no = 5;
+        break;
+    case 0x97:
+        no = 6;
+        break;
+    case 0x98:
+        no = 7;
+        break;
+    case 0x99:
+        no = 8;
+        break;
+    case 0x9A:
+        no = 9;
+        break;
+    case 0x9B:
+        no = 10;
+        break;
+    case 0x9C:
+        no = 11;
+        break;
+    }
+    switch (no) {
+    case 2:
+        draw_tiles_clipped(t[2], 0x2F, x, 1);
+        x += 0x10;
+        if (chute_type != 0 && who_plays == 1)
+            n = credit2;
+        else
+            n = credit1;
+        draw_slide_number(n, x);
+        if (credit_to_start > 1) {
+            x++;
+            if (n > 9)
+                x++;
+            sprintf(buf, "%s", "/");
+            {
+                unsigned short u = x;
+                short px = u;
+
+                if (x > 0 && x < 0x40)
+                    draw_big_text(buf, px, 1, 4);
+            }
+            n = credit_to_start;
+            draw_slide_number(n, x + 1);
+        }
+        break;
+    case 7:
+        if (country == 0) {
+            n = win_streak / 100;
+            y = x + 5;
+            if (n > 0)
+                draw_slide_number(n, y);
+            n = win_streak / 10;
+            y++;
+            if (n > 0)
+                draw_slide_number(n, y);
+            draw_slide_number(win_streak % 10, y + 1);
+            y = x + 8;
+            draw_tiles_clipped(t[7], 0x2F, y, 1);
+        } else {
+            draw_tiles_clipped(t[11], 0x2F, x, 1);
+            n = win_streak / 100;
+            x++;
+            if (n > 0)
+                draw_slide_number(n, x);
+            n = win_streak / 10;
+            x++;
+            if (n > 0)
+                draw_slide_number(n, x);
+            draw_slide_number(win_streak % 10, x + 1);
+        }
+        break;
+    case 9:
+        if (country != 0)
+            no = 10;
+        else
+            no = 9;
+        draw_tiles_clipped(t[no], 0x2F, x, 1);
+        break;
+    default:
+        draw_tiles_clipped(t[no], 0x2F, x, 1);
+        break;
+    }
+}
+
+/* Draws a number in a sliding line, if it is on the screen. */
+void draw_slide_number(short a, short b)
+{
+    char buf[16];
+    unsigned short u = b;
+    short n = u;
+
+    if (b >= 1 && b <= 0x3e) {
+        sprintf(buf, "%d", (unsigned short)a);
+        draw_big_text(buf, n, 1, 4);
+    }
+}
+
+/* Page n of the staff at the end of the game. */
+void draw_staff_page(signed char n)
+{
+    unsigned short *a[11] = {
+        tiles_staff_0,
+        tiles_staff_1,
+        tiles_staff_2,
+        tiles_staff_3,
+        tiles_staff_4,
+        tiles_staff_5,
+        tiles_staff_6,
+        tiles_staff_7,
+        tiles_staff_7,
+        tiles_staff_8,
+        tiles_staff_9,
+    };
+    short x[11] = { 0x11, 0x10, 0x10, 0xE, 0xE, 0xC, 0xF, 0xE, 0xE, 0xD, 0xA };
+    short y[11] = { 0x15, 0x10, 0xC, 0xD, 0xE, 0xE, 0xE, 0x11, 0x11, 0x7, 0x15 };
+
+    draw_tiles(tiles_staff_back, 0xF, 0, 0, 2);
+    clear_text_layer();
+    draw_tiles(a[n - 1], 0x13, x[n - 1], y[n - 1], 0);
+}
+
+/* As draw_match_title, for match n of the course and any fighter: the pictures of the ending. */
+void draw_course_title(unsigned char n, unsigned char m)
+{
+    unsigned short a[2][11] = {
+        { 0x0, 0x76, 0x80, 0x7A, 0x77, 0x75, 0x7C, 0x7D, 0x0, 0x79, 0x0 },
+        { 0x0, 0x76, 0x80, 0x7E, 0x7F, 0x75, 0x78, 0x7B, 0x7B, 0x79, 0x0 }
+    };
+    unsigned short b[16] = {
+        0x86, 0x81, 0x8D, 0x8F, 0x8E, 0x88, 0x87, 0x8C,
+        0x8A, 0x82, 0x83, 0x85, 0x82, 0x89, 0x84, 0x82
+    };
+    int k;
+
+    k = course_ways[n] != 0;
+    draw_picture(a[k][n], 0, 4, 0);
+    draw_picture(0x8B, 0, 0x28, 0);
+    draw_picture(b[m], 0x20, 0x28, 0);
+    erase_tiles_zero(0x40, 4, 0, 0, 0);
+    erase_tiles_zero(0x40, 5, 0, 0x2C, 0);
+    switch (n) {
+    case 0:
+        break;
+    case 1:
+        draw_picture(0xAA, 0x5, 0x28, 0);
+        break;
+    case 2:
+        draw_picture(0xAB, 0x5, 0x28, 0);
+        break;
+    case 3:
+        if (course_ways[3] == 0)
+            draw_picture(0xAC, 0x5, 0x28, 0);
+        else
+            draw_picture(0xAD, 0x5, 0x28, 0);
+        break;
+    case 4:
+        if (course_ways[4] == 0)
+            draw_picture(0xAE, 0x5, 0x28, 0);
+        else
+            draw_picture(0xAF, 0x5, 0x28, 0);
+        break;
+    case 5:
+        if (course_ways[4] == 0)
+            draw_picture(0xB2, 0x5, 0x28, 0);
+        else
+            draw_picture(0xB3, 0x5, 0x28, 0);
+        break;
+    case 6:
+        if (course_ways[4] == 0)
+            draw_picture(0xB0, 0x5, 0x28, 0);
+        else
+            draw_picture(0xB1, 0x5, 0x28, 0);
+        if (course_ways[6] == 0)
+            draw_picture(0xB4, 0x14, 0x28, 0);
+        else
+            draw_picture(0xB5, 0x14, 0x28, 0);
+        break;
+    case 7:
+        if (course_ways[4] == 0)
+            draw_picture(0xB0, 0x5, 0x28, 0);
+        else
+            draw_picture(0xB1, 0x5, 0x28, 0);
+        if (course_ways[6] == 0)
+            draw_picture(0xB6, 0x14, 0x28, 0);
+        else if (course_ways[7] == 0)
+            draw_picture(0xB7, 0x14, 0x28, 0);
+        else
+            draw_picture(0xB8, 0x14, 0x28, 0);
+        break;
+    case 8:
+        if (course_ways[4] == 0)
+            draw_picture(0xB0, 0x5, 0x28, 0);
+        else
+            draw_picture(0xB1, 0x5, 0x28, 0);
+        draw_picture(0xB9, 0x14, 0x28, 0);
+        break;
+    case 9:
+        if (course_ways[4] == 0)
+            draw_picture(0xB0, 0x5, 0x28, 0);
+        else
+            draw_picture(0xB1, 0x5, 0x28, 0);
+        if (course_ways[6] == 0)
+            draw_picture(0xBA, 0x14, 0x28, 0);
+        else if (course_ways[7] == 0)
+            draw_picture(0xBB, 0x14, 0x28, 0);
+        else if (course_ways[8] == 0)
+            draw_picture(0xBC, 0x14, 0x28, 0);
+        else
+            draw_picture(0xBD, 0x14, 0x28, 0);
+        break;
+    }
+}
+
+/* The initializer clears the array with a DImode zero, then stores both
+   pointers. */
+
+/* The same as flicker_course_colors for the ending, with another place for the colours. */
+void flicker_ending_colors(void)
+{
+    char *tbl[2] = { flicker_colors_0, flicker_colors_1 };
+
+    if ((mode_timer & 3) == 0)
+        flicker_colors_step++;
+    load_tile_colors(tbl[flicker_colors_step & 1], 2);
+}
+
+/* Has the colours of the ending loaded before it starts. */
+void wait_ending_colors(void)
+{
+    if (ending_colors_state == 0) {
+        tile_colors_requested = 1;
+        ending_colors_state++;
+    }
+    if (ending_colors_state == 1 && ending_colors_step > 10) {
+        tile_colors_requested = 0;
+        ending_colors_state = 0;
+        ending_colors_step = 0;
+        D_279652 = 0xF;
+        mode_timer = 0;
+    }
+}
+
+/* Loads the colours of the ending, one tile set each time. */
+void load_ending_colors_step(void)
+{
+    switch (ending_colors_step) {
+    case 0: load_tileset_colors(0x20, 2); break;
+    case 1: load_tileset_colors(0x16, 3); break;
+    case 2: load_tileset_colors(0x17, 0xa); break;
+    case 3: load_tileset_colors(0x54, 0xf); break;
+    case 4: load_tileset_colors(0x4c, 0x13); break;
+    }
+    ending_colors_step++;
+}
+
+/* The logo of the title on the text layer. */
+void draw_logo(void)
+{
+    draw_tiles(tiles_logo, 0x26, 0, 0, 0);
+}
+
+/* The body figure on the page about the super K.O. glows. */
+void glow_super_ko_page_colors(void)
+{
+    char *tbl[12] = {
+        super_ko_upper_0, super_ko_upper_1, super_ko_upper_2, super_ko_upper_3, super_ko_upper_4,
+        super_ko_upper_5, super_ko_upper_6, super_ko_upper_5, super_ko_upper_4, super_ko_upper_3,
+        super_ko_upper_2, super_ko_upper_1,
+    };
+    char *tbl2[12] = {
+        super_ko_lower_0, super_ko_lower_1, super_ko_lower_2, super_ko_lower_3, super_ko_lower_4,
+        super_ko_lower_5, super_ko_lower_6, super_ko_lower_5, super_ko_lower_4, super_ko_lower_3,
+        super_ko_lower_2, super_ko_lower_1,
+    };
+
+    copy_tile_colors(tbl[super_ko_glow_step], 0x23, 0, 0x14);
+    copy_tile_colors(tbl2[super_ko_glow_step], 0x23, 1, 0x14);
+    if (country) {
+        copy_tile_colors(tbl[super_ko_glow_step], 0x24, 0, 0x14);
+        copy_tile_colors(tbl2[super_ko_glow_step], 0x24, 1, 0x14);
+    }
+    if (++super_ko_glow_step > 11)
+        super_ko_glow_step = 0;
+}
+
+/* A name (n up to 15) or a page of the staff (from 21 on) at (x, y); it may be partly beyond the
+   screen. */
+void draw_ending_text(unsigned char n, short x, short y)
+{
+    unsigned short a[16] = {
+        0xBE, 0xC0, 0xC3, 0xC4, 0xC6, 0xC8, 0xCA, 0xCC,
+        0xCE, 0xCE, 0xD0, 0xD2, 0xC1, 0xD4, 0xD6, 0xCE
+    };
+    short b[10] = { 17, 16, 16, 14, 14, 12, 15, 14, 13, 10 };
+    short c[10] = { 21, 16, 12, 13, 14, 14, 14, 17, 7, 21 };
+    unsigned short *d[10] = {
+        tiles_staff_0, tiles_staff_1, tiles_staff_2, tiles_staff_3, tiles_staff_4,
+        tiles_staff_5, tiles_staff_6, tiles_staff_7, tiles_staff_8, tiles_staff_9
+    };
+
+    if (n <= 0xF)
+        draw_picture_clipped(a[n], x, y);
+    else {
+        unsigned char k = n - 0x15;
+
+        draw_tiles_clipped(d[k], 0x16, x + b[k], y + c[k]);
+    }
+}
+
+/* 4 more points for the rank of those who won the bonus stage. */
+void add_rank_points_bonus(void)
+{
+    if (bonus_stg_flag)
+        vipers_rank += 4;
+}
+
+/* 5 more points for winning the last match. */
+void add_rank_points_end(void)
+{
+    if (game_flags & 8)
+        vipers_rank += 5;
+}
+
+/* YOU ARE n RANK VIPER, by the points (vipers_rank in the debug window). */
+void draw_viper_rank(void)
+{
+    unsigned short *a[8] = {
+        tiles_rank_master,
+        tiles_rank_super_a,
+        tiles_rank_a,
+        tiles_rank_b,
+        tiles_rank_c,
+        tiles_rank_d,
+        tiles_rank_e,
+        tiles_rank_f,
+    };
+    int n = 7;
+
+    if (who_plays != 3 && survival_mode == 0) {
+        if (vipers_rank >= 60)
+            n = 0;
+        else if (vipers_rank >= 55)
+            n = 1;
+        else if (vipers_rank >= 46)
+            n = 2;
+        else if (vipers_rank >= 36)
+            n = 3;
+        else if (vipers_rank >= 25)
+            n = 4;
+        else if (vipers_rank >= 14)
+            n = 5;
+        else if (vipers_rank >= 8)
+            n = 6;
+        draw_tiles(a[n], 0x2C, 0x14, 2, 0);
+    }
+}
+
+/* Fourteen pictures by their addresses, shown in turn: up to the eighth and back down. */
+const int sko_discs_glow[] = {
+    0x1A0F64, 0x1A0FD8, 0x1A104C, 0x1A10C0, 0x1A1134, 0x1A11A8, 0x1A121C, 0x1A1290, 0x1A121C,
+    0x1A11A8, 0x1A1134, 0x1A10C0, 0x1A104C, 0x1A0FD8,
+};
+
+/* Draws the glowing sign SUPER K.O. over two discs, on the page that explains the super K.O. */
+void draw_super_ko_discs(void)
+{
+    int buf[14];
+
+    memcpy(buf, sko_discs_glow, 0x38);
+    draw_tiles(buf[sko_glow_step], 0x25, 0x1a, 0x20, 0);
+    if (vblank_count & 3) {
+        sko_glow_step++;
+        if ((sko_glow_step & 0xFF) > 0xd)
+            sko_glow_step = 0;
+    }
+}
+
+/* Colours of tiles, 15 bits each, the first of eight steps: eight colours that are the same in all
+   steps, nine empty ones and seven that change. glow_rank_colors goes up the steps and back down. */
+unsigned short rank_colors_0[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA,
+    0x1065, 0x1000,
+};
+
+unsigned short rank_colors_1[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x1AFE, 0x167A, 0x15F4, 0x116E, 0x10EA,
+    0x1064, 0x1000,
+};
+
+unsigned short rank_colors_2[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x1B5D, 0x16D9, 0x1634, 0x118E, 0x1109,
+    0x1084, 0x1000,
+};
+
+unsigned short rank_colors_3[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x17BC, 0x1718, 0x1273, 0x11CD, 0x1129,
+    0x1084, 0x1000,
+};
+
+unsigned short rank_colors_4[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x17FB, 0x1757, 0x12B2, 0x11ED, 0x1149,
+    0x10A4, 0x1000,
+};
+
+unsigned short rank_colors_5[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x3BFD, 0x3358, 0x2AB3, 0x21EE, 0x1D49,
+    0x14A4, 0x1000,
+};
+
+unsigned short rank_colors_6[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x5FFE, 0x4F59, 0x42B4, 0x35EF, 0x294A,
+    0x1CA4, 0x1000,
+};
+
+unsigned short rank_colors_7[] = {
+    0xFFFF, 0x1E9F, 0x1A3A, 0x19B5, 0x154F, 0x14CA, 0x1065, 0x1000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x7FFF, 0x6F5A, 0x5AB5, 0x49EF, 0x354A,
+    0x20A5, 0x1000,
+};
+
+unsigned short round_glow_step_1 = 0x0000;
+
+unsigned short round_glow_step_2 = 0x0000;
+
+/* Which step the pulsing colours are at */
+
+short armor_glow_step = 0;
+
+short D_27962A = 0;
+
+short D_27962C = 0;
+
+short D_27962E = 0;
+
+short super_ko_glow_step = 0;
+
+unsigned char D_279632 = 0;
+
+/* fight_status_reset clears these, nothing reads them. */
+unsigned char D_279633 = 0, D_279634 = 0, D_279635 = 0, D_279636 = 0;
+
+unsigned char shake_stick_steps[2] = {0};
+
+unsigned char round_timer_blink = 0;
+
+unsigned char streak_line_text = 0;
+
+unsigned char join_line_text = 0;
+
+/* Nothing reads or writes it. A byte lies between join_line_text and continue_blink that no alignment
+   explains, so the original had a variable here. */
+char status_unused_byte = 0;
+
+unsigned char continue_blink = 0;
+
+unsigned char flicker_colors_step = 0;
+
+/* Texts that slide in from both sides
+
+   slide_lines_state is 0 while they come in, 1 while they stand, 2 while they leave.
+   slide_lines_columns has the columns of both; they start outside the screen. */
+
+unsigned char sudden_death_noted = 0;
+
+unsigned char slide_lines_state = 0;
+
+SlidingTexts slide_lines_columns = {-24, 66};
+
+int body_figure_streak = 0;
+
+int streak_line_wins = 0;
+
+unsigned char ending_colors_state = 0;
+
+unsigned char ending_colors_step = 0;
+
+/* Which picture of a moving sign is shown */
+
+unsigned char D_279652 = 15;
+
+unsigned char sko_glow_step = 0;
+
+unsigned char rank_glow_step = 0;
+
+unsigned char over_colors_loaded = 0;
+
+/* The letters of the rank glow. */
+void glow_rank_colors(void)
+{
+    unsigned short *tbl[14] = {
+        rank_colors_0, rank_colors_1, rank_colors_2, rank_colors_3,
+        rank_colors_4, rank_colors_5, rank_colors_6, rank_colors_7,
+        rank_colors_6, rank_colors_5, rank_colors_4, rank_colors_3,
+        rank_colors_2, rank_colors_1
+    };
+
+    copy_tile_colors(tbl[rank_glow_step], 0x2c, 0, 0x18);
+    if (vblank_count & 3) {
+        if (++rank_glow_step > 13)
+            rank_glow_step = 0;
+    }
+}
+
+unsigned char name_glow_step = 0;
+
+unsigned char name_colors_loaded = 0;
+
+/* Thirty pictures by their addresses, up and back down; a new one every eighth frame. */
+const int name_glow[] = {
+    0x2786A4, 0x278784, 0x278864, 0x278944, 0x278A24, 0x278B04, 0x278BE4, 0x278CC4, 0x278DA4,
+    0x278E84, 0x278F64, 0x279044, 0x279124, 0x279204, 0x2792E4, 0x2793C4, 0x2792E4, 0x279204,
+    0x279124, 0x279044, 0x278F64, 0x278E84, 0x278DA4, 0x278CC4, 0x278BE4, 0x278B04, 0x278A24,
+    0x278944, 0x278864, 0x278784,
+};
+
+/* The letters of the name entry glow. */
+void glow_name_colors(void)
+{
+    int buf[30];
+    unsigned char i;
+
+    memcpy(buf, name_glow, 0x78);
+    if (!(vblank_count & 7)) {
+        for (i = 0; i <= 10; i++)
+            copy_tile_colors(buf[name_glow_step], i + 10, 0, 0x38);
+        if (++name_glow_step > 29)
+            name_glow_step = 0;
+    }
+}
+
+/* Draws SUDDEN DEATH. */
+void draw_sudden_death(void)
+{
+    draw_tiles(tiles_sudden_death, 0x2E, 0x12, 0x14, 0);
+}
+
+/* Takes everything off layer 2 before the round mask is drawn. */
+void clear_round_mask(void)
+{
+    erase_tiles_zero(0x3E, 0x30, 0, 0, 2);
+}
+
+/* Only 64 frames of victory if the computer wins the bonus stage. */
+void shorten_lost_bonus(void)
+{
+    if (match_no == 8 && survival_mode == 0 && who_plays != 3) {
+        if (who_plays == 1) {
+            if (match_winner == 1)
+                mode_timer = 0x40;
+        } else {
+            if (match_winner == 0)
+                mode_timer = 0x40;
+        }
+    }
+}

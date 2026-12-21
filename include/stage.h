@@ -50,14 +50,14 @@ typedef struct {
                                            corner counts as in view */
 } Ground;                               /* 0xC */
 
-/* Models of the ring (arena_floors, src/data/arena.c), -1 none. */
+/* Models of the ring (arena_floors, src/game/arena.c), -1 none. */
 typedef struct {
     short floor;                        /* 0x0 */
     short post;                         /* 0x2 */
     short floor2;                       /* 0x4 */
 } Floor;                                /* 0x6 */
 
-/* A four-cornered piece of the ground (src/data/stage_obstacles.c), and the list of them for a stage. */
+/* A four-cornered piece of the ground (src/game/zanzou.c), and the list of them for a stage. */
 typedef struct {
     int no;                             /* 0x0 of what stands there */
     float v[8];                         /* 0x4 x and z of its corners */

@@ -29,10 +29,10 @@ for (const u of units) {
   // Assembly was assembly in the original too, and tables have no form to find: nothing to match there.
   u.kept = u.file >= 0 && /\.s$|^data\//.test(P.files[u.file]);
   const what = u.kind === PLACED && { ".rodata": "Constants", ".data": "Data" }[P.units[u.i][2]];
-  if (what) {                                                       // constants belong to their file's first function
-    const f = units.find(x => x.kind === FUNC && x.file === u.file);
-    u.name = `${what} of ${f ? f.name : P.files[u.file]}`;
-    if (f) u.model = f.model;
+  if (what) {                                                       // constants belong to their file, or to its only function
+    const f = units.filter(x => x.kind === FUNC && x.file === u.file);
+    u.name = `${what} of ${f.length === 1 ? f[0].name : P.files[u.file].replace(/^.*\//, "")}`;
+    if (f.length === 1) u.model = f[0].model;
   } else if (u.kind === ORIGINAL) u.name = `Original data at ${hex(u.start, 1)}`;
 }
 // The order within a step of the replay: smallest first, as the work went. The history only
@@ -517,7 +517,7 @@ function highlight(text, own, assembly) {
 function definitionLine(text, u) {
   if (u.kind === PLACED || u.kind === ORIGINAL) return 0;
   const m = new RegExp(/\.s$/.test(P.files[u.file]) ? `^(?:func|entry|string)\\s+${u.name}\\b`
-    : `^[^\\n;/#]*\\b${u.name}\\s*\\([^;{]*\\)\\s*\\{`, "m").exec(text);
+    : `^[A-Za-z_][^\\n;/#]*\\b${u.name}\\s*\\([^;{]*\\)\\s*(?:[^;{}()]+;\\s*)*\\{`, "m").exec(text);   // also an old-style definition
   return m ? text.slice(0, m.index).split("\n").length - 1 : 0;
 }
 /** What the source says about a unit: the comment above its definition, or a table file's introduction. */

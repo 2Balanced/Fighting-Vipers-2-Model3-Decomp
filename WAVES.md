@@ -2,7 +2,8 @@
 
 Most of this file is about the C, which came first. The assembly, the tables and the text
 followed, and then names, first for the C functions, then for the variables in memory and for the
-tables and variables in the program. The last four sections are about them.
+tables and variables in the program. Four sections are about them, and the last one about putting
+the C back into the files it came from.
 
 Small functions were drafted by a language model running on a local PC, in four waves of
 growing size. Everything the model missed was then worked out one function at a time by
@@ -65,9 +66,12 @@ py -3.14 -I tools/wave.py --order draft.c --budget 400   # writes draft.order.c
 ```
 
 `--check` compiles and compares finished files, all in one process (use it
-instead of running `match.py` once per file). It compares one function per
-file, so a file holding several shows a diff there; `tools/side.py -q` and
-`tools/build.py` check those. Every reply, draft and diff stays
+instead of running `match.py` once per file). A file with several functions gets
+one verdict, with the functions that are off; `FILE.c:FUNCTION` checks one function
+alone (`tools/funcs.py` cuts it out). The drafts of a wave are single functions and
+are compiled with `-ffixed-12`, which stands in for the `cur` that every file of
+`src/game/` declares; the worked examples the model is shown are kept as they were
+then in `tools/wave_examples/`. Every reply, draft and diff stays
 in `build/fvipers2/wave<N>/`; a rerun of the same wave skips the functions
 already in its `results.jsonl`.
 
@@ -221,11 +225,11 @@ compiler had a `BIGGEST_ALIGNMENT` of 128, see "After wave 4".
 
 One source file can hold several functions. The original compiler gave each
 source file one constant pool, so a function whose constants follow another
-function's only matches in one file with it: `src/game/f71994.c` holds
+function's only matches in one file with it: `src/game/f71994.c` (in `src/game/shadow.c` today) holds
 light_swing_by_time and light_pulse (`FUNC 0x71994 0x198`, one `RODATA` line for the
 shared pool), and `wave.py` counts every unit inside a file's FUNC range as done.
 player_part_factors had to wait for the functions between 0x455D4 and itself
-(`src/game/f455d4.c` holds all seven now).
+(`src/game/f455d4.c` held all seven; `src/game/coli.c` today).
 
 Afterwards `src/` holds 804 files (763 in the image, 41 `NONMATCHING`) and the
 build is byte-identical; game code is 760 of 1,108 functions (the splits
@@ -726,7 +730,7 @@ the computer's sequences were written, each from its routine (`player_set_hands`
 
 **The sources.** The names don't change a byte, but they make lines longer. Where that made a line
 longer than 104 characters, it was wrapped: the scenes of the attract mode and their groups of
-objects (`src/data/demo.c`), two calls of `sprintf`, the comments at the end of the fighters'
+objects (then `src/data/demo.c`, in `src/game/adv_demo.c` today), two calls of `sprintf`, the comments at the end of the fighters'
 records (now above the line), the lists of what swings (one fighter to a line) and 16 tracks of the
 attract mode's scenes. Lines that were long before stay so: the `window` lines of the debug menus
 (the assembler can't continue a line), the joints in `skeletons.c` and some comments.
@@ -834,3 +838,52 @@ read past it. `fv2.read_names` lets a table in the code that keeps its address s
 
 The local model was not asked: what decided each entry was a path through the code or a comparison
 of the two images, which a question can't carry whole.
+
+## The files of the C half (2026-12-20)
+
+RESEARCH step 1. The 1,061 files of `src/game/`, mostly one function each, and 55 of the table
+files of `src/data/` became 56 C files: 37,044 lines, the largest `player.c` (127 functions, 3,592
+lines), the smallest `hex.c` (one function). RESEARCH.md ("The files of the C half") has what
+shows the borders and what the files needed; this is how the work went.
+
+**The map first** (`config/fvipers2/files.txt`). Two passes found the files before a line of
+source moved: the rules for the constants, the data and the calls, and then a trial that compiled
+each file-to-be from the sources of the time, each pair of neighbours as one file, and each
+border at every place the rules allow. A check by the main session, which linked the 56 objects
+in place of 1,116, sent the first map back: the assembler of the time rounded each file's blocks
+up, which the first map had not counted, and that changed several borders.
+
+**Then the files, by a generator.** Nothing was merged by hand. A script built each file from the
+per-function sources: includes and declarations once at the top, the register variables once,
+the items in the image's order, each function with its comment. It kept a stored answer for every
+name that functions of the file had declared in two ways, and a short list of patches by hand
+(comments that spoke of files, the arrays two functions share, the unused variables). So every
+change of a rule could be run again over all files, and a file went into `src/` only when its
+generated text compiled to the image.
+
+**The search for one declaration.** 549 names. For each, the candidates were the declarations in
+use, the definition's own type, a prototype or none for a function, an old-style definition, and
+as a last resort a cast in the functions that disagree. Each candidate was compiled in its file,
+some 420 files at a time, 16 compilers side by side; what passed alone was then checked together.
+542 names came out of that, and a second pass took back every cast and every late declaration
+the code did not need (97 of 139 casts stayed; one more came with the stricter check below). The
+7 that the search could not do were three types written twice, the five arrays of the selection
+screen (one type had to fit them all at once) and `bookkeep_assignment`.
+
+**What the build caught.** The search compared code with the relocations masked. That hides a
+pointer whose target differs: `&check_timer1[1]` with one-byte elements, `player_pads` with
+another element size. Both files compiled to the masked image and failed in the build, which
+stopped the run at `player.c`. The compare then resolved every relocation against the image, all
+56 files were checked again, and only those two names had been wrong.
+
+**Going in.** One file at a time, a build of the whole image after each; files that shared an old
+source went in together, because half a table file has no source. `-ffixed-12` left the flags
+after the last file, and the image stayed the same.
+
+**The tools.** `tools/match.py` gives a verdict for each function of a file and takes
+`FILE.c:FUNCTION`; `tools/funcs.py` cuts one function out as a source of its own (all 1,124
+compile to their code that way), which `tools/permute.py`, `tools/variants.py` and
+`wave.py --check` use; the progress page names a file's constants after the file and finds
+old-style definitions. `config/fvipers2/shared.txt` is gone.
+
+The local model was not asked: every candidate was decided by the compiler.

@@ -1,4 +1,4 @@
-/* Things that swing: the cloth and ribbons of some fighters (src/data/swinging_parts.c) and the wind.
+/* Things that swing: the cloth and ribbons of some fighters (swinging_parts, src/game/cloth.c) and the wind.
    Their models are RAM objects, copies in polygon RAM whose points and normals are worked out anew
    every frame (src/asm/parts.s). */
 #ifndef CLOTH_H

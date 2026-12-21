@@ -1,0 +1,1653 @@
+# The source files of the C half: what src/game/ holds, and why (RESEARCH, Next steps, step 1).
+#
+# src/game/NAME.c is the file NAME of this map: its functions in address order, and among them the
+# constants, tables and variables the map gives it. 56 C files hold the 1,124 functions; the C library
+# (src/libc/) lies between tiles and pad. 3 more files hold tables only and stay in src/data/
+# (picture_colours, skeletons, build_stamp): see 'tables' below.
+#
+# Each file of the original program had its own .rodata (texts, floats, the first values of arrays),
+# .data and .bss, and the linker laid them out in the order of the files. GCC 2.7.2 keeps a text or the
+# first values of an array once per file and a float once per function; it puts a crxor before a call
+# that has no prototype in sight. The assembler of the time rounded the size of each section of a file
+# up to the section's alignment. So the constants, the data and the calls show where a file began,
+# wherever one of the rules below applies. Elsewhere only the subject does: the names of the files and
+# most of their borders are a reading, not a finding.
+#
+# 55 borders between the C files:
+#    7 decided: the rules allow exactly one place
+#    6 needed: there must be a border, the rules allow several places
+#    6 with soft signs only: one file is possible, but needs something unusual
+#   36 by subject only: the rules allow the two files to be one, and the border anywhere in a range
+# Inside the files the rules rule out a border at 174 of the 1,068 places between two functions.
+#
+# The build and the rounding. Today's assembler does not round a section's size up, so the build does
+# not leave the layout to it: each file's first lines give the address of its code (FUNC), its
+# constants (RODATA) and its data (DATA), and the link script puts every block there. The zero bytes
+# between two blocks (the rounding of the one before, the alignment of the next) are the link
+# script's fill. tools/build.py stops if a block is longer than its place or overlaps the next.
+#
+# How the map was tested. Before the files were put together (stage A2), by compiling: each of the 56
+# files gave the image's code, constants and data, and all 19,037 relocations and symbols resolved to
+# the image's addresses; each pair of neighbours compiled as one file (the rules and the compiler
+# agreed on 51 of 54); each border that must exist, moved to every place the rules allow and one past
+# each end (97 of 103 places). Where they did not agree, the rules count a soft sign as allowed, or the
+# trial could not see the rule (an array's first values shared by two functions; the rounding). Since
+# stage B the files are the sources, and the build is the test: the image is byte-identical.
+#
+# The rules. Hard (a file that breaks one can't give the image):
+#   dup    a text twice in one file (GCC keeps it once)
+#   cross  a text or an array's first values used by two files (GCC keeps them per file)
+#   order  a file's constants or data out of the order of the files
+#   apart  a table's texts in another file than the table
+#   mid    a file's constants or data must start at the file's own alignment
+#   round  a file's constants or data end at a multiple of the file's own alignment: what follows can't
+#          start before that
+#   libc   the C library lies between
+# Soft (one file is possible, with something unusual):
+#   gap    zero bytes that only a border explains (the alignment of the next file, or the rounding of the
+#          one before); without it they are a constant or variable nothing uses. This compiler does write
+#          out a float whose use was optimised away (curve_hermite has two)
+#   proto  a call with a prototype before a call without one; one file needs a declaration inside a
+#          function body, as draw_model_if_visible has
+#   regs   cur (r12), g (r14) and g2 (r15) are declared for the whole file, and each takes a register from
+#          the loops' count. Every file of src/game/ declares all three, and every function gives its code
+#          so; only demo_draw_fighter_things needed another form for it (a stand-in, see adv_demo)
+#   extern a variable or table lies in one file and only another file's code uses it: the placement
+#          avoids it where the order allows (69 are left, not listed per border)
+#
+# How a table or variable got its file:
+#   rule   a hard rule ties it (the code's own constants, a table's texts), or it lies between two such
+#          items of one file
+#   use    only that file's code uses it, or it lies between two such items of the file
+#   place  neither: it was given to a file next to it, the cheapest fit for the alignments. It could as
+#          well be the other neighbour's, or a file that held tables only
+#   .rodata: rule 11,725 bytes, use 64,607, place 532, files of tables only 59,525
+#   .data: rule 3,088 bytes, use 24,976, place 70, files of tables only 552
+# A whole table file of the time before the merge that only its place would have put into a C file is a
+# file of tables only here.
+#
+# What the files needed beyond the map is in the lines 'has' below and, in full, in RESEARCH.md
+# ("The files of the C half"): the names that functions of one file declared in two ways (549), most
+# settled by one declaration, 76 by a cast where one function or another uses them.
+#
+# file NAME  (N functions)
+#   rodata LO-HI/ALIGN  data LO-HI/ALIGN   its blocks in the image: HI is the end of its last item, and
+#          what follows starts at HI rounded up to ALIGN, then to its own alignment
+#   how    the bytes of each block by how they got this file, each item with the padding behind it
+#   bss    the variables only its own code uses (the build defines them by address, from variables.txt)
+#   from   the table files that src/data/ had before the merge whose constants or data are in it now,
+#          each with how ('part': the file was split between C files; place is followed by who uses it)
+#   has    what is unusual in it
+#   tied   functions that no border can separate: the first rule that ties them
+#   ADDR NAME   its functions in order
+# tables NAME: a file of tables only, with the C files the rules would also allow it in
+# border A | B at FUNCTION: CLASS. The places the rules allow, and the evidence;
+#   before, after: what keeps the border from the place before the first one allowed, after the last
+
+file real3d  (12 functions)
+  rodata 92D34-92D7C/4
+  how    rodata: rule 72
+  bss    1 variable 580E78-580E78, 17 more shared with other files
+  32208 gamma_load_default
+  32334 gamma_load
+  32448 real3d_reset
+  32648 real3d_set_video_mode
+  326AC real3d_init
+  3277C real3d_start
+  32B00 real3d_loading_on
+  32B68 real3d_loading_off
+  32BE4 real3d_loading_off_now
+  32C4C load_dbase
+  32CB4 F_32CB4
+  32D4C F_32D4C
+border real3d | database at database_read_header: subject only; the rules allow one file, or the border at any of 23 places (gamma_load .. load_texture_list_2).
+
+file database  (12 functions)
+  bss    4 variables 30A00C-580C88, 3 more shared with other files
+  has    old-style definitions of load_texture_list (later functions call them without a prototype in sight)
+  32DC0 database_read_header
+  32DEC database_read_models
+  32E30 database_read_lods
+  32E68 database_copy
+  32F60 database_load
+  33088 database_load_tables
+  330AC database_load_nodes
+  330D0 database_add
+  33188 load_texture_list
+  3328C load_texture_list_0
+  332DC load_texture_list_1
+  3332C load_texture_list_2
+border database | pci at pci_write_word: subject only; the rules allow one file, or the border at any of 19 places (database_read_models .. real3d_send_to).
+
+file pci  (8 functions)
+  3337C pci_write_word
+  333B8 pci_read_word
+  333F4 dma_copy_and_wait
+  33418 real3d_send
+  334AC copy_words_bswap
+  334DC F_334DC
+  33518 real3d_flush
+  33554 real3d_send_to
+border pci | jtag at jtag_init: subject only; the rules allow one file, or the border at any of 19 places (pci_read_word .. jtag_check_chips).
+
+file jtag  (12 functions)
+  rodata 92D7C-A08A4/4
+  how    rodata: rule 16, use 56,088
+  bss    23 variables 580BBC-580CA4, 16 more shared with other files
+  from   boundary_scan.c (use)
+  has    old-style definitions of jtag_clock, jtag_scan, jtag_scan_compare, jtag_shift_data (later functions call them without a prototype in sight)
+  33590 jtag_init
+  335A0 jtag_scan
+  337AC jtag_clock
+  337F8 jtag_shift_data
+  3399C jtag_shift_command
+  33B04 jtag_reset
+  33BB8 jtag_scan_compare
+  33C68 jtag_test_pattern
+  33D68 jtag_mode_word
+  33E68 jtag_self_test
+  341EC jtag_find_chips
+  348E8 jtag_check_chips
+border jtag | memory_test at memory_test_menu: subject only; the rules allow one file, or the border at any of 13 places (jtag_scan .. test_memory_walk).
+
+file memory_test  (2 functions)
+  rodata A08A4-A0A41/4  data 274248-274284/4
+  how    rodata: rule 142, use 268; data: rule 60
+  bss    none of its own, 10 shared with other files
+  34ECC memory_test_menu
+  35090 test_memory_walk
+border memory_test | culling_memory at test_culling_memory: subject only; the rules allow one file, or the border at any of 2 places (test_memory_walk .. test_culling_memory).
+
+file culling_memory  (1 function)
+  rodata A0A44-A0A91/4  data 274284-274294/4
+  how    rodata: rule 25, use 52; data: rule 16
+  bss    none of its own, 3 shared with other files
+  355CC test_culling_memory
+border culling_memory | polygon_memory at test_polygon_memory: decided. dup: culling_memory holds 'Refresh Test' twice: A0A54 and A0A94
+
+file polygon_memory  (1 function)
+  rodata A0A94-A0B29/4  data 274294-2742A4/4
+  how    rodata: rule 93, use 56; data: rule 16
+  bss    none of its own, 4 shared with other files
+  356DC test_polygon_memory
+border polygon_memory | polygon_fifo at test_polygon_fifo: decided. dup: polygon_memory holds 'Refresh Test' twice: A0A94 and A0B2C; dup: polygon_memory holds 'Full Test' twice: A0AA4 and A0B3C
+
+file polygon_fifo  (1 function)
+  rodata A0B2C-A0BC5/4  data 2742A4-2742B4/4
+  how    rodata: rule 97, use 56; data: rule 16
+  bss    none of its own, 4 shared with other files
+  35BE0 test_polygon_fifo
+border polygon_fifo | depth_buffer at test_depth_buffer: decided. dup: polygon_fifo holds 'Full Test' twice: A0B3C and A0BC8; dup: polygon_fifo holds "Quick Test (walk 1's/0's)" twice: A0B48 and A0BD4
+
+file depth_buffer  (1 function)
+  rodata A0BC8-A0CD1/4  data 2742B4-2742C0/4
+  how    rodata: rule 225, use 40; data: rule 12
+  bss    none of its own, 3 shared with other files
+  36100 test_depth_buffer
+border depth_buffer | video_memory at test_video_memory: decided. dup: depth_buffer holds 'Full Test' twice: A0BC8 and A0CD4; dup: depth_buffer holds "Quick Test (walk 1's/0's)" twice: A0BD4 and A0CE0
+
+file video_memory  (1 function)
+  rodata A0CD4-A0E19/4  data 2742C0-2742CC/4
+  how    rodata: rule 285, use 40; data: rule 12
+  bss    none of its own, 3 shared with other files
+  36750 test_video_memory
+border video_memory | texture_memory at test_texture_memory: decided. dup: video_memory holds 'Full Test' twice: A0CD4 and A0E28; dup: video_memory holds "Quick Test (walk 1's/0's)" twice: A0CE0 and A0E34
+
+file texture_memory  (1 function)
+  rodata A0E1C-A0EA5/4  data 2742CC-2742DC/4
+  how    rodata: rule 85, use 52; data: rule 16
+  bss    none of its own, 4 shared with other files
+  37218 test_texture_memory
+border texture_memory | rom_checksum at test_rom_checksums: subject only; the rules allow one file, or the border only here.
+
+file rom_checksum  (1 function)
+  rodata A0EA8-A0ED1/4  data 2742DC-2742E4/4
+  how    rodata: rule 29, use 12; data: rule 8
+  bss    none of its own, 5 shared with other files
+  37798 test_rom_checksums
+border rom_checksum | hex at draw_hex: subject only; the rules allow one file, or the border only here.
+
+file hex  (1 function)
+  rodata A0ED4-A0ED9/4
+  how    rodata: rule 5
+  bss    none of its own, 1 shared with other files
+  37AE0 draw_hex
+border hex | math at math_fabs: decided. mid: hex would start at A0ED4, but holds items aligned to 8; mid: hex at A0ED4 comes too soon after A0ED1 for alignment 8
+
+file math  (7 functions)
+  rodata A0EE0-A0F80/8
+  how    rodata: rule 160
+  37B58 math_fabs
+  37B78 math_modf
+  37C34 math_floor
+  37CB8 math_log
+  37DCC math_log10
+  37DF8 math_pow
+  37F10 math_exp
+border math | game_disp at game_disp: needed, at one of 4 places (game_disp .. game_disp_warning). round: math ends at A111A and is aligned to 8: rounded up, its block reaches A1120, but main starts at A111C
+  before round: game_disp ends at A111A and is aligned to 8: rounded up, its block reaches A1120, but main starts at A111C
+  after  round: math ends at A111A and is aligned to 8: rounded up, its block reaches A1120, but main starts at A111C
+
+file game_disp  (27 functions)
+  rodata A0F80-A111A/4  data 2742E4-2742E5/1
+  how    rodata: rule 410; data: use 4
+  bss    none of its own, 9 shared with other files
+  from   frame_times.c (part; use)
+  380F4 game_disp
+  38104 game_disp_step
+  38174 game_disp_warning_int
+  38184 game_disp_warning
+  382EC game_disp_adv_int
+  3832C game_disp_adv
+  38410 game_disp_sel_int
+  38468 game_disp_sel
+  384AC game_disp_game_int
+  38518 game_disp_game
+  38738 game_disp_continue_int
+  38784 game_disp_continue
+  387C8 game_disp_intrude_int
+  38804 game_disp_intrude
+  38824 game_disp_ending_int
+  38838 game_disp_ending
+  3883C game_disp_name_int
+  38878 game_disp_name
+  3887C game_disp_ranking_int
+  38880 game_disp_ranking
+  38884 game_disp_over_int
+  388DC game_disp_over
+  38900 game_disp_test_int
+  38930 game_disp_test
+  38934 game_disp_result_int
+  38980 game_disp_result
+  389A0 draw_fight_status
+border game_disp | main at game_main: subject only; the rules allow one file, or the border at any of 35 places (game_disp_step .. F_39220).
+
+file main  (9 functions)
+  rodata A111C-A1130/4
+  how    rodata: rule 20
+  bss    27 variables 30E08C-591D10, 29 more shared with other files
+  38BB8 game_main
+  38FA4 game_frame
+  39090 clear_irq_hooks
+  390B0 tasks_init
+  39128 tasks_run
+  39214 trash
+  39218 F_39218
+  3921C F_3921C
+  39220 F_39220
+border main | window at windows_init: needed, at one of 25 places (game_frame .. window_change_value). mid: main would start at A111C, but holds items aligned to 8; mid: main at A111C comes too soon after A111A for alignment 8
+  after  mid: main would start at A111C, but holds items aligned to 8
+
+file window  (47 functions)
+  rodata A1130-A11B8/8  data 2742E8-274414/4
+  how    rodata: rule 65, use 64; data: rule 88, use 200, place 8
+  bss    1 variable 30E0CC-30E0CC, 4 more shared with other files
+  from   debug_windows.c (rule 8, use 52), frame_times.c (part; use 44, place 8: no code uses it)
+  has    4 zero bytes at 2743A0 (data, between motion_names and window_line_no) that no border inside the file explains: the variable windows_unused_word, which nothing uses
+  tied   window_draw .. value_get_float: round: window ends at A1189 and is aligned to 8: rounded up, its block reaches A1190, but window@window_draw_line starts at A118C
+  tied   window_draw_task_times .. window_draw_task_list: cross: .LC0 at A1190 is used by window_draw_task_times (window), window_draw_task_list (window@window_draw_task_list)
+  39224 windows_init
+  392C0 windows_step
+  39338 windows_draw
+  39450 windows_check_switches
+  394A8 windows_call_front
+  394FC windows_keys
+  39690 window_call_by_keys
+  396F4 window_pick_line
+  3979C window_open
+  39870 windows_turn_pile
+  39990 window_line_up
+  399E0 window_line_down
+  39A5C window_value_up
+  39A84 window_value_up_fast
+  39AAC window_value_down
+  39AD4 window_value_down_fast
+  39AFC window_change_value
+  39D84 window_move_up
+  39DDC window_move_down
+  39E40 window_move_left
+  39E98 window_move_right
+  39EFC window_double_press
+  39FA0 window_close_front
+  3A030 window_take_keys
+  3A084 window_open_main
+  3A0AC windows_count_open
+  3A100 window_get_front
+  3A14C window_get_top
+  3A1B4 window_draw_back
+  3A208 window_draw_front
+  3A288 window_draw
+  3A4DC window_draw_line
+  3A8D8 str_fill_spaces
+  3A904 value_get_bit
+  3A94C value_get_int
+  3A9DC value_get_float
+  3AA68 value_set_int
+  3AAEC value_set_float
+  3AB6C window_draw_frame
+  3ACC8 str_pad
+  3AD0C str_put_at_space
+  3AD54 str_nappend
+  3AD94 window_frame_line
+  3ADF8 window_draw_cursor
+  3AE48 window_draw_bits
+  3AFB8 window_draw_task_times
+  3B124 window_draw_task_list
+border window | tilemap at tilemap_init: subject only; the rules allow one file, or the border at any of 70 places (windows_check_switches .. erase_tiles_zero).
+  before order: adv_tile_colors at 274414 (picture_colours) after task_enable_names at 27436C (tilemap)
+
+tables picture_colours  (no function; src/data/picture_colours.c)
+  data 274414-27463C/4
+  used   tiles 548 bytes, tilemap 8 bytes, game_disp 8 bytes, fight_status 4 bytes, ending 4 bytes, adv_demo 4 bytes, adv 4 bytes
+  place  it lies between the data of window and of tilemap; the rules would also allow it in window, tilemap
+
+file tilemap  (32 functions)
+  data 27463C-274728/4
+  how    data: use 236
+  bss    6 variables 30E14C-3159CC, 3 more shared with other files
+  from   print_buffer.c (use), tile_registers.c (use)
+  3B294 tilemap_init
+  3B308 tilemap_send
+  3B440 F_3B440
+  3B444 F_3B444
+  3B448 tilemap_load_tiles
+  3B498 clear_text_layer
+  3B4CC clear_layer_1
+  3B500 clear_layer_2
+  3B534 clear_layer_2_copy
+  3B568 clear_layer_3
+  3B59C clear_layers_0_1
+  3B5C0 clear_layers_2_3
+  3B5E4 clear_layers_0_2
+  3B608 clear_layers_1_3
+  3B62C clear_all_layers
+  3B658 clear_screen
+  3B6B4 tilemap_fill_masks
+  3B6E4 tilemap_reset_scroll
+  3B748 tilemap_pack_scroll
+  3B85C layer_reset_line_scroll
+  3B8D0 tilemap_set_white
+  3B8EC tilemap_set_normal
+  3B904 tilemap_set_black
+  3B920 print_int
+  3B9AC print_float
+  3BA30 draw_picture
+  3BB44 draw_picture_clipped
+  3BC18 draw_tiles
+  3BD08 draw_tiles_clipped
+  3BDB8 erase_picture
+  3BE94 erase_tiles
+  3BF60 erase_tiles_zero
+border tilemap | digits at draw_digit_3x4: subject only; the rules allow one file, or the border at any of 37 places (tilemap_send .. draw_big_text).
+  after  cross: .LC0 at A11B8 is used by draw_big_text (tilemap), draw_big_text_clipped (digits)
+
+file digits  (7 functions)
+  rodata A11B8-A12D8/2
+  how    rodata: rule 288
+  bss    none of its own, 2 shared with other files
+  tied   draw_big_text .. draw_big_text_clipped: cross: .LC0 at A11B8 is used by draw_big_text (digits), draw_big_text_clipped (digits@draw_big_text_clipped)
+  3C02C draw_digit_3x4
+  3C0C8 draw_digit_2x4
+  3C164 draw_digit_3x2
+  3C200 draw_letter_2x3
+  3C2C4 draw_letter_1x2
+  3C384 draw_big_text
+  3C470 draw_big_text_clipped
+border digits | tiles at load_tiles_fight: subject only; the rules allow one file, or the border at any of 50 places (draw_digit_2x4 .. load_adv_page_colors).
+
+file tiles  (45 functions)
+  rodata A12D8-A1318/2
+  how    rodata: use 64
+  bss    none of its own, 1 shared with other files
+  from   fighter_tiles.c (use)
+  3C57C load_tiles_fight
+  3C6AC load_fight_tiles
+  3C7DC load_fight_colors
+  3C90C load_tiles_select
+  3CA90 load_select_tiles
+  3CC14 load_select_colors
+  3CD98 load_tiles_adv
+  3CEB4 load_adv_tiles
+  3CFC0 load_adv_colors
+  3D0DC load_tiles_fighter_names
+  3D164 load_fighter_name_tiles
+  3D1EC load_fighter_name_colors
+  3D274 request_tile_colors
+  3D284 load_tiles_super_ko
+  3D2C4 load_super_ko_tiles
+  3D304 load_super_ko_colors
+  3D344 load_tiles_after_super_ko
+  3D390 load_after_super_ko_tiles
+  3D3DC load_after_super_ko_colors
+  3D438 load_tiles_test_mode
+  3D46C load_test_mode_tiles
+  3D4A0 load_test_mode_colors
+  3D4D4 load_tiles_ending
+  3D52C load_ending_tiles
+  3D584 load_ending_colors
+  3D5DC tilemap_show_crom_picture
+  3D648 tilemap_set_tile_0_empty
+  3D684 tilemap_set_tile_0_filled
+  3D6C4 load_tiles_over
+  3D704 load_over_tiles
+  3D744 load_over_colors
+  3D784 load_tiles_continue
+  3D7AC load_continue_tiles
+  3D7D4 load_continue_colors
+  3D7FC send_layer_2
+  3D830 request_layer_2
+  3D840 load_tiles_name
+  3D88C load_name_tiles
+  3D8D8 load_name_colors
+  3D924 load_tiles_demo
+  3D9DC load_demo_tiles
+  3DA94 load_demo_colors
+  3DB4C load_tiles_adv_pages
+  3DBEC load_adv_page_tiles
+  3DC8C load_adv_page_colors
+border tiles | pad at pads_init: decided. libc: the C library lies between
+
+file pad  (4 functions)
+  data 274728-274750/4
+  how    data: use 40
+  bss    2 variables 5809EC-580A02, 1 more shared with other files
+  3F5FC pads_init
+  3F68C pads_set_repeat
+  3F6F4 pads_step
+  3F774 pad_repeat
+border pad | player at players_init: subject only; the rules allow one file, or the border at any of 122 places (pads_set_repeat .. player_slide).
+
+file player  (127 functions)
+  rodata A13D8-A15DB/8  data 274750-2748E0/4
+  how    rodata: rule 231, use 276; data: use 398
+  bss    5 variables 3C43A8-580CAD, 22 more shared with other files
+  from   trail_settings.c (use), turns.c (use)
+  tied   event_run_to_foe .. event_stop: mid: player@event_stop would start at A1544, but holds items aligned to 8
+  tied   move_jump .. move_leap: mid: player@move_attack would start at A1574, but holds items aligned to 8
+  tied   ground_height .. broken_wall_height: round: player ends at A15A4 and is aligned to 8: rounded up, its block reaches A15A8, but player@broken_wall_height starts at A15A4
+  3F858 players_init
+  3F874 player
+  3FE98 player_load_chara
+  40134 player_step
+  404D8 players_save_last_frame
+  40528 player_save_last_frame
+  4067C players_decide
+  406E8 players_match_throws
+  40E74 player_start_throw
+  410BC player_take_request
+  411CC find_move_command
+  41250 player_jump_frames
+  41364 player_follow_up
+  41444 player_run_motion
+  416E4 run_events
+  4176C event_end
+  41778 event_flip_mirror
+  41794 event_lie_down
+  417B8 event_push
+  418B0 event_sound
+  41964 event_status
+  41990 event_no_status
+  419BC event_flip_status
+  419E8 event_hurt
+  41A54 event_voice
+  41B60 event_unused_10
+  41B70 event_next_on_buttons
+  41D40 event_unused_12
+  41D50 event_no_status_foe
+  41D7C event_turning
+  41DB0 event_shake
+  41DE0 event_face
+  41E28 event_hand
+  41ECC event_down_time
+  41F04 event_unused_19
+  41F14 event_unused_20
+  41F24 event_turn
+  41F60 event_unused_22
+  41F70 event_run_to_foe
+  42060 event_stop
+  42084 event_status2
+  420B0 event_no_status2
+  420DC event_unused_27
+  420EC event_unused_28
+  420FC event_unused_29
+  4210C event_unused_30
+  4211C event_turn_round_body
+  421FC event_down_extra
+  42214 event_unused_33
+  42224 event_unused_34
+  42228 event_effect
+  4225C event_unused_36
+  4226C event_part_effect
+  42290 event_unused_38
+  422A0 event_weapon
+  423D0 event_wall_hit
+  4241C event_wall_jump
+  42450 event_unused_42
+  42460 event_flag
+  4248C event_no_flag
+  424B8 event_part_effects
+  424E0 event_throw_camera
+  425B8 event_turn_flag
+  425E4 event_no_turn_flag
+  42610 event_trail
+  42670 event_wheels
+  4269C event_no_wheels
+  426C8 event_recover
+  426FC event_voice_if
+  42818 player_after_move
+  4293C player_jump_attack_hit
+  42988 player_turn_to_foe
+  42B78 player_turn_by_rule
+  42DA0 player_turn_in_throw
+  42E38 set_motion
+  42E60 set_motion_hurt
+  42E88 set_motion_kind
+  431F4 start_move
+  434F4 move_stop
+  43508 move_next
+  43560 move_frames
+  43618 move_jump
+  43684 move_attack
+  43738 move_throw
+  43778 move_lands_at
+  43794 move_turned
+  437A8 move_events
+  437BC move_leap
+  43808 move_choice
+  4382C move_blow_kind
+  43878 move_cancel
+  43898 move_reversal
+  438B0 move_damage_by_distance
+  439A4 move_unused_15
+  439AC move_unused_16
+  439B4 move_unused_17
+  439BC move_answer
+  43A48 move_throw_offset
+  43A50 move_break_fall
+  43A78 move_rise_cancel
+  43A88 move_throw_on_hit
+  43A90 move_unused_23
+  43A98 move_mash
+  43AC0 move_unused_25
+  43AC8 move_attack_size
+  43AE8 move_damage_by_hold
+  43BBC move_weapon_motion
+  43BD8 player_take_off
+  43C1C player_touch_down
+  43CBC find_follow_up
+  43D18 player_hold_guard
+  43E84 player_take_damage
+  43FDC player_set_models
+  440A0 player_place
+  44138 player_load_textures
+  44274 player_set_head
+  4431C player_end_blink
+  44354 player_blink
+  444B4 player_set_hands
+  44638 player_set_hand
+  446D4 player_set_ground
+  44860 ground_height
+  448D4 broken_wall_height
+  448FC zanzou_debug
+  4497C F_4497C
+  44980 check_move_frames
+  44B78 player_slide
+border player | coli at coli: soft signs only; the rules allow one file, or the border at any of 154 places (player .. player_sidestep_limit).
+  soft   gap: 5 bytes inside player before .LC0 at A15E0 (push_limits, a table file before the merge), 1 explained when one file; a border explains them at 2 places (player_slide .. coli)
+
+file coli  (45 functions)
+  rodata A15E0-A17D0/8  data 2748E0-27499C/4
+  how    rodata: rule 380, use 100, place 12; data: rule 44, use 144
+  bss    none of its own, 7 shared with other files
+  from   direction_limit.c (use), push_limits.c (rule 44, use 132, place 12: no code uses it), wall_directions.c (rule)
+  tied   coli .. coli_step: mid: coli@coli_step would start at A1654, but holds items aligned to 8
+  tied   coli_bodies .. coli_bodies_replay: mid: coli@coli_bodies_replay would start at A1664, but holds items aligned to 8
+  tied   coli_test_bodies .. player_part_factors: mid: coli@coli_turn_table would start at A1674, but holds items aligned to 8
+  tied   vec_clear .. player_touch_wall: mid: coli@player_touch_wall would start at A16CC, but holds items aligned to 8
+  tied   wall_distance .. wall_overlap: mid: coli@wall_overlap would start at A16FC, but holds items aligned to 8
+  tied   player_push_body .. player_slide_on_wall: mid: coli@player_slide_on_wall would start at A173C, but holds items aligned to 8
+  44BD4 coli
+  44D08 coli_step
+  4543C coli_next_tables
+  45558 coli_clear_tables
+  455D4 coli_bodies
+  45678 coli_bodies_replay
+  45714 coli_test_bodies
+  45A48 coli_turn_table
+  45B14 coli_struck_parts
+  45B48 player_struck_parts
+  45BDC player_part_factors
+  45CC4 player_part_radii
+  45D00 coli_hits
+  45D6C player_is_out_of_reach
+  45EA0 player_attack_hits
+  4601C coli_settle_hits
+  460E4 hit_player_1
+  46124 hit_player_0
+  46164 coli_share_push
+  464C4 coli_set_direction
+  467A8 coli_set_dir_diff
+  467E4 coli_walls
+  46A2C coli_walls_replay
+  46A60 player_test_walls
+  46F68 vec_clear
+  46F84 player_touch_wall
+  47350 wall_distance
+  47384 wall_overlap
+  473E4 coli_push_bodies
+  47570 coli_push_from_walls
+  477E0 player_push_from_wall
+  47B64 coli_push_sideways
+  47BA8 player_move_by
+  47C54 player_push_body
+  47D70 player_slide_on_wall
+  48020 coli_move_matrices
+  4804C player_move_matrices
+  48098 coli_heights
+  480C4 player_height
+  48118 player_make_points
+  48150 player_find_ground
+  482AC calc_deb_sink_max_clear
+  482DC note_max_distance
+  483B0 coli_sidestep
+  4855C player_sidestep_limit
+border coli | action at player_start_action: subject only; the rules allow one file, or the border at any of 121 places (coli_next_tables .. motion_is_between).
+  before mid: action would start at A1654, but holds items aligned to 8
+
+file action  (93 functions)
+  rodata A17D0-A1DC8/8  data 27499C-2749E0/4
+  how    rodata: rule 712, use 801; data: rule 64, use 4
+  bss    none of its own, 7 shared with other files
+  from   fight_states.c (rule 64, use 801)
+  tied   act_run .. act_jump: mid: action@act_wait_for_end would start at A1B94, but holds items aligned to 8
+  tied   act_air_recovery .. act_rise: mid: action@take_landing_damage would start at A1CEC, but holds items aligned to 8
+  tied   act_step .. step_goes_on: round: action ends at A1DC4 and is aligned to 8: rounded up, its block reaches A1DC8, but action@step_goes_on starts at A1DC4
+  48604 player_start_action
+  4865C start_action
+  48678 start_action_with_move
+  486A0 start_run
+  486FC start_step_back
+  48760 start_crouch_step_back
+  487AC start_crouch_step_in
+  487E4 start_dodge
+  48814 start_walk
+  48870 start_stand
+  4889C start_guard
+  488E4 start_guarded_hit
+  4894C start_air_recovery
+  489A0 start_ring_out
+  489A4 start_jump
+  48B04 jump_move
+  48B30 jump_set_next
+  48B88 jump_begin
+  48D1C start_rise
+  48D54 start_follow_up
+  48D90 start_down_attack
+  48DE4 start_move_action
+  48E18 start_air_touch_throw
+  48E70 start_guard_shift
+  48EB4 start_step
+  48FF4 player_run_action
+  49050 act_motion
+  49098 set_motion_keep_phase
+  4913C set_motion_turn_phase
+  491F0 act_stand
+  492DC player_hurry_motion
+  49364 act_crouch
+  49428 act_walk
+  494EC act_walk_back
+  495B0 act_crouch_walk
+  4967C act_crouch_walk_back
+  49748 act_guard
+  497F4 act_guard_walk
+  49894 act_guard_walk_back
+  49934 act_crouch_guard
+  499E8 act_guarded_hit
+  49CD4 act_hurt
+  49EAC act_hurt_51
+  4A084 act_run
+  4A1A4 act_wait_for_end
+  4A1C0 act_dodge
+  4A240 act_jump
+  4A8F8 jump_off_wall
+  4AECC wall_jump_climb
+  4AF70 wall_jump_leave
+  4AFF4 wall_jump_aim
+  4B04C wall_jump_set_height
+  4B144 aim_speed_at_foe
+  4B270 frames_to_land
+  4B35C F_4B35C
+  4B360 F_4B360
+  4B364 player_land_hurt
+  4B3C0 act_fall
+  4B650 act_air_recovery
+  4BBF8 take_landing_damage
+  4BC2C rise_with_move
+  4BC90 act_rise
+  4BF94 act_throw_kind
+  4C4D4 act_thrown_kind
+  4CB08 act_throw
+  4CB2C act_thrown
+  4CB50 act_hold
+  4CB74 act_held
+  4CB98 act_throw_reversal
+  4CCDC act_wall_throw
+  4CD00 act_air_throw
+  4CD24 act_air_thrown
+  4CD48 act_airz_throw
+  4CD6C act_airz_thrown
+  4CD90 act_reversal
+  4CE18 end_touch_throw
+  4CE54 try_touch_throw
+  4CECC act_down_touch_throw
+  4CF18 act_touch_throw
+  4CF64 act_air_touch_throw
+  4D054 act_down_attack
+  4D140 act_power_saving
+  4D1AC act_cancel
+  4D240 act_wall_hit
+  4D56C act_throw_cancel
+  4D590 act_thrown_cancel
+  4D5B4 cancel_throw
+  4D750 act_throw_ready
+  4D860 act_throw_miss
+  4D8F8 act_guard_shift
+  4D958 act_step
+  4DBF8 step_goes_on
+  4DDB4 motion_is_between
+border action | get_game_info at get_game_info: subject only; the rules allow one file, or the border at any of 102 places (start_action .. start_answer_throw).
+
+file get_game_info  (17 functions)
+  rodata A1DC8-A1EC0/8  data 2749E0-274A08/4
+  how    rodata: rule 188, use 54; data: use 36, place 4
+  bss    none of its own, 4 shared with other files
+  from   facing_axes.c (use), turn_distances.c (part; use)
+  4DDDC get_game_info
+  4DE98 player_set_state
+  4E490 facing_of_axes
+  4E5D4 frames_on_ground
+  4E5F8 frames_until_free
+  4E6C8 player_set_foe_info
+  4E9C0 facing_flags
+  4EA60 foe_lying_flag
+  4EAA4 set_throw_flags
+  4EEDC wall_throw_flags
+  4F034 wall_in_direction
+  4F078 set_air_throw_flags
+  4F298 throw_direction
+  4F334 throw_side
+  4F3BC set_foe_blow_kind
+  4F45C set_answer_info
+  4F4D4 start_answer_throw
+border get_game_info | debug_test at polygon_test_open: subject only; the rules allow one file, or the border at any of 43 places (player_set_state .. camera_test_close).
+
+file debug_test  (50 functions)
+  rodata A1EC0-A2390/8  data 274A08-274D14/4
+  how    rodata: rule 154, use 1,060, place 12; data: rule 752, use 24, place 4
+  bss    36 variables 3179EC-71B200, 27 more shared with other files
+  from   bone_names.c (rule 644, use 1,056), motion_viewer.c (rule 4, use 20, place 12: no code uses it), turn_distances.c (part; use 4, place 4: no code uses it)
+  tied   texture_test_open .. stage_test2_step: mid: debug_test@send_texture would start at A2304, but holds items aligned to 8
+  tied   mot_test_clear .. mot_test_place_0: mid: debug_test@mot_test_place_0 would start at A236C, but holds items aligned to 8
+  tied   mot_test_place_1 .. mot_test_place: mid: debug_test@mot_test_face_0 would start at A2374, but holds items aligned to 8
+  4F5C4 polygon_test_open
+  4F608 model_test_close
+  4F61C texture_test_open
+  4F66C send_texture
+  4F6A4 send_vrom_texture
+  4F6DC cell_info_reset
+  4F6EC cell_test_step
+  4F730 cell_test_draw
+  4F838 scroll_test_open
+  4F880 scroll_test_step
+  4FAA0 scroll_test_draw
+  4FCE8 config_note_players
+  4FD84 config_step
+  4FE8C sample_step
+  4FEA0 cell_test_open
+  4FEB0 stage_test_change
+  4FEF8 stage_test_save_light
+  4FFDC stage_test_restore_light
+  500D8 stage_test_step
+  5012C stage_test2_step
+  5024C set_light_angles
+  502FC recalc_info_0_step
+  50320 recalc_info_1_step
+  50344 recalc_info_b0_step
+  50368 recalc_info_b1_step
+  5038C mirror_info_step
+  503B0 mirror_info2_step
+  503D4 mirror_info3_step
+  503F8 players_stance_names
+  5043C stance_name
+  504D4 event_max_init
+  5051C tasks_update_times
+  505B8 mot_test_open
+  505E0 mot_test_init_0
+  5061C mot_test_init_1
+  50658 mot_test_clear
+  50684 mot_test_place_0
+  506BC mot_test_place_1
+  506F4 mot_test_face_0
+  5072C mot_test_face_1
+  50760 mot_test_behind_0
+  50798 mot_test_behind_1
+  507CC mot_test_place
+  507F0 mot_test_start
+  50868 mot_test_step
+  50928 mot_test_step_player
+  50D3C mot_test_close
+  50D5C set_point_shown
+  50D84 camera_test_open
+  50DA4 camera_test_close
+border debug_test | motion at skeleton_animate: subject only; the rules allow one file, or the border at any of 95 places (model_test_close .. player_clear_give_way).
+
+file motion  (72 functions)
+  rodata A2390-A2604/8  data 274D14-2750B8/4
+  how    rodata: rule 308, place 307; data: rule 128, use 804
+  bss    13 variables 33AC4C-58FDAE, 14 more shared with other files
+  from   bone_children.c (part; use), mirror_bones.c (use), mirror_pairs.c (use), moving_objects.c (use), part_names.c (rule 128, use 8, place 307: no code uses it)
+  tied   make_stance .. make_stance_mirrored: mid: motion@make_stance_mirrored would start at A25B4, but holds items aligned to 8
+  tied   blend_pose .. blend_matrix: mid: motion@blend_matrix would start at A25C4, but holds items aligned to 8
+  tied   foot_give_way .. hand_give_way: mid: motion@hand_give_way would start at A25F4, but holds items aligned to 8
+  50DBC skeleton_animate
+  51B08 weapon_animate
+  51B9C object_animate
+  51CAC bone_turn
+  51D88 bone_move_turn
+  51EC0 skeleton_matrices
+  52948 weapon_matrices
+  52A10 skeletons_set_tables
+  52A98 skeleton_set_parents
+  52B08 skeleton_set_matrices
+  52CF4 weapon_set_matrices
+  52D18 object_set_matrices
+  52D40 keys_set_fighters
+  52D78 keys_take
+  52DA0 keys_set_objects
+  52DD8 mtx_set_identity
+  52E24 mtx_turn_x_sc
+  52E7C mtx_turn_y_sc
+  52ED0 mtx_turn_z_sc
+  52F28 mtx_turn_x_rad
+  52F60 mtx_turn_y_rad
+  52F98 mtx_turn_z_rad
+  52FD0 mtx_get_angles
+  530E8 mtx_turn_to
+  53190 two_bone_angle
+  5326C mtx_point_into
+  53320 vec_length
+  53358 vec_length_xyz
+  53384 motion_unpack
+  53424 player_start_motion
+  53484 player_make_pose
+  53A8C weapon_unpack_motion
+  53AD0 weapon_make_pose
+  53C64 object_unpack_motion
+  53CC8 object_make_pose
+  53D58 motion_get_origin
+  53DFC F_53DFC
+  53E00 F_53E00
+  53E04 F_53E04
+  53E08 motion_unpack_keys
+  53E74 skeleton_build
+  53F94 motion_unpack_bones
+  540C4 curve_unpack
+  542D4 key_unpack
+  54394 mirror_swap_places
+  5441C mirror_swap_angles
+  544DC mirror_middle
+  54544 skeleton_mirror
+  5464C weapon_mirror
+  546BC fade_settings_init
+  546F4 copy_pose
+  54718 turn_pose
+  5479C fade_from_pose
+  5484C fade_to_stance
+  549CC player_make_stances
+  54A88 make_stance
+  54AF8 make_stance_mirrored
+  54B70 fade_from_step
+  54BBC fade_to_step
+  54C1C blend_pose
+  54CDC blend_matrix
+  55054 blend_test
+  550F0 player_look_at_foe
+  55278 player_look_at_foe_2
+  55350 player_look_back
+  55380 smooth_angle
+  55408 skeleton_split_hips
+  55488 half_angle
+  554C8 foot_give_way
+  555C8 hand_give_way
+  556A8 players_clear_give_way
+  556DC player_clear_give_way
+border motion | curve at curve_value: soft signs only; the rules allow one file, or the border at any of 71 places (weapon_animate .. curve_pick).
+  soft   gap: 4 bytes inside motion before .LC0 at A2608 (curve_value), 0 explained when one file; a border explains them only at curve_value
+  after  round: motion ends at A261C and is aligned to 8: rounded up, its block reaches A2620, but curve starts at A261C
+
+file curve  (4 functions)
+  rodata A2608-A2628/4
+  how    rodata: rule 32
+  55778 curve_value
+  55824 curve_value_at
+  558D8 curve_pick
+  55938 curve_hermite
+border curve | texture at texture_queues_init: subject only; the rules allow one file, or the border at any of 24 places (texture_queues_init .. send_test_models).
+  before order: fv2base_joints at A2628 (skeletons) after .LC2 at A2624 (texture)
+
+tables skeletons  (no function; src/data/skeletons.c)
+  rodata A2628-B0E96/4
+  used   motion 4,444 bytes; no code uses 55,058 bytes
+  place  it lies between the constants of curve and of zanzou; the rules would also allow it in curve, texture, zanzou
+
+file texture  (24 functions)
+  data 2750B8-2750E8/4
+  how    data: use 44, place 4
+  bss    19 variables 33ACDC-58FDBB, 8 more shared with other files
+  from   bone_children.c (part; use 20, place 4: several files use it), texture_queue.c (use)
+  559A8 texture_queues_init
+  55A04 texture_queue_clear
+  55A24 texture_queue_clear_first
+  55A3C texture_load
+  55C00 texture_load_first
+  55D5C texture_loader_run
+  55E98 texture_loader_step
+  55FD8 texture_loader_step_first
+  56070 texture_load_piece
+  561E4 texture_send
+  562BC texture_send_list
+  5633C texture_send_vrom
+  56430 texture_page_word
+  564E0 texture_note_queues
+  5655C lzss_unpack
+  56798 ramobj_clear_dma_list
+  567AC send_models
+  56814 send_model
+  56928 count_nodes
+  569A0 relocate_nodes
+  56A98 send_words
+  56B50 send_all_models
+  56BF0 polygon_test_step
+  56CCC send_test_models
+border texture | zanzou at zanzou: soft signs only; the rules allow one file, or the border at any of 34 places (texture_queue_clear .. find_area).
+  soft   proto: view_set_priority: with a prototype in polygon_test_step, without in player_draw_trails; with it, 8 places (send_test_models .. player_draw_trails)
+
+file zanzou  (11 functions)
+  rodata B0E98-B0EA8/8  data 2750E8-2765C4/4
+  how    rodata: rule 12; data: use 5,340
+  bss    3 variables 4065A8-40BC48, 2 more shared with other files
+  from   stage_obstacles.c (use)
+  56D34 zanzou
+  56D78 trail_start
+  56F1C player_clear_trails
+  56F4C trails_step
+  56FA8 player_trails
+  57228 draw_trails
+  57264 player_draw_trails
+  57310 player_meet_obstacles
+  573F4 find_obstacle
+  57448 find_breakable
+  57494 find_area
+border zanzou | cloth at cloth0: subject only; the rules allow one file, or the border at any of 34 places (trail_start .. draw_shape_cylinder_z).
+
+file cloth  (24 functions)
+  rodata B0EA8-B0EC4/4  data 2765C4-276B24/4
+  how    rodata: rule 8, place 17; data: rule 16, use 1,360
+  bss    4 variables 421C48-471C48, 3 more shared with other files
+  from   swinging_parts.c (use)
+  5756C cloth0
+  575A0 cloth1
+  575D4 player_load_cloth
+  57BF4 cloth_clear
+  57C78 cloth0_step
+  57CBC cloth1_step
+  57D00 player_move_cloth
+  5805C cloth_step
+  586DC cloth_reset
+  587C8 keep_within
+  58884 cloth_out_of_body
+  589C4 push_out_of_ball
+  58AA4 push_out_of_cylinder_z
+  58B2C push_out_of_cylinder_x
+  58BB4 push_out_of_cylinder_y
+  58C3C push_out_of_capsule
+  58E14 player_draw_cloth
+  592B8 player_draw_sanman_cloth
+  59380 set_wind
+  593E4 draw_cloth_shapes
+  594B8 draw_shape_ball
+  59524 draw_shape_cylinder_x
+  595A8 draw_shape_cylinder_y
+  59624 draw_shape_cylinder_z
+border cloth | fight_status at fight_status_reset: soft signs only; the rules allow one file, or the border at any of 41 places (cloth1 .. shorten_lost_bonus).
+  soft   gap: 4 bytes inside cloth before .LC0 at B0EC8 (draw_body_figures), 0 explained when one file; a border explains them at 18 places (cloth_reset .. draw_body_figures)
+
+file fight_status  (72 functions)
+  rodata B0EC8-B1610/8  data 276B24-279658/4
+  how    rodata: rule 1,737, use 120; data: use 11,055, place 1
+  bss    14 variables 580D50-58FDB7, 38 more shared with other files
+  from   armour_colours_a.c (use), armour_colours_b.c (use), armour_colours_c.c (use), colour_steps.c (use), flicker_colours.c (use), life_bar_ends.c (rule), picture_steps.c (use), sliding_texts.c (use)
+  has    1 zero byte at 27963D (data, between join_line_text and continue_blink) that no border inside the file explains: the variable status_unused_byte, which nothing uses
+  has    first values that several functions have, each written out in its function and kept once by the compiler: super_ko_upper_glow, super_ko_lower_glow (names of the time before the merge)
+  tied   draw_continue .. glow_super_ko_page_colors: cross: .LC5 at B104C is used by draw_continue (fight_status), draw_coins (fight_status@draw_total_time)
+  596A8 fight_status_reset
+  59760 draw_body_figures
+  59970 draw_round_timer
+  59C2C draw_energy_bars
+  59E24 draw_round_marks
+  5A2E4 draw_fighter_names
+  5A394 draw_game_over
+  5A3C4 draw_continue
+  5AA58 draw_total_time
+  5ACD4 draw_streak_line
+  5ADE8 draw_stage_number
+  5AEE8 draw_judgement
+  5AF90 draw_round_mask
+  5AFC0 draw_round_mask_layer_2
+  5AFF0 draw_title
+  5B05C draw_select_back
+  5B08C draw_round_number
+  5B188 draw_winner
+  5B25C draw_challenger_comes
+  5B28C draw_logo_models
+  5B2F4 draw_replay
+  5B350 draw_sega_logo
+  5B388 set_view_for_model
+  5B458 F_5B458
+  5B45C draw_join_line
+  5B6E4 load_lost_armor_colors
+  5B7A0 load_energy_bar_colors
+  5B800 send_mode_colors
+  5BA8C send_fight_tiles
+  5BAF0 draw_shake_stick
+  5BBAC erase_shake_stick
+  5BC3C draw_match_title
+  5C050 draw_adv_credits
+  5C694 draw_super_ko_win
+  5C760 draw_super_ko_judgement
+  5C870 glow_super_ko_colors
+  5CA28 picture_fade_step
+  5CBB4 picture_fade_end
+  5CC4C flicker_course_colors
+  5CCCC draw_survival_line
+  5CD14 draw_survival_round
+  5CDC4 draw_survival_result
+  5CF20 note_round_result
+  5CFDC clear_round_results
+  5D010 note_sudden_death
+  5D020 draw_coins
+  5D2A0 glow_armor_colors
+  5D640 next_armor_color
+  5D660 draw_advisory
+  5D690 draw_super_ko_signs
+  5D7EC draw_super_ko_signs_survival
+  5D918 slide_lines
+  5DB64 slide_lines_reset
+  5DBA8 draw_slide_line
+  5DFA8 draw_slide_number
+  5E010 draw_staff_page
+  5E13C draw_course_title
+  5E4AC flicker_ending_colors
+  5E52C wait_ending_colors
+  5E59C load_ending_colors_step
+  5E64C draw_logo
+  5E684 glow_super_ko_page_colors
+  5E790 draw_ending_text
+  5E920 add_rank_points_bonus
+  5E944 add_rank_points_end
+  5E968 draw_viper_rank
+  5EA98 draw_super_ko_discs
+  5EB2C glow_rank_colors
+  5EBBC glow_name_colors
+  5EC74 draw_sudden_death
+  5ECAC clear_round_mask
+  5ECE0 shorten_lost_bonus
+border fight_status | entry at entry_task: needed, at one of 28 places (draw_ending_text .. draw_select_credits). dup: fight_status holds '%d' twice: B106C and B1744; dup: fight_status holds '%s' twice: B13F0 and B1748
+  soft   proto narrows it to 7 places (clear_round_mask .. entry_init): draw_tiles: with a prototype in draw_sudden_death, without in entry_init; draw_tiles: with a prototype in draw_sudden_death, without in draw_select_names; 1 more
+  before cross: .LC0 at B1148 is used by glow_super_ko_colors (fight_status), glow_super_ko_page_colors (entry)
+  after  dup: fight_status holds '%d' twice: B106C and B1744
+
+file entry  (20 functions)
+  rodata B1610-B1758/8  data 279658-27969C/4
+  how    rodata: rule 289, use 36; data: use 50, place 16
+  bss    none of its own, 20 shared with other files
+  from   rank_marks.c (part; use), select_cursors.c (use 1, place 16: no code uses it), select_places.c (use), select_state.c (use)
+  has    entry_cursors is an array of 4 bytes {0, 10, 0, 0}, like entry_last_cursors and entry_kept_cursors beside it: its last two bytes (27966A) are never used, and a border at entry_move_cursor would explain them too. entry_show_fighters reads its first two bytes as unsigned
+  tied   entry_move_cursor .. entry_split_costumes: mid: entry would start at 279657, but holds items aligned to 4
+  5ED48 entry_task
+  5EDF8 entry_step
+  5EF68 entry_start_tasks
+  5EFC8 entry_start_task
+  5F004 entry_init
+  5F340 entry_move_cursor
+  5FBA4 entry_show_fighter
+  5FC64 entry_show_fighters
+  5FD94 entry_end
+  5FE38 draw_select
+  60184 fighter_at_cursor
+  601D0 entry_land_fighters
+  603D4 note_who_plays
+  60420 draw_select_names
+  60584 entry_split_costumes
+  606D0 entry_check_done
+  60750 entry_keep_cursors
+  60774 entry_note_time
+  60798 draw_select_credits
+  60D34 entry_reset
+border entry | adv at adv_next_page: subject only; the rules allow one file, or the border at any of 23 places (entry_step .. draw_press_start).
+
+file adv  (12 functions)
+  rodata B1758-B188F/8  data 27969C-279724/4
+  how    rodata: rule 163, use 144; data: rule 64, use 72
+  bss    10 variables 580A21-580A40, 6 more shared with other files
+  from   fighter_names.c (rule 64, use 130), rank_marks.c (part; use)
+  tied   draw_time_ranking .. draw_victory_streaks: mid: adv@draw_best_times would start at B1804, but holds items aligned to 8
+  60DB8 adv_next_page
+  60E8C adv_draw_page
+  60F40 ranking_next_page
+  61070 draw_rankings
+  61264 draw_survival_page
+  612D0 draw_super_ko_page
+  61438 draw_time_ranking
+  616C8 draw_best_times
+  619CC draw_victory_streaks
+  61C70 draw_survival_records
+  61F44 adv_dim_light
+  620F0 draw_press_start
+border adv | cpu at cpu0: soft signs only; the rules allow one file, or the border at any of 63 places (adv_draw_page .. cpu_mirror_buttons).
+  soft   gap: 1 byte inside adv before cpu_levels_by_match at B1890 (cpu_levels, a table file before the merge), 0 explained when one file; a border explains them at 8 places (cpu0 .. cpu_look)
+
+file cpu  (53 functions)
+  rodata B1890-B1A38/8  data 279724-2797A4/4
+  how    rodata: rule 160, use 264; data: use 128
+  bss    none of its own, 10 shared with other files
+  from   cpu_levels.c (use), cpu_picks_a.c (use), cpu_picks_b.c (use)
+  62144 cpu0
+  621B0 cpu1
+  6221C cpu_init
+  62390 cpu0_step
+  62404 cpu1_step
+  62478 cpu_step
+  6252C cpu_set_level
+  626BC cpu_look
+  62B40 cpu_count_down
+  62C28 cpu_set_rates
+  62ED4 cpu_run_mode
+  62F50 cpu_set_mode
+  62F6C cpu_stop_if_attack_landed
+  62FB8 cpu_end_mode
+  62FD8 cpu_choose_mode
+  63114 cpu_try_turn
+  63140 cpu_try_forward
+  63190 cpu_try_backward
+  631F4 cpu_try_rise
+  63228 cpu_try_attack
+  63308 cpu_try_throw
+  63454 cpu_try_cancel
+  6351C cpu_try_guard
+  635FC cpu_try_dodge
+  6368C cpu_try_recover
+  636FC cpu_try_answer_throw
+  63754 cpu_try_shake
+  63780 cpu_try_face
+  637F8 cpu_try_guard_attack
+  6387C cpu_mode_none
+  6389C cpu_mode_turn
+  6394C cpu_mode_forward
+  63A08 cpu_mode_backward
+  63A3C cpu_mode_rise
+  63AA0 cpu_mode_attack
+  63CD0 cpu_mode_close_in
+  63DC0 cpu_mode_throw
+  63F10 cpu_mode_cancel
+  63F58 cpu_mode_guard
+  64044 cpu_mode_dodge
+  64120 cpu_mode_recover
+  64310 cpu_mode_answer_throw
+  6435C cpu_mode_shake
+  643C8 cpu_mode_face
+  643F4 cpu_mode_guard_attack
+  64474 cpu_pick_sequence
+  64504 cpu_start_sequence
+  64548 cpu_stop_sequence
+  6457C cpu_run_sequence
+  64680 cpu_press
+  64694 cpu_read_step
+  6475C cpu_random
+  64780 cpu_mirror_buttons
+border cpu | arena at arena_find_visible_walls: subject only; the rules allow one file, or the border at any of 68 places (cpu1 .. building_draw_searchlights).
+
+file arena  (32 functions)
+  rodata B1A38-B2080/8  data 2797A4-279BEC/4
+  how    rodata: rule 968, use 640; data: use 1,096
+  bss    5 variables 580D58-581950, 20 more shared with other files
+  from   arena.c (use), arena_state.c (use), unused_vectors.c (rule), view_boxes.c (part; use)
+  has    first values that several functions have, each written out in its function and kept once by the compiler: box_side_corners (names of the time before the merge)
+  has    draw_model_if_visible declares pmg_draw_model inside its body without a prototype: demo_draw_far_lights calls it with one, and their constants tie them to one file
+  tied   arena_find_visible_walls .. capsule_draw_surroundings: cross: .LC1 at B1CD8 is used by arena_find_visible_walls (arena), capsule_draw_surroundings (arena@arena_draw_floor)
+  tied   arena_draw_wall_shadows .. western_draw_pieces: mid: arena@western_draw_pieces would start at B1E8C, but holds items aligned to 8
+  tied   tower_draw_far_lights .. building_draw_far_lights: mid: arena@building_draw_far_lights would start at B1FC4, but holds items aligned to 8
+  tied   demo_draw_far_lights .. points_outside_view: mid: arena@send_listed_models would start at B204C, but holds items aligned to 8
+  647A0 arena_find_visible_walls
+  64CB0 arena_draw_floor
+  64D74 arena_draw_floor_2
+  64DFC arena_draw_posts
+  64ED8 arena_draw_walls
+  65164 room_00_draw_chains
+  653BC arena_show_all_walls
+  654B0 furnace_draw_surroundings
+  6560C wall_chains_swing
+  657F0 capsule_draw_sides
+  65968 capsule_draw_surroundings
+  65C40 ac_carrier_draw_shadows
+  65D44 hangar_draw_shadows
+  65E70 room_00_draw_shadows
+  65FC4 store_draw_corners
+  66068 hangar_draw_pieces
+  66450 arena_draw_wall_shadows
+  665AC western_draw_pieces
+  6670C museum_draw_exhibits
+  66BBC draw_helicopter
+  66DAC room_00_draw_surroundings
+  66E54 store_draw_pieces
+  66F04 ac_carrier_draw_pieces
+  66FA8 tower_draw_far_lights
+  67088 building_draw_far_lights
+  67168 demo_draw_far_lights
+  67248 send_listed_models
+  67274 tower_draw_parts
+  6738C draw_model_if_visible
+  67408 points_outside_view
+  67584 tower_draw_searchlights
+  676DC building_draw_searchlights
+border arena | pmg at pmg_new_node: subject only; the rules allow one file, or the border at any of 37 places (ac_carrier_draw_shadows .. light_set_angles).
+  before cross: .LC1 at B1CD8 is used by arena_find_visible_walls (arena), capsule_draw_surroundings (pmg)
+
+file pmg  (22 functions)
+  bss    22 variables 5810C4-581288, 20 more shared with other files
+  67834 pmg_new_node
+  67874 view_set_matrix
+  678AC view_set_priority
+  678C8 F_678C8
+  678E4 F_678E4
+  67900 F_67900
+  6791C F_6791C
+  67938 view_set_window
+  6796C view_set_angle
+  6798C view_set_edge_angles
+  679C0 light_set_direct
+  679DC light_set_direction
+  67A08 light_set_ambient
+  67A2C F_67A2C
+  67A50 light_set_spot
+  67AA4 fog_set_scroll
+  67AC8 fog_set
+  67B0C view_set_lod
+  67B18 model_set_texture_offset
+  67B80 task_start
+  67B94 task_stop
+  67BA4 light_set_angles
+border pmg | armor at player_reset_armor: subject only; the rules allow one file, or the border at any of 40 places (view_set_matrix .. armor_draw_burst).
+
+file armor  (25 functions)
+  rodata B2080-B2230/8
+  how    rodata: rule 160, use 272
+  bss    3 variables 473048-5817FF, 12 more shared with other files
+  from   armour_pieces.c (use), unused_words.c (rule)
+  tied   player_shed_armor .. armor_clear_pieces: mid: armor@player_lose_all_armor would start at B2194, but holds items aligned to 8
+  67BE4 player_reset_armor
+  67CB0 player_set_armor_values
+  67DDC player_shed_armor
+  67E20 player_lose_all_armor
+  67E90 armor_note_loose
+  67F04 armor_break_loose
+  680A0 armor_take_damage
+  681BC armor_raise_damage
+  68248 armor_clear_pieces
+  683B0 armor_pieces_step
+  6845C armor_throw_pieces
+  68768 armor_settle_pieces
+  687C8 armor_hide_pieces
+  6882C armor_reset_pieces
+  688CC F_688CC
+  688D0 armor_piece_start
+  68A54 armor_piece_meet_fighters
+  68A9C armor_piece_push
+  68BF8 armor_piece_move
+  68F10 armor_piece_turn
+  6900C armor_piece_matrix
+  690F0 armor_load_mirror_piece
+  69178 armor_draw_pieces
+  69380 player_0_lose_armor
+  693E8 armor_draw_burst
+border armor | name_entry at name_entry_check: subject only; the rules allow one file, or the border at any of 31 places (player_set_armor_values .. name_entry_draw).
+
+file name_entry  (16 functions)
+  rodata B2230-B2508/8  data 279BEC-279C04/4
+  how    rodata: rule 96, use 632; data: use 8, place 16
+  bss    16 variables 580B40-5818F5, 8 more shared with other files
+  from   letters.c (use), view_boxes.c (part; place: no code uses it)
+  tied   name_cube_init .. name_cube_show: mid: name_entry@name_cube_input would start at B24B4, but holds items aligned to 8
+  tied   name_cube_draw .. name_cube_done: round: name_entry ends at B24F4 and is aligned to 8: rounded up, its block reaches B24F8, but name_entry@name_cube_done starts at B24F4
+  69574 name_entry_check
+  696B8 name_entry_run
+  69714 name_cube_init
+  697B0 name_cube_input
+  69BCC name_cube_show
+  69DB8 name_cube_draw
+  69FC8 name_cube_done
+  6A02C name_cube_save
+  6A26C ranking_make_place
+  6A31C name_entry_init
+  6A360 name_entry_input
+  6A7CC name_entry_show
+  6A924 name_entry_done
+  6A974 name_entry_save
+  6AB98 name_is_rude
+  6AC34 name_entry_draw
+border name_entry | extra at cam_name_init: subject only; the rules allow one file, or the border at any of 28 places (name_entry_run .. turn_wheel).
+
+file extra  (18 functions)
+  rodata B2508-B25F0/8  data 279C04-279C06/2
+  how    rodata: rule 228; data: use 2
+  bss    3 variables 580B74-580B7A, 3 more shared with other files
+  tied   cam_name_init .. cam_result_init: mid: extra@cam_name would start at B2514, but holds items aligned to 8
+  6AFE4 cam_name_init
+  6B058 cam_name
+  6B0EC cam_result_init
+  6B144 cam_result
+  6B148 F_6B148
+  6B14C player_draw_extra
+  6B1B4 player_draw_extra_hip
+  6B20C draw_emi_bear
+  6B360 draw_emi_bear_old
+  6B43C draw_honey_chest
+  6B4C0 draw_grace_chest
+  6B544 draw_jane_chest
+  6B5C8 chest_step
+  6B638 player_draw_worn
+  6B6D4 draw_worn
+  6B988 player_turn_pedals
+  6B9F0 player_turn_wheels
+  6BA48 turn_wheel
+border extra | camera_track at camera_track_smooth: subject only; the rules allow one file, or the border at any of 19 places (cam_result .. curve_line).
+  before mid: camera_track would start at B2514, but holds items aligned to 8
+
+file camera_track  (5 functions)
+  rodata B25F0-B2638/8
+  how    rodata: rule 72
+  tied   curve_value_linear .. curve_pick_linear: round: camera_track ends at B2634 and is aligned to 8: rounded up, its block reaches B2638, but camera_track@curve_pick_linear starts at B2634
+  6BA9C camera_track_smooth
+  6BCDC camera_track_linear
+  6BF1C curve_value_linear
+  6BFA4 curve_pick_linear
+  6C004 curve_line
+border camera_track | sound_test at draw_sound_test: subject only; the rules allow one file, or the border at any of 4 places (camera_track_linear .. draw_sound_test).
+
+file sound_test  (1 function)
+  rodata B2638-B26F6/4
+  how    rodata: rule 190
+  bss    none of its own, 2 shared with other files
+  6C04C draw_sound_test
+border sound_test | ground at draw_ground: subject only; the rules allow one file, or the border at any of 8 places (draw_ground .. ground_draw_one).
+
+file ground  (8 functions)
+  rodata B26F8-B2740/8  data 292440-2924AC/4
+  how    rodata: rule 72; data: use 108
+  bss    3 variables 483188-580D64, 12 more shared with other files
+  from   ground_depths.c (use)
+  6C230 draw_ground
+  6C31C ground_find_visible
+  6C570 ground_find_visible_debug
+  6C818 ground_draw_visible
+  6C900 ground_draw_visible_debug
+  6CA30 ground_draw_all
+  6CAB8 ground_draw_grid
+  6CBAC ground_draw_one
+border ground | game_assignments at draw_game_assignments: subject only; the rules allow one file, or the border at any of 28 places (ground_find_visible .. country_code_step).
+
+file game_assignments  (21 functions)
+  rodata B2740-B295D/4  data 2924AC-2924FD/4
+  how    rodata: rule 65, use 476; data: rule 52, use 32
+  bss    2 variables 580D74-581465, 4 more shared with other files
+  from   hidden_setting.c (part; use)
+  6CCA4 draw_game_assignments
+  6CF74 game_assignment_change
+  6D0C0 change_match_count_1p
+  6D130 change_match_count_vs
+  6D1B4 change_round_time_1p
+  6D224 change_round_time_vs
+  6D294 change_difficulty
+  6D2F8 change_energy_1p
+  6D364 change_energy_vs
+  6D3D0 toggle_advertise_sound
+  6D3E8 toggle_survival_mode
+  6D400 toggle_option_31
+  6D418 toggle_option_32
+  6D430 change_country
+  6D494 toggle_vs_finish
+  6D4AC toggle_super_ko
+  6D4C4 toggle_option_39
+  6D4DC toggle_bike_logo
+  6D4F4 game_assignments_default
+  6D558 game_assignments_exit
+  6D5AC country_code_step
+border game_assignments | test_menu at draw_test_menu: needed, at one of 21 places (game_assignment_change .. draw_test_menu). dup: game_assignments holds 'GAME ASSIGNMENTS' twice: B288C and B2A58; dup: game_assignments holds 'EXIT' twice: B27C0 and B2AD4
+  after  cross: .LC2 at B2D10 is used by draw_test_menu (game_assignments), billboard_test (test_menu)
+
+file test_menu  (5 functions)
+  rodata B2960-B2D87/4  data 292500-292504/4
+  how    rodata: rule 765, use 292; data: use 4
+  bss    2 variables 580EB0-581464, 4 more shared with other files
+  from   hidden_setting.c (part; use), test_menu.c (rule 610, use 292)
+  tied   draw_test_menu .. billboard_test: cross: .LC2 at B2D10 is used by draw_test_menu (test_menu), billboard_test (test_menu@draw_input_test)
+  6D604 draw_test_menu
+  6D7E0 draw_input_test
+  6D864 draw_input_states
+  6D95C draw_crt_test
+  6DA40 billboard_test
+border test_menu | coin_assignments at test_print: needed, at one of 6 places (test_print .. draw_coin_settings). dup: test_menu holds 'SELECT WITH SERVICE BUTTON' twice: B2CF4 and B2DC4; dup: test_menu holds 'COIN ASSIGNMENTS' twice: B2A44 and B2DE0
+  before cross: .LC2 at B2D10 is used by draw_test_menu (test_menu), billboard_test (coin_assignments)
+  after  dup: test_menu holds 'SELECT WITH SERVICE BUTTON' twice: B2CF4 and B2DC4
+
+file coin_assignments  (14 functions)
+  rodata B2D88-B33B5/4  data 292504-2927E0/4
+  how    rodata: rule 1,580; data: rule 728, use 4
+  bss    10 variables 580D76-580D83, 7 more shared with other files
+  6DC74 test_print
+  6DCEC test_print_sum
+  6DD74 coin_settings_load
+  6DE28 coin_settings_save
+  6DF30 coin_settings_input
+  6E0E8 draw_coin_settings
+  6E6EC change_chute_type
+  6E714 change_credits_to_start
+  6E788 change_coin_setting
+  6E7F0 open_manual_setting
+  6E80C close_coin_settings
+  6E82C change_manual_value
+  6E874 close_manual_setting
+  6E890 play_coin_sound
+border coin_assignments | bookkeeping at draw_bookkeeping: needed, at one of 9 places (change_chute_type .. draw_bookkeeping). dup: coin_assignments holds '%d' twice: B3384 and B3DE8
+  before apart: .LC0 at B2DE0 (bookkeeping) is used by the table top at B2D94 (coin_assignments)
+  after  order: .LC0 at B3D8C (coin_assignments) after .LC112 at B3D20 (bookkeeping)
+
+file bookkeeping  (12 functions)
+  rodata B33B8-B3F7E/8  data 2927E0-2928B8/4
+  how    rodata: rule 596, use 2,304, place 104; data: rule 208, use 4, place 4
+  bss    3 variables 580B7C-580B85, 4 more shared with other files
+  from   backup_clear.c (rule), bookkeeping.c (rule 314, use 2,308, place 104: several files use it, place 4: no code uses it)
+  tied   draw_bookkeeping .. draw_bookkeeping_coins: order: .LC0 at B3D8C (bookkeeping) after .LC112 at B3D20 (bookkeeping@draw_bookkeeping_coins)
+  tied   draw_bookkeeping_1p_times .. draw_bookkeeping_vs_times: cross: .LC1 at B3E38 is used by draw_bookkeeping_1p_times (bookkeeping), draw_bookkeeping_stages (bookkeeping@draw_bookkeeping_stages), draw_bookkeepi
+  tied   draw_bookkeeping_clear .. draw_all_initialize: cross: .LC0 at B3F74 is used by draw_bookkeeping_clear (bookkeeping), draw_all_initialize (bookkeeping@draw_all_initialize)
+  6E8B8 draw_bookkeeping
+  6EAA0 draw_bookkeeping_coins
+  6EE50 draw_bookkeeping_1p_times
+  6F0CC draw_bookkeeping_stages
+  6F360 draw_bookkeeping_vs_times
+  6F58C draw_bookkeeping_choices
+  6F83C split_time
+  6F8C0 split_match_time
+  6F910 open_bookkeeping_clear
+  6F938 open_all_initialize
+  6F960 draw_bookkeeping_clear
+  6FAEC draw_all_initialize
+border bookkeeping | count at count_game: subject only; the rules allow one file, or the border at any of 20 places (draw_bookkeeping_1p_times .. count_vs_result).
+  before order: .LC0 at B3D8C (bookkeeping) after .LC112 at B3D20 (count)
+
+file count  (13 functions)
+  bss    2 variables 58FD84-58FDB1, 14 more shared with other files
+  6FC94 count_game
+  6FDC4 count_stage
+  6FE28 count_round
+  6FE70 count_match
+  6FEEC count_game_over
+  6FF28 count_continue
+  6FF7C F_6FF7C
+  6FF80 count_frame
+  70054 player_clear_play_time
+  70080 note_victory_streak
+  700D0 count_game_time
+  70158 count_round_time
+  701C8 count_vs_result
+border count | vs_diagram at draw_vs_diagram: subject only; the rules allow one file, or the border at any of 13 places (count_stage .. draw_vs_diagram).
+  after  cross: .LC3 at B4014 is used by draw_vs_diagram (count), draw_vs_diagram_of (vs_diagram)
+
+file vs_diagram  (2 functions)
+  rodata B3F80-B4100/8  data 2928B8-2928BC/4
+  how    rodata: rule 236, use 148; data: use 4
+  bss    2 variables 580D84-580D85, 5 more shared with other files
+  tied   draw_vs_diagram .. draw_vs_diagram_of: cross: .LC3 at B4014 is used by draw_vs_diagram (vs_diagram), draw_vs_diagram_of (vs_diagram@draw_vs_diagram_of)
+  70360 draw_vs_diagram
+  70924 draw_vs_diagram_of
+border vs_diagram | random at wait_for_textures_64: subject only; the rules allow one file, or the border at any of 14 places (wait_for_textures_64 .. survival_choose_match).
+  before cross: .LC3 at B4014 is used by draw_vs_diagram (vs_diagram), draw_vs_diagram_of (random)
+
+file random  (14 functions)
+  rodata B4100-B41A0/8
+  how    rodata: rule 16, use 144
+  bss    5 variables 4836FF-58FDB8, 15 more shared with other files
+  from   course.c (use)
+  70E84 wait_for_textures_64
+  70EA8 foe_info_reset
+  70EBC random_fighters_reset
+  70FA0 random_fighter
+  7103C next_fighters
+  71070 next_fighter
+  71098 random_stages_reset
+  7111C random_stage
+  711D0 adv_choose_match
+  71218 adv_choose_fighter
+  7126C choose_random_stage
+  712AC foe_choose_costume
+  71300 course_choose_match
+  716FC survival_choose_match
+border random | shadow at player_shadow_angles: subject only; the rules allow one file, or the border at any of 16 places (foe_info_reset .. light_flash_step).
+
+file shadow  (5 functions)
+  rodata B41A0-B41F0/8  data 2928BC-2928C4/4
+  how    rodata: rule 80; data: use 6
+  bss    18 variables 580B88-5818CA, 8 more shared with other files
+  from   light_pulse.c (part; use)
+  tied   player_shadow_angles .. light_swing: mid: shadow@light_swing would start at B41AC, but holds items aligned to 8
+  tied   light_swing_by_time .. light_pulse: mid: shadow@light_pulse would start at B41B4, but holds items aligned to 8
+  717FC player_shadow_angles
+  718E8 light_swing
+  71994 light_swing_by_time
+  71A40 light_pulse
+  71B2C light_flash_step
+border shadow | start_button at start_buttons_step: subject only; the rules allow one file, or the border at any of 11 places (light_swing_by_time .. credit_join).
+  before mid: start_button would start at B41AC, but holds items aligned to 8
+
+file start_button  (9 functions)
+  bss    6 variables 580F08-581693, 11 more shared with other files
+  71D3C start_buttons_step
+  71DDC start_button_join
+  71EC8 start_button_continue
+  72018 start_button_take
+  7209C start_button_begin
+  72158 credit_continue
+  721D8 credit_begin
+  72328 credit_continue_vs
+  72394 credit_join
+border start_button | ending at ending_init: subject only; the rules allow one file, or the border at any of 20 places (start_button_join .. ending_copy_replay).
+
+file ending  (12 functions)
+  bss    16 variables 48372C-591E18, 13 more shared with other files
+  7245C ending_init
+  7249C ending_step
+  725D0 ending_load_match
+  7271C ending_wait
+  727B8 ending_start_replay
+  728C8 ending_show_replay
+  72958 ending_next_match
+  72AA4 ending_last_page
+  72AF8 ending_finish
+  72B7C ending_keep_match
+  72C70 ending_take_match
+  72D20 ending_copy_replay
+border ending | adv_demo at demo_init: subject only; the rules allow one file, or the border at any of 22 places (ending_step .. heli_info_step).
+
+file adv_demo  (22 functions)
+  rodata B41F0-B4294/8  data 2928C4-293A94/4
+  how    rodata: rule 28, use 52, place 80; data: rule 788, use 3,768, place 4
+  bss    30 variables 5809E0-581A08, 16 more shared with other files
+  from   demo.c (part; rule 788, use 3,800, place 80: no code uses it), light_pulse.c (part; place: no code uses it)
+  has    demo_draw_fighter_things writes its first sum as (*p)->pos.x + ({ demo_obj_xpos; }): a stand-in, no likely original. The plain form gives the image only with none of r12, r14 and r15 declared, and the file declares all three (demo_start, demo_swap_fighters need them)
+  tied   demo_set_motion .. demo_set_light: round: adv_demo ends at B428C and is aligned to 8: rounded up, its block reaches B4290, but adv_demo@demo_title starts at B428C
+  72DA0 demo_init
+  72E50 demo_step
+  72E8C demo_start
+  730C4 demo_wait
+  730E4 demo_play
+  73330 demo_show_frame
+  73614 demo_load_fighter
+  73654 demo_set_motion
+  736E4 demo_title
+  73720 demo_end
+  73764 demo_swap_fighters
+  73784 demo_draw_things
+  73970 demo_draw_fighter_things
+  73B38 demo_start_objects
+  73C80 demo_draw_objects
+  73EB0 stage_start_objects
+  73FF0 stage_draw_objects
+  74078 object_draw
+  74248 demo_set_light
+  74358 light_from_heli
+  743B0 demo_move_text
+  743C4 heli_info_step
+border adv_demo | boundary_scan at draw_scan_errors: soft signs only; the rules allow one file, or the border at any of 11 places (demo_step .. draw_scan_errors).
+  soft   gap: 4 bytes inside adv_demo before .LC0 at B4298 (draw_scan_errors), 0 explained when one file; a border explains them at 4 places (light_from_heli .. draw_scan_errors)
+  after  cross: .LC0 at B4298 is used by draw_scan_errors (adv_demo), draw_scan_errors_head (boundary_scan)
+
+file boundary_scan  (3 functions)
+  rodata B4298-B434E/4
+  how    rodata: rule 182
+  bss    1 variable 580E98-580E98, 5 more shared with other files
+  tied   draw_scan_errors .. draw_scan_error: cross: .LC0 at B4298 is used by draw_scan_errors (boundary_scan), draw_scan_errors_head (boundary_scan@draw_scan_errors_head)
+  74410 draw_scan_errors
+  74608 draw_scan_errors_head
+  746C8 draw_scan_error
+border boundary_scan | billboard at billboard_init: subject only; the rules allow one file, or the border at any of 9 places (billboard_init .. billboard_step).
+  before cross: .LC2 at B42BC is used by draw_scan_errors (boundary_scan), draw_scan_error (billboard)
+
+tables build_stamp  (no function; src/data/build_stamp.c)
+  rodata B4350-B4367/4
+  used   window 23 bytes, player 23 bytes
+  place  it lies between the constants of boundary_scan and the end; the rules would also allow it in boundary_scan, billboard
+
+file billboard  (9 functions)
+  data 293A94-293A9E/4
+  how    data: use 1, place 9
+  bss    none of its own, 4 shared with other files
+  from   demo.c (part; place 8: no code uses it, place 1: several files use it)
+  74730 billboard_init
+  74750 billboard_write
+  74778 billboard_reset
+  747AC billboard_clear_wins
+  74808 billboard_lamp_off
+  7484C billboard_lamp_on
+  74890 billboard_lamp_fast
+  748D4 billboard_show_wins
+  74994 billboard_step

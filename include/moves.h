@@ -118,14 +118,14 @@ typedef struct Choice {
     short move;                         /* 0x6 */
 } Choice;                               /* 0x8 */
 
-/* What a fighter can do (actions, src/data/fight_states.c), by the numbers in Player.command and
+/* What a fighter can do (actions, src/game/action.c), by the numbers in Player.command and
    Player.action. */
 typedef struct {
     void (*start)(void);                /* 0x0 */
     void (*frame)(void);                /* 0x4 once every frame after that, 0 for a few */
 } Action;                               /* 0x8 */
 
-/* How fast a fighter may turn (turn_rules, src/data/turns.c). */
+/* How fast a fighter may turn (turn_rules, src/game/player.c). */
 typedef struct {
     short most;                         /* 0x0 in one frame */
     short limit;                        /* 0x2 of the difference */

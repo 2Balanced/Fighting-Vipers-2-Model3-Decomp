@@ -3,8 +3,8 @@
 What `gcc-960510-sega` does with C, sorted by what you see in the original
 listing. Everything here was found while matching functions of this game; the
 function named after a rule is where it was seen, and its source in `src/game/`
-shows the exact form. The file has the function's address for a name, which
-`config/fvipers2/symbols.txt` gives (several in one file: the first one's). RESEARCH.md has
+shows the exact form (`config/fvipers2/files.txt` says which file holds it, and so does
+the progress page). RESEARCH.md has
 the history (how the compiler was found,
 which gaps it had), this file is the reference.
 
@@ -42,12 +42,15 @@ belongs to the neighbour's string. `tools/build.py` finds two files that claim t
 same bytes, and a `FUNC` range its code does not fill (tower_draw_parts had been hidden
 in one).
 
-Register variables come first: a file that uses `cur` (r12), `g` (r14) or `g2`
-(r15) declares them, and so does a file whose function uses r14, r15 or the
-count register for something else (jtag_find_chips, cloth_step, vsprintf). `g`/`g2` left
-out change the hoisting threshold of every loop. Reserving r12 is the default
-(`-ffixed-12`); nine functions need it and demo_draw_fighter_things needs the opposite
-(a `FLAGS` line with the complete flag list).
+Register variables come first: every file of `src/game/` declares `cur` (r12), `g` (r14)
+and `g2` (r15) at its top, whether its functions use them or not, as the header that every
+file of the original included must have. Each one left out changes the hoisting threshold
+of every loop (see Loops), and r12 left out lets the compiler use it. All 1,124 functions
+give their code with the three declared. Sixteen of the 56 files hold functions that need
+each of the three; for demo_draw_fighter_things, which seemed to need r12 free, a form
+was found that does not (see Stand-ins). No file has a `FLAGS` line, and no flag reserves
+r12 any more. A draft of one function alone must declare all three too, or be compiled
+with `-ffixed-12` if it does not use `cur` (tools/wave.py does that for its drafts).
 
 That is why the headers in `include/` hold structures only. Which register variables and
 prototypes a file sees changes its code, so every file declares its own. The same function
@@ -410,9 +413,16 @@ passes delete anything.
 - Strings and one-dimensional char arrays are word-aligned. Two-dimensional char arrays
   and shorts start wherever their own size allows, so a table of shorts can follow a
   string's last byte at once.
-- A table one function uses can be defined in that function's file, or in a file with its
-  neighbours: the compiler writes the same bytes. Which of them shared a file in the
-  original shows only where strings are shared or the order gives it away.
+- A table can be defined in any file: the compiler writes the same bytes. Which file of the
+  original had it shows only where a text or an array's first values are shared, where the
+  order of the constants gives it away, or where a file's block ends rounded up to its
+  alignment (`config/fvipers2/files.txt` has the rules and what they decide).
+- A text, or the first values of a local array, written in two functions of one file is kept
+  once: glow_super_ko_colors and glow_super_ko_page_colors each write out the same twelve
+  pictures, and arena_find_visible_walls and capsule_draw_surroundings the same four sides
+  of a box.
+  A structure with the same bytes is not the same constant: both must be arrays of the
+  same type.
 
 ## Calls and prototypes
 
@@ -427,6 +437,23 @@ passes delete anything.
 - The same function called with a prototype and, further down in the same source file,
   without one: the second function declares it in its own body, which hides the
   prototype (draw_model_if_visible, `extern void pmg_draw_model();`).
+- A function called without a prototype further down in its own file has an old-style
+  definition (`void jtag_scan(a, b, ...) int *a; ...`): it declares nothing about the
+  parameters, so the later calls keep their `crclr`. Five functions have one
+  (load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare, jtag_shift_data). A
+  definition with a prototype and narrow parameters (`short`, `char`, `float`) does not
+  agree with an earlier `()` declaration; an old-style one does.
+- One declaration for the whole file. Where two functions of a file needed two different
+  declarations of one name when each was matched alone, the file has the one that most of
+  them fit, and the others say what they need at the place of use: a call through a cast
+  (`((void (*)(float, float, int))rotate_2d_to_scratch)(x, z, a)`: the argument order of
+  mixed int and float parameters does not show in the registers, so two callers can
+  disagree and both be right about the code), an element or the address read as another
+  type (`((unsigned short *)&name_cube_xang)`, `(*(Settings *)&bookkeep_assignment)`).
+  76 names are used through a cast in one function or more (98 pairs of a name and a
+  function, 41 of them calls); each stands where the original's one declaration is not
+  known. Signedness is the usual case: a `signed char` array read as unsigned in
+  one function takes a cast on the element, not on the array.
 - Small inline functions: `static inline int facing(short ang, short hi, short lo)`
   (set_air_throw_flags), `next` (player_turn_in_throw), `put` (draw_vs_diagram), one
   with its constants inside (name_entry_draw).
@@ -438,7 +465,7 @@ passes delete anything.
 
 ## Stand-ins
 
-Five functions hold a test that does nothing. The original had *some* test there:
+Five functions hold a test that does nothing, and one a pair of braces. The original had *some* test there:
 its effect on registers or copies is visible, but flow or cross-jumping removed
 the test itself, so what it asked can't be read any more. Each is marked in its
 file.
@@ -450,9 +477,28 @@ file.
 | act_thrown_kind | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (coma_step != x)` |
 | draw_join_line | `if/else` with constants keeps its branches | `c = 2;` in one arm, never read |
 | draw_select_credits | `mr r11,r30` copies a register that is known to be 0 | `side` set by a test and set again below |
+| demo_draw_fighter_things | the address of demo_obj_xpos is not hoisted out of the loop, as it is in every plain form once `cur`, `g` and `g2` are declared | `(*p)->pos.x + ({ demo_obj_xpos; })`, a statement expression around the variable |
 
 How to make one: an `if` with the same code in both arms is merged after register
 allocation and the test deleted with it, if it only uses values that are in
 registers anyway. An `if / else if` that sets a variable nobody reads loses its
 assignments in `flow` and its jumps at the end, and until then its labels stop
 cse. A single `if` is not enough for that: it is turned into arithmetic or skipped.
+
+demo_draw_fighter_things is another kind: its form is surely not the original's. Alone, the
+function matched only with none of the three register variables declared, by a `FLAGS` line
+that freed r12. The loop pass moves the address of demo_obj_xpos out of the loop when
+threshold x savings x lifetime >= the instructions in the loop; the threshold is 57 with no
+register variable and 54 with `cur`, `g` and `g2`, the loop has 114 instructions (110 with one
+call of mtx_scale behind the `if`), and the lifetime is 2. So with the three declared, as its
+file has them (demo_start and demo_swap_fighters need them), the address moves out, which the
+original does not do: the loop would have to be 108 instructions long, or the lifetime 3.
+A statement expression around the variable, `(*p)->pos.x + ({ demo_obj_xpos; })`, leaves a
+note between the address and its use, which counts for the lifetime; it gives the original's
+114 words with any choice of the three registers. Tried without it, and none matched: one
+call behind the if/else; the product in place; the sums' operands swapped, for x and for all
+three; the sums in locals first; the loop as `for` and as `do`; the switch test as `!= 0`
+and as a bit-field; a comma, a `?:`, `*&` and an inline function around the variable; a
+statement expression around the field, around the call and around all three variables; and
+tools/permute.py for 1,200 seconds on two forms (741,143 compiles). What the original had
+there is not known.

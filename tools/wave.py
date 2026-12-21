@@ -47,6 +47,7 @@ from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script folder out
 import analyze  # noqa: E402
 import asmgen  # noqa: E402
+import funcs  # noqa: E402
 import fv2  # noqa: E402
 
 URL = "http://127.0.0.1:47831/v1"
@@ -57,7 +58,9 @@ _CR_BIT = re.compile(r"\bcr([0-7])(lt|gt|eq|un)\b")
 _MEM = re.compile(r"^(-?(?:0x[0-9a-f]+|\d+))\((r\d+)\)$")
 _DIRECTIVE_LINE = re.compile(r"^[ \t]*/\*\s*(?:FUNC|RODATA|DATA|SDATA|SBSS|BSS|SYM|FLAGS|NONMATCHING)\b.*?\*/[ \t]*\n?", re.M)
 
-# matched functions shown to the model as worked examples (src/game), in this order
+# matched functions shown to the model as worked examples, in this order: tools/wave_examples/ keeps
+# each as the file of its own it was when the waves ran (in src/game they are parts of larger files now)
+EXAMPLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wave_examples")
 EXAMPLES = ["f39090.c", "f37b58.c", "f37dcc.c", "f37ae0.c", "f39efc.c", "f3a0ac.c",
             "f45cc4.c", "f48604.c", "f5326c.c", "f38104.c", "f3a94c.c",
             "f564e0.c", "f52a98.c"]     # loops (wave 2 pilot)
@@ -949,15 +952,28 @@ class Ctx:
                 if s.text_addr < 0 or not s.path.endswith(".c"):
                     continue
                 text = open(s.path, encoding="utf-8").read()
-                v = self.by_start.get(s.text_addr)
-                if v is None or "NONMATCHING" in text:
+                if "NONMATCHING" in text:
                     continue
-                mm = re.search(r"^([A-Za-z_][\w \t*]*?\b" + re.escape(v.name) + r"\s*\([^)]*\))\s*\{",
-                               text, re.M)
-                if mm:
-                    cache[s.text_addr] = " ".join(mm.group(1).split())
+                for v in self.units_of(s):
+                    mm = re.search(r"^([A-Za-z_][\w \t*]*?\b" + re.escape(v.name) + r"\s*\([^)]*\))\s*\{",
+                                   text, re.M)
+                    if mm:
+                        cache[v.start] = " ".join(mm.group(1).split())
             self._protos = cache
         return cache.get(target)
+
+    def units_of(self, s):
+        """The units a source file covers: every one inside its FUNC range, or the one at its start."""
+        starts = self.__dict__.get("_starts")
+        if starts is None:
+            starts = self._starts = sorted(self.by_start)
+        end = s.text_addr + max(s.text_size, 1)
+        i = bisect.bisect_left(starts, s.text_addr)
+        out = []
+        while i < len(starts) and starts[i] < end:
+            out.append(self.by_start[starts[i]])
+            i += 1
+        return out
 
     def passed_on(self, target, proto):
         """The integer argument registers of proto's parameters that the function at target
@@ -1258,7 +1274,7 @@ class Compiler:
 
     def check(self, u, code, rid, flags=None, extra_syms=None):
         """Compile `code` for unit u and compare. Returns a result dict."""
-        r = self.cc1(rid, code, flags or list(fv2.DEFAULT_CFLAGS))
+        r = self.cc1(rid, code, flags or list(fv2.DRAFT_CFLAGS))
         if not r["ok"]:
             return dict(outcome="cc1 error", error=r["err"].strip(), same=0, n=(u.end - u.start) // 4)
         return self.compare(u, r["asm"], rid, extra_syms)
@@ -1478,7 +1494,7 @@ def strip_directives(text):
 def base_messages(ctx):
     msgs = [dict(role="system", content=SYSTEM)]
     for f in EXAMPLES:
-        path = os.path.join(fv2.SRC, "game", f)
+        path = os.path.join(EXAMPLE_DIR, f)
         if not os.path.exists(path):
             continue
         s = fv2.scan_source(path)
@@ -1534,21 +1550,28 @@ def neighbour_examples(ctx, u, limit=1, reach=0x1000, common=20):
     want = {n for n in sets.get(u.start, ()) if ctx._sym_freq[n] <= common}
     mine = _shape(ctx, u.start)
     cands = []
+    shown = {fv2.scan_source(os.path.join(EXAMPLE_DIR, f)).text_addr for f in EXAMPLES
+             if os.path.exists(os.path.join(EXAMPLE_DIR, f))}
     for s in fv2.scan_sources():
-        v = ctx.by_start.get(s.text_addr)
-        if v is None or v.start == u.start or abs(v.start - u.start) > reach:
+        if s.text_addr < 0 or not s.path.endswith(".c"):
             continue
-        if os.path.basename(s.path) in EXAMPLES:
-            continue
-        shared = want & sets.get(v.start, set())
-        sib = difflib.SequenceMatcher(None, mine, _shape(ctx, v.start), autojunk=False).ratio()
-        sib = sib if sib >= SIBLING else 0.0
-        if not shared and not sib:
-            continue
-        text = open(s.path).read()
-        if "NONMATCHING" in text:
-            continue
-        cands.append((-sib, -len(shared), abs(v.start - u.start), v.name, v, text))
+        whole = None
+        for v in ctx.units_of(s):
+            if v.start == u.start or abs(v.start - u.start) > reach or v.start in shown:
+                continue
+            shared = want & sets.get(v.start, set())
+            sib = difflib.SequenceMatcher(None, mine, _shape(ctx, v.start), autojunk=False).ratio()
+            sib = sib if sib >= SIBLING else 0.0
+            if not shared and not sib:
+                continue
+            if whole is None:
+                whole = open(s.path, encoding="utf-8").read()
+            if "NONMATCHING" in whole:
+                break
+            # of a file with many functions the one function, with the comment above it
+            text = whole if len(ctx.units_of(s)) == 1 else funcs.function_text(whole, v.name)
+            if text:
+                cands.append((-sib, -len(shared), abs(v.start - u.start), v.name, v, text))
     cands.sort(key=lambda c: c[:4])
     return [(v.name, ctx.prompt(v), "```c\n" + strip_directives(text) + "```")
             for _, _, _, _, v, text in cands[:limit]]
@@ -1849,7 +1872,7 @@ def order_search(cc, u, code, budget=200, rid="order", log=None, min_ratio=0.0):
 # Functions whose constants sit in one .rodata pool with other functions of the same original source
 # file: the pool is 8-aligned from that file's start, so a double lands 4 bytes away from where a
 # file of one function puts it. They match once the whole original file is one source file, as
-# f455d4.c is for player_part_factors. {unit start: why}; none is left.
+# src/game/ has them now. {unit start: why}; none is left.
 POOL_GAP = {}
 
 
@@ -1929,7 +1952,7 @@ def run_wave(a):
         """tools/permute.py on these drafts: (what it did, tidied C or None, .rodata address)."""
         with perm_lock:
             try:
-                s = permute.Search(ctx, u, codes, list(fv2.DEFAULT_CFLAGS), None, perm_cc).run(seconds, 1, limit)
+                s = permute.Search(ctx, u, codes, list(fv2.DRAFT_CFLAGS), None, perm_cc).run(seconds, 1, limit)
             except permute.ParseError as e:
                 return dict(error=str(e)[:200]), None, None
             info = {"from": s.first, "best": s.pool.items[0][0], "compiles": s.compiles}
@@ -2186,10 +2209,27 @@ def check_files(a):
     files = [f for pat in a.check for f in (sorted(glob.glob(pat)) or [pat])]
     n_ok = 0
     for path in files:
+        try:                                # FILE.c:FUNCTION is that function alone
+            path = funcs.alone(path, os.path.join(fv2.BUILD, "alone"))
+        except ValueError as e:
+            print(f"== {path}: {e}")
+            continue
         s = fv2.scan_source(path)
         u = ctx.by_start.get(s.text_addr)
         if u is None:
             print(f"== {path}: FUNC 0x{s.text_addr:X} is not a unit start")
+            continue
+        if len(ctx.units_of(s)) > 1:        # a file of many functions: each at its own address
+            import side
+            out, verdict = side.compile_file(ctx, cc, path)
+            if verdict is None:
+                print(f"== {os.path.basename(path)}: ERROR\n{out}")
+                continue
+            off = [ctx.code_name(x) for x, e, got in out if got != ctx.img[x:e]]
+            ok = not off and "DIFFERS" not in verdict
+            n_ok += ok
+            print(f"== {os.path.basename(path)}: " + (f"MATCH {len(out)} functions" if ok else
+                  f"{len(out) - len(off)}/{len(out)} functions; not " + ", ".join(off[:8])) + verdict)
             continue
         code = open(path).read()
         rid = re.sub(r"\W", "_", os.path.basename(path))

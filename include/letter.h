@@ -1,4 +1,4 @@
-/* The letters for entering a name (src/data/letters.c). */
+/* The letters for entering a name (src/game/name_entry.c). */
 #ifndef LETTER_H
 #define LETTER_H
 

@@ -7,7 +7,8 @@ For a function that is a few instructions off and where the open questions can b
 order of some statements, float or double, in place or through a temporary, `?:` or if/else.
 GEN.py is a Python file with
 
-    FILE = "src/game/f4855c.c"      # the source whose FUNC and FLAGS lines apply
+    FILE = "src/game/action.c:start_action"   # the source whose FUNC and FLAGS lines apply (FILE.c:FUNCTION:
+                                               # one function of a file with many, see tools/funcs.py)
     def variants():                 # yields (name, whole C source)
         for a, b in itertools.product(("float", "double"), ("x *= k;", "x = x * k;")):
             yield f"{a}-{b}", HEAD + "void player_sidestep_limit(...) {" + ... + "}"
@@ -27,6 +28,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import funcs  # noqa: E402
 import fv2  # noqa: E402
 import permute  # noqa: E402
 import wave  # noqa: E402
@@ -37,7 +39,8 @@ def run(path, top, seconds, workers, every):
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     ctx = wave.Ctx()
-    src = fv2.scan_source(gen.FILE if os.path.isabs(gen.FILE) else os.path.join(fv2.ROOT, gen.FILE))
+    path = gen.FILE if os.path.isabs(gen.FILE) else os.path.join(fv2.ROOT, gen.FILE)
+    src = fv2.scan_source(funcs.alone(path, os.path.join(fv2.BUILD, "alone")))     # FILE.c:FUNCTION: that one alone
     unit = ctx.by_start[src.text_addr]
     scorer = permute.Scorer(ctx, unit)
     flags = src.flags or list(fv2.DEFAULT_CFLAGS)

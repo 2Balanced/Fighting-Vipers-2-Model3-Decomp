@@ -4,7 +4,9 @@
     py -3.14 -I tools/build.py -q         print only the result line and progress
 
 Every byte comes from one of three places, laid down in address order by a linker
-script so each piece lands at its original address:
+script so each piece lands at its original address (the script sets the address before each
+piece, so nothing depends on how the assembler rounds a section's size; the zero bytes between
+two pieces of the sources are the script's fill):
   - source files in src/ (C compiled with the 1996 cc1, or hand-kept .s), placed
     by their FUNC / RODATA / DATA ... directives;
   - assembly generated from the original image for the code units no source file
@@ -277,20 +279,19 @@ def build(jobs=8, quiet=False):
     if placements[0][0] != 0 or placements[-1][0] + placements[-1][1] != len(img):
         raise BuildError("placements do not cover the whole image")
     names = fv2.read_names()
+    given = set()               # names a source gives a number by a SYM line: no place in the program
     for s in sources:
         names.update(s.syms)
-    pieces = {p[4] for p in placements}
-    shared = {n: w for n, w in fv2.read_shared().items() if w[0] is None or w[0] in pieces}
+        given.update(s.syms)
     fixed = []                  # names for memory outside the pieces built from source
     lost = []                   # names for places inside them, which must be defined there
     for n, users in sorted(open_names([p[2] for p in placements] + [p[2] for p in bss]).items()):
-        if n in shared:
-            continue
         a = fv2.address(n, names)
         if a is None:
             raise BuildError(f"{n} is defined nowhere, used by {', '.join(sorted(users)[:3])}"
                              " (a variable in memory belongs into variables.txt)")
-        if a < len(img) and not any(q <= a < q + n and sec == ".fv2data" for q, n, _, sec, _ in placements):
+        if a < len(img) and n not in given and not any(q <= a < q + m and sec == ".fv2data"
+                                                       for q, m, _, sec, _ in placements):
             lost.append(f"{n} ({', '.join(sorted(users)[:3])})")
         fixed.append((a, n))
     if lost:
@@ -300,11 +301,9 @@ def build(jobs=8, quiet=False):
           "OUTPUT_ARCH(powerpc:common)",
           "ENTRY(ExcReset)"]
     ld += [f"{n} = 0x{a:X};" for a, n in sorted(fixed)]
-    ld += [f"{n} = 0x{a:X};" for n, (f, sec, a) in shared.items() if f is None]
     ld += ["SECTIONS", "{", "    .image 0 : {"]
     for a, n, obj, sec, label in placements:
-        ld.append(f"        . = 0x{a:06X};" + "".join(f" {x} = . + 0x{off:X};" for x, (f, q, off) in shared.items()
-                                                      if f == label and q == sec) + f" \"{obj.replace(chr(92), '/')}\"({sec})")
+        ld.append(f"        . = 0x{a:06X}; \"{obj.replace(chr(92), '/')}\"({sec})")
     ld.append("    } =0")                       # gaps are zeros, not nops
     for a, n, obj, sec, label in sorted(bss):
         ld.append(f"    .bss_{a:X} 0x{a:X} (NOLOAD) : {{ \"{obj.replace(chr(92), '/')}\"({sec}) }}")

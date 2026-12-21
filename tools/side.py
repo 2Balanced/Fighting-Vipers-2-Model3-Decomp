@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """The original's listing next to ours, lined up, for every function of a source file.
 
-    py -3.14 -I tools/side.py src/game/f4f61c.c             the lines that differ, with some context
-    py -3.14 -I tools/side.py src/game/f4f61c.c:0x4F880     only this function of the file
-    py -3.14 -I tools/side.py -a FILE.c                     every line
-    py -3.14 -I tools/side.py -q FILE.c ...                 only the verdicts
+    py -3.14 -I tools/side.py src/game/debug_test.c            the lines that differ, with some context
+    py -3.14 -I tools/side.py src/game/debug_test.c:0x4F880    only this function of the file
+    py -3.14 -I tools/side.py -a FILE.c                        every line
+    py -3.14 -I tools/side.py -q FILE.c ...                    only the verdicts
 
 Each function is compared at its address in symbols.txt, so a file that holds several
 functions shows which one is off, even when an earlier one has the wrong length. .rodata and
-.data are compared too. `match.py` checks a file as a whole, `wave.py --check` many files of
-one function each.
+.data are compared too. `match.py` gives a verdict for each function and the words that differ;
+`wave.py --check` takes many files.
 """
 import argparse
 import difflib

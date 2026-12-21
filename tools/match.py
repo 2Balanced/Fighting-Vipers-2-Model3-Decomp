@@ -10,11 +10,13 @@ Each source file holds directives in comments:
 External symbols resolve to the address in symbols.txt, variables.txt or a comment
 /* SYM name 0xaddr */, and D_<hex> / F_<hex> to the one they are made of.
 
-usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] <file.c|pattern>...
-       e.g. src/game/*.c   (default TAG: gcc-960510-sega)
+usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] <file.c[:FUNCTION]|pattern>...
+       e.g. src/game/*.c, or src/game/player.c:player_step   (default TAG: gcc-960510-sega)
 
-This compiles each file on its own, for quick diffs; tools/build.py builds the
-whole image.
+A file with several functions gets one verdict for each, compared at the function's own address,
+so one that came out longer or shorter does not spoil those after it; FILE.c:FUNCTION (a name
+or 0xADDRESS) looks at that one only. This compiles each file on its own, for quick diffs;
+tools/build.py builds the whole image.
 Runs cc1 inside WSL (Ubuntu), then devkitPPC binutils on Windows.
 """
 import glob
@@ -37,7 +39,7 @@ FLAGS_OVERRIDE = None
 # FV2's build keeps FPRs f12, f13 and f20-f31 out of allocation: the C code never
 # touches f12/f13 (the hand-asm library uses them across calls) and only reaches
 # f20-f31 through local register variables, which the prologue still saves.
-# The project's flags live in fv2.py (f14-f19 call-used, r12 fixed).
+# The project's flags live in fv2.py (f14-f19 call-used).
 DEFAULT_FLAGS = fv2.DEFAULT_CFLAGS
 INCLUDE = os.path.join(ROOT, "include")
 
@@ -106,7 +108,13 @@ def build(src, tag, outdir):
             run([os.path.join(BIN, "powerpc-eabi-objcopy.exe"), "-O", "binary", "-j", sec,
                  base + ".elf", base + sec + ".bin"])
             data.append((sec[1:], int(d.group(1), 16), open(base + sec + ".bin", "rb").read()))
-    return addr, size, open(base + ".text.bin", "rb").read(), data
+    funcs = []
+    for line in run([os.path.join(BIN, "powerpc-eabi-nm.exe"), "-n", base + ".elf"]).splitlines():
+        f = line.split()
+        if len(f) == 3 and f[1] in "Tt" and re.fullmatch(r"[A-Za-z_]\w*", f[2]):
+            funcs.append((int(f[0], 16) - addr, f[2]))
+    code = open(base + ".text.bin", "rb").read()
+    return addr, size, code, data, [f for f in funcs if 0 <= f[0] < len(code)]
 
 
 def disasm_words(md, data, addr):
@@ -115,6 +123,53 @@ def disasm_words(md, data, addr):
         ins = list(md.disasm(data[k:k + 4], addr + k))
         out.append(f"{ins[0].mnemonic} {ins[0].op_str}" if ins else f".word 0x{data[k:k+4].hex()}")
     return out
+
+
+def by_function(src, only, got, data, funcs, names, starts, ram, md, verbose):
+    """The verdicts of a file with several functions: each one against the original at its own address."""
+    if only and re.fullmatch(r"0x[0-9A-Fa-f]+", only):
+        only = next((n for _, n in funcs if names.get(n) == int(only, 16)), only)
+    if only and only not in [n for _, n in funcs]:
+        print(f"== {src}: no function {only} in it")
+        return src, "error", 0, 0
+    ends = [o for o, _ in funcs[1:]] + [len(got)]
+    oks = [(sec, ram[da:da + len(db)] == db) for sec, da, db in data]
+    extra = "".join(f" {sec} ok" if ok else f" {sec.upper()} DIFF" for sec, ok in oks)
+    good = words = same_words = 0
+    bad = []
+    for (off, name), end in zip(funcs, ends):
+        if only and name != only:
+            continue
+        at = names.get(name)
+        if at is None:
+            bad.append((name, "is not in symbols.txt", None))
+            continue
+        nxt = [s for s in starts if s > at]
+        size = nxt[0] - at if nxt else end - off
+        mine, want = got[off:end], ram[at:at + size]
+        n = size // 4
+        same = sum(1 for k in range(n) if mine[4 * k:4 * k + 4] == want[4 * k:4 * k + 4])
+        words += n
+        same_words += same
+        if mine == want:
+            good += 1
+        if mine != want or (verbose and only):
+            bad.append((name, f"{same}/{n} words" + ("" if len(mine) == size else f"  (built {len(mine)} bytes, want {size})"),
+                        (at, mine, want)))
+    count = 1 if only else len(funcs)
+    status = "MATCH" if good == count and all(ok for _, ok in oks) else "diff"
+    what = only or f"{good}/{count} functions"
+    print(f"== {os.path.basename(src)}: {status}  {what}  {same_words}/{words} words{extra}")
+    for name, verdict, rest in bad:
+        print(f"-- {name}: {verdict}")
+        if rest:
+            at, mine, want = rest
+            gw, ww = disasm_words(md, mine, at), disasm_words(md, want, at)
+            for k in range(max(len(gw), len(ww))):
+                g = gw[k] if k < len(gw) else "-"
+                w = ww[k] if k < len(ww) else "-"
+                print(f"   {at + 4 * k:08X} {'  ' if g == w and mine[4 * k:4 * k + 4] == want[4 * k:4 * k + 4] else '!!'} {w:34s} | {g}")
+    return src + (":" + only if only else ""), status, same_words, words
 
 
 def main():
@@ -135,12 +190,18 @@ def main():
     outdir = os.path.join(ROOT, "work", "match", "build", a.cc1)
     os.makedirs(outdir, exist_ok=True)
     summary = []
+    names = fv2.read_names()
     for src in a.files:
+        m = re.fullmatch(r"(.*\.c):(\w+)", src)
+        src, only = (m.group(1), m.group(2)) if m else (src, None)
         try:
-            addr, size, got, data = build(src, a.cc1, outdir)
+            addr, size, got, data, funcs = build(src, a.cc1, outdir)
         except RuntimeError as e:
             print(f"== {src}: BUILD ERROR\n{e}")
             summary.append((src, "error", 0, 0))
+            continue
+        if len(funcs) > 1 or only:
+            summary.append(by_function(src, only, got, data, funcs, names, starts, ram, md, a.v))
             continue
         if size is None:
             nxt = [s for s in starts if s > addr]

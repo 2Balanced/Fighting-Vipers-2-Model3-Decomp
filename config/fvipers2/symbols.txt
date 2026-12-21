@@ -1492,7 +1492,7 @@
 0x04293C  func   player_jump_attack_hit
 0x042988  func   player_turn_to_foe
 0x042B78  func   player_turn_by_rule
-0x042DA0  func   player_turn_in_throw    # split 2026-12-19: a function of its own in the source, f42b78.c
+0x042DA0  func   player_turn_in_throw    # split 2026-12-19: a function of its own in the source
 0x042E38  func   set_motion
 0x042E60  func   set_motion_hurt
 0x042E88  func   set_motion_kind
@@ -1815,12 +1815,12 @@
 0x055054  func   blend_test
 0x0550F0  func   player_look_at_foe
 0x055278  func   player_look_at_foe_2
-0x055350  func   player_look_back    # split 2026-12-19: a function of its own in the source, f55278.c
+0x055350  func   player_look_back    # split 2026-12-19: a function of its own in the source
 0x055380  func   smooth_angle
 0x055408  func   skeleton_split_hips
 0x055488  func   half_angle
 0x0554C8  func   foot_give_way
-0x0555C8  func   hand_give_way    # split 2026-12-19: a function of its own in the source, f554c8.c
+0x0555C8  func   hand_give_way    # split 2026-12-19: a function of its own in the source
 0x0556A8  func   players_clear_give_way
 0x0556DC  func   player_clear_give_way
 0x055778  func   curve_value
@@ -1842,7 +1842,7 @@
 0x056430  func   texture_page_word
 0x0564E0  func   texture_note_queues
 0x05655C  func   lzss_unpack
-0x056798  func   ramobj_clear_dma_list    # split 2026-12-19: a function of its own in the source, f5655c.c
+0x056798  func   ramobj_clear_dma_list    # split 2026-12-19: a function of its own in the source
 0x0567AC  func   send_models
 0x056814  func   send_model
 0x056928  func   count_nodes
@@ -1933,7 +1933,7 @@
 0x05D010  func   note_sudden_death
 0x05D020  func   draw_coins
 0x05D2A0  func   glow_armor_colors
-0x05D640  func   next_armor_color    # split 2026-12-19: a function of its own in the source, f5d2a0.c
+0x05D640  func   next_armor_color    # split 2026-12-19: a function of its own in the source
 0x05D660  func   draw_advisory
 0x05D690  func   draw_super_ko_signs
 0x05D7EC  func   draw_super_ko_signs_survival
@@ -1958,7 +1958,7 @@
 0x05EC74  func   draw_sudden_death
 0x05ECAC  func   clear_round_mask
 0x05ECE0  func   shorten_lost_bonus
-0x05ED48  func   entry_task    # split 2026-12-19: a function of its own in the source, f5ece0.c
+0x05ED48  func   entry_task    # split 2026-12-19: a function of its own in the source
 0x05EDF8  func   entry_step
 0x05EF68  func   entry_start_tasks
 0x05EFC8  func   entry_start_task
@@ -2078,13 +2078,13 @@
 0x067834  func   pmg_new_node
 0x067874  func   view_set_matrix
 0x0678AC  func   view_set_priority
-0x0678C8  func   F_678C8    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x0678E4  func   F_678E4    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x067900  func   F_67900    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x06791C  func   F_6791C    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x067938  func   view_set_window    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x06796C  func   view_set_angle    # split 2026-12-19: a function of its own in the source, f678ac.c
-0x06798C  func   view_set_edge_angles    # split 2026-12-19: a function of its own in the source, f678ac.c
+0x0678C8  func   F_678C8    # split 2026-12-19: a function of its own in the source
+0x0678E4  func   F_678E4    # split 2026-12-19: a function of its own in the source
+0x067900  func   F_67900    # split 2026-12-19: a function of its own in the source
+0x06791C  func   F_6791C    # split 2026-12-19: a function of its own in the source
+0x067938  func   view_set_window    # split 2026-12-19: a function of its own in the source
+0x06796C  func   view_set_angle    # split 2026-12-19: a function of its own in the source
+0x06798C  func   view_set_edge_angles    # split 2026-12-19: a function of its own in the source
 0x0679C0  func   light_set_direct
 0x0679DC  func   light_set_direction
 0x067A08  func   light_set_ambient
@@ -2104,7 +2104,7 @@
 0x067E90  func   armor_note_loose
 0x067F04  func   armor_break_loose
 0x0680A0  func   armor_take_damage
-0x0681BC  func   armor_raise_damage    # split 2026-12-19: a function of its own in the source, f67ddc.c
+0x0681BC  func   armor_raise_damage    # split 2026-12-19: a function of its own in the source
 0x068248  func   armor_clear_pieces
 0x0683B0  func   armor_pieces_step
 0x06845C  func   armor_throw_pieces
@@ -2138,7 +2138,7 @@
 0x06A974  func   name_entry_save
 0x06AB98  func   name_is_rude
 0x06AC34  func   name_entry_draw
-0x06AFE4  func   cam_name_init    # split 2026-12-19: a function of its own in the source, f6ac34.c
+0x06AFE4  func   cam_name_init    # split 2026-12-19: a function of its own in the source
 0x06B058  func   cam_name
 0x06B0EC  func   cam_result_init    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADAC)
 0x06B144  func   cam_result    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADB0)
@@ -2237,7 +2237,7 @@
 0x0701C8  func   count_vs_result
 0x070360  func   draw_vs_diagram
 0x070924  func   draw_vs_diagram_of
-0x070E84  func   wait_for_textures_64    # split 2026-12-19: a function of its own in the source, f70360.c
+0x070E84  func   wait_for_textures_64    # split 2026-12-19: a function of its own in the source
 0x070EA8  func   foe_info_reset
 0x070EBC  func   random_fighters_reset
 0x070FA0  func   random_fighter

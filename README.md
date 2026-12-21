@@ -86,9 +86,9 @@ A generated linker script puts every piece at its original address. The pieces a
 A name for a place inside the program has to be defined by a source file; the build stops if
 only the linker script would know it. So nothing in the sources depends on where a piece
 stands, and a changed game could be laid out anew. The one exception: a few tables hold the
-addresses of 2D pictures as numbers. Where functions that are separate files here shared a
-constant in the original, such as a text, `config/fvipers2/shared.txt` says in which file it
-stands.
+addresses of 2D pictures as numbers. The script sets the address before every piece, so the
+layout does not depend on how the assembler rounds the size of a section: the zero bytes
+between two files' constants are the script's fill.
 
 What no source file covers, say because you took one out to change it, comes from the
 original too: data as it is, code as assembly the build writes to
@@ -106,17 +106,19 @@ checked to assemble back to the same word.
 | `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM, the tables, numbers, variables and texts in the program and the places in its 2D graphics: address, name, type, what each holds. Those in memory, on the board, in the CROM and in the graphics have their address only here; for the others the build checks that the sources put them there |
 | `config/fvipers2/categories.txt` | Category names, in report order |
 | `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
-| `config/fvipers2/shared.txt` | Constants that several files use, and which file holds each |
-| `src/game/`, `src/libc/` | The C: one function per file (several where they share a constant pool), with its tables |
+| `config/fvipers2/files.txt` | The 56 files of `src/game/`: what each holds, and what shows where the original's files began and ended (7 borders decided by the constants and the calls, 6 that must exist somewhere in a range, 42 by subject or soft signs) |
+| `src/game/` | The game's C: 56 files as the original must have had them, each with its functions in address order and its constants, tables and variables among them. The names of the files are ours |
+| `src/libc/` | The C library's printf family, a file for each function |
 | `src/asm/`, `src/boot/` | The hand-written assembly, by subject. `src/asm/effects/` has a file for each effect of the stages |
-| `src/data/` | Tables, texts and variables: the moves, the fighters' commands, the stages, the debug windows |
+| `src/data/` | Tables and texts that are no C file's own: the moves, the fighters' commands, the stages, the menus (assembly with macros), and three C files of tables only |
 | `include/` | The structures that the C files share, by subject: `player.h` is the record of a fighter, `task.h`, `camera.h`, `cpu.h` and `coli.h` those of other tasks, `move.h` and `moves.h` the moves, and so on. `ppc.h` has plain assembly for the C. The macros the assembly and the tables are written with (`asm.inc`, `model3.inc`, `move.inc`, `command.inc`, `window.inc`, `sound.inc`); `motions.inc`, the names of the 3,003 motions |
 | `docs/` | The interactive map; `docs/progress/` is written by the build |
 | `tools/build.py` | The build; `asmgen.py` writes the listings, `analyze.py` finds code, routines and jump tables, `progress.py` prints the table, `tracker.py` writes `docs/progress/` |
 | `tools/asmsrc.py`, `tools/flagnames.py` | Turned the listings into the files of `src/asm/`: macros for the fixed sequences, names for hardware and data; the game's own names for flags and states |
 | `tools/wave.py`, `tools/wsl_cc1_server.py` | Batches: local-model drafts checked by cc1, and `--check` for finished files ([WAVES.md](WAVES.md)) |
-| `tools/match.py`, `tools/score.py` | One file at a time: compile, side-by-side diff, score |
+| `tools/match.py`, `tools/score.py` | One file at a time: compile, a verdict for each function, side-by-side diff, score. `FILE.c:FUNCTION` looks at one function |
 | `tools/side.py` | The original's listing next to ours, lined up, per function of a file |
+| `tools/funcs.py` | One function of a file as a source of its own, for the tools that search (the others become declarations) |
 | `tools/variants.py`, `tools/permute.py` | Near misses: compile every form a small script lists, or random changes |
 | `tools/gcc/` | Scripts that build the 1996 compiler |
 | `build/fvipers2/` | Everything generated: `asm/`, `obj/`, `fv2.ld`, `fvipers2.elf`, `.map`, the rebuilt image, `report.json` |
@@ -151,8 +153,8 @@ What counts as done:
   Tables count when they are written with their types: numbers, names of what they point
   to, texts. Copied original bytes do not count.
 
-The C half's constants and strings run from 0x92C34 to 0xB4350, each function's block
-after the previous function's, with the libc block (0xA12D8-0xA13D8) in the middle. Its
+The C half's constants and strings run from 0x92C34 to 0xB4350, each file's block
+after the previous file's, with the libc block (0xA12D8-0xA13D8) in the middle. Its
 variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 
 ## Names
@@ -187,15 +189,19 @@ function touches.
 
 ## Decompiling a function
 
-This is how each C file was made, and how to make another version of one:
+This is how each function was made, and how to make another version of one. Every function
+was first matched in a file of its own; the files of `src/game/` were put together from those
+afterwards (RESEARCH.md, "The files of the C half").
 
 1. Read its generated asm, e.g. `build/fvipers2/asm/game/windows_count_open.s`.
-2. Write `src/game/f3a0ac.c` with `/* FUNC 0x3A0AC 0x54 */` (and `RODATA` if it
-   has constants). Name the function as `symbols.txt` does. Take the structures from
-   `include/`, and call other functions and data by the names their own sources
-   give them. The build tells you when no source defines one.
-3. `py -3.14 -I tools/match.py src/game/f3a0ac.c` for a side-by-side diff
-   (`-v` shows the full listing even when it matches).
+2. Write a file with `/* FUNC 0x3A0AC 0x54 */` (and `RODATA` if it has constants), or
+   change the function where it stands, in `src/game/window.c`. Name the function as
+   `symbols.txt` does. Take the structures from `include/`, and call other functions and
+   data by the names their own sources give them. The build tells you when no source
+   defines one.
+3. `py -3.14 -I tools/match.py src/game/window.c:windows_count_open` for a side-by-side
+   diff of that function (`-v` shows the full listing even when it matches); without the
+   name, a verdict for each function of the file.
 4. `py -3.14 -I tools/build.py` must still say OK. Commit the updated `docs/progress/`
    together with the file.
 5. A draft that does not match yet can stay in `src/` with `/* NONMATCHING */`; the build then
@@ -203,7 +209,9 @@ This is how each C file was made, and how to make another version of one:
 
 Functions whose constants share one `.rodata` pool were one source file in the
 original, and only match in one file here: its `FUNC` line spans them all and
-one `RODATA` line places the pool (`src/game/f71994.c`, wave 3).
+one `RODATA` line places the pool. A file declares everything once, at its top, and all
+its functions see the same declarations: a prototype changes the code of every call after
+it, and the three register variables (`cur`, `g`, `g2`) change every loop.
 
 What this compiler needs from the C (register variables, statement order, values
 read into locals, types that change the schedule) is in [MATCHING.md](MATCHING.md),

@@ -4,7 +4,7 @@
 # Eight screens of the test mode that nothing calls: the finished game draws its test mode in C
 # (draw_test_menu, draw_game_assignments and others). They look like the state of an earlier
 # version. Their menu of options still has RANKING MODE, REPLAY CANCEL, COMMAND DISP, STAGE
-# SELECT, DRINK and NAKED, which the finished one (src/game/f6cca4.c) doesn't.
+# SELECT, DRINK and NAKED, which the finished one (src/game/game_assignments.c) doesn't.
 
     .include "asm.inc"
     .include "model3.inc"

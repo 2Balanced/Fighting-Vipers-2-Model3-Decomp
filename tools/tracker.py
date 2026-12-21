@@ -168,7 +168,7 @@ def title(source):
 
 def placed_name(p):
     """Name of a piece of placed data: a table file's title; for constants of a C file the section, from
-    which the page makes "Constants of <function>"."""
+    which the page makes "Constants of <file>" (of <function>, if the file has only one)."""
     if p["source"].startswith("data/"):
         return title(p["source"])
     return f"{title(p['source'])} (data)" if p["source"].endswith(".s") else p["section"]
