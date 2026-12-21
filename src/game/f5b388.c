@@ -4,9 +4,9 @@
 #include "camera.h"
 
 extern Camera *D_7515C;
-extern short D_5813F6, D_5813F4;
-extern float D_581134, D_5810FC, D_581158;
-extern int D_5810C0;
+extern short light_yang, light_xang;
+extern float light_ambient, light_direct, fog_ambient;
+extern int pmg_flags;
 extern void set_light_angles(int, int, int);
 
 unsigned char D_279632 = 0;
@@ -32,12 +32,12 @@ void set_view_for_model(void)
     o->yang = 0;
     o->view_ang = 0x2000;
     o->cam_mode = 0;
-    D_5813F6 = 0x4000;
-    D_5813F4 = 0x4000;
-    D_581134 = f3;
+    light_yang = 0x4000;
+    light_xang = 0x4000;
+    light_ambient = f3;
     o->pos.x = c;
-    D_5810FC = f1;
-    D_581158 = f2;
+    light_direct = f1;
+    fog_ambient = f2;
     set_light_angles(-0x4000, -0x4000, 0);
-    D_5810C0 |= 0x7000000;
+    pmg_flags |= 0x7000000;
 }

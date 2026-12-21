@@ -1,5 +1,5 @@
 /* FUNC 0x66DAC 0xA8 */
-extern int D_581738;
+extern int arena_view_bits;
 extern void mtx_push(void);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
@@ -9,17 +9,17 @@ extern void mtx_pop(void);
 void room_00_draw_surroundings(void)
 {
     mtx_push();
-    if (D_581738 < 0)
+    if (arena_view_bits < 0)
         pmg_draw_model(0x953);
-    if (D_581738 & 0x80000)
+    if (arena_view_bits & 0x80000)
         pmg_draw_model(0x955);
-    if (D_581738 & 0x40000)
+    if (arena_view_bits & 0x40000)
         pmg_draw_model(0x951);
-    if (D_581738 & 0x20000000)
+    if (arena_view_bits & 0x20000000)
         pmg_draw_model(0x952);
-    if (D_581738 & 0x20000)
+    if (arena_view_bits & 0x20000)
         pmg_draw_model(0x950);
-    if (D_581738 & 0x10000)
+    if (arena_view_bits & 0x10000)
         pmg_draw_model(0x954);
     mtx_pop();
 }

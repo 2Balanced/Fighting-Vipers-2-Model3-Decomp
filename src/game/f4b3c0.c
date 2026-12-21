@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern float D_5813E8;
+extern float stage_gravity;
 extern int set_motion_hurt(unsigned short);
 extern void player_touch_down(int, int), player_take_off(int, int), player_hits_wall(void),
     player_land_hurt(void);
@@ -47,7 +47,7 @@ void act_fall(void)
         g->spd.x = g->blow_spd.x;
         g->spd.y = g->blow_spd.y;
         g->spd.z = g->blow_spd.z;
-        g->gravity = D_5813E8;
+        g->gravity = stage_gravity;
         player_take_off(g->flag, g->mot_kind);
         g->step = 2;
         break;

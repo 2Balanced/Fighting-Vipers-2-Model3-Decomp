@@ -16,34 +16,35 @@ register Player *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned int D_71B200;
-extern float D_581468, D_58146C, D_581470;
+extern unsigned int camera_work;
+extern float test_model_x, test_model_y, test_model_z;
 extern int D_115754, D_115758, D_11575C, D_115760;
-extern Pad D_3179CC;
-extern int *D_FFDE0000;                 /* number of pictures */
-extern Picture D_FFDE0004[];
-extern int D_FFDE0008[][2];              /* the same table from its first palette number on */
-extern short D_3131CC[];
-extern unsigned short D_30EDCC[];
+extern Pad player_pads;
+extern int *CROM_PICTURE_COUNT;
+extern Picture CROM_PICTURES[];
+extern short tileset_places[];
+extern unsigned short text_layer[];
 extern Player *D_7511C, *D_75120;
-extern unsigned char D_580CB8, D_580CBA, D_580CE0, D_580CE8;
-extern short D_580CC2, D_580CD2;
-extern Vec3 D_317A04, D_317A10;
-extern unsigned char D_58FD9F;
+extern unsigned char config_chara_1, config_chara_2, config_color_1, config_color_2;
+extern short config_yang_1, config_yang_2;
+extern Vec3 config_pos_2, config_pos_1;
+extern unsigned char stage_no;
 extern Fn D_8D118[];
-extern Fn D_58FD90;
+extern Fn cur_stage;
 
 /* the lights in use ... */
-extern unsigned short D_5813F4, D_5813F6;
-extern float D_5810FC, D_581100, D_581104, D_581108, D_581134, D_58114C, D_581150, D_581154, D_581158;
-extern int D_581140, D_581144, D_581148;
-extern int D_5810C0;
+extern unsigned short light_xang, light_yang;
+extern float light_direct, light_dir_x, light_dir_y, light_dir_z, light_ambient, fog_density, fog_atten,
+    fog_offset, fog_ambient;
+extern int fog_r, fog_g, fog_b;
+extern int pmg_flags;
 /* ... their copy ... */
-extern unsigned short D_580CD0, D_580CC8;
-extern float D_580CB4, D_580CBC, D_580CC4, D_580CCC, D_580CD8, D_580CDC, D_580CE4, D_580CEC, D_580CF0;
-extern unsigned char D_580CD4, D_580CC0, D_580CBB;
+extern unsigned short saved_light_xang, saved_light_yang;
+extern float saved_light_z, saved_fog_offset, saved_light_x, saved_light_ambient, saved_light_y,
+    saved_fog_density, saved_light_direct, saved_fog_ambient, saved_fog_attenuation;
+extern unsigned char saved_fog_r, saved_fog_g, saved_fog_b;
 /* ... and the values set in the test menu */
-extern int D_580EC0, D_580EC4, D_580EC8, D_580ECC, D_580ED0, D_580ED4, D_580ED8, D_580EDC;
+extern int vol0, vol1, vol2, vol3, vol4, vol5, vol6, vol7;
 
 extern int sprintf(char *, const char *, ...);
 extern void draw_text(char *, unsigned short *, int, int, int, int);
@@ -64,10 +65,10 @@ int D_274A3C = 0;
 /* Opens the windows TEXTURE_TEST and VROM_TEXTURE_TEST: a model shows the texture. */
 void texture_test_open(void)
 {
-    D_71B200 |= 0x8000;
-    D_581468 = 0.0f;
-    D_58146C = -4.0f;
-    D_581470 = -12.0f;
+    camera_work |= 0x8000;
+    test_model_x = 0.0f;
+    test_model_y = -4.0f;
+    test_model_z = -12.0f;
 }
 
 /* The entry send_texture of the window TEXTURE_TEST. */
@@ -91,7 +92,7 @@ void cell_info_reset(void)
 /* Scrolls through the characters with the stick. */
 void cell_test_step(void)
 {
-    int v = D_3179CC.held;
+    int v = player_pads.held;
 
     if (v & 0xF0)
         return;
@@ -111,10 +112,10 @@ void cell_test_draw(Window *p)
 
     pos = (p->y + 2) * 64 + 1;
     pos += p->x;
-    dst = &D_30EDCC[pos];
+    dst = &text_layer[pos];
     for (i = 0; i < p->h; i++, dst += 64) {
         sprintf(buf, "%04x", n & 0xFFFF);
-        draw_text(buf, D_30EDCC, p->x + 1, p->y + i + 2, 0, 0);
+        draw_text(buf, text_layer, p->x + 1, p->y + i + 2, 0, 0);
         q = dst + 5;
         for (j = 0; j < 16; j++)
             *q++ = n++;
@@ -130,41 +131,43 @@ void scroll_test_open(void)
     load_tileset(1, 0x200);
 }
 
-/* Picture viewer, input: the stick scrolls, with the button held it picks the picture. */
+/* Picture viewer, input: the stick scrolls, with the button held it picks the picture. The number
+   of pictures is taken for a pointer, a slip of the original: the word at that address is so large
+   that the list has no end. */
 void scroll_test_step(Window *v)
 {
     int n, w, h;
 
-    if (!(D_3179CC.held & 0xF0)) {
-        if (D_3179CC.held & 0x200)
+    if (!(player_pads.held & 0xF0)) {
+        if (player_pads.held & 0x200)
             D_274A3C++;
-        if (D_3179CC.held & 0x100)
+        if (player_pads.held & 0x100)
             D_274A3C--;
-        if (D_3179CC.held & 0x800)
+        if (player_pads.held & 0x800)
             D_274A38++;
-        if (D_3179CC.held & 0x400)
+        if (player_pads.held & 0x400)
             D_274A38--;
     }
-    n = *D_FFDE0000;
-    if (D_3179CC.held & 0x20) {
-        if (D_3179CC.repeated & 0xF00) {
-            if (D_3179CC.repeated & 0x200)
+    n = *CROM_PICTURE_COUNT;
+    if (player_pads.held & 0x20) {
+        if (player_pads.repeated & 0xF00) {
+            if (player_pads.repeated & 0x200)
                 D_274A34 += 10;
-            if (D_3179CC.repeated & 0x100)
+            if (player_pads.repeated & 0x100)
                 D_274A34 -= 10;
-            if (D_3179CC.repeated & 0x800)
+            if (player_pads.repeated & 0x800)
                 D_274A34--;
-            if (D_3179CC.repeated & 0x400)
+            if (player_pads.repeated & 0x400)
                 D_274A34++;
             if (D_274A34 >= n)
                 D_274A34 = 0;
             if (D_274A34 < 0)
                 D_274A34 = n - 1;
-            load_tileset(D_FFDE0008[D_274A34][0], 0x200);
+            load_tileset(*&CROM_PICTURES[D_274A34].set, 0x200);
         }
     }
-    w = ((short *)D_FFDE0004[D_274A34].map)[0];
-    h = ((short *)D_FFDE0004[D_274A34].map)[1];
+    w = ((short *)CROM_PICTURES[D_274A34].map)[0];
+    h = ((short *)CROM_PICTURES[D_274A34].map)[1];
     if (D_274A38 < 0)
         D_274A38 = 0;
     if (D_274A3C < 0)
@@ -191,11 +194,11 @@ void scroll_test_draw(Window *p)
 
     pos = (p->y + 2) * 64 + 1;
     pos += p->x;
-    dst = D_30EDCC + pos;
-    pal = D_3131CC[D_FFDE0004[D_274A34].set] << 4;
+    dst = text_layer + pos;
+    pal = tileset_places[CROM_PICTURES[D_274A34].set] << 4;
     sprintf(buf, "%02d", D_274A34);
-    draw_text(buf, D_30EDCC, p->x + 0x19, p->y + 1, 0, 0);
-    src = (unsigned short *)D_FFDE0004[D_274A34].map;
+    draw_text(buf, text_layer, p->x + 0x19, p->y + 1, 0, 0);
+    src = (unsigned short *)CROM_PICTURES[D_274A34].map;
     n = *src++;
     ih = *src++;
     h = ih < p->h ? ih : p->h;
@@ -222,34 +225,34 @@ void scroll_test_draw(Window *p)
 /* Remembers both players' character, colour, place and angle. */
 void config_note_players(void)
 {
-    D_580CB8 = D_7511C->chara;
-    D_580CE0 = D_7511C->color;
-    D_580CC2 = D_7511C->gyang;
-    D_317A10.x = D_7511C->pos.x;
-    D_317A10.y = D_7511C->pos.y;
-    D_317A10.z = D_7511C->pos.z;
+    config_chara_1 = D_7511C->chara;
+    config_color_1 = D_7511C->color;
+    config_yang_1 = D_7511C->gyang;
+    config_pos_1.x = D_7511C->pos.x;
+    config_pos_1.y = D_7511C->pos.y;
+    config_pos_1.z = D_7511C->pos.z;
 
-    D_580CBA = D_75120->chara;
-    D_580CE8 = D_75120->color;
-    D_580CD2 = D_75120->gyang;
-    D_317A04.x = D_75120->pos.x;
-    D_317A04.y = D_75120->pos.y;
-    D_317A04.z = D_75120->pos.z;
+    config_chara_2 = D_75120->chara;
+    config_color_2 = D_75120->color;
+    config_yang_2 = D_75120->gyang;
+    config_pos_2.x = D_75120->pos.x;
+    config_pos_2.y = D_75120->pos.y;
+    config_pos_2.z = D_75120->pos.z;
 }
 
 /* Sets a player up again whose character or colour is no longer the remembered one. */
 void config_step(void)
 {
-    if (D_580CB8 != D_7511C->chara || D_580CE0 != D_7511C->color) {
-        player_place(0, D_317A10.x, D_317A10.y, D_317A10.z, D_580CC2);
+    if (config_chara_1 != D_7511C->chara || config_color_1 != D_7511C->color) {
+        player_place(0, config_pos_1.x, config_pos_1.y, config_pos_1.z, config_yang_1);
         g = D_7511C;
         g2 = D_75120;
         cur = D_7511C;
         player();
         player_load_textures(0);
     }
-    if (D_580CBA != D_75120->chara || D_580CE8 != D_75120->color) {
-        player_place(1, D_317A04.x, D_317A04.y, D_317A04.z, D_580CD2);
+    if (config_chara_2 != D_75120->chara || config_color_2 != D_75120->color) {
+        player_place(1, config_pos_2.x, config_pos_2.y, config_pos_2.z, config_yang_2);
         g = D_75120;
         g2 = D_7511C;
         cur = D_75120;
@@ -274,7 +277,7 @@ void cell_test_open(void)
 /* Starts the stage that the window STAGE_TEST shows. */
 void stage_test_change(void)
 {
-    D_58FD90 = D_8D118[D_58FD9F];
+    cur_stage = D_8D118[stage_no];
     stage_restart();
     stage_start_round();
     load_stage_record();
@@ -283,47 +286,48 @@ void stage_test_change(void)
 /* Copies the lights in use. */
 void stage_test_save_light(void)
 {
-    D_580CD0 = D_5813F4;
-    D_580CC8 = D_5813F6;
-    D_580CC4 = D_581100;
-    D_580CD8 = D_581104;
-    D_580CB4 = D_581108;
-    D_580CE4 = D_5810FC;
-    D_580CCC = D_581134;
-    D_580CD4 = D_581140;
-    D_580CC0 = D_581144;
-    D_580CBB = D_581148;
-    D_580CEC = D_581158;
-    D_580CDC = D_58114C;
-    D_580CF0 = D_581150;
-    D_580CBC = D_581154;
+    saved_light_xang = light_xang;
+    saved_light_yang = light_yang;
+    saved_light_x = light_dir_x;
+    saved_light_y = light_dir_y;
+    saved_light_z = light_dir_z;
+    saved_light_direct = light_direct;
+    saved_light_ambient = light_ambient;
+    saved_fog_r = fog_r;
+    saved_fog_g = fog_g;
+    saved_fog_b = fog_b;
+    saved_fog_ambient = fog_ambient;
+    saved_fog_density = fog_density;
+    saved_fog_attenuation = fog_atten;
+    saved_fog_offset = fog_offset;
 }
 
-/* Puts the copy back. D_5810FC and D_581134 come back swapped: that is how the original has it. */
+/* Puts the copy back. light_direct and light_ambient come back swapped: that is how the
+   original has it. */
 void stage_test_restore_light(void)
 {
-    D_5813F4 = D_580CD0;
-    D_5813F6 = D_580CC8;
-    D_581100 = D_580CC4;
-    D_581104 = D_580CD8;
-    D_581108 = D_580CB4;
-    D_5810FC = D_580CCC;
-    D_581134 = D_580CE4;
-    D_581140 = D_580CD4;
-    D_581144 = D_580CC0;
-    D_581148 = D_580CBB;
-    D_581158 = D_580CEC;
-    D_58114C = D_580CDC;
-    D_581150 = D_580CF0;
-    D_581154 = D_580CBC;
-    D_5810C0 |= D_115760;
+    light_xang = saved_light_xang;
+    light_yang = saved_light_yang;
+    light_dir_x = saved_light_x;
+    light_dir_y = saved_light_y;
+    light_dir_z = saved_light_z;
+    light_direct = saved_light_ambient;
+    light_ambient = saved_light_direct;
+    fog_r = saved_fog_r;
+    fog_g = saved_fog_g;
+    fog_b = saved_fog_b;
+    fog_ambient = saved_fog_ambient;
+    fog_density = saved_fog_density;
+    fog_atten = saved_fog_attenuation;
+    fog_offset = saved_fog_offset;
+    pmg_flags |= D_115760;
 }
 
 /* One frame of the window STAGE_TEST: takes over another stage or another light. */
 void stage_test_step(void)
 {
-    set_light_angles(D_5813F4, D_5813F6, 0);
-    D_5810C0 |= D_115760;
+    set_light_angles(light_xang, light_yang, 0);
+    pmg_flags |= D_115760;
     stage_test_change();
     draw_light_arrow();
 }
@@ -331,13 +335,13 @@ void stage_test_step(void)
 /* One frame of the window STAGE_TEST2, which sets the lights itself. */
 void stage_test2_step(void)
 {
-    D_5810FC = (float)D_580EC8 / 255.0f;
-    D_581134 = (float)D_580ECC / 255.0f;
-    D_581158 = (float)D_580ED0 / 255.0f;
-    D_5813F4 = D_580EC0 * 257;
-    D_5813F6 = D_580EC4 * 257;
-    D_581140 = D_580ED4;
-    D_581144 = D_580ED8;
-    D_581148 = D_580EDC;
+    light_direct = (float)vol2 / 255.0f;
+    light_ambient = (float)vol3 / 255.0f;
+    fog_ambient = (float)vol4 / 255.0f;
+    light_xang = vol0 * 257;
+    light_yang = vol1 * 257;
+    fog_r = vol5;
+    fog_g = vol6;
+    fog_b = vol7;
     stage_test_step();
 }

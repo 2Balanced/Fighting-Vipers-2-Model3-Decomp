@@ -1,8 +1,8 @@
 /* FUNC 0x74994 0x1EC */
 /* DATA 0x293A9D */
 extern unsigned char D_293A9C;
-extern int D_581438;
-extern unsigned char D_58145B, D_581453, D_581457;
+extern int win_streak;
+extern unsigned char champion, round_winner, match_winner;
 extern int billboard_reset(void);
 extern void billboard_write(int);
 extern void billboard_show_wins(int, int);
@@ -20,21 +20,21 @@ void billboard_step(void)
         billboard_reset();
         break;
     case 2:
-        if (D_581438 == 0) {
+        if (win_streak == 0) {
             billboard_write(0xA2);
             billboard_write(0xAA);
-        } else if (D_58145B == 1) {
-            billboard_show_wins(0, D_581438);
+        } else if (champion == 1) {
+            billboard_show_wins(0, win_streak);
             billboard_write(0xAA);
         } else {
-            billboard_show_wins(1, D_581438);
+            billboard_show_wins(1, win_streak);
             billboard_write(0xA2);
         }
         break;
     case 3:
-        if (D_581453 == 0)
+        if (round_winner == 0)
             billboard_write(0x91);
-        else if (D_581453 == 1)
+        else if (round_winner == 1)
             billboard_write(0x99);
         break;
     case 4:
@@ -59,18 +59,18 @@ void billboard_step(void)
         break;
     case 8:
         billboard_lamp_off(2);
-        if (D_581457 == 0)
+        if (match_winner == 0)
             billboard_write(0x91);
-        else if (D_581457 == 1)
+        else if (match_winner == 1)
             billboard_write(0x99);
-        if (D_581438 == 0) {
+        if (win_streak == 0) {
             billboard_write(0xA2);
             billboard_write(0xAA);
-        } else if (D_58145B == 1) {
-            billboard_show_wins(0, D_581438);
+        } else if (champion == 1) {
+            billboard_show_wins(0, win_streak);
             billboard_write(0xAA);
         } else {
-            billboard_show_wins(1, D_581438);
+            billboard_show_wins(1, win_streak);
             billboard_write(0xA2);
         }
         break;

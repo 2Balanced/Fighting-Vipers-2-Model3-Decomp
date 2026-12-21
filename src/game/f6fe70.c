@@ -1,12 +1,12 @@
 /* FUNC 0x6FE70 0x7C */
-extern unsigned char D_58145B;
+extern unsigned char champion;
 extern void player_clear_play_time(int);
 extern void note_victory_streak(int);
 
 /* Bookkeeping: a match is over; the winner's wins in a row may be a record. */
 void count_match(void)
 {
-    switch (D_58145B) {
+    switch (champion) {
     case 0:
         player_clear_play_time(0);
         player_clear_play_time(1);

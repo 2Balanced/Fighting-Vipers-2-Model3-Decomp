@@ -1,6 +1,6 @@
 /* FUNC 0x47384 0x60 */
 /* RODATA 0xA16FC */
-extern float D_5813F8;
+extern float stage_x;
 
 /* How far a part at a, with radius b, has to go back to be inside the walls. */
 float wall_overlap(float a, float b)
@@ -9,12 +9,12 @@ float wall_overlap(float a, float b)
 
     if (a < z) {
         a = a - b;
-        if (a < -D_5813F8)
-            return -a - D_5813F8;
+        if (a < -stage_x)
+            return -a - stage_x;
     } else {
         a = a + b;
-        if (a > D_5813F8)
-            return -a + D_5813F8;
+        if (a > stage_x)
+            return -a + stage_x;
     }
     return z;
 }

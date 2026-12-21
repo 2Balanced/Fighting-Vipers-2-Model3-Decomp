@@ -5,7 +5,7 @@
 extern int D_2750B8;
 extern Player *D_7511C[2];
 extern int *D_75108[2];
-extern unsigned char D_58FDAA;
+extern unsigned char entry_players;
 extern void player_place(signed char, float, float, float, short);
 
 extern const float D_B1618[2];            /* -1, 1 */
@@ -19,7 +19,7 @@ extern const int D_B162C[2];              /* 8, 0x10 */
             p->pos.y -= 0.5; \
             if (p->pos.y <= p->ypos_adjust + 0.0) \
                 p->pos.y = p->ypos_adjust + 0.0; \
-        } else if ((D_58FDAA & (1 << n)) || (*D_75108[n] & 2)) { \
+        } else if ((entry_players & (1 << n)) || (*D_75108[n] & 2)) { \
             player_place(n, D_B1618[n], 8.0f, -1.5f, D_B1620[n]); \
             return; \
         } \

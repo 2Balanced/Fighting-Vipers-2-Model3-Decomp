@@ -5,13 +5,13 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_5817F4;
+extern float coma_step;
 extern int set_motion(unsigned short), set_motion_hurt(unsigned short);
 
 /* Plays the throw back to where it can be left, then sets the fighter free. */
 void cancel_throw(signed char a)
 {
-    float v = g->mot_comaf - D_5817F4 * 2.0;
+    float v = g->mot_comaf - coma_step * 2.0;
 
     if (v > (float)(unsigned int)g->cancel_back && v > 0.0) {
         g->mot_comaf = v;

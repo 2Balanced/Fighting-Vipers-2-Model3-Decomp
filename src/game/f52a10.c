@@ -8,13 +8,13 @@ extern Object *D_274DB4[];
 extern int D_274DD4[];
 extern void fade_settings_init(void);
 
-extern char D_334EBC[];
-extern char D_329E60[];
-extern char D_329D18[];
-extern char D_3281EC[];
+extern char player_nodes_1[];
+extern char player_nodes_2[];
+extern char weapon_nodes_1[];
+extern char weapon_nodes_2[];
 
-void *D_274D9C[] = {D_334EBC, D_329E60};
-void *D_274DA4[] = {D_329D18, D_3281EC};
+void *D_274D9C[] = {player_nodes_1, player_nodes_2};
+void *D_274DA4[] = {weapon_nodes_1, weapon_nodes_2};
 
 /* Tells both fighters and the eight moving objects where their skeletons are. */
 void skeletons_set_tables(void)

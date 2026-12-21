@@ -1,7 +1,7 @@
 /* FUNC 0x6DF30 0x1B8 */
-extern unsigned char D_580D77, D_580D7C;
-extern signed char D_580D82;
-extern int D_580EA4;
+extern unsigned char coin_manual_page, chute_type;
+extern signed char coin_menu_cursor;
+extern int buttons_pressed;
 extern void (*D_292570[])(int, int);
 extern void (*D_292598[])(int, int);
 extern int D_292584[], D_2925AC[];
@@ -14,34 +14,34 @@ void coin_settings_input(void)
     int n;
     int w;
 
-    if (D_580D77 == 0) {
+    if (coin_manual_page == 0) {
         n = 5;
         n--;
     } else {
         n = 5;
         n--;
     }
-    w = D_580EA4;
+    w = buttons_pressed;
     if (w & 0x202000) {
-        if (--D_580D82 < 0)
-            D_580D82 = n;
-        if (D_580D82 == 3 && D_580D77 == 1 && D_580D7C == 1)
-            D_580D82--;
+        if (--coin_menu_cursor < 0)
+            coin_menu_cursor = n;
+        if (coin_menu_cursor == 3 && coin_manual_page == 1 && chute_type == 1)
+            coin_menu_cursor--;
     } else if (w & 0x80101008) {
-        if (++D_580D82 > n)
-            D_580D82 = 0;
-        if (D_580D82 == 3 && D_580D77 == 1 && D_580D7C == 1)
-            D_580D82++;
+        if (++coin_menu_cursor > n)
+            coin_menu_cursor = 0;
+        if (coin_menu_cursor == 3 && coin_manual_page == 1 && chute_type == 1)
+            coin_menu_cursor++;
     } else if (w & 0x40424204) {
         r = 1;
     } else if (w & 0x818100) {
         r = -1;
     }
     if (r != 0) {
-        if (D_580D77 == 0)
-            D_292570[D_580D82](r, D_292584[D_580D82]);
+        if (coin_manual_page == 0)
+            D_292570[coin_menu_cursor](r, D_292584[coin_menu_cursor]);
         else
-            D_292598[D_580D82](r, D_2925AC[D_580D82]);
+            D_292598[coin_menu_cursor](r, D_2925AC[coin_menu_cursor]);
     }
     draw_coin_settings();
 }

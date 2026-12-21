@@ -28,7 +28,7 @@ func    draw_stage
     stw     r0, 4(r1)
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
-    getw    r17, D_58FD90
+    getw    r17, cur_stage
     addi    r5, r12, 328
     li      r16, 0
     lwz     r6, 8(r17)
@@ -66,7 +66,7 @@ func    draw_stage
     mtctr   r0
     return
 
-# Makes stage D_58FD9F the current one and sets up its effects. If its textures are not those of
+# Makes stage stage_no the current one and sets up its effects. If its textures are not those of
 # the stage before, it also takes over the measures of the ring (half its width, the drop to the
 # ground outside, the height of the fence), the gravity and the light, has the textures loaded
 # and, except during a super K.O., sets the fog. The test mode starts the stage's sounds here too.
@@ -76,14 +76,14 @@ func    load_stage_record
     stw     r0, 4(r1)
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
-    getb    r6, D_58FD9F
+    getb    r6, stage_no
     addr    r4, D_8D118
     slwi    r3, r6, 2
     lwzx    r16, r4, r3
-    putw    r16, D_58FD90
+    putw    r16, cur_stage
     cmpwi   r6, 26                          # SELECT
     beq     .L_18108
-    getb    r3, D_58FDA0
+    getb    r3, loaded_stage_no
     cmpwi   r3, 128
     bgt     .L_18108
     slwi    r3, r3, 2
@@ -101,12 +101,12 @@ func    load_stage_record
     putw    r3, D_2750D4
     putw    r3, D_2750E0
     putw    r3, D_2750DC
-    putb    r6, D_58FDA0
+    putb    r6, loaded_stage_no
     getw    r17, D_7515C
     lwz     r3, 0xC(r16)
-    putw    r3, D_58FD94
+    putw    r3, stage_sounds
     lwz     r3, 0(r16)
-    putw    r3, D_5814B0
+    putw    r3, stage_flags
     li      r3, 0
     putw    r3, D_581710
     lfs     f1, 0x34(r16)
@@ -115,24 +115,24 @@ func    load_stage_record
     lfs     f4, 0x5C(r16)
     lfs     f5, 0x3C(r16)
     lfs     f6, 0x40(r16)
-    putf    f1, D_5813FC
-    putf    f2, D_5813F8
-    putf    f3, D_581400
-    putf    f4, D_5813E8
+    putf    f1, stage_h
+    putf    f2, stage_x
+    putf    f3, cage_height
+    putf    f4, stage_gravity
     putf    f5, D_274950
     putf    f6, D_274954
     bl      load_stage_textures
     mr      r3, r16
     mr      r4, r17
     bl      load_stage_light
-    getb    r5, D_58FDA3
+    getb    r5, sko_state
     cmpwi   r5, 0
     bne     .L_181EC
     mr      r3, r16
     mr      r4, r17
     bl      load_stage_fog
 .L_181EC:
-    getw    r10, D_58FD4C
+    getw    r10, main_mode_mask
     andi.   r0, r10, 0xC00                  # TEST_INT, TEST_DSP
     beq     .L_18214
     li32    r3, sd_ALL_SOUND_OFF
@@ -142,7 +142,7 @@ func    load_stage_record
     bl      send_stage_dspcc
 .L_18214:
     bl      effects_init
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     bl      set_wind
     lwz     r17, 0xC(r1)
     lwz     r16, 8(r1)
@@ -154,7 +154,7 @@ func    load_stage_record
 # in its record at 0x66 to 0x68, where 255 stands for none.
 func    load_stage_textures
     enter
-    getw    r5, D_58FD90
+    getw    r5, cur_stage
     li      r4, 0
     lbz     r3, 0x66(r5)
     cmpwi   r3, 255
@@ -163,7 +163,7 @@ func    load_stage_textures
     li      r6, 2
     bl      texture_load
 .L_18274:
-    getw    r5, D_58FD90
+    getw    r5, cur_stage
     li      r4, 0
     lbz     r3, 0x67(r5)
     cmpwi   r3, 255
@@ -172,7 +172,7 @@ func    load_stage_textures
     li      r6, -1
     bl      texture_load
 .L_18298:
-    getw    r5, D_58FD90
+    getw    r5, cur_stage
     li      r4, 0
     lbz     r3, 0x68(r5)
     cmpwi   r3, 255
@@ -188,7 +188,7 @@ func    stage_restart
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     lwz     r3, 0x10(r4)
     cmpwi   r3, 0
     beq     .L_182FC
@@ -205,11 +205,11 @@ func    stage_start_round
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r3, D_5814B4
+    getw    r3, stage_draw_flags
     li      r4, 3
     or      r3, r3, r4
-    putw    r3, D_5814B4
-    getw    r4, D_58FD90
+    putw    r3, stage_draw_flags
+    getw    r4, cur_stage
     lwz     r3, 0x14(r4)
     cmpwi   r3, 0
     beq     .L_1835C
@@ -221,15 +221,15 @@ func    stage_start_round
     return
 
 # Calls the stage's routine for what is drawn before its parts (at 0x1C of its record), if it has
-# one and bit 1 of D_5814B4 allows it.
+# one and bit 1 of stage_draw_flags allows it.
 func    stage_draw_before
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r3, D_5814B4
+    getw    r3, stage_draw_flags
     btst    r3, 1
     beq     .L_183B4
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     lwz     r3, 0x1C(r4)
     cmpwi   r3, 0
     beq     .L_183B4
@@ -241,15 +241,15 @@ func    stage_draw_before
     return
 
 # Calls the stage's routine for what is drawn after its parts (at 0x18 of its record), if it has
-# one and bit 0 of D_5814B4 allows it.
+# one and bit 0 of stage_draw_flags allows it.
 func    stage_draw_after
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r3, D_5814B4
+    getw    r3, stage_draw_flags
     btst    r3, 0
     beq     .L_1840C
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     lwz     r3, 0x18(r4)
     cmpwi   r3, 0
     beq     .L_1840C
@@ -280,7 +280,7 @@ func    western_draw
 func    ac_carrier_start
     enter
     addr    r5, D_293270
-    getb    r3, D_581456
+    getb    r3, round_no
     cmpwi   r3, 2
     li      r4, 0
     beq     .L_18494
@@ -314,13 +314,13 @@ func    room_00_draw
     enter
     bl      room_00_draw_chains
     bl      room_00_draw_surroundings
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_1853C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x6                     # JUDGE, JUDGE_DSP
     beq     .L_1853C
-    getb    r4, D_581452
+    getb    r4, round_end
     cmpwi   r4, 3
     beq     .L_18558
 .L_1853C:
@@ -337,7 +337,7 @@ func    room_00_draw
 func    great_bm_start
     enter
     addr    r5, D_293260
-    getw    r4, D_580E28
+    getw    r4, frame_count
     andi.   r4, r4, 0x1
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
@@ -348,7 +348,7 @@ func    great_bm_start
 # name entry; then the helicopter that flies around, from which the light comes.
 func    great_bm_draw
     enter
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x3                     # NAME_INT, NAME_DSP
     bne     .L_185F0
     bl      mtx_push
@@ -381,18 +381,18 @@ func    store_draw
     lwz     r16, 4(r1)
     return
 
-# Notes which pieces around the ring have been knocked down, a bit for each in D_581950. 0x5DFC of
-# a fighter's record tells which one was hit just now (-1: none); it counts only once a wall is
-# broken. A replay starts with none.
+# Notes which pieces around the ring have been knocked down, a bit for each in knocked_pieces.
+# 0x5DFC of a fighter's record tells which one was hit just now (-1: none); it counts only once a
+# wall is broken. A replay starts with none.
 func    note_knocked_pieces
     enter
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     beq     .L_1868C
     li      r3, 0
     li      r4, -1
-    putw    r4, D_58194C
-    putw    r3, D_581950
+    putw    r4, knocked_piece
+    putw    r3, knocked_pieces
 .L_1868C:
     getw    r3, D_75124
     lwz     r4, 0xC0(r3)
@@ -402,24 +402,24 @@ func    note_knocked_pieces
     lwz     r3, 0x5DFC(r6)
     cmpwi   r3, -1
     beq     .L_186B8
-    putw    r3, D_58194C
+    putw    r3, knocked_piece
 .L_186B8:
     mr      r6, r15
     lwz     r3, 0x5DFC(r6)
     cmpwi   r3, -1
     beq     .L_186D0
-    putw    r3, D_58194C
+    putw    r3, knocked_piece
 .L_186D0:
-    getw    r5, D_58194C
+    getw    r5, knocked_piece
     cmpwi   r5, -1
     beq     .L_18704
     li      r3, 31
-    getw    r4, D_581950
+    getw    r4, knocked_pieces
     subf    r5, r5, r3
     lis     r2, 0x8000
     srw     r2, r2, r5
     or      r5, r4, r2
-    putw    r5, D_581950
+    putw    r5, knocked_pieces
 .L_18704:
     return
 
@@ -481,7 +481,7 @@ func    tower_draw
     fmr     f18, f14
     popf    f12, f13, f14
     pop     r4, r5
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_18864
     addi    r4, r4, 1
@@ -629,7 +629,7 @@ func    building_draw
     fmr     f18, f14
     popf    f12, f13, f14
     pop     r4, r5
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_18B40
     addi    r4, r4, 1
@@ -708,7 +708,7 @@ func    dam_draw
     li      r3, 0x8CC
     bl      pmg_draw_model
     li      r3, 0x6C9
-    getb    r4, D_581456
+    getb    r4, round_no
     cmpwi   r4, 1
     beq     .L_18CB0
     li      r3, 0x6D0
@@ -754,7 +754,7 @@ func    draw_stage_extras
     enter
     stw     r16, 4(r1)
     addr    r3, D_760E4
-    getb    r4, D_58FD9F
+    getb    r4, stage_no
     slwi    r4, r4, 2
     lwzx    r16, r3, r4
 .L_18D90:
@@ -769,9 +769,9 @@ func    draw_stage_extras
     return
 
 # Returns in f1 how high the fighter is above the ground at that place: the height itself over the
-# ring, D_5813FC more beside it.
+# ring, stage_h more beside it.
 func    height_above_ground
-    getf    f1, D_5813F8
+    getf    f1, stage_x
     lfs     f2, FLT_0(0)
     fsubs   f2, f2, f1
     lfs     f3, 0x94(r14)
@@ -788,7 +788,7 @@ func    height_above_ground
     b       .L_18E0C
 .L_18DFC:
     lfs     f1, 0x14(r14)
-    getf    f2, D_5813FC
+    getf    f2, stage_h
     fadds   f1, f1, f2
 .L_18E0C:
     blr

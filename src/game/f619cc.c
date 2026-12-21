@@ -6,8 +6,8 @@
 extern NumberName D_2927E4[];
 extern Bookkeeping D_11F024;
 extern char *D_2796B0[];
-extern char D_580A40[];
-extern unsigned int D_580A24;
+extern char ranking_text[];
+extern unsigned int ranking_page_frame;
 
 extern void draw_picture_clipped();
 extern int sprintf(char *, const char *, ...);
@@ -45,18 +45,18 @@ void draw_victory_streaks(unsigned char mode)
             continue;
         wins = D_11F024.best_streak[no];
         y = i * 5 + 10;
-        if (D_580A24 < 0x1E) {
-            D_279712[i] = i & 1 ? 4 - (0x1E - D_580A24) * 2 - (i - 1) / 2 : 0x16 + (0x1E - D_580A24) * 2 - i / 2;
-        } else if (D_580A24 < 0x122) {
+        if (ranking_page_frame < 0x1E) {
+            D_279712[i] = i & 1 ? 4 - (0x1E - ranking_page_frame) * 2 - (i - 1) / 2 : 0x16 + (0x1E - ranking_page_frame) * 2 - i / 2;
+        } else if (ranking_page_frame < 0x122) {
             D_279712[i] = i & 1 ? 4 - (i - 1) / 2 : 0x16 - i / 2;
-        } else if (D_580A24 < 0x140) {
-            D_279712[i] = i & 1 ? 4 - (D_580A24 - 0x122) * 2 - (i - 1) / 2 : 0x16 + (D_580A24 - 0x122) * 2 - i / 2;
+        } else if (ranking_page_frame < 0x140) {
+            D_279712[i] = i & 1 ? 4 - (ranking_page_frame - 0x122) * 2 - (i - 1) / 2 : 0x16 + (ranking_page_frame - 0x122) * 2 - i / 2;
         }
         draw_picture_clipped(0xA7, D_279712[i], y, 0);
         if (wins <= 1)
-            sprintf(D_580A40, "%s %3d WIN", D_2796B0[no], wins);
+            sprintf(ranking_text, "%s %3d WIN", D_2796B0[no], wins);
         else
-            sprintf(D_580A40, "%s %3d WINS", D_2796B0[no], wins);
-        draw_big_text_clipped(D_580A40, D_279712[i] + 4, y + 1, 3);
+            sprintf(ranking_text, "%s %3d WINS", D_2796B0[no], wins);
+        draw_big_text_clipped(ranking_text, D_279712[i] + 4, y + 1, 3);
     }
 }

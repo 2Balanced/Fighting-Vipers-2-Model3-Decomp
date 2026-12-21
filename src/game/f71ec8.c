@@ -1,6 +1,6 @@
 /* FUNC 0x71EC8 0x150 */
-extern int D_5813F0, D_580EA4;
-extern unsigned char D_58145A, D_5814A9, D_581691, D_581693;
+extern int game_flags, buttons_pressed;
+extern unsigned char who_plays, last_player, D_581691, D_581693;
 extern int *D_75108, *D_7510C;
 extern void credit_continue(unsigned char), credit_continue_vs(unsigned char);
 extern void start_button_take(void);
@@ -8,9 +8,9 @@ extern void start_button_take(void);
 /* At CONTINUE and at the end: go on, or a new game. */
 void start_button_continue(void)
 {
-    int a = D_5813F0;
-    unsigned char m = D_58145A;
-    int b = D_580EA4;
+    int a = game_flags;
+    unsigned char m = who_plays;
+    int b = buttons_pressed;
     int c = *D_75108;
     int d = *D_7510C;
 
@@ -23,13 +23,13 @@ void start_button_continue(void)
     } else if (m == 3) {
         int same = D_581691 == D_581693;
 
-        if (D_5814A9 == 1 && !(b & 0x10)) {
+        if (last_player == 1 && !(b & 0x10)) {
             if (same) {
                 if (!(c & 0xE) && !(a & 0x20000000))
                     credit_continue_vs(1);
             } else
                 start_button_take();
-        } else if (D_5814A9 == 2 && !(b & 0x20)) {
+        } else if (last_player == 2 && !(b & 0x20)) {
             if (!same)
                 start_button_take();
             else if (!(*D_7510C & 0xE) && !(a & 0x10000000))

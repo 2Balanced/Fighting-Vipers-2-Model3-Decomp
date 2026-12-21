@@ -1,9 +1,9 @@
 /* FUNC 0x3B568 0x34 */
 extern void fill_word_block_bswap(void *, int, int);
-extern char D_F10FE000[];
+extern char TILE_LAYER_3[];
 
 /* Fills layer 3 with spaces. */
 void clear_layer_3(void)
 {
-    fill_word_block_bswap(D_F10FE000, 0x800, 0x200020);
+    fill_word_block_bswap(TILE_LAYER_3, 0x800, 0x200020);
 }

@@ -1269,7 +1269,7 @@
 0x0389A0  func   draw_fight_status
 0x038BB8  func   game_main
 0x038FA4  func   game_frame
-0x039090  func   clear_play_counts
+0x039090  func   clear_irq_hooks
 0x0390B0  func   tasks_init
 0x039128  func   tasks_run
 0x039214  func   trash
@@ -1842,7 +1842,7 @@
 0x056430  func   texture_page_word
 0x0564E0  func   texture_note_queues
 0x05655C  func   lzss_unpack
-0x056798  func   lzss_set_output    # split 2026-12-19: a function of its own in the source, f5655c.c
+0x056798  func   ramobj_clear_dma_list    # split 2026-12-19: a function of its own in the source, f5655c.c
 0x0567AC  func   send_models
 0x056814  func   send_model
 0x056928  func   count_nodes

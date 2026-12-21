@@ -7,14 +7,14 @@ typedef struct {
     int bit;                            /* 0x4 */
 } Piece;                                /* 0x8 */
 
-extern int D_581738, D_581950, D_5819F8;
+extern int arena_view_bits, knocked_pieces, vblank_count;
 extern unsigned char D_2797A8;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_translate(float, float, float);
 extern void mtx_turn_y(int), mtx_turn_z(int), pmg_draw_model(int);
 
 /* 14 pieces around the ring of WESTERN, houses, fences, a trough, barrels and a wagon: the model of
-   each while it stands, the one once it lies (-1: none), and its bit in D_581950. */
+   each while it stands, the one once it lies (-1: none), and its bit in knocked_pieces. */
 Piece D_27981C[] = {
     {1976, 1972, 1},
     {1977, 1971, 2},
@@ -36,26 +36,26 @@ Piece D_27981C[] = {
    a cut-out cowboy, and a big figure with a hat that sways slowly. */
 void western_draw_pieces(void)
 {
-    int v = D_581950;
+    int v = knocked_pieces;
     unsigned char i;
     short t;
     Piece *e;
 
-    if (D_2797A8 | (D_581738 & 0x20000000)) {
+    if (D_2797A8 | (arena_view_bits & 0x20000000)) {
         if (!(v & 0x10000))
             pmg_draw_model(0x8CA);
         mtx_push();
         mtx_identity();
         mtx_translate(-4.2f, 0.0f, 10.6f);
         mtx_turn_y(-0x160B);
-        t = (D_5819F8 & 0x3FF) - 0x200;
+        t = (vblank_count & 0x3FF) - 0x200;
         t = abs(t);
         mtx_turn_z((t - 0x100) << 3);
         if (!(v & 0x1000))
             pmg_draw_model(0x793);
         mtx_pop();
     }
-    if (D_2797A8 | (D_581738 & 0x80000000))
+    if (D_2797A8 | (arena_view_bits & 0x80000000))
     {
         if (v & 0x4000)
             pmg_draw_model(0x7C2);

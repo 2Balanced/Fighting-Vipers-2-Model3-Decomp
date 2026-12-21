@@ -1,5 +1,5 @@
 /* FUNC 0x3BF60 0xCC */
-extern short D_30EDCC[], D_3111CC[], D_3139CC[], D_3159CC[];
+extern short text_layer[], layer_2[], layer_3[], layer_1[];
 extern int D_274640;
 
 /* Fills a block of w by h tiles with zeros. */
@@ -10,17 +10,17 @@ void erase_tiles_zero(short w, short h, short x, short y, short mode)
 
     switch (mode) {
     case 1:
-        p = D_3159CC;
+        p = layer_1;
         break;
     case 2:
-        p = D_3111CC;
+        p = layer_2;
         break;
     case 3:
-        p = D_3139CC;
+        p = layer_3;
         break;
     case 0:
     default:
-        p = D_30EDCC;
+        p = text_layer;
         break;
     }
     p += y * 64 + x;

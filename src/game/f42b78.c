@@ -10,8 +10,8 @@ register Player *g2 asm("r15");
 extern const TurnRule D_A1408[];
 extern const signed char D_A14C4[16];
 extern const short D_A14D4[4];
-extern float D_5817F4;
-extern float D_58172C[2];
+extern float coma_step;
+extern float scratch_vec[2];
 extern void rotate_2d_to_scratch(int, float, float);
 
 short D_27489C = 364;
@@ -53,7 +53,7 @@ void player_turn_by_rule(signed char n)
             if (t->beyond == 0)
                 d -= 0x8000;
         }
-        a = a * D_5817F4;
+        a = a * coma_step;
         if (d < -a)
             d = -a;
         else if (d > a)
@@ -65,8 +65,8 @@ void player_turn_by_rule(signed char n)
             x = g->gpos.x;
             z = g->gpos.z;
             rotate_2d_to_scratch(d, g->pos.x - x, g->pos.z - z);
-            x += D_58172C[0];
-            z += D_58172C[1];
+            x += scratch_vec[0];
+            z += scratch_vec[1];
             g->pos.x = x;
             g->pos.z = z;
         }

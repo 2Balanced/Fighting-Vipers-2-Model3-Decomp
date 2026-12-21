@@ -10,7 +10,7 @@
 
     .text
 
-# Reads the whole settings EEPROM to D_580F18, bit by bit. Nothing calls it.
+# Reads the whole settings EEPROM to eeprom_copy, bit by bit. Nothing calls it.
 func    eeprom_read
     enter
     bl      irq_off
@@ -18,7 +18,7 @@ func    eeprom_read
     putb    r3, IO_CONTROL
     sync
     li      r7, 0
-    addr    r6, D_580F18
+    addr    r6, eeprom_copy
 .L_4480:
     getb    r5, IO_CONTROL
     ori     r5, r5, 0x10
@@ -68,7 +68,7 @@ func    eeprom_read
     bl      irq_on
     return
 
-# Writes D_580F18 to the settings EEPROM, bit by bit. Nothing calls it.
+# Writes eeprom_copy to the settings EEPROM, bit by bit. Nothing calls it.
 func    eeprom_write
     enter
     bl      irq_off
@@ -76,7 +76,7 @@ func    eeprom_write
     putb    r3, IO_CONTROL
     sync
     li      r7, 0
-    addr    r6, D_580F18
+    addr    r6, eeprom_copy
     getb    r5, IO_CONTROL
     ori     r5, r5, 0x10
     putb    r5, IO_CONTROL

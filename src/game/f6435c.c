@@ -3,7 +3,7 @@
 
 register Cpu *cur asm("r12");
 
-extern int D_580E28;
+extern int frame_count;
 extern void cpu_end_mode(void);
 extern unsigned char cpu_random(void);
 extern void cpu_start_sequence(int, int);
@@ -17,7 +17,7 @@ void cpu_mode_shake(int a)
         cpu_end_mode();
     } else if (cur->csw_flag & 1) {
         if (cpu_random() < cur->rate.gacha) {
-            if (D_580E28 & 1)
+            if (frame_count & 1)
                 cpu_start_sequence(0x291, 0);
             else
                 cpu_start_sequence(1, 0);

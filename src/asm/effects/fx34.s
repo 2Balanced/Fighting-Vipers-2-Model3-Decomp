@@ -4,7 +4,7 @@
 #
 # Only in the picture FINISH04, one of the six that can follow a super K.O. Everything that moves
 # in this picture: 300 pieces are thrown up and fall, with the sound MountainExplo, while two
-# objects turn in three steps with the sound TRex, and the picture fades to orange. D_5818E5 is
+# objects turn in three steps with the sound TRex, and the picture fades to orange. fx34_step is
 # the step.
 
     .include "asm.inc"
@@ -13,15 +13,15 @@
 
     .text
 
-# At the start of the program: 17 for the picture that follows a super K.O. (D_5818EC), until
-# sko.s chooses one.
+# At the start of the program: 17 for the picture that follows a super K.O. (sko_picture_no),
+# until sko.s chooses one.
 func    fx34_setup
     li      r3, 17
-    putb    r3, D_5818EC
+    putb    r3, sko_picture_no
     blr
 
 # Clears the effect's state, puts the two objects at their places and angles, and begins with the
-# first step. The fading begins at 0.3 (D_581838).
+# first step. The fading begins at 0.3 (sko_picture_fade).
 func    fx34_init
     enter
     bl      save_regs
@@ -34,7 +34,7 @@ func    fx34_init
     stwu    r3, 4(r29)
     bdnz    .L_2F010
     li      r3, 0
-    putb    r3, D_5818E5
+    putb    r3, fx34_step
     getf    f1, D_128930                    # -0.53713
     getf    f2, D_128934                    # -0.42576
     getf    f3, D_128938                    # 1.04963
@@ -60,23 +60,23 @@ func    fx34_init
     sth     r7, 0x28(r12)
     sth     r8, 0x2A(r12)
     li      r3, 0
-    putb    r3, D_5818E6
+    putb    r3, fx34_fading
     getf    f6, D_128948                    # 0.3
-    putf    f6, D_581838
+    putf    f6, sko_picture_fade
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP): runs the film and, unless the
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP): runs the film and, unless the
 # game is stopped, the present step. The pieces that are thrown up move in every frame, shown or
 # not.
 func    fx34_move
     enter
     bl      save_regs
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2F108
     bl      fx34_run_film
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2F108
     bl      fx34_run_step
@@ -190,7 +190,7 @@ func    fx34_run_film
     lhz     r4, 0(r12)
     li      r5, 159
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2F3C0
     lwz     r3, 4(r12)
@@ -207,12 +207,12 @@ func    fx34_run_film
     sth     r4, 0(r12)
     return
 
-# Runs the routine of the present step (D_12896C, by D_5818E5) and counts the frames. In the
+# Runs the routine of the present step (D_12896C, by fx34_step) and counts the frames. In the
 # frames 10, 50 and 150 there is the sound MountainExplo.
 func    fx34_run_step
     enter
     addr    r3, D_12896C
-    getb    r4, D_5818E5
+    getb    r4, fx34_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
     mfctr   r0
@@ -273,7 +273,7 @@ func    fx34_turn_step_1
     li32    r3, sd_TRex02
     bl      sound_play_game
     li      r3, 4
-    putb    r3, D_5818E5
+    putb    r3, fx34_step
 .L_2F508:
     return
 
@@ -306,12 +306,12 @@ func    fx34_turn_step_2
     cmpwi   r3, 120
     bne     .L_2F59C
     li      r3, 8
-    putb    r3, D_5818E5
+    putb    r3, fx34_step
 .L_2F59C:
     return
 
 # The third step, 80 frames: the two objects turn from the third angles towards the fourth. After
-# it the fading begins; D_5818E6 becomes 1.
+# it the fading begins; fx34_fading becomes 1.
 func    fx34_turn_step_3
     enter
     addr    r3, D_128A80
@@ -340,16 +340,17 @@ func    fx34_turn_step_3
     cmpwi   r3, 200
     bne     .L_2F63C
     li      r3, 12
-    putb    r3, D_5818E5
+    putb    r3, fx34_step
     li      r4, 1
-    putb    r4, D_5818E6
+    putb    r4, fx34_fading
 .L_2F63C:
     return
 
-# The last step: the picture turns orange (255, 80, 0), by 0.02 a frame, up to 1 in D_581838.
+# The last step: the picture turns orange (255, 80, 0), by 0.02 a frame, up to 1 in
+# sko_picture_fade.
 func    fx34_fade_out
     enter
-    getf    f1, D_581838
+    getf    f1, sko_picture_fade
     getf    f4, D_128968                    # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
@@ -357,19 +358,19 @@ func    fx34_fade_out
     blt     .L_2F67C
     fmr     f1, f5
 .L_2F67C:
-    putf    f1, D_581838
+    putf    f1, sko_picture_fade
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r3, 255
     li      r4, 80
     li      r5, 0
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f2, D_58114C
-    putf    f3, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f2, fog_density
+    putf    f3, fog_atten
+    putf    f1, fog_offset
     pmg_node
     return
 
@@ -382,12 +383,12 @@ func    fx34_turn_by_part
     pop     r18, r21
     blr
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP): draws the films, the two objects
-# and the pieces.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP): draws the films, the two
+# objects and the pieces.
 func    fx34_draw
     enter
     bl      save_regs
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2F774
     bl      fx34_draw_films
@@ -471,7 +472,7 @@ func    fx34_draw_films
     addi    r3, r5, 0
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2F8CC
     lhz     r4, 2(r12)

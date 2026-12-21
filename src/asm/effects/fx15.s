@@ -39,7 +39,7 @@ func    fx15_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_296A0
     getw    r14, D_7511C
@@ -218,14 +218,14 @@ func    fx15_place_flash
 func    fx15_draw
     enter
     bl      save_regs
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2989C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_298DC
 .L_2989C:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_298DC
     getw    r14, D_7511C
@@ -262,7 +262,7 @@ func    fx15_draw_flashes
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_29958
     addi    r4, r4, 4

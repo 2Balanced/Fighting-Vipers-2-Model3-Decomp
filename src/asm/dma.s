@@ -12,7 +12,7 @@
 
 # Copies memory with whichever DMA unit the board has. r3: to; r4: from; r5: words.
 func    dma_copy
-    getb    r2, D_580E88
+    getb    r2, dma_unit_flags
     btst    r2, 7
     beq     .L_8FC4
     b       dma_unit_copy
@@ -21,29 +21,29 @@ func    dma_copy
 
 # Runs a list of copies with whichever DMA unit the board has.
 func    dma_run
-    getb    r2, D_580E88
+    getb    r2, dma_unit_flags
     btst    r2, 7
     beq     .L_8FDC
     b       dma_unit_run
 .L_8FDC:
     b       scsi_run
 
-# Waits for the end of the copies and adds the time lost to D_580E60.
+# Waits for the end of the copies and adds the time lost to dma_wait_ticks.
 func    dma_wait
     push    r2, r0, r30, r31
     mftb    r30
 .L_8FF8:
-    getb    r31, D_581320
+    getb    r31, dma_running
     cmpwi   r31, 0
     bne     .L_8FF8
-    getb    r31, D_581321
+    getb    r31, dma_flags
     rlwinm  r31, r31, 0, ~0x80
-    putb    r31, D_581321
+    putb    r31, dma_flags
     mftb    r31
     subf    r31, r30, r31
-    getw    r30, D_580E60
+    getw    r30, dma_wait_ticks
     add     r31, r31, r30
-    putw    r31, D_580E60
+    putw    r31, dma_wait_ticks
     pop     r2, r0, r30, r31
     blr
 

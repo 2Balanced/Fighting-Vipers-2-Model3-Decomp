@@ -4,9 +4,9 @@
 
 register Player *g asm("r14");
 
-extern short D_5813F4, D_5813F6;
-extern float D_580D58;
-extern int D_581738;
+extern short light_xang, light_yang;
+extern float arena_scale;
+extern int arena_view_bits;
 extern int D_B1C48[], D_B1C5C[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_mul(float *);
@@ -22,18 +22,18 @@ void arena_draw_wall_shadows(void)
 
     mtx_push();
     mtx_identity();
-    mtx_scale_x(D_580D58);
-    mtx_scale_z(D_580D58);
+    mtx_scale_x(arena_scale);
+    mtx_scale_z(arena_scale);
     mtx_mul(g->shadow_mtx[0]);
-    a = D_5813F6 + 0x4000;
-    if (D_5813F4 + 0x4000 > 0x8000)
+    a = light_yang + 0x4000;
+    if (light_xang + 0x4000 > 0x8000)
         mtx_turn_y(0x8000);
     for (i = 0; i < 4; i++) {
-        if (!(D_581738 & D_B1C5C[i]) & (a < 0x8000)) {
+        if (!(arena_view_bits & D_B1C5C[i]) & (a < 0x8000)) {
             mtx_push();
             mtx_move_z(-6.0f);
             pmg_draw_model(0x773);
-            if (!(D_581738 & D_B1C48[i]) & (a > 0x4000))
+            if (!(arena_view_bits & D_B1C48[i]) & (a > 0x4000))
                 pmg_draw_model(0x825);
             mtx_pop();
         }

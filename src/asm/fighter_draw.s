@@ -25,13 +25,13 @@ func    draw_fighter_if_shown
     lwz     r4, 0x28(r3)
     btst    r4, 5                           # CB DISP
     bne     .L_1255C
-    getb    r3, D_580F00
+    getb    r3, board_switches
     btst    r3, 3
     beq     .L_1257C
 .L_1255C:
     btst    r4, 6                           # CB FLUSH
     bne     .L_1258C
-    getw    r3, D_580E28
+    getw    r3, frame_count
     lbz     r4, 8(r14)
     andi.   r3, r3, 0x1
     cmpw    r3, r4
@@ -95,7 +95,7 @@ func    draw_fighter
     lbz     r19, 8(r14)
     slwi    r19, r19, 3
     bl      pmg_push_state
-    getw    r3, D_5813F0
+    getw    r3, game_flags
     btst    r3, 5
     bne     .L_12664
     bl      fighter_light
@@ -142,11 +142,11 @@ func    draw_fighter
     add     r3, r3, r4
     lhz     r3, 0(r3)
     li      r4, 0
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r4, 7, 0x3F80
     rlwimi  r2, r19, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     bl      pmg_draw_model
     lbz     r4, 0x6078(r14)
     lbz     r0, 0x6079(r14)
@@ -164,11 +164,11 @@ func    draw_fighter
     lhz     r4, 2(r4)
     add     r19, r19, r4
 .L_12758:
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r19, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     mr      r3, r18
     bl      pmg_draw_model
 .L_1277C:
@@ -185,7 +185,7 @@ func    draw_fighter
     bl      joint_draw
     bl      osage_draw_fighter
     bl      player_draw_cloth
-    getw    r2, D_581288
+    getw    r2, texture_offset
     li      r0, 0
     rlwimi  r2, r0, 7, 0x3F80
     li      r0, 0
@@ -193,22 +193,22 @@ func    draw_fighter
     li      r0, 0
     rlwimi  r2, r0, 14, 0x4000
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     bl      mtx_pop
     bl      mtx_push
     bl      mtx_identity
     bl      make_shadow_matrices
-    getw    r3, D_58FD90
+    getw    r3, cur_stage
     lbz     r4, 0x6E(r3)
     cmpwi   r4, 0
     beq     .L_12800
     bl      draw_fighter_shadow
 .L_12800:
     bl      pmg_pop_state
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_12824
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_12840
 .L_12824:
@@ -384,7 +384,7 @@ func    draw_armour_pieces
     beq     .L_12B08
     btst    r3, 2
     bne     .L_12B90
-    getb    r3, D_581452
+    getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_12B90
 .L_12B08:
@@ -416,11 +416,11 @@ func    draw_armour_pieces
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     mr      r3, r19
     bl      pmg_draw_model
 .L_12B90:
@@ -484,11 +484,11 @@ func    draw_fighter_shadow
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     mr      r3, r18
     bl      pmg_draw_model
     bl      mtx_pop
@@ -518,7 +518,7 @@ func    make_shadow_matrices
     addi    r3, r14, 0x6DB8
     bl      make_shadow_matrix
     getf    f1, D_110C30                    # 0.002
-    getf    f2, D_5813FC
+    getf    f2, stage_h
     fsubs   f1, f1, f2
     addi    r3, r14, 0x6DE8
     bl      make_shadow_matrix
@@ -529,7 +529,7 @@ func    make_shadow_matrices
 
 # Makes at r3 a matrix that flattens whatever is drawn with it onto the level plane at height f1,
 # along the light: the direction in the fighter's record, or in the scenes of the attract mode
-# D_580DCE and D_580DD0. Light from below counts as light from straight above.
+# demo_light_xang and demo_light_yang. Light from below counts as light from straight above.
 func    make_shadow_matrix
     enter
     pushf   f12, f13
@@ -540,15 +540,15 @@ func    make_shadow_matrix
     fmadds  f29, f23, f12, f29
     fmadds  f30, f24, f12, f30
     fmadds  f31, f25, f12, f31
-    getw    r3, D_5813F0
+    getw    r3, game_flags
     btst    r3, 5
     bne     .L_12DBC
     lhz     r16, 0x6E18(r14)
     lhz     r17, 0x6E1A(r14)
     b       .L_12DCC
 .L_12DBC:
-    geth    r16, D_580DCE
-    geth    r17, D_580DD0
+    geth    r16, demo_light_xang
+    geth    r17, demo_light_yang
 .L_12DCC:
     li32    r3, 0x8000
     cmpw    r16, r3

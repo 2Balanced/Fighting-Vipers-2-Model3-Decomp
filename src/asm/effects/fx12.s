@@ -89,7 +89,7 @@ func    fx12_draw_flash
     lwzx    r16, r3, r4
     cmpwi   r16, -1
     beq     .L_29008
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_28FC4
     addi    r4, r4, 4

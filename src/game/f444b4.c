@@ -11,7 +11,7 @@ typedef struct {
 register Player *g asm("r14");
 
 extern Chara *D_7F9CC[];
-extern unsigned char D_580F00;
+extern unsigned char board_switches;
 extern void player_set_hand(Chara *, HandPose *, short *, int *);
 
 /* Puts in the models of both hands. */
@@ -29,7 +29,7 @@ void player_set_hands(void)
     if (g->flag & 0x2000000) {
         player_set_hand(e, a, t[1], &g->models[11]);
         player_set_hand(e, b, t[0], &g->models[7]);
-        if (D_580F00 & 0x80) {
+        if (board_switches & 0x80) {
             if (g->left_hand >= 0)
                 g->models[7] = t[0][g->left_hand];
             if (g->right_hand >= 0)
@@ -38,7 +38,7 @@ void player_set_hands(void)
     } else {
         player_set_hand(e, a, t[0], &g->models[7]);
         player_set_hand(e, b, t[1], &g->models[11]);
-        if (D_580F00 & 0x80) {
+        if (board_switches & 0x80) {
             if (g->left_hand >= 0)
                 g->models[11] = t[1][g->left_hand];
             if (g->right_hand >= 0)

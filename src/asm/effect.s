@@ -54,7 +54,7 @@ func    effects_init
 .L_1FE58:
     stwu    r3, 4(r16)
     bdnz    .L_1FE58
-    getb    r6, D_58FD9F
+    getb    r6, stage_no
     andi.   r6, r6, 0x1F
     stb     r6, 0x44(r12)
     li      r7, 4
@@ -88,7 +88,7 @@ func    effects_move
     push    r12
     bl      effects_may_run
     bne     .L_1FF34
-    getb    r4, D_58FDA3
+    getb    r4, sko_state
     andis.  r0, r4, 0x1600
     bne     .L_1FF34
     lbz     r6, 0x44(r12)
@@ -113,17 +113,17 @@ func    effects_draw
     lwz     r4, 0x28(r5)
     btst    r4, 4                           # EFFECT OFF
     bne     .L_1FFE4
-    getw    r4, D_58FD4C
+    getw    r4, main_mode_mask
     andis.  r0, r4, 0xC00                   # SEL_INT, SEL_DSP
     bne     .L_1FFE4
-    getw    r4, D_58FD4C
+    getw    r4, main_mode_mask
     andis.  r0, r4, 0x3000                  # ADV_INT, ADV_DSP
     beq     .L_1FFB4
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andis.  r0, r4, 0x3C00
     bne     .L_1FFE4
 .L_1FFB4:
-    getb    r4, D_58FDA3
+    getb    r4, sko_state
     andis.  r0, r4, 0x1600
     bne     .L_1FFE4
     getw    r12, D_7514C
@@ -139,11 +139,11 @@ func    effects_draw
     return
 
 # Says in cr0 whether the effects run. They do (equal, bne is not taken) in the main states ADV,
-# GAME, CONTINUE, INTRUDE, ENDING, NAME and OVER, and in TEST while its sub-state (D_58FD99) is
+# GAME, CONTINUE, INTRUDE, ENDING, NAME and OVER, and in TEST while its sub-state (sub_mode) is
 # above 32. In the others they rest.
 func    effects_may_run
-    getw    r16, D_58FD4C
-    getb    r17, D_58FD99
+    getw    r16, main_mode_mask
+    getb    r17, sub_mode
     andi.   r18, r16, 0xC00                 # TEST_INT, TEST_DSP
     cmpwi   cr1, r17, 32
     crandc  4*cr1+eq, 4*cr1+gt, 4*cr0+eq
@@ -182,7 +182,7 @@ func    effects_call
     enter
     addi    r8, r12, 72
     addi    r12, r12, 276
-    getw    r9, D_58FD90
+    getw    r9, cur_stage
     lwz     r9, 0x20(r9)
     lbz     r4, 0(r9)
 .L_2008C:

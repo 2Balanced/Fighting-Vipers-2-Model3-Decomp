@@ -3,7 +3,7 @@
 # Effect 21, a moving part of the arena, in STORE
 #
 # Only in the arena STORE. A part of the arena that moves: eight models in turn, over and over,
-# until the piece with number 1 around the ring has been knocked down (D_581950).
+# until the piece with number 1 around the ring has been knocked down (knocked_pieces).
 
     .include "asm.inc"
     .include "model3.inc"
@@ -35,11 +35,11 @@ func    fx21_move
     return
 
 # Draws the part, the next of the eight models of D_127950, over and over, until it has been
-# knocked down (bit 1 of D_581950).
+# knocked down (bit 1 of knocked_pieces).
 func    fx21_draw
     enter
     bl      save_regs
-    getw    r3, D_581950
+    getw    r3, knocked_pieces
     btst    r3, 1
     bne     .L_2B9D0
     addr    r4, D_127950

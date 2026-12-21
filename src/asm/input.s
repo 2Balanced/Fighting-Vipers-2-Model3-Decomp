@@ -2,9 +2,9 @@
 # Buttons, switches and outputs
 #
 # Each reading of the buttons gives four words: held, just pressed, just released, and bits that
-# change with every press. The interrupt of a frame reads a set of its own (D_580EB0), for coins
-# and the test mode; the game's is D_580EA0. The analog inputs are read too, though the game has
-# no such controls.
+# change with every press. The interrupt of a frame reads a set of its own (irq_buttons), for
+# coins and the test mode; the game's is buttons_held. The analog inputs are read too, though the
+# game has no such controls.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -17,17 +17,17 @@ func    io_init
     putb    r3, IO_SERIAL_MODE
     li      r3, 0
     putb    r3, IO_SERIAL_CONTROL
-    putb    r3, D_580F04
+    putb    r3, board_outputs
     blr
 
-# Writes the output byte D_580F04: lamps and coin counters.
+# Writes the output byte board_outputs: lamps and coin counters.
 func    write_outputs
-    getb    r3, D_580F04
+    getb    r3, board_outputs
     putb    r3, IO_OUTPUT
     blr
 
 # Reads the buttons of both players and the system: held, pressed, released and toggled
-# (D_580EA0).
+# (buttons_held).
 func    read_buttons
     li      r7, 0
     putb    r7, IO_CONTROL
@@ -45,18 +45,18 @@ func    read_buttons
     or      r3, r3, r4
     or      r4, r5, r6
     nor     r7, r3, r4
-    getw    r3, D_580EA0
-    getw    r6, D_580EAC
+    getw    r3, buttons_held
+    getw    r6, buttons_toggled
     andc    r4, r7, r3
     andc    r5, r3, r7
     xor     r6, r6, r4
-    putw    r7, D_580EA0
-    putw    r4, D_580EA4
-    putw    r5, D_580EA8
-    putw    r6, D_580EAC
+    putw    r7, buttons_held
+    putw    r4, buttons_pressed
+    putw    r5, buttons_released
+    putw    r6, buttons_toggled
     blr
 
-# The same for the frame interrupt, to D_580EB0.
+# The same for the frame interrupt, to irq_buttons.
 func    read_buttons_frame
     li      r7, 0
     putb    r7, IO_CONTROL
@@ -74,44 +74,44 @@ func    read_buttons_frame
     or      r3, r3, r4
     or      r4, r5, r6
     nor     r7, r3, r4
-    getw    r3, D_580EB0
-    getw    r6, D_580EBC
+    getw    r3, irq_buttons
+    getw    r6, irq_buttons_toggled
     andc    r4, r7, r3
     andc    r5, r3, r7
     xor     r6, r6, r4
-    putw    r7, D_580EB0
-    putw    r4, D_580EB4
-    putw    r5, D_580EB8
-    putw    r6, D_580EBC
+    putw    r7, irq_buttons
+    putw    r4, irq_buttons_pressed
+    putw    r5, irq_buttons_released
+    putw    r6, irq_buttons_toggled
     blr
 
-# Reads the switches of the board: held, pressed, released and toggled (D_580F00). Without the
-# switch for debug displays only the upper two count.
+# Reads the switches of the board: held, pressed, released and toggled (board_switches). Without
+# the switch for debug displays only the upper two count.
 func    read_switches
     getb    r3, IO_SWITCHES
     nor     r3, r3, r3
-    getw    r2, D_591D14
+    getw    r2, debug_switches
     btst    r2, 22                          # debug displays
     bne     .L_4374
     andi.   r3, r3, 0xC0
 .L_4374:
-    getb    r4, D_580F00
-    getb    r5, D_580F03
+    getb    r4, board_switches
+    getb    r5, switches_toggled
     andc    r6, r3, r4
     andc    r7, r4, r3
     xor     r5, r5, r6
-    putb    r3, D_580F00
-    putb    r6, D_580F01
-    putb    r7, D_580F02
-    putb    r5, D_580F03
+    putb    r3, board_switches
+    putb    r6, board_switches_on
+    putb    r7, board_switches_off
+    putb    r5, switches_toggled
     blr
 
 # Reads the eight analog inputs into both tables at once. Left over: the game has no analog
 # controls.
 func    read_adc_once
     li      r8, 8
-    addr    r10, D_580EDC
-    addr    r9, D_580EBC
+    addr    r10, adc_history-4
+    addr    r9, vol0-4
     li      r3, 0
     putw    r3, IO_ADC
 .L_43D4:
@@ -128,8 +128,8 @@ func    read_adc_once
 # Reads the eight analog inputs and keeps the last values of each.
 func    read_adc
     li      r8, 8
-    addr    r10, D_580EE0
-    addr    r9, D_580EC0
+    addr    r10, adc_history
+    addr    r9, vol0
     li      r3, 0
     putw    r3, IO_ADC
 .L_441C:

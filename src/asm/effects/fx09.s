@@ -28,7 +28,7 @@ func    fx09_init
     stwu    r3, 4(r29)
     bdnz    .L_28638
     li      r3, 0
-    putb    r3, D_5817FE
+    putb    r3, fx09_count
     mr      r29, r12
     li      r16, 3
 .L_28654:
@@ -43,18 +43,19 @@ func    fx09_init
     return
 
 # Fills the records of the pictures, 24 bytes each, from the table D_126F38, 20 bytes each: place,
-# size, angle, and which of the two films runs. The last one has -1 at 0x12. D_5817FE counts them.
+# size, angle, and which of the two films runs. The last one has -1 at 0x12. fx09_count counts
+# them.
 func    fx09_move
     enter
     bl      save_regs
     li      r3, 0
-    putb    r3, D_5817FE
+    putb    r3, fx09_count
     addr    r28, D_126F38
     mr      r29, r12
 .L_286AC:
-    getb    r3, D_5817FE
+    getb    r3, fx09_count
     addi    r3, r3, 1
-    putb    r3, D_5817FE
+    putb    r3, fx09_count
     lfs     f1, 0(r28)
     lfs     f2, 4(r28)
     lfs     f3, 8(r28)
@@ -76,12 +77,12 @@ func    fx09_move
     bl      restore_regs
     return
 
-# Draws all the pictures, D_5817FE of them.
+# Draws all the pictures, fx09_count of them.
 func    fx09_draw
     enter
     bl      save_regs
     mr      r29, r12
-    getb    r30, D_5817FE
+    getb    r30, fx09_count
 .L_28738:
     bl      fx09_draw_picture
     addi    r29, r29, 24
@@ -110,7 +111,7 @@ func    fx09_draw_picture
     lwzx    r16, r3, r4
     b       .L_287F8
 .L_287A8:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_287F8
     addi    r4, r4, 4
@@ -125,7 +126,7 @@ func    fx09_draw_picture
     lwzx    r16, r3, r4
     b       .L_287F8
 .L_287E0:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_287F8
     addi    r4, r4, 4
@@ -151,14 +152,14 @@ func    fx09_draw_picture
 func    fx09_draw_at_variables
     enter
     bl      mtx_push
-    getf    f29, D_58175C
-    getf    f30, D_581760
-    getf    f31, D_581764
-    geth    r17, D_5817F8
+    getf    f29, fx_xpos
+    getf    f30, fx_ypos
+    getf    f31, fx_zpos
+    geth    r17, fx_ang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getf    f1, D_581768
-    getf    f2, D_58176C
+    getf    f1, fx_x_scale
+    getf    f2, fx_y_scale
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     addi    r3, r16, 0

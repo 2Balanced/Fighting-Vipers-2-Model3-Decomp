@@ -10,8 +10,8 @@ extern void mtx_push(void);
 extern void mtx_identity(void);
 extern void mtx_pop(void);
 
-extern Trail D_407368[][11];
-extern RamObject D_4065A8[][11];
+extern Trail trail_records[][11];
+extern RamObject trail_objects[][11];
 
 /* Draws the trails of one fighter. */
 void player_draw_trails(Player *p)
@@ -24,7 +24,7 @@ void player_draw_trails(Player *p)
     mtx_push();
     mtx_identity();
     for (i = 0; i < 11; i++)
-        if (D_407368[idx][i].on)
-            pmg_draw_node_matrix(&D_4065A8[idx][i]);
+        if (trail_records[idx][i].on)
+            pmg_draw_node_matrix(&trail_objects[idx][i]);
     mtx_pop();
 }

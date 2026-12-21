@@ -3,9 +3,9 @@
 
 extern Floor D_B1A38[];
 extern int D_B1C34[];
-extern unsigned char D_58FD9F;
-extern float D_580D58;
-extern int D_581738;
+extern unsigned char stage_no;
+extern float arena_scale;
+extern int arena_view_bits;
 
 extern void mtx_push(void);
 extern void mtx_scale_x(float);
@@ -19,13 +19,13 @@ void arena_draw_posts(void)
 {
     unsigned char i = 0;
 
-    if (D_B1A38[D_58FD9F].post >= 0) {
+    if (D_B1A38[stage_no].post >= 0) {
         mtx_push();
-        mtx_scale_x(D_580D58);
-        mtx_scale_z(D_580D58);
+        mtx_scale_x(arena_scale);
+        mtx_scale_z(arena_scale);
         for (; i <= 3; i++) {
-            if (D_581738 & D_B1C34[i])
-                pmg_draw_model(D_B1A38[D_58FD9F].post);
+            if (arena_view_bits & D_B1C34[i])
+                pmg_draw_model(D_B1A38[stage_no].post);
             mtx_turn_y(0x4000);
         }
         mtx_pop();

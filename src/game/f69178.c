@@ -3,8 +3,8 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern unsigned char D_581452;
-extern RamObject D_4730A0[], D_473048[];
+extern unsigned char round_end;
+extern RamObject mirror_objects[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern float ground_height(float, float);
 extern void mtx_move_y(float);
@@ -20,7 +20,7 @@ void armor_draw_pieces(signed char n)
     signed char cnt;
     short id;
 
-    if (D_581452 == 3 && n != 0)
+    if (round_end == 3 && n != 0)
         return;
     p = g->pieces;
     if (g->armor_flag & 4) {
@@ -37,7 +37,7 @@ void armor_draw_pieces(signed char n)
             continue;
         }
         if ((int)p->flag & 2) {
-            if (n == 1 || ((int)p->flag & 4) || D_581452 == 3) {
+            if (n == 1 || ((int)p->flag & 4) || round_end == 3) {
                 p++;
                 continue;
             }
@@ -51,9 +51,9 @@ void armor_draw_pieces(signed char n)
             id = p->shadow;
         }
         if (g->chara == 4 && (((int)p->flag >> 11) & 1) && n == 0) {
-            mtx_mul(&D_4730A0[g->no]);
+            mtx_mul(mirror_objects[g->no].mtx);
             model_set_texture_offset(0, g->no * 8, 0);
-            pmg_draw_node_matrix(&D_473048[g->no]);
+            pmg_draw_node_matrix(&mirror_objects[g->no]);
         } else {
             mtx_mul(p);
             model_set_texture_offset(0, g->no * 8, 0);

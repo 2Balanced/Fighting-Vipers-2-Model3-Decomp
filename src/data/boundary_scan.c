@@ -4,7 +4,7 @@
    jtag_self_test sends patterns of 2,604 bits through the JTAG chain of the chips and
    compares what comes back with the answer, wherever the mask has a 1. The answer to a
    pattern comes out while the next one goes in, so entry i of the answers belongs to pattern
-   i - 1. Boards with other chips (bits 8 to 11 of D_580CA4 are 5) have two chains with
+   i - 1. Boards with other chips (bits 8 to 11 of chip_revisions are 5) have two chains with
    tables of their own. */
 
 /* Which of the bits that come back count. */

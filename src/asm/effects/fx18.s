@@ -77,14 +77,14 @@ func    fx18_start_or_end
 func    fx18_draw
     enter
     bl      save_regs
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2B27C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2B29C
 .L_2B27C:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2B29C
     mr      r29, r12
@@ -116,7 +116,7 @@ func    fx18_draw_flash
     sth     r7, 2(r29)
     b       .L_2B358
 .L_2B2FC:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2B314
     addi    r4, r4, 4

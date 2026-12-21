@@ -2,14 +2,14 @@
 #include "camera.h"
 
 extern Camera *D_7515C;
-extern unsigned char D_580B49, D_580B48, D_580B4C[], D_58FD9B;
+extern unsigned char name_letter_step, name_letter_no, name_letters[], sub_mode_request;
 
 /* Name entry, first state. */
 void name_entry_init(void)
 {
     D_7515C->cam_mode = 0x22;
-    D_580B49 = 0;
-    D_580B48 = 0;
-    D_580B4C[D_580B48] = 0;
-    D_58FD9B = 1;
+    name_letter_step = 0;
+    name_letter_no = 0;
+    name_letters[name_letter_no] = 0;
+    sub_mode_request = 1;
 }

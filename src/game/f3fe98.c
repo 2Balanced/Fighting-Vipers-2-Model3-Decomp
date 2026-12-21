@@ -9,11 +9,11 @@ register Player *g asm("r14");
 
 extern Chara *D_7F9CC[];
 extern PartModel D_7FC7C[], D_7FB64[];
-extern float D_5813E8;
-extern char *D_580D10;
-extern int D_580CF8;
-extern unsigned char D_580CAB, D_58FDAF;
-extern unsigned char D_5818F6[];
+extern float stage_gravity;
+extern char *key_pool_used;
+extern int key_pool;
+extern unsigned char load_for_demo, smooth_wait;
+extern unsigned char raxel_guitar_2[];
 extern Settings D_120520;
 
 extern void skeleton_build(int, int, Node *, int);
@@ -36,7 +36,7 @@ void player_load_chara(void)
     g->chara_data = p;
     g->moves = p->moves;
     g->jump_reach = p->jump_reach;
-    g->own_gravity = p->gravity * D_5813E8;
+    g->own_gravity = p->gravity * stage_gravity;
     g->recovery_frame = p->recovery_frame;
     g->places = (int)p->places;
     g->ball_count = p->ball_count;
@@ -50,8 +50,8 @@ void player_load_chara(void)
     g->throw_dist_back = 1.3f;
     g->f168 = 1.8f;
     g->b5D52 = 1;
-    D_580D10 = ((char *)&g->keys_used);
-    D_580CF8 = (int)g->keys;
+    key_pool_used = ((char *)&g->keys_used);
+    key_pool = (int)g->keys;
     g->joints = (int)p->joints;
     a = (int)p->joints;
     b = a + 0x7BC;
@@ -59,9 +59,9 @@ void player_load_chara(void)
     skeleton_build(0x21, 2, g->weapon_nodes, b);
     skeleton_set_parents(g->nodes, 0);
     skeleton_set_parents(g->weapon_nodes, 0);
-    if (D_580CAB == 0)
+    if (load_for_demo == 0)
         player_make_stances();
-    D_58FDAF = 0xA;
+    smooth_wait = 0xA;
     player_set_armor_values();
     player_set_models(p);
     g->chest_model = p->chest_model;
@@ -70,7 +70,7 @@ void player_load_chara(void)
     s = p->parts;
     if (g->chara == 0xA && (D_120520.bike_logo == 0 || D_120520.country != 0))
         s = D_7FC7C;
-    else if (g->chara == 2 && D_5818F6[g->no] != 0)
+    else if (g->chara == 2 && raxel_guitar_2[g->no] != 0)
         s = D_7FB64;
     fill_word_block(d, 0x58, -1);
     if (s != (PartModel *)-1) {
@@ -83,7 +83,7 @@ void player_load_chara(void)
     } else {
         g->s5FBC = 0;
     }
-    if (D_580CAB == 0) {
+    if (load_for_demo == 0) {
         g->flag |= 0x400;
         set_motion(g->moves->stand);
     }

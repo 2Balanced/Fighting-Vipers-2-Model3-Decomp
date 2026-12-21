@@ -16,7 +16,7 @@
 func    fx03_setup
     blr
 
-# Clears the clouds of both fighters and what was asked for (0x5E3C of their records). D_581754,
+# Clears the clouds of both fighters and what was asked for (0x5E3C of their records). smk_scale,
 # the size of the clouds of a slide, becomes 0.6.
 func    fx03_init
     enter
@@ -30,7 +30,7 @@ func    fx03_init
     stwu    r3, 4(r29)
     bdnz    .L_25A34
     getf    f1, D_1256E0                    # 0.6
-    putf    f1, D_581754
+    putf    f1, smk_scale
     li      r3, 0
     stw     r3, 0x5E3C(r14)
     stw     r3, 0x5E3C(r15)
@@ -43,7 +43,7 @@ func    fx03_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_25AC8
     mr      r29, r12
@@ -62,9 +62,9 @@ func    fx03_move
 # Starts the clouds of dust of the fighter r15, at most ten at a time, on the floor under the
 # fighter. Bit 2 of 0x5E3C (a hard fall) asks for one; bits 3 and 4 (a slide) ask for a row of
 # them, and D_1256E4 or D_125724 tell after how many frames a new one comes and which film it
-# shows. All of them are cleared when nothing is asked for or while D_58188F is set.
+# shows. All of them are cleared when nothing is asked for or while fx_clear_asked is set.
 func    fx03_update_pool
-    getb    r3, D_58188F
+    getb    r3, fx_clear_asked
     cmpwi   r3, 0
     bne     .L_25C44
     lwz     r5, 0x5E3C(r15)
@@ -177,14 +177,14 @@ func    fx03_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_25CB0
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_25CF0
 .L_25CB0:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_25CF0
     getw    r14, D_7511C
@@ -203,7 +203,7 @@ func    fx03_draw
 # Draws the clouds of the fighter r15, ten at most: each shows the next model of its film, up to
 # the -1 at its end. They are turned the way the body of the other one, r14, lies (from its part 3
 # to its part 0), half a turn further if bit 4 of 0x5E3C is set. A hard fall has the film
-# D_125818. The film D_1257F4 is drawn at D_581754 times its size.
+# D_125818. The film D_1257F4 is drawn at smk_scale times its size.
 func    fx03_draw_clouds
     enter
     bl      mtx_push
@@ -253,7 +253,7 @@ func    fx03_draw_clouds
     addr    r3, D_1257F4
     cmpw    r20, r3
     bne     .L_25DEC
-    getf    f12, D_581754
+    getf    f12, smk_scale
     fmr     f1, f12
     fmr     f2, f12
     fmr     f3, f12
@@ -276,7 +276,7 @@ func    fx03_draw_clouds
 .L_25E20:
     addi    r3, r20, 0
     bl      pmg_draw_model
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_25E40
     addi    r21, r21, 4
@@ -327,7 +327,7 @@ entry   D_125774
     .4byte  2715, 2714, 2708, 2707, 2709, 2718, 2721, 2720
     .4byte  2723, 2722, 2726, 2724, 2717, 2716, 2719, -1
 
-# A shorter one, drawn at D_581754 times its size.
+# A shorter one, drawn at smk_scale times its size.
 # Used by fx03_draw_clouds.
 entry   D_1257F4
     .4byte  2697, 2695, 2701, 2699, 2705, 2703, 2727, 2725

@@ -7,7 +7,7 @@ register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_5813E8, D_5813F8, D_581400, D_5817F4;
+extern float stage_gravity, stage_x, cage_height, coma_step;
 extern int set_motion(unsigned short);
 extern void player_take_off(int, int), sound_play_game(int), play_char_sound_noted(int);
 extern void act_stand(void), jump_off_wall(void);
@@ -107,22 +107,22 @@ void act_jump(void)
         g->mot_kind &= ~0x40000000;
         g->acc.x = g->acc.y = g->acc.z = 0;
         g->blow_spd.x = g->blow_spd.y = g->blow_spd.z = 0;
-        g->gravity = !(f & 0x28000000) ? g->own_gravity : D_5813E8;
+        g->gravity = !(f & 0x28000000) ? g->own_gravity : stage_gravity;
         if (no != 0 && no != g->mot_num)
             set_motion(no);
         if (f & 0x800000) {
             float pt[4][2];
             float d[4];
             float x, z, lim, min;
-            float v = (float)(D_581400 + 0.8) * 2 / 40.0f;
+            float v = (float)(cage_height + 0.8) * 2 / 40.0f;
             unsigned char i, k;
 
             g->turn_flag = 4;
             g->gravity = g->own_gravity;
-            g->spd.y = D_5813E8 * 0.25 * 40.0 + v;
+            g->spd.y = stage_gravity * 0.25 * 40.0 + v;
             x = g->pos.x;
             z = g->pos.z;
-            lim = D_5813F8;
+            lim = stage_x;
             pt[0][1] = pt[3][0] = -lim;
             pt[2][1] = pt[1][0] = lim;
             pt[0][0] = pt[2][0] = g2->old_pos.x;
@@ -248,7 +248,7 @@ void act_jump(void)
 
                 x = g->pos.x;
                 k = 1.0f / k;
-                k *= D_5817F4;
+                k *= coma_step;
                 dx = g->target.x;
                 dx -= g->gpos.x;
                 dz = g->target.z;

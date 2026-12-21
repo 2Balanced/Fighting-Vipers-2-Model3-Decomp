@@ -1,5 +1,5 @@
 /* FUNC 0x612D0 0x168 */
-extern int D_274634, D_58FD54;
+extern int D_274634, mode_timer;
 extern unsigned char D_120557;
 extern unsigned short D_151200[], D_151784[], D_151BE8[], D_15204C[], D_1524B0[];
 extern unsigned short D_22BFEC[], D_22C5B0[], D_22CA14[], D_22CE78[], D_22D2DC[];
@@ -10,7 +10,7 @@ extern void draw_tiles();
 void draw_super_ko_page(void)
 {
     D_274634 = 1;
-    switch (D_58FD54) {
+    switch (mode_timer) {
     case 0x800:
         clear_text_layer();
         if (D_120557 == 0) {
@@ -40,6 +40,6 @@ void draw_super_ko_page(void)
             draw_tiles(D_22D2DC, 0x20, 0xB, 0x18, 0);
         break;
     }
-    if (D_58FD54 > 0x400 && D_58FD54 < 0x600)
+    if (mode_timer > 0x400 && mode_timer < 0x600)
         draw_super_ko_discs();
 }

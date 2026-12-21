@@ -8,9 +8,9 @@ register Task *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern char D_30EDCC[];
-extern int D_300000[81], D_300144[81];
-extern int D_580BF8[], D_580BEC;
+extern char text_layer[];
+extern int jtag_mask_none[81], jtag_mask_all[81];
+extern int chip_polygon[], jtag_other_chips;
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void jtag_scan();
@@ -30,27 +30,27 @@ void test_rom_checksums(unsigned short *sums, char **names)
 
     while (next_test_value("Checksum ROM", D_2742DC) == 0) {
         top = 0x800000;
-        m = jtag_mode_word(0x77, 0x86000, D_580BF8);
+        m = jtag_mode_word(0x77, 0x86000, chip_polygon);
         p = buf;
         for (i = 0; i < 8; i++) {
             arg[0] = (i << 24) | 0x100000;
-            jtag_scan(res, arg, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
             arg[0] = 0x700000;
-            jtag_scan(res, arg, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
             for (j = 0; j < 32; j++)
                 wait_vblank();
             arg[0] = 0x700000;
-            jtag_scan(res, arg, D_300000, D_580BEC + 0x20, 0, 0, 0x16, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x16, 5, chip_polygon);
             lo = res[0] & 0xFFFF;
             hi = (res[0] >> 16) & 0xFFFF;
             arg[0] = (i << 24) | 0x800000;
-            jtag_scan(res, arg, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
             arg[0] = top;
-            jtag_scan(res, arg, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
             for (j = 0; j < 32; j++)
                 wait_vblank();
             arg[0] = top;
-            jtag_scan(res, arg, D_300000, D_580BEC + 0x20, 0, 0, 0x16, 5, D_580BF8);
+            jtag_scan(res, arg, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x16, 5, chip_polygon);
             lo += res[0] & 0xFFFF;
             hi += (res[0] >> 16) & 0xFFFF;
             *p++ = lo & 0xFFFF;
@@ -58,11 +58,11 @@ void test_rom_checksums(unsigned short *sums, char **names)
         }
         for (k = 0; k < 16; k++) {
             if (*sums++ == buf[k])
-                draw_text("GOOD", D_30EDCC, 0x27, k * 2 + 9, 0, 0);
+                draw_text("GOOD", text_layer, 0x27, k * 2 + 9, 0, 0);
             else
-                draw_text("BAD ", D_30EDCC, 0x27, k * 2 + 9, 0, 0);
-            draw_text(*names++, D_30EDCC, 0xF, k * 2 + 9, 0, 0);
+                draw_text("BAD ", text_layer, 0x27, k * 2 + 9, 0, 0);
+            draw_text(*names++, text_layer, 0xF, k * 2 + 9, 0, 0);
         }
-        jtag_mode_word(0x77, m, D_580BF8);
+        jtag_mode_word(0x77, m, chip_polygon);
     }
 }

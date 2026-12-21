@@ -7,7 +7,7 @@
 # was hit, spread at random around the direction of the blow, and last a fixed number of frames.
 # 0x5DC2 of the fighter who struck asks for them, the bits of 0x5DC0 choose colour, speed and
 # number. In the replay after a match and in the ending they start from a place kept with
-# D_581A0C.
+# fx00_state.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -32,32 +32,32 @@ func    fx01_init
     stwu    r3, 4(r29)
     bdnz    .L_24B18
     li      r3, 34
-    putw    r3, D_58173C
-    putw    r3, D_581740
+    putw    r3, fx01_max_1
+    putw    r3, fx01_max_2
     li      r3, 24
-    puth    r3, D_581744
+    puth    r3, fx01_time
     getf    f1, D_1255E0                    # 0.7
-    putf    f1, D_581748
+    putf    f1, fx01_scale
     getf    f1, D_1255E4                    # 0.006
-    putf    f1, D_58174C
+    putf    f1, fx01_xz_spd
     getf    f1, D_1255E8                    # 0.001
-    putf    f1, D_581750
+    putf    f1, fx01_y_spd
     getf    f1, D_1255EC                    # 0.04
-    putf    f1, D_581860
+    putf    f1, hit_spd
     getf    f1, D_1255F0                    # 0.8
-    putf    f1, D_58185C
+    putf    f1, hit_scale
     getf    f1, D_1255F4                    # 0.94
-    putf    f1, D_581908
+    putf    f1, fx01_slow_down
     bl      restore_regs
     return
 
 # Moves the pieces that fly off at a hit, for both fighters, unless the game is stopped. Bit 1 of
 # the request 0x5DC0 chooses between two lists of models, bit 3 gives 34 pieces instead of 20. New
 # ones start while 0x5DC2 isn't 0; in the ending and in a replay while the halfword at 0x10 of the
-# fighter's entry in D_581A0C is 4.
+# fighter's entry in fx00_state is 4.
 func    fx01_move
     enter
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_24D78
     bl      save_regs
@@ -72,18 +72,18 @@ func    fx01_move
     addr    r10, D_125630
 .L_24C10:
     stw     r10, 0x5DBC(r14)
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_24C4C
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_24C64
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r3                      # REPLAY_INT, REPLAY_DSP
     beq     .L_24C64
 .L_24C4C:
-    getw    r25, D_581A0C
+    getw    r25, fx00_state
     lhz     r7, 0x10(r25)
     cmpwi   r7, 4
     beq     .L_24C70
@@ -93,17 +93,17 @@ func    fx01_move
     cmpwi   r4, 0
     beq     .L_24C98
 .L_24C70:
-    geth    r5, D_581744
+    geth    r5, fx01_time
     li      r4, 34
     lhz     r3, 0x5DC0(r14)
     btst    r3, 3
     bne     .L_24C94
     addi    r4, r4, -14
-    putw    r4, D_58173C
+    putw    r4, fx01_max_1
 .L_24C94:
     bl      fx01_request_sparks
 .L_24C98:
-    getw    r26, D_58173C
+    getw    r26, fx01_max_1
     bl      fx01_update_effects
     getw    r14, D_75120
     getw    r15, D_7511C
@@ -116,13 +116,13 @@ func    fx01_move
     addr    r10, D_125630
 .L_24CD8:
     stw     r10, 0x5DBC(r14)
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_24D14
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_24D28
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r3                      # REPLAY_INT, REPLAY_DSP
     beq     .L_24D28
@@ -137,17 +137,17 @@ func    fx01_move
     cmpwi   r4, 0
     beq     .L_24D5C
 .L_24D34:
-    geth    r5, D_581744
+    geth    r5, fx01_time
     li      r4, 34
     lhz     r3, 0x5DC0(r14)
     btst    r3, 3
     bne     .L_24D58
     addi    r4, r4, -14
-    putw    r4, D_581740
+    putw    r4, fx01_max_2
 .L_24D58:
     bl      fx01_request_sparks
 .L_24D5C:
-    getw    r26, D_581740
+    getw    r26, fx01_max_2
     bl      fx01_update_effects
     pop     r14, r15
     bl      restore_regs
@@ -169,15 +169,15 @@ func    fx01_request_sparks
     bdnz    .L_24D9C
     blr
 
-# Starts the new ones of the r26 pieces at r29, moves them all, and lowers D_581858 by 0.02 until
-# it is 0.
+# Starts the new ones of the r26 pieces at r29, moves them all, and lowers fx01_spark_scale by
+# 0.02 until it is 0.
 func    fx01_update_effects
     enter
     mr      r30, r29
     bl      fx01_start_sparks
     mr      r30, r29
     bl      fx01_move_effects
-    getf    f2, D_581858
+    getf    f2, fx01_spark_scale
     lfs     f1, FLT_0(0)
     getf    f3, D_1255F8                    # 0.02
     fsubs   f2, f2, f3
@@ -185,7 +185,7 @@ func    fx01_update_effects
     bgt     .L_24DF0
     fmr     f2, f1
 .L_24DF0:
-    putf    f2, D_581858
+    putf    f2, fx01_spark_scale
     return
 
 # Starts the sparks that are waiting (bit 1 of 0x1C) among the r26 records of 72 bytes at r30.
@@ -206,8 +206,8 @@ func    fx01_start_sparks
     btst    r3, 0
     beq     .L_24E4C
     ori     r4, r4, 0x4
-    getf    f12, D_581860
-    getf    f1, D_58185C
+    getf    f12, hit_spd
+    getf    f1, hit_scale
 .L_24E4C:
     btst    r3, 3
     beq     .L_24E68
@@ -228,14 +228,14 @@ func    fx01_start_sparks
     getf    f1, D_125610                    # 0.8
 .L_24EA0:
     sth     r4, 0x1C(r30)
-    putf    f1, D_581858
-    getw    r3, D_58FD4C
+    putf    f1, fx01_spark_scale
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_24F04
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_24EE4
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r3                      # REPLAY_INT, REPLAY_DSP
     bne     .L_24F04
@@ -390,8 +390,8 @@ func    fx01_dir_to_angles
     return
 
 # Returns a random vector in f1 to f3, made from the bits of one random number: -0.16 to 0.15 each
-# (y -0.07 to 0.08), times a factor that also depends on the number and on D_58174C (x and z) or
-# D_581750 (y).
+# (y -0.07 to 0.08), times a factor that also depends on the number and on fx01_xz_spd (x and z)
+# or fx01_y_spd (y).
 func    fx01_random_vector
     enter
     bl      rand_next
@@ -411,8 +411,8 @@ func    fx01_random_vector
     andi.   r10, r3, 0xFF
     addi    r10, r10, 31
     itof    f4, r10
-    getf    f5, D_58174C
-    getf    f7, D_581750
+    getf    f5, fx01_xz_spd
+    getf    f7, fx01_y_spd
     getf    f6, D_12561C                    # 4.0
     fdivs   f7, f7, f6
     fdivs   f5, f5, f6
@@ -465,7 +465,7 @@ func    fx01_add_scaled_dir
     blr
 
 # Moves the r26 pieces from r30 on and counts down how long each still lasts. With bit 1 of 0x5DC0
-# their speed is multiplied by D_581908 each time.
+# their speed is multiplied by fx01_slow_down each time.
 func    fx01_move_effects
     enter
 .L_25394:
@@ -492,7 +492,7 @@ func    fx01_move_effects
     lhz     r3, 0x5DC0(r14)
     btst    r3, 1
     beq     .L_25408
-    getf    f7, D_581908
+    getf    f7, fx01_slow_down
     fmuls   f4, f4, f7
     fmuls   f5, f5, f7
     fmuls   f6, f6, f7
@@ -512,39 +512,40 @@ func    fx01_move_effects
     bne-    .L_25394
     return
 
-# Draws the sparks of both players, unless D_581746 is set: r27 = how many (D_58173C, D_581740; 4
-# fewer of the kind with bit 3), r28 = how long they last (D_581744), f15 = their size (D_581748).
+# Draws the sparks of both players, unless hit_tobi_off is set: r27 = how many (fx01_max_1,
+# fx01_max_2; 4 fewer of the kind with bit 3), r28 = how long they last (fx01_time), f15 = their
+# size (fx01_scale).
 func    fx01_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_581746
+    getb    r3, hit_tobi_off
     cmpwi   r3, 0
     bne     .L_254EC
     getw    r14, D_7511C
     getw    r15, D_75120
     mr      r29, r12
-    getf    f15, D_581748
-    getw    r27, D_58173C
+    getf    f15, fx01_scale
+    getw    r27, fx01_max_1
     lhz     r3, 0x1C(r29)
     btst    r3, 3
     beq     .L_2549C
     addi    r27, r27, -4
 .L_2549C:
-    geth    r28, D_581744
+    geth    r28, fx01_time
     bl      fx01_draw_sparks
     getw    r14, D_75120
     getw    r15, D_7511C
     mr      r29, r12
     addi    r29, r29, 36
-    getf    f15, D_581748
-    getw    r27, D_581740
+    getf    f15, fx01_scale
+    getw    r27, fx01_max_2
     lhz     r3, 0x1C(r29)
     btst    r3, 3
     beq     .L_254E0
     addi    r27, r27, -4
 .L_254E0:
-    geth    r28, D_581744
+    geth    r28, fx01_time
     bl      fx01_draw_sparks
 .L_254EC:
     pop     r14, r15
@@ -622,7 +623,7 @@ func    fx01_draw_sparks
     bl      mtx_rot_y
     lhz     r3, 0x22(r29)
     bl      mtx_rot_z
-    getf    f1, D_581858
+    getf    f1, fx01_spark_scale
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -633,7 +634,7 @@ func    fx01_draw_sparks
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getb    r5, D_5818F3
+    getb    r5, laser_on
     btst    r5, 0
     beq     .L_25664
     lhz     r3, 0x1C(r29)

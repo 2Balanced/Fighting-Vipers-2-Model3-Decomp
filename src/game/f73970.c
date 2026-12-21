@@ -7,9 +7,9 @@
    (demo_draw_fighter_things only). */
 /* FLAGS -O2 -mcpu=603 -ffixed-44 -ffixed-45 -ffixed-52 -ffixed-53 -ffixed-54 -ffixed-55 -ffixed-56 -ffixed-57 -ffixed-58 -ffixed-59 -ffixed-60 -ffixed-61 -ffixed-62 -ffixed-63 -fcall-used-46 -fcall-used-47 -fcall-used-48 -fcall-used-49 -fcall-used-50 -fcall-used-51 */
 
-extern unsigned char D_580E08, D_292916, D_580F00;
-extern Scene *D_580DF0;
-extern Player *D_580DF8;
+extern unsigned char demo_state, D_292916, board_switches;
+extern Scene *demo_scene;
+extern Player *demo_fighter;
 extern Thing *D_293494[];
 extern float D_2928F0, D_2928F4, D_2928F8, D_2928FC;
 extern unsigned short D_292904, D_292906, D_292908;
@@ -23,16 +23,16 @@ extern void pmg_draw_model();
 /* Film: draws the models that go with the fighter of the scene. */
 void demo_draw_fighter_things(void)
 {
-    Thing **p = D_580DF0->more;
+    Thing **p = demo_scene->more;
 
-    if (D_580E08 == 0)
+    if (demo_state == 0)
         return;
-    if (D_292916 != 0 && D_580DF0->fighter == 0xB)
+    if (D_292916 != 0 && demo_scene->fighter == 0xB)
         p = D_293494;
     while (*p != 0) {
         mtx_push();
         mtx_identity();
-        if (D_580F00 & 1) {
+        if (board_switches & 1) {
             mtx_translate((*p)->pos.x + D_2928F4, (*p)->pos.y + D_2928F8, (*p)->pos.z + D_2928FC);
             mtx_turn_z((*p)->zang + D_292904);
             mtx_turn_y((*p)->yang + D_292906);
@@ -54,7 +54,7 @@ void demo_draw_fighter_things(void)
             }
         }
         if ((*p)->by_fighter == 1)
-            model_set_texture_offset(0, D_580DF8->no * 8, -1);
+            model_set_texture_offset(0, demo_fighter->no * 8, -1);
         pmg_draw_model((*p)->model);
         mtx_pop();
         p++;

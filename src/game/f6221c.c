@@ -3,8 +3,8 @@
 
 register Cpu *cur asm("r12");
 
-extern int D_58FD4C, D_581428;
-extern unsigned char D_58145C;
+extern int main_mode_mask, cpu_difficulty;
+extern unsigned char match_no;
 extern const signed char D_B1890[][10];
 extern CpuLevel D_82F88[];
 extern void cpu_end_mode(void), cpu_stop_sequence(void);
@@ -14,8 +14,8 @@ void cpu_init(void)
 {
     int n;
 
-    n = D_B1890[D_581428][D_58145C - 1];
-    if (D_58FD4C & 0x30000000)
+    n = D_B1890[cpu_difficulty][match_no - 1];
+    if (main_mode_mask & 0x30000000)
         n = 0x1F;
     cur->cpu_flag = 0;
     cur->old_cpu_flag = 0;

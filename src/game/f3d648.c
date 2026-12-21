@@ -1,11 +1,11 @@
 /* FUNC 0x3D648 0x3C */
 extern void fill_word_block(void *, int, int);
-extern char D_F1000000[];
-extern int D_F110003C;
+extern char TILE_RAM[];
+extern int TILE_COLORS[];
 
 /* Makes the first tile empty again. */
 void tilemap_set_tile_0_empty(void)
 {
-    fill_word_block(D_F1000000, 0x10, 0);
-    D_F110003C = 0;
+    fill_word_block(TILE_RAM, 0x10, 0);
+    TILE_COLORS[15] = 0;
 }

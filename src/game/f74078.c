@@ -1,8 +1,8 @@
 /* FUNC 0x74078 0x1D0 */
 #include "skeleton.h"
 
-extern int D_591D14;
-extern unsigned char D_58FD9F, D_581456;
+extern int debug_switches;
+extern unsigned char stage_no, round_no;
 extern unsigned short D_292918;
 extern short D_29291A;
 extern void object_make_pose(Object *);
@@ -19,14 +19,14 @@ void object_draw(Object *p)
     int i;
 
     object_make_pose(p);
-    if (!(D_591D14 & 0x4000000)) {
+    if (!(debug_switches & 0x4000000)) {
         if (p->frame < p->length)
             p->frame++;
-        else if (D_58FD9F != 2 || D_581456 != 2)
+        else if (stage_no != 2 || round_no != 2)
             p->frame = 1;
         else
             p->frame = p->length;
-        if (D_58FD9F == 2 && D_581456 == 2) {
+        if (stage_no == 2 && round_no == 2) {
             int n = p->frame;
             int t = D_292918;
 

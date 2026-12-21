@@ -1,0 +1,833 @@
+# Fighting Vipers 2, Rev A: variables and tables.
+#
+# address  name  type  what it holds
+#   The type is the right one, with the structures of include/; the declarations in the C files
+#   differ from it where the compiler needs that. [] is an array of unknown length.
+#   D_<address> has no name because nothing shows what it is for; what is known stands beside it.
+#   UPPER-CASE names are places of the board and of the CROMs.
+# No source file defines a variable in memory, so its address stands only here: the build and the
+# tools take it from this list. Renaming one here means renaming it in the sources too.
+0x300000 jtag_mask_none u32[81] All bits 0, for jtag_scan: the chip keeps what it has
+0x300144 jtag_mask_all u32[81] All bits 1, for jtag_scan: the chip takes the new bits
+0x300288 jtag_zeros u32[81] All bits 0, for jtag_scan: the bits to send
+0x3003CC model_addresses s32[10000] Where each model is in the graphics board's polygon memory; -1 if it isn't loaded
+0x30A00C lod_table f32[128][4][2] The table of the levels of detail: in each entry, for four levels, the size at which a model starts to show and 1 / the range in which it fades in
+0x30E00C check_timer0 s32[16] The times that the window CHECK_TIMER0 shows
+0x30E04C check_timer1 s32[16] The times that the window CHECK_TIMER1 shows
+0x30E08C check_timer2 s32[16] The times that the window CHECK_TIMER2 shows
+0x30E0CC window_title char[128] The title of the debug window that is being drawn
+0x30E14C layer_1_scroll s32[256] How far each line of tile layer 1 is moved sideways
+0x30E54C layer_3_scroll s32[256] How far each line of tile layer 3 is moved sideways
+0x30E94C layer_0_scroll s32[256] How far each line of tile layer 0 is moved sideways
+0x30EDCC text_layer u16[4096] Tile layer 0, 64 x 64 tiles, for texts: what goes to TILE_LAYER_0 in each frame
+0x310DCC layer_2_scroll s32[256] How far each line of tile layer 2 is moved sideways
+0x3111CC layer_2 u16[4096] Tile layer 2
+0x3131CC tileset_places s16[1024] Where each tile set is in the tile memory
+0x3139CC layer_3 u16[4096] Tile layer 3
+0x3159CC layer_1 u16[4096] Tile layer 1
+0x3179CC player_pads Pad[2] The stick and buttons of both players
+0x3179EC mot_test_1 MotionTest Window MOT_TEST for fighter 1
+0x3179F8 mot_test_2 MotionTest Window MOT_TEST for fighter 2
+0x317A04 config_pos_2 Vec3 Window CONFIG: where player 2's fighter stands
+0x317A10 config_pos_1 Vec3 Window CONFIG: where player 1's fighter stands
+0x317A1C moving_object_4 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x317B00 moving_object_6 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x317BE4 moving_nodes_6 Node[4] The bones of moving_object_6
+0x31FB74 moving_nodes_7 Node[4] The bones of moving_object_7
+0x31FE04 moving_nodes_1 Node[4] The bones of moving_object_1
+0x320094 moving_object_2 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x320178 moving_object_7 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x327F5C moving_nodes_0 Node[4] The bones of moving_object_0; the film's window shows the angles of the last one as SEARCH X, Y, Z
+0x3281EC weapon_nodes_2 Node[2] Fighter 2: the bones of what it holds
+0x329C34 moving_object_0 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x329D18 weapon_nodes_1 Node[2] Fighter 1: the bones of what it holds
+0x329E60 player_nodes_2 Node[64] Fighter 2: the bones of the body
+0x32C760 moving_object_3 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x32FA44 moving_nodes_4 Node[4] The bones of moving_object_4
+0x3315D4 moving_nodes_5 Node[4] The bones of moving_object_5
+0x331864 moving_object_1 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x333248 moving_object_5 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x334C2C moving_nodes_2 Node[4] The bones of moving_object_2
+0x334EBC player_nodes_1 Node[64] Fighter 1: the bones of the body
+0x3377BC moving_nodes_3 Node[4] The bones of moving_object_3
+0x33AC4C blend_test_b f32[12] blend_test, which nothing calls: the second matrix, a turn round x
+0x33AC7C blend_test_out f32[12] blend_test, which nothing calls: the mixture of both
+0x33ACAC blend_test_a f32[12] blend_test, which nothing calls: the first matrix
+0x33ACDC texture_first_jobs TextureJob[256] The queue of textures that goes before the others, a ring
+0x33BCDC texture_queues TextureQueue[5] The five other queues of textures
+0x33E504 lzss_window u8[4096] lzss_unpack: the last 4096 bytes it wrote
+0x340504 texture_buffer u32[] A texture on its way to the graphics board: its length and place, then the data
+0x3C0504 joints_1_upper_bare char[0xA00] Player 1: the list of joints for the upper body without its armour
+0x3C0F04 joints_1_lower_bare char[0xA00] Player 1: the list of joints for the lower body without its armour
+0x3C1904 joints_2_lower char[0xA00] Player 2: the list of joints for the lower body
+0x3C2304 joints_2_upper char[0xA00] Player 2: the list of joints for the upper body
+0x3C2D04 polygon_colors u32[32] The polygons' colour table as load_colors puts it together: blue, green, red, a byte each
+0x3C2D84 ramobj_dma_list u32[] The list of RAM objects for the DMA
+0x3C39A8 joints_2_upper_bare char[0xA00] Player 2: the list of joints for the upper body without its armour
+0x3C43A8 joint_memory_2 char[0x20000] Player 2: the models of the joints
+0x3E43A8 joints_1_lower char[0xA00] Player 1: the list of joints for the lower body
+0x3E4DA8 ramobj_list RamObject*[] The RAM objects of this frame, ended by -1
+0x3E51A8 joint_memory_1 char[0x20000] Player 1: the models of the joints
+0x4051A8 joints_2_lower_bare char[0xA00] Player 2: the list of joints for the lower body without its armour
+0x405BA8 joints_1_upper char[0xA00] Player 1: the list of joints for the upper body
+0x4065A8 trail_objects RamObject[2][11] The trails of both fighters as models
+0x407368 trail_records Trail[2][11] The trails behind arms, legs and weapons of both fighters
+0x40BC48 trail_memory char[2][11][4096] The polygons of trail_objects
+0x421C48 cloth_speeds f32[2][4096] The cloth of both fighters: how fast its points move
+0x429C48 cloth_forces f32[2][4096] The cloth of both fighters: what pulls at its points
+0x431C48 cloth_memory f32[2][4][0x2000] The cloth of both fighters: the polygons of cloth_objects
+0x471C48 cloth_objects RamObject[2][16] The cloth of both fighters: its pieces as RAM objects
+0x473048 mirror_objects RamObject[2] A piece of armour that mirrors, for each fighter, as a RAM object
+0x473188 mirror_memory char[2][0x8000] The polygons of mirror_objects
+0x483188 ground_clip_2 s32[7][7] For each corner of the squares of the ground's second layer, where it lies: 0 in view, bit 0 too far left, bit 1 too far right, 0x1F behind the viewer
+0x48324C ground_clip_1 s32[7][7] For each corner of the squares of the ground's first layer, where it lies: 0 in view, bit 0 too far left, bit 1 too far right, 0x1F behind the viewer
+0x483310 ground_corners f32[98] Where the corners of the ground's squares are on the screen, x and y of each, for ground_find_visible
+0x4836E4 course_ways u8[27] course_way for each match of the game, by its number from 1
+0x4836FF stage_used u8[27] 1: the stage must not come up again at random
+0x48371A fighter_used u8[16] 1: the fighter must not come up again at random
+0x48372C ending_match_frames s32[9] Ending: for each match how long it was on the screen, in frames
+0x483750 ending_matches MatchRecord[9] The matches won in this game, for the ending
+0x4837BC ending_load_frames s32[9] Ending: for each match how many frames its textures took
+0x4837E0 ending_replays char[9][0x1C200] The last 320 frames of each match won in this game, for the ending
+0x5809E0 demo_light_dir Vec3 Film: the direction of the light (LIGHT X, Y, Z in the debug windows)
+0x5809EC pad_repeat_1 PadRepeat Player 1: how the buttons that are held repeat
+0x580A02 pad_repeat_2 PadRepeat Player 2: how the buttons that are held repeat
+0x580A18 relocated_from u32 The last address relocate_nodes found in a model, as it was; nothing reads it
+0x580A1C relocated_to u32 What relocate_nodes made of the address in relocated_from; nothing reads it
+0x580A21 ranking_kind u8 Which ranking is drawn: times, best times, streaks or survival mode, and which part of it
+0x580A22 ranking_page u8 The number of the page, an index into D_B17D0 or D_B17DC
+0x580A24 ranking_page_frame u32 Frames since the page came, up to 320
+0x580A28 adv_page_time u32 Attract mode: what mode_timer stands at when the light behind the page has finished changing
+0x580A2C adv_light_direct f32 Behind the pages of the attract mode: the direct light, on its way to 1.0
+0x580A30 adv_light_ambient f32 Behind the pages of the attract mode: the ambient light, on its way to 0.3
+0x580A34 adv_fog_ambient f32 Behind the pages of the attract mode: the fog's ambient light, on its way to 0.3
+0x580A38 adv_light_direct_step f32 What adv_light_direct goes up or down in a frame
+0x580A3C adv_light_ambient_step f32 What adv_light_ambient goes up or down in a frame
+0x580A40 ranking_text char[256] A line of the rankings. adv_dim_light has the step of adv_fog_ambient in the same place
+0x580B40 ranking_place u8 Name entry: the place in the ranking of times, from 0
+0x580B41 ranking_chara u8 Name entry: the fighter of the player
+0x580B42 name_rude u8 1: the name was one of those that FV2 replaces
+0x580B44 entry_name char[4] The name that was entered
+0x580B48 name_letter_no s8 Name entry: which letter is being chosen
+0x580B49 name_letter_step s8 1 the next letter of the alphabet is asked for, -1 the one before, 0 neither
+0x580B4C name_letters s8[4] The letters chosen, as indexes into D_B22B0 or D_B2230
+0x580B50 name_cube_xstep s16 The older name entry: how far the cube turns round x in a frame
+0x580B52 name_cube_ystep s16 The older name entry: how far the cube turns round y in a frame
+0x580B54 name_cube_xang s16[4] The older name entry: the angles of the cubes round x
+0x580B5C name_cube_yang s16[4] The older name entry: the angles of the cubes round y
+0x580B64 ranking_entries u32 In which rankings the player gets a place: 2 times, 4 best time of the fighter, 8 survival mode
+0x580B68 ranking_time u32 The time that goes into the rankings
+0x580B6C ranking_wins u32 The wins in the survival mode that go into its ranking
+0x580B70 name_cube_slide f32 The older name entry: how far the finished name still is from its place along x, from -0.5 to 0
+0x580B74 name_cam_distance f32 Camera mode NAME ENTRY: how far from the middle; 15.0
+0x580B78 name_cam_angle s16 Camera mode NAME ENTRY: the angle of the camera's place
+0x580B7A name_cam_step s16 Camera mode NAME ENTRY: what name_cam_angle goes on in a frame; 0x80
+0x580B7C time_parts Clock The time that split_time or split_match_time has split into its parts, for the bookkeeping
+0x580B84 completed_timer u8 Frames for which COMPLETED still shows after the bookkeeping was cleared
+0x580B85 clear_cursor u8 The cursor on the pages that clear something: 0 YES, 1 NO
+0x580B88 light_flash_timer u32 Frames left until the light is back, from 11
+0x580B8C light_flash_direct f32 light_flash_step: the direct light of this frame
+0x580B90 light_flash_ambient f32 light_flash_step: the ambient light of this frame
+0x580B94 light_flash_fog f32 light_flash_step: the fog's ambient light of this frame
+0x580B98 light_out_direct_step f32 light_flash_step: what the direct light loses in a frame as it goes out
+0x580B9C light_out_ambient_step f32 light_flash_step: what the ambient light loses in a frame as it goes out
+0x580BA0 light_out_fog_step f32 light_flash_step: what the fog's ambient light loses in a frame as it goes out
+0x580BA4 light_flash_direct0 f32 light_flash_step: the direct light before it went out
+0x580BA8 light_flash_ambient0 f32 light_flash_step: the ambient light before it went out
+0x580BAC light_flash_fog0 f32 light_flash_step: the fog's ambient light before it went out
+0x580BB0 light_in_direct_step f32 light_flash_step: what the direct light gains in a frame as it comes back
+0x580BB4 light_in_ambient_step f32 light_flash_step: what the ambient light gains in a frame as it comes back
+0x580BB8 light_in_fog_step f32 light_flash_step: what the fog's ambient light gains in a frame as it comes back
+0x580BBC D_580BBC s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BC4 jtag_id_command_0 s32 The command that reads the chips' identification, for jtag_scan: its bits from 64 on
+0x580BC8 chip_texture_01 s32[2] Where the chip with texture memory 01 is in the chain of the test port: its number, and the place of its command
+0x580BD0 jtag_command_bits s32 How many bits the commands of all chips have together
+0x580BD4 chip_texture_10 s32[2] The chip with texture memory 10, as in chip_texture_01
+0x580BDC D_580BDC s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BE4 D_580BE4 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BEC jtag_other_chips s32 How many other chips the bits for one chip also pass: one bit each
+0x580BF0 D_580BF0 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BF8 chip_polygon s32[2] The polygon chip, as in chip_texture_01
+0x580C00 chip_pixel_0 s32[2] The chip with the depth buffer and video memory 0, as in chip_texture_01
+0x580C08 chip_video s32[2] The video chip, as in chip_texture_01
+0x580C10 D_580C10 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C18 real3d_processors u8 How many graphics processors the board has, 1 or 2; 0 if the chips didn't answer
+0x580C1C chip_texture_00 s32[2] The chip with texture memory 00, as in chip_texture_01
+0x580C24 D_580C24 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C2C chip_pixel_1 s32[2] The chip with the depth buffer and video memory 1, as in chip_texture_01
+0x580C34 scan_error_count s32 How many wrong bits jtag_self_test has found
+0x580C38 scan_errors ScanError* The list of the wrong bits jtag_self_test has found, in dma_buffer
+0x580C3C chip_texture_11 s32[2] The chip with texture memory 11, as in chip_texture_01
+0x580C44 jtag_id_command_2 s32 The command that reads the chips' identification: its bits 0 to 31
+0x580C48 jtag_id_command_bits s32 The command that reads the chips' identification: how many bits it has
+0x580C4C jtag_id_bits s32 How many bits the identifications of all chips have together
+0x580C50 jtag_id_command_1 s32 The command that reads the chips' identification: its bits 32 to 63
+0x580C54 jtag_id_place s32 The command that reads the chips' identification: its place in the chain; 0, it is for all chips
+0x580C58 scan_pattern_no s32 jtag_self_test: the number of the pattern
+0x580C5C D_580C5C s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C64 D_580C64 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C6C chip_culling s32[2] The culling chip, as in chip_texture_01
+0x580C78 model_count u32 How many models there are (*pol_num in the debug windows)
+0x580C7C models_block_addr u32 database_load: the address of the block that is the table of the models
+0x580C80 D_580C80 s32 game_main clears it; nothing reads it
+0x580C84 lods_block_addr u32 database_load: the address of the block that is the table of the levels of detail
+0x580C88 lod_count u32 How many words the table of the levels of detail has that was loaded
+0x580C8C jtag_sent_command_2 s32 The command jtag_scan sent last: its bits 0 to 31
+0x580C90 jtag_sent_place s32 The command jtag_scan sent last: its place in the chain
+0x580C94 jtag_sent_bits s32 The command jtag_scan sent last: how many bits it had
+0x580C98 jtag_sent_command_0 s32 The command jtag_scan sent last: its bits from 64 on
+0x580C9C jtag_sent_command_1 s32 The command jtag_scan sent last: its bits 32 to 63
+0x580CA0 jtag_state s32 -1: the next jtag_scan first resets the chips' test ports
+0x580CA4 chip_revisions u32 From jtag_check_chips the revisions of the graphics chips, four bits for each kind; bits 8 to 11 are 5 on boards with other chips
+0x580CA8 zanzou_end s16 Debug window, for zanzou_debug: for how many frames the trail is drawn (*zanzou_end)
+0x580CAB load_for_demo u8 1: fighters are loaded for the film of the attract mode, without their stances
+0x580CAD zanzou_unit u8 Debug window, for zanzou_debug: the part of the body that leaves the trail (*zanzou_unit)
+0x580CB0 point_shown HitPlace* The place of player 1's body that set_point_shown has chosen; nothing reads it
+0x580CB4 saved_light_z f32 stage_test_save_light: the copy of light_dir_z
+0x580CB8 config_chara_1 u8 config_note_players: player 1's fighter
+0x580CB9 camera_test_old_mode u8 The camera's mode before the window CAMERA_TEST was opened
+0x580CBA config_chara_2 u8 config_note_players: player 2's fighter
+0x580CBB saved_fog_b u8 stage_test_save_light: the copy of the fog's blue
+0x580CBC saved_fog_offset f32 stage_test_save_light: the copy of the fog's offset
+0x580CC0 saved_fog_g u8 stage_test_save_light: the copy of the fog's green
+0x580CC2 config_yang_1 s16 config_note_players: the angle at which player 1 stands
+0x580CC4 saved_light_x f32 stage_test_save_light: the copy of light_dir_x
+0x580CC8 saved_light_yang u16 stage_test_save_light: the copy of light_yang
+0x580CCC saved_light_ambient f32 stage_test_save_light: the copy of the ambient light; stage_test_restore_light puts it into the direct light
+0x580CD0 saved_light_xang u16 stage_test_save_light: the copy of light_xang
+0x580CD2 config_yang_2 s16 config_note_players: the angle at which player 2 stands
+0x580CD4 saved_fog_r u8 stage_test_save_light: the copy of the fog's red
+0x580CD8 saved_light_y f32 stage_test_save_light: the copy of light_dir_y
+0x580CDC saved_fog_density f32 stage_test_save_light: the copy of the fog's density
+0x580CE0 config_color_1 u8 config_note_players: player 1's colour
+0x580CE4 saved_light_direct f32 stage_test_save_light: the copy of the direct light; stage_test_restore_light puts it into the ambient light
+0x580CE8 config_color_2 u8 config_note_players: player 2's colour
+0x580CEC saved_fog_ambient f32 stage_test_save_light: the copy of the fog's ambient light
+0x580CF0 saved_fog_attenuation f32 stage_test_save_light: the copy of the fog's attenuation
+0x580CF4 unpack_values f32* motion_unpack_keys: the next value in the packed motion
+0x580CF8 key_pool Key* Where keys_take takes the keys of a motion from
+0x580CFC unpack_bones u16* motion_unpack_keys: the next bone that has curves
+0x580D00 unpack_times u16* motion_unpack_keys: the next time in the packed motion
+0x580D04 unpack_frames u16 motion_unpack_keys: how many frames the motion has
+0x580D08 unpack_counts u16* motion_unpack_keys: how many keys the next curve has
+0x580D0C unpack_kinds u8* motion_unpack_keys: which numbers the next keys have
+0x580D10 key_pool_used s32* How many keys of key_pool are taken
+0x580D14 lzss_left s32 lzss_unpack when it stopped at the end of a frame: how much is still to unpack
+0x580D18 lzss_src u8* lzss_unpack when it stopped at the end of a frame: where it reads
+0x580D1C lzss_dst u8* lzss_unpack when it stopped at the end of a frame: where it writes
+0x580D20 texture_queue_no s32 From which queue textures are loaded: 0 to 4, or -1 for the one that goes before the others
+0x580D24 first_queue_read s32 The queue of textures that goes before the others: the entry that is loaded next
+0x580D28 lzss_ring_pos s32 lzss_unpack when it stopped at the end of a frame: the place in lzss_window
+0x580D2C lzss_flags u32 lzss_unpack when it stopped at the end of a frame: the flags, which say literal or copy
+0x580D30 first_queue_write s32 The queue of textures that goes before the others: the next free entry
+0x580D34 next_node ModelNode* count_nodes: the node it looks at next
+0x580D38 ramobj_list_end RamObject** The end of ramobj_list, where its end mark is
+0x580D3C ramobj_dma_end u32* The end of the list of RAM objects for the DMA
+0x580D44 polygon_ram_next s32 Where the next model goes in the graphics board's polygon memory, in words
+0x580D4C ramobj_polygon_next s32 Where the next RAM object goes in the polygon memory, in words; from 0x800 in each frame
+0x580D50 slide_lines_timer u16 How long the two lines of slide_lines have stood still, up to 128 frames
+0x580D54 picture_fade_fog f32 picture_fade_step: how thick the fog is, 0 to 1; white, or the stage's when the picture comes back
+0x580D58 arena_scale f32 How much wider and deeper than its models the ring is: half its width (stage_x) / 6
+0x580D5C museum_light f32 The stage MUSEUM: how bright the lamps on the exhibits are, 0 to 1
+0x580D64 ground_piece_no s32 The piece that ground_draw_one draws; nothing sets it
+0x580D74 country_code_count u8 How many buttons of the code for the option COUNTRY were right so far
+0x580D75 coin_setting_no u8 COIN ASSIGNMENTS: the coin setting (setting_no in the debug windows); 0 is the manual one
+0x580D76 bonus_adder_man u8 MANUAL SETTING: the bonus adder (bonus_adder_man)
+0x580D77 coin_manual_page u8 1: the page MANUAL SETTING is open
+0x580D78 credit_to_continue u8 Credits for going on (credit_to_continue)
+0x580D79 D_580D79 u8 Byte 0xD of the saved options; goes back there unread
+0x580D7A credit_to_start u8 Credits for a game (credit_to_start)
+0x580D7B bonus_adder u8 The bonus adder that was saved (bonus_adder); goes back unread
+0x580D7C chute_type u8 1: the two chutes count apart, each for its player; 0: together (chute_type)
+0x580D7D chute2_coin_rate_man u8 MANUAL SETTING: what a coin in chute 2 counts (chute2_coin_rate_man)
+0x580D7E coin_credit_pair u8 CREDIT TO START and CREDIT TO CONTINUE: which of the pairs in D_B2F07
+0x580D7F D_580D7F u8 Byte 0xE of the saved options; goes back there unread
+0x580D80 chute1_coin_rate_man u8 MANUAL SETTING: what a coin in chute 1 counts (chute1_coin_rate_man)
+0x580D82 coin_menu_cursor s8 COIN ASSIGNMENTS: the line the cursor is on
+0x580D83 coin_to_credit_man u8 MANUAL SETTING: coins for a credit (coin_to_credit_man)
+0x580D84 vs_diagram_cursor s8 VS DIAGRAM: the fighter the cursor is on
+0x580D85 vs_diagram_chara s8 VS DIAGRAM: the fighter whose matches are shown, from 1; 0 for the page with all
+0x580D88 light_pulse_level f32 light_pulse: how bright the light is
+0x580D9C ending_load_start s32 Ending: vblank_count when the match began to load
+0x580DA0 ending_part_start s32 Ending: vblank_count when this match or the end of the staff began
+0x580DA4 ending_winner u8 Ending: who won the match that is shown
+0x580DA8 ending_texture_wait s32 Ending: how many frames the textures of the match have taken so far
+0x580DAC ending_time s32 Ending: vblank_count when it began, at its end how long it took; nothing reads it
+0x580DB0 demo_text_count s32 Film: how many texts the scene has
+0x580DB4 demo_scene_frames s16 Film: how many frames the scene has (LENG in the debug windows)
+0x580DB8 heli_info_x f32 Window HELI_INFO: where the object is (X POS)
+0x580DBC heli_info_y f32 Window HELI_INFO: where the object is (Y POS)
+0x580DC0 demo_text_x s32 Film: where the text is
+0x580DC4 demo_text_step s32 Film: how far the text moves sideways in a frame as it comes
+0x580DC8 demo_light_mtx f32* The matrix for the second set of axes of draw_light_axes; nothing sets it
+0x580DCC demo_cut_no u8 Film: which cut of the scene, for its light (CUT No.)
+0x580DCE demo_light_xang s16 Film: the angle of the light round x (*LIGHTANG X)
+0x580DD0 demo_light_yang s16 Film: the angle of the light round y (*LIGHTANG Y)
+0x580DD2 demo_frame s16 Film: the frame of the scene, from 1 (FRAME)
+0x580DD4 demo_light_direct f32 Film: the direct light
+0x580DD8 heli_tail_rotor s16 The angle of the helicopters' tail rotors
+0x580DDA demo_show_light_axes u8 Film, for debugging: draws the light's axes (*YAJI, arrow)
+0x580DE4 demo_text_frames s32 Film: for how many frames the text still shows
+0x580DE8 demo_next_fighter Player* Film: the fighter who is loaded for the next scene (SHADOW ROB)
+0x580DEC demo_text_next s32 Film: the number of the next text of the scene
+0x580DF0 demo_scene Scene* Film: the scene
+0x580DF4 heli_main_rotor s16 The angle of the helicopters' main rotors
+0x580DF8 demo_fighter Player* Film: the fighter in the scene (ACTIVE ROB)
+0x580DFC demo_scene_no u8 Film: the number of the scene (SCENE No.)
+0x580E00 heli_info_no s32 Window HELI_INFO: the object it shows (*No.)
+0x580E04 demo_height f32 Film: how high the place of the scene is
+0x580E08 demo_state u8 The state of the film, an index into D_2928C8 (SUBMODE); 2 adv_demo_main
+0x580E0C demo_text_moving s32 Film: for how many frames the text still moves, from 15
+0x580E10 demo_text_clock s32 Film: frames since the scene began, for its texts
+0x580E14 demo_light_ambient f32 Film: the ambient light (*AMBIENT)
+0x580E18 demo_text_no s32 Film: which text
+0x580E1C demo_text_y s32 Film: where the text is
+0x580E20 heli_info_object Object* The object of the window HELI_INFO
+0x580E24 heli_info_z f32 Window HELI_INFO: where the object is (Z POS)
+0x580E28 frame_count u32 Counts the frames of the game (game_frame); starts from what the bookkeeping saved
+0x580E2C tile_version u32 What get_tile_version read: the version of the tile generator
+0x580E30 irq_mask u8 The interrupts that are let in, as the board's controller wants them; 0x6E
+0x580E31 false_frames u8 How many frames took too long (FALSE in the debug display)
+0x580E32 frame_part_waited u8 1: wait_frame_part has waited in this frame
+0x580E33 coin_sound_wanted u8 1: coin_frame plays the sound of a coin
+0x580E34 poly_count u32 How many polygons the models have that were drawn in this frame (POLY in the debug display)
+0x580E3C irq_frame_hook void(*)(void) Called by the interrupt of a frame, if it is set; nothing sets it
+0x580E40 irq_tile_04_hook void(*)(void) Called by irq_tile_04, if it is set; nothing sets it
+0x580E44 irq_tile_08_hook void(*)(void) Called by irq_tile_08, if it is set; nothing sets it
+0x580E48 timer_a_from u32 The time base at timer_a_start; 0 when timer A is stopped
+0x580E4C timer_b_from u32 The time base at timer_b_start; 0 when timer B is stopped
+0x580E50 timer_a_ticks u32 What timer A measured, from irq_tile_08 to the decrementer's interrupt (GP in the debug display)
+0x580E54 timer_b_ticks u32 What timer B measured, from irq_tile_04 to the interrupt of a frame (DP in the debug display)
+0x580E58 dec_start u32 What irq_frame puts into the decrementer, from measure_frame
+0x580E5C irq_frame_count u8 Counts the interrupts of irq_frame; whoever waits for one clears it
+0x580E5D irq_tile_08_count u8 Counts the interrupts of irq_tile_08; whoever waits for one clears it
+0x580E5E irq_tile_04_count u8 Counts the interrupts of irq_tile_04; whoever waits for one clears it
+0x580E5F irq_dec_count u8 Counts the interrupts of the decrementer; whoever waits for one clears it
+0x580E60 dma_wait_ticks u32 The time lost in dma_wait, all together; nothing reads it
+0x580E70 frame_part_wait_ticks u32 The time wait_frame_part waited; nothing reads it
+0x580E78 video_mode_bits u32 The video chip's mode word; 0x4000008, the test mode can change it
+0x580E88 dma_unit_flags u8 Bit 7: the board has Sega's DMA unit; otherwise the SCSI chip copies
+0x580E89 crom_bank_no u8 The bank of the CROM that is selected, 0 none; nothing reads it
+0x580E8C sound_queue_state u32 Of the queue for the sound board, from the top: one byte unused, where the next command goes, which byte is sent next, how many commands wait
+0x580E90 model_poly_counts int* How many polygons each model has, or -1
+0x580E94 selftest_byte u8[2] selftest_set_byte puts a byte and a 0 here; nothing reads it
+0x580E98 test_list_pos s32 The place in a list of the self tests: the line, the answer in D_1104BC, the first difference shown
+0x580EA0 buttons_held u32 The buttons that are held: player 1 in bits 8-15, player 2 in bits 16-23, the others below and above
+0x580EA4 buttons_pressed u32 The buttons that were just pressed, as in buttons_held
+0x580EA8 buttons_released u32 The buttons that were just let go, as in buttons_held; only read_pads takes them
+0x580EAC buttons_toggled u32 A bit for each button that changes when it is pressed
+0x580EB0 irq_buttons u32 The buttons that are held, as in buttons_held, but read by the interrupt of a frame: for coins and the test mode
+0x580EB4 irq_buttons_pressed u32 The buttons just pressed, read by the interrupt of a frame
+0x580EB8 irq_buttons_released u32 The buttons just let go, read by the interrupt of a frame
+0x580EBC irq_buttons_toggled u32 A bit for each button that changes when it is pressed, from the interrupt of a frame
+0x580EC0 vol0 s32 The first of the eight analogue inputs, 0 to 255. In the window STAGE_TEST2 (VOL0) it sets the light's angle round x
+0x580EC4 vol1 s32 The second analogue input, 0 to 255; in STAGE_TEST2 (VOL1) the light's angle round y
+0x580EC8 vol2 s32 The third analogue input, 0 to 255; in STAGE_TEST2 (VOL2) the direct light
+0x580ECC vol3 s32 The fourth analogue input, 0 to 255; in STAGE_TEST2 (VOL3) the ambient light
+0x580ED0 vol4 s32 The fifth analogue input, 0 to 255; in STAGE_TEST2 (VOL4) how bright the fog is
+0x580ED4 vol5 s32 The sixth analogue input, 0 to 255; in STAGE_TEST2 (VOL5) the fog's red
+0x580ED8 vol6 s32 The seventh analogue input, 0 to 255; in STAGE_TEST2 (VOL6) the fog's green
+0x580EDC vol7 s32 The eighth analogue input, 0 to 255; in STAGE_TEST2 (VOL7) the fog's blue
+0x580EE0 adc_history u32[8] The last four values of vol0 to vol7, a byte each, the newest on top
+0x580F00 board_switches u8 The switches of the board that are on
+0x580F01 board_switches_on u8 The switches of the board just switched on; nothing reads it
+0x580F02 board_switches_off u8 The switches of the board just switched off; nothing reads it
+0x580F03 switches_toggled u8 A bit for each switch that changes when it is switched on
+0x580F04 board_outputs u8 What write_outputs puts out: lamps and coin counters
+0x580F05 coin_came u8 1: a coin or the service button gave something since coin_init; nothing reads it
+0x580F06 credit_remain1 u8 Coins of chute 1 that do not make a credit yet (credit_remain1)
+0x580F07 credit_remain2 u8 Coins of chute 2 that do not make a credit yet (credit_remain2)
+0x580F08 bonus_remain1 u8 Coins of chute 1 that count towards a bonus coin (bonus_remain1)
+0x580F09 bonus_remain2 u8 Coins of chute 2 that count towards a bonus coin (bonus_remain2)
+0x580F0B cr_rate u8 Coins for a credit (cr_rate)
+0x580F0C co_rate1 u8 What a coin in chute 1 counts (co_rate1)
+0x580F0D co_rate2 u8 What a coin in chute 2 counts (co_rate2)
+0x580F0E coin_bonus u8 How many coins give one more (bonus); 0 none
+0x580F0F max_credit u8 How many credits there can be, 24 or 9 (max_credit)
+0x580F10 service_sw_time u8 For how many frames the service button is held (service_sw_time)
+0x580F11 service_count u8 How many credits the service button gave, up to 9; a coin clears it (service_count)
+0x580F12 meter1_pool u8 Pulses still owed to coin counter 1 (meter1_pool)
+0x580F13 meter2_pool u8 Pulses still owed to coin counter 2 (meter2_pool)
+0x580F14 meter1_wcnt u8 Where the pulse for coin counter 1 is, in frames (meter1_wcnt)
+0x580F15 meter2_wcnt u8 Where the pulse for coin counter 2 is, in frames (meter2_wcnt)
+0x580F18 eeprom_copy u8[128] The settings EEPROM as eeprom_read and eeprom_write have it
+0x580F98 pmg_frame_no s32 Changes between 0 and 1 from frame to frame: which half of pmg_lod_changed counts
+0x580F9C pmg_ram u32 Where the display list is put together: a word at address n of the graphics board is at pmg_ram + 4 * n, without bit 25
+0x580FA0 pmg_depth s32 How deep the open node is, times 4: 0 for the viewport, 4 more for each pmg_open_group
+0x580FA4 pmg_next_viewport u32 The graphics board's address for the next viewport, 58 words each
+0x580FA8 pmg_next_node u32 The graphics board's address for the next node, 10 words each
+0x580FAC pmg_next_view s32 The number of the next view matrix, from 1
+0x580FB0 pmg_matrix_no s32 The number the next matrix gets in the graphics board, from 33; 750 is the most
+0x580FB4 pmg_lists u32[16] For each depth the graphics board's address of the first list (SIBTBL in the error messages)
+0x580FF4 pmg_next_list u32[16] For each depth where the next word of the list goes
+0x581034 pmg_list_last u32[16] For each depth the last word of the open list; 0 if it is empty
+0x581074 pmg_copy_next u32* Where the next copy goes in the frame's list for the DMA (MEMCPY_SCRIPT in the error messages)
+0x581078 pmg_float_tmp f32 A float goes through here so that its bytes can be turned round
+0x58107C pmg_color_table u32 Where the polygons' colour table is, for the word of a node that also has the matrix; always 0x20000000, word 0x400 of the polygon memory
+0x581080 pmg_lod_changed u32[2][8] A bit for each of the 128 entries of lod_table that is still to be sent, for each of the two halves of the frames
+0x5810C0 pmg_flags u32 What has changed for the next node, a bit each: 19 goes on with the lists of the frame before, 24 fog and ambient light, 25 the light's direction, 26 its strength, 27 view, 28 window, 29 viewport, 30 the view by the angles of its four edges, 31 a node is open
+0x5810C4 view_priority s32 The viewport's priority, 0 to 3: which is drawn over which
+0x5810C8 D_5810C8 u32 Bit 5 of the viewport's first word, 0; only F_678E4 changes it, and nothing calls that
+0x5810CC D_5810CC u32 Bits 8 and 9 of the viewport's first word, 0; only F_678C8 changes them, and nothing calls that
+0x5810D0 D_5810D0 u32 Bit 2 of the viewport's first word, 0; only F_67900 changes it, and nothing calls that
+0x5810D4 D_5810D4 u32 Bit 7 of the viewport's first word, 0; only F_6791C changes it, and nothing calls that
+0x5810D8 view_angle u32 How wide the view is, as an angle
+0x5810DC view_angle_right u32 The view by the angles of its edges (pmg_flags, bit 30): to the right one
+0x5810E0 view_angle_left u32 The view by the angles of its edges: to the left one
+0x5810E4 view_angle_bottom u32 The view by the angles of its edges: to the lower one
+0x5810E8 view_angle_top u32 The view by the angles of its edges: to the upper one
+0x5810EC view_window_left f32 The part of the screen the viewport takes: its left edge, in pixels
+0x5810F0 view_window_top f32 The part of the screen the viewport takes: its upper edge
+0x5810F4 view_window_right f32 The part of the screen the viewport takes: its right edge
+0x5810F8 view_window_bottom f32 The part of the screen the viewport takes: its lower edge
+0x5810FC light_direct f32 How strong the direct light is
+0x581100 light_dir_x f32 Where the light comes from, a vector of length 1: x
+0x581104 light_dir_y f32 Where the light comes from, a vector of length 1: y
+0x581108 light_dir_z f32 Where the light comes from, a vector of length 1: z
+0x58110C D_58110C f32 Times 16 the upper half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
+0x581110 D_581110 f32 Times 16 the lower half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
+0x581114 spot_y f32 The spotlight: its middle on the screen, from the top
+0x581118 spot_x f32 The spotlight: its middle on the screen, from the left
+0x58111C spot_ysize u32 The spotlight: its size from top to bottom
+0x581120 spot_xsize u32 The spotlight: its size from left to right
+0x581124 spot_extent f32 The spotlight: how deep the lit part is
+0x581128 spot_color u32 The spotlight's colour, 0 to 7; 0 none
+0x58112C spot_fog_color u32 The spotlight's colour on the fog, 0 to 7
+0x581130 spot_start f32 The spotlight: the distance at which the lit part begins
+0x581134 light_ambient f32 How strong the ambient light is
+0x581138 fog_scroll_atten f32 The fog on the tile layers: its attenuation (SCR ATTEN in the debug windows)
+0x58113C fog_scroll_density f32 The fog on the tile layers: its density (SCR DENSITY)
+0x581140 fog_r s32 The fog's colour: red, 0 to 255
+0x581144 fog_g s32 The fog's colour: green, 0 to 255
+0x581148 fog_b s32 The fog's colour: blue, 0 to 255
+0x58114C fog_density f32 How fast the fog grows with the distance
+0x581150 fog_atten f32 How much the fog takes away from the spotlight
+0x581154 fog_offset f32 How thick the fog is at the eye
+0x581158 fog_ambient f32 How bright the fog is without the direct light (AMB FOG)
+0x58115C view_lod s32 Which entry of lod_table the viewport uses
+0x581160 view_mtx f32[12] The view matrix
+0x581190 view_mtx_inverse f32[12] The inverse of view_mtx, from pmg_apply_view; nothing reads it
+0x5811C0 view_mtx_no s32 The number of the view matrix in the graphics board
+0x5811C4 pmg_viewport u32[48] The viewport as it goes to the graphics board
+0x581284 pmg_old_next_matrix s32 pmg_matrix_no at the end of the frame before
+0x581288 texture_offset u32 What is added to the places of the textures of the models; with bit 15 it counts
+0x58128C pmg_scale_sp f32* The top of pmg_scale_stack
+0x581290 pmg_node_scale f32 The scale of the next node, word 1; its lowest bits are flags
+0x581298 pmg_scale f32 The scale of the open node
+0x58129C pmg_scale_stack f32[20] The scales of the nodes around it
+0x5812F0 dma_copy_list u32[5] The list for a single copy: length, source, target, the end mark
+0x581320 dma_running s8 -1 while copies are running; the interrupt at the end clears it
+0x581321 dma_flags u8 Bit 7: a list was started that nobody has waited for yet; bit 6: the SCSI chip is just being started
+0x581322 scsi_out_of_step u8 How often the SCSI chip was not at the place the interrupt expected; nothing reads it
+0x581324 dma_next u32* The copy that runs now, in the list
+0x581328 video_status u32[9] What read_video_status read from the graphics board
+0x58134C video_status_bits u8[5] Bits 27 to 23 of the first word of video_status, a byte each; only the third is read: it changes from frame to frame
+0x581358 sound_queue_data u32[32] The ring of commands that wait for the sound board; an older self-test looks for the sums of the sound ROMs here
+0x5813D8 kept_words u32[2] The two words that outlive clear_ram
+0x5813E8 stage_gravity f32 How much faster a body falls with each frame, from the stage's record
+0x5813F0 game_flags u32 Bit 0 the copyright text is wrong, 1 the test button was pressed, 2 survival mode can be chosen, 3 the ending follows, 5 the film runs, 22 there is a new champion, 23 and 24 the loser came back, 25 a single player went on and 26 start was pressed in the attract mode (both without effect), 27 the deciding round after a draw, 28 and 29 player 2 and 1 have paid, 30 the match is over, 31 the time is up
+0x5813F4 light_xang s16 Where the light comes from: the angle round x (XANG in the debug windows)
+0x5813F6 light_yang s16 Where the light comes from: the angle round y (YANG)
+0x5813F8 stage_x f32 Half the width of the ring (STAGE_X)
+0x5813FC stage_h f32 How far it goes down outside the ring (STAGE_H)
+0x581400 cage_height f32 The height of the fence (CAGE_HEIGHT)
+0x581404 game_timer s32 The time left in the round, 64 to the second (GAME TIMER)
+0x581408 entry_timer s32 The time left to choose a fighter, from 0x524
+0x58140C game_time_copy s32 The same as game_time; name entry and the bookkeeping read this one
+0x581410 game_time s32 How long all matches before this one took, 64 to the second
+0x581414 match_time s32 How long this match has taken so far
+0x581418 game_frame_1p s32 How long a round against the computer is, in frames, 64 to a second; from the settings (*GAME FRAME 1P)
+0x58141C game_frame_vs s32 How long a round between two players is, in frames; from the settings (*GAME FRAME VS)
+0x581420 adv_frame s32 How long a fight in the attract mode lasts, in frames, 64 to a second; from the settings (*ADV  FRAME)
+0x581424 svv_frame s32 How much time the survival mode gives in all, in frames; from the settings (*SVV  FRAME)
+0x581428 cpu_difficulty s32 How good the computer plays, 0 to 4, from the settings (DIFFICULTY)
+0x58142C rounds_to_win s32 How many rounds win the match, from the settings
+0x581430 test_motion_no s32 The motion chosen in the test mode
+0x581434 vs_match_count s32 Counts the matches between two players; nothing else uses it
+0x581438 win_streak s32 How many matches in a row the winner has won
+0x58143C spare_damage s32 If a blow no stronger than this would take the last energy, it leaves one point. From the bookkeeping, where nothing sets it, so 0
+0x581440 vipers_point s32 VIPERS POINTS of the game, all matches before this one
+0x581444 vipers_point_s s32 VIPERS POINTS of this match
+0x581448 vipers_rank s32 How good the game was, in points; draw_viper_rank turns them into the rank
+0x581450 match_perfect u8 1: the match so far was won without losing energy
+0x581451 match_straight u8 1: the match so far was won without losing a round
+0x581452 round_end u8 How the round ended: 0 K.O., 2 time up, 3 super K.O.
+0x581453 round_winner u8 Who won it: 0, 1, or 2 for nobody
+0x581454 rounds_won_1 u8 How many rounds player 1 has won
+0x581455 rounds_won_2 u8 How many rounds player 2 has won
+0x581456 round_no u8 The round, from 1
+0x581457 match_winner u8 Who won the match: 0 or 1
+0x58145A who_plays u8 1 player 1, 2 player 2, 3 both
+0x58145B champion u8 Who stays on after a match between two players: 1 or 2; 0 nobody yet
+0x58145C match_no u8 The match of the game, from 1 (ROUND NO in the debug windows); 8 is the bonus stage, 9 the last
+0x58145D course_way u8 Which of the two ways the course goes on, by how well the last match went
+0x58145E random_chara u8 1: the fighter is picked at random (RANDOM_CHARA)
+0x58145F survival_mode u8 The number of the player who plays the survival mode; 0 without it
+0x581460 survival_stage_no u8 The stage of the survival mode; always 6
+0x581461 bonus_stg_flag u8 Who won the bonus stage (bonus_stg_flag)
+0x581462 D_581462 u8 Cleared with the rounds won; nothing reads it
+0x581463 D_581463 u8 Cleared with the rounds won; nothing reads it
+0x581464 test_menu_cursor u8 The test mode's menu: the line the cursor is on
+0x581465 game_menu_cursor u8 GAME ASSIGNMENTS: the line the cursor is on
+0x581468 test_model_x f32 The model test: where the model is, x
+0x58146C test_model_y f32 The model test: where the model is, y
+0x581470 test_model_z f32 The model test: where the model is, z
+0x58147C test_model_no s32 The model test: the number of the model
+0x581490 test_model_xang s16 The model test: the model's angle round x
+0x581492 test_model_yang s16 The model test: the model's angle round y
+0x581494 test_model_zang s16 The model test: the model's angle round z
+0x58149C adv_sub_mode u8 sub_mode while the attract mode runs, otherwise 0
+0x58149F D_58149F u8 main_state_step clears it; nothing reads it
+0x5814A9 last_player u8 Who began, went on or won last: 1 or 2
+0x5814AA who_came_back u8 Meant: 1 and 2 added up for the losers who paid to go on against the winner. In CONTINUE a part of the number of a sound is stored instead; only who_came_back_before takes it
+0x5814AB cpu_match_over u8 1: a match against the computer has ended
+0x5814AC rand2_state u32 The state of the second random number generator
+0x5814B0 stage_flags u32 The first word of the stage's record, 3 in all stages. The scripts of the fighters' commands can ask for its bits 1 to 3
+0x5814B4 stage_draw_flags u32 Which routines of the stage's record may draw: bit 1 the one called before its parts are drawn, bit 0 the one after them
+0x5814CC rand_state u32 The state of the random number generator
+0x5814D0 rand_factor u32 rand_next multiplies rand_state by this
+0x5814D4 rand_add s16 rand_next then adds this to rand_state
+0x5814D6 sound_test_no s16 SOUND TEST: the number of the sound
+0x5814D8 snd_code u32 Window SOUND: the command that plays the sound (snd_code)
+0x5814DC snd_name_adr char* Window SOUND: where the sound's name is (snd_name_adr)
+0x5814E0 snd_code1 u32 Window SOUND: the first of three sounds kept for playing together (snd_code1)
+0x5814E4 snd_code2 u32 Window SOUND: the second of three sounds kept for playing together (snd_code2)
+0x5814E8 snd_code3 u32 Window SOUND: the third of three sounds kept for playing together (snd_code3)
+0x5814F8 cv_test_chara u8 Window CV_TEST: the fighter (char_name)
+0x5814F9 cv_test_no u8 Window CV_TEST: which voice (cv_name)
+0x5814FA opening_over u8 1: the poses at the beginning of the first round are over, or were skipped
+0x5814FB opening_stage_view u8 1: during the opening poses the camera goes round the stage instead of the fighters; for a single player who holds the stick up
+0x5814FC tetsuzan_finish u8 1: BAHN's TETSUZAN ended the match; 2: so the winner's pose for it runs
+0x581500 set_dsp_frames s16 Frames since SET_DSP began, in which the fighters stand ready; after 32 the round is called
+0x581502 D_581502 u8 test_mode_screens clears it; nothing reads it
+0x581503 grey_lift u8 Added to the grey the screen turns to
+0x581504 D_581504 u8 REPLAY_INT clears it; nothing reads it
+0x581505 D_581505 u8 REPLAY_INT clears it and sets it to 1 at its end; nothing reads it
+0x581506 replay_done u8 1: the replay is over or was skipped
+0x581507 D_581507 u8 REPLAY_INT clears it; nothing reads it
+0x581508 winner_player Player* The fighter who won the round
+0x58150C loser_player Player* The fighter who lost the round
+0x581588 test_page_no u8 A page within a page of the test mode: of the clock (0 menu, 1 set the time, 2 and 3 done), of BOOKKEEPING, of VS DIAGRAM
+0x58158A clock_cursor u8 CLOCK SETTING: the place the cursor is on
+0x58158B clock_cursor_old u8 CLOCK SETTING: the place the cursor was on in the frame before; nothing reads it
+0x58158C clock_edit u8[6] CLOCK SETTING: year, month, day, hour, minute and second as they are being set
+0x581592 last_player_before u8 last_player before it was set the last time; nothing reads it
+0x581593 who_came_back_before u8 who_came_back of the match before; nothing reads it
+0x581684 win_streak_copy s32 Written together with win_streak when that grows; nothing reads it
+0x581688 test_page_cursor u8 The cursor within a page of the test mode: the picture of the C.R.T. TEST, the billboard, VS DIAGRAM (from 13)
+0x581689 D_581689 u8 5 when COIN ASSIGNMENTS opens; nothing reads it
+0x581691 D_581691 u8 Only compared with D_581693; nothing writes either, so both stay 0
+0x581693 D_581693 u8 Only compared with D_581691; nothing writes either, so both stay 0
+0x581694 D_581694 u8 game_main clears it; nothing reads it
+0x581695 D_581695 u8 game_main clears it; nothing reads it
+0x581696 D_581696 u8 game_main clears it; nothing reads it
+0x581697 D_581697 u8 game_main and main_state_step clear it; nothing reads it
+0x58169D input_history_text char[8][32] The input history as text, from input_history_to_text, which nothing calls; it lies over the variables that follow
+0x5816A6 D_5816A6 u8 sign_build_message_queue: 255 for random digits; nothing writes it and nothing calls that routine
+0x5816B8 D_5816B8 u8 sign_build_message_queue reads it; nothing writes it and nothing calls that routine
+0x5816BC D_5816BC u8 game_main clears it; nothing reads it
+0x5816D4 D_5816D4 u16 main_state_step clears it; nothing reads it
+0x5816D7 D_5816D7 u8 main_state_step sets it to 2; nothing reads it
+0x5816E0 D_5816E0 u8 REPLAY_INT clears it; nothing reads it
+0x581704 played_chara u8[2] The character of the one who plays, and the same without the 16 of the second version; nothing reads them
+0x581710 D_581710 s32 Cleared with the stage; nothing reads it
+0x581714 energy_left_1 u16 The energy fighter 1 had left at the end of the match; nothing reads it
+0x581716 energy_left_2 u16 The energy fighter 2 had left at the end of the match; nothing reads it
+0x581724 short_replay_on u8 1: the replay is a short one; nothing reads it
+0x581725 test_guard_frames u8 The model test: frames since guard was pressed once; pressed again within 15 it changes test_step_no
+0x581726 D_581726 u8 The model test clears it when it opens; nothing reads it
+0x581727 test_step_no u8 The model test: which step the numbers change by
+0x581728 test_step_size f32 The model test: the step
+0x58172C scratch_vec Vec3 A vector for use within a routine
+0x581738 arena_view_bits u32 Which walls and corners of the ring are in view, a bit each
+0x58173C fx01_max_1 s32 Effect 1: how many sparks fighter 1's blow gives (max_01 in the debug windows)
+0x581740 fx01_max_2 s32 Effect 1: how many sparks fighter 2's blow gives (max_01)
+0x581744 fx01_time u16 Effect 1: how many frames a spark lasts (time_01)
+0x581746 hit_tobi_off u8 Window EFC_TOBI: 1 switches the sparks of blows off, effect 1 (hit_tobi_off)
+0x581747 kabe_hit_off u8 Window EFC_TOBI: 1 switches the sparks on the wall off, effect 17 (kabe_hit_off)
+0x581748 fx01_scale f32 Effect 1: the size of a spark (scale_01)
+0x58174C fx01_xz_spd f32 Effect 1: how fast a spark flies sideways (xz_spd)
+0x581750 fx01_y_spd f32 Effect 1: how fast a spark flies upwards (y_spd)
+0x581754 smk_scale f32 The size of the smoke (smk_scale)
+0x581758 D_581758 f32 Only a debug window shows it, as light
+0x58175C fx_xpos f32 Where the routines fxNN_draw_at_variables draw their effect (xpos)
+0x581760 fx_ypos f32 Where the routines fxNN_draw_at_variables draw their effect (ypos)
+0x581764 fx_zpos f32 Where the routines fxNN_draw_at_variables draw their effect (zpos)
+0x581768 fx_x_scale f32 How wide the routines fxNN_draw_at_variables draw their effect (x_scale)
+0x58176C fx_y_scale f32 How high the routines fxNN_draw_at_variables draw their effect (y_scale)
+0x581770 D_581770 f32 The number at 0x38 of the stage's record; nothing reads it
+0x581774 y_spd_base f32 Only a debug window shows it, as y_spd_base
+0x581778 kabe_grv f32 Window EFC_KABE, the pieces of the fence: how fast they fall (kabe_grv)
+0x58177C kabe_hanekaeri f32 Window EFC_KABE, the pieces of the fence: how much they bounce (hanekaeri)
+0x581780 kabe_omega_x f32 Window EFC_KABE: how fast the pieces of the fence turn round x (omega_x); only the window reads it
+0x581784 kabe_omega_y f32 Window EFC_KABE: how fast the pieces of the fence turn round y (omega_y)
+0x581788 kabe_omega_z f32 Window EFC_KABE: how fast the pieces of the fence turn round z (omega_z); only the window reads it
+0x58178C kabe_moment_x f32 Window EFC_KABE, the pieces of the fence: the moment of inertia round x (moment_x)
+0x581790 kabe_moment_y f32 Window EFC_KABE, the pieces of the fence: the moment of inertia round y (moment_y)
+0x581794 kabe_moment_z f32 Window EFC_KABE, the pieces of the fence: the moment of inertia round z (moment_z)
+0x581798 kabe_shituryou f32 Window EFC_KABE, the pieces of the fence: the mass (shituryou)
+0x58179C kabe_mu f32 Window EFC_KABE, the pieces of the fence: the friction (mu)
+0x5817A0 fx35_moment_x f32 Effect 35, the pieces of an exhibit: the moment of inertia round x
+0x5817A4 fx35_moment_y f32 Effect 35, the pieces of an exhibit: the moment of inertia round y
+0x5817A8 fx35_moment_z f32 Effect 35, the pieces of an exhibit: the moment of inertia round z
+0x5817AC fx35_omega_x f32 Effect 35, the pieces of an exhibit: how fast they turn round x
+0x5817B0 fx35_omega_y f32 Effect 35, the pieces of an exhibit: how fast they turn round y
+0x5817B4 fx35_omega_z f32 Effect 35, the pieces of an exhibit: how fast they turn round z
+0x5817B8 fx35_mass f32 Effect 35, the pieces of an exhibit: the mass
+0x5817BC fx35_friction f32 Effect 35, the pieces of an exhibit: the friction
+0x5817C0 fx35_bounce f32 Effect 35, the pieces of an exhibit: how much they bounce
+0x5817C4 fx35_gravity f32 Effect 35, the pieces of an exhibit: how fast they fall
+0x5817C8 fx35_speed_x f32 Effect 35, the pieces of an exhibit: what their speed along x is multiplied by
+0x5817CC fx35_speed_y f32 Effect 35, the pieces of an exhibit: what their speed along y is multiplied by
+0x5817D0 fx35_speed_z f32 Effect 35, the pieces of an exhibit: what their speed along z is multiplied by
+0x5817D4 fighter_light_xvec f32 Window ROB_LIGHT: where the light on the fighters comes from (xvec); only the window reads it
+0x5817D8 fighter_light_yvec f32 Window ROB_LIGHT: where the light on the fighters comes from (yvec); only the window reads it
+0x5817DC fighter_light_zvec f32 Window ROB_LIGHT: where the light on the fighters comes from (zvec); only the window reads it
+0x5817E0 fighter_light_ambient f32 Window ROB_LIGHT: the ambient light on the fighters (ambient)
+0x5817E4 fighter_ambient_fog f32 Window ROB_LIGHT: how bright the fog on the fighters is without direct light (ambient_fog)
+0x5817E8 fighter_light_intensity f32 Window ROB_LIGHT: how strong the direct light on the fighters is (intensity)
+0x5817EC fighter_light_xang s16 Window ROB_LIGHT: the light on the fighters, its angle round x (xang)
+0x5817EE fighter_light_yang s16 Window ROB_LIGHT: the light on the fighters, its angle round y (yang); only the window reads it
+0x5817F0 fighter_light_distance f32 Window ROB_LIGHT: how far the light on the fighters is (distance)
+0x5817F4 coma_step f32 How far the motions go on in each frame (COMA STEP)
+0x5817F8 fx_ang u16 The angle round y at which the routines fxNN_draw_at_variables draw their effect
+0x5817FA fx_object_count u8 Effects 6 and 37: how many pictures or objects they draw
+0x5817FB D_5817FB u8 Cleared at the start of a fight and by effect 8; nothing reads it
+0x5817FC fx08_side_angle_1 u16 Effect 8: the angle of the side of the fence whose pieces are in fx08_bodies_1
+0x5817FE fx09_count u8 Effect 9: how many pictures it has
+0x5817FF D_5817FF u8 Cleared with the armour; nothing reads it
+0x581800 swing_light_ambi f32 Window EFC_TOBI: the ambient light for light_swing, which nothing calls (ambi)
+0x581804 swing_light_intensity f32 Window EFC_TOBI: the direct light for light_swing, which nothing calls (intensity)
+0x581808 swing_light_x_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (x_vec); only the window reads it
+0x58180C swing_light_y_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (y_vec); only the window reads it
+0x581810 swing_light_z_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (z_vec); only the window reads it
+0x581814 D_581814 f32 camera sets it to 0.01; nothing reads it
+0x581818 D_581818 f32 camera sets it to 0.01; nothing reads it
+0x58181C meteo_x f32 Effect 14, the meteor: where it is, x (meteo_x)
+0x581820 meteo_y f32 Effect 14, the meteor: where it is, y (meteo_y)
+0x581824 meteo_z f32 Effect 14, the meteor: where it is, z (meteo_z)
+0x581828 meteo_spd f32 Effect 14, the meteor: how fast it is (meteo_spd)
+0x58182C meteo_scale f32 Effect 14, the meteor: how much smaller it gets in a frame (meteo_scale)
+0x581830 fx14_fog_density f32 Effect 14: how thick the fog is
+0x581834 D_581834 f32 Effect 14 sets it to 0.000026, beside fx14_fog_density; nothing reads it
+0x581838 sko_picture_fade f32 The picture after a super K.O.: how far it is faded
+0x58183C sko_picture_fade_step f32 The picture after a super K.O.: by how much sko_picture_fade rises in a frame
+0x581840 sko_picture_step s32 The picture after a super K.O.: the step, as an offset of 0, 4, 8 or 12 into the lists of effects 14 and 16
+0x581844 sko_picture_frame s32 The picture after a super K.O.: the frame of the step
+0x581850 D_581850 s32 Only a debug window shows it, as test
+0x581854 hit_test s32 Only a debug window shows it, as hit_test
+0x581858 fx01_spark_scale f32 Effect 1: the size of the sparks, which falls by 0.02 a frame
+0x58185C hit_scale f32 Window EFC_TOBI, effect 1: the size of the sparks of a hit (hit_scale)
+0x581860 hit_spd f32 Window EFC_TOBI, effect 1: how fast the sparks of a hit fly (hit_spd)
+0x581864 kabe_hit_spd f32 Window EFC_TOBI, effect 17: how fast the sparks on the wall fly (kabe_hit_spd)
+0x581868 kabe_hit_time s32 Window EFC_TOBI, effect 17: how many frames the sparks on the wall last (kabe_hit_time)
+0x58186C white_fade f32 How white the screen is, 0 to 1
+0x581886 fx07_active u8 Not 0: effect 7, the burst of the last blow, runs
+0x581887 sko_camera_track u8 Which of the tracks in D_113138 the camera follows for the picture after a super K.O.
+0x58188A meteo_yang u16 Effect 14, the meteor: its angle round y (meteo_yang)
+0x58188C meteo_zang u16 Effect 14, the meteor: its angle round z (meteo_zang)
+0x58188E fade_from_white_on u8 1: the screen comes back from white
+0x58188F fx_clear_asked u8 1: effects 3 and 7 are to start afresh, for a replay
+0x581890 rounds_won_before_1 u8 How many rounds player 1 had won before this one
+0x581891 rounds_won_before_2 u8 How many rounds player 2 had won before this one
+0x581892 picture_fade_kind u8 What picture_fade_step does: 1 the picture goes into white, 2 it comes back
+0x581895 drawing_view_2 u8 1: the second view is being drawn
+0x581896 round_results u8[12] How each round ended, by its number from 1, for the marks under the energy
+0x5818A2 light_flash_asked u8 1: a flash of light is to begin
+0x5818A4 fighter_fog_den f32 Window ROB_LIGHT: the fog on the fighters, its density (den)
+0x5818A8 fighter_fog_atn f32 Window ROB_LIGHT: the fog on the fighters, its attenuation (atn)
+0x5818AC fighter_fog_ofs f32 Window ROB_LIGHT: the fog on the fighters, its offset (ofs)
+0x5818B0 fighter_flash_frame s32 fighter_flash: the frame it is in
+0x5818B4 fx08_broken_before u32 Effect 8: which parts of the fence were broken in the frame before
+0x5818B8 fx24_mover_xang u16 Effect 24, the two models that move in: the angle round x
+0x5818BA fx24_mover_yang u16 Effect 24, the two models that move in: the angle round y. Effect 36 uses it for its film
+0x5818BC fx24_mover_zang u16 Effect 24, the two models that move in: the angle round z. Effect 31 clears it
+0x5818C0 fx25_surface_film u16 Effect 25: the picture of the film on the surface
+0x5818C2 fx24_object_xang u16 Effect 24, the object that drifts: its angle round x
+0x5818C4 fx24_object_yang u16 Effect 24, the object that drifts: its angle round y
+0x5818C6 fx24_object_zang u16 Effect 24, the object that drifts: its angle round z
+0x5818C8 fx08_side_angle_2 u16 Effect 8: the angle of the side of the fence whose pieces are in fx08_bodies_2
+0x5818CA light_swing_xang u16 The angle of the swinging light, which nothing uses
+0x5818CC exhibit_yang u16 MUSEUM: the angle of the exhibits that turn
+0x5818CE fx24_film_2_frame u16 Effect 24: the frame of the second film
+0x5818D0 sko_wait_frames u16 Frames left before the picture after a super K.O. goes on
+0x5818D2 round_start_yang s16 The angle of the line on which the fighters start, for this round; nothing reads it
+0x5818D4 wipe_kind u16 Which wipe runs, 1 to 3; 0 none
+0x5818D6 wipe_place u16 The wipe that runs: where it is, as an offset into its row of models
+0x5818D9 fx08_side_count u8 Effect 8: how many sides of the fence are broken
+0x5818DA fighter_fog_red u8 Window ROB_LIGHT: the fog on the fighters, its red (red)
+0x5818DB fighter_fog_green u8 Window ROB_LIGHT: the fog on the fighters, its green (green)
+0x5818DC fighter_fog_blue u8 Window ROB_LIGHT: the fog on the fighters, its blue (blue)
+0x5818DD fighter_spot_flags u8 The spotlight on a fighter: bit 0 it grows, bit 1 it was set anew
+0x5818DE fighter_spot_end_size u8 The spotlight on a fighter: the size it grows to
+0x5818DF fighter_spot_col_now u8 The spotlight on a fighter: its colour now, 0 off
+0x5818E0 fighter_spot_xsize u8 The spotlight on a fighter: its size from left to right (spot xsize)
+0x5818E1 fighter_spot_ysize u8 The spotlight on a fighter: its size from top to bottom (spot ysize)
+0x5818E3 fx08_landed u8 Effect 8: how many pieces landed in this frame, for at most two sounds
+0x5818E4 fx24_step u8 Effect 24: the step, as an offset into its lists, 4 for each
+0x5818E5 fx34_step u8 Effect 34: the step
+0x5818E6 fx34_fading u8 Effect 34: 1 while it fades; nothing reads it
+0x5818E7 fx35_active u8 1: effect 35 runs, an exhibit has fallen
+0x5818E8 fx24_film_2_on u8 1: effect 24 also draws its second film
+0x5818E9 fighter_spot_col u8 The spotlight on a fighter: its colour when it is on (spot col)
+0x5818EA fx35_exhibit u8 Effect 35: which exhibit has fallen, 1 to 4; 0 none
+0x5818EB fx35_piece_count u8 Effect 35: how many pieces it falls into
+0x5818EC sko_picture_no u8 Which picture follows the super K.O.
+0x5818ED sko_cover_frames u8 For how many frames the cover is drawn behind which the stage changes
+0x5818EE fade_to_white_on u8 1: the screen turns white
+0x5818EF fx36_film_place u8 Effect 36: the place in its film
+0x5818F0 fx36_film_on u8 Effect 36: 1 while its film runs
+0x5818F1 music_restart_due u8 1: FIGHT_INT starts the stage's music again, which the picture after a super K.O. ended
+0x5818F2 fx41_piece_count u8 Effect 41: how many pieces there are
+0x5818F3 laser_on u8 1: effect 31 draws its beams
+0x5818F4 survival_wipe_place u8 Survival mode: where the wipe between two matches is, as an offset into its list of models
+0x5818F5 lightning_flags u8 Effect 43: bit 0 there is lightning, bit 1 it has to begin again
+0x5818F6 raxel_guitar_2 u8[2] For each player 1: RAXEL has the other guitar, for holding the stick up when the choice of the fighter began
+0x5818F8 fighter_spot_xpos f32 The spotlight on a fighter: its middle on the screen, from the left (spot xpos)
+0x5818FC fighter_spot_ypos f32 The spotlight on a fighter: its middle on the screen, from the top (spot ypos)
+0x581900 fighter_spot_start f32 The spotlight on a fighter: the distance at which the lit part begins (spot start)
+0x581904 fighter_spot_extent f32 The spotlight on a fighter: how deep the lit part is (spot extent)
+0x581908 fx01_slow_down f32 Effect 1: what the speed of a spark is multiplied by in each frame
+0x58190C sou_x_scale f32 Effect 20, the dust: how wide (sou x scale)
+0x581910 sou_y_scale f32 Effect 20, the dust: how high (sou y scale)
+0x58194C knocked_piece s32 The piece of the stage that was knocked over in this frame; -1 none
+0x581950 knocked_pieces u32 Which pieces of the stage were knocked over so far: bit n for piece n
+0x581954 fx26_gravity f32 Effect 26: how fast its pieces fall
+0x581958 fx24_object_x f32 Effect 24, the object that drifts: where it is, x
+0x58195C fx24_object_y f32 Effect 24, the object that drifts: where it is, y
+0x581960 fx24_object_z f32 Effect 24, the object that drifts: where it is, z
+0x581964 fx24_object_scale f32 Effect 24, the object that drifts: its size
+0x581968 fx24_step_frames s32 Effect 24: how many frames the step still lasts
+0x581970 fx24_film_x f32 Effect 24: where the second film is drawn, x
+0x581974 fx24_film_y f32 Effect 24: where the second film is drawn, y
+0x581978 fx24_film_z f32 Effect 24: where the second film is drawn, z
+0x58197C fx24_film_x_scale f32 Effect 24: how wide the second film is drawn
+0x581980 fx24_film_y_scale f32 Effect 24: how high the second film is drawn
+0x581984 fx24_mover_start_x f32 Effect 24, the two models that move in: where they start, x
+0x581988 fx24_mover_y f32 Effect 24, the two models that move in: their height
+0x58198C fx24_mover_start_z f32 Effect 24, the two models that move in: where they start, z
+0x581990 fx24_mover_end_x f32 Effect 24, the two models that move in: where they go in the first step, x
+0x581994 fx24_mover_x f32 Effect 24, the two models that move in: where they are, x
+0x581998 fx24_mover_end_z f32 Effect 24, the two models that move in: where they go in the first step, z
+0x58199C fx24_mover_z f32 Effect 24, the two models that move in: where they are, z
+0x5819A4 fx33_film_y f32 Effect 33: how high its film is drawn
+0x5819B8 fx24_mover_frames f32 Effect 24, the two models that move in: in how many frames, 160
+0x5819BC scratch_mtx f32[12] A matrix for use within a routine
+0x5819EC fx31_beam_x f32 Effect 31: where the beam begins, x
+0x5819F0 fx31_beam_y f32 Effect 31: where the beam begins, y
+0x5819F4 fx31_beam_z f32 Effect 31: where the beam begins, z
+0x5819F8 vblank_count s32 Counts the interrupts of a frame
+0x5819FC fx36_frame s32 Effect 36: its frame
+0x581A00 fx35_sounds s32 Effect 35: how many sounds of pieces it played
+0x581A04 fx08_state u32* Effect 8: its record
+0x581A08 demo_track f32* The film: the camera's track
+0x581A0C fx00_state u32* Effect 0: its record
+0x581A1C fx08_bodies_1 char[32][0x1B4] Effect 8: the bodies of the 32 pieces of the first side of the fence that broke
+0x58589C fx08_bodies_2 char[32][0x1B4] Effect 8: the bodies of the 32 pieces of the second side of the fence that broke
+0x58971C fx35_bodies char[60][0x1B4] Effect 35: the bodies of the pieces of the exhibit
+0x58FD4C main_mode_mask u32 The main mode as a bit: 0x80000000 >> main_mode
+0x58FD50 sub_mode_mask u32 The sub mode as a bit: 0x80000000 >> sub_mode
+0x58FD54 mode_timer s32 Frames left of the mode the game is in; counts down
+0x58FD5C game_para_disp u32 Which parts of the status display are drawn, a bit each (draw_fight_status)
+0x58FD6C replay_sounds u32[4] The sounds played in this frame, for the recording
+0x58FD80 sko_image_timer s32 Frames left of the picture after a super K.O.; counts down from 240
+0x58FD84 play_time s32[2] How many frames each player has been playing
+0x58FD8C ending_replay_start s32 Ending: vblank_count when the replay of the match began
+0x58FD90 cur_stage Stage* The stage in use
+0x58FD94 stage_sounds s32* The sounds of the stage: of the wall, of pieces that land, in the background
+0x58FD98 main_mode u8 What the game is doing: WARNING, ADV, SEL, GAME, CONTINUE and so on; D_24494 has the names
+0x58FD99 sub_mode u8 The step within the main mode; its names depend on that
+0x58FD9A mode_request u8 The main mode of the next frame
+0x58FD9B sub_mode_request u8 The sub mode of the next frame
+0x58FD9C D_58FD9C u8 An even number of its own, 50 to 108, that each screen of the test mode sets; nothing reads it
+0x58FD9F stage_no u8 The number of the stage in use
+0x58FDA0 loaded_stage_no u8 The stage whose textures are loaded, 255 for none yet
+0x58FDA2 test_stage_no u8 The stage chosen in the test mode's state 39, 0 to 27
+0x58FDA3 sko_state u8 Where the picture after a super K.O. is: an index into D_24474 (4 IMAGE_DISP, 7 done); 0 without one
+0x58FDA4 sko_stage_no u8 The stage that shows the picture after a super K.O.
+0x58FDA5 sko_return_stage_no u8 The stage of the fight, to go back to after the picture
+0x58FDA6 sko_image_on u8 1: this K.O. is followed by the picture stage
+0x58FDA7 hide_stage u8 Not 0: the stage isn't drawn
+0x58FDA8 half_frame_poses u8 1: player_make_pose also works out the pose half a frame back (mid_points), for hits between two frames
+0x58FDAA entry_players u8 Who chooses a fighter: bit 0 player 1, bit 1 player 2
+0x58FDAB replay_sound_count u8 How many sounds are in replay_sounds
+0x58FDAC smooth_off u8 1: motions follow each other without a transition (*SMOOTH in the debug windows)
+0x58FDAD before_coma u8 Frames for the transition from the last motion (*BEFORE COMA); 6
+0x58FDAE after_coma_default u8 Frames for the transition into the stance (*AFTER COMA); 8
+0x58FDAF smooth_wait u8 Frames for which transitions between motions are not drawn; counts down
+0x58FDB0 smooth_paused u8 1: transitions between motions are not drawn
+0x58FDB1 play_time_on u8[2] 1: the player's play_time runs
+0x58FDB3 adv_page u8 Which page of the attract mode: 1 and 3 the rankings, 0 the survival mode and 2 super K.O., if these options are on
+0x58FDB4 ending_state u8 The step of the ending, an index into D_2444C
+0x58FDB5 ending_page u8 The page of the staff, from 1, and the match that is shown with it
+0x58FDB6 test_step u8 The step of the test of the CPU's memory or the video memory
+0x58FDB7 D_58FDB7 u8 Always 3. With 1, draw_super_ko_judgement would write SUPER K.O. without its worth
+0x58FDB8 continue_count u8 How often the player has continued (continue in the debug windows)
+0x58FDB9 win_sets u8 Rounds won against the computer (win set in the debug windows)
+0x58FDBA lose_sets u8 Rounds lost against the computer (lose set)
+0x58FDBB load_in_spare_time u8 1: textures are only loaded in what is left of the frame, as during the film
+0x58FDBC running_task_no s32 The number of the task that runs; nothing reads it
+0x58FDC0 running_task Task* The task that runs; nothing reads it
+0x58FDC4 mtx_stack_top f32* The top of the matrix stack, which grows down from mtx_stack_end
+0x5900C8 mtx_stack_end f32 The end of the stack of 16 matrices, where it begins
+0x5900CC pmg_stack_top s32* The top of the stack for the display library's state, which grows down from pmg_stack_end
+0x591D10 pmg_stack_end s32 The end of the stack for the display library's state, where it begins
+0x591D14 debug_switches u32 The switches for debugging, a bit each: 22 the debug displays, 25 the game goes on for one frame, 26 the game is stopped, 29 the debug mode is on
+0x591D18 input_history u8[2][96] The stick and buttons of both players, as they changed, the newest first
+0x591E18 replay_frames u8[320][360] What the replay needs of each of the last 320 frames
+0x700000 entry1_work Entry The record of the task ENTRY1: the choice of a fighter by player 1
+0x700100 entry2_work Entry The record of the task ENTRY2: the choice of a fighter by player 2
+0x700200 cpu0_work Cpu The record of the task CPU0: the computer, when it plays for player 1
+0x700300 cpu1_work Cpu The record of the task CPU1: the computer, when it plays for player 2
+0x700400 control_work char[0x100] The record of the task CONTROL
+0x700500 player0_work Player The record of the task PLAYER0: player 1's fighter
+0x707500 player1_work Player The record of the task PLAYER1: player 2's fighter
+0x70E500 coli_work Coli The record of the task COLI: what hits what
+0x70E600 replay_work Replay The record of the task REPLAY
+0x70E700 game_disp_work char[0x100] The record of the task GAME_DISP
+0x70E800 osage_work char[0x100] The record of the task OSAGE
+0x70E900 joint_pol0_work char[0x100] The record of the task JOINT_POL0
+0x70EA00 joint_pol1_work char[0x100] The record of the task JOINT_POL1
+0x70EB00 zanzou_work char[0x100] The record of the task ZANZOU
+0x70EC00 cloth0_work char[0x100] The record of the task CLOTH0
+0x70ED00 cloth1_work char[0x100] The record of the task CLOTH1
+0x70EE00 get_game_info_work char[0x100] The record of the task GET_GAME_INFO
+0x70EF00 effect_work char[0xC000] The record of the task EFFECT: the records of all effects
+0x71AF00 efc_snd_work char[0x100] The record of the task EFC_SND
+0x71B000 ramobj_work char[0x100] The record of the task RAMOBJ
+0x71B100 record_work char[0x100] The record of the task RECORD
+0x71B200 camera_work Camera The record of the task CAMERA
+0x71B700 trash_work char[0x100] The record of the task TRASH
+0x798000 dma_buffer u32[] What goes to the graphics board next is put together here; the chip test lists its errors here
+0x7A8000 face_normals Vec3[] The normals of the polygons of the RAM object at hand
+0x7C8000 reflection_coords s16[][2] The places in the texture for a RAM object that mirrors
+0x7D0000 point_buffer f32[] The points of the RAM object at hand
+0x7D8010 display_list u32[] The display list as it is put together for the graphics board
+0x7FCFC0 stack_top u32 The stack begins here and grows down
+0xF1000000 TILE_RAM u32[] The tile generator's memory: the pictures of the tiles
+0xF10F6000 TILE_SCROLL_0 u32[256] The tile generator's memory: how far each line of layer 0 is moved sideways, two lines a word
+0xF10F6400 TILE_SCROLL_1 u32[256] The tile generator's memory: the same for layer 1
+0xF10F6800 TILE_SCROLL_2 u32[256] The tile generator's memory: the same for layer 2
+0xF10F6C00 TILE_SCROLL_3 u32[256] The tile generator's memory: the same for layer 3
+0xF10F7000 TILE_MASKS u32[] The tile generator's memory: where the lower layers lie over the upper ones
+0xF10F8000 TILE_LAYER_0 u16[4096] The tile generator's memory: layer 0, 64 x 64 tiles
+0xF10FA000 TILE_LAYER_1 u16[4096] The tile generator's memory: layer 1, 64 x 64 tiles
+0xF10FC000 TILE_LAYER_2 u16[4096] The tile generator's memory: layer 2, 64 x 64 tiles
+0xF10FE000 TILE_LAYER_3 u16[4096] The tile generator's memory: layer 3, 64 x 64 tiles
+0xF1100000 TILE_COLORS u32[] The tile generator's colours
+0xF1180000 TILE_REGS u32[] The tile generator's registers
+0xFE10001C SYS_LED u8 The lamps on the board
+0xFF980000 CROM_MOTION_COUNT s32 How many motions the CROM has
+0xFF980004 CROM_MOTION_NAMES char** Where the list of the motions' names is
+0xFF980008 CROM_MOTIONS MotionData[] The motions: where each one is and how long it lasts
+0xFFDC5000 CROM_MODEL_COUNT s32 How many models the CROM has
+0xFFDC5004 CROM_MODEL_POLYGONS s32[] The number of polygons of each model
+0xFFDCB000 CROM_MODEL_DATA ModelData[] For each model the number of words of its polygons and where they are
+0xFFDD7000 CROM_TEXTURE_SETS s32[][2] For each texture set where its list begins in CROM_TEXTURES, and its bank (TextureJob)
+0xFFDD7400 CROM_TEXTURES s32[] The lists: the textures of each set, ended by -1. One that begins with the address 0x90000000 goes to the graphics board as it is
+0xFFDE0000 CROM_PICTURE_COUNT s32 How many pictures of tiles the CROM has, 261. scroll_test_step takes it for a pointer
+0xFFDE0004 CROM_PICTURES Picture[] The pictures of tiles: their tiles and which tile set these come from
+0xFFDF9800 CROM_REAL3D_DATA s32[] What real3d_start loads into the graphics board
+0xFFDFA000 CROM_MODEL_NODES s32[] For each model where its nodes are, from CROM_MODEL_FILES on
+0xFFE00000 CROM_RAMOBJ_POINTS u32[] For each model that the program moves in RAM where its points are, 0 for the others
+0xFFF10000 CROM_MODEL_FILES s32[] Where the blocks of models are, ended by -1; game_main leaves out the first

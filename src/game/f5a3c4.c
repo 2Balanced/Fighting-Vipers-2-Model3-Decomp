@@ -4,10 +4,9 @@
 #include "book.h"
 
 extern Bookkeeping D_11F024;
-extern int D_5819F8;
-extern unsigned short D_58FD56;
-extern unsigned char D_58145A, D_580D7C;
-extern signed char D_580D75, D_580D78;
+extern int vblank_count, mode_timer;
+extern unsigned char who_plays, chute_type;
+extern signed char coin_setting_no, credit_to_continue;
 extern const unsigned char D_B30D4[];
 extern void draw_picture(int, int, int, int);
 extern void draw_big_text(char *, short, short, short);
@@ -25,9 +24,9 @@ void draw_continue(void)
     int n;
     unsigned short t;
 
-    if (!(D_5819F8 & 0x3F))
+    if (!(vblank_count & 0x3F))
         D_27963E = D_27963E == 0;
-    switch (D_58145A) {
+    switch (who_plays) {
     case 1:
         n = 0;
         break;
@@ -37,11 +36,11 @@ void draw_continue(void)
     default:
         return;
     }
-    t = D_58FD56 >> 6;
+    t = (unsigned short)mode_timer >> 6;
     draw_picture(0x3D, 0x11, 0x21, 0);
     draw_picture(num[t], 0x1D, 0x27, 0);
-    if (D_580D7C == 0) {
-        if (D_580D75 == 0x1B) {
+    if (chute_type == 0) {
+        if (coin_setting_no == 0x1B) {
             if (D_27963E == 0)
                 draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
             else
@@ -53,13 +52,13 @@ void draw_continue(void)
                 draw_big_text("CREDITS                ", x[n], 0x2D, 4);
                 sprintf(buf, "%1d", D_11F024.left[0]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
-                if (D_580D78 > 1) {
+                if (credit_to_continue > 1) {
                     draw_big_text("/", x[n] + 9, 0x2D, 4);
-                    sprintf(buf, "%1d", D_580D78);
+                    sprintf(buf, "%1d", credit_to_continue);
                     draw_big_text(buf, x[n] + 10, 0x2D, 4);
                 }
             }
-        } else if (D_11F024.left[0] < D_580D78) {
+        } else if (D_11F024.left[0] < credit_to_continue) {
             if (D_27963E == 0)
                 draw_big_text("INSERT MORE COIN(S)    ", x[n], 0x2D, 4);
             else {
@@ -67,7 +66,7 @@ void draw_continue(void)
                 sprintf(buf, "%1d", D_11F024.left[0]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
                 draw_big_text("/", x[n] + 9, 0x2D, 4);
-                sprintf(buf, "%1d", D_580D78);
+                sprintf(buf, "%1d", credit_to_continue);
                 draw_big_text(buf, x[n] + 10, 0x2D, 4);
             }
         } else {
@@ -77,15 +76,15 @@ void draw_continue(void)
                 draw_big_text("CREDITS                ", x[n], 0x2D, 4);
                 sprintf(buf, "%d", D_11F024.left[0]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
-                if (D_580D78 > 1) {
+                if (credit_to_continue > 1) {
                     draw_big_text("/", x[n] + 9, 0x2D, 4);
-                    sprintf(buf, "%1d", D_580D78);
+                    sprintf(buf, "%1d", credit_to_continue);
                     draw_big_text(buf, x[n] + 10, 0x2D, 4);
                 }
             }
         }
     } else {
-        if (D_B30D4[D_580D75] == 0x1B) {
+        if (D_B30D4[coin_setting_no] == 0x1B) {
             if (D_27963E == 0)
                 draw_big_text("PRESS START BUTTON     ", x[n], 0x2D, 4);
             else
@@ -97,13 +96,13 @@ void draw_continue(void)
                 draw_big_text("CREDITS                ", x[n], 0x2D, 4);
                 sprintf(buf, "%1d", win[n]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
-                if (D_580D78 > 1) {
+                if (credit_to_continue > 1) {
                     draw_big_text("/", x[n] + 9, 0x2D, 4);
-                    sprintf(buf, "%1d", D_580D78);
+                    sprintf(buf, "%1d", credit_to_continue);
                     draw_big_text(buf, x[n] + 10, 0x2D, 4);
                 }
             }
-        } else if (win[n] < D_580D78) {
+        } else if (win[n] < credit_to_continue) {
             if (D_27963E == 0)
                 draw_big_text("INSERT MORE COIN(S)    ", x[n], 0x2D, 4);
             else {
@@ -111,7 +110,7 @@ void draw_continue(void)
                 sprintf(buf, "%1d", win[n]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
                 draw_big_text("/", x[n] + 9, 0x2D, 4);
-                sprintf(buf, "%1d", D_580D78);
+                sprintf(buf, "%1d", credit_to_continue);
                 draw_big_text(buf, x[n] + 10, 0x2D, 4);
             }
         } else {
@@ -121,9 +120,9 @@ void draw_continue(void)
                 draw_big_text("CREDITS                ", x[n], 0x2D, 4);
                 sprintf(buf, "%d", win[n]);
                 draw_big_text(buf, x[n] + 8, 0x2D, 4);
-                if (D_580D78 > 1) {
+                if (credit_to_continue > 1) {
                     draw_big_text("/", x[n] + 9, 0x2D, 4);
-                    sprintf(buf, "%1d", D_580D78);
+                    sprintf(buf, "%1d", credit_to_continue);
                     draw_big_text(buf, x[n] + 10, 0x2D, 4);
                 }
             }

@@ -9,7 +9,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern int D_580E28;
+extern int frame_count;
 extern const short D_B1982[];
 extern CpuList D_846F8[], D_84778[], D_847F8[], D_84878[], D_848F8[], D_84BF8[], D_84C78[];
 extern void cpu_stop_sequence(void), cpu_end_mode(void);
@@ -33,7 +33,7 @@ void cpu_mode_attack(unsigned int f)
         if (f & 1)
             return;
         if (g->mot_kind & 8) {
-            cpu_start_sequence(D_B1982[D_580E28 & 7], 0);
+            cpu_start_sequence(D_B1982[frame_count & 7], 0);
             cur->step++;
             cur->attack_wait = cur->level_wait.attack;
         }

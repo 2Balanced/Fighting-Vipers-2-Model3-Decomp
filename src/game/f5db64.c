@@ -1,7 +1,7 @@
 /* FUNC 0x5DB64 0x44 */
 /* DATA 0x27963B */
 extern short D_279642;
-extern short D_580D50;
+extern short slide_lines_timer;
 extern unsigned char D_279641;
 
 unsigned char D_27963B = 0;
@@ -16,7 +16,7 @@ void slide_lines_reset(void)
     D_279642 = -0x18;
     p = &D_279642;
     p[1] = 0x42;
-    D_580D50 = 0;
+    slide_lines_timer = 0;
     D_279641 = zero;
     D_27963C = zero;
     D_27963B = zero;

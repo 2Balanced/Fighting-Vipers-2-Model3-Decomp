@@ -3,8 +3,8 @@
 /* DATA 0x2928BC */
 #include "camera.h"
 
-extern unsigned short D_5818CA;
-extern float D_581800, D_581804;
+extern unsigned short light_swing_xang;
+extern float swing_light_ambi, swing_light_intensity;
 
 extern Camera *D_7515C;
 
@@ -18,13 +18,13 @@ short D_2928BC = 256;
 /* The light swings up and down, seen from the camera. Nothing calls it. */
 void light_swing(void)
 {
-    if ((short)D_5818CA > 0x2000)
+    if ((short)light_swing_xang > 0x2000)
         D_2928BC = -0x100;
-    if ((short)D_5818CA < -0x2000)
+    if ((short)light_swing_xang < -0x2000)
         D_2928BC = 0x100;
-    D_5818CA += D_2928BC;
-    light_set_ambient(D_581800, 1.0f);
-    light_set_direct(D_581804);
-    light_set_angles(D_5818CA, (unsigned short)D_7515C->yang - 0x8000, 0);
+    light_swing_xang += D_2928BC;
+    light_set_ambient(swing_light_ambi, 1.0f);
+    light_set_direct(swing_light_intensity);
+    light_set_angles(light_swing_xang, (unsigned short)D_7515C->yang - 0x8000, 0);
     pmg_new_node();
 }

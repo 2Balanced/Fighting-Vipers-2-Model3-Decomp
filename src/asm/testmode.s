@@ -20,10 +20,11 @@ func    load_texture_set_46
     bl      texture_load
     return
 
-# The states of the test mode (D_58FD9B). The first switches off the game's tasks and sets up the
-# display. The second is the menu (draw_test_menu), which names the test to run or leaves the test
-# mode: then the program starts afresh. A test has two states, one that writes its title and one
-# that runs its steps by D_58FDB6; here are those of the CPU's memory, with the steps D_10EE8.
+# The states of the test mode (sub_mode_request). The first switches off the game's tasks and sets
+# up the display. The second is the menu (draw_test_menu), which names the test to run or leaves
+# the test mode: then the program starts afresh. A test has two states, one that writes its title
+# and one that runs its steps by test_step; here are those of the CPU's memory, with the steps
+# D_10EE8.
 func    test_mode_states
     obj_off D_75108
     obj_off D_7510C
@@ -46,22 +47,22 @@ func    test_mode_states
     obj_off D_7515C
     bl      pmg_init
     bl      load_tiles_test_mode
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     b       lbl_E6F4
 entry   lbl_EA24                            # test state 1
     bl      draw_test_menu
     cmpwi   r3, 0
     blt     .L_EA3C
-    putb    r3, D_58FD9B
+    putb    r3, sub_mode_request
     b       lbl_E6F4
 .L_EA3C:
     bl      clear_text_layer
     bl      irq_off
     b       startup
 entry   lbl_EA48                            # test state 2
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     li      r3, 0
-    putb    r3, D_58FDB6
+    putb    r3, test_step
     bl      clear_text_layer
     print   D_881C2, 20, 5                  # "CPU ROM TEST"
     print   D_881CF, 15, 45                 # "TESTING NOW"
@@ -71,7 +72,7 @@ entry   lbl_EAC8                            # test state 3
     mfctr   r0
     stw     r0, 4(r1)
     bl      save_regs
-    getb    r3, D_58FDB6
+    getb    r3, test_step
     calltab r3, D_10EE8
     bl      restore_regs
     lwz     r0, 4(r1)
@@ -85,20 +86,20 @@ func    cpu_rom_test_step
     enter
     bl      test_roms
     print   D_881DB, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     return
 
 # Second step: as soon as the test button is down, clears the text layer, writes CPU RAM TEST and
 # TESTING NOW and goes on.
 func    cpu_ram_test_title
     enter
-    getw    r3, D_580EB0
+    getw    r3, irq_buttons
     btst    r3, 2
     bne     .L_EBA0
     btst    r3, 31
     beq     .L_EC10
 .L_EBA0:
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     bl      clear_text_layer
     print   D_881F9, 20, 5                  # "CPU RAM TEST"
     print   D_88206, 15, 45                 # "TESTING NOW"
@@ -110,31 +111,31 @@ func    cpu_ram_test_step
     enter
     bl      test_rams
     print   D_88212, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     return
 
 # Last step: when the test button is pressed, goes back to the first state, which leads to the
 # menu.
 func    cpu_test_end
     enter
-    getw    r3, D_580EB4
+    getw    r3, irq_buttons_pressed
     btst    r3, 2
     bne     .L_ECA4
     btst    r3, 31
     beq     .L_ECBC
 .L_ECA4:
     li      r3, 0
-    putb    r3, D_58FDB6
-    setb    D_58FD9B, 0
+    putb    r3, test_step
+    setb    sub_mode_request, 0
 .L_ECBC:
     return
 
 # The two states for the test of the video memory: one writes VIDEO ROM TEST and TESTING NOW, the
-# other runs the steps of D_10EF8 by D_58FDB6.
+# other runs the steps of D_10EF8 by test_step.
 func    test_mode_video_states
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     li      r3, 0
-    putb    r3, D_58FDB6
+    putb    r3, test_step
     bl      clear_text_layer
     print   D_8822C, 20, 5                  # "VIDEO ROM TEST"
     print   D_8823B, 15, 45                 # "TESTING NOW"
@@ -144,7 +145,7 @@ entry   lbl_ED4C                            # test state 5
     mfctr   r0
     stw     r0, 4(r1)
     bl      save_regs
-    getb    r3, D_58FDB6
+    getb    r3, test_step
     calltab r3, D_10EF8
     bl      restore_regs
     lwz     r0, 4(r1)
@@ -158,20 +159,20 @@ func    video_rom_test_step
     enter
     bl      test_vroms
     print   D_88247, 15, 45                 # "PRESS TEST BUTTON TO CONTINUE"
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     return
 
 # Second step: as soon as the test button is down, clears the text layer, writes VIDEO RAM TEST
 # and TESTING NOW and goes on.
 func    video_ram_test_title
     enter
-    getw    r3, D_580EB0
+    getw    r3, irq_buttons
     btst    r3, 2
     bne     .L_EE24
     btst    r3, 31
     beq     .L_EE94
 .L_EE24:
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     bl      clear_text_layer
     print   D_88265, 20, 5                  # "VIDEO RAM TEST"
     print   D_88274, 15, 45                 # "TESTING NOW"
@@ -186,5 +187,5 @@ func    video_ram_test_step
     bl      tilemap_show_crom_picture
     bl      send_layer_2
     print   D_88280, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
-    addb    D_58FDB6, 1
+    addb    test_step, 1
     return

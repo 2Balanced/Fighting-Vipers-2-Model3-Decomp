@@ -2,11 +2,11 @@
 /* RODATA 0xB24D8 */
 #include "letter.h"
 
-extern signed char D_580B48;
-extern signed char D_580B4C[];
-extern unsigned short D_580B54[], D_580B5C[];
+extern signed char name_letter_no;
+extern signed char name_letters[];
+extern unsigned short name_cube_xang[], name_cube_yang[];
 extern const TurningLetter D_B2230[];
-extern int D_58FD54;
+extern int mode_timer;
 extern void pmg_push_state(void), pmg_pop_state(void), mtx_push(void), mtx_pop(void), mtx_identity(void),
     pmg_new_node(void);
 extern void light_set_direction(float, float, float);
@@ -32,7 +32,7 @@ void name_cube_draw(void)
     view_set_priority(3);
     pmg_new_node();
     mtx_push();
-    for (i = 0; i <= D_580B48; i++) {
+    for (i = 0; i <= name_letter_no; i++) {
         mtx_identity();
         switch (i) {
         case 0:
@@ -48,14 +48,14 @@ void name_cube_draw(void)
             mtx_translate(1.5f, 1.0f, 0);
             break;
         }
-        mtx_turn_x(D_580B54[i]);
-        mtx_turn_y(D_580B5C[i] - 0x8000);
-        pmg_draw_model(D_B2230[D_580B4C[i]].model);
+        mtx_turn_x(name_cube_xang[i]);
+        mtx_turn_y(name_cube_yang[i] - 0x8000);
+        pmg_draw_model(D_B2230[name_letters[i]].model);
     }
     mtx_pop();
     pmg_pop_state();
-    hi = (D_58FD54 - 0x80) / 64;
-    lo = (D_58FD54 - 0x80) % 64;
+    hi = (mode_timer - 0x80) / 64;
+    lo = (mode_timer - 0x80) % 64;
     draw_digit_3x2(hi, 0x30, 0x2C, 0);
     draw_picture(0x44, 0x36, 0x2C, 0);
     draw_digit_3x2(lo, 0x37, 0x2C, 0);

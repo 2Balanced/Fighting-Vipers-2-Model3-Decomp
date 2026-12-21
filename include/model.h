@@ -1,5 +1,5 @@
-/* The models in the CROM, as they are sent to the graphics board. D_FFDCB000 lists their polygons,
-   D_FFDFA000 says where the nodes of each begin. */
+/* The models in the CROM, as they are sent to the graphics board. CROM_MODEL_DATA lists their
+   polygons, CROM_MODEL_NODES says where the nodes of each begin. */
 #ifndef MODEL_H
 #define MODEL_H
 

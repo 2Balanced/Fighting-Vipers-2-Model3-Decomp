@@ -3,12 +3,12 @@
 #include "camera.h"
 
 extern Camera *D_7515C;
-extern short D_580B78, D_580B7A;
-extern float D_580B74;
+extern short name_cam_angle, name_cam_step;
+extern float name_cam_distance;
 extern unsigned short D_26941C[], D_269480[], D_2694F4[], D_269518[], D_26953C[], D_269560[], D_269584[];
-extern unsigned char D_580B40;
-extern unsigned int D_580B64, D_580B68, D_580B6C;
-extern int D_58FD54;
+extern unsigned char ranking_place;
+extern unsigned int ranking_entries, ranking_time, ranking_wins;
+extern int mode_timer;
 extern void draw_picture(int, int, int, int);
 extern void draw_tiles();
 extern void draw_digit_3x2(short, short, short, short);
@@ -31,7 +31,7 @@ static inline void put2z(unsigned char n, short x, short y)
 /* NAME ENTRY with the place, the time or the wins, and the seconds left. */
 void name_entry_draw(void)
 {
-    unsigned char n = D_580B40 + 1;
+    unsigned char n = ranking_place + 1;
 
     draw_tiles(D_269480, 0x21, 0x12, 0xB, 0);
     switch (n) {
@@ -57,28 +57,28 @@ void name_entry_draw(void)
         draw_digit_3x2(n, 0x1A, 0xF, 0);
         break;
     }
-    if (D_580B64 & 8) {
-        if (D_580B6C / 10 != 0)
-            draw_digit_3x2(D_580B6C / 10, 0x16, 0x23, 0);
-        draw_digit_3x2(D_580B6C % 10, 0x19, 0x23, 0);
+    if (ranking_entries & 8) {
+        if (ranking_wins / 10 != 0)
+            draw_digit_3x2(ranking_wins / 10, 0x16, 0x23, 0);
+        draw_digit_3x2(ranking_wins % 10, 0x19, 0x23, 0);
         draw_tiles(D_269584, 0x21, 0x1D, 0x23, 0);
     } else {
         draw_tiles(D_26941C, 0x21, 0x13, 0x22, 0);
-        put2z(D_580B68 / 3840, 0x15, 0x25);
+        put2z(ranking_time / 3840, 0x15, 0x25);
         draw_picture(0x43, 0x1B, 0x25, 0);
-        put2(D_580B68 / 64 % 60, 0x1C, 0x25);
+        put2(ranking_time / 64 % 60, 0x1C, 0x25);
         draw_picture(0x44, 0x22, 0x25, 0);
-        put2((D_580B68 & 0x3F) * 100 / 64, 0x23, 0x25);
+        put2((ranking_time & 0x3F) * 100 / 64, 0x23, 0x25);
     }
-    put2((D_58FD54 - 0x80) / 64, 4, 4);
+    put2((mode_timer - 0x80) / 64, 4, 4);
 }
 
 /* Camera mode NAME ENTRY INIT: gets ready for a turn round the origin. */
 void cam_name_init(void)
 {
-    D_580B78 = 0;
-    D_580B7A = 0x80;
-    D_580B74 = 15.0f;
+    name_cam_angle = 0;
+    name_cam_step = 0x80;
+    name_cam_distance = 15.0f;
     D_7515C->xang = 0;
     D_7515C->yang = 0;
     D_7515C->view_ang = 0x2000;

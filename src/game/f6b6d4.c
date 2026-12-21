@@ -5,8 +5,8 @@
 
 register Player *g asm("r14");
 
-extern float D_5819BC[];
-extern Stage *D_58FD90;
+extern float scratch_mtx[];
+extern Stage *cur_stage;
 extern void mtx_load(float *);
 extern void mtx_store(float *);
 extern void mtx_mul(void *);
@@ -35,19 +35,19 @@ void draw_worn(PartModel *a, PartModel *b)
         mtx_turn_z(b->held_zang);
         mtx_turn_y(b->held_yang);
         mtx_turn_x(b->held_xang);
-        mtx_store(D_5819BC);
+        mtx_store(scratch_mtx);
         model_set_texture_offset(0, g->no * 8, -1);
         if (g->weapon_flag & 0x20)
             pmg_draw_model(b->moving);
         else
             pmg_draw_model(b->held);
-        if (D_58FD90->shadows != 0) {
+        if (cur_stage->shadows != 0) {
             mtx_load(g->shadow_mtx[0]);
-            mtx_mul(D_5819BC);
+            mtx_mul(scratch_mtx);
             mtx_get_pos(&v);
             if (ground_height(v.x, v.z) < 0.0 || g->beside_ring != 0) {
                 mtx_load(g->shadow_mtx[1]);
-                mtx_mul(D_5819BC);
+                mtx_mul(scratch_mtx);
             }
             if (g->weapon_flag & 0x20)
                 n = b->moving_shadow;
@@ -70,16 +70,16 @@ void draw_worn(PartModel *a, PartModel *b)
         mtx_turn_z(b->zang);
         mtx_turn_y(b->yang);
         mtx_turn_x(b->xang);
-        mtx_store(D_5819BC);
+        mtx_store(scratch_mtx);
         model_set_texture_offset(0, g->no * 8, -1);
         pmg_draw_model(b->worn);
-        if (D_58FD90->shadows != 0) {
+        if (cur_stage->shadows != 0) {
             mtx_load(g->shadow_mtx[0]);
-            mtx_mul(D_5819BC);
+            mtx_mul(scratch_mtx);
             mtx_get_pos(&v);
             if (ground_height(v.x, v.z) < 0.0 || g->beside_ring != 0) {
                 mtx_load(g->shadow_mtx[1]);
-                mtx_mul(D_5819BC);
+                mtx_mul(scratch_mtx);
             }
             n = b->worn_shadow;
             if (n > 0)

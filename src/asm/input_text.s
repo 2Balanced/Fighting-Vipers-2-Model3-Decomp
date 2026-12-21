@@ -10,11 +10,11 @@
     .text
 
 # Switched off: a branch at the start jumps over all of it. It would write the 32 latest commands
-# of the player, eight letters each from D_110EE4, into D_58169D. Nothing calls it.
+# of the player, eight letters each from D_110EE4, into input_history_text. Nothing calls it.
 func    input_history_to_text
     enter
     b       .L_17ED0
-    addr    r16, D_591D18
+    addr    r16, input_history
     lbz     r3, 8(r14)
     mulli   r3, r3, 96
     add     r16, r16, r3
@@ -31,7 +31,7 @@ func    input_history_to_text
     slwi    r19, r18, 1
     lbzx    r20, r16, r18
     lhzx    r21, r17, r19
-    addr    r10, D_58169D
+    addr    r10, input_history_text
     addi    r4, r10, -1
     li      r0, 8
     mtctr   r0
@@ -59,7 +59,7 @@ func    input_history_rest
     enter
     stw     r14, 4(r1)
     stw     r15, 8(r1)
-    getb    r3, D_5814A9
+    getb    r3, last_player
     getw    r14, D_7511C
     getw    r15, D_75120
     cmplwi  r3, 1
@@ -72,7 +72,7 @@ func    input_history_rest
 .L_17F28:
     li      r22, 2
 .L_17F2C:
-    addr    r16, D_591D18
+    addr    r16, input_history
     li      r25, 200
     lbz     r22, 8(r14)
     mulli   r3, r22, 96

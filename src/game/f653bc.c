@@ -1,12 +1,12 @@
 /* FUNC 0x653BC 0xF4 */
-extern unsigned char D_2797A8, D_58FD98, D_58FD99, D_581456;
+extern unsigned char D_2797A8, main_mode, sub_mode, round_no;
 extern unsigned char *D_7515C;
 
 /* Whether all walls are drawn, also those between camera and fighters: outside the fight and in
    some shots. */
 void arena_show_all_walls(void)
 {
-    int mode = D_58FD98;
+    int mode = main_mode;
 
     D_2797A8 = 1;
     switch (mode) {
@@ -19,12 +19,12 @@ void arena_show_all_walls(void)
     D_2797A8 = 0;
     if (mode != 7)
         return;
-    switch (D_58FD99) {
+    switch (sub_mode) {
     case 4: case 5: case 16:
         D_2797A8 = 1;
         break;
     case 6: case 7: case 8:
-        if (D_581456 == 1 && D_7515C[0xE2] == 3)
+        if (round_no == 1 && D_7515C[0xE2] == 3)
             D_2797A8 = 1;
         break;
     }

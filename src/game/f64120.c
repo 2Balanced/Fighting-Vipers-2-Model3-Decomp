@@ -7,7 +7,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern int D_581428, D_580E28;
+extern int cpu_difficulty, frame_count;
 extern const short D_B1962[];
 extern void cpu_end_mode(void), cpu_stop_sequence(void);
 extern void cpu_start_sequence(short, int);
@@ -25,23 +25,23 @@ void cpu_mode_recover(int f)
     }
     switch ((signed char)cur->step) {
     case 0:
-        if (cur->cpu_rank > 0x10 || D_581428 > 2) {
+        if (cur->cpu_rank > 0x10 || cpu_difficulty > 2) {
             near = 0;
             if (g->land_time < g->fall_in_air || (!(g->flag & 0x10000000) && g->pos.y < 1.4))
                 near = 1;
             if (near && !(g->en_dist > 2.4) && (f & 0x4000) && g2->attk_point == 4) {
                 if ((short)g->en_dir_yang > 0)
-                    n = (D_580E28 & 1) ? 0x281 : 0x282;
+                    n = (frame_count & 1) ? 0x281 : 0x282;
                 else
-                    n = (D_580E28 & 1) ? 0x281 : 0x278;
+                    n = (frame_count & 1) ? 0x281 : 0x278;
             } else
-                n = D_B1962[D_580E28 & 7];
+                n = D_B1962[frame_count & 7];
         } else {
-            if (g->land_time < 0x14 && g->fall_least > g->land_time && (D_580E28 & 1)) {
+            if (g->land_time < 0x14 && g->fall_least > g->land_time && (frame_count & 1)) {
                 cur->step = 2;
                 return;
             }
-            n = D_B1962[D_580E28 & 7];
+            n = D_B1962[frame_count & 7];
         }
         if (n != 0)
             cpu_start_sequence(n, 0);
@@ -52,7 +52,7 @@ void cpu_mode_recover(int f)
             cpu_end_mode();
     case 2:
         if (g->land_time <= g->fall_least + 1) {
-            cpu_start_sequence(D_B1962[D_580E28 & 7], 0);
+            cpu_start_sequence(D_B1962[frame_count & 7], 0);
             cur->step = 1;
         }
         break;

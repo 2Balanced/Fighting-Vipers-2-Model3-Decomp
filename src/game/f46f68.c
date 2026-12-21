@@ -5,7 +5,7 @@
 
 register Coli *cur asm("r12");
 
-extern float D_581400;
+extern float cage_height;
 extern const Vec3 D_A1780[4];
 extern float rsqrt_step2(float, float, float);
 extern float cos_angle(int), sin_angle(int);
@@ -76,7 +76,8 @@ void player_touch_wall(Player *p, Player *q)
         p->slip = done;
         if (mask == 0)
             return;
-    } else if (p->y_min > D_581400 + 0.2 && p->energy <= 0 && mask != 0 && !(p->mot_kind & 0x1000) && p->spd.x != zero) {
+    } else if (p->y_min > cage_height + 0.2 && p->energy <= 0 && mask != 0 && !(p->mot_kind & 0x1000) &&
+    p->spd.x != zero) {
         p->wall_stop |= 1;
     }
     if (p->wall_stop != 0)

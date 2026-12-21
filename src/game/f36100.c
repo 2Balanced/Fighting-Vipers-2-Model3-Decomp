@@ -7,9 +7,9 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
+extern int jtag_other_chips;
 extern char *D_1104A4;
-extern int D_300000[], D_300144[];
+extern int jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void jtag_scan();
@@ -47,15 +47,15 @@ void test_depth_buffer(int *m, int mode)
         jtag_mode_word(0x77, 0x8000, m);
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a | 0x100000;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m);
         }
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a;
-            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m, in,
                                   "EARTH DBM-DRAM (walk 1's)");
             if (r == 1) {
                 test = "Walk 1's-DRAM";
@@ -64,16 +64,16 @@ void test_depth_buffer(int *m, int mode)
         }
         for (a = 1; a <= 0x3F; a <<= 1) {
             in[0] = a | 0x300000;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
             in[0] = a | 0x200000;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m);
         }
         if (r != 1) {
             for (a = 1; a <= 0x3F; a <<= 1) {
                 in[0] = a | 0x200000;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
                 in[0] = a | 0x200000;
-                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m, in,
                                       "EARTH DBM-SRAM (walk 1's)");
                 if (r == 1) {
                     test = "Walk 1's-SRAM";
@@ -83,18 +83,19 @@ void test_depth_buffer(int *m, int mode)
             if (r != 1) {
                 for (i = 0; i <= 0x1FF; i++) {
                     in[0] = (i << 10) | 0x100000;
-                    jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
                     for (b = 1; b <= 0x27F; b <<= 1) {
                         in[0] = (~i << 10) & ~b;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m);
                     }
                 }
                 for (i = 0; i <= 0x1FF; i++) {
                     in[0] = i << 10;
-                    jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
                     for (b = 1; b <= 0x27F; b <<= 1) {
                         in[0] = (~i << 10) & ~b;
-                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                        r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0xB, 5,
+                                              m, in,
                                               "EARTH DBM-DRAM (walk 0's)");
                         if (r == 1) {
                             test = "Walk 0's-DRAM";
@@ -105,14 +106,15 @@ void test_depth_buffer(int *m, int mode)
                 if (r != 1) {
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = (~a & 0x3F) | 0x300000;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
                         in[0] = (~a & 0x3F) | 0x200000;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0xB, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0xB, 5, m);
                     }
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = (~a & 0x3F) | 0x200000;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x16, 0, 0, 0xA, 5, m);
-                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0xB, 5, m, in,
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x16, 0, 0, 0xA, 5, m);
+                        r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0xB, 5,
+                                              m, in,
                                               "EARTH DBM-SRAM (walk 0's)");
                         if (r == 1) {
                             test = "Walk 0's-SRAM";

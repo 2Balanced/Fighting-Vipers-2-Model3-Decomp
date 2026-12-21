@@ -4,8 +4,8 @@
 #
 # Only in the picture FINISH01, one of the six that can follow a super K.O. Everything that moves
 # in this picture: something approaches with the sound BigFall, after 30 frames it strikes with
-# four sounds of explosions, and the picture fades to white. D_581840 is the step, D_581844 counts
-# the frames in it.
+# four sounds of explosions, and the picture fades to white. sko_picture_step is the step,
+# sko_picture_frame counts the frames in it.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -18,9 +18,9 @@ func    fx14_setup
     blr
 
 # Clears the effect's state and sets the values of the picture: where the thing that comes down
-# begins (D_58181C to D_581824), how fast it is (D_581828) and how it shrinks (D_58182C) from its
-# size of 500, its angles (D_58188A and D_58188C), and the density of the white fog (D_581830).
-# There is no fog yet, and the first step begins.
+# begins (meteo_x to meteo_z), how fast it is (meteo_spd) and how it shrinks (meteo_scale) from
+# its size of 500, its angles (meteo_yang and meteo_zang), and the density of the white fog
+# (fx14_fog_density). There is no fog yet, and the first step begins.
 func    fx14_init
     enter
     bl      save_regs
@@ -36,87 +36,87 @@ func    fx14_init
     getf    f4, D_127250                    # 0.0014
     getf    f2, D_127254                    # 2.6e-05
     getf    f3, D_127258                    # 0.025
-    putf    f4, D_581830
+    putf    f4, fx14_fog_density
     putf    f2, D_581834
-    putf    f1, D_581838
-    putf    f3, D_58183C
+    putf    f1, sko_picture_fade
+    putf    f3, sko_picture_fade_step
     li      r3, 0
-    putw    r3, D_581840
-    putw    r3, D_581844
+    putw    r3, sko_picture_step
+    putw    r3, sko_picture_frame
     getf    f1, D_12725C                    # -200.0
     getf    f2, D_127260                    # -100.0
     getf    f3, D_127264                    # 1100.0
-    putf    f1, D_58181C
-    putf    f2, D_581820
-    putf    f3, D_581824
+    putf    f1, meteo_x
+    putf    f2, meteo_y
+    putf    f3, meteo_z
     getf    f4, D_127268                    # 500.0
     stfs    f4, 0x20(r12)
     getf    f1, D_12726C                    # 45.0
     getf    f2, D_127270                    # 3.0
-    putf    f1, D_581828
-    putf    f2, D_58182C
+    putf    f1, meteo_spd
+    putf    f2, meteo_scale
     li      r3, 0x3200
     li32    r4, 0xC810
-    puth    r3, D_58188A
-    puth    r4, D_58188C
+    puth    r3, meteo_yang
+    puth    r4, meteo_zang
     lfs     f1, FLT_0(0)
     li      r3, 0
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f1, D_58114C
-    putf    f1, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f1, fog_density
+    putf    f1, fog_atten
+    putf    f1, fog_offset
     pmg_node
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: calls the
-# routine for the present step, D_581840, from D_1272A0, unless the game is stopped. The branch at
-# the start jumps over a set-up like that of fx14_init.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
+# routine for the present step, sko_picture_step, from D_1272A0, unless the game is stopped. The
+# branch at the start jumps over a set-up like that of fx14_init.
 func    fx14_move
     enter
     bl      save_regs
     b       .L_2A33C
     li      r3, 0
-    putw    r3, D_581840
-    putw    r3, D_581844
+    putw    r3, sko_picture_step
+    putw    r3, sko_picture_frame
     lfs     f1, FLT_0(0)
     getf    f4, D_127274                    # 0.0014
     getf    f2, D_127278                    # 2.6e-05
     li      r3, 255
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f4, D_581830
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f4, fx14_fog_density
     putf    f2, D_581834
-    putf    f1, D_581838
-    putf    f1, D_58114C
-    putf    f1, D_581154
-    flag_on D_5810C0, 24
+    putf    f1, sko_picture_fade
+    putf    f1, fog_density
+    putf    f1, fog_offset
+    flag_on pmg_flags, 24
     pmg_node
     getf    f1, D_12727C                    # -200.0
     getf    f2, D_127280                    # -100.0
     getf    f3, D_127284                    # 1100.0
-    putf    f1, D_58181C
-    putf    f2, D_581820
-    putf    f3, D_581824
+    putf    f1, meteo_x
+    putf    f2, meteo_y
+    putf    f3, meteo_z
     getf    f4, D_127288                    # 500.0
     stfs    f4, 0x20(r12)
 .L_2A33C:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2A35C
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2A38C
 .L_2A35C:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2A38C
     mr      r29, r12
-    getw    r3, D_581840
+    getw    r3, sko_picture_step
     addr    r4, D_1272A0
     lwzx    r5, r3, r4
     mtlr    r5
@@ -127,13 +127,13 @@ func    fx14_move
 
 # The first step: the thing moves by 45 along z and shrinks by 3, each frame.
 func    fx14_move_step_1
-    getf    f1, D_58181C
-    getf    f2, D_581820
-    getf    f3, D_581824
-    getf    f4, D_581828
-    getf    f5, D_58182C
+    getf    f1, meteo_x
+    getf    f2, meteo_y
+    getf    f3, meteo_z
+    getf    f4, meteo_spd
+    getf    f5, meteo_scale
     fadds   f3, f3, f4
-    putf    f3, D_581824
+    putf    f3, meteo_z
     stfs    f1, 8(r12)
     stfs    f2, 0xC(r12)
     stfs    f3, 0x10(r12)
@@ -156,12 +156,12 @@ func    fx14_move_step_2
 func    fx14_move_step_3
     enter
     bl      fx14_thin_fog
-    getw    r3, D_581844
+    getw    r3, sko_picture_frame
     cmpwi   r3, 60
     blt     .L_2A43C
     bl      fx14_fade_to_white
 .L_2A43C:
-    getw    r4, D_581844
+    getw    r4, sko_picture_frame
     cmpwi   r4, 252
     bgt     .L_2A460
     li      r6, 8
@@ -182,11 +182,11 @@ func    fx14_move_step_4
 func    fx14_empty
     blr
 
-# White fog that gets thinner: its density, D_581830, loses 0.00003 a frame, down to 0.
+# White fog that gets thinner: its density, fx14_fog_density, loses 0.00003 a frame, down to 0.
 func    fx14_thin_fog
     enter
-    getf    f1, D_581838
-    getf    f3, D_581830
+    getf    f1, sko_picture_fade
+    getf    f3, fx14_fog_density
     getf    f2, D_12728C                    # 3e-05
     lfs     f4, FLT_0(0)
     fsubs   f3, f3, f2
@@ -194,23 +194,23 @@ func    fx14_thin_fog
     bgt     .L_2A4CC
     fmr     f3, f4
 .L_2A4CC:
-    putf    f3, D_581830
+    putf    f3, fx14_fog_density
     li      r3, 255
     lfs     f4, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f3, D_58114C
-    putf    f4, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f3, fog_density
+    putf    f4, fog_atten
+    putf    f1, fog_offset
     pmg_node
     return
 
-# Lets the picture fade to white: D_581838 rises by 0.02 a frame, up to 1.
+# Lets the picture fade to white: sko_picture_fade rises by 0.02 a frame, up to 1.
 func    fx14_fade_to_white
     enter
-    getf    f1, D_581838
+    getf    f1, sko_picture_fade
     getf    f4, D_127290                    # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
@@ -218,34 +218,34 @@ func    fx14_fade_to_white
     blt     .L_2A590
     fmr     f1, f5
 .L_2A590:
-    putf    f1, D_581838
-    getf    f2, D_581830
+    putf    f1, sko_picture_fade
+    getf    f2, fx14_fog_density
     li      r3, 255
     lfs     f3, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f2, D_58114C
-    putf    f3, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f2, fog_density
+    putf    f3, fog_atten
+    putf    f1, fog_offset
     pmg_node
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: calls the
-# drawing routine for the present step, D_581840, from D_1272B0.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
+# drawing routine for the present step, sko_picture_step, from D_1272B0.
 func    fx14_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2A65C
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2A67C
 .L_2A65C:
     mr      r29, r12
-    getw    r3, D_581840
+    getw    r3, sko_picture_step
     addr    r4, D_1272B0
     lwzx    r5, r3, r4
     mtlr    r5
@@ -258,7 +258,7 @@ func    fx14_draw
 # over and over (D_1272C0), and plays the sound BigFall at the beginning.
 func    fx14_draw_step_1
     enter
-    getw    r3, D_581844
+    getw    r3, sko_picture_frame
     cmpwi   r3, 1
     bne     .L_2A6B8
     li32    r3, sd_BigFall_16
@@ -277,16 +277,16 @@ func    fx14_draw_step_1
     sth     r4, 2(r12)
     lwzx    r16, r3, r4
 .L_2A6EC:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2A704
     addi    r4, r4, 4
     sth     r4, 2(r12)
 .L_2A704:
-    geth    r3, D_58188A
+    geth    r3, meteo_yang
     neg     r3, r3
     bl      mtx_rot_y
-    geth    r3, D_58188C
+    geth    r3, meteo_zang
     bl      mtx_rot_z
     lfs     f1, 0x20(r12)
     fmr     f2, f1
@@ -295,21 +295,21 @@ func    fx14_draw_step_1
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r3, D_581844
-    getw    r5, D_591D14
+    getw    r3, sko_picture_frame
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2A760
     addi    r3, r3, 1
-    putw    r3, D_581844
+    putw    r3, sko_picture_frame
 .L_2A760:
     cmpwi   r3, 60
     blt     .L_2A790
     li      r3, 0
-    putw    r3, D_581844
+    putw    r3, sko_picture_frame
     li      r4, 4
-    putw    r4, D_581840
+    putw    r4, sko_picture_step
     getf    f4, D_127294                    # 0.0014
-    putf    f4, D_58114C
+    putf    f4, fog_density
 .L_2A790:
     return
 
@@ -317,19 +317,19 @@ func    fx14_draw_step_1
 # explosions.
 func    fx14_draw_step_2
     enter
-    getw    r4, D_581844
-    getw    r3, D_591D14
+    getw    r4, sko_picture_frame
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2A7D0
     addi    r4, r4, 1
-    putw    r4, D_581844
+    putw    r4, sko_picture_frame
 .L_2A7D0:
     cmpwi   r4, 30
     blt     .L_2A820
     li      r4, 0
-    putw    r4, D_581844
+    putw    r4, sko_picture_frame
     li      r4, 8
-    putw    r4, D_581840
+    putw    r4, sko_picture_step
     li32    r3, sd_explosion00_16
     bl      sound_play_game
     li32    r3, sd_explosion01_16
@@ -350,24 +350,24 @@ func    fx14_draw_step_3
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
     addr    r4, D_127344
-    getw    r5, D_581844
+    getw    r5, sko_picture_frame
     mulli   r6, r5, 4
     lwzx    r3, r4, r6
     cmpwi   r3, -1
     bne     .L_2A87C
     li      r4, 12
-    putw    r4, D_581840
+    putw    r4, sko_picture_step
     b       .L_2A880
 .L_2A87C:
     bl      pmg_draw_model
 .L_2A880:
     bl      mtx_pop
-    getw    r4, D_581844
-    getw    r3, D_591D14
+    getw    r4, sko_picture_frame
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2A8A8
     addi    r4, r4, 1
-    putw    r4, D_581844
+    putw    r4, sko_picture_frame
 .L_2A8A8:
     return
 

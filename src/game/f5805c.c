@@ -8,10 +8,10 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_591D14;
-extern float D_5813E8;
+extern int debug_switches;
+extern float stage_gravity;
 extern Wind *D_75130;
-extern float D_421C48[2][0x1000], D_429C48[2][0x1000];
+extern float cloth_speeds[2][0x1000], cloth_forces[2][0x1000];
 extern void ramobj_add();
 extern void cloth_reset(Player *, RamObject *, Swing *);
 extern float ground_height(float, float);
@@ -42,7 +42,7 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
     float (*mt)[12];
     int hit;
 
-    if (cur->flag < 0 && (D_591D14 & 0x4000000)) {
+    if (cur->flag < 0 && (debug_switches & 0x4000000)) {
         ramobj_add(s);
         return;
     }
@@ -65,8 +65,8 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
     mtx_push();
     mt = p->mtx[0];
     mtx_load(mt[c->bone]);
-    vel = D_421C48[no];
-    force = D_429C48[no];
+    vel = cloth_speeds[no];
+    force = cloth_forces[no];
     n = s->columns;
     m = s->rows;
     src = s->source;
@@ -91,11 +91,11 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
             wx = D_75130->wind.x * t;
             wy = D_75130->wind.y * t;
             wz = D_75130->wind.z * t;
-            *force++ = D_5813E8 * x * t / rest;
-            *force++ = D_5813E8 * y * t / rest;
-            *force++ = D_5813E8 * z * t / rest;
+            *force++ = stage_gravity * x * t / rest;
+            *force++ = stage_gravity * y * t / rest;
+            *force++ = stage_gravity * z * t / rest;
             x = d[0] + vel[0];
-            y = d[1] + vel[1] - D_5813E8;
+            y = d[1] + vel[1] - stage_gravity;
             z = d[2] + vel[2];
             mtx_vec_to(&v, *nrm++ * stiff, *nrm++ * stiff, *nrm++ * stiff);
             x += v.x;

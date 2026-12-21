@@ -6,14 +6,14 @@
 extern const TextLine D_B3CE8[];
 extern NumberName D_2927E4[];
 extern Bookkeeping D_11F024;
-extern unsigned char D_30EDCC[];
+extern unsigned char text_layer[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
 
 /* Writes a text n lines below (x, y). */
 static inline void put(char *s, int x, int y, int n)
 {
-    draw_text(s, D_30EDCC, x, y + n, 0, 0);
+    draw_text(s, text_layer, x, y + n, 0, 0);
 }
 
 /* BOOKKEEPING, part 5: the share of each fighter, against the computer and between two. */
@@ -28,7 +28,7 @@ void draw_bookkeeping_choices(void)
     total2 = 0;
     total = 0;
     for (i = 0; i < 2; i++)
-        draw_text(D_B3CE8[i].text, D_30EDCC, D_B3CE8[i].x, D_B3CE8[i].y, 0, 0);
+        draw_text(D_B3CE8[i].text, text_layer, D_B3CE8[i].x, D_B3CE8[i].y, 0, 0);
     for (p = D_2927E4, i = 0; i < 13; i++, p++) {
         total += D_11F024.chosen_1p[p->no];
         total2 += D_11F024.chosen_vs[p->no];

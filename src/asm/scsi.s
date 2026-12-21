@@ -51,8 +51,8 @@ func    scsi_find
 .L_70DC:
     li      r3, 0
     li      r4, 0
-    putb    r3, D_581321
-    putb    r4, D_581320
+    putb    r3, dma_flags
+    putb    r4, dma_running
     addi    r3, r30, 0
     lwz     r30, 8(r1)
     lwz     r31, 4(r1)
@@ -67,16 +67,16 @@ func    scsi_copy
     addi    r28, r4, 0
     mflr    r30
     addi    r29, r3, 0
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 7
     beq     .L_7154
     bl      dma_wait
 .L_7154:
-    getb    r4, D_581321
+    getb    r4, dma_flags
     ori     r4, r4, 0x80
-    putb    r4, D_581321
+    putb    r4, dma_flags
     bl      scsi_clear_irq
-    addr    r3, D_5812EC
+    addr    r3, dma_copy_list-4
     li      r4, 4
     lis     r5, 0xC000
     rlwimi  r5, r27, 2, 0xFFFFFC
@@ -92,22 +92,22 @@ func    scsi_copy
     li      r5, 1
     stwbrx  r5, r3, r4
     add     r3, r3, r4
-    addr    r3, D_5812F0
-    putw    r3, D_581324
+    addr    r3, dma_copy_list
+    putw    r3, dma_next
     li      r4, 44
     stwbrx  r3, r4, r31
-    getb    r3, D_581321
+    getb    r3, dma_flags
     ori     r3, r3, 0x40
-    putb    r3, D_581321
+    putb    r3, dma_flags
     li      r4, -1
-    putb    r4, D_581320
+    putb    r4, dma_running
     lbz     r3, 0x3B(r31)
     ori     r3, r3, 0x14
     stb     r3, 0x3B(r31)
     bl      wait_33_ticks
-    getb    r3, D_581321
+    getb    r3, dma_flags
     rlwinm  r3, r3, 0, ~0x40
-    putb    r3, D_581321
+    putb    r3, dma_flags
     addi    r5, r27, 0
     mtlr    r30
     addi    r3, r29, 0
@@ -122,30 +122,30 @@ func    scsi_run
     mflr    r30
     addi    r29, r3, 0
     lis     r31, 0xC100
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 7
     beq     .L_726C
     bl      dma_wait
 .L_726C:
-    getb    r3, D_581321
+    getb    r3, dma_flags
     ori     r3, r3, 0x80
-    putb    r3, D_581321
+    putb    r3, dma_flags
     bl      scsi_clear_irq
-    putw    r29, D_581324
+    putw    r29, dma_next
     li      r3, 44
     stwbrx  r29, r3, r31
-    getb    r3, D_581321
+    getb    r3, dma_flags
     ori     r3, r3, 0x40
-    putb    r3, D_581321
+    putb    r3, dma_flags
     li      r3, -1
-    putb    r3, D_581320
+    putb    r3, dma_running
     lbz     r3, 0x3B(r31)
     ori     r3, r3, 0x14
     stb     r3, 0x3B(r31)
     bl      wait_33_ticks
-    getb    r3, D_581321
+    getb    r3, dma_flags
     rlwinm  r3, r3, 0, ~0x40
-    putb    r3, D_581321
+    putb    r3, dma_flags
     mtlr    r30
     addi    r3, r29, 0
     pop     r31, r30, r29
@@ -155,11 +155,11 @@ func    scsi_run
 func    scsi_lock
     push    r2, r0, r3
 .L_7304:
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 7
     bne-    .L_7304
     ori     r3, r3, 0x80
-    putb    r3, D_581321
+    putb    r3, dma_flags
     pop     r2, r0, r3
     blr
 
@@ -167,7 +167,7 @@ func    scsi_lock
 func    scsi_irq
     li      r3, 0x400
     mtcrf   4, r3
-    getb    r2, D_580E88
+    getb    r2, dma_unit_flags
     btst    r2, 7
     bnelr
     getb    r9, SCSI+0x14, r10
@@ -183,14 +183,14 @@ func    scsi_irq
     beq     lbl_73FC
     li      r8, 44
     lwbrx   r9, r8, r10
-    getw    r7, D_581324
+    getw    r7, dma_next
     addi    r7, r7, 12
-    putw    r7, D_581324
+    putw    r7, dma_next
     cmpw    r7, r9
     beq     .L_73B4
-    getb    r9, D_581322
+    getb    r9, scsi_out_of_step
     addi    r9, r9, 1
-    putb    r9, D_581322
+    putb    r9, scsi_out_of_step
     addi    r9, r7, 0
 .L_73B4:
     lwbrx   r9, 0, r9
@@ -212,7 +212,7 @@ func    scsi_irq_wait
     b       .L_73F4
 entry   lbl_73E8
     li      r9, 0
-    putb    r9, D_581320
+    putb    r9, dma_running
 .L_73F4:
     li      r9, 0x400
     b       .L_7400

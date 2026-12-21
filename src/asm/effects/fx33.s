@@ -18,7 +18,7 @@ func    fx33_setup
     blr
 
 # Clears the effect's record and puts the object at its start: place -411.7, -3, 1977.7, angles
-# -16016, -7280, 910. The model of the film begins at a height of 297 (D_5819A4).
+# -16016, -7280, 910. The model of the film begins at a height of 297 (fx33_film_y).
 func    fx33_init
     enter
     bl      save_regs
@@ -43,22 +43,22 @@ func    fx33_init
     sth     r4, 0x16(r12)
     sth     r5, 0x18(r12)
     lfs     f1, FLT_0(0)
-    putf    f1, D_581838
+    putf    f1, sko_picture_fade
     getf    f2, D_12880C                    # 297.0
-    putf    f2, D_5819A4
+    putf    f2, fx33_film_y
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) and the game isn't stopped: calls
-# the routine for the present step from D_128844 and counts the frames in 4(r12). At frame 140 its
-# film begins, with the sound Satellite; from frame 180 on the picture fades out.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) and the game isn't stopped:
+# calls the routine for the present step from D_128844 and counts the frames in 4(r12). At frame
+# 140 its film begins, with the sound Satellite; from frame 180 on the picture fades out.
 func    fx33_move
     enter
     bl      save_regs
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2EB14
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2EB14
     addr    r3, D_128844
@@ -189,7 +189,7 @@ func    fx33_run_film
     lhz     r4, 2(r12)
     li      r5, 159
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2ECE0
     lhz     r3, 4(r12)
@@ -280,13 +280,13 @@ func    fx33_draw_film
     bl      mtx_push
     getf    f29, D_128824                   # -222.2
     getf    f31, D_128828                   # -238.0
-    getf    f1, D_5819A4
+    getf    f1, fx33_film_y
     lfs     f2, FLT_1(0)
     getf    f3, D_12882C                    # 367.0
     fcmpu   cr0, f1, f3
     bge     .L_2EE5C
     fadds   f1, f1, f2
-    putf    f1, D_5819A4
+    putf    f1, fx33_film_y
 .L_2EE5C:
     fmr     f30, f1
     getf    f1, D_128830                    # 6.0

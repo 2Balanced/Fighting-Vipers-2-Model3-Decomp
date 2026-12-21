@@ -45,10 +45,10 @@ func    fx19_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2B41C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x14000
     and.    r0, r2, r3                      # REPLAY_INT, VIC_INT
     beq     .L_2B41C
@@ -106,7 +106,7 @@ func    fx19_step
     li      r5, 141
     bl      texture_send_vrom
     lhz     r3, 2(r29)
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2B54C
     cmpwi   r3, 13
@@ -131,13 +131,13 @@ func    fx19_step
 func    fx19_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2B59C
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x100                   # GAME_DSP
     beq     .L_2B5AC
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2B5AC
 .L_2B59C:
@@ -181,7 +181,7 @@ func    fx19_draw_explosion
     li      r3, 0xEE3
 .L_2B638:
     lwz     r7, 4(r29)
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2B654
     addi    r7, r7, 1

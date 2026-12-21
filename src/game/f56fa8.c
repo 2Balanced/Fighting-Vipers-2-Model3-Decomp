@@ -5,9 +5,9 @@
 
 register TrailTask *cur asm("r12");
 
-extern Trail D_407368[][11];
-extern RamObject D_4065A8[][11];
-extern int D_591D14;
+extern Trail trail_records[][11];
+extern RamObject trail_objects[][11];
+extern int debug_switches;
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *);
 extern void transform_point_store(float *, float, float, float);
@@ -30,10 +30,10 @@ void player_trails(Player *p)
     m1 = p->mtx[0];
     m2 = p->mtx[1];
     for (i = 0; i < 11; i++) {
-        r = &D_407368[id][i];
+        r = &trail_records[id][i];
         if (r->on == 0)
             continue;
-        if (!(D_591D14 & 0x4000000)) {
+        if (!(debug_switches & 0x4000000)) {
             if (++r->frames >= r->length) {
                 r->on = 0;
                 continue;
@@ -51,7 +51,7 @@ void player_trails(Player *p)
         mtx_load(m1[r->bones[1]]);
         out = r->points[1][cur->place * 2 + 1];
         transform_point_store(out, r->edge2[0], r->edge2[1], r->edge2[2]);
-        out = (float *)D_4065A8[id][i].points;
+        out = (float *)trail_objects[id][i].points;
         n = cur->place * 2 + 1;
         for (j = 0; j < 17; j++) {
             for (k = 0; k < 3; k++) {
@@ -61,7 +61,7 @@ void player_trails(Player *p)
             n--;
             n = n >= 0 ? n : 33;
         }
-        ramobj_add(&D_4065A8[id][i]);
+        ramobj_add(&trail_objects[id][i]);
     }
     mtx_pop();
 }

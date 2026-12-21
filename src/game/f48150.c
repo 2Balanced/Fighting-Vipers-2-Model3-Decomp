@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern float D_5813F8, D_5813FC;
+extern float stage_x, stage_h;
 
 /* Which parts of the body touch the ground, outside the stage and inside. */
 void player_find_ground(void)
@@ -14,7 +14,7 @@ void player_find_ground(void)
     float *q = g->ball_ground;
     unsigned int bit = 0x80000000;
     int a = 0, b = 0, c = 0;
-    float lim = D_5813F8 + 0.07;
+    float lim = stage_x + 0.07;
     float r, y;
     Chara *o;
     int i;
@@ -24,7 +24,7 @@ void player_find_ground(void)
         o = g->chara_data;
         y = p->y - r;
         if (p->x + r > lim || p->x - r < -lim || p->z + r > lim || p->z - r < -lim) {
-            if (y < -D_5813FC)
+            if (y < -stage_h)
                 a |= bit;
             if (y < o->ypos_adjust)
                 b |= bit;

@@ -5,11 +5,11 @@ register Task *cur asm("r12");
 register char *sp asm("r1");
 extern int D_75164;
 extern Task *D_75108[];
-extern int D_58FDBC;
-extern Task *D_58FDC0;
-extern int D_58FDC4;
-extern unsigned int D_5813F0;
-extern unsigned int D_580E28;
+extern int running_task_no;
+extern Task *running_task;
+extern int mtx_stack_top;
+extern unsigned int game_flags;
+extern unsigned int frame_count;
 
 extern void stopwatch3_start(void);
 extern void stopwatch3_read(void *);
@@ -32,14 +32,14 @@ void tasks_run(void)
         cur = *pp;
         asm ("mr %0,1" : "=r" (s));    /* the stack pointer, kept by the task */
         cur->stack = s;
-        D_58FDC0 = cur;
-        D_58FDBC = i;
-        cur->matrix_stack = D_58FDC4;
+        running_task = cur;
+        running_task_no = i;
+        cur->matrix_stack = mtx_stack_top;
         if (cur->flag & 1)
             cur->routine();
         stopwatch3_read(((char *)&cur->time));
     }
-    if ((D_5813F0 & 1) && (D_580E28 & 0x800))
+    if ((game_flags & 1) && (frame_count & 0x800))
         mtx_push();
     tasks_update_times();
 }

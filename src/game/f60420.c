@@ -1,9 +1,9 @@
 /* FUNC 0x60420 0x164 */
 /* RODATA 0xB16E0 */
-extern unsigned char D_58FDAA, D_58145E, D_58145F;
+extern unsigned char entry_players, random_chara, survival_mode;
 extern unsigned char D_279668[2];
 extern signed char D_279670[2];
-extern int D_581408;
+extern int entry_timer;
 extern unsigned short D_26FC54[];
 extern signed char fighter_at_cursor(signed char);
 extern void erase_picture(int, short, short, short);
@@ -18,18 +18,18 @@ void draw_select_names(void)
         { 0xBF, 0xC1, 0xC2, 0xC5, 0xC7, 0xC9, 0xCB, 0xCD, 0xCF, 0xCE, 0xD1, 0xD3, 0xC0, 0xD5, 0xD7, 0xCE },
     };
 
-    if (D_58FDAA & 1) {
+    if (entry_players & 1) {
         if (D_279668[0] == 0xD)
             erase_picture(0xBE, 2, 0x1C, 0);
         else
             draw_picture(t[D_279670[0]][fighter_at_cursor(D_279668[0])], 2, 0x1C, 0);
     }
-    if (D_58FDAA & 2) {
+    if (entry_players & 2) {
         if (D_279668[1] == 0xD)
             erase_picture(0xBE, 0x22, 0x1C, 0);
         else
             draw_picture(t[D_279670[1]][fighter_at_cursor(D_279668[1])], 0x22, 0x1C, 0);
     }
-    if (D_58145E != 0 && D_581408 > 0xF && D_58145F == 0)
+    if (random_chara != 0 && entry_timer > 0xF && survival_mode == 0)
         draw_tiles(D_26FC54, 0x26, 0x15, 8, 0);
 }

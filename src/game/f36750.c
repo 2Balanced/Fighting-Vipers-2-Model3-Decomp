@@ -7,9 +7,9 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
+extern int jtag_other_chips;
 extern char *D_1104A8;
-extern int D_300000[], D_300144[];
+extern int jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void jtag_scan();
@@ -48,15 +48,15 @@ void test_video_memory(int *m, int mode)
         jtag_mode_word(0x77, 0x10000, m);
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a | 0x200000;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
         }
         for (a = 1; a <= 0x7FFFF; a <<= 1) {
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
             in[0] = a;
-            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m, in,
                                   "EARTH VM-DRAM B0");
             if (r == 1) {
                 test = "Walk 1's-DRAM B0";
@@ -66,15 +66,15 @@ void test_video_memory(int *m, int mode)
         if (r != 1) {
             for (a = 1; a <= 0x7FFFF; a <<= 1) {
                 in[0] = a | 0x300000;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                 in[0] = a;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
             }
             for (a = 1; a <= 0x7FFFF; a <<= 1) {
                 in[0] = a | 0x100000;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                 in[0] = a;
-                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m, in,
                                       "EARTH VM-DRAM B1");
                 if (r == 1) {
                     test = "Walk 1's-DRAM B1";
@@ -84,15 +84,16 @@ void test_video_memory(int *m, int mode)
             if (r != 1) {
                 for (a = 1; a <= 0x3F; a <<= 1) {
                     in[0] = a | 0x600000;
-                    jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                     in[0] = a;
-                    jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                 }
                 for (a = 1; a <= 0x3F; a <<= 1) {
                     in[0] = a | 0x400000;
-                    jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                     in[0] = a;
-                    r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                    r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m,
+                                          in,
                                           "EARTH VM-SRAM LSBs");
                     if (r == 1) {
                         test = "Walk 1's-SRAM LSBs";
@@ -102,15 +103,16 @@ void test_video_memory(int *m, int mode)
                 if (r != 1) {
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = a | 0x600200;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                         in[0] = a;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                     }
                     for (a = 1; a <= 0x3F; a <<= 1) {
                         in[0] = a | 0x400200;
-                        jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                        jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                         in[0] = a;
-                        r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                        r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD, 5,
+                                              m, in,
                                               "EARTH VM-SRAM MSBs");
                         if (r == 1) {
                             test = "Walk 1's-SRAM MSBs";
@@ -120,15 +122,16 @@ void test_video_memory(int *m, int mode)
                     if (r != 1) {
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x200000;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = ~a & 0x7FFFF;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = ~a & 0x7FFFF;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = ~a & 0x7FFFF;
-                            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD,
+                                                  5, m, in,
                                                   "EARTH VM-DRAM B0");
                             if (r == 1) {
                                 test = "Walk 0's-DRAM B0";
@@ -137,14 +140,15 @@ void test_video_memory(int *m, int mode)
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x300000;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                             in[0] = (~a & 0x7FFFF) | 0x100000;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                         }
                         for (a = 1; a <= 0x7FFFF; a <<= 1) {
                             in[0] = (~a & 0x7FFFF) | 0x100000;
-                            jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
+                            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0, 0xD,
+                                                  5, m, in,
                                                   "EARTH VM-DRAM B1");
                             if (r == 1) {
                                 test = "Walk 0's-DRAM B1";
@@ -154,14 +158,15 @@ void test_video_memory(int *m, int mode)
                         if (r != 1) {
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x600000;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                                 in[0] = (~a & 0x3F) | 0x400000;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x400000;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
+                                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0,
+                                                      0xD, 5, m, in,
                                                       "EARTH VM-SRAM LSBs");
                                 if (r == 1) {
                                     test = "Walk 0's-SRAM LSBs";
@@ -170,14 +175,15 @@ void test_video_memory(int *m, int mode)
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x600200;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
                                 in[0] = (~a & 0x3F) | 0x400200;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x30, 0, 0, 0xD, 5, m);
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x30, 0, 0, 0xD, 5, m);
                             }
                             for (a = 1; a <= 0x3F; a <<= 1) {
                                 in[0] = (~a & 0x3F) | 0x400200;
-                                jtag_scan(out, in, D_300144, D_580BEC + 0x17, 0, 0, 0xC, 5, m);
-                                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x30, 0, 0, 0xD, 5, m, in,
+                                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x17, 0, 0, 0xC, 5, m);
+                                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x30, 0, 0,
+                                                      0xD, 5, m, in,
                                                       "EARTH VM-SRAM MSBs");
                                 if (r == 1) {
                                     test = "Walk 0's-SRAM MSBs";

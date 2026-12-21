@@ -29,16 +29,16 @@ func    fx35_init
     lfs     f8, FLT_HALF(0)
     getf    f9, D_128BF8                    # -0.0045
     getf    f10, D_128BFC                   # 0.4
-    putf    f1, D_5817A0
-    putf    f2, D_5817A4
-    putf    f3, D_5817A8
-    putf    f4, D_5817AC
-    putf    f5, D_5817B0
-    putf    f6, D_5817B4
-    putf    f7, D_5817B8
-    putf    f8, D_5817BC
-    putf    f9, D_5817C4
-    putf    f10, D_5817C0
+    putf    f1, fx35_moment_x
+    putf    f2, fx35_moment_y
+    putf    f3, fx35_moment_z
+    putf    f4, fx35_omega_x
+    putf    f5, fx35_omega_y
+    putf    f6, fx35_omega_z
+    putf    f7, fx35_mass
+    putf    f8, fx35_friction
+    putf    f9, fx35_gravity
+    putf    f10, fx35_bounce
 
 # Clears the entries of the 60 pieces, which exhibit has fallen, how many pieces it has, and the
 # count of the sounds. The pieces' speed gets the factors 0.2, 0.6 and 0.2.
@@ -54,43 +54,43 @@ func    fx35_restart
     stwu    r3, 4(r29)
     bdnz    .L_2FA20
     li      r3, 0
-    putb    r3, D_5818E7
-    putb    r3, D_5818EA
-    putb    r3, D_5818EB
-    putw    r3, D_581A00
+    putb    r3, fx35_active
+    putb    r3, fx35_exhibit
+    putb    r3, fx35_piece_count
+    putw    r3, fx35_sounds
     getf    f1, D_128C00                    # 0.2
     getf    f2, D_128C04                    # 0.6
     getf    f3, D_128C08                    # 0.2
-    putf    f1, D_5817C8
-    putf    f2, D_5817CC
-    putf    f3, D_5817D0
+    putf    f1, fx35_speed_x
+    putf    f2, fx35_speed_y
+    putf    f3, fx35_speed_z
     bl      restore_regs
     return
 
 # Each frame: finds out whether one of the fighters was thrown into an exhibit, makes its pieces
-# the first time, and moves them. Nothing happens while the game is stopped or D_58FDA6 or
-# D_58FDA3 is set, outside GAME and ENDING, and in GAME not in ROUND_MASK_INT, ROUND_DSP, VIC_INT,
-# VIC_DSP and NEXT_PROG_SEL. REPLAY_INT starts it all afresh.
+# the first time, and moves them. Nothing happens while the game is stopped or sko_image_on or
+# sko_state is set, outside GAME and ENDING, and in GAME not in ROUND_MASK_INT, ROUND_DSP,
+# VIC_INT, VIC_DSP and NEXT_PROG_SEL. REPLAY_INT starts it all afresh.
 func    fx35_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2FB50
-    getb    r3, D_58FDA6
+    getb    r3, sko_image_on
     cmpwi   r3, 0
     bne     .L_2FB50
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 0
     bne     .L_2FB50
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2FB20
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2FB50
-    getw    r16, D_58FD50
+    getw    r16, sub_mode_mask
     li32    r2, 0x84007000
     and.    r0, r2, r16                     # ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP, NEXT_PROG_SEL
     bne     .L_2FB50
@@ -103,7 +103,7 @@ func    fx35_move
     getw    r14, D_75120
     bl      fx35_find_exhibit
     bl      fx35_break_exhibit
-    getb    r3, D_5818E7
+    getb    r3, fx35_active
     cmpwi   r3, 0
     beq     .L_2FB50
     bl      fx35_move_pieces
@@ -113,10 +113,10 @@ func    fx35_move
     return
 
 # If no exhibit has fallen yet and a side of the fence is broken (0xC0 in the record of the hit
-# test): notes in D_5818EA which one the fighter r14 was thrown into. 0x5DFC has its number, -1
-# for none; 0 to 3 become 1 to 4.
+# test): notes in fx35_exhibit which one the fighter r14 was thrown into. 0x5DFC has its number,
+# -1 for none; 0 to 3 become 1 to 4.
 func    fx35_find_exhibit
-    getb    r3, D_5818EA
+    getb    r3, fx35_exhibit
     cmpwi   r3, 0
     bne     .L_2FBD4
     getw    r3, D_75124
@@ -138,15 +138,15 @@ func    fx35_find_exhibit
     beq     cr2, .L_2FBCC
     li      r3, 4
 .L_2FBCC:
-    putb    r3, D_5818EA
+    putb    r3, fx35_exhibit
 .L_2FBD4:
     blr
 
 # When an exhibit has been struck and isn't in pieces yet: sets how many it has (60, 44, 49 or 59,
-# in D_5818EB), makes them and plays sd_Musium2_16.
+# in fx35_piece_count), makes them and plays sd_Musium2_16.
 func    fx35_break_exhibit
     enter
-    getb    r3, D_5818EA
+    getb    r3, fx35_exhibit
     cmpwi   r3, 0
     beq     .L_2FC70
     li      r4, 60
@@ -164,16 +164,16 @@ func    fx35_break_exhibit
     li      r4, 59
     li      r5, 4
 .L_2FC2C:
-    putb    r4, D_5818EB
-    putb    r5, D_5818EA
-    getb    r3, D_5818E7
+    putb    r4, fx35_piece_count
+    putb    r5, fx35_exhibit
+    getb    r3, fx35_active
     cmpwi   r3, 0
     bne     .L_2FC70
     mr      r29, r12
     bl      fx35_place_pieces
     bl      fx35_build_pieces
     li      r3, 1
-    putb    r3, D_5818E7
+    putb    r3, fx35_active
     li32    r3, sd_Musium2_16
     bl      sound_play_game
 .L_2FC70:
@@ -182,12 +182,12 @@ func    fx35_break_exhibit
 # Fills the entries of the pieces at r29, 16 bytes each, with place and model number, from the
 # lists of the exhibit (D_128C68 and D_128C7C).
 func    fx35_place_pieces
-    getb    r7, D_5818EB
+    getb    r7, fx35_piece_count
     li      r4, 0
     li      r6, 0
 .L_2FC90:
     addr    r3, D_128C68
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r5, r3
     add     r5, r3, r4
@@ -198,7 +198,7 @@ func    fx35_place_pieces
     stfs    f2, 4(r29)
     stfs    f3, 8(r29)
     addr    r3, D_128C7C
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r5, r3
     lhzx    r5, r3, r6
@@ -210,7 +210,7 @@ func    fx35_place_pieces
     bne-    .L_2FC90
     blr
 
-# Makes the pieces rigid bodies, 436 bytes each, from D_58971C on: each at its own place in the
+# Makes the pieces rigid bodies, 436 bytes each, from fx35_bodies on: each at its own place in the
 # exhibit (the records at r12, 16 bytes each; D_128C90 is the exhibit's place, D_128CCC its
 # direction), with the values fx35_init has set, a random speed, a random turning, and the eight
 # corners of each piece (D_129880).
@@ -218,9 +218,9 @@ func    fx35_build_pieces
     enter
     bl      mtx_push
     mr      r16, r12
-    getb    r17, D_5818EB
+    getb    r17, fx35_piece_count
     li      r18, 0
-    addr    r27, D_58971C
+    addr    r27, fx35_bodies
 .L_2FD24:
     addi    r31, r27, 196
     addi    r30, r27, 328
@@ -228,7 +228,7 @@ func    fx35_build_pieces
     addi    r28, r27, 0
     bl      mtx_identity
     addr    r3, D_128C90
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 12
     add     r5, r5, r3
     lfs     f1, 0(r5)
@@ -236,11 +236,11 @@ func    fx35_build_pieces
     lfs     f3, 8(r5)
     bl      mtx_translate
     addr    r4, D_128CCC
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 2
     add     r6, r4, r5
     lhz     r7, 0(r6)
-    geth    r3, D_5818CC
+    geth    r3, exhibit_yang
     add     r3, r3, r7
     bl      mtx_rot_y
     lfs     f1, 0(r16)
@@ -250,13 +250,13 @@ func    fx35_build_pieces
     addi    r3, r31, 16
     bl      mtx_store
     lfs     f1, FLT_0(0)
-    getf    f2, D_5817B8
-    getf    f3, D_5817A0
-    getf    f4, D_5817A4
-    getf    f5, D_5817A8
-    getf    f6, D_5817C4
-    getf    f7, D_5817C0
-    getf    f8, D_5817BC
+    getf    f2, fx35_mass
+    getf    f3, fx35_moment_x
+    getf    f4, fx35_moment_y
+    getf    f5, fx35_moment_z
+    getf    f6, fx35_gravity
+    getf    f7, fx35_bounce
+    getf    f8, fx35_friction
     fres    f2, f2
     fres    f3, f3
     fres    f4, f4
@@ -271,9 +271,9 @@ func    fx35_build_pieces
     stfs    f7, 0x64(r31)
     stfs    f8, 0x68(r31)
     bl      fx35_random_speed
-    getf    f4, D_5817C8
-    getf    f5, D_5817CC
-    getf    f6, D_5817D0
+    getf    f4, fx35_speed_x
+    getf    f5, fx35_speed_y
+    getf    f6, fx35_speed_z
     fmuls   f1, f1, f4
     fmuls   f2, f2, f5
     fmuls   f3, f3, f6
@@ -281,9 +281,9 @@ func    fx35_build_pieces
     stfs    f2, 0x50(r31)
     stfs    f3, 0x54(r31)
     bl      fx35_random_turn
-    getf    f4, D_5817AC
-    getf    f5, D_5817B0
-    getf    f6, D_5817B4
+    getf    f4, fx35_omega_x
+    getf    f5, fx35_omega_y
+    getf    f6, fx35_omega_z
     fmuls   f4, f4, f1
     fmuls   f5, f5, f2
     fmuls   f6, f6, f3
@@ -300,7 +300,7 @@ func    fx35_build_pieces
     li      r3, 8
     stw     r3, 0(r28)
     addr    r3, D_129880
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r3, r5
     add     r4, r3, r18
@@ -345,7 +345,7 @@ func    fx35_build_pieces
     stfs    f13, 4(r2)
     stfs    f14, 8(r2)
     addr    r3, D_129880
-    getb    r5, D_5818EA
+    getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r3, r5
     add     r4, r3, r18
@@ -444,8 +444,8 @@ func    fx35_random_turn
 # play sd_Musium1_22. Then it moves on (body_move).
 func    fx35_move_pieces
     enter
-    addr    r30, D_58971C
-    getb    r16, D_5818EB
+    addr    r30, fx35_bodies
+    getb    r16, fx35_piece_count
 .L_30210:
     addi    r31, r30, 196
     addi    r23, r30, 328
@@ -486,11 +486,11 @@ func    fx35_move_pieces
     bl      body_contact_point
     cmpwi   r3, 0
     beq     .L_3036C
-    getw    r3, D_581A00
+    getw    r3, fx35_sounds
     cmpwi   r3, 3
     bgt     .L_302DC
     addi    r3, r3, 1
-    putw    r3, D_581A00
+    putw    r3, fx35_sounds
     li32    r3, sd_Musium1_22
     bl      sound_play_game
 .L_302DC:
@@ -565,33 +565,33 @@ func    fx35_stop_slow_piece
     blr
 
 # Draws the pieces of the exhibit that fell apart, in a light of its own for each of the four: its
-# direction and the ambient light. Not while D_58FDA6 or D_58FDA3 is set, outside GAME and ENDING,
-# and in GAME not in ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP and NEXT_PROG_SEL.
+# direction and the ambient light. Not while sko_image_on or sko_state is set, outside GAME and
+# ENDING, and in GAME not in ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP and NEXT_PROG_SEL.
 func    fx35_draw
     enter
     bl      save_regs
-    getb    r3, D_58FDA6
+    getb    r3, sko_image_on
     cmpwi   r3, 0
     bne     .L_30720
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 0
     bne     .L_30720
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_30450
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_30720
-    getw    r16, D_58FD50
+    getw    r16, sub_mode_mask
     li32    r2, 0x84007000
     and.    r0, r2, r16                     # ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP, NEXT_PROG_SEL
     bne     .L_30720
 .L_30450:
-    getb    r3, D_5818E7
+    getb    r3, fx35_active
     cmpwi   r3, 0
     beq     .L_30720
     bl      pmg_push_state
-    getb    r3, D_5818EA
+    getb    r3, fx35_exhibit
     cmpwi   r3, 1
     cmpwi   cr1, r3, 2
     cmpwi   cr2, r3, 3
@@ -604,70 +604,70 @@ func    fx35_draw
 .L_30490:
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
     lfs     f1, FLT_1(0)
-    flag_on D_5810C0, 26
-    putf    f1, D_5810FC
+    flag_on pmg_flags, 26
+    putf    f1, light_direct
     getf    f1, D_128C2C                    # -0.6696
     getf    f2, D_128C30                    # -0.6561
     getf    f3, D_128C34                    # -0.3481
-    flag_on D_5810C0, 25
-    putf    f1, D_581100
-    putf    f2, D_581104
-    putf    f3, D_581108
+    flag_on pmg_flags, 25
+    putf    f1, light_dir_x
+    putf    f2, light_dir_y
+    putf    f3, light_dir_z
     b       .L_306E8
 .L_30524:
     getf    f1, D_128C38                    # 0.4
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
     lfs     f1, FLT_1(0)
-    flag_on D_5810C0, 26
-    putf    f1, D_5810FC
+    flag_on pmg_flags, 26
+    putf    f1, light_direct
     getf    f1, D_128C3C                    # 0.3458
     getf    f2, D_128C40                    # -0.6515
     getf    f3, D_128C44                    # -0.6753
-    flag_on D_5810C0, 25
-    putf    f1, D_581100
-    putf    f2, D_581104
-    putf    f3, D_581108
+    flag_on pmg_flags, 25
+    putf    f1, light_dir_x
+    putf    f2, light_dir_y
+    putf    f3, light_dir_z
     b       .L_306E8
 .L_305BC:
     getf    f1, D_128C48                    # 0.4
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
     lfs     f1, FLT_1(0)
-    flag_on D_5810C0, 26
-    putf    f1, D_5810FC
+    flag_on pmg_flags, 26
+    putf    f1, light_direct
     getf    f1, D_128C4C                    # 0.5051
     getf    f2, D_128C50                    # -0.579
     getf    f3, D_128C54                    # 0.64
-    flag_on D_5810C0, 25
-    putf    f1, D_581100
-    putf    f2, D_581104
-    putf    f3, D_581108
+    flag_on pmg_flags, 25
+    putf    f1, light_dir_x
+    putf    f2, light_dir_y
+    putf    f3, light_dir_z
     b       .L_306E8
 .L_30654:
     getf    f1, D_128C58                    # 0.8
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
     lfs     f1, FLT_1(0)
-    flag_on D_5810C0, 26
-    putf    f1, D_5810FC
+    flag_on pmg_flags, 26
+    putf    f1, light_direct
     getf    f1, D_128C5C                    # -0.6808
     getf    f2, D_128C60                    # -0.584
     getf    f3, D_128C64                    # 0.4421
-    flag_on D_5810C0, 25
-    putf    f1, D_581100
-    putf    f2, D_581104
-    putf    f3, D_581108
+    flag_on pmg_flags, 25
+    putf    f1, light_dir_x
+    putf    f2, light_dir_y
+    putf    f3, light_dir_z
 .L_306E8:
     pmg_node
     bl      fx35_draw_pieces
@@ -680,8 +680,8 @@ func    fx35_draw
 func    fx35_draw_pieces
     enter
     mr      r29, r12
-    addr    r17, D_58971C
-    getb    r18, D_5818EB
+    addr    r17, fx35_bodies
+    getb    r18, fx35_piece_count
 .L_30754:
     bl      mtx_push
     bl      mtx_identity

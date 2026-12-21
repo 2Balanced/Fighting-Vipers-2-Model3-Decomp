@@ -1,6 +1,6 @@
 /* FUNC 0x5C760 0x110 */
-extern int D_58FD4C, D_58FD80;
-extern unsigned char D_120554, D_58142F, D_581453, D_581890, D_581891, D_58FDB7;
+extern int main_mode_mask, sko_image_timer, rounds_to_win;
+extern unsigned char D_120554, round_winner, rounds_won_before_1, rounds_won_before_2, D_58FDB7;
 extern unsigned short D_237350[];
 extern void clear_text_layer(void), draw_super_ko_win(void);
 extern void draw_tiles(unsigned short *, short, short, short, short);
@@ -12,9 +12,9 @@ void draw_super_ko_judgement(void)
     int t;
     unsigned char n;
 
-    if (!(D_58FD4C & 0xC0000)) {
+    if (!(main_mode_mask & 0xC0000)) {
         clear_text_layer();
-        t = D_58FD80;
+        t = sko_image_timer;
         if (t > 0xE0)
             return;
         if (t > 0x80 && t <= 0xE0) {
@@ -24,11 +24,11 @@ void draw_super_ko_judgement(void)
                 draw_picture(0x9D, 8, 0x12, 0);
         } else if (t > 1 && t <= 0x80) {
             if (D_120554 != 0 && D_58FDB7 != 1) {
-                if (D_581453 == 0)
-                    n = D_581890;
+                if (round_winner == 0)
+                    n = rounds_won_before_1;
                 else
-                    n = D_581891;
-                if ((unsigned char)(D_58142F - n) > 1)
+                    n = rounds_won_before_2;
+                if ((unsigned char)(rounds_to_win - n) > 1)
                     draw_super_ko_win();
             }
         }

@@ -2,8 +2,8 @@
 /* RODATA 0xB11C8 */
 #include "stage.h"
 
-extern unsigned char D_581892;
-extern Stage *D_58FD90;
+extern unsigned char picture_fade_kind;
+extern Stage *cur_stage;
 extern void fog_set_scroll(float, float);
 extern void light_set_direct(float);
 extern void light_set_ambient(float, float);
@@ -15,9 +15,9 @@ void picture_fade_end(void)
 {
     Stage *p;
 
-    D_581892 = 0;
+    picture_fade_kind = 0;
     fog_set_scroll(0.0f, 0.0f);
-    p = D_58FD90;
+    p = cur_stage;
     light_set_direct(p->light);
     light_set_ambient(p->ambient, p->fog_ambient);
     fog_set(p->fog_r, p->fog_g, p->fog_b, p->fog_density, p->fog_attenuation, p->fog_density);

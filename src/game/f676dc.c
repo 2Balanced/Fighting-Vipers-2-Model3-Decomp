@@ -1,7 +1,7 @@
 /* FUNC 0x676DC 0x158 */
 /* RODATA 0xB2070 */
-extern int D_5819F8, D_581738;
-extern float D_580D58;
+extern int vblank_count, arena_view_bits;
+extern float arena_scale;
 extern int D_B1C34[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
@@ -16,16 +16,16 @@ void building_draw_searchlights(void)
     unsigned char i;
     int c;
     int a = -0x6000;
-    short t = (D_5819F8 & 0x3FF) - 0x200;
+    short t = (vblank_count & 0x3FF) - 0x200;
 
     t = abs(t);
     mtx_push();
     mtx_identity();
-    mtx_scale_x(D_580D58);
-    mtx_scale_z(D_580D58);
+    mtx_scale_x(arena_scale);
+    mtx_scale_z(arena_scale);
     for (i = 0; i < 4; i++) {
         mtx_push();
-        if (D_581738 & D_B1C34[i]) {
+        if (arena_view_bits & D_B1C34[i]) {
             int b = 0x4000 - t * 16;
 
             mtx_push();

@@ -4,7 +4,7 @@
 
 extern Player *D_7511C, *D_75120;
 extern Fights D_11F7E0[];
-extern unsigned char D_581452, D_581453, D_120554;
+extern unsigned char round_end, round_winner, D_120554;
 extern void bookkeep_save_vs_diagram(void);
 
 /* VS DIAGRAM: who fought whom, who won and how. */
@@ -16,11 +16,11 @@ void count_vs_result(void)
 
     D_11F7E0[a].fights[b]++;
     D_11F7E0[b].fights[a]++;
-    if (D_581453 == 2) {
+    if (round_winner == 2) {
         D_11F7E0[a].draws++;
         D_11F7E0[b].draws++;
     } else {
-        if (D_581453 == 0) {
+        if (round_winner == 0) {
             w = a;
             l = b;
         } else {
@@ -29,7 +29,7 @@ void count_vs_result(void)
         }
         D_11F7E0[w].won[l]++;
         D_11F7E0[l].lost[w]++;
-        switch (D_581452) {
+        switch (round_end) {
         case 0:
             (D_11F7E0 + w)->wins_ko = D_11F7E0[w].wins_ko + 1;
             break;

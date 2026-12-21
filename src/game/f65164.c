@@ -1,8 +1,8 @@
 /* FUNC 0x65164 0x258 */
 /* RODATA 0xB1D0C */
 extern unsigned char D_2797A8;
-extern int D_581738;
-extern float D_580D58;
+extern int arena_view_bits;
+extern float arena_scale;
 extern const int D_B1C20[], D_B1C5C[], D_B1C84[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_scale_x(float), mtx_scale_z(float), mtx_turn_y(short);
@@ -25,11 +25,11 @@ void room_00_draw_chains(void)
     mtx_push();
     if (D_2797A8 == 0) {
         for (i = 0; i < 4; i++) {
-            if ((D_581738 & D_B1C20[i]) && !(D_581738 & D_B1C5C[i])) {
+            if ((arena_view_bits & D_B1C20[i]) && !(arena_view_bits & D_B1C5C[i])) {
                 for (j = 0; j < 9; j++) {
                     mtx_identity();
-                    mtx_scale_x(D_580D58);
-                    mtx_scale_z(D_580D58);
+                    mtx_scale_x(arena_scale);
+                    mtx_scale_z(arena_scale);
                     mtx_turn_y(ang[i]);
                     mtx_translate(pts[j][0], pts[j][1], pts[j][2]);
                     wall_chains_swing(i);
@@ -39,13 +39,13 @@ void room_00_draw_chains(void)
         }
     } else {
         for (i = 0; i < 4; i++) {
-            if (!(D_581738 & D_B1C5C[i])) {
+            if (!(arena_view_bits & D_B1C5C[i])) {
                 for (j = 0; j < 9; j++) {
                     mtx_identity();
-                    mtx_scale_x(D_580D58);
-                    mtx_scale_z(D_580D58);
+                    mtx_scale_x(arena_scale);
+                    mtx_scale_z(arena_scale);
                     mtx_turn_y(ang[i]);
-                    if (D_581738 & D_B1C84[i]) {
+                    if (arena_view_bits & D_B1C84[i]) {
                         mtx_translate(0, 0, -12.0f);
                         mtx_turn_y(0x8000);
                     }

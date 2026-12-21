@@ -1,7 +1,7 @@
 /* FUNC 0x5E52C 0x70 */
 /* DATA 0x279650 */
 extern unsigned char D_279652;
-extern int D_274634, D_58FD54;
+extern int D_274634, mode_timer;
 
 unsigned char D_279650 = 0;
 unsigned char D_279651 = 0;
@@ -18,6 +18,6 @@ void wait_ending_colors(void)
         D_279650 = 0;
         D_279651 = 0;
         D_279652 = 0xF;
-        D_58FD54 = 0;
+        mode_timer = 0;
     }
 }

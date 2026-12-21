@@ -1,7 +1,7 @@
 /* FUNC 0x712AC 0x54 */
 #include "player.h"
 
-extern unsigned char D_58145A;
+extern unsigned char who_plays;
 extern Player *D_7511C, *D_75120;
 
 /* The computer's fighter gets the other costume if both sides have the same fighter. */
@@ -11,7 +11,7 @@ void foe_choose_costume(void)
 
     p = D_7511C;
     q = D_75120;
-    if (D_58145A == 2) {
+    if (who_plays == 2) {
         p = q;
         q = D_7511C;
     }

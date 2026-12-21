@@ -1,7 +1,7 @@
 /* FUNC 0x3B9AC 0x84 */
 extern int sprintf();
 extern void draw_text(char *, short *, int, int, int, int);
-extern short D_30EDCC[];
+extern short text_layer[];
 extern char D_2746A8[];
 
 /* Writes the number d with the format fmt at (b, c). d arrives in f1 and is passed on untouched:
@@ -9,5 +9,5 @@ extern char D_2746A8[];
 void print_float(char *fmt, double d, int b, int c)
 {
     sprintf(D_2746A8, fmt, d);
-    draw_text(D_2746A8, D_30EDCC, b, c, 0, 0);
+    draw_text(D_2746A8, text_layer, b, c, 0, 0);
 }

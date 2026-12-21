@@ -1,12 +1,12 @@
 /* FUNC 0x5CD14 0xB0 */
-extern unsigned char D_58145C;
+extern unsigned char match_no;
 extern void draw_picture(int, int, int, int);
 extern void draw_digit_3x2(int, int, int, int);
 
 /* ROUND and the number of the opponent in the survival mode. */
 void draw_survival_round(void)
 {
-    unsigned char v = D_58145C;
+    unsigned char v = match_no;
     unsigned char tens = v / 10;
     unsigned char ones = v % 10;
 

@@ -1,14 +1,14 @@
 /* FUNC 0x679DC 0x2C */
-extern int D_5810C0;
-extern float D_581100, D_581104, D_581108;
+extern int pmg_flags;
+extern float light_dir_x, light_dir_y, light_dir_z;
 
 /* The direction of the light, as a vector. */
 void light_set_direction(float a, float b, float c)
 {
-    int t = D_5810C0;
+    int t = pmg_flags;
 
-    D_581100 = a;
-    D_581104 = b;
-    D_581108 = c;
-    D_5810C0 = t | 0x2000000;
+    light_dir_x = a;
+    light_dir_y = b;
+    light_dir_z = c;
+    pmg_flags = t | 0x2000000;
 }

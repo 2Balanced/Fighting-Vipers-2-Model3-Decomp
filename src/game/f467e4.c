@@ -7,7 +7,7 @@ register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_5813F8;
+extern float stage_x;
 extern void mtx_push(void), mtx_pop(void);
 extern void player_test_walls(Player *), player_touch_wall(Player *, Player *);
 
@@ -18,7 +18,7 @@ void coli_walls(void)
 
     if (cur->flag & 4)
         return;
-    r = D_5813F8 + 0.2;
+    r = stage_x + 0.2;
     mtx_push();
     player_test_walls(g);
     if (cur->wall_break == 0) {

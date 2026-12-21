@@ -2,7 +2,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern unsigned char D_58145F;
+extern unsigned char survival_mode;
 
 /* Pieces still in the air are put on the ground; in the survival mode they are gone at once. Three
    details are what the bytes require. The flags are read once into a local: CSE forgets every value
@@ -22,7 +22,7 @@ void armor_settle_pieces(void)
             if (!(f & 2)) {
                 p->pos.y = p->height;
                 p->flag = f | 2;
-                if (D_58145F)
+                if (survival_mode)
                     p->flag = f | 6;
             }
         }

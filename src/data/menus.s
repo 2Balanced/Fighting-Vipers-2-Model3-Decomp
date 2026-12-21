@@ -14,7 +14,7 @@ entry   D_115768
 
 # The lines of window 0, MAIN_MENU.
 entry   D_11576C
-    line    D_88A66, 0, 0, D_30E0CC, 0, 0, 0, ZSTR, 0, TEXT_LEFT, 0
+    line    D_88A66, 0, 0, window_title, 0, 0, 0, ZSTR, 0, TEXT_LEFT, 0
     opens   D_88A67, 10                                         # <CONFIG>
     opens   D_88A70, 1                                          # <TEST>
     opens   D_88A77, 11                                         # <ROB0_INFO>
@@ -110,18 +110,18 @@ entry   D_115F88
     number  D_88DA9, 0x3C, WORD+OBJ, DECIMAL                    # 15
 
 entry   D_116188
-    window  D_88D6F, D_30E00C, 0, 0, 0, 0, 0, D_115F88, 3, 16, 0, 25, 12, 16, 2
+    window  D_88D6F, check_timer0, 0, 0, 0, 0, 0, D_115F88, 3, 16, 0, 25, 12, 16, 2
 
 entry   D_1161BC
-    window  D_88DAC, D_30E04C, 3, 0, 0, 0, 0, D_1161BC, 4, 0, 14, 25, 12, 16, 2
+    window  D_88DAC, check_timer1, 3, 0, 0, 0, 0, D_1161BC, 4, 0, 14, 25, 12, 16, 2
 
 entry   D_1161F0
-    window  D_88DB9, D_30E08C, 3, 0, 0, 0, 0, D_1161F0, 5, 0, 28, 25, 12, 16, 2
+    window  D_88DB9, check_timer2, 3, 0, 0, 0, 0, D_1161F0, 5, 0, 28, 25, 12, 16, 2
 
 # The lines of window 6, ZANZOU.
 entry   D_116224
-    ranged  D_88DCD, D_580CA8, HALF, DECIMAL, 1, 0, 512         # *zanzou_end
-    ranged_name D_88DD9, D_580CAD, BYTE, D_7A898, 9, 0, 10      # *zanzou_unit
+    ranged  D_88DCD, zanzou_end, HALF, DECIMAL, 1, 0, 512       # *zanzou_end
+    ranged_name D_88DD9, zanzou_unit, BYTE, D_7A898, 9, 0, 10   # *zanzou_unit
     calls   D_88DE6, zanzou_debug                               # zanzou_debug()
     ranged_real D_88DF5, D_2748A0, REAL, 0.001, -100.0, 100.0   # *root_x
     ranged_real D_88DFD, D_2748A4, REAL, 0.001, -100.0, 100.0   # *root_y
@@ -139,31 +139,31 @@ entry   D_116384
 entry   D_1163B8
     calls   D_88E48, save_bookkeep_assignment                                    # flush_bookkeep_assignment()
     calls   D_88E64, init_bookkeep_assignment                                    # init_bookkeep_assignment()
-    named   D_88E7F, D_580D7C, BYTE+OBJ, D_7A888, 9             # chute_type
-    number  D_88E8A, D_580D75, BYTE+OBJ, DECIMAL                # setting_no
-    number  D_88E95, D_580D7B, BYTE+OBJ, DECIMAL                # bonus_adder
-    number  D_88EA1, D_580D83, BYTE+OBJ, DECIMAL                # coin_to_credit_man
-    number  D_88EB4, D_580D80, BYTE+OBJ, DECIMAL                # chute1_coin_rate_man
-    number  D_88EC9, D_580D7D, BYTE+OBJ, DECIMAL                # chute2_coin_rate_man
-    number  D_88EDE, D_580D76, BYTE+OBJ, DECIMAL                # bonus_adder_man
-    number  D_88EEE, D_580D7A, BYTE+OBJ, DECIMAL                # credit_to_start
-    number  D_88EFE, D_580D78, BYTE+OBJ, DECIMAL                # credit_to_continue
+    named   D_88E7F, chute_type, BYTE+OBJ, D_7A888, 9           # chute_type
+    number  D_88E8A, coin_setting_no, BYTE+OBJ, DECIMAL         # setting_no
+    number  D_88E95, bonus_adder, BYTE+OBJ, DECIMAL             # bonus_adder
+    number  D_88EA1, coin_to_credit_man, BYTE+OBJ, DECIMAL      # coin_to_credit_man
+    number  D_88EB4, chute1_coin_rate_man, BYTE+OBJ, DECIMAL    # chute1_coin_rate_man
+    number  D_88EC9, chute2_coin_rate_man, BYTE+OBJ, DECIMAL    # chute2_coin_rate_man
+    number  D_88EDE, bonus_adder_man, BYTE+OBJ, DECIMAL         # bonus_adder_man
+    number  D_88EEE, credit_to_start, BYTE+OBJ, DECIMAL         # credit_to_start
+    number  D_88EFE, credit_to_continue, BYTE+OBJ, DECIMAL      # credit_to_continue
     words   D_88F11
-    number  D_88F12, D_580F06, BYTE+OBJ, DECIMAL                # credit_remain1
-    number  D_88F21, D_580F07, BYTE+OBJ, DECIMAL                # credit_remain2
-    number  D_88F30, D_580F08, BYTE+OBJ, DECIMAL                # bonus_remain1
-    number  D_88F3E, D_580F09, BYTE+OBJ, DECIMAL                # bonus_remain2
-    number  D_88F4C, D_580F0B, BYTE+OBJ, DECIMAL                # cr_rate
-    number  D_88F54, D_580F0C, BYTE+OBJ, DECIMAL                # co_rate1
-    number  D_88F5D, D_580F0D, BYTE+OBJ, DECIMAL                # co_rate2
-    number  D_88F66, D_580F0E, BYTE+OBJ, DECIMAL                # bonus
-    number  D_88F6C, D_580F0F, BYTE+OBJ, DECIMAL                # max_credit
-    number  D_88F77, D_580F10, BYTE+OBJ, DECIMAL                # service_sw_time
-    number  D_88F87, D_580F11, BYTE+OBJ, DECIMAL                # service_count
-    number  D_88F95, D_580F12, BYTE+OBJ, DECIMAL                # meter1_pool
-    number  D_88FA1, D_580F13, BYTE+OBJ, DECIMAL                # meter2_pool
-    number  D_88FAD, D_580F14, BYTE+OBJ, DECIMAL                # meter1_wcnt
-    number  D_88FB9, D_580F15, BYTE+OBJ, DECIMAL                # meter2_wcnt
+    number  D_88F12, credit_remain1, BYTE+OBJ, DECIMAL          # credit_remain1
+    number  D_88F21, credit_remain2, BYTE+OBJ, DECIMAL          # credit_remain2
+    number  D_88F30, bonus_remain1, BYTE+OBJ, DECIMAL           # bonus_remain1
+    number  D_88F3E, bonus_remain2, BYTE+OBJ, DECIMAL           # bonus_remain2
+    number  D_88F4C, cr_rate, BYTE+OBJ, DECIMAL                 # cr_rate
+    number  D_88F54, co_rate1, BYTE+OBJ, DECIMAL                # co_rate1
+    number  D_88F5D, co_rate2, BYTE+OBJ, DECIMAL                # co_rate2
+    number  D_88F66, coin_bonus, BYTE+OBJ, DECIMAL              # bonus
+    number  D_88F6C, max_credit, BYTE+OBJ, DECIMAL              # max_credit
+    number  D_88F77, service_sw_time, BYTE+OBJ, DECIMAL         # service_sw_time
+    number  D_88F87, service_count, BYTE+OBJ, DECIMAL           # service_count
+    number  D_88F95, meter1_pool, BYTE+OBJ, DECIMAL             # meter1_pool
+    number  D_88FA1, meter2_pool, BYTE+OBJ, DECIMAL             # meter2_pool
+    number  D_88FAD, meter1_wcnt, BYTE+OBJ, DECIMAL             # meter1_wcnt
+    number  D_88FB9, meter2_wcnt, BYTE+OBJ, DECIMAL             # meter2_wcnt
     words   D_88FC5
     number  D_88FC6, D_11F194, WORD+OBJ, DECIMAL                # coin_cnt1
     number  D_88FD0, D_11F198, WORD+OBJ, DECIMAL                # coin_cnt2
@@ -177,29 +177,29 @@ entry   D_1167F8
 
 # The lines of window 8, ROB_OBJ_CHANGE.
 entry   D_11682C
-    ranged  D_89016, D_706579, BYTE, DECIMAL, 1, -1, 4          # *rob0_kao
-    ranged  D_89020, D_70657A, BYTE, DECIMAL, 1, -1, 7          # *rob0_left_hand
-    ranged  D_89030, D_70657B, BYTE, DECIMAL, 1, -1, 7          # *rob0_right_hand
+    ranged  D_89016, player0_work+0x6079, BYTE, DECIMAL, 1, -1, 4  # *rob0_kao
+    ranged  D_89020, player0_work+0x607A, BYTE, DECIMAL, 1, -1, 7  # *rob0_left_hand
+    ranged  D_89030, player0_work+0x607B, BYTE, DECIMAL, 1, -1, 7  # *rob0_right_hand
     words   D_89041
-    ranged  D_89042, D_70D579, BYTE, DECIMAL, 1, -1, 4          # *rob1_kao
-    ranged  D_8904C, D_70D57A, BYTE, DECIMAL, 1, -1, 7          # *rob1_left_hand
-    ranged  D_8905C, D_70D57B, BYTE, DECIMAL, 1, -1, 7          # *rob1_right_hand
+    ranged  D_89042, player1_work+0x6079, BYTE, DECIMAL, 1, -1, 4  # *rob1_kao
+    ranged  D_8904C, player1_work+0x607A, BYTE, DECIMAL, 1, -1, 7  # *rob1_left_hand
+    ranged  D_8905C, player1_work+0x607B, BYTE, DECIMAL, 1, -1, 7  # *rob1_right_hand
 
 entry   D_11690C
     window  D_89007, 0, 0, 0, 0, 0, 0, D_11682C, 8, 7, 10, 4, 36, 8, 16
 
 # The lines of window 9, POINT.
 entry   D_116940
-    number  D_89073, D_706564, WORD, DECIMAL                    # rob0_vipers
-    number  D_8907F, D_70D564, WORD, DECIMAL                    # rob1_vipers
-    number  D_8908B, D_581444, WORD, DECIMAL                    # vipers_point_s
-    number  D_8909A, D_581440, WORD, DECIMAL                    # vipers_point
+    number  D_89073, player0_work+0x6064, WORD, DECIMAL         # rob0_vipers
+    number  D_8907F, player1_work+0x6064, WORD, DECIMAL         # rob1_vipers
+    number  D_8908B, vipers_point_s, WORD, DECIMAL              # vipers_point_s
+    number  D_8909A, vipers_point, WORD, DECIMAL                # vipers_point
     words   D_890A7
-    number  D_890A8, D_581448, WORD, DECIMAL                    # vipers_rank
-    number  D_890B4, D_581450, BYTE, DECIMAL                    # perfect
-    number  D_890BC, D_581451, BYTE, DECIMAL                    # straight
-    number  D_890C5, D_70657E, BYTE, DECIMAL                    # rob0_combo
-    number  D_890D0, D_70D57E, BYTE, DECIMAL                    # rob1_combo
+    number  D_890A8, vipers_rank, WORD, DECIMAL                 # vipers_rank
+    number  D_890B4, match_perfect, BYTE, DECIMAL               # perfect
+    number  D_890BC, match_straight, BYTE, DECIMAL              # straight
+    number  D_890C5, player0_work+0x607E, BYTE, DECIMAL         # rob0_combo
+    number  D_890D0, player1_work+0x607E, BYTE, DECIMAL         # rob1_combo
 
 entry   D_116A80
     window  D_8906D, 0, 0, 0, 0, 0, 0, D_116940, 9, 10, 15, 15, 26, 10, 16
@@ -209,17 +209,17 @@ entry   D_116AB4
     calls   D_890E2, init_bookkeep                                    # init_bookkeep()
     calls   D_890F2, init_bookkeep_assignment                                    # init_bookkeep_assignment()
     calls   D_8910D, save_bookkeep_assignment                                    # save_bookkeep_assignment()
-    ranged_name D_89128, D_7005B8, BYTE, D_274A90, 9, 0, 14     # *1P CHARA
-    ranged_name D_89132, D_7075B8, BYTE, D_274A90, 9, 0, 14     # *2P CHARA
-    ranged  D_8913C, D_7005B9, BYTE, DECIMAL, 1, 0, 1           # *1P COLOR
-    ranged  D_89146, D_7075B9, BYTE, DECIMAL, 1, 0, 1           # *2P COLOR
-    flag    D_89150, D_700000, WORD, 30                         # *ENTRY 1P
-    flag    D_8915A, D_700100, WORD, 30                         # *ENTRY 2P
-    flag    D_89164, 0x28, WORD+OBJ, 26                         # *CB DISP
-    flag    D_8916D, 0x28, WORD+OBJ, 25                         # *CB FLUSH
-    ranged_real D_89177, D_5817F4, REAL, 0.05, 0.0, 2.0         # *COMA STEP
-    flag    D_89182, 0x28, WORD+OBJ, 31                         # *TIME HERAN
-    flag    D_8918E, 0x28, WORD+OBJ, 30                         # *HP   HERAN
+    ranged_name D_89128, player0_work+0xB8, BYTE, D_274A90, 9, 0, 14  # *1P CHARA
+    ranged_name D_89132, player1_work+0xB8, BYTE, D_274A90, 9, 0, 14  # *2P CHARA
+    ranged  D_8913C, player0_work+0xB9, BYTE, DECIMAL, 1, 0, 1        # *1P COLOR
+    ranged  D_89146, player1_work+0xB9, BYTE, DECIMAL, 1, 0, 1        # *2P COLOR
+    flag    D_89150, entry1_work, WORD, 30                            # *ENTRY 1P
+    flag    D_8915A, entry2_work, WORD, 30                            # *ENTRY 2P
+    flag    D_89164, 0x28, WORD+OBJ, 26                               # *CB DISP
+    flag    D_8916D, 0x28, WORD+OBJ, 25                               # *CB FLUSH
+    ranged_real D_89177, coma_step, REAL, 0.05, 0.0, 2.0              # *COMA STEP
+    flag    D_89182, 0x28, WORD+OBJ, 31                               # *TIME HERAN
+    flag    D_8918E, 0x28, WORD+OBJ, 30                               # *HP   HERAN
     words   D_8919A
     flag    D_8919B, 0x28, WORD+OBJ, 23                         # *ENERGY CONFIG
     ranged  D_891AA, D_120544, HALF, DECIMAL, 1, 1, 2000        # *ENERGY1
@@ -229,45 +229,45 @@ entry   D_116AB4
     ranged  D_891D2, D_12054C, BYTE, DECIMAL, 1, 1, 5           # *1P MATCH POINT
     ranged  D_891E2, D_12054D, BYTE, DECIMAL, 1, 1, 5           # *VS MATCH POINT
     words   D_891F2
-    ranged  D_891F3, D_120555, BYTE, DECIMAL, 1, 1, 127         # *1P GAME TIME
-    ranged  D_89201, D_120556, BYTE, DECIMAL, 1, 1, 127         # *VS GAME TIME
-    ranged  D_8920F, D_120548, HALF, DECIMAL, 1, 1, 32767       # *ADV  TIME
-    ranged  D_8921A, D_12054A, HALF, DECIMAL, 1, 1, 32767       # *SVV  TIME
-    ranged  D_89225, D_581418, WORD, DECIMAL, 1, 1, 65536       # *GAME FRAME 1P
-    ranged  D_89234, D_58141C, WORD, DECIMAL, 1, 1, 65536       # *GAME FRAME VS
-    ranged  D_89243, D_581420, WORD, DECIMAL, 1, 1, 65536       # *ADV  FRAME
-    ranged  D_8924F, D_581424, WORD, DECIMAL, 1, 1, 65536       # *SVV  FRAME
-    ranged_name D_8925B, D_71B2E2, BYTE, D_7A47C, 1, 0, 40      # *CAM_MODE
+    ranged  D_891F3, D_120555, BYTE, DECIMAL, 1, 1, 127             # *1P GAME TIME
+    ranged  D_89201, D_120556, BYTE, DECIMAL, 1, 1, 127             # *VS GAME TIME
+    ranged  D_8920F, D_120548, HALF, DECIMAL, 1, 1, 32767           # *ADV  TIME
+    ranged  D_8921A, D_12054A, HALF, DECIMAL, 1, 1, 32767           # *SVV  TIME
+    ranged  D_89225, game_frame_1p, WORD, DECIMAL, 1, 1, 65536      # *GAME FRAME 1P
+    ranged  D_89234, game_frame_vs, WORD, DECIMAL, 1, 1, 65536      # *GAME FRAME VS
+    ranged  D_89243, adv_frame, WORD, DECIMAL, 1, 1, 65536          # *ADV  FRAME
+    ranged  D_8924F, svv_frame, WORD, DECIMAL, 1, 1, 65536          # *SVV  FRAME
+    ranged_name D_8925B, camera_work+0xE2, BYTE, D_7A47C, 1, 0, 40  # *CAM_MODE
     words   D_89265
-    ranged_name D_89266, D_120550, BYTE, D_7A0DC, 1, 0, 1       # *SURVIVAL KANOU
-    number  D_89276, D_58145F, BYTE, DECIMAL                    # SURVIVAL MODE
-    flag    D_89285, 0x28, WORD+OBJ, 29                         # *DISP ANGLE
-    ranged_name D_89291, D_292914, BYTE, D_7A0DC, 1, 0, 1       # *ADV NO CLEAR
-    flag    D_8929F, 0x28, WORD+OBJ, 24                         # *CONSOLE OFF
-    flag    D_892AC, 0x28, WORD+OBJ, 28                         # *SUPER KO
-    flag    D_892B6, 0x28, WORD+OBJ, 27                         # *EFFECT OFF
-    flag    D_892C2, 0x28, WORD+OBJ, 21                         # *ALL S.K.O.
-    ranged_name D_892CE, D_581461, BYTE, D_7A0DC, 1, 1, 0       # *BONUS WIN
-    ranged  D_892D9, D_58145C, BYTE, DECIMAL, 1, 1, 9           # *ROUND NO
-    flag    D_892E3, 0x28, WORD+OBJ, 20                         # *CLIP_OFF
-    ranged_name D_892ED, 0x3C, BYTE+OBJ, D_7A0DC, 1, 0, 1       # *PLAY KUHN
-    ranged_name D_892F8, 0x3D, BYTE+OBJ, D_7A0DC, 1, 0, 1       # *PLAY DELSOL
-    flag    D_89305, 0x28, WORD+OBJ, 22                         # *NEGATIVE CLAMP
-    calls   D_89315, load_dbase                                 # load_dbase_()
+    ranged_name D_89266, D_120550, BYTE, D_7A0DC, 1, 0, 1        # *SURVIVAL KANOU
+    number  D_89276, survival_mode, BYTE, DECIMAL                # SURVIVAL MODE
+    flag    D_89285, 0x28, WORD+OBJ, 29                          # *DISP ANGLE
+    ranged_name D_89291, D_292914, BYTE, D_7A0DC, 1, 0, 1        # *ADV NO CLEAR
+    flag    D_8929F, 0x28, WORD+OBJ, 24                          # *CONSOLE OFF
+    flag    D_892AC, 0x28, WORD+OBJ, 28                          # *SUPER KO
+    flag    D_892B6, 0x28, WORD+OBJ, 27                          # *EFFECT OFF
+    flag    D_892C2, 0x28, WORD+OBJ, 21                          # *ALL S.K.O.
+    ranged_name D_892CE, bonus_stg_flag, BYTE, D_7A0DC, 1, 1, 0  # *BONUS WIN
+    ranged  D_892D9, match_no, BYTE, DECIMAL, 1, 1, 9            # *ROUND NO
+    flag    D_892E3, 0x28, WORD+OBJ, 20                          # *CLIP_OFF
+    ranged_name D_892ED, 0x3C, BYTE+OBJ, D_7A0DC, 1, 0, 1        # *PLAY KUHN
+    ranged_name D_892F8, 0x3D, BYTE+OBJ, D_7A0DC, 1, 0, 1        # *PLAY DELSOL
+    flag    D_89305, 0x28, WORD+OBJ, 22                          # *NEGATIVE CLAMP
+    calls   D_89315, load_dbase                                  # load_dbase_()
     words   D_89323
     ranged  D_89324, D_27489C, HALF, HEX, 0xB6, 0, 16380        # *REVISE LIMIT
     ranged_real D_89332, D_2749F8, REAL, 0.001, 0.001, 2.0      # *RECALC DIST
     ranged_real D_8933F, D_2749FC, REAL, 0.005, 0.005, 2.0      # *REENDIR AIR
     ranged_real D_8934C, D_274A00, REAL, 0.005, 0.005, 2.0      # *REENDIR GND
     words   D_89359
-    ranged_name D_8935A, D_58FDAC, BYTE, D_7A0EC, 1, 0, 1       # *SMOOTH
-    ranged_real D_89362, D_274FD8, REAL, 0.005, 0.0, 1.0        # *SMOOTH LIMIT
-    ranged  D_89370, D_58FDAD, BYTE, DECIMAL, 1, 2, 20          # *BEFORE COMA
-    ranged  D_8937D, D_58FDAE, BYTE, DECIMAL, 1, 2, 20          # *AFTER  COMA
+    ranged_name D_8935A, smooth_off, BYTE, D_7A0EC, 1, 0, 1       # *SMOOTH
+    ranged_real D_89362, D_274FD8, REAL, 0.005, 0.0, 1.0          # *SMOOTH LIMIT
+    ranged  D_89370, before_coma, BYTE, DECIMAL, 1, 2, 20         # *BEFORE COMA
+    ranged  D_8937D, after_coma_default, BYTE, DECIMAL, 1, 2, 20  # *AFTER  COMA
     words   D_8938A
-    ranged_real D_8938B, D_5813F8, REAL, 0.1, 2.0, 1000.0       # *STAGE_X
-    ranged_real D_89394, D_5813FC, REAL, 0.1, 2.0, 1000.0       # *STAGE_H
-    ranged_real D_8939D, D_581400, REAL, 0.1, 0.1, 1000.0       # *CAGE_HEIGHT
+    ranged_real D_8938B, stage_x, REAL, 0.1, 2.0, 1000.0        # *STAGE_X
+    ranged_real D_89394, stage_h, REAL, 0.1, 2.0, 1000.0        # *STAGE_H
+    ranged_real D_8939D, cage_height, REAL, 0.1, 0.1, 1000.0    # *CAGE_HEIGHT
     words   D_893AA
     ranged_name D_893AB, D_115744, WORD, D_7AAA4, 1, 0, 1       # *FONT
     ranged_name D_893B1, D_115748, WORD, D_7AAAC, 1, 0, 7       # *COLOR 0
@@ -333,29 +333,29 @@ entry   D_117368
     real    D_895AF, 0xE30, REAL+OBJ                            # Y MAX
 
 entry   D_1179C8
-    window  D_893DB, D_700500, 0, 0, 0, 0, 0, D_117368, 11, 51, 0, 8, 29, 37, 15
+    window  D_893DB, player0_work, 0, 0, 0, 0, 0, D_117368, 11, 51, 0, 8, 29, 37, 15
 
 # The lines of window 12, DAMAGE_INFO.
 entry   D_1179FC
     words   D_895C1                                             # ROB0
-    number  D_895C6, D_706553, BYTE+OBJ, DECIMAL                # combo_cnt
-    number  D_895D0, D_706554, BYTE+OBJ, DECIMAL                # down_combo_cnt
-    number  D_895DF, D_706555, BYTE+OBJ, DECIMAL                # nage_combo_cnt
-    number  D_895EE, D_706540, HALF+OBJ, DECIMAL                # combo_damage
-    named   D_895FB, D_7065A4, WORD+OBJ, D_7AA24, 9             # message
+    number  D_895C6, player0_work+0x6053, BYTE+OBJ, DECIMAL     # combo_cnt
+    number  D_895D0, player0_work+0x6054, BYTE+OBJ, DECIMAL     # down_combo_cnt
+    number  D_895DF, player0_work+0x6055, BYTE+OBJ, DECIMAL     # nage_combo_cnt
+    number  D_895EE, player0_work+0x6040, HALF+OBJ, DECIMAL     # combo_damage
+    named   D_895FB, player0_work+0x60A4, WORD+OBJ, D_7AA24, 9  # message
     words   D_89603                                             # -----------------------------
     words   D_89621                                             # ROB1
-    number  D_89626, D_70D553, BYTE+OBJ, DECIMAL                # combo_cnt
-    number  D_89630, D_70D554, BYTE+OBJ, DECIMAL                # down_combo_cnt
-    number  D_8963F, D_70D555, BYTE+OBJ, DECIMAL                # nage_combo_cnt
-    number  D_8964E, D_70D540, HALF+OBJ, DECIMAL                # combo_damage
-    named   D_8965B, D_70D5A4, WORD+OBJ, D_7AA24, 9             # message
+    number  D_89626, player1_work+0x6053, BYTE+OBJ, DECIMAL     # combo_cnt
+    number  D_89630, player1_work+0x6054, BYTE+OBJ, DECIMAL     # down_combo_cnt
+    number  D_8963F, player1_work+0x6055, BYTE+OBJ, DECIMAL     # nage_combo_cnt
+    number  D_8964E, player1_work+0x6040, HALF+OBJ, DECIMAL     # combo_damage
+    named   D_8965B, player1_work+0x60A4, WORD+OBJ, D_7AA24, 9  # message
 
 entry   D_117B9C
     window  D_895B5, 0, 0, 0, 0, 0, 0, D_1179FC, 12, 13, 0, 26, 29, 13, 15
 
 entry   D_117BD0
-    window  D_89663, D_707500, 11, 0, 0, 0, 0, D_117BD0, 13, 0, 31, 8, 29, 37, 15
+    window  D_89663, player1_work, 11, 0, 0, 0, 0, D_117BD0, 13, 0, 31, 8, 29, 37, 15
 
 # The lines of window 14, ROB0_INFO_SP.
 entry   D_117C04
@@ -396,10 +396,10 @@ entry   D_117C04
     real    D_897AA, 0x90, REAL+OBJ                             # en_dist
 
 entry   D_118064
-    window  D_8966D, D_700500, 0, 0, 0, 0, 0, D_117C04, 14, 35, 0, 12, 29, 34, 15
+    window  D_8966D, player0_work, 0, 0, 0, 0, 0, D_117C04, 14, 35, 0, 12, 29, 34, 15
 
 entry   D_118098
-    window  D_897B2, D_707500, 14, 0, 0, 0, 0, D_118098, 15, 0, 31, 12, 29, 34, 15
+    window  D_897B2, player1_work, 14, 0, 0, 0, 0, D_118098, 15, 0, 31, 12, 29, 34, 15
 
 # The lines of window 16, FLAG_INFO.
 entry   D_1180CC
@@ -434,154 +434,154 @@ entry   D_1183C0
     named   D_8994F, 0x6C, WORD+OBJ, D_7A0FC, 3                 # BIT
 
 entry   D_1183E0
-    window  D_89941, D_700500, 0, 0, 0, 0, 0, D_1183C0, 17, 1, 1, 1, 27, 16, 0
+    window  D_89941, player0_work, 0, 0, 0, 0, 0, D_1183C0, 17, 1, 1, 1, 27, 16, 0
 
 # The lines of window 18, ROB1_mot_kind.
 entry   D_118414
     named   D_89961, 0x6C, WORD+OBJ, D_7A0FC, 3                 # BIT
 
 entry   D_118434
-    window  D_89953, D_707500, 0, 0, 0, 0, 0, D_118414, 18, 1, 30, 1, 27, 16, 0
+    window  D_89953, player1_work, 0, 0, 0, 0, 0, D_118414, 18, 1, 30, 1, 27, 16, 0
 
 # The lines of window 19, ROB0_motd_kind.
 entry   D_118468
     named   D_89974, 0x19E0, WORD+OBJ, D_7A0FC, 3               # BIT
 
 entry   D_118488
-    window  D_89965, D_700500, 0, 0, 0, 0, 0, D_118468, 19, 1, 1, 20, 27, 16, 0
+    window  D_89965, player0_work, 0, 0, 0, 0, 0, D_118468, 19, 1, 1, 20, 27, 16, 0
 
 # The lines of window 20, ROB1_motd_kind.
 entry   D_1184BC
     named   D_89987, 0x19E0, WORD+OBJ, D_7A0FC, 3               # BIT
 
 entry   D_1184DC
-    window  D_89978, D_707500, 0, 0, 0, 0, 0, D_1184BC, 20, 1, 30, 20, 27, 16, 0
+    window  D_89978, player1_work, 0, 0, 0, 0, 0, D_1184BC, 20, 1, 30, 20, 27, 16, 0
 
 # The lines of window 21, ROB0_mot_kind2.
 entry   D_118510
     named   D_8999A, 0x70, WORD+OBJ, D_7A17C, 3                 # BIT
 
 entry   D_118530
-    window  D_8998B, D_700500, 0, 0, 0, 0, 0, D_118510, 21, 1, 1, 20, 27, 16, 0
+    window  D_8998B, player0_work, 0, 0, 0, 0, 0, D_118510, 21, 1, 1, 20, 27, 16, 0
 
 # The lines of window 22, ROB1_mot_kind2.
 entry   D_118564
     named   D_899AD, 0x70, WORD+OBJ, D_7A17C, 3                 # BIT
 
 entry   D_118584
-    window  D_8999E, D_707500, 0, 0, 0, 0, 0, D_118564, 22, 1, 30, 20, 27, 16, 0
+    window  D_8999E, player1_work, 0, 0, 0, 0, 0, D_118564, 22, 1, 30, 20, 27, 16, 0
 
 # The lines of window 23, ROB0_rob_flag.
 entry   D_1185B8
     named   D_899BF, 0, WORD+OBJ, D_7A1FC, 3                    # BIT
 
 entry   D_1185D8
-    window  D_899B1, D_700500, 0, 0, 0, 0, 0, D_1185B8, 23, 1, 1, 20, 27, 16, 0
+    window  D_899B1, player0_work, 0, 0, 0, 0, 0, D_1185B8, 23, 1, 1, 20, 27, 16, 0
 
 # The lines of window 24, ROB1_rob_flag.
 entry   D_11860C
     named   D_899D1, 0, WORD+OBJ, D_7A1FC, 3                    # BIT
 
 entry   D_11862C
-    window  D_899C3, D_707500, 0, 0, 0, 0, 0, D_11860C, 24, 1, 30, 20, 27, 16, 0
+    window  D_899C3, player1_work, 0, 0, 0, 0, 0, D_11860C, 24, 1, 30, 20, 27, 16, 0
 
 # The lines of window 25, ROB0_en_flag.
 entry   D_118660
     named   D_899E2, 0x74, WORD+OBJ, D_7A27C, 3                 # BIT
 
 entry   D_118680
-    window  D_899D5, D_700500, 0, 0, 0, 0, 0, D_118660, 25, 1, 1, 20, 27, 16, 0
+    window  D_899D5, player0_work, 0, 0, 0, 0, 0, D_118660, 25, 1, 1, 20, 27, 16, 0
 
 # The lines of window 26, ROB1_en_flag.
 entry   D_1186B4
     named   D_899F3, 0x74, WORD+OBJ, D_7A27C, 3                 # BIT
 
 entry   D_1186D4
-    window  D_899E6, D_707500, 0, 0, 0, 0, 0, D_1186B4, 26, 1, 30, 20, 27, 16, 0
+    window  D_899E6, player1_work, 0, 0, 0, 0, 0, D_1186B4, 26, 1, 30, 20, 27, 16, 0
 
 # The lines of window 27, ROB0_en_nage_flag.
 entry   D_118708
     named   D_89A09, 0x78, WORD+OBJ, D_7A2FC, 3                 # BIT
 
 entry   D_118728
-    window  D_899F7, D_700500, 0, 0, 0, 0, 0, D_118708, 27, 1, 1, 20, 27, 16, 0
+    window  D_899F7, player0_work, 0, 0, 0, 0, 0, D_118708, 27, 1, 1, 20, 27, 16, 0
 
 # The lines of window 28, ROB1_en_nage_flag.
 entry   D_11875C
     named   D_89A1F, 0x78, WORD+OBJ, D_7A2FC, 3                 # BIT
 
 entry   D_11877C
-    window  D_89A0D, D_707500, 0, 0, 0, 0, 0, D_11875C, 28, 1, 30, 20, 27, 16, 0
+    window  D_89A0D, player1_work, 0, 0, 0, 0, 0, D_11875C, 28, 1, 30, 20, 27, 16, 0
 
 # The lines of window 29, ROB0_en_touch_nage_flag.
 entry   D_1187B0
     named   D_89A3B, 0x7C, WORD+OBJ, D_7A2FC, 3                 # BIT
 
 entry   D_1187D0
-    window  D_89A23, D_700500, 0, 0, 0, 0, 0, D_1187B0, 29, 1, 1, 20, 27, 16, 0
+    window  D_89A23, player0_work, 0, 0, 0, 0, 0, D_1187B0, 29, 1, 1, 20, 27, 16, 0
 
 # The lines of window 30, ROB1_en_touch_nage_flag.
 entry   D_118804
     named   D_89A57, 0x7C, WORD+OBJ, D_7A2FC, 3                 # BIT
 
 entry   D_118824
-    window  D_89A3F, D_707500, 0, 0, 0, 0, 0, D_118804, 30, 1, 30, 20, 27, 16, 0
+    window  D_89A3F, player1_work, 0, 0, 0, 0, 0, D_118804, 30, 1, 30, 20, 27, 16, 0
 
 # The lines of window 31, ROB0_atk_res.
 entry   D_118858
     named   D_89A68, 0xE8, WORD+OBJ, D_7A37C, 3                 # BIT
 
 entry   D_118878
-    window  D_89A5B, D_700500, 0, 0, 0, 0, 0, D_118858, 31, 1, 1, 20, 27, 16, 0
+    window  D_89A5B, player0_work, 0, 0, 0, 0, 0, D_118858, 31, 1, 1, 20, 27, 16, 0
 
 # The lines of window 32, ROB1_atk_res.
 entry   D_1188AC
     named   D_89A79, 0xE8, WORD+OBJ, D_7A37C, 3                 # BIT
 
 entry   D_1188CC
-    window  D_89A6C, D_707500, 0, 0, 0, 0, 0, D_1188AC, 32, 1, 30, 20, 27, 16, 0
+    window  D_89A6C, player1_work, 0, 0, 0, 0, 0, D_1188AC, 32, 1, 30, 20, 27, 16, 0
 
 # The lines of window 33, ROB0_sankaku.
 entry   D_118900
     named   D_89A8A, 0xEFC, WORD+OBJ, D_7A3FC, 3                # BIT
 
 entry   D_118920
-    window  D_89A7D, D_700500, 0, 0, 0, 0, 0, D_118900, 33, 1, 1, 20, 27, 16, 0
+    window  D_89A7D, player0_work, 0, 0, 0, 0, 0, D_118900, 33, 1, 1, 20, 27, 16, 0
 
 # The lines of window 34, ROB1_sankaku.
 entry   D_118954
     named   D_89A9B, 0xEFC, WORD+OBJ, D_7A3FC, 3                # BIT
 
 entry   D_118974
-    window  D_89A8E, D_707500, 0, 0, 0, 0, 0, D_118954, 34, 1, 30, 20, 27, 16, 0
+    window  D_89A8E, player1_work, 0, 0, 0, 0, 0, D_118954, 34, 1, 30, 20, 27, 16, 0
 
 # The lines of window 35, ROB0_tire_flag.
 entry   D_1189A8
     named   D_89AAE, 0x6060, WORD+OBJ, D_7A788, 3               # BIT
 
 entry   D_1189C8
-    window  D_89A9F, D_700500, 0, 0, 0, 0, 0, D_1189A8, 35, 1, 1, 20, 27, 16, 0
+    window  D_89A9F, player0_work, 0, 0, 0, 0, 0, D_1189A8, 35, 1, 1, 20, 27, 16, 0
 
 # The lines of window 36, ROB1_tire_flag.
 entry   D_1189FC
     named   D_89AC1, 0x6060, WORD+OBJ, D_7A788, 3               # BIT
 
 entry   D_118A1C
-    window  D_89AB2, D_707500, 0, 0, 0, 0, 0, D_1189FC, 36, 1, 30, 20, 27, 16, 0
+    window  D_89AB2, player1_work, 0, 0, 0, 0, 0, D_1189FC, 36, 1, 30, 20, 27, 16, 0
 
 # The lines of window 37, ROB0_get_on.
 entry   D_118A50
     named   D_89AD1, 0xD8, WORD+OBJ, D_7A808, 3                 # BIT
 
 entry   D_118A70
-    window  D_89AC5, D_700500, 0, 0, 0, 0, 0, D_118A50, 37, 1, 1, 20, 27, 16, 0
+    window  D_89AC5, player0_work, 0, 0, 0, 0, 0, D_118A50, 37, 1, 1, 20, 27, 16, 0
 
 # The lines of window 38, ROB1_get_on.
 entry   D_118AA4
     named   D_89AE1, 0xD8, WORD+OBJ, D_7A808, 3                 # BIT
 
 entry   D_118AC4
-    window  D_89AD5, D_707500, 0, 0, 0, 0, 0, D_118AA4, 38, 1, 30, 20, 27, 16, 0
+    window  D_89AD5, player1_work, 0, 0, 0, 0, 0, D_118AA4, 38, 1, 30, 20, 27, 16, 0
 
 # The lines of window 39, KAO_INFO_0.
 entry   D_118AF8
@@ -597,10 +597,10 @@ entry   D_118AF8
     ranged_real D_89B43, D_274FE4, REAL, 0.01, 0.01, 1.0        # *RATIO
 
 entry   D_118C38
-    window  D_89AE5, D_700500, 0, 0, 0, 0, 0, D_118AF8, 39, 10, 0, 20, 26, 10, 14
+    window  D_89AE5, player0_work, 0, 0, 0, 0, 0, D_118AF8, 39, 10, 0, 20, 26, 10, 14
 
 entry   D_118C6C
-    window  D_89B4A, D_707500, 39, 0, 0, 0, 0, D_118C6C, 40, 0, 0, 34, 26, 10, 14
+    window  D_89B4A, player1_work, 39, 0, 0, 0, 0, D_118C6C, 40, 0, 0, 34, 26, 10, 14
 
 # The lines of window 41, COLI_INFO.
 entry   D_118CA0
@@ -628,11 +628,11 @@ entry   D_118E34
     number  D_89C20, 0x88, WORD+OBJ, DECIMAL                    # COLI COUNT R
     real    D_89C2D, 0x6C, REAL+OBJ                             # REF RATIO  0
     real    D_89C3A, 0x70, REAL+OBJ                             # REF RATIO  1
-    real    D_89C47, D_7012D8, REAL                             # MOVE0 X
-    real    D_89C4F, D_7012E0, REAL                             # MOVE0 Z
-    real    D_89C57, D_7082D8, REAL                             # MOVE1 X
-    real    D_89C5F, D_7082E0, REAL                             # MOVE1 Z
-    real    D_89C67, D_700590, REAL                             # ROB DIST
+    real    D_89C47, player0_work+0xDD8, REAL                   # MOVE0 X
+    real    D_89C4F, player0_work+0xDE0, REAL                   # MOVE0 Z
+    real    D_89C57, player1_work+0xDD8, REAL                   # MOVE1 X
+    real    D_89C5F, player1_work+0xDE0, REAL                   # MOVE1 Z
+    real    D_89C67, player0_work+0x90, REAL                    # ROB DIST
     line    D_89C70, 0, 0, 0xCC, 0, 0, 0, WORD+OBJ, 0, TEXT_AT, 0 # DIR CALC ?
     number  D_89C7B, 0xD9, BYTE+OBJ, DECIMAL                    # RA  CALC ?
     real    D_89C86, 0x4C, REAL+OBJ                             # DIR OX
@@ -640,53 +640,53 @@ entry   D_118E34
     real    D_89C94, 0x44, REAL+OBJ                             # DIR GX
     real    D_89C9B, 0x48, REAL+OBJ                             # DIR GZ
     number  D_89CA2, 0xD0, HALF+OBJ, HEX8                       # COLI DIR
-    number  D_89CAB, D_7075B4, HALF, HEX8                       # ROB  DIR
+    number  D_89CAB, player1_work+0xB4, HALF, HEX8              # ROB  DIR
     number  D_89CB4, 0xD2, HALF+OBJ, HEX8                       # REAL DIR
     number  D_89CBE, 0xD4, HALF+OBJ, HEX8                       # DIR DIFF
     real    D_89CC7, 0x5C, REAL+OBJ                             # WALL X
     real    D_89CCE, 0x60, REAL+OBJ                             # WALL Z
     words   D_89CD5
-    number  D_89CD6, D_70050C, HALF, HEX8                       # ROB  YANG
-    number  D_89CE0, D_7013F8, HALF, HEX8                       # NO REVISE
-    number  D_89CEA, D_70750C, HALF, HEX8                       # EMY  YANG
-    number  D_89CF4, D_7083F8, HALF, HEX8                       # NO REVISE
+    number  D_89CD6, player0_work+0xC, HALF, HEX8               # ROB  YANG
+    number  D_89CE0, player0_work+0xEF8, HALF, HEX8             # NO REVISE
+    number  D_89CEA, player1_work+0xC, HALF, HEX8               # EMY  YANG
+    number  D_89CF4, player1_work+0xEF8, HALF, HEX8             # NO REVISE
     words   D_89CFE
-    named   D_89CFF, D_7013B4, WORD, D_27499C, 9                # BEHIND W0
-    named   D_89D09, D_7083B4, WORD, D_27499C, 9                # BEHIND W1
+    named   D_89CFF, player0_work+0xEB4, WORD, D_27499C, 9      # BEHIND W0
+    named   D_89D09, player1_work+0xEB4, WORD, D_27499C, 9      # BEHIND W1
     real    D_89D13, 0xA8, REAL+OBJ                             # NAISEKI JMP
     real    D_89D1F, 0x98, REAL+OBJ                             # NAISEKI WALL
     number  D_89D2C, 0xC4, WORD+OBJ, DECIMAL                    # NAGE  TIMER
     number  D_89D38, 0x94, WORD+OBJ, DECIMAL                    # TOUCH TIMER
 
 entry   D_1192B4
-    window  D_89BE6, D_70E500, 0, 0, 0, 0, 0, D_118E34, 42, 36, 2, 0, 25, 24, 15
+    window  D_89BE6, coli_work, 0, 0, 0, 0, 0, D_118E34, 42, 36, 2, 0, 25, 24, 15
 
 # The lines of window 43, COLI_SUB.
 entry   D_1192E8
-    number  D_89D4D, D_701F75, BYTE, DECIMAL                    # ATTK POINT0
-    number  D_89D59, D_701F74, BYTE, DECIMAL                    # ATTK UNIT 0
-    number  D_89D65, D_70137C, WORD, HEX8                       # ATTK MASK 0
-    number  D_89D71, D_701370, WORD, HEX8                       # OLD  TOUCH0
-    number  D_89D7D, D_70136C, WORD, HEX8                       # COLI TOUCH0
-    number  D_89D89, D_701378, WORD, HEX8                       # COLI UNDER0
-    number  D_89D95, D_701380, WORD, HEX8                       # NO   COLI 0
-    number  D_89DA1, D_7013A8, WORD, HEX8                       # YARA MASK 0
-    real    D_89DAD, D_701F24, REAL                             # ATTK SCALE0
-    real    D_89DB9, D_701334, REAL                             # Y MIN     0
+    number  D_89D4D, player0_work+0x1A75, BYTE, DECIMAL         # ATTK POINT0
+    number  D_89D59, player0_work+0x1A74, BYTE, DECIMAL         # ATTK UNIT 0
+    number  D_89D65, player0_work+0xE7C, WORD, HEX8             # ATTK MASK 0
+    number  D_89D71, player0_work+0xE70, WORD, HEX8             # OLD  TOUCH0
+    number  D_89D7D, player0_work+0xE6C, WORD, HEX8             # COLI TOUCH0
+    number  D_89D89, player0_work+0xE78, WORD, HEX8             # COLI UNDER0
+    number  D_89D95, player0_work+0xE80, WORD, HEX8             # NO   COLI 0
+    number  D_89DA1, player0_work+0xEA8, WORD, HEX8             # YARA MASK 0
+    real    D_89DAD, player0_work+0x1A24, REAL                  # ATTK SCALE0
+    real    D_89DB9, player0_work+0xE34, REAL                   # Y MIN     0
     words   D_89DC5
-    number  D_89DC6, D_708F75, BYTE, DECIMAL                    # ATTK POINT1
-    number  D_89DD2, D_708F74, BYTE, DECIMAL                    # ATTK UNIT 1
-    number  D_89DDE, D_70837C, WORD, HEX8                       # ATTK MASK 1
-    number  D_89DEA, D_708370, WORD, HEX8                       # OLD  TOUCH1
-    number  D_89DF6, D_70836C, WORD, HEX8                       # COLI TOUCH1
-    number  D_89E02, D_708378, WORD, HEX8                       # COLI UNDER1
-    number  D_89E0E, D_708380, WORD, HEX8                       # NO   COLI 1
-    number  D_89E1A, D_7083A8, WORD, HEX8                       # YARA MASK 1
-    real    D_89E26, D_708F24, REAL                             # ATTK SCALE1
-    real    D_89E32, D_708334, REAL                             # Y MIN     1
+    number  D_89DC6, player1_work+0x1A75, BYTE, DECIMAL         # ATTK POINT1
+    number  D_89DD2, player1_work+0x1A74, BYTE, DECIMAL         # ATTK UNIT 1
+    number  D_89DDE, player1_work+0xE7C, WORD, HEX8             # ATTK MASK 1
+    number  D_89DEA, player1_work+0xE70, WORD, HEX8             # OLD  TOUCH1
+    number  D_89DF6, player1_work+0xE6C, WORD, HEX8             # COLI TOUCH1
+    number  D_89E02, player1_work+0xE78, WORD, HEX8             # COLI UNDER1
+    number  D_89E0E, player1_work+0xE80, WORD, HEX8             # NO   COLI 1
+    number  D_89E1A, player1_work+0xEA8, WORD, HEX8             # YARA MASK 1
+    real    D_89E26, player1_work+0x1A24, REAL                  # ATTK SCALE1
+    real    D_89E32, player1_work+0xE34, REAL                   # Y MIN     1
 
 entry   D_119588
-    window  D_89D44, D_70E500, 0, 0, 0, 0, 0, D_1192E8, 43, 21, 2, 26, 25, 19, 15
+    window  D_89D44, coli_work, 0, 0, 0, 0, 0, D_1192E8, 43, 21, 2, 26, 25, 19, 15
 
 # The lines of window 44, COLI_CONF.
 entry   D_1195BC
@@ -729,7 +729,7 @@ entry   D_1195BC
     flag    D_89FDD, 0, WORD+OBJ, 27                            # *AIR COMBO EN
 
 entry   D_119A5C
-    window  D_89E3E, D_70E500, 0, 0, 0, 0, 0, D_1195BC, 44, 37, 2, 26, 25, 19, 15
+    window  D_89E3E, coli_work, 0, 0, 0, 0, 0, D_1195BC, 44, 37, 2, 26, 25, 19, 15
 
 # The lines of window 45, COLI_MOVE.
 entry   D_119A90
@@ -742,28 +742,28 @@ entry   D_119A90
     words   D_8A030
     real    D_8A031, 0xAC, REAL+OBJ                             # ROB   X
     real    D_8A039, 0xB0, REAL+OBJ                             # Z
-    real    D_8A041, D_7012E4, REAL                             # WALL  X
-    real    D_8A049, D_7012EC, REAL                             # Z
-    real    D_8A051, D_7012F0, REAL                             # RIGHT X
-    real    D_8A059, D_7012F8, REAL                             # Z
-    real    D_8A061, D_7012FC, REAL                             # TOTAL X
-    real    D_8A069, D_701304, REAL                             # Z
+    real    D_8A041, player0_work+0xDE4, REAL                   # WALL  X
+    real    D_8A049, player0_work+0xDEC, REAL                   # Z
+    real    D_8A051, player0_work+0xDF0, REAL                   # RIGHT X
+    real    D_8A059, player0_work+0xDF8, REAL                   # Z
+    real    D_8A061, player0_work+0xDFC, REAL                   # TOTAL X
+    real    D_8A069, player0_work+0xE04, REAL                   # Z
     words   D_8A071
     real    D_8A072, 0xB4, REAL+OBJ                             # ROB   X
     real    D_8A07A, 0xB8, REAL+OBJ                             # Z
-    real    D_8A082, D_7082E4, REAL                             # WALL  X
-    real    D_8A08A, D_7082EC, REAL                             # Z
-    real    D_8A092, D_7082F0, REAL                             # RIGHT X
-    real    D_8A09A, D_7082F8, REAL                             # Z
-    real    D_8A0A2, D_7082FC, REAL                             # TOTAL X
-    real    D_8A0AA, D_708304, REAL                             # Z
-    real    D_8A0B2, D_7012D8, REAL                             # ROB0  X
-    real    D_8A0BA, D_7012E0, REAL                             # Z
-    real    D_8A0C2, D_7082D8, REAL                             # ROB1  X
-    real    D_8A0CA, D_7082E0, REAL                             # Z
+    real    D_8A082, player1_work+0xDE4, REAL                   # WALL  X
+    real    D_8A08A, player1_work+0xDEC, REAL                   # Z
+    real    D_8A092, player1_work+0xDF0, REAL                   # RIGHT X
+    real    D_8A09A, player1_work+0xDF8, REAL                   # Z
+    real    D_8A0A2, player1_work+0xDFC, REAL                   # TOTAL X
+    real    D_8A0AA, player1_work+0xE04, REAL                   # Z
+    real    D_8A0B2, player0_work+0xDD8, REAL                   # ROB0  X
+    real    D_8A0BA, player0_work+0xDE0, REAL                   # Z
+    real    D_8A0C2, player1_work+0xDD8, REAL                   # ROB1  X
+    real    D_8A0CA, player1_work+0xDE0, REAL                   # Z
 
 entry   D_119E10
-    window  D_89FEB, D_70E500, 0, 0, 0, 0, 0, D_119A90, 45, 28, 30, 0, 25, 24, 15
+    window  D_89FEB, coli_work, 0, 0, 0, 0, 0, D_119A90, 45, 28, 30, 0, 25, 24, 15
 
 # The lines of window 46, COLI_WALL.
 entry   D_119E44
@@ -773,16 +773,16 @@ entry   D_119E44
     real    D_8A0F5, D_274960, REAL                             # MAX  2
     calls   D_8A0FC, calc_deb_sink_max_clear                    # calc_deb_sink_max_clear()
     number  D_8A116, 0xC0, WORD+OBJ, HEX8                       # BREAK
-    named   D_8A11C, D_70139C, WORD, D_27499C, 9                # NEAR2    0
-    named   D_8A127, D_701398, WORD, D_27499C, 9                # NEAR     0
-    named   D_8A132, D_701394, WORD, D_27499C, 9                # SLIP     0
-    named   D_8A13D, D_701390, WORD, D_27499C, 9                # TOUCH    0
-    named   D_8A148, D_70138C, WORD, D_27499C, 9                # TOUCH ORG0
-    named   D_8A153, D_70839C, WORD, D_27499C, 9                # NEAR2    1
-    named   D_8A15E, D_708398, WORD, D_27499C, 9                # NEAR     1
-    named   D_8A169, D_708394, WORD, D_27499C, 9                # SLIP     1
-    named   D_8A174, D_708390, WORD, D_27499C, 9                # TOUCH    1
-    named   D_8A17F, D_70838C, WORD, D_27499C, 9                # TOUCH ORG1
+    named   D_8A11C, player0_work+0xE9C, WORD, D_27499C, 9      # NEAR2    0
+    named   D_8A127, player0_work+0xE98, WORD, D_27499C, 9      # NEAR     0
+    named   D_8A132, player0_work+0xE94, WORD, D_27499C, 9      # SLIP     0
+    named   D_8A13D, player0_work+0xE90, WORD, D_27499C, 9      # TOUCH    0
+    named   D_8A148, player0_work+0xE8C, WORD, D_27499C, 9      # TOUCH ORG0
+    named   D_8A153, player1_work+0xE9C, WORD, D_27499C, 9      # NEAR2    1
+    named   D_8A15E, player1_work+0xE98, WORD, D_27499C, 9      # NEAR     1
+    named   D_8A169, player1_work+0xE94, WORD, D_27499C, 9      # SLIP     1
+    named   D_8A174, player1_work+0xE90, WORD, D_27499C, 9      # TOUCH    1
+    named   D_8A17F, player1_work+0xE8C, WORD, D_27499C, 9      # TOUCH ORG1
     real    D_8A18A, 0x4C, REAL+OBJ                             # DIR OX
     real    D_8A191, 0x50, REAL+OBJ                             # DIR OZ
     real    D_8A198, 0x44, REAL+OBJ                             # DIR GX
@@ -794,23 +794,23 @@ entry   D_119E44
     real    D_8A1CA, 0xA0, REAL+OBJ                             # NAISEKI W2
     real    D_8A1D5, 0xA4, REAL+OBJ                             # NAISEKI W3
     words   D_8A1E0
-    real    D_8A1E1, D_701320, REAL                             # REMAIN0  0
-    real    D_8A1EC, D_701324, REAL                             # 1
-    real    D_8A1F7, D_701328, REAL                             # 2
-    real    D_8A202, D_70132C, REAL                             # 3
-    real    D_8A20D, D_708320, REAL                             # REMAIN1  0
-    real    D_8A218, D_708324, REAL                             # 1
-    real    D_8A223, D_708328, REAL                             # 2
-    real    D_8A22E, D_70832C, REAL                             # 3
-    number  D_8A239, D_7013B8, WORD, DECIMAL                    # WGU0 TIMER
-    real    D_8A244, D_7013BC, REAL                             # WGU0 SPDX
-    real    D_8A24E, D_7013C0, REAL                             # WGU0 SPDZ
-    number  D_8A258, D_7083B8, WORD, DECIMAL                    # WGU0 TIMER
-    real    D_8A263, D_7083BC, REAL                             # WGU1 SPDX
-    real    D_8A26D, D_7083C0, REAL                             # WGU1 SPDZ
+    real    D_8A1E1, player0_work+0xE20, REAL                   # REMAIN0  0
+    real    D_8A1EC, player0_work+0xE24, REAL                   # 1
+    real    D_8A1F7, player0_work+0xE28, REAL                   # 2
+    real    D_8A202, player0_work+0xE2C, REAL                   # 3
+    real    D_8A20D, player1_work+0xE20, REAL                   # REMAIN1  0
+    real    D_8A218, player1_work+0xE24, REAL                   # 1
+    real    D_8A223, player1_work+0xE28, REAL                   # 2
+    real    D_8A22E, player1_work+0xE2C, REAL                   # 3
+    number  D_8A239, player0_work+0xEB8, WORD, DECIMAL          # WGU0 TIMER
+    real    D_8A244, player0_work+0xEBC, REAL                   # WGU0 SPDX
+    real    D_8A24E, player0_work+0xEC0, REAL                   # WGU0 SPDZ
+    number  D_8A258, player1_work+0xEB8, WORD, DECIMAL          # WGU0 TIMER
+    real    D_8A263, player1_work+0xEBC, REAL                   # WGU1 SPDX
+    real    D_8A26D, player1_work+0xEC0, REAL                   # WGU1 SPDZ
 
 entry   D_11A364
-    window  D_8A0D2, D_70E500, 0, 0, 0, 0, 0, D_119E44, 46, 41, 30, 18, 25, 28, 15
+    window  D_8A0D2, coli_work, 0, 0, 0, 0, 0, D_119E44, 46, 41, 30, 18, 25, 28, 15
 
 # The lines of window 47, COLI_FLAG0.
 entry   D_11A398
@@ -848,22 +848,22 @@ entry   D_11A398
     number  D_8A3BE, 0x7C, WORD+OBJ, HEX8                       # 31:BUKI_L2
 
 entry   D_11A798
-    window  D_8A277, D_70113C, 0, 0, 0, 0, 0, D_11A398, 47, 32, 2, 14, 25, 32, 14
+    window  D_8A277, player0_work+0xC3C, 0, 0, 0, 0, 0, D_11A398, 47, 32, 2, 14, 25, 32, 14
 
 entry   D_11A7CC
-    window  D_8A3C9, D_70813C, 47, 0, 0, 0, 0, D_11A7CC, 48, 0, 30, 14, 25, 32, 14
+    window  D_8A3C9, player1_work+0xC3C, 47, 0, 0, 0, 0, D_11A7CC, 48, 0, 30, 14, 25, 32, 14
 
 entry   D_11A800
-    window  D_8A3D4, D_7011BC, 47, 0, 0, 0, 0, D_11A800, 49, 0, 2, 14, 25, 32, 14
+    window  D_8A3D4, player0_work+0xCBC, 47, 0, 0, 0, 0, D_11A800, 49, 0, 2, 14, 25, 32, 14
 
 entry   D_11A834
-    window  D_8A3DE, D_7081BC, 47, 0, 0, 0, 0, D_11A834, 50, 0, 30, 14, 25, 32, 14
+    window  D_8A3DE, player1_work+0xCBC, 47, 0, 0, 0, 0, D_11A834, 50, 0, 30, 14, 25, 32, 14
 
 entry   D_11A868
-    window  D_8A3E8, D_70123C, 47, 0, 0, 0, 0, D_11A868, 51, 0, 2, 14, 25, 32, 14
+    window  D_8A3E8, player0_work+0xD3C, 47, 0, 0, 0, 0, D_11A868, 51, 0, 2, 14, 25, 32, 14
 
 entry   D_11A89C
-    window  D_8A3F3, D_70823C, 47, 0, 0, 0, 0, D_11A89C, 52, 0, 30, 14, 25, 32, 14
+    window  D_8A3F3, player1_work+0xD3C, 47, 0, 0, 0, 0, D_11A89C, 52, 0, 30, 14, 25, 32, 14
 
 # The lines of window 53, RECALC_INFO_0.
 entry   D_11A8D0
@@ -962,7 +962,7 @@ entry   D_11AF1C
     ranged_real D_8A5D9, 0x54, REAL+OBJ, 0.05, 0.0, 5.0         # *jump_ratio
 
 entry   D_11B09C
-    window  D_8A571, D_71B200, 0, 0, 0, 0, 0, D_11AF1C, 60, 12, 20, 20, 30, 13, 15
+    window  D_8A571, camera_work, 0, 0, 0, 0, 0, D_11AF1C, 60, 12, 20, 20, 30, 13, 15
 
 # The lines of window 61, CAMERA_TEST.
 entry   D_11B0D0
@@ -974,143 +974,143 @@ entry   D_11B0D0
     number  D_8A60F, 0xC, HALF+OBJ, HEX                         # yang
 
 entry   D_11B190
-    window  D_8A5E5, D_71B200, 0, camera_test_open, camera_move, 0, camera_test_close, D_11B0D0, 61, 6, 1, 36, 24, 6, 13
+    window  D_8A5E5, camera_work, 0, camera_test_open, camera_move, 0, camera_test_close, D_11B0D0, 61, 6, 1, 36, 24, 6, 13
 
 # The lines of window 62, STAGE_TEST.
 entry   D_11B1C4
-    ranged  D_8A61F, D_58FD9F, BYTE, DECIMAL, 1, 0, 26          # *STAGE
+    ranged  D_8A61F, stage_no, BYTE, DECIMAL, 1, 0, 26          # *STAGE
     line    D_8A626, 0, 0, 4, 1, 0, 0, WORD+THROUGH, 0, TEXT_AT, 0 # *name
-    number  D_8A62C, D_5813F4, HALF, HEX, 0x40                  # *XANG
-    number  D_8A632, D_5813F6, HALF, HEX, 0x40                  # *YANG
-    real    D_8A638, D_581100, REAL                             # VEC X
-    real    D_8A63E, D_581104, REAL                             # VEC Y
-    real    D_8A644, D_581108, REAL                             # VEC Z
-    ranged_real D_8A64A, D_5810FC, REAL, 0.005, 0.0, 1.0        # *INTENSITY
-    ranged_real D_8A655, D_581134, REAL, 0.005, 0.0, 1.0        # *AMBIENT
-    ranged_real D_8A65E, D_581158, REAL, 0.005, 0.0, 1.0        # *AMB FOG
-    ranged  D_8A667, D_581140, WORD, DECIMAL, 1, 0, 255         # *FOG R
-    ranged  D_8A66E, D_581144, WORD, DECIMAL, 1, 0, 255         # *FOG G
-    ranged  D_8A675, D_581148, WORD, DECIMAL, 1, 0, 255         # *FOG B
-    ranged_real D_8A67C, D_58114C, REAL, 0.0001, 0.0, 1.0       # *FOG DENSITY
-    ranged_real D_8A689, D_581150, REAL, 0.0001, 0.0, 1.0       # *FOG ATTEN
-    ranged_real D_8A694, D_581154, REAL, 0.0001, -1.0, 1.0      # *FOG OFFSET
-    ranged_real D_8A6A0, D_5813F8, REAL, 0.01, 2.0, 1000.0      # *STAGE_X
-    ranged_real D_8A6A9, D_5813FC, REAL, 0.01, 0.0, 1000.0      # *STAGE_H
-    ranged_real D_8A6B2, D_581400, REAL, 0.01, 0.1, 1000.0      # *CAGE_HEIGHT
+    number  D_8A62C, light_xang, HALF, HEX, 0x40                # *XANG
+    number  D_8A632, light_yang, HALF, HEX, 0x40                # *YANG
+    real    D_8A638, light_dir_x, REAL                          # VEC X
+    real    D_8A63E, light_dir_y, REAL                          # VEC Y
+    real    D_8A644, light_dir_z, REAL                          # VEC Z
+    ranged_real D_8A64A, light_direct, REAL, 0.005, 0.0, 1.0    # *INTENSITY
+    ranged_real D_8A655, light_ambient, REAL, 0.005, 0.0, 1.0   # *AMBIENT
+    ranged_real D_8A65E, fog_ambient, REAL, 0.005, 0.0, 1.0     # *AMB FOG
+    ranged  D_8A667, fog_r, WORD, DECIMAL, 1, 0, 255            # *FOG R
+    ranged  D_8A66E, fog_g, WORD, DECIMAL, 1, 0, 255            # *FOG G
+    ranged  D_8A675, fog_b, WORD, DECIMAL, 1, 0, 255            # *FOG B
+    ranged_real D_8A67C, fog_density, REAL, 0.0001, 0.0, 1.0    # *FOG DENSITY
+    ranged_real D_8A689, fog_atten, REAL, 0.0001, 0.0, 1.0      # *FOG ATTEN
+    ranged_real D_8A694, fog_offset, REAL, 0.0001, -1.0, 1.0    # *FOG OFFSET
+    ranged_real D_8A6A0, stage_x, REAL, 0.01, 2.0, 1000.0       # *STAGE_X
+    ranged_real D_8A6A9, stage_h, REAL, 0.01, 0.0, 1000.0       # *STAGE_H
+    ranged_real D_8A6B2, cage_height, REAL, 0.01, 0.1, 1000.0   # *CAGE_HEIGHT
     opens   D_8A6BF, 66                                         # <ROB_LIGHT>
     opens   D_8A6CB, 63                                         # <STAGE_TEST2>
 
 entry   D_11B464
-    window  D_8A614, D_58FD90, 0, 0, stage_test_step, 0, 0, D_11B1C4, 62, 21, 0, 20, 31, 20, 18
+    window  D_8A614, cur_stage, 0, 0, stage_test_step, 0, 0, D_11B1C4, 62, 21, 0, 20, 31, 20, 18
 
 # The lines of window 63, STAGE_TEST2.
 entry   D_11B498
-    ranged  D_8A6E5, D_58FD9F, BYTE, DECIMAL, 1, 0, 26          # *STAGE
+    ranged  D_8A6E5, stage_no, BYTE, DECIMAL, 1, 0, 26          # *STAGE
     line    D_8A6EC, 0, 0, 4, 0, 0, 0, WORD+THROUGH, 0, TEXT_AT, 0 # name
-    number  D_8A6F1, D_5813F4, HALF, HEX                        # XANG       (VOL0)
-    number  D_8A703, D_5813F6, HALF, HEX                        # YANG       (VOL1)
-    real    D_8A715, D_581100, REAL                             # VEC X
-    real    D_8A71B, D_581104, REAL                             # VEC Y
-    real    D_8A721, D_581108, REAL                             # VEC Z
-    real    D_8A727, D_5810FC, REAL                             # INTENSITY  (VOL2)
-    real    D_8A739, D_581134, REAL                             # AMBIENT    (VOL3)
-    real    D_8A74B, D_581158, REAL                             # AMB FOG    (VOL4)
-    number  D_8A75D, D_581140, WORD, HEX                        # FOG R      (VOL5)
-    number  D_8A76F, D_581144, WORD, HEX                        # FOG G      (VOL6)
-    number  D_8A781, D_581148, WORD, HEX                        # FOG B      (VOL7)
-    ranged_real D_8A793, D_58114C, REAL, 0.0005, 0.0, 1.0       # *FOG DENSITY
-    ranged_real D_8A7A0, D_581150, REAL, 0.001, 0.0, 1.0        # *FOG ATTEN
-    ranged_real D_8A7AB, D_581154, REAL, 0.001, -1.0, 1.0       # *FOG OFFSET
-    ranged_real D_8A7B7, D_58113C, REAL, 0.0001, 0.0, 1.0       # *SCR DENSITY
-    ranged_real D_8A7C4, D_581138, REAL, 0.001, 0.0, 1.0        # *SCR ATTEN
-    opens   D_8A7CF, 66                                         # <ROB_LIGHT>
+    number  D_8A6F1, light_xang, HALF, HEX                           # XANG       (VOL0)
+    number  D_8A703, light_yang, HALF, HEX                           # YANG       (VOL1)
+    real    D_8A715, light_dir_x, REAL                               # VEC X
+    real    D_8A71B, light_dir_y, REAL                               # VEC Y
+    real    D_8A721, light_dir_z, REAL                               # VEC Z
+    real    D_8A727, light_direct, REAL                              # INTENSITY  (VOL2)
+    real    D_8A739, light_ambient, REAL                             # AMBIENT    (VOL3)
+    real    D_8A74B, fog_ambient, REAL                               # AMB FOG    (VOL4)
+    number  D_8A75D, fog_r, WORD, HEX                                # FOG R      (VOL5)
+    number  D_8A76F, fog_g, WORD, HEX                                # FOG G      (VOL6)
+    number  D_8A781, fog_b, WORD, HEX                                # FOG B      (VOL7)
+    ranged_real D_8A793, fog_density, REAL, 0.0005, 0.0, 1.0         # *FOG DENSITY
+    ranged_real D_8A7A0, fog_atten, REAL, 0.001, 0.0, 1.0            # *FOG ATTEN
+    ranged_real D_8A7AB, fog_offset, REAL, 0.001, -1.0, 1.0          # *FOG OFFSET
+    ranged_real D_8A7B7, fog_scroll_density, REAL, 0.0001, 0.0, 1.0  # *SCR DENSITY
+    ranged_real D_8A7C4, fog_scroll_atten, REAL, 0.001, 0.0, 1.0     # *SCR ATTEN
+    opens   D_8A7CF, 66                                              # <ROB_LIGHT>
 
 entry   D_11B6F8
-    window  D_8A6D9, D_58FD90, 0, stage_test_save_light, stage_test2_step, 0, stage_test_restore_light, D_11B498, 63, 19, 0, 20, 31, 20, 20
+    window  D_8A6D9, cur_stage, 0, stage_test_save_light, stage_test2_step, 0, stage_test_restore_light, D_11B498, 63, 19, 0, 20, 31, 20, 20
 
 # The lines of window 64, EFC_TOBI.
 entry   D_11B72C
-    ranged_real D_8A7E4, D_58190C, REAL, 0.001, 0.0, 5.0        # *sou x scale
-    ranged_real D_8A7F1, D_581910, REAL, 0.001, 0.0, 5.0        # *sou y scale
-    ranged_real D_8A7FE, D_581860, REAL, 0.001, 0.0, 1.0        # *hit_spd
-    ranged_real D_8A807, D_58185C, REAL, 0.01, 0.0, 10.0        # *hit_scale
-    ranged_real D_8A812, D_581864, REAL, 0.01, 0.0, 2.0         # *kabe_hit_spd
-    ranged  D_8A820, D_581868, WORD, DECIMAL, 1, 1, 24          # *kabe_hit_time
-    ranged  D_8A82F, D_581746, BYTE, DECIMAL, 1, 0, 1           # *hit_tobi_off
-    ranged  D_8A83D, D_581747, BYTE, DECIMAL, 1, 0, 1           # *kabe_hit_off
-    ranged  D_8A84B, D_581854, WORD, DECIMAL, 1, 0, 16          # *hit_test
+    ranged_real D_8A7E4, sou_x_scale, REAL, 0.001, 0.0, 5.0     # *sou x scale
+    ranged_real D_8A7F1, sou_y_scale, REAL, 0.001, 0.0, 5.0     # *sou y scale
+    ranged_real D_8A7FE, hit_spd, REAL, 0.001, 0.0, 1.0         # *hit_spd
+    ranged_real D_8A807, hit_scale, REAL, 0.01, 0.0, 10.0       # *hit_scale
+    ranged_real D_8A812, kabe_hit_spd, REAL, 0.01, 0.0, 2.0     # *kabe_hit_spd
+    ranged  D_8A820, kabe_hit_time, WORD, DECIMAL, 1, 1, 24     # *kabe_hit_time
+    ranged  D_8A82F, hit_tobi_off, BYTE, DECIMAL, 1, 0, 1       # *hit_tobi_off
+    ranged  D_8A83D, kabe_hit_off, BYTE, DECIMAL, 1, 0, 1       # *kabe_hit_off
+    ranged  D_8A84B, hit_test, WORD, DECIMAL, 1, 0, 16          # *hit_test
     ranged  D_8A855, D_581850, WORD, DECIMAL, 1, 0, 16          # *test
-    line    D_8A85B, 0, 0, D_58188A, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0 # *meteo_yang
-    line    D_8A867, 0, 0, D_58188C, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0 # *meteo_zang
-    ranged_real D_8A873, D_58181C, REAL, 10.0, -10000.0, 10000.0 # *meteo_x
-    ranged_real D_8A87C, D_581820, REAL, 10.0, -10000.0, 10000.0 # *meteo_y
-    ranged_real D_8A885, D_581824, REAL, 10.0, -10000.0, 10000.0 # *meteo_z
-    ranged_real D_8A88E, D_581828, REAL, 1.0, 0.0, 1000.0       # *meteo_spd
-    ranged_real D_8A899, D_58182C, REAL, 0.1, 0.0, 100.0        # *meteo_scale
-    ranged  D_8A8A6, D_58173C, WORD, DECIMAL, 1, 1, 70          # *max_01
-    ranged  D_8A8AE, D_581744, HALF, DECIMAL, 1, 5, 180         # *time_01
-    ranged_real D_8A8B7, D_581748, REAL, 0.1, 0.0, 20.1         # *scale_01
-    ranged_real D_8A8C1, D_58174C, REAL, 0.0001, 0.0, 0.1       # *xz_spd
-    ranged_real D_8A8C9, D_581750, REAL, 0.0001, 0.0, 0.1       # *y_spd
-    ranged_real D_8A8D0, D_581754, REAL, 0.1, 0.1, 1.0          # *smk_scale
+    line    D_8A85B, 0, 0, meteo_yang, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0 # *meteo_yang
+    line    D_8A867, 0, 0, meteo_zang, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0 # *meteo_zang
+    ranged_real D_8A873, meteo_x, REAL, 10.0, -10000.0, 10000.0  # *meteo_x
+    ranged_real D_8A87C, meteo_y, REAL, 10.0, -10000.0, 10000.0  # *meteo_y
+    ranged_real D_8A885, meteo_z, REAL, 10.0, -10000.0, 10000.0  # *meteo_z
+    ranged_real D_8A88E, meteo_spd, REAL, 1.0, 0.0, 1000.0      # *meteo_spd
+    ranged_real D_8A899, meteo_scale, REAL, 0.1, 0.0, 100.0     # *meteo_scale
+    ranged  D_8A8A6, fx01_max_1, WORD, DECIMAL, 1, 1, 70        # *max_01
+    ranged  D_8A8AE, fx01_time, HALF, DECIMAL, 1, 5, 180        # *time_01
+    ranged_real D_8A8B7, fx01_scale, REAL, 0.1, 0.0, 20.1       # *scale_01
+    ranged_real D_8A8C1, fx01_xz_spd, REAL, 0.0001, 0.0, 0.1    # *xz_spd
+    ranged_real D_8A8C9, fx01_y_spd, REAL, 0.0001, 0.0, 0.1     # *y_spd
+    ranged_real D_8A8D0, smk_scale, REAL, 0.1, 0.1, 1.0         # *smk_scale
     ranged_real D_8A8DB, D_581758, REAL, 0.01, 0.0, 1.0         # *light
-    ranged_real D_8A8E2, D_58175C, REAL, 0.1, -25.0, 25.0       # *xpos
-    ranged_real D_8A8E8, D_581760, REAL, 0.1, -25.0, 25.0       # *ypos
-    ranged_real D_8A8EE, D_581764, REAL, 0.1, -25.0, 25.0       # *zpos
-    ranged_real D_8A8F4, D_581768, REAL, 0.1, 0.1, 20.0         # *x_scale
-    ranged_real D_8A8FD, D_58176C, REAL, 0.1, 0.1, 20.0         # *y_scale
-    line    D_8A906, 0, 0, D_5817F8, 0x2000, 0, 65535, HALF+OBJ, 0, HEX, 0 # *ang
-    ranged_real D_8A90B, D_581774, REAL, 0.001, 0.01, 1.0       # *y_spd_base
-    ranged_real D_8A917, D_58177C, REAL, 0.00001, 0.0, 1.0      # *hanekaeri
-    ranged_real D_8A922, D_581800, REAL, 0.01, 0.0, 1.0         # *ambi
-    ranged_real D_8A928, D_581804, REAL, 0.01, 0.0, 1.0         # *intensity
-    ranged_real D_8A933, D_581808, REAL, 0.1, -30.0, 30.0       # *x_vec
-    ranged_real D_8A93A, D_58180C, REAL, 0.1, -30.0, 30.0       # *y_vec
-    ranged_real D_8A941, D_581810, REAL, 0.1, -30.0, 30.0       # *z_vec
+    ranged_real D_8A8E2, fx_xpos, REAL, 0.1, -25.0, 25.0        # *xpos
+    ranged_real D_8A8E8, fx_ypos, REAL, 0.1, -25.0, 25.0        # *ypos
+    ranged_real D_8A8EE, fx_zpos, REAL, 0.1, -25.0, 25.0        # *zpos
+    ranged_real D_8A8F4, fx_x_scale, REAL, 0.1, 0.1, 20.0       # *x_scale
+    ranged_real D_8A8FD, fx_y_scale, REAL, 0.1, 0.1, 20.0       # *y_scale
+    line    D_8A906, 0, 0, fx_ang, 0x2000, 0, 65535, HALF+OBJ, 0, HEX, 0   # *ang
+    ranged_real D_8A90B, y_spd_base, REAL, 0.001, 0.01, 1.0           # *y_spd_base
+    ranged_real D_8A917, kabe_hanekaeri, REAL, 0.00001, 0.0, 1.0      # *hanekaeri
+    ranged_real D_8A922, swing_light_ambi, REAL, 0.01, 0.0, 1.0       # *ambi
+    ranged_real D_8A928, swing_light_intensity, REAL, 0.01, 0.0, 1.0  # *intensity
+    ranged_real D_8A933, swing_light_x_vec, REAL, 0.1, -30.0, 30.0    # *x_vec
+    ranged_real D_8A93A, swing_light_y_vec, REAL, 0.1, -30.0, 30.0    # *y_vec
+    ranged_real D_8A941, swing_light_z_vec, REAL, 0.1, -30.0, 30.0    # *z_vec
 
 entry   D_11BBCC
     window  D_8A7DB, 0, 0, 0, 0, 0, 0, D_11B72C, 64, 37, 0, 33, 30, 12, 18
 
 # The lines of window 65, EFC_KABE.
 entry   D_11BC00
-    ranged_real D_8A951, D_581798, REAL, 1.0, 0.0, 10000.0      # *shituryou
-    ranged_real D_8A95C, D_58179C, REAL, 0.01, 0.0, 1.0
-    ranged_real D_8A960, D_58177C, REAL, 0.001, 0.0, 1.0        # *hanekaeri
-    ranged_real D_8A96B, D_581778, REAL, 0.0001, -2.0, 2.0      # *kabe_grv
-    ranged_real D_8A975, D_581780, REAL, 0.0001, -2.0, 2.0      # *omega_x
-    ranged_real D_8A97E, D_581784, REAL, 0.0001, -2.0, 2.0      # *omega_y
-    ranged_real D_8A987, D_581788, REAL, 0.0001, -2.0, 2.0      # *omega_z
-    ranged_real D_8A990, D_58178C, REAL, 0.1, 0.0, 5442.0       # *moment_x
-    ranged_real D_8A99A, D_581790, REAL, 0.1, 0.0, 5442.0       # *moment_y
-    ranged_real D_8A9A4, D_581794, REAL, 0.1, 0.0, 5442.0       # *moment_z
+    ranged_real D_8A951, kabe_shituryou, REAL, 1.0, 0.0, 10000.0  # *shituryou
+    ranged_real D_8A95C, kabe_mu, REAL, 0.01, 0.0, 1.0
+    ranged_real D_8A960, kabe_hanekaeri, REAL, 0.001, 0.0, 1.0  # *hanekaeri
+    ranged_real D_8A96B, kabe_grv, REAL, 0.0001, -2.0, 2.0      # *kabe_grv
+    ranged_real D_8A975, kabe_omega_x, REAL, 0.0001, -2.0, 2.0  # *omega_x
+    ranged_real D_8A97E, kabe_omega_y, REAL, 0.0001, -2.0, 2.0  # *omega_y
+    ranged_real D_8A987, kabe_omega_z, REAL, 0.0001, -2.0, 2.0  # *omega_z
+    ranged_real D_8A990, kabe_moment_x, REAL, 0.1, 0.0, 5442.0  # *moment_x
+    ranged_real D_8A99A, kabe_moment_y, REAL, 0.1, 0.0, 5442.0  # *moment_y
+    ranged_real D_8A9A4, kabe_moment_z, REAL, 0.1, 0.0, 5442.0  # *moment_z
 
 entry   D_11BD40
     window  D_8A948, 0, 0, 0, 0, 0, 0, D_11BC00, 65, 10, 12, 32, 30, 12, 15
 
 # The lines of window 66, ROB_LIGHT.
 entry   D_11BD74
-    number  D_8A9B8, D_5818E9, BYTE+OBJ, HEX, 1                 # *spot col
-    number  D_8A9C2, D_5818E0, BYTE+OBJ, HEX, 1                 # *spot xsize
-    number  D_8A9CE, D_5818E1, BYTE+OBJ, HEX, 1                 # *spot ysize
-    ranged_real D_8A9DA, D_5818F8, REAL, 0.1, -500.0, 500.0     # *spot xpos
-    ranged_real D_8A9E5, D_5818FC, REAL, 0.1, -500.0, 500.0     # *spot ypos
-    ranged_real D_8A9F0, D_581900, REAL, 0.1, 0.0, 500.0        # *spot start
-    ranged_real D_8A9FC, D_581904, REAL, 0.1, 0.0, 50000.0      # *spot extent
-    number  D_8AA09, D_5818DA, BYTE+OBJ, HEX, 1                 # *red
-    number  D_8AA0E, D_5818DB, BYTE+OBJ, HEX, 1                 # *green
-    number  D_8AA15, D_5818DC, BYTE+OBJ, HEX, 1                 # *blue
-    ranged_real D_8AA1B, D_5818A4, REAL, 0.01, 0.0, 1.0         # *den
-    ranged_real D_8AA20, D_5818A8, REAL, 0.1, 0.0, 1.0          # *atn
-    ranged_real D_8AA25, D_5818AC, REAL, 0.01, 0.0, 1.0         # *ofs
-    number  D_8AA2A, D_5817EC, HALF+OBJ, HEX, 0x200             # *xang
-    number  D_8AA30, D_5817EE, HALF+OBJ, HEX                    # yang
-    ranged_real D_8AA35, D_5817E0, REAL, 0.1, 0.0, 1.0          # *ambient
-    ranged_real D_8AA3E, D_5817E4, REAL, 0.1, 0.0, 1.0          # *ambient_fog
-    ranged_real D_8AA4B, D_5817E8, REAL, 0.1, 0.0, 1.0          # *intensity
-    ranged_real D_8AA56, D_5817F0, REAL, 1.0, 0.0, 100.0        # *distance
-    real    D_8AA60, D_5817D4, REAL+OBJ                         # xvec
-    real    D_8AA65, D_5817D8, REAL+OBJ                         # yvec
-    real    D_8AA6A, D_5817DC, REAL+OBJ                         # zvec
+    number  D_8A9B8, fighter_spot_col, BYTE+OBJ, HEX, 1                 # *spot col
+    number  D_8A9C2, fighter_spot_xsize, BYTE+OBJ, HEX, 1               # *spot xsize
+    number  D_8A9CE, fighter_spot_ysize, BYTE+OBJ, HEX, 1               # *spot ysize
+    ranged_real D_8A9DA, fighter_spot_xpos, REAL, 0.1, -500.0, 500.0    # *spot xpos
+    ranged_real D_8A9E5, fighter_spot_ypos, REAL, 0.1, -500.0, 500.0    # *spot ypos
+    ranged_real D_8A9F0, fighter_spot_start, REAL, 0.1, 0.0, 500.0      # *spot start
+    ranged_real D_8A9FC, fighter_spot_extent, REAL, 0.1, 0.0, 50000.0   # *spot extent
+    number  D_8AA09, fighter_fog_red, BYTE+OBJ, HEX, 1                  # *red
+    number  D_8AA0E, fighter_fog_green, BYTE+OBJ, HEX, 1                # *green
+    number  D_8AA15, fighter_fog_blue, BYTE+OBJ, HEX, 1                 # *blue
+    ranged_real D_8AA1B, fighter_fog_den, REAL, 0.01, 0.0, 1.0          # *den
+    ranged_real D_8AA20, fighter_fog_atn, REAL, 0.1, 0.0, 1.0           # *atn
+    ranged_real D_8AA25, fighter_fog_ofs, REAL, 0.01, 0.0, 1.0          # *ofs
+    number  D_8AA2A, fighter_light_xang, HALF+OBJ, HEX, 0x200           # *xang
+    number  D_8AA30, fighter_light_yang, HALF+OBJ, HEX                  # yang
+    ranged_real D_8AA35, fighter_light_ambient, REAL, 0.1, 0.0, 1.0     # *ambient
+    ranged_real D_8AA3E, fighter_ambient_fog, REAL, 0.1, 0.0, 1.0       # *ambient_fog
+    ranged_real D_8AA4B, fighter_light_intensity, REAL, 0.1, 0.0, 1.0   # *intensity
+    ranged_real D_8AA56, fighter_light_distance, REAL, 1.0, 0.0, 100.0  # *distance
+    real    D_8AA60, fighter_light_xvec, REAL+OBJ                       # xvec
+    real    D_8AA65, fighter_light_yvec, REAL+OBJ                       # yvec
+    real    D_8AA6A, fighter_light_zvec, REAL+OBJ                       # zvec
 
 entry   D_11C034
     window  D_8A9AE, 0, 0, 0, 0, 0, 0, D_11BD74, 66, 22, 20, 25, 30, 12, 15
@@ -1129,46 +1129,46 @@ entry   D_11C068
     real    D_8AAC5, 0xF30, REAL+OBJ                            # weight_d
 
 entry   D_11C1A8
-    window  D_8AA6F, D_700500, 0, 0, 0, 0, 0, D_11C068, 67, 10, 4, 20, 24, 12, 12
+    window  D_8AA6F, player0_work, 0, 0, 0, 0, 0, D_11C068, 67, 10, 4, 20, 24, 12, 12
 
 entry   D_11C1DC
-    window  D_8AACE, D_707500, 67, 0, 0, 0, 0, D_11C1DC, 68, 0, 36, 20, 24, 12, 12
+    window  D_8AACE, player1_work, 67, 0, 0, 0, 0, D_11C1DC, 68, 0, 36, 20, 24, 12, 12
 
 entry   D_11C210
     window  D_8AAD9, 0, 0, cell_test_open, cell_test_step, cell_test_draw, 0, D_11C210, 69, 0, 30, 25, 23, 8, 16
 
 # The lines of window 70, TEXTURE_TEST.
 entry   D_11C244
-    ranged_real D_8AAF0, D_581468, REAL, 0.1, -1000.0, 1000.0   # *xpos
-    ranged_real D_8AAF6, D_58146C, REAL, 0.1, -1000.0, 1000.0   # *ypos
-    ranged_real D_8AAFC, D_581470, REAL, 0.1, -1000.0, 1000.0   # *zpos
-    ranged  D_8AB02, D_11575C, WORD, DECIMAL, 1, -1, 1          # *buf
-    ranged  D_8AB07, D_115758, WORD, DECIMAL, 1, 0, 255         # *tex_num
-    calls   D_8AB10, send_texture                               # send_texture()
-    number  D_8AB1F, D_2750B8, WORD, HEX                        # tex_send_flag
+    ranged_real D_8AAF0, test_model_x, REAL, 0.1, -1000.0, 1000.0  # *xpos
+    ranged_real D_8AAF6, test_model_y, REAL, 0.1, -1000.0, 1000.0  # *ypos
+    ranged_real D_8AAFC, test_model_z, REAL, 0.1, -1000.0, 1000.0  # *zpos
+    ranged  D_8AB02, D_11575C, WORD, DECIMAL, 1, -1, 1             # *buf
+    ranged  D_8AB07, D_115758, WORD, DECIMAL, 1, 0, 255            # *tex_num
+    calls   D_8AB10, send_texture                                  # send_texture()
+    number  D_8AB1F, D_2750B8, WORD, HEX                           # tex_send_flag
 
 entry   D_11C324
     window  D_8AAE3, 0, 0, texture_test_open, draw_texture_sheet, 0, model_test_close, D_11C244, 70, 7, 33, 13, 22, 7, 12
 
 # The lines of window 71, VROM_TEXTURE_TEST.
 entry   D_11C358
-    ranged_real D_8AB3F, D_581468, REAL, 0.1, -1000.0, 1000.0   # *xpos
-    ranged_real D_8AB45, D_58146C, REAL, 0.1, -1000.0, 1000.0   # *ypos
-    ranged_real D_8AB4B, D_581470, REAL, 0.1, -1000.0, 1000.0   # *zpos
-    ranged  D_8AB51, D_115758, WORD, DECIMAL, 1, 0, 255         # *tex_num
-    ranged  D_8AB5A, D_11575C, WORD, DECIMAL, 1, 0, 255         # *map_num
-    ranged  D_8AB63, D_115754, WORD, DECIMAL, 1, 0, 255         # *loc_num
-    calls   D_8AB6C, send_vrom_texture                          # send_vrom_texture()
+    ranged_real D_8AB3F, test_model_x, REAL, 0.1, -1000.0, 1000.0  # *xpos
+    ranged_real D_8AB45, test_model_y, REAL, 0.1, -1000.0, 1000.0  # *ypos
+    ranged_real D_8AB4B, test_model_z, REAL, 0.1, -1000.0, 1000.0  # *zpos
+    ranged  D_8AB51, D_115758, WORD, DECIMAL, 1, 0, 255            # *tex_num
+    ranged  D_8AB5A, D_11575C, WORD, DECIMAL, 1, 0, 255            # *map_num
+    ranged  D_8AB63, D_115754, WORD, DECIMAL, 1, 0, 255            # *loc_num
+    calls   D_8AB6C, send_vrom_texture                             # send_vrom_texture()
 
 entry   D_11C438
     window  D_8AB2D, 0, 0, texture_test_open, draw_texture_sheet, 0, model_test_close, D_11C358, 71, 7, 33, 13, 22, 7, 12
 
 # The lines of window 72, POLYGON_TEST.
 entry   D_11C46C
-    ranged_real D_8AB8D, D_581468, REAL, 0.1, -1000.0, 1000.0   # *xpos
-    ranged_real D_8AB93, D_58146C, REAL, 0.1, -1000.0, 1000.0   # *ypos
-    ranged_real D_8AB99, D_581470, REAL, 0.1, -1000.0, 1000.0   # *zpos
-    line    D_8AB9F, 0, 0, D_115754, 1, D_7AACC, D_580C78, WORD, 2, DECIMAL, 0 # *pol_num
+    ranged_real D_8AB8D, test_model_x, REAL, 0.1, -1000.0, 1000.0  # *xpos
+    ranged_real D_8AB93, test_model_y, REAL, 0.1, -1000.0, 1000.0  # *ypos
+    ranged_real D_8AB99, test_model_z, REAL, 0.1, -1000.0, 1000.0  # *zpos
+    line    D_8AB9F, 0, 0, D_115754, 1, D_7AACC, model_count, WORD, 2, DECIMAL, 0 # *pol_num
 
 entry   D_11C4EC
     window  D_8AB80, 0, 0, polygon_test_open, polygon_test_step, 0, model_test_close, D_11C46C, 72, 4, 0, 12, 22, 5, 12
@@ -1178,7 +1178,7 @@ entry   D_11C520
     flag    D_8ABB4, 0, WORD+OBJ, 30                            # *ramobj_disable
 
 entry   D_11C540
-    window  D_8ABA8, D_71B000, 0, 0, 0, 0, 0, D_11C520, 73, 1, 20, 20, 22, 5, 12
+    window  D_8ABA8, ramobj_work, 0, 0, 0, 0, 0, D_11C520, 73, 1, 20, 20, 22, 5, 12
 
 entry   D_11C574
     window  D_8ABC4, 0, 0, scroll_test_open, scroll_test_step, scroll_test_draw, 0, D_11C574, 74, 0, 20, 20, 32, 24, 12
@@ -1189,17 +1189,17 @@ entry   D_11C5A8
 # The lines of window 76, SOUND.
 entry   D_11C5DC
     opens   D_8ABE0, 77                                         # <CV_TEST>
-    named   D_8ABEA, D_115750, WORD, D_5814DC, 9                # Name
-    ranged  D_8ABEF, D_5814D6, HALF, DECIMAL, 1, 0, 630         # *No.
+    named   D_8ABEA, D_115750, WORD, snd_name_adr, 9            # Name
+    ranged  D_8ABEF, sound_test_no, HALF, DECIMAL, 1, 0, 630    # *No.
     calls   D_8ABF4, win_snd_test                                    # win_snd_test()
     calls   D_8AC03, win_snd_tmp                                    # win_snd_tmp()
     calls   D_8AC11, win_snd_save1                                    # win_snd_save1()
     calls   D_8AC21, win_snd_save2                                    # win_snd_save2()
     calls   D_8AC31, win_snd_save3                                    # win_snd_save3()
     calls   D_8AC41, win_snd_play_ex                                    # win_snd_play_ex()
-    number  D_8AC53, D_5814E0, WORD, UPPER8                     # snd_code1
-    number  D_8AC5D, D_5814E4, WORD, UPPER8                     # snd_code2
-    number  D_8AC67, D_5814E8, WORD, UPPER8                     # snd_code3
+    number  D_8AC53, snd_code1, WORD, UPPER8                    # snd_code1
+    number  D_8AC5D, snd_code2, WORD, UPPER8                    # snd_code2
+    number  D_8AC67, snd_code3, WORD, UPPER8                    # snd_code3
     calls   D_8AC71, win_snd_bgm_off                                    # win_snd_bgm_off()
     calls   D_8AC83, win_snd_se_off                                    # win_snd_se_off()
     calls   D_8AC94, win_snd_all_off                                    # win_snd_all_off()
@@ -1208,16 +1208,16 @@ entry   D_11C5DC
     calls   D_8ACC9, win_snd_bgm_vol                                    # win_snd_bgm_vol()
     calls   D_8ACDB, win_snd_engine                                    # win_snd_engine()
     calls   D_8ACEC, win_snd_init                                    # win_snd_init()
-    number  D_8ACFB, D_5814D8, WORD, UPPER8                     # snd_code
-    number  D_8AD04, D_5814DC, WORD, UPPER8                     # snd_name_adr
+    number  D_8ACFB, snd_code, WORD, UPPER8                     # snd_code
+    number  D_8AD04, snd_name_adr, WORD, UPPER8                 # snd_name_adr
 
 entry   D_11C89C
     window  D_8ABDA, 0, 0, snd_test_zero_sound_number, snd_test_select_entry, 0, 0, D_11C5DC, 76, 22, 17, 6, 37, 20, 17
 
 # The lines of window 77, CV_TEST.
 entry   D_11C8D0
-    ranged_name D_8AD19, D_5814F9, BYTE, D_7A8C4, 1, 0, 20      # *cv_name
-    ranged_name D_8AD22, D_5814F8, BYTE, D_7A918, 1, 0, 15      # *char_name
+    ranged_name D_8AD19, cv_test_no, BYTE, D_7A8C4, 1, 0, 20     # *cv_name
+    ranged_name D_8AD22, cv_test_chara, BYTE, D_7A918, 1, 0, 15  # *char_name
     calls   D_8AD2D, win_cv_test                                    # win_cv_test()
 
 entry   D_11C930
@@ -1289,23 +1289,23 @@ entry   D_11CFEC
 
 # The lines of window 81, MODE_INFO.
 entry   D_11D020
-    number  D_8AF14, D_58FD98, BYTE, DECIMAL                    # B_MAIN_MODE
-    named   D_8AF20, D_58FD98, BYTE, D_7A5E8, 9                 # MODE_NAME
-    number  D_8AF2A, D_58FD4C, WORD, HEX8                       # M_MAIN_MODE
-    number  D_8AF36, D_58FD99, BYTE, DECIMAL                    # B_SUB_MODE
-    number  D_8AF41, D_58FD50, WORD, HEX8                       # M_SUB_MODE
-    named   D_8AF4C, D_58FD99, BYTE, D_7A648, 9                 # GAME_SUB_MODE
-    named   D_8AF5A, D_58FD99, BYTE, D_7A698, 9                 # SEL_SUB_MODE
-    named   D_8AF67, D_58FD99, BYTE, D_7A6E8, 9                 # ADV_SUB_MODE
-    named   D_8AF74, D_58FD99, BYTE, D_7A738, 9                 # NAME_SUB_MODE
-    number  D_8AF82, D_58FD9A, BYTE, HEX                        # MODE_REQUEST
-    number  D_8AF8F, D_58FD9B, BYTE, HEX                        # S-MODE_REQUEST
-    number  D_8AF9E, D_58FD5C, WORD, HEX8                       # GAME_PARA_DISP
+    number  D_8AF14, main_mode, BYTE, DECIMAL                   # B_MAIN_MODE
+    named   D_8AF20, main_mode, BYTE, D_7A5E8, 9                # MODE_NAME
+    number  D_8AF2A, main_mode_mask, WORD, HEX8                 # M_MAIN_MODE
+    number  D_8AF36, sub_mode, BYTE, DECIMAL                    # B_SUB_MODE
+    number  D_8AF41, sub_mode_mask, WORD, HEX8                  # M_SUB_MODE
+    named   D_8AF4C, sub_mode, BYTE, D_7A648, 9                 # GAME_SUB_MODE
+    named   D_8AF5A, sub_mode, BYTE, D_7A698, 9                 # SEL_SUB_MODE
+    named   D_8AF67, sub_mode, BYTE, D_7A6E8, 9                 # ADV_SUB_MODE
+    named   D_8AF74, sub_mode, BYTE, D_7A738, 9                 # NAME_SUB_MODE
+    number  D_8AF82, mode_request, BYTE, HEX                    # MODE_REQUEST
+    number  D_8AF8F, sub_mode_request, BYTE, HEX                # S-MODE_REQUEST
+    number  D_8AF9E, game_para_disp, WORD, HEX8                 # GAME_PARA_DISP
     words   D_8AFAD
-    ranged  D_8AFAE, D_581404, WORD, DECIMAL, 0xA, 0, 65530     # *GAME TIMER
-    number  D_8AFBA, D_58145F, BYTE, DECIMAL                    # SURVIVAL FLAG
-    number  D_8AFC8, D_58145E, BYTE, DECIMAL                    # RANDOM_CHARA
-    number  D_8AFD5, D_581461, BYTE, DECIMAL                    # BONUS_STG_FLAG
+    ranged  D_8AFAE, game_timer, WORD, DECIMAL, 0xA, 0, 65530   # *GAME TIMER
+    number  D_8AFBA, survival_mode, BYTE, DECIMAL               # SURVIVAL FLAG
+    number  D_8AFC8, random_chara, BYTE, DECIMAL                # RANDOM_CHARA
+    number  D_8AFD5, bonus_stg_flag, BYTE, DECIMAL              # BONUS_STG_FLAG
 
 entry   D_11D240
     window  D_8AF0A, 0, 0, 0, 0, 0, 0, D_11D020, 81, 17, 2, 24, 36, 12, 16
@@ -1359,37 +1359,37 @@ entry   D_11D274
     ranged  D_8B1BD, 0xA7, BYTE+OBJ, HEX, 1, -128, 127          # *Dukemi_rate
 
 entry   D_11D814
-    window  D_8AFE4, D_700200, 0, 0, 0, 0, 0, D_11D274, 82, 45, 0, 13, 29, 24, 15
+    window  D_8AFE4, cpu0_work, 0, 0, 0, 0, 0, D_11D274, 82, 45, 0, 13, 29, 24, 15
 
 entry   D_11D848
-    window  D_8B1CA, D_700300, 82, 0, 0, 0, 0, D_11D848, 83, 0, 31, 13, 29, 24, 15
+    window  D_8B1CA, cpu1_work, 82, 0, 0, 0, 0, D_11D848, 83, 0, 31, 13, 29, 24, 15
 
 # The lines of window 84, CPU0_flag.
 entry   D_11D87C
     named   D_8B1D9, 0x54, WORD+OBJ, D_7A524, 3                 # BIT
 
 entry   D_11D89C
-    window  D_8B1CF, D_700200, 0, 0, 0, 0, 0, D_11D87C, 84, 1, 2, 27, 27, 16, 0
+    window  D_8B1CF, cpu0_work, 0, 0, 0, 0, 0, D_11D87C, 84, 1, 2, 27, 27, 16, 0
 
 # The lines of window 85, CPU1_flag.
 entry   D_11D8D0
     named   D_8B1E7, 0x54, WORD+OBJ, D_7A524, 3                 # BIT
 
 entry   D_11D8F0
-    window  D_8B1DD, D_700300, 0, 0, 0, 0, 0, D_11D8D0, 85, 1, 31, 27, 27, 16, 0
+    window  D_8B1DD, cpu1_work, 0, 0, 0, 0, 0, D_11D8D0, 85, 1, 31, 27, 27, 16, 0
 
 # The lines of window 86, ARMOR_INFO.
 entry   D_11D924
-    number  D_8B1F6, D_701444, WORD+OBJ, HEX                    # flag0
-    number  D_8B1FC, D_701438, WORD+OBJ, DECIMAL                # damage0(u)
-    number  D_8B207, D_701440, HALF+OBJ, DECIMAL                # limit0(u)
-    number  D_8B212, D_70143C, WORD+OBJ, DECIMAL                # damage0(d)
-    number  D_8B21D, D_701442, HALF+OBJ, DECIMAL                # limit0(d)
-    number  D_8B228, D_708444, WORD+OBJ, HEX                    # flag1
-    number  D_8B22E, D_708438, WORD+OBJ, DECIMAL                # damage1(u)
-    number  D_8B239, D_708440, HALF+OBJ, DECIMAL                # limit1(u)
-    number  D_8B244, D_70843C, WORD+OBJ, DECIMAL                # damage1(d)
-    number  D_8B24F, D_708442, HALF+OBJ, DECIMAL                # limit1(d)
+    number  D_8B1F6, player0_work+0xF44, WORD+OBJ, HEX          # flag0
+    number  D_8B1FC, player0_work+0xF38, WORD+OBJ, DECIMAL      # damage0(u)
+    number  D_8B207, player0_work+0xF40, HALF+OBJ, DECIMAL      # limit0(u)
+    number  D_8B212, player0_work+0xF3C, WORD+OBJ, DECIMAL      # damage0(d)
+    number  D_8B21D, player0_work+0xF42, HALF+OBJ, DECIMAL      # limit0(d)
+    number  D_8B228, player1_work+0xF44, WORD+OBJ, HEX          # flag1
+    number  D_8B22E, player1_work+0xF38, WORD+OBJ, DECIMAL      # damage1(u)
+    number  D_8B239, player1_work+0xF40, HALF+OBJ, DECIMAL      # limit1(u)
+    number  D_8B244, player1_work+0xF3C, WORD+OBJ, DECIMAL      # damage1(d)
+    number  D_8B24F, player1_work+0xF42, HALF+OBJ, DECIMAL      # limit1(d)
 
 entry   D_11DA64
     window  D_8B1EB, 0, 0, 0, 0, 0, 0, D_11D924, 86, 10, 2, 24, 36, 10, 16
@@ -1412,29 +1412,29 @@ entry   D_11DA98
     real    D_8B2AB, 0xC, REAL+OBJ                              # FRAME
 
 entry   D_11DC58
-    window  D_8B25A, D_3179EC, 0, mot_test_open, mot_test_step, 0, mot_test_close, D_11DA98, 87, 14, 1, 1, 26, 16, 16
+    window  D_8B25A, mot_test_1, 0, mot_test_open, mot_test_step, 0, mot_test_close, D_11DA98, 87, 14, 1, 1, 26, 16, 16
 
 # The lines of window 88, MOT_INFO.
 entry   D_11DC8C
-    ranged_name D_8B2BA, D_58FDAC, BYTE, D_7A0EC, 9, 0, 1       # *SMOOTH
-    ranged  D_8B2C2, D_58FDAD, BYTE, DECIMAL, 1, 2, 60          # *BEFORE ORG
-    ranged  D_8B2CE, D_58FDAE, BYTE, DECIMAL, 1, 2, 60          # *AFTER  ORG
-    named   D_8B2DA, D_70055C, HALF, D_27439C, 10
+    ranged_name D_8B2BA, smooth_off, BYTE, D_7A0EC, 9, 0, 1       # *SMOOTH
+    ranged  D_8B2C2, before_coma, BYTE, DECIMAL, 1, 2, 60         # *BEFORE ORG
+    ranged  D_8B2CE, after_coma_default, BYTE, DECIMAL, 1, 2, 60  # *AFTER  ORG
+    named   D_8B2DA, player0_work+0x5C, HALF, D_27439C, 10
     line    D_8B2DB, 0, 0, D_274A28, 0, 0, 0, WORD, 0, TEXT_AT, 0 # END STYLE
-    number  D_8B2E5, D_706250, BYTE, DECIMAL                    # AFTER  COMA
-    line    D_8B2F1, 0, 0, D_700500, 0, 0, 0, WORD, 25, BIT, 25 # BEFORE
-    line    D_8B2F8, 0, 0, D_700500, 0, 0, 0, WORD, 26, BIT, 26 # AFTER
-    number  D_8B2FE, D_701F28, HALF, DECIMAL                    # LENG
-    number  D_8B303, D_701F30, HALF, DECIMAL                    # FOLLOW2
-    number  D_8B30B, D_70055E, HALF, DECIMAL                    # MOT_COMA
-    named   D_8B314, D_70755C, HALF, D_27439C, 10
+    number  D_8B2E5, player0_work+0x5D50, BYTE, DECIMAL              # AFTER  COMA
+    line    D_8B2F1, 0, 0, player0_work, 0, 0, 0, WORD, 25, BIT, 25  # BEFORE
+    line    D_8B2F8, 0, 0, player0_work, 0, 0, 0, WORD, 26, BIT, 26  # AFTER
+    number  D_8B2FE, player0_work+0x1A28, HALF, DECIMAL              # LENG
+    number  D_8B303, player0_work+0x1A30, HALF, DECIMAL              # FOLLOW2
+    number  D_8B30B, player0_work+0x5E, HALF, DECIMAL                # MOT_COMA
+    named   D_8B314, player1_work+0x5C, HALF, D_27439C, 10
     line    D_8B315, 0, 0, D_274A2C, 0, 0, 0, WORD, 0, TEXT_AT, 0 # END STYLE
-    number  D_8B31F, D_70D250, BYTE, DECIMAL                    # AFTER  COMA
-    line    D_8B32B, 0, 0, D_707500, 0, 0, 0, WORD, 25, BIT, 25 # BEFORE
-    line    D_8B332, 0, 0, D_707500, 0, 0, 0, WORD, 26, BIT, 26 # AFTER
-    number  D_8B338, D_708F28, HALF, DECIMAL                    # LENG
-    number  D_8B33D, D_708F30, HALF, DECIMAL                    # FOLLOW2
-    number  D_8B345, D_70755E, HALF, DECIMAL                    # MOT_COMA
+    number  D_8B31F, player1_work+0x5D50, BYTE, DECIMAL              # AFTER  COMA
+    line    D_8B32B, 0, 0, player1_work, 0, 0, 0, WORD, 25, BIT, 25  # BEFORE
+    line    D_8B332, 0, 0, player1_work, 0, 0, 0, WORD, 26, BIT, 26  # AFTER
+    number  D_8B338, player1_work+0x1A28, HALF, DECIMAL              # LENG
+    number  D_8B33D, player1_work+0x1A30, HALF, DECIMAL              # FOLLOW2
+    number  D_8B345, player1_work+0x5E, HALF, DECIMAL                # MOT_COMA
 
 entry   D_11DEEC
     window  D_8B2B1, 0, 0, 0, 0, 0, 0, D_11DC8C, 88, 19, 0, 0, 25, 19, 14
@@ -1468,10 +1468,10 @@ entry   D_11DF20
     ranged_real D_8B434, D_275004, REAL, 0.001, 0.0, 3.0        # *asi  MAX
 
 entry   D_11E240
-    window  D_8B34E, D_700500, 0, 0, 0, 0, 0, D_11DF20, 89, 25, 0, 0, 25, 24, 14
+    window  D_8B34E, player0_work, 0, 0, 0, 0, 0, D_11DF20, 89, 25, 0, 0, 25, 24, 14
 
 entry   D_11E274
-    window  D_8B43E, D_707500, 89, 0, 0, 0, 0, D_11E274, 90, 0, 27, 0, 25, 24, 14
+    window  D_8B43E, player1_work, 89, 0, 0, 0, 0, D_11E274, 90, 0, 27, 0, 25, 24, 14
 
 # The lines of window 91, LZSS_INFO.
 entry   D_11E2A8
@@ -1490,55 +1490,55 @@ entry   D_11E3C8
 
 # The lines of window 92, ADV_INFO.
 entry   D_11E3FC
-    line    D_8B4BB, 0, 0, D_5813F0, 0, 0, 0, WORD, 26, BIT, 26 # STATUS
-    named   D_8B4C2, D_580E08, BYTE, D_2928DC, 9                # SUBMODE
-    number  D_8B4CA, D_580DFC, BYTE, DECIMAL                    # SCENE No.
-    number  D_8B4D4, D_580DCC, BYTE, DECIMAL                    # CUT   No.
-    number  D_8B4DE, D_580DB4, HALF, DECIMAL                    # LENG
-    number  D_8B4E3, D_580DD2, HALF, DECIMAL                    # FRAME
-    number  D_8B4E9, D_580DF8, WORD, HEX                        # ACTIVE ROB
-    number  D_8B4F4, D_580DE8, WORD, HEX                        # SHADOW ROB
-    named   D_8B4FF, 0x20, HALF+THROUGH, D_274A90, 9            # DISP CHARA
-    named   D_8B50A, 0x22, HALF+THROUGH, D_274A90, 9            # NEXT CHARA
-    named   D_8B515, 0x24, HALF+THROUGH, D_27439C, 10           # MOTION
-    number  D_8B51C, D_58FD9F, BYTE, DECIMAL                    # STAGE
+    line    D_8B4BB, 0, 0, game_flags, 0, 0, 0, WORD, 26, BIT, 26  # STATUS
+    named   D_8B4C2, demo_state, BYTE, D_2928DC, 9                 # SUBMODE
+    number  D_8B4CA, demo_scene_no, BYTE, DECIMAL                  # SCENE No.
+    number  D_8B4D4, demo_cut_no, BYTE, DECIMAL                    # CUT   No.
+    number  D_8B4DE, demo_scene_frames, HALF, DECIMAL              # LENG
+    number  D_8B4E3, demo_frame, HALF, DECIMAL                     # FRAME
+    number  D_8B4E9, demo_fighter, WORD, HEX                       # ACTIVE ROB
+    number  D_8B4F4, demo_next_fighter, WORD, HEX                  # SHADOW ROB
+    named   D_8B4FF, 0x20, HALF+THROUGH, D_274A90, 9               # DISP CHARA
+    named   D_8B50A, 0x22, HALF+THROUGH, D_274A90, 9               # NEXT CHARA
+    named   D_8B515, 0x24, HALF+THROUGH, D_27439C, 10              # MOTION
+    number  D_8B51C, stage_no, BYTE, DECIMAL                       # STAGE
     words   D_8B522
-    line    D_8B523, 0, 0, D_580E14, 1, 0, 0, REAL, 0, FLOAT4, 0 # *AMBIENT
-    number  D_8B52C, D_580DCE, HALF, HEX8, 1                    # *LIGHTANG X
-    number  D_8B538, D_580DD0, HALF, HEX8, 1                    # *LIGHTANG Y
+    line    D_8B523, 0, 0, demo_light_ambient, 1, 0, 0, REAL, 0, FLOAT4, 0 # *AMBIENT
+    number  D_8B52C, demo_light_xang, HALF, HEX8, 1             # *LIGHTANG X
+    number  D_8B538, demo_light_yang, HALF, HEX8, 1             # *LIGHTANG Y
     ranged_real D_8B544, D_292900, REAL, 0.01, 0.0, 1.0         # *ADJ AMB
     number  D_8B54D, D_292904, HALF, HEX, 0x40                  # *ADJ XANG
     number  D_8B557, D_292906, HALF, HEX, 0x40                  # *ADJ YANG
     words   D_8B561
-    ranged  D_8B562, D_580DDA, BYTE, DECIMAL, 1, 0, 2           # *YAJI
-    number  D_8B568, D_3281B4, HALF, HEX8, 0x40                 # *SEARCH X
-    number  D_8B572, D_3281B6, HALF, HEX8, 0x40                 # *SEARCH Y
-    number  D_8B57C, D_3281B8, HALF, HEX8, 0x40                 # *SEARCH Z
-    real    D_8B586, D_5809E0, REAL                             # LIGHT  X
-    real    D_8B58F, D_5809E4, REAL                             # LIGHT  Y
-    real    D_8B598, D_5809E8, REAL                             # LIGHT  Z
-    ranged_real D_8B5A1, D_2928F0, REAL, 0.01, 0.01, 1000.0     # *OBJ SCALE
-    ranged_real D_8B5AC, D_2928F4, REAL, 0.01, -1000.0, 1000.0  # *OBJ XPOS
-    ranged_real D_8B5B6, D_2928F8, REAL, 0.01, -1000.0, 1000.0  # *OBJ YPOS
-    ranged_real D_8B5C0, D_2928FC, REAL, 0.01, -1000.0, 1000.0  # *OBJ ZPOS
-    number  D_8B5CA, D_292904, HALF, HEX, 0x40                  # *OBJ XANG
-    number  D_8B5D4, D_292906, HALF, HEX, 0x40                  # *OBJ YANG
-    number  D_8B5DE, D_292908, HALF, HEX, 0x40                  # *OBJ ZANG
+    ranged  D_8B562, demo_show_light_axes, BYTE, DECIMAL, 1, 0, 2  # *YAJI
+    number  D_8B568, moving_nodes_0+600, HALF, HEX8, 0x40          # *SEARCH X
+    number  D_8B572, moving_nodes_0+602, HALF, HEX8, 0x40          # *SEARCH Y
+    number  D_8B57C, moving_nodes_0+604, HALF, HEX8, 0x40          # *SEARCH Z
+    real    D_8B586, demo_light_dir, REAL                          # LIGHT  X
+    real    D_8B58F, demo_light_dir+4, REAL                        # LIGHT  Y
+    real    D_8B598, demo_light_dir+8, REAL                        # LIGHT  Z
+    ranged_real D_8B5A1, D_2928F0, REAL, 0.01, 0.01, 1000.0        # *OBJ SCALE
+    ranged_real D_8B5AC, D_2928F4, REAL, 0.01, -1000.0, 1000.0     # *OBJ XPOS
+    ranged_real D_8B5B6, D_2928F8, REAL, 0.01, -1000.0, 1000.0     # *OBJ YPOS
+    ranged_real D_8B5C0, D_2928FC, REAL, 0.01, -1000.0, 1000.0     # *OBJ ZPOS
+    number  D_8B5CA, D_292904, HALF, HEX, 0x40                     # *OBJ XANG
+    number  D_8B5D4, D_292906, HALF, HEX, 0x40                     # *OBJ YANG
+    number  D_8B5DE, D_292908, HALF, HEX, 0x40                     # *OBJ ZANG
 
 entry   D_11E83C
-    window  D_8B4B2, D_580DF0, 0, 0, 0, 0, 0, D_11E3FC, 92, 34, 0, 11, 26, 19, 16
+    window  D_8B4B2, demo_scene, 0, 0, 0, 0, 0, D_11E3FC, 92, 34, 0, 11, 26, 19, 16
 
 # The lines of window 93, HELI_INFO.
 entry   D_11E870
-    ranged  D_8B5F2, D_580E00, WORD, DECIMAL, 1, 0, 7           # *No.
+    ranged  D_8B5F2, heli_info_no, WORD, DECIMAL, 1, 0, 7       # *No.
     ranged  D_8B5F7, D_29290A, HALF, HEX, 0x40, 0, 16384        # *SPEED 0
     ranged  D_8B600, D_29290C, HALF, HEX, 0x40, 0, 16384        # *SPEED 1
     number  D_8B609, D_29290E, HALF, HEX, 1                     # *YANG
     ranged  D_8B60F, D_292918, HALF, DECIMAL, 1, 1, 4000        # *SOUND00
     ranged  D_8B618, D_29291A, HALF, DECIMAL, 1, 1, 4000        # *SOUND01
-    real    D_8B621, D_580DB8, REAL                             # X POS
-    real    D_8B627, D_580DBC, REAL                             # Y POS
-    real    D_8B62D, D_580E24, REAL                             # Z POS
+    real    D_8B621, heli_info_x, REAL                          # X POS
+    real    D_8B627, heli_info_y, REAL                          # Y POS
+    real    D_8B62D, heli_info_z, REAL                          # Z POS
     words   D_8B633
     number  D_8B634, 0, WORD+THROUGH, HEX                       # flag
     number  D_8B639, 8, WORD+THROUGH, HEX8                      # fcv_work_ptr
@@ -1550,7 +1550,7 @@ entry   D_11E870
     number  D_8B672, 0x1E, HALF+THROUGH, DECIMAL                # mot_coma
 
 entry   D_11EAB0
-    window  D_8B5E8, D_580E20, 0, 0, heli_info_step, 0, 0, D_11E870, 93, 18, 35, 0, 25, 16, 14
+    window  D_8B5E8, heli_info_object, 0, 0, heli_info_step, 0, 0, D_11E870, 93, 18, 35, 0, 25, 16, 14
 
 # The lines of window 94, OSAGE.
 entry   D_11EAE4
@@ -1575,34 +1575,34 @@ entry   D_11EAE4
     number  D_8B70A, 0x72, HALF+OBJ, HEX, 0x40                  # *yang
 
 entry   D_11ED44
-    window  D_8B67B, D_70E800, 0, 0, 0, 0, 0, D_11EAE4, 94, 19, 1, 0, 26, 5, 12
+    window  D_8B67B, osage_work, 0, 0, 0, 0, 0, D_11EAE4, 94, 19, 1, 0, 26, 5, 12
 
 # The lines of window 95, SHADOW_COLOR.
 entry   D_11ED78
-    number  D_8B71D, D_3C2D04, BYTE, HEX, 1
-    number  D_8B721, D_3C2D05, BYTE, HEX, 1
-    number  D_8B725, D_3C2D06, BYTE, HEX, 1
-    number  D_8B729, D_3C2D08, BYTE, HEX, 1
-    number  D_8B72D, D_3C2D09, BYTE, HEX, 1
-    number  D_8B731, D_3C2D0A, BYTE, HEX, 1
-    number  D_8B735, D_3C2D0C, BYTE, HEX, 1
-    number  D_8B739, D_3C2D0D, BYTE, HEX, 1
-    number  D_8B73D, D_3C2D0E, BYTE, HEX, 1
-    number  D_8B741, D_3C2D10, BYTE, HEX, 1
-    number  D_8B745, D_3C2D11, BYTE, HEX, 1
-    number  D_8B749, D_3C2D12, BYTE, HEX, 1
-    number  D_8B74D, D_3C2D44, BYTE, HEX, 1                     # *B16
-    number  D_8B752, D_3C2D45, BYTE, HEX, 1                     # *G16
-    number  D_8B757, D_3C2D46, BYTE, HEX, 1                     # *R16
+    number  D_8B71D, polygon_colors, BYTE, HEX, 1
+    number  D_8B721, polygon_colors+1, BYTE, HEX, 1
+    number  D_8B725, polygon_colors+2, BYTE, HEX, 1
+    number  D_8B729, polygon_colors+4, BYTE, HEX, 1
+    number  D_8B72D, polygon_colors+5, BYTE, HEX, 1
+    number  D_8B731, polygon_colors+6, BYTE, HEX, 1
+    number  D_8B735, polygon_colors+8, BYTE, HEX, 1
+    number  D_8B739, polygon_colors+9, BYTE, HEX, 1
+    number  D_8B73D, polygon_colors+10, BYTE, HEX, 1
+    number  D_8B741, polygon_colors+12, BYTE, HEX, 1
+    number  D_8B745, polygon_colors+13, BYTE, HEX, 1
+    number  D_8B749, polygon_colors+14, BYTE, HEX, 1
+    number  D_8B74D, polygon_colors+64, BYTE, HEX, 1            # *B16
+    number  D_8B752, polygon_colors+65, BYTE, HEX, 1            # *G16
+    number  D_8B757, polygon_colors+66, BYTE, HEX, 1            # *R16
 
 entry   D_11EF58
-    window  D_8B710, D_70E800, 0, 0, 0, 0, 0, D_11ED78, 95, 15, 30, 8, 22, 10, 12
+    window  D_8B710, osage_work, 0, 0, 0, 0, 0, D_11ED78, 95, 15, 30, 8, 22, 10, 12
 
 # The lines of window 96, SAMPLE.
 entry   D_11EF8C
-    number  D_8B763, D_58FDB9, BYTE, DECIMAL                    # win set
-    number  D_8B76B, D_58FDBA, BYTE, DECIMAL                    # lose set
-    number  D_8B774, D_58FDB8, BYTE, DECIMAL                    # continue
+    number  D_8B763, win_sets, BYTE, DECIMAL                    # win set
+    number  D_8B76B, lose_sets, BYTE, DECIMAL                   # lose set
+    number  D_8B774, continue_count, BYTE, DECIMAL              # continue
 
 entry   D_11EFEC
-    window  D_8B75C, D_700500, 0, cell_test_open, sample_step, 0, 0, D_11EF8C, 96, 3, 30, 5, 26, 14, 12
+    window  D_8B75C, player0_work, 0, cell_test_open, sample_step, 0, 0, D_11EF8C, 96, 3, 30, 5, 26, 14, 12

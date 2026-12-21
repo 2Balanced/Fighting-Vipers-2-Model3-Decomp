@@ -2,7 +2,7 @@
 /* RODATA 0xA14DC */
 #include "player.h"
 
-extern unsigned int D_591D14;
+extern unsigned int debug_switches;
 
 const short D_A14DC[] = {5094, 5095, 5096, 5089, 5090, 5091, 5092, 5097};
 
@@ -17,7 +17,7 @@ void player_set_hand(int unused, HandPose *cfg, short *tbl, int *out)
             v &= 0x7FFFFFFF;
         } else {
             *out = D_A14DC[cfg->time >> 1];
-            if (D_591D14 & 0x4000000)
+            if (debug_switches & 0x4000000)
                 return;
             cfg->time++;
             if ((short)cfg->time > 15) {

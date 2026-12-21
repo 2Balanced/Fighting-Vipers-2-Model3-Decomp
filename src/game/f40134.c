@@ -6,10 +6,10 @@ register Player *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern int D_591D14;
-extern float D_5817F4;
-extern unsigned char D_580F00;
-extern char D_30E050[], D_30E054[], D_30E058[], D_30E05C[], D_30E060[], D_30E064[], D_30E068[], D_30E06C[], D_30E070[], D_30E084[], D_30E088[];
+extern int debug_switches;
+extern float coma_step;
+extern unsigned char board_switches;
+extern int check_timer1[];
 extern float cos_angle(int), sin_angle(int);
 extern int stopwatch1_read();
 extern void stopwatch1_start(void), players_save_last_frame(void), players_decide(void),
@@ -29,7 +29,7 @@ void player_step(void)
 
     g = cur;
     g2 = g->enemy;
-    if (!(D_591D14 & 0x4000000)) {
+    if (!(debug_switches & 0x4000000)) {
         g->flag |= 0x10000;
         g->gyang_sin = sin_angle((unsigned short)g->gyang);
         g->gyang_cos = cos_angle((unsigned short)g->gyang);
@@ -42,7 +42,7 @@ void player_step(void)
         }
         if (g->action.b[0] != 7)
             g->action_arg = 0;
-        g->mot_comaf += D_5817F4;
+        g->mot_comaf += coma_step;
         g->mot_coma = g->mot_comaf;
         if (g->slow_frames > 0) {
             g->mot_comaf = g->mot_comaf - 0.8;
@@ -83,7 +83,7 @@ void player_step(void)
                 g->answer_wait--;
         }
         g->flag = w;
-        stopwatch1_read(D_30E050);
+        stopwatch1_read(&check_timer1[1]);
         stopwatch1_start();
         player_set_ground();
         player_jump_attack_hit();
@@ -91,42 +91,42 @@ void player_step(void)
         player_start_action();
         player_run_action();
         player_follow_up();
-        stopwatch1_read(D_30E054);
+        stopwatch1_read(&check_timer1[2]);
         stopwatch1_start();
         player_run_motion();
-        stopwatch1_read(D_30E058);
+        stopwatch1_read(&check_timer1[3]);
         stopwatch1_start();
         player_move_step();
-        stopwatch1_read(D_30E05C);
+        stopwatch1_read(&check_timer1[4]);
         stopwatch1_start();
         player_turn_to_foe();
-        stopwatch1_read(D_30E060);
+        stopwatch1_read(&check_timer1[5]);
         stopwatch1_start();
         armor_pieces_step();
-        stopwatch1_read(D_30E064);
+        stopwatch1_read(&check_timer1[6]);
         stopwatch1_start();
         player_shed_armor();
-        stopwatch1_read(D_30E068);
+        stopwatch1_read(&check_timer1[7]);
         stopwatch1_start();
         player_after_move();
-        stopwatch1_read(D_30E06C);
+        stopwatch1_read(&check_timer1[8]);
         stopwatch1_start();
         player_slide();
-        stopwatch1_read(D_30E070);
+        stopwatch1_read(&check_timer1[9]);
         stopwatch1_start();
-        if (!(D_580F00 & 0x20))
+        if (!(board_switches & 0x20))
             player_make_pose();
     }
-    if (D_580F00 & 0x20)
+    if (board_switches & 0x20)
         player_make_pose();
-    stopwatch1_read(D_30E084);
+    stopwatch1_read(&check_timer1[14]);
     stopwatch1_start();
     t = g->points;
     g->points = g->old_points;
     g->old_points = t;
     transform_32_points(g->mtx[0], g->points);
     transform_32_points(g->mtx[1], g->mid_points);
-    stopwatch1_read(D_30E088);
+    stopwatch1_read(&check_timer1[15]);
     stopwatch1_start();
     g->flag |= 0x1000000;
 }

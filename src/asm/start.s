@@ -16,7 +16,7 @@
 # it. Notes the version of the tile generator, looks for the SCSI chip and the DMA unit, selects
 # no bank of the CROM and goes on in game_main, the C part.
 func    startup
-    addr    r1, D_7FCFC0
+    addr    r1, stack_top
     bl      mmu_init
     bl      init_pci
     bl      init_sysregs
@@ -32,8 +32,8 @@ func    startup
     bl      dma_find
     bl      crom_bank_off
     li      r3, 0
-    putw    r3, D_580E78
-    putw    r3, D_580CA4
+    putw    r3, video_mode_bits
+    putw    r3, chip_revisions
     b       game_main
 
 # Empties the instruction cache and switches it on.
@@ -80,22 +80,22 @@ func    dcache_flush
 
 # Fetches the two words that outlive clear_ram.
 func    get_kept_words
-    addr    r3, D_5813D8
+    addr    r3, kept_words
     lwz     r16, 0(r3)
     lwz     r17, 4(r3)
     blr
 
 # Puts them back.
 func    put_kept_words
-    addr    r3, D_5813D8
+    addr    r3, kept_words
     stw     r16, 0(r3)
     stw     r17, 4(r3)
     blr
 
 # Clears the RAM above the program, 0x300000 to 0x798000.
 func    clear_ram
-    addr    r3, D_2FFFFC
-    addr    r4, D_797FFC
+    addr    r3, jtag_mask_none-4
+    addr    r4, dma_buffer-4
     li      r5, 0
 .L_7794:
     cmpw    r3, r4
@@ -348,18 +348,18 @@ func    pci_write
     stwbrx  r7, 0, r9
     blr
 
-# Notes the version of the tile generator in D_580E2C.
+# Notes the version of the tile generator in tile_version.
 func    get_tile_version
     addr    r3, TILE_REGS
     lwbrx   r3, 0, r3
     rlwinm  r3, r3, 0, 0xFFFF
-    putw    r3, D_580E2C
+    putw    r3, tile_version
     blr
 
 # Selects no bank of the CROM.
 func    crom_bank_off
     li      r3, 0
-    putb    r3, D_580E89
+    putb    r3, crom_bank_no
     li      r3, 255
     putb    r3, SYS_CROM_BANK
     blr
@@ -369,7 +369,7 @@ func    crom_bank
     addr    r4, D_8CE90
     lbzx    r5, r4, r3
     putb    r5, SYS_CROM_BANK
-    putb    r3, D_580E89
+    putb    r3, crom_bank_no
     sync
     li32    r5, 0xFF7FFFF8
 .L_7B74:

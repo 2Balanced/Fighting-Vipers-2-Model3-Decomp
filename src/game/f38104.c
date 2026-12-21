@@ -26,8 +26,8 @@ extern void game_disp_test_int(void);
 extern void game_disp_test(void);
 extern void game_disp_result_int(void);
 extern void game_disp_result(void);
-extern unsigned int D_591D14, D_58FD5C;
-extern unsigned char D_58FD98;
+extern unsigned int debug_switches, game_para_disp;
+extern unsigned char main_mode;
 
 /* Calls the routine for the main mode. */
 void game_disp_step(void)
@@ -41,6 +41,6 @@ void game_disp_step(void)
         game_disp_test_int, game_disp_test, game_disp_result_int, game_disp_result
     };
 
-    if (!(D_591D14 & 0x4000000) && !(D_58FD5C & 0x8000))
-        tbl[D_58FD98]();
+    if (!(debug_switches & 0x4000000) && !(game_para_disp & 0x8000))
+        tbl[main_mode]();
 }

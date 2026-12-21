@@ -1,7 +1,7 @@
 /* FUNC 0x32F60 0x128 */
 #include "ppc.h"
 
-extern int D_580C7C, D_580C84;
+extern int models_block_addr, lods_block_addr;
 extern void database_read_header(char *);
 extern void database_read_models(unsigned int *, unsigned int);
 extern void database_read_lods(int *, unsigned int);
@@ -21,9 +21,9 @@ void database_load(int *p, int kind)
             a -= 0x10;
             if (a == 0)
                 database_read_header((char *)p);
-            if (a == D_580C7C)
+            if (a == models_block_addr)
                 database_read_models((unsigned int *)p, n);
-            if (a == D_580C84)
+            if (a == lods_block_addr)
                 database_read_lods(p, n);
             database_copy((int *)(a | 0x8E000000), p, n);
         } else if (kind == 1 && (unsigned int)a >= 0x100000) {

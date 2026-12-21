@@ -18,7 +18,7 @@
 func    write_font_test
     enter
     addr    r3, D_115674
-    addr    r4, D_30EDCC
+    addr    r4, text_layer
     li      r5, 9
     li      r6, 10
     li      r7, 0
@@ -321,24 +321,24 @@ func    put_picture_large_tiles
     pop     r16, r17, r18, r19
     blr
 
-# Fetches the address of the list of motion names from the data ROM (0xFF980004) into D_27439C,
-# for the debug windows.
+# Fetches the address of the list of motion names from the data ROM into D_27439C, for the debug
+# windows.
 func    store_motion_names
     addr    r3, D_27439C
-    li32    r4, 0xFF980004
+    li32    r4, CROM_MOTION_NAMES
     lwz     r0, 0(r4)
     stw     r0, 0(r3)
     blr
 
-# Fills the two pad records the debug windows read: D_3179CC for player 1 and D_3179DC for player
-# 2.
+# Fills the two pad records the debug windows read: player_pads for player 1 and player_pads+16
+# for player 2.
 func    read_pads
     enter
     addr    r3, D_11561C
-    addr    r4, D_3179CC
+    addr    r4, player_pads
     bl      fill_pad_record
     addr    r3, D_115648
-    addr    r4, D_3179DC
+    addr    r4, player_pads+16
     bl      fill_pad_record
     return
 
@@ -389,7 +389,7 @@ func    load_tileset_at
     return
 
 # Loads only the tiles of tile set r3, to place r4 of the tile memory, and notes the place in
-# D_3131CC. A place has room for 256 tiles and a palette of 256 colours.
+# tileset_places. A place has room for 256 tiles and a palette of 256 colours.
 func    load_tileset_tiles
     enter
     push    r16, r17
@@ -398,7 +398,7 @@ func    load_tileset_tiles
     mr      r17, r4
     li      r3, 0
     bl      crom_bank
-    addr    r6, D_3131CC
+    addr    r6, tileset_places
     add     r0, r16, r16
     sthx    r17, r6, r0
     li32    r5, 0xFF300004
@@ -418,7 +418,7 @@ func    load_tileset_tiles
     pop     r16, r17
     return
 
-# Loads only the colours of tile set r3, for place r4, and notes the place in D_3131CC.
+# Loads only the colours of tile set r3, for place r4, and notes the place in tileset_places.
 func    load_tileset_colors
     enter
     push    r16, r17
@@ -427,7 +427,7 @@ func    load_tileset_colors
     mr      r17, r4
     li      r3, 0
     bl      crom_bank
-    addr    r6, D_3131CC
+    addr    r6, tileset_places
     add     r0, r16, r16
     sthx    r17, r6, r0
     li32    r5, 0xFF300004
@@ -448,7 +448,7 @@ func    load_tileset_colors
     return
 
 # Loads tile set r3, tiles and colours; r4 is the place in the tile memory times 16, which is
-# noted in D_3131CC. The list of the sets, with two addresses for each, is in CROM bank 0 at
+# noted in tileset_places. The list of the sets, with two addresses for each, is in CROM bank 0 at
 # 0xFF300004, from number 66 on at D_1A0824. Bank 3 is selected again at the end.
 func    load_tileset
     enter
@@ -457,7 +457,7 @@ func    load_tileset
     mr      r17, r4
     li      r3, 0
     bl      crom_bank
-    addr    r6, D_3131CC
+    addr    r6, tileset_places
     add     r0, r16, r16
     sthx    r17, r6, r0
     li32    r5, 0xFF300004
@@ -604,15 +604,15 @@ func    copy_tile_colors
 
 # Copies picture r3 of the list in the CROM (0xFFDE0004) into the layer at r4, in rows of 128
 # bytes. The list gives the place of its tile numbers, with columns and rows in front, and the
-# number of its tile set; where that set lies (D_3131CC) is added to every number. Nothing calls
-# it.
+# number of its tile set; where that set lies (tileset_places) is added to every number. Nothing
+# calls it.
 func    put_crom_picture
     li32    r5, 0xFFDE0004
     slwi    r0, r3, 3
     add     r5, r5, r0
     lwz     r7, 0(r5)
     lwz     r8, 4(r5)
-    addr    r6, D_3131CC
+    addr    r6, tileset_places
     slwi    r0, r8, 1
     lhzx    r8, r6, r0
     slwi    r8, r8, 4
@@ -633,23 +633,23 @@ func    put_crom_picture
     bne-    .L_20A34
     blr
 
-# Works out the switches for debugging, D_591D14, in each frame. Switches 6 and 7 of the board
-# (D_580F00) together show the debug displays. With switch 7 on, start turns the debug mode on
-# while guard is held, and the game stops; with switch 6 as well "DEBUG MODE" is shown. From then
-# on start lets the game run for one frame, and guard, while start is held, ends the debug mode
-# and wipes the words. While a player holds punch, kick, guard and start together the mode can't
-# be turned on.
+# Works out the switches for debugging, debug_switches, in each frame. Switches 6 and 7 of the
+# board (board_switches) together show the debug displays. With switch 7 on, start turns the debug
+# mode on while guard is held, and the game stops; with switch 6 as well "DEBUG MODE" is shown.
+# From then on start lets the game run for one frame, and guard, while start is held, ends the
+# debug mode and wipes the words. While a player holds punch, kick, guard and start together the
+# mode can't be turned on.
 func    update_debug_switches
     enter
     stw     r29, 4(r1)
     stw     r30, 8(r1)
     stw     r31, 0xC(r1)
-    getw    r31, D_591D14
-    getw    r30, D_580EA0
-    getw    r29, D_580EA4
+    getw    r31, debug_switches
+    getw    r30, buttons_held
+    getw    r29, buttons_pressed
     li32    r3, 0xF4BFFFFF
     and     r31, r31, r3
-    getb    r3, D_580F00
+    getb    r3, board_switches
     btst    r3, 7
     beq     .L_20AB4
     btst    r3, 6
@@ -677,7 +677,7 @@ func    update_debug_switches
     bne     .L_20B04
     b       .L_20BEC
 .L_20B04:
-    getb    r3, D_580F00
+    getb    r3, board_switches
     btst    r3, 7
     beq     .L_20BEC
     btst    r3, 6
@@ -721,7 +721,7 @@ func    update_debug_switches
     print   D_8C9AF, 50, 0                  # "          "
     b       .L_20BEC
 .L_20BEC:
-    putw    r31, D_591D14
+    putw    r31, debug_switches
     lwz     r31, 0xC(r1)
     lwz     r30, 8(r1)
     lwz     r29, 4(r1)
@@ -737,8 +737,8 @@ func    read_inputs
     bl      read_adc
     getw    r3, D_75108
     getw    r4, D_7510C
-    getw    r5, D_580EA0
-    getw    r6, D_580EA4
+    getw    r5, buttons_held
+    getw    r6, buttons_pressed
     rlwinm  r0, r5, 24, 0xFF
     stb     r0, 0x54(r3)
     rlwinm  r0, r6, 24, 0xFF
@@ -747,22 +747,22 @@ func    read_inputs
     stb     r0, 0x54(r4)
     rlwinm  r0, r6, 16, 0xFF
     stb     r0, 0x55(r4)
-    getw    r3, D_5813F0
+    getw    r3, game_flags
     btst    r3, 1
     beq     .L_20CC0
-    getw    r10, D_58FD4C
+    getw    r10, main_mode_mask
     andi.   r0, r10, 0xC00                  # TEST_INT, TEST_DSP
     bne     .L_20C98
-    setb    D_58FD9A, 20                    # TEST_INT
+    setb    mode_request, 20                # TEST_INT
     b       .L_20CB4
 .L_20C98:
-    getb    r10, D_58FD9B
+    getb    r10, sub_mode_request
     cmpwi   r10, 32
     blt     .L_20CB4
-    setb    D_58FD9A, 2                     # ADV_INT
+    setb    mode_request, 2                 # ADV_INT
 .L_20CB4:
     rlwinm  r3, r3, 0, ~0x2
-    putw    r3, D_5813F0
+    putw    r3, game_flags
 .L_20CC0:
     return
 
@@ -878,7 +878,7 @@ entry   D_1155CE
 # The button words: held, just pressed, just let go.
 # Used by fill_pad_record.
 entry   D_1155D0
-    .4byte  D_580EA0, D_580EA4, D_580EA8, 0
+    .4byte  buttons_held, buttons_pressed, buttons_released, 0
 
 # Where each of them goes in a pad record.
 # Used by fill_pad_record.

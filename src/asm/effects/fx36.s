@@ -5,7 +5,7 @@
 # Only in the picture FINISH05, one of the six that can follow a super K.O. Everything that moves
 # in this picture: flashes of lightning with thunder at set frames, a film of 63 pictures on the
 # textures from frame 90, and from frame 180 a film right in front of the camera that covers the
-# end. D_5819FC counts the frames.
+# end. fx36_frame counts the frames.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -17,8 +17,8 @@
 func    fx36_setup
     blr
 
-# Clears the effect's state: the frame counter D_5819FC, the angle D_5818BA and the film in front
-# of the camera (D_5818F0 and D_5818EF). Nothing fades (D_581838).
+# Clears the effect's state: the frame counter fx36_frame, the angle fx24_mover_yang and the film
+# in front of the camera (fx36_film_on and fx36_film_place). Nothing fades (sko_picture_fade).
 func    fx36_init
     enter
     bl      save_regs
@@ -31,45 +31,45 @@ func    fx36_init
     stwu    r3, 4(r29)
     bdnz    .L_307C8
     li      r3, 0
-    putw    r3, D_5819FC
+    putw    r3, fx36_frame
     lfs     f1, FLT_0(0)
-    putf    f1, D_581838
+    putf    f1, sko_picture_fade
     li      r5, 0
-    puth    r5, D_5818BA
-    putb    r5, D_5818F0
-    putb    r5, D_5818EF
+    puth    r5, fx24_mover_yang
+    putb    r5, fx36_film_on
+    putb    r5, fx36_film_place
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP): starts and runs the lightning
-# and the films by the frame counter D_5819FC, which rises by one a frame unless the game is
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP): starts and runs the lightning
+# and the films by the frame counter fx36_frame, which rises by one a frame unless the game is
 # stopped, and lets the film in front of the camera begin at frame 180. That one is drawn here at
 # any time, as long as it runs.
 func    fx36_move
     enter
     bl      save_regs
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_30898
     bl      fx36_start_lightning
     bl      fx36_run_texture_film
     bl      fx36_start_second_film
-    getw    r3, D_5819FC
+    getw    r3, fx36_frame
     cmpwi   r3, 160
     ble     .L_30854
 .L_30854:
-    getw    r4, D_591D14
+    getw    r4, debug_switches
     btst    r4, 26                          # game stopped
     bne     .L_30898
-    getw    r3, D_5819FC
+    getw    r3, fx36_frame
     addi    r3, r3, 1
-    putw    r3, D_5819FC
+    putw    r3, fx36_frame
     cmpwi   r3, 180
     bne     .L_30898
     li      r3, 1
     li      r4, 0
-    putb    r3, D_5818F0
-    putb    r4, D_5818EF
+    putb    r3, fx36_film_on
+    putb    r4, fx36_film_place
 .L_30898:
     bl      fx36_draw_front_film
     bl      restore_regs
@@ -80,15 +80,15 @@ func    fx36_move
 # stopped.
 func    fx36_draw_front_film
     enter
-    getb    r3, D_5818F0
+    getb    r3, fx36_film_on
     cmpwi   r3, 0
     beq     .L_309A4
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
@@ -96,23 +96,23 @@ func    fx36_draw_front_film
     fmr     f2, f1
     bl      mtx_translate
     addr    r4, D_12E934
-    getb    r5, D_5818EF
+    getb    r5, fx36_film_place
     lwzx    r3, r4, r5
     cmpwi   r3, -1
     bne     .L_30978
     li      r7, 0
-    putb    r7, D_5818EF
-    putb    r7, D_5818F0
+    putb    r7, fx36_film_place
+    putb    r7, fx36_film_on
     li      r3, 0x12D9
 .L_30978:
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_309A4
-    getb    r5, D_5818EF
+    getb    r5, fx36_film_place
     addi    r5, r5, 4
-    putb    r5, D_5818EF
+    putb    r5, fx36_film_place
 .L_309A4:
     return
 
@@ -127,7 +127,7 @@ func    fx36_start_lightning
     li      r4, 0
 .L_309D8:
     lhzx    r5, r3, r4
-    getw    r6, D_5819FC
+    getw    r6, fx36_frame
     cmpw    r5, r6
     bne     .L_30A34
     addi    r4, r4, 2
@@ -159,7 +159,7 @@ func    fx36_start_second_film
     li      r4, 0
 .L_30A5C:
     lhzx    r5, r3, r4
-    getw    r6, D_5819FC
+    getw    r6, fx36_frame
     cmpw    r5, r6
     bne     .L_30A88
     addi    r4, r4, 2
@@ -175,7 +175,7 @@ func    fx36_start_second_film
 # frames each.
 func    fx36_run_texture_film
     enter
-    getw    r3, D_5819FC
+    getw    r3, fx36_frame
     cmpwi   r3, 90
     bne     .L_30AB8
     li      r3, 1
@@ -198,10 +198,10 @@ func    fx36_run_texture_film
     lhz     r4, 8(r12)
     li      r5, 159
     bl      texture_send_vrom
-    getw    r3, D_5819FC
+    getw    r3, fx36_frame
     btst    r3, 0
     beq     .L_30B1C
-    getw    r4, D_591D14
+    getw    r4, debug_switches
     btst    r4, 26                          # game stopped
     bne     .L_30B1C
     lhz     r4, 8(r12)
@@ -210,11 +210,12 @@ func    fx36_run_texture_film
 .L_30B1C:
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP): draws its four groups of models.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP): draws its four groups of
+# models.
 func    fx36_draw
     enter
     bl      save_regs
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_30B5C
     bl      fx36_draw_lightning
@@ -260,7 +261,7 @@ func    fx36_draw_second_film
     sth     r4, 0xC(r12)
     b       .L_30C20
 .L_30C00:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_30C18
     addi    r4, r4, 4
@@ -293,7 +294,7 @@ func    fx36_draw_lightning
     sth     r4, 2(r12)
     b       .L_30CB8
 .L_30C84:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_30C9C
     addi    r4, r4, 4
@@ -320,12 +321,12 @@ func    fx36_draw_texture_film
     lfs     f29, FLT_0(0)
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
-    geth    r3, D_5818BA
-    getw    r4, D_591D14
+    geth    r3, fx24_mover_yang
+    getw    r4, debug_switches
     btst    r4, 26                          # game stopped
     bne     .L_30D18
     addi    r3, r3, -156
-    puth    r3, D_5818BA
+    puth    r3, fx24_mover_yang
 .L_30D18:
     bl      mtx_rot_y
     li      r3, 0x1201

@@ -7,8 +7,8 @@ extern NumberName D_2927E4[];
 extern Bookkeeping D_11F024;
 extern Best D_11F6E0[];
 extern char *D_2796B0[];
-extern char D_580A40[];
-extern unsigned int D_580A24;
+extern char ranking_text[];
+extern unsigned int ranking_page_frame;
 
 extern void draw_picture_clipped();
 extern int sprintf(char *, const char *, ...);
@@ -57,15 +57,15 @@ void draw_best_times(unsigned char mode)
             c = t % 64 * 100 / 64;
         }
         y = i * 5 + 10;
-        if (D_580A24 < 0x1E) {
-            D_2796FA[i] = i & 1 ? 4 - (0x1E - D_580A24) * 2 - (i - 1) / 2 : 0xE + (0x1E - D_580A24) * 2 - i / 2;
-        } else if (D_580A24 < 0x122) {
+        if (ranking_page_frame < 0x1E) {
+            D_2796FA[i] = i & 1 ? 4 - (0x1E - ranking_page_frame) * 2 - (i - 1) / 2 : 0xE + (0x1E - ranking_page_frame) * 2 - i / 2;
+        } else if (ranking_page_frame < 0x122) {
             D_2796FA[i] = i & 1 ? 4 - (i - 1) / 2 : 0xE - i / 2;
-        } else if (D_580A24 < 0x140) {
-            D_2796FA[i] = i & 1 ? 4 - (D_580A24 - 0x122) * 2 - (i - 1) / 2 : 0xE + (D_580A24 - 0x122) * 2 - i / 2;
+        } else if (ranking_page_frame < 0x140) {
+            D_2796FA[i] = i & 1 ? 4 - (ranking_page_frame - 0x122) * 2 - (i - 1) / 2 : 0xE + (ranking_page_frame - 0x122) * 2 - i / 2;
         }
         draw_picture_clipped(0xA5, D_2796FA[i], y, 0);
-        sprintf(D_580A40, "%s%02d'%02d\"%02d %s", name, m, s, c, D_2796B0[no]);
-        draw_big_text_clipped(D_580A40, D_2796FA[i] + 4, y + 1, 3);
+        sprintf(ranking_text, "%s%02d'%02d\"%02d %s", name, m, s, c, D_2796B0[no]);
+        draw_big_text_clipped(ranking_text, D_2796FA[i] + 4, y + 1, 3);
     }
 }

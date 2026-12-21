@@ -35,7 +35,7 @@ func    sign_queue_clear
 # or 18 (the timers at 0x7C and 0x7D), but nothing sets that number any more. It rests while the
 # game is stopped. Nothing calls it.
 func    sign_build_message_queue
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -115,7 +115,7 @@ func    sign_build_message_queue
     getb    r26, D_5816A6
     cmpwi   r26, 255
     bne     .L_12FDC
-    getw    r3, D_580E28
+    getw    r3, frame_count
     andi.   r3, r3, 0x3
     beq     .L_13010
     b       .L_13030
@@ -150,7 +150,7 @@ func    sign_build_message_queue
     getb    r26, D_5816A6
     cmpwi   r26, 255
     bne     .L_13064
-    getw    r3, D_580E28
+    getw    r3, frame_count
     andi.   r3, r3, 0x3
     beq     .L_13098
     b       .L_130BC
@@ -196,7 +196,7 @@ func    sign_build_message_queue
     btst    r24, 0
     beq     .L_13104
     oris    r18, r18, 0x10
-    # Flag 30: the code 166 for player 1, 174 for player 2; after a win (D_581438) another
+    # Flag 30: the code 166 for player 1, 174 for player 2; after a win (win_streak) another
     # one.
 .L_13104:
     btst    r18, 30
@@ -213,7 +213,7 @@ func    sign_build_message_queue
     beq     .L_1315C
     li      r21, 166
     bl      sign_queue_add
-    getw    r3, D_581438
+    getw    r3, win_streak
     cmpwi   r3, 0
     beq     .L_1315C
     li      r21, 154
@@ -223,17 +223,17 @@ func    sign_build_message_queue
     beq     .L_13184
     li      r21, 174
     bl      sign_queue_add
-    getw    r3, D_581438
+    getw    r3, win_streak
     cmpwi   r3, 0
     beq     .L_13184
     li      r21, 146
     bl      sign_queue_add
-    # Flag 26: the code 146 or 154, by D_581453 and who plays.
+    # Flag 26: the code 146 or 154, by round_winner and who plays.
 .L_13184:
     btst    r18, 26
     beq     .L_131D4
-    getb    r9, D_581453
-    getb    r10, D_58145A
+    getb    r9, round_winner
+    getb    r10, who_plays
     rlwinm  r18, r18, 0, ~0x4000000
     li      r21, 146
     cmplwi  r9, 0
@@ -263,13 +263,13 @@ func    sign_build_message_queue
     li      r21, 155
 .L_131FC:
     bl      sign_queue_add
-    # Flag 25: empties both numbers, then the wins in a row (D_581438) for the one who plays.
+    # Flag 25: empties both numbers, then the wins in a row (win_streak) for the one who plays.
 .L_13200:
     btst    r18, 25
     beq     .L_132DC
-    getw    r8, D_581438
-    getb    r9, D_58145A
-    getb    r10, D_58145B
+    getw    r8, win_streak
+    getb    r9, who_plays
+    getb    r10, champion
     li      r21, 31
     bl      sign_queue_add
     li      r21, 63
@@ -325,17 +325,17 @@ func    sign_build_message_queue
     rlwinm  r18, r18, 0, ~0x2000000
     # Only in a fight that isn't in ADV: player 1's number at 0x6046, for 36 frames, or 18.
 .L_132DC:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
     bne     .L_13584
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x18                    # FIGHT_INT, FIGHT_DSP
     beq     .L_13584
     getw    r14, D_7511C
     getw    r15, D_75120
     lhz     r23, 0x6046(r14)
     li      r3, 0
-    getb    r8, D_58145A
+    getb    r8, who_plays
     sth     r3, 0x6046(r14)
     cmplwi  r23, 0
     beq     .L_133BC
@@ -382,7 +382,7 @@ func    sign_build_message_queue
 .L_133BC:
     lhz     r23, 0x6046(r15)
     li      r3, 0
-    getb    r8, D_58145A
+    getb    r8, who_plays
     sth     r3, 0x6046(r15)
     cmplwi  r23, 0
     beq     .L_13474
@@ -429,9 +429,9 @@ func    sign_build_message_queue
     stb     r29, 0x7D(r12)
     # Player 1's timer has run out, flag 24: empties the number, then the wins in a row.
 .L_13474:
-    getw    r7, D_581438
-    getb    r8, D_58145A
-    getb    r9, D_58145B
+    getw    r7, win_streak
+    getb    r8, who_plays
+    getb    r9, champion
     cmplwi  r28, 0
     bgt     .L_13504
     btst    r18, 24

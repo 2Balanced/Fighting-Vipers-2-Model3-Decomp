@@ -78,14 +78,14 @@ func    fx27_set_state
 func    fx27_draw
     enter
     bl      save_regs
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2CCD0
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2CD00
 .L_2CCD0:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2CD00
     mr      r29, r12
@@ -118,7 +118,7 @@ func    fx27_draw_light
     sth     r7, 2(r29)
     b       .L_2CDA0
 .L_2CD60:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2CD78
     addi    r4, r4, 4

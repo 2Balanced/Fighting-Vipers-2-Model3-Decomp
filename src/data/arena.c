@@ -5,8 +5,8 @@
 
    By the number of the stage; the stages without a fight have none. arena_find_visible_walls
    works out each frame which walls the camera sees, from which side, and keeps it in
-   D_581738. The tables of bits say where; they have the first wall once more at their end, so
-   that the walls can be taken in pairs. */
+   arena_view_bits. The tables of bits say where; they have the first wall once more at their
+   end, so that the walls can be taken in pairs. */
 
 /* The models of the floor, of the post in a corner and of a second floor. */
 const Floor D_B1A38[] = {

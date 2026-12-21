@@ -6,7 +6,7 @@ register Player *g asm("r14");
 
 extern int D_ED480[][16], D_ED9C0[][16], D_120D60[];
 extern unsigned char D_120557;
-extern int D_58FD4C;
+extern int main_mode_mask;
 extern void sound_play_game(int);
 
 /* Event 9: plays a voice of the fighter. */
@@ -15,7 +15,7 @@ void event_voice(short a, short b, Event **pp)
     Event *p = *pp;
     int n;
 
-    if (a == b && !(D_58FD4C & 0xC0000)) {
+    if (a == b && !(main_mode_mask & 0xC0000)) {
         if (p->n == 0x15) {
             n = 0xBD5000;
             if (g->no == 0)

@@ -6,8 +6,8 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern void trail_start(unsigned char, int, char *, char *);
-extern unsigned char D_580CAD;
-extern short D_580CA8;
+extern unsigned char zanzou_unit;
+extern short zanzou_end;
 extern char D_2748AC[];
 extern int D_7511C;
 extern int D_75120;
@@ -25,7 +25,7 @@ void zanzou_debug(void)
     save_g2 = g2;
     g2 = (Player *)D_75120;
 
-    trail_start(D_580CAD, D_580CA8, D_2748A0, D_2748AC);
+    trail_start(zanzou_unit, zanzou_end, D_2748A0, D_2748AC);
 
     g = save_g;
     g2 = save_g2;

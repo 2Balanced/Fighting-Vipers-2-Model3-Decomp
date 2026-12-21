@@ -6,7 +6,7 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_5813E8;
+extern float stage_gravity;
 extern JumpCmd *find_move_command(unsigned short, unsigned char);
 extern unsigned short jump_move(int, int);
 extern int set_motion(unsigned short);
@@ -57,7 +57,7 @@ void jump_begin(int a, int b, unsigned char c)
         g->target.x = x;
         g->target.y = y;
         g->target.z = z;
-        g->gravity = D_5813E8;
+        g->gravity = stage_gravity;
     }
     if (b & 0x10000000) {
         jump_set_next(a, b);

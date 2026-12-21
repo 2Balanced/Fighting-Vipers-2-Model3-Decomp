@@ -4,8 +4,8 @@
 
 register Player *g asm("r14");
 
-extern float D_5813E8, D_5817F4, D_5813F8, D_581400;
-extern unsigned char D_581452;
+extern float stage_gravity, coma_step, stage_x, cage_height;
+extern unsigned char round_end;
 extern float ground_height(float, float);
 extern void sound_play_game(int);
 
@@ -30,7 +30,7 @@ void armor_piece_move(ArmorPiece *p)
     if (f & 2) {
         y = h;
     } else {
-        vy -= D_5813E8 * D_5817F4;
+        vy -= stage_gravity * coma_step;
         x += vx;
         y += vy;
         z += vz;
@@ -40,7 +40,7 @@ void armor_piece_move(ArmorPiece *p)
             n = p->bounces;
             n++;
             p->bounces = n;
-            if ((float)__builtin_fabs(vy) < 0.001 || n > 6 || D_581452 == 3) {
+            if ((float)__builtin_fabs(vy) < 0.001 || n > 6 || round_end == 3) {
                 vx = vy = vz = 0;
                 p->flag = f | 2;
             } else {
@@ -51,11 +51,11 @@ void armor_piece_move(ArmorPiece *p)
                 sound_play_game(0xA02E03);
         }
     }
-    lim = D_5813F8 - p->radius;
+    lim = stage_x - p->radius;
     k = -0.4f;
     if (!(f & 8)) {
         if ((float)__builtin_fabs(x) > lim) {
-            if (y < D_581400) {
+            if (y < cage_height) {
                 if (x < 0) {
                     if (!(g->touch & 8)) {
                         vx *= k;
@@ -74,7 +74,7 @@ void armor_piece_move(ArmorPiece *p)
         }
         if (!(f & 8)) {
             if ((float)__builtin_fabs(z) > lim) {
-                if (y < D_581400) {
+                if (y < cage_height) {
                     if (z < 0) {
                         if (!(g->touch & 1)) {
                             vz *= k;

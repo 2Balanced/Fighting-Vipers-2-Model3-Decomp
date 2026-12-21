@@ -2,8 +2,8 @@
 #include "texture.h"
 
 extern int D_2750B8;
-extern TextureQueue D_33BCDC[];
-extern int D_580D30, D_580D24;
+extern TextureQueue texture_queues[];
+extern int first_queue_write, first_queue_read;
 
 /* Notes for the debug window which queues still have something in them. */
 void texture_note_queues(void)
@@ -12,8 +12,8 @@ void texture_note_queues(void)
 
     D_2750B8 = 0;
     for (i = 0; i <= 4; i++)
-        if (D_33BCDC[i].head != D_33BCDC[i].tail)
+        if (texture_queues[i].head != texture_queues[i].tail)
             D_2750B8 |= 1 << i;
-    if (D_580D30 != D_580D24)
+    if (first_queue_write != first_queue_read)
         D_2750B8 |= 0x80000000;
 }

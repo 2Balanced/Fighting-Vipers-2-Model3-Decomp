@@ -1,13 +1,15 @@
 /* FUNC 0x50928 0x414 */
 /* RODATA 0xA2380 */
 /* DATA 0x274A10 */
+#include "pad.h"
 #include "player.h"
 #include "skeleton.h"
 
 register Player *g asm("r14");
 
-extern MotionData D_FF980008[];
-extern int D_274A14, D_3179D0, D_3179D4;
+extern MotionData CROM_MOTIONS[];
+extern int D_274A14;
+extern Pad player_pads[];
 extern float D_274A18;
 extern void player_run_motion(void), player_make_pose(void);
 extern void mot_test_start(MotionTest *);
@@ -18,12 +20,12 @@ unsigned int D_274A10 = 0;
    all motions follow each other (D_274A10). */
 void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
 {
-    MotionData *m = &D_FF980008[a->motion];
+    MotionData *m = &CROM_MOTIONS[a->motion];
 
     a->length = *m[-1].length;
     switch (D_274A10) {
     case 0:
-        if (D_3179D4 & 0x40) {
+        if (player_pads[0].pressed & 0x40) {
             fn();
             mot_test_start(a);
         } else if (a->frame < a->last) {
@@ -35,7 +37,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
         }
         break;
     case 1:
-        if (D_3179D4 & 0x40) {
+        if (player_pads[0].pressed & 0x40) {
             fn();
             mot_test_start(a);
         } else if (a->frame <= a->last) {
@@ -50,7 +52,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
         }
         break;
     case 2:
-        if (D_3179D0 & 0x40) {
+        if (player_pads[0].repeated & 0x40) {
             a->frame += 1.0;
             g->mot_comaf = a->frame;
             g->mot_coma = a->frame;
@@ -64,7 +66,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
         }
         break;
     case 3:
-        if (D_3179D4 & 0x40) {
+        if (player_pads[0].pressed & 0x40) {
             fn();
             mot_test_start(a);
         } else if (a->frame <= a->last) {
@@ -79,7 +81,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
         }
         break;
     case 4:
-        if (D_3179D4 & 0x40) {
+        if (player_pads[0].pressed & 0x40) {
             fn();
             mot_test_start(a);
         } else if (a->frame <= a->length) {

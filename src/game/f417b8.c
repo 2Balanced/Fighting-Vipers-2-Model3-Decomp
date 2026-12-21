@@ -4,8 +4,8 @@
 
 register Player *g asm("r14");
 
-extern int D_58FD4C, D_58FD50;
-extern float D_5813E8;
+extern int main_mode_mask, sub_mode_mask;
+extern float stage_gravity;
 extern float sin_angle(int);
 extern float cos_angle(int);
 extern void player_take_off(int, int);
@@ -19,13 +19,13 @@ void event_push(short a, short b, PushEvent **pp)
     float x, y, z;
 
     p = *pp;
-    if (a == b && !(D_58FD4C & 0xC0000) && !(D_58FD50 & 0x18000)) {
+    if (a == b && !(main_mode_mask & 0xC0000) && !(sub_mode_mask & 0x18000)) {
         v = -p->angle;
         if (g->flag & 0x2000000)
             v = -v;
         v += g->yang;
         x = p->speed * sin_angle(v);
-        y = p->up * D_5813E8;
+        y = p->up * stage_gravity;
         z = p->speed * cos_angle(v);
         g->spd.x = x;
         g->spd.y = y;

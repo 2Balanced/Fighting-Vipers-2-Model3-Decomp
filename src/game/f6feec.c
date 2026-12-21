@@ -1,5 +1,5 @@
 /* FUNC 0x6FEEC 0x3C */
-extern unsigned char D_58145A;
+extern unsigned char who_plays;
 extern void player_clear_play_time(int);
 extern void count_game_time(void);
 
@@ -7,7 +7,7 @@ extern void count_game_time(void);
    branch-free. */
 void count_game_over(void)
 {
-    if (D_58145A == 1)
+    if (who_plays == 1)
         player_clear_play_time(0);
     else
         player_clear_play_time(1);

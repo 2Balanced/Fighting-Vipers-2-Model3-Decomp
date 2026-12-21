@@ -6,25 +6,27 @@
    Eight of them, each with the first bone of its skeleton. They belong to the attract mode and
    to the stages GREAT_BM and AC_CARRIER; demo.c says what they are and how they move. */
 
-extern Object D_329C34[];
-extern Object D_331864[];
-extern Object D_320094[];
-extern Object D_32C760[];
-extern Object D_317A1C[];
-extern Object D_333248[];
-extern Object D_317B00[];
-extern Object D_320178[];
-extern struct Node D_327F5C[];
-extern struct Node D_31FE04[];
-extern struct Node D_334C2C[];
-extern struct Node D_3377BC[];
-extern struct Node D_32FA44[];
-extern struct Node D_3315D4[];
-extern struct Node D_317BE4[];
-extern struct Node D_31FB74[];
+extern Object moving_object_0[];
+extern Object moving_object_1[];
+extern Object moving_object_2[];
+extern Object moving_object_3[];
+extern Object moving_object_4[];
+extern Object moving_object_5[];
+extern Object moving_object_6[];
+extern Object moving_object_7[];
+extern struct Node moving_nodes_0[];
+extern struct Node moving_nodes_1[];
+extern struct Node moving_nodes_2[];
+extern struct Node moving_nodes_3[];
+extern struct Node moving_nodes_4[];
+extern struct Node moving_nodes_5[];
+extern struct Node moving_nodes_6[];
+extern struct Node moving_nodes_7[];
 
 /* The eight objects. */
-Object *D_274DB4[] = {D_329C34, D_331864, D_320094, D_32C760, D_317A1C, D_333248, D_317B00, D_320178};
+Object *D_274DB4[] = {moving_object_0, moving_object_1, moving_object_2, moving_object_3, moving_object_4,
+    moving_object_5, moving_object_6, moving_object_7};
 
 /* The first bone of each. */
-Node *D_274DD4[] = {D_327F5C, D_31FE04, D_334C2C, D_3377BC, D_32FA44, D_3315D4, D_317BE4, D_31FB74};
+Node *D_274DD4[] = {moving_nodes_0, moving_nodes_1, moving_nodes_2, moving_nodes_3, moving_nodes_4,
+    moving_nodes_5, moving_nodes_6, moving_nodes_7};

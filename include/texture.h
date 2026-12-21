@@ -1,4 +1,5 @@
-/* The textures that wait to be loaded: five queues (D_33BCDC), each a ring of 128 entries. */
+/* The textures that wait to be loaded: five queues (texture_queues), each a ring of 128
+   entries. */
 #ifndef TEXTURE_H
 #define TEXTURE_H
 

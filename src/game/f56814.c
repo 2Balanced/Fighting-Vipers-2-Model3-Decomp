@@ -1,9 +1,9 @@
 /* FUNC 0x56814 0x114 */
-extern int D_FFDCB000[];
-extern int D_FFDFA000[], D_3003CC[];
-extern char D_FFF10000[];
-extern int D_580D34, D_580D44;
-extern int D_798000[];
+extern int CROM_MODEL_DATA[];
+extern int CROM_MODEL_NODES[], model_addresses[];
+extern char CROM_MODEL_FILES[];
+extern int next_node, polygon_ram_next;
+extern int dma_buffer[];
 extern int count_nodes();
 extern void relocate_nodes(int, int *, int, int);
 extern void dma_copy_and_wait(int, int *, int);
@@ -14,16 +14,16 @@ void send_model(int n)
 {
     int cnt, src, dst, pos, k;
 
-    cnt = D_FFDCB000[n * 2];
+    cnt = CROM_MODEL_DATA[n * 2];
     if (cnt != 0) {
-        pos = D_580D44;
-        dst = ((D_3003CC[n] & 0xFFFFFF) << 2) | 0x8C000000;
-        src = D_FFDFA000[n] + (int)D_FFF10000;
-        D_580D34 = src;
+        pos = polygon_ram_next;
+        dst = ((model_addresses[n] & 0xFFFFFF) << 2) | 0x8C000000;
+        src = CROM_MODEL_NODES[n] + (int)CROM_MODEL_FILES;
+        next_node = src;
         k = count_nodes(0, 0);
-        relocate_nodes(src, D_798000, pos, k);
-        dma_copy_and_wait(dst, D_798000, k * 10);
-        D_580D44 += cnt;
-        send_words(((pos & 0xFFFFFF) << 2) | 0x98000000, (int *)D_FFDCB000[n * 2 + 1], cnt);
+        relocate_nodes(src, dma_buffer, pos, k);
+        dma_copy_and_wait(dst, dma_buffer, k * 10);
+        polygon_ram_next += cnt;
+        send_words(((pos & 0xFFFFFF) << 2) | 0x98000000, (int *)CROM_MODEL_DATA[n * 2 + 1], cnt);
     }
 }

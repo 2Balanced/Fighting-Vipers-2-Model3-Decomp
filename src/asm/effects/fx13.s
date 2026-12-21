@@ -37,7 +37,7 @@ func    fx13_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_290DC
     getw    r14, D_7511C
@@ -184,14 +184,14 @@ func    fx13_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_293C0
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_29410
 .L_293C0:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_29410
     getw    r14, D_7511C
@@ -224,7 +224,7 @@ func    fx13_draw_flash
     lwzx    r16, r3, r4
     cmpwi   r16, -1
     beq     .L_294D4
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_29478
     addi    r3, r3, 4

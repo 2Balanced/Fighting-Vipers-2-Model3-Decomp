@@ -7,8 +7,8 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
-extern int D_300000[], D_300144[], D_300288[];
+extern int jtag_other_chips;
+extern int jtag_mask_none[], jtag_mask_all[], jtag_zeros[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void jtag_scan();
@@ -37,7 +37,7 @@ int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2
     unsigned int a, lim, bit, mask;
     unsigned char r;
 
-    bit = 1 << (a1 - D_580BEC - 1);
+    bit = 1 << (a1 - jtag_other_chips - 1);
     msg[0] = text;
     r = 0;
     msg[1] = 0;
@@ -59,16 +59,16 @@ int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2
                 if (a == 0x800)
                     continue;
                 in[0] = a | bit;
-                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                 in[0] = a;
-                jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                jtag_scan(out, in, jtag_mask_all, a2, b2, c2, d2, 5, m);
             }
             for (a = 2; a < lim >> 1; a <<= 1) {
                 if (a == 0x800)
                     continue;
                 in[0] = a;
-                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
-                r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
+                r = jtag_scan_compare(out, jtag_zeros, jtag_mask_none, a2, b2, c2, d2, 5, m, in, line);
                 if (r == 1) {
                     test = "Walk 1's";
                     if (mode != 0)
@@ -84,17 +84,17 @@ int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2
                     if (a == 0x800)
                         continue;
                     in[0] = (~a | bit) & mask;
-                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a2, b2, c2, d2, 5, m);
                 }
                 for (a = 2; a < lim >> 1; a <<= 1) {
                     if (a == 0x800)
                         continue;
                     in[0] = ~a & ~bit & mask;
-                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                    r = jtag_scan_compare(out, jtag_zeros, jtag_mask_none, a2, b2, c2, d2, 5, m, in, line);
                     if (r == 1) {
                         test = "Walk 0's";
                         if (mode != 0)

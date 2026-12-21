@@ -9,7 +9,7 @@ extern void mtx_turn_y(int);
 extern void mtx_turn_z(int);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
-extern int D_5819F8;
+extern int vblank_count;
 
 /* Four searchlights far away in the stage TOWER: beams that lean over and turn. */
 void tower_draw_far_lights(void)
@@ -26,7 +26,7 @@ void tower_draw_far_lights(void)
         mtx_push();
         mtx_translate(tbl[i].x, tbl[i].y, tbl[i].z);
         mtx_scale(100.0f, 100.0f, 100.0f);
-        mtx_turn_y(tbl[i].yang + ((unsigned short)D_5819F8 << 7));
+        mtx_turn_y(tbl[i].yang + ((unsigned short)vblank_count << 7));
         mtx_turn_z(0x2000);
         pmg_draw_model(tbl[i].model);
         mtx_pop();

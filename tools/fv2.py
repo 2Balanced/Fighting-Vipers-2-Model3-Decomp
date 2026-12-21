@@ -8,10 +8,13 @@ config/<version>/symbols.txt
       func   a code unit starts here (a function, or an asm routine)
       data   a data unit starts here (inside a code region: data between routines)
       label  a named place inside a unit (a second entry point, a table)
+config/<version>/variables.txt
+    One variable or table per line: address, name, type, what it holds. The address of a
+    variable in memory is nowhere else: no source file defines it.
 Source files under src/ place themselves with comment directives:
     /* FUNC 0xADDR [0xSIZE] */   its .text starts here (size checked when given)
     /* RODATA 0xADDR */          its .rodata goes here (also DATA, SDATA, SBSS, BSS)
-    /* SYM name 0xADDR */        a symbol it needs that symbols.txt does not name
+    /* SYM name 0xADDR */        a symbol it needs that neither list names
     /* FLAGS ... */              cc1 flags in place of the defaults
 """
 import bisect
@@ -79,6 +82,13 @@ class Symbol(NamedTuple):
     size: int       # 0 = unknown (data symbols only)
 
 
+class Variable(NamedTuple):
+    addr: int
+    name: str       # D_<address> while nothing shows what it is for
+    type: str
+    note: str
+
+
 class Source(NamedTuple):
     path: str               # absolute
     rel: str                # relative to src/, forward slashes
@@ -133,6 +143,48 @@ def read_symbols(path=None):
         out.append(s)
     out.sort(key=lambda s: (s.addr, s.kind != "func"))
     return out
+
+
+def read_variables(path=None):
+    """The variables and tables of config/.../variables.txt, in address order."""
+    path = path or os.path.join(CONFIG, "variables.txt")
+    out, seen = [], {}
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        f = line.split(None, 3)
+        if len(f) < 4 or not re.fullmatch(r"[A-Za-z_]\w*", f[1]):
+            raise ValueError(f"{path}:{n}: expected address name type what-it-holds")
+        v = Variable(_int(f[0]), f[1], f[2], f[3].strip())
+        if v.name in seen:
+            raise ValueError(f"{path}:{n}: {v.name} is already on line {seen[v.name]}")
+        if out and v.addr <= out[-1].addr:
+            raise ValueError(f"{path}:{n}: {v.name} is out of order, or its address has two names")
+        m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", v.name)
+        if m and v.name != f"D_{v.addr:X}":
+            raise ValueError(f"{path}:{n}: {v.name} names another address than {v.addr:#x}")
+        seen[v.name] = n
+        out.append(v)
+    return out
+
+
+def read_names():
+    """{name: address} of everything in symbols.txt and variables.txt."""
+    out = {v.name: v.addr for v in read_variables()}
+    for s in read_symbols():
+        if s.name in out:
+            raise ValueError(f"{s.name} is in symbols.txt and in variables.txt")
+        out[s.name] = s.addr
+    return out
+
+
+def address(name, names):
+    """Where a name lies: as the lists say, or as a name made from the address says itself
+    (D_29284C, F_67900). None when neither knows."""
+    if name in names:
+        return names[name]
+    m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", name)
+    return int(m.group(1), 16) if m else None
 
 
 def read_shared(path=None):

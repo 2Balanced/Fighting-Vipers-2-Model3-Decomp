@@ -48,8 +48,8 @@ func    clear_credits
 func    clear_coin_rests
     push    r16
     li      r16, 0
-    putb    r16, D_580F06
-    putb    r16, D_580F07
+    putb    r16, credit_remain1
+    putb    r16, credit_remain2
     pop     r16
     blr
 
@@ -57,8 +57,8 @@ func    clear_coin_rests
 func    clear_coin_bonus
     push    r16
     li      r16, 0
-    putb    r16, D_580F08
-    putb    r16, D_580F09
+    putb    r16, bonus_remain1
+    putb    r16, bonus_remain2
     pop     r16
     blr
 
@@ -66,52 +66,52 @@ func    clear_coin_bonus
 func    clear_coin_pulses
     push    r16
     li      r16, 0
-    putb    r16, D_580F12
-    putb    r16, D_580F13
-    putb    r16, D_580F14
-    putb    r16, D_580F15
+    putb    r16, meter1_pool
+    putb    r16, meter2_pool
+    putb    r16, meter1_wcnt
+    putb    r16, meter2_wcnt
     pop     r16
     blr
 
 # Makes the coins ready: takes over the settings (coin_settings_load) and works out what a coin is
 # worth, by coin_set_rates or, with the setting 0, from the four numbers of the page for the
 # manual setting: coins for a credit, the value of a coin in each chute, coins for a bonus coin
-# (1: none). With chutes that count apart (D_580D7C is 1) both take the value of the first. Clears
-# what was left of coins, bonus and pulses. D_580F0F, how many credits there can be, becomes 24 in
-# region 1, else 9.
+# (1: none). With chutes that count apart (chute_type is 1) both take the value of the first.
+# Clears what was left of coins, bonus and pulses. max_credit, how many credits there can be,
+# becomes 24 in region 1, else 9.
 func    coin_init
     enter
     bl      coin_settings_load
     li      r3, 0
-    putb    r3, D_580F11
-    putb    r3, D_580F05
-    getb    r4, D_580D7C
-    getb    r3, D_580D75
+    putb    r3, service_count
+    putb    r3, coin_came
+    getb    r4, chute_type
+    getb    r3, coin_setting_no
     cmpwi   r3, 0
     beq     .L_3290
     bl      coin_set_rates
     cmpwi   r4, 0
     beq     .L_328C
-    getb    r3, D_580F0C
-    putb    r3, D_580F0D
+    getb    r3, co_rate1
+    putb    r3, co_rate2
 .L_328C:
     b       .L_32E4
 .L_3290:
-    getb    r3, D_580D83
-    putb    r3, D_580F0B
-    getb    r3, D_580D80
-    putb    r3, D_580F0C
+    getb    r3, coin_to_credit_man
+    putb    r3, cr_rate
+    getb    r3, chute1_coin_rate_man
+    putb    r3, co_rate1
     cmpwi   r4, 1
     beq     .L_32C0
-    getb    r3, D_580D7D
+    getb    r3, chute2_coin_rate_man
 .L_32C0:
-    putb    r3, D_580F0D
-    getb    r3, D_580D76
+    putb    r3, co_rate2
+    getb    r3, bonus_adder_man
     cmpwi   r3, 1
     bne     .L_32DC
     li      r3, 0
 .L_32DC:
-    putb    r3, D_580F0E
+    putb    r3, coin_bonus
 .L_32E4:
     bl      clear_coin_rests
     bl      clear_coin_bonus
@@ -122,11 +122,11 @@ func    coin_init
     cmpwi   r3, 1
     beq     .L_3318
     li      r3, 9
-    putb    r3, D_580F0F
+    putb    r3, max_credit
     b       .L_3324
 .L_3318:
     li      r3, 24
-    putb    r3, D_580F0F
+    putb    r3, max_credit
 .L_3324:
     return
 
@@ -136,7 +136,7 @@ func    coin_init
 func    coin_set_rates
     push    r16, r17, r18
     addr    r16, D_110870
-    getb    r17, D_580D75
+    getb    r17, coin_setting_no
     cmpwi   r4, 0
     beq     .L_3368
     addr    r18, D_110860
@@ -146,13 +146,13 @@ func    coin_set_rates
     add     r16, r16, r17
     addi    r16, r16, -1
     lbzu    r17, 1(r16)
-    putb    r17, D_580F0B
+    putb    r17, cr_rate
     lbzu    r17, 1(r16)
-    putb    r17, D_580F0C
+    putb    r17, co_rate1
     lbzu    r17, 1(r16)
-    putb    r17, D_580F0D
+    putb    r17, co_rate2
     lbzu    r17, 1(r16)
-    putb    r17, D_580F0E
+    putb    r17, coin_bonus
     pop     r16, r17, r18
     blr
 
@@ -161,18 +161,18 @@ func    coin_set_rates
 # credit. Then plays the sound of a coin if one is due.
 func    coin_frame
     enter
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 20                          # TEST_INT
     beq     .L_344C
     cmpwi   r3, 21                          # TEST_DSP
     beq     .L_344C
-    getw    r3, D_580EB8
+    getw    r3, irq_buttons_released
     btst    r3, 0
     bne     .L_3448
     btst    r3, 1
     bne     .L_3448
-    getb    r4, D_580F10
-    getw    r3, D_580EB0
+    getb    r4, service_sw_time
+    getw    r3, irq_buttons
     btst    r3, 3
     bne     .L_3414
     btst    r3, 30
@@ -181,23 +181,23 @@ func    coin_frame
     cmpwi   r4, 7
     bge     .L_344C
     addi    r4, r4, 1
-    putb    r4, D_580F10
+    putb    r4, service_sw_time
     cmpwi   r4, 7
     bne     .L_344C
     bl      coin_service
     b       .L_344C
 .L_3438:
     li      r4, 0
-    putb    r4, D_580F10
+    putb    r4, service_sw_time
     b       .L_344C
 .L_3448:
     bl      coin_insert
 .L_344C:
-    getb    r3, D_580E33
+    getb    r3, coin_sound_wanted
     cmpwi   r3, 0
     beq     .L_346C
     li      r3, 0
-    putb    r3, D_580E33
+    putb    r3, coin_sound_wanted
     bl      play_coin_sound
 .L_346C:
     return
@@ -205,8 +205,8 @@ func    coin_frame
 # Gives a credit for the service button.
 func    coin_service
     enter
-    getb    r3, D_580D75
-    geth    r0, D_580D7C, r2
+    getb    r3, coin_setting_no
+    geth    r0, chute_type, r2
     cmpwi   r0, 1
     bne     .L_34AC
     addis   r3, r3, D_110860@ha
@@ -215,18 +215,18 @@ func    coin_service
 .L_34AC:
     cmpwi   r3, 27
     beq     .L_3588
-    getb    r3, D_580F11
+    getb    r3, service_count
     cmpwi   r3, 9
     bge     .L_3588
-    getb    r3, D_580F11
+    getb    r3, service_count
     addi    r3, r3, 1
-    putb    r3, D_580F11
+    putb    r3, service_count
     li      r3, 1
-    putb    r3, D_580F05
+    putb    r3, coin_came
     li      r4, 0
     addr    r7, D_11F024
     lbz     r5, 0x180(r7)
-    getb    r6, D_580F0F
+    getb    r6, max_credit
     cmpw    r5, r6
     bge     .L_3530
     lwz     r3, 0x17C(r7)
@@ -236,12 +236,12 @@ func    coin_service
     cmpw    r5, r6
     blt     .L_3528
     li      r3, 0
-    putb    r3, D_580F06
+    putb    r3, credit_remain1
 .L_3528:
     stb     r5, 0x180(r7)
     li      r4, 1
 .L_3530:
-    getb    r3, D_580D7C
+    getb    r3, chute_type
     cmpwi   r3, 1
     bne     .L_3578
     lbz     r5, 0x181(r7)
@@ -254,7 +254,7 @@ func    coin_service
     cmpw    r5, r6
     blt     .L_3570
     li      r3, 0
-    putb    r3, D_580F07
+    putb    r3, credit_remain2
 .L_3570:
     stb     r5, 0x181(r7)
     li      r4, 1
@@ -275,28 +275,28 @@ func    coin_insert
     push    r19, r20, r21, r22
     push    r23, r24
     li      r9, 0
-    putb    r9, D_580F11
+    putb    r9, service_count
     li      r9, 1
-    putb    r9, D_580F05
+    putb    r9, coin_came
     li      r24, 0
-    getb    r17, D_580F0F
-    getb    r18, D_580F0B
-    getb    r19, D_580D7C
-    getb    r20, D_580F0E
-    getb    r23, D_580D75
+    getb    r17, max_credit
+    getb    r18, cr_rate
+    getb    r19, chute_type
+    getb    r20, coin_bonus
+    getb    r23, coin_setting_no
     cmpwi   r19, 1
     bne     .L_3628
     addis   r23, r23, D_110860@ha
     addi    r23, r23, D_110860@l
     lbz     r23, 0(r23)
 .L_3628:
-    getw    r16, D_580EB8
+    getw    r16, irq_buttons_released
     btst    r16, 0
     beq     .L_3714
     li      r24, 1
-    getb    r9, D_580F12
+    getb    r9, meter1_pool
     addi    r9, r9, 1
-    putb    r9, D_580F12
+    putb    r9, meter1_pool
     addr    r10, D_11F024
     lwz     r9, 0x170(r10)
     addi    r9, r9, 1
@@ -307,9 +307,9 @@ func    coin_insert
     mr      r21, r9
     cmpw    r9, r17
     bge     .L_3714
-    getb    r3, D_580F0C
-    getb    r4, D_580F08
-    getb    r5, D_580F06
+    getb    r3, co_rate1
+    getb    r4, bonus_remain1
+    getb    r5, credit_remain1
     mr      r6, r21
     mr      r7, r18
     mr      r8, r20
@@ -318,18 +318,18 @@ func    coin_insert
     blt     .L_36E4
     mr      r6, r17
     li      r9, 0
-    putb    r9, D_580F08
-    putb    r9, D_580F06
+    putb    r9, bonus_remain1
+    putb    r9, credit_remain1
     mr      r4, r9
     mr      r5, r9
     cmpwi   r19, 1
     beq     .L_36E4
-    putb    r9, D_580F09
-    putb    r9, D_580F07
+    putb    r9, bonus_remain2
+    putb    r9, credit_remain2
 .L_36E4:
     addr    r10, D_11F024
-    putb    r4, D_580F08
-    putb    r5, D_580F06
+    putb    r4, bonus_remain1
+    putb    r5, credit_remain1
     stb     r6, 0x180(r10)
     lwz     r9, 0x178(r10)
     subf    r22, r21, r6
@@ -344,30 +344,30 @@ func    coin_insert
     lwz     r9, 0x174(r10)
     addi    r9, r9, 1
     stw     r9, 0x174(r10)
-    getb    r3, D_580F0D
-    getb    r22, D_580F0C
+    getb    r3, co_rate2
+    getb    r22, co_rate1
     cmpw    r3, r22
     bne     .L_3764
-    getb    r9, D_580F12
+    getb    r9, meter1_pool
     addi    r9, r9, 1
-    putb    r9, D_580F12
+    putb    r9, meter1_pool
     b       .L_3778
 .L_3764:
-    getb    r9, D_580F13
+    getb    r9, meter2_pool
     addi    r9, r9, 1
-    putb    r9, D_580F13
+    putb    r9, meter2_pool
 .L_3778:
     cmpwi   r23, 27
     beq     .L_3860
     cmpwi   r19, 1
     beq     .L_37A0
-    getb    r4, D_580F08
-    getb    r5, D_580F06
+    getb    r4, bonus_remain1
+    getb    r5, credit_remain1
     lbz     r9, 0x180(r10)
     b       .L_37B4
 .L_37A0:
-    getb    r4, D_580F09
-    getb    r5, D_580F07
+    getb    r4, bonus_remain2
+    getb    r5, credit_remain2
     lbz     r9, 0x181(r10)
 .L_37B4:
     mr      r21, r9
@@ -385,22 +385,22 @@ func    coin_insert
     mr      r5, r9
     cmpwi   r19, 1
     beq     .L_3800
-    putb    r9, D_580F08
-    putb    r9, D_580F06
+    putb    r9, bonus_remain1
+    putb    r9, credit_remain1
 .L_3800:
-    putb    r9, D_580F09
-    putb    r9, D_580F07
+    putb    r9, bonus_remain2
+    putb    r9, credit_remain2
 .L_3810:
     addr    r10, D_11F024
     cmpwi   r19, 1
     beq     .L_3838
-    putb    r4, D_580F08
-    putb    r5, D_580F06
+    putb    r4, bonus_remain1
+    putb    r5, credit_remain1
     stb     r6, 0x180(r10)
     b       .L_384C
 .L_3838:
-    putb    r4, D_580F09
-    putb    r5, D_580F07
+    putb    r4, bonus_remain2
+    putb    r5, credit_remain2
     stb     r6, 0x181(r10)
 .L_384C:
     lwz     r9, 0x178(r10)
@@ -446,53 +446,53 @@ func    coin_counter_pulse
     enter
     stw     r16, 4(r1)
     stw     r17, 8(r1)
-    getb    r16, D_580F04
+    getb    r16, board_outputs
     li      r17, 0
-    getb    r3, D_580F14
+    getb    r3, meter1_wcnt
     cmpwi   r3, 0
     bne     .L_3948
-    getb    r4, D_580F12
+    getb    r4, meter1_pool
     cmpwi   r4, 0
     beq     .L_3970
     ori     r16, r16, 0x1
     li      r17, 1
     addi    r4, r4, -1
-    putb    r4, D_580F12
+    putb    r4, meter1_pool
 .L_3948:
     addi    r3, r3, 1
     cmpwi   r3, 14
     ble     .L_3958
     li      r3, 0
 .L_3958:
-    putb    r3, D_580F14
+    putb    r3, meter1_wcnt
     cmpwi   r3, 7
     bne     .L_3970
     rlwinm  r16, r16, 0, 0xFFFFFFFE
     li      r17, 1
 .L_3970:
-    getb    r3, D_580F15
+    getb    r3, meter2_wcnt
     cmpwi   r3, 0
     bne     .L_39A4
-    getb    r4, D_580F13
+    getb    r4, meter2_pool
     cmpwi   r4, 0
     beq     .L_39CC
     ori     r16, r16, 0x2
     li      r17, 1
     addi    r4, r4, -1
-    putb    r4, D_580F13
+    putb    r4, meter2_pool
 .L_39A4:
     addi    r3, r3, 1
     cmpwi   r3, 14
     ble     .L_39B4
     li      r3, 0
 .L_39B4:
-    putb    r3, D_580F15
+    putb    r3, meter2_wcnt
     cmpwi   r3, 7
     bne     .L_39CC
     rlwinm  r16, r16, 0, ~0x2
     li      r17, 1
 .L_39CC:
-    putb    r16, D_580F04
+    putb    r16, board_outputs
     lwz     r17, 8(r1)
     lwz     r16, 4(r1)
     return
@@ -502,8 +502,8 @@ func    coin_counter_pulse
 func    credit_take
     enter
     addr    r9, D_11F024
-    getb    r6, D_580D75
-    getb    r7, D_580D7C
+    getb    r6, coin_setting_no
+    getb    r7, chute_type
     cmpwi   r7, 1
     bne     .L_3A24
     addis   r6, r6, D_110860@ha
@@ -524,10 +524,10 @@ func    credit_take
 .L_3A4C:
     lbz     r7, 0x180(r9)
 .L_3A50:
-    getb    r8, D_580D7A
+    getb    r8, credit_to_start
     cmpwi   r5, 0
     beq     .L_3A68
-    getb    r8, D_580D78
+    getb    r8, credit_to_continue
 .L_3A68:
     cmpw    r7, r8
     blt     .L_3A80
@@ -545,12 +545,12 @@ func    credit_take
 func    credit_sub
     enter
     addr    r9, D_11F024
-    getb    r8, D_580D7A
+    getb    r8, credit_to_start
     cmpwi   r5, 0
     beq     .L_3AC0
-    getb    r8, D_580D78
+    getb    r8, credit_to_continue
 .L_3AC0:
-    getb    r6, D_580D7C
+    getb    r6, chute_type
     cmpwi   r6, 1
     bne     .L_3AE8
     cmpwi   r3, 1
@@ -570,7 +570,7 @@ func    credit_sub
 func    coin_sound_on
     push    r16
     li      r16, 1
-    putb    r16, D_580E33
+    putb    r16, coin_sound_wanted
     pop     r16
     blr
 
@@ -578,7 +578,7 @@ func    coin_sound_on
 func    coin_sound_off
     push    r16
     li      r16, 0
-    putb    r16, D_580E33
+    putb    r16, coin_sound_wanted
     pop     r16
     blr
 

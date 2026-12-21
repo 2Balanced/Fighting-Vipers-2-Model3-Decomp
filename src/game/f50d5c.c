@@ -3,7 +3,7 @@
 
 extern int D_115768;
 extern Player *D_7511C;
-extern HitPlace *D_580CB0;
+extern HitPlace *point_shown;
 
 register Player *g asm("r14");
 
@@ -11,5 +11,5 @@ register Player *g asm("r14");
 void set_point_shown(void)
 {
     g = D_7511C;
-    D_580CB0 = &g->places[D_115768];
+    point_shown = &g->places[D_115768];
 }

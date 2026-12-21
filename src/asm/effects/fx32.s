@@ -100,7 +100,7 @@ func    fx32_draw_film
     sth     r4, 2(r12)
     b       .L_2E9B0
 .L_2E990:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2E9A8
     addi    r4, r4, 4

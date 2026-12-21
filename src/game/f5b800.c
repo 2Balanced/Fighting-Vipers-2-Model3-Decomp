@@ -3,8 +3,8 @@
 #include "player.h"
 
 extern Player *D_7511C, *D_75120;
-extern unsigned char D_58FD98, D_58FD99, D_58FDB3, D_58FDA3, D_279655;
-extern int D_58FD5C, D_274634;
+extern unsigned char main_mode, sub_mode, adv_page, sko_state, D_279655;
+extern int game_para_disp, D_274634;
 extern void glow_super_ko_page_colors(void), load_demo_colors(void), load_adv_page_colors(void),
     load_adv_colors(void), load_select_colors(void), flicker_course_colors(void);
 extern void load_fight_colors(void), load_fighter_name_colors(Player *, Player *), fight_status_reset(void),
@@ -23,15 +23,15 @@ void send_mode_colors(void)
     Player *a = D_7511C;
     Player *b = D_75120;
 
-    switch (D_58FD98) {
+    switch (main_mode) {
     case 3:
-        if (D_58FD99 == 0xA) {
-            if (D_58FDB3 == 2)
+        if (sub_mode == 0xA) {
+            if (adv_page == 2)
                 glow_super_ko_page_colors();
-        } else if (D_58FD99 == 0xB) {
+        } else if (sub_mode == 0xB) {
             load_demo_colors();
             D_274634 = 0;
-        } else if (D_58FD99 == 9) {
+        } else if (sub_mode == 9) {
             load_adv_page_colors();
             D_274634 = 0;
         } else {
@@ -44,9 +44,9 @@ void send_mode_colors(void)
         D_274634 = 0;
         break;
     case 7:
-        if (D_58FD5C & 0x4000)
+        if (game_para_disp & 0x4000)
             flicker_course_colors();
-        switch (D_58FD99) {
+        switch (sub_mode) {
         case 2:
             load_fight_colors();
             load_fighter_name_colors(a, b);
@@ -57,7 +57,7 @@ void send_mode_colors(void)
             load_energy_bar_colors();
             break;
         case 14:
-            switch (D_58FDA3) {
+            switch (sko_state) {
             case 3:
                 load_super_ko_colors();
                 D_274634 = 0;

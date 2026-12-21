@@ -2,7 +2,7 @@
 /* DATA 0x11094C */
 # Display list: frame, views and lights
 #
-# This is the display library, PMG in its own error messages. Its state (D_5810C0 and what
+# This is the display library, PMG in its own error messages. Its state (pmg_flags and what
 # follows) has the view, the window, the light, the fog; each change sets a flag, and the next
 # node takes it over. The list of a frame is put together in RAM between pmg_begin_frame and
 # pmg_end_frame, and then goes to the Real3D board by DMA. The table of the levels of detail says
@@ -17,9 +17,9 @@
 func    pmg_init
     enter
     li      r10, 0
-    putw    r10, D_580F98
-    addr    r10, D_7D8010
-    putw    r10, D_580F9C
+    putw    r10, pmg_frame_no
+    addr    r10, display_list
+    putw    r10, pmg_ram
     bl      mtx_push
     addr    r3, D_4EAC
     bl      mtx_load
@@ -29,37 +29,37 @@ func    pmg_init
     bl      pmg_send_lod_table
     bl      pmg_clear_nodes
     li32    r10, 0x804DA8
-    putw    r10, D_580FB4
+    putw    r10, pmg_lists
     li32    r10, 0x8058A8
-    putw    r10, D_580FB8
+    putw    r10, pmg_lists+4
     li32    r10, 0x805BA8
-    putw    r10, D_580FBC
+    putw    r10, pmg_lists+8
     li32    r10, 0x805CA8
-    putw    r10, D_580FC0
+    putw    r10, pmg_lists+12
     li32    r10, 0x805CE8
-    putw    r10, D_580FC4
+    putw    r10, pmg_lists+16
     li32    r10, 0x805D28
-    putw    r10, D_580FC8
+    putw    r10, pmg_lists+20
     li32    r10, 0x805D68
-    putw    r10, D_580FCC
+    putw    r10, pmg_lists+24
     li32    r10, 0x805DA8
-    putw    r10, D_580FD0
+    putw    r10, pmg_lists+28
     li32    r10, 0x805DA8
-    putw    r10, D_580FD4
+    putw    r10, pmg_lists+32
     li32    r10, 0x805DA8
-    putw    r10, D_580FD8
+    putw    r10, pmg_lists+36
     li32    r10, 0x805DA8
-    putw    r10, D_580FDC
+    putw    r10, pmg_lists+40
     li32    r10, 0x805DA8
-    putw    r10, D_580FE0
+    putw    r10, pmg_lists+44
     li32    r10, 0x805DA8
-    putw    r10, D_580FE4
+    putw    r10, pmg_lists+48
     li32    r10, 0x805DA8
-    putw    r10, D_580FE8
+    putw    r10, pmg_lists+52
     li32    r10, 0x805DA8
-    putw    r10, D_580FEC
+    putw    r10, pmg_lists+56
     li32    r10, 0x805DA8
-    putw    r10, D_580FF0
+    putw    r10, pmg_lists+60
     bl      pmg_init_viewport
     bl      pmg_set_defaults
     return
@@ -69,80 +69,80 @@ func    pmg_set_defaults
     enter
     bl      mtx_push
     bl      mtx_identity
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     bl      mtx_pop
-    flag_off D_5810C0, 19
+    flag_off pmg_flags, 19
     li      r3, 0
-    flag_on D_5810C0, 29
+    flag_on pmg_flags, 29
     putw    r3, D_5810C8
     li      r3, 0
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     li      r3, 0
-    flag_on D_5810C0, 29
+    flag_on pmg_flags, 29
     putw    r3, D_5810CC
     li      r3, 0
-    flag_on D_5810C0, 29
+    flag_on pmg_flags, 29
     putw    r3, D_5810D0
     li      r3, 0
-    flag_on D_5810C0, 29
+    flag_on pmg_flags, 29
     putw    r3, D_5810D4
     li      r3, 0x4000
-    flag_on D_5810C0, 28
-    flag_off D_5810C0, 30
-    putw    r3, D_5810D8
-    getw    r3, D_580E2C
+    flag_on pmg_flags, 28
+    flag_off pmg_flags, 30
+    putw    r3, view_angle
+    getw    r3, tile_version
     btst    r3, 1
     beq     .L_4C84
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     getf    f3, D_11094C                    # 638.0
     getf    f4, D_110950                    # 480.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     b       .L_4CD0
 .L_4C84:
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     getf    f3, D_110954                    # 496.0
     getf    f4, D_110958                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
 .L_4CD0:
     lfs     f1, FLT_1(0)
-    flag_on D_5810C0, 26
-    putf    f1, D_5810FC
+    flag_on pmg_flags, 26
+    putf    f1, light_direct
     lfs     f1, FLT_1(0)
     getf    f2, D_11095C                    # -2.0
     lfs     f3, FLT_1(0)
-    flag_on D_5810C0, 25
-    putf    f1, D_581100
-    putf    f2, D_581104
-    putf    f3, D_581108
+    flag_on pmg_flags, 25
+    putf    f1, light_dir_x
+    putf    f2, light_dir_y
+    putf    f3, light_dir_z
     lfs     f1, FLT_HALF(0)
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    flag_on D_5810C0, 24
+    flag_on pmg_flags, 24
     putf    f1, D_581110
     putf    f2, D_58110C
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581138
-    putf    f2, D_58113C
+    flag_on pmg_flags, 24
+    putf    f1, fog_scroll_atten
+    putf    f2, fog_scroll_density
     li      r3, 0
     li      r4, 0
     li      r5, 16
@@ -151,30 +151,30 @@ func    pmg_set_defaults
     getf    f2, D_110964                    # 200.0
     getf    f3, D_110968                    # 0.125
     getf    f4, D_11096C                    # 0.125
-    flag_on D_5810C0, 24
-    putw    r3, D_581128
-    putw    r4, D_58112C
-    putw    r5, D_581120
-    putw    r6, D_58111C
-    putf    f1, D_581118
-    putf    f2, D_581114
-    putf    f3, D_581130
-    putf    f4, D_581124
+    flag_on pmg_flags, 24
+    putw    r3, spot_color
+    putw    r4, spot_fog_color
+    putw    r5, spot_xsize
+    putw    r6, spot_ysize
+    putf    f1, spot_x
+    putf    f2, spot_y
+    putf    f3, spot_start
+    putf    f4, spot_extent
     li      r3, 255
     li      r4, 255
     li      r5, 255
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
     lis     r3, 0x2000
-    putw    r3, D_58107C
+    putw    r3, pmg_color_table
     return
 
 table   D_4EAC
@@ -186,40 +186,40 @@ table   D_4EAC
 # Starts the display list of a frame.
 func    pmg_begin_frame
     enter
-    getw    r3, D_580F98
+    getw    r3, pmg_frame_no
     cmpwi   r3, 1
     beq     .L_4F18
     li      r10, 1
-    putw    r10, D_580F98
-    addr    r10, D_7D8010
-    putw    r10, D_580F9C
+    putw    r10, pmg_frame_no
+    addr    r10, display_list
+    putw    r10, pmg_ram
     b       .L_4F34
 .L_4F18:
     li      r10, 0
-    putw    r10, D_580F98
-    addr    r10, D_7D8010
-    putw    r10, D_580F9C
+    putw    r10, pmg_frame_no
+    addr    r10, display_list
+    putw    r10, pmg_ram
 .L_4F34:
-    getw    r3, D_580FB0
-    putw    r3, D_581284
+    getw    r3, pmg_matrix_no
+    putw    r3, pmg_old_next_matrix
     li      r10, 0
-    putw    r10, D_580FA0
+    putw    r10, pmg_depth
     li      r10, 1
-    putw    r10, D_580FAC
+    putw    r10, pmg_next_view
     li      r10, 33
-    putw    r10, D_580FB0
+    putw    r10, pmg_matrix_no
     lis     r10, 0x80
-    putw    r10, D_580FA4
+    putw    r10, pmg_next_viewport
     li32    r10, 0x800B40
-    putw    r10, D_580FA8
+    putw    r10, pmg_next_node
     li      r10, 0
-    putw    r10, D_581290
+    putw    r10, pmg_node_scale
     lfs     f10, FLT_1(0)
-    putf    f10, D_58129C
-    addr    r3, D_58129C
-    putw    r3, D_58128C
-    addr    r2, D_580FB4
-    addr    r10, D_580FF4
+    putf    f10, pmg_scale_stack
+    addr    r3, pmg_scale_stack
+    putw    r3, pmg_scale_sp
+    addr    r2, pmg_lists
+    addr    r10, pmg_next_list
     mr      r2, r2
     mr      r10, r10
     li      r9, 16
@@ -230,9 +230,9 @@ func    pmg_begin_frame
     addi    r10, r10, 4
     addic.  r9, r9, -1
     bne     .L_4FC8
-    getw    r3, D_5810C0
+    getw    r3, pmg_flags
     rlwinm  r3, r3, 0, 0x7FFFFFFF
-    putw    r3, D_5810C0
+    putw    r3, pmg_flags
     return
 
 # Ends the frame: closes its last node, makes a list of what has to go to the Real3D board (nodes,
@@ -241,33 +241,33 @@ func    pmg_begin_frame
 # for ever.
 func    pmg_end_frame
     enter
-    getw    r3, D_5810C0
+    getw    r3, pmg_flags
     btst    r3, 31
     bne     .L_5024
     bl      pmg_open_node
 .L_5024:
     bl      pmg_close_node
-    getw    r6, D_580FA4
+    getw    r6, pmg_next_viewport
     addi    r6, r6, -58
     lis     r3, 0x100
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     addi    r2, r6, 1
     rlwinm  r2, r2, 2, 0xFDFFFFFF
     stwbrx  r3, r2, r0
-    getw    r3, D_5810C0
+    getw    r3, pmg_flags
     btst    r3, 19
     beq     .L_506C
-    getw    r3, D_581284
-    putw    r3, D_580FB0
+    getw    r3, pmg_old_next_matrix
+    putw    r3, pmg_matrix_no
 .L_506C:
     bl      pmg_copy_begin
     lis     r4, 0x80
-    getw    r3, D_580FA4
+    getw    r3, pmg_next_viewport
     subf    r3, r4, r3
     bl      pmg_copy_add
     push    r16, r17, r18, r19
-    getw    r3, D_580F98
-    addr    r16, D_581080
+    getw    r3, pmg_frame_no
+    addr    r16, pmg_lod_changed
     mulli   r3, r3, 32
     add     r16, r16, r3
     li      r17, 0
@@ -292,13 +292,13 @@ func    pmg_end_frame
     beq     .L_5164
     mr      r4, r3
     mulli   r3, r3, 32
-    addr    r5, D_30A00C
+    addr    r5, lod_table
     add     r5, r5, r3
     mulli   r3, r4, 8
     li32    r4, 0x800740
     add     r4, r4, r3
     push    r4
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r4, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r5
@@ -317,20 +317,20 @@ func    pmg_end_frame
 .L_5164:
     pop     r16, r17, r18, r19
     li32    r4, 0x802A80
-    getw    r3, D_580FAC
+    getw    r3, pmg_next_view
     mulli   r3, r3, 12
     bl      pmg_copy_add
     li32    r4, 0x802C0C
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     addi    r3, r3, -33
     mulli   r3, r3, 12
     bl      pmg_copy_add
     li32    r4, 0x800B40
-    getw    r3, D_580FA8
+    getw    r3, pmg_next_node
     subf    r3, r4, r3
     bl      pmg_copy_add
-    addr    r7, D_580FB4
-    addr    r8, D_580FF4
+    addr    r7, pmg_lists
+    addr    r8, pmg_next_list
     li      r9, 16
 .L_51D8:
     lwz     r4, 0(r7)
@@ -343,13 +343,13 @@ func    pmg_end_frame
     bne-    .L_51D8
     bl      pmg_copy_end
     li32    r3, 0x176A0
-    getw    r4, D_580F9C
+    getw    r4, pmg_ram
     add     r3, r3, r4
     bl      dma_run
     bl      dma_wait
     li      r3, 2
     ccall   real3d_flush
-    getw    r3, D_580FA4
+    getw    r3, pmg_next_viewport
     li32    r4, 0x800740
     cmpw    r3, r4
     ble     .L_5254
@@ -358,7 +358,7 @@ func    pmg_end_frame
 .L_5250:
     b       .L_5250
 .L_5254:
-    getw    r3, D_580FA8
+    getw    r3, pmg_next_node
     li32    r4, 0x802A80
     cmpw    r3, r4
     ble     .L_5280
@@ -367,7 +367,7 @@ func    pmg_end_frame
 .L_527C:
     b       .L_527C
 .L_5280:
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     li      r4, 750
     cmpw    r3, r4
     ble     .L_52A8
@@ -377,9 +377,9 @@ func    pmg_end_frame
     b       .L_52A4
 .L_52A8:
     li32    r3, 0x17DD4
-    getw    r4, D_580F9C
+    getw    r4, pmg_ram
     add     r3, r3, r4
-    getw    r4, D_581074
+    getw    r4, pmg_copy_next
     cmpw    r4, r3
     ble     .L_52E0
     addr    r3, D_74BE6                     # "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
@@ -387,8 +387,8 @@ func    pmg_end_frame
 .L_52DC:
     b       .L_52DC
 .L_52E0:
-    addr    r7, D_580FF4
-    addr    r8, D_580FB8
+    addr    r7, pmg_next_list
+    addr    r8, pmg_lists+4
     li      r9, 15
 .L_52F4:
     lwz     r3, 0(r7)
@@ -411,7 +411,7 @@ func    pmg_end_frame
 .L_535C:
     addic.  r9, r9, -1
     bne-    .L_52F4
-    getw    r3, D_581030
+    getw    r3, pmg_next_list+60
     li32    r4, 0x805DA8
     cmpw    r3, r4
     ble     .L_5390
@@ -425,9 +425,9 @@ func    pmg_end_frame
 # Starts a list of copies to the Real3D board.
 func    pmg_copy_begin
     li32    r3, 0x176A0
-    getw    r4, D_580F9C
+    getw    r4, pmg_ram
     add     r3, r3, r4
-    putw    r3, D_581074
+    putw    r3, pmg_copy_next
     blr
 
 # Adds a copy to the list.
@@ -435,13 +435,13 @@ func    pmg_copy_add
     cmpwi   r3, 0
     beq     .L_5418
     mr      r5, r4
-    getw    r6, D_581074
+    getw    r6, pmg_copy_next
     rlwinm  r4, r4, 0, ~0x800000
     slwi    r3, r3, 2
     slwi    r4, r4, 2
     slwi    r5, r5, 2
     oris    r3, r3, 0xC000
-    getw    r2, D_580F9C
+    getw    r2, pmg_ram
     add     r4, r4, r2
     oris    r5, r5, 0x8C00
     stwbrx  r3, 0, r6
@@ -450,29 +450,29 @@ func    pmg_copy_add
     addi    r6, r6, 4
     stwbrx  r5, 0, r6
     addi    r6, r6, 4
-    putw    r6, D_581074
+    putw    r6, pmg_copy_next
 .L_5418:
     blr
 
 # Puts the end mark after the list.
 func    pmg_copy_end
-    getw    r3, D_581074
+    getw    r3, pmg_copy_next
     lis     r4, 0x9808
     stwbrx  r4, 0, r3
     addi    r3, r3, 4
     li      r4, 1
     stwbrx  r4, 0, r3
     addi    r3, r3, 4
-    putw    r3, D_581074
+    putw    r3, pmg_copy_next
     blr
 
 # Puts the whole table of the levels of detail into the display list and marks its 128 entries as
 # changed, so that pmg_end_frame sends them.
 func    pmg_send_lod_table
-    addr    r5, D_30A00C
-    getw    r3, D_580C88
+    addr    r5, lod_table
+    getw    r3, lod_count
     li32    r6, 0x800740
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r6, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r5
@@ -484,8 +484,8 @@ func    pmg_send_lod_table
     addi    r2, r2, 4
     addic.  r9, r9, -1
     bne     .L_5478
-    addr    r3, D_581080
-    addr    r4, D_5810A0
+    addr    r3, pmg_lod_changed
+    addr    r4, pmg_lod_changed+32
     li      r6, 0
 .L_54A4:
     rlwinm  r0, r6, 29, 0x1FFFFFFC
@@ -532,7 +532,7 @@ func    pmg_set_lod
     fsel    f8, f0, f8, f10
     fdivs   f8, f9, f8
     mr      r6, r3
-    addr    r3, D_581080
+    addr    r3, pmg_lod_changed
     rlwinm  r0, r6, 29, 0x1FFFFFFC
     lwzx    r2, r3, r0
     rlwnm   r2, r2, r6, 0xFFFFFFFF
@@ -541,7 +541,7 @@ func    pmg_set_lod
     rlwnm   r2, r2, r6, 0xFFFFFFFF
     stwx    r2, r3, r0
     neg     r6, r6
-    addr    r3, D_5810A0
+    addr    r3, pmg_lod_changed+32
     rlwinm  r0, r6, 29, 0x1FFFFFFC
     lwzx    r2, r3, r0
     rlwnm   r2, r2, r6, 0xFFFFFFFF
@@ -551,7 +551,7 @@ func    pmg_set_lod
     stwx    r2, r3, r0
     neg     r6, r6
     mulli   r6, r6, 32
-    addr    r3, D_30A00C
+    addr    r3, lod_table
     add     r3, r3, r6
     addi    r1, r1, -32
     mr      r4, r1
@@ -580,11 +580,11 @@ func    pmg_set_lod
 # not 32 on the way to it. Nothing calls it.
 func    pmg_send_lod
     mulli   r6, r3, 8
-    addr    r4, D_30A00C
+    addr    r4, lod_table
     add     r4, r4, r6
     li32    r3, 0x800740
     add     r3, r3, r6
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r3, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r4
@@ -598,13 +598,14 @@ func    pmg_send_lod
     bne     .L_562C
     blr
 
-# Pushes the library's state on its stack (top in D_5900CC). Stops for ever if the stack is full.
+# Pushes the library's state on its stack (top in pmg_stack_top). Stops for ever if the stack is
+# full.
 func    pmg_push_state
     push    r3
     mfctr   r0
     stw     r0, 4(r1)
     getw    r3, D_125520
-    addr    r2, D_5900CC
+    addr    r2, pmg_stack_top
     lwz     r0, 0(r2)
     subf    r0, r3, r0
     cmpw    r0, r2
@@ -614,7 +615,7 @@ func    pmg_push_state
     mtctr   r3
     mr      r3, r0
     addi    r3, r3, -4
-    addr    r2, D_5810C0
+    addr    r2, pmg_flags
     addi    r2, r2, -4
 .L_5698:
     lwzu    r0, 4(r2)
@@ -635,23 +636,23 @@ func    pmg_pop_state
     stw     r0, 4(r1)
     mflr    r0
     stw     r0, 8(r1)
-    addr    r2, D_5900CC
+    addr    r2, pmg_stack_top
     lwz     r0, 0(r2)
-    addr    r2, D_591D10
+    addr    r2, pmg_stack_end
     cmpw    r0, r2
     bgt     .L_5778
     getw    r3, D_125524
     mtctr   r3
-    getw    r3, D_5900CC
+    getw    r3, pmg_stack_top
     addi    r3, r3, -4
-    addr    r2, D_5810C0
+    addr    r2, pmg_flags
     addi    r2, r2, -4
 .L_5714:
     lwzu    r0, 4(r3)
     stwu    r0, 4(r2)
     bdnz    .L_5714
     addi    r3, r3, 4
-    putw    r3, D_5900CC
+    putw    r3, pmg_stack_top
     pmg_node
     lwz     r0, 8(r1)
     mtlr    r0

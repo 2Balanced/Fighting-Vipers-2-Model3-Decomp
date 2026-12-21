@@ -15,70 +15,70 @@
 # Last step of the test of the video memory: the same as cpu_test_end.
 func    video_test_end
     enter
-    getw    r3, D_580EB4
+    getw    r3, irq_buttons_pressed
     btst    r3, 2
     bne     .L_EF30
     btst    r3, 31
     beq     .L_EF48
 .L_EF30:
     li      r3, 0
-    putb    r3, D_58FDB6
-    setb    D_58FD9B, 0
+    putb    r3, test_step
+    setb    sub_mode_request, 0
 .L_EF48:
     return
 
-# The test mode's states 6 to 51 (D_58FD9B; the jumps are in D_245D4). 6 and 7 test the chips of
-# the board and wait for the test button. The others go in pairs: one prepares a screen and steps
-# on, the next runs it in every frame. 8 is the input test, 10 the output test, 12 the sound test,
-# 14 the C.R.T. test, 16 the clock, 18 the game and 20 the coin assignments, 22 the bookkeeping,
-# 24 the VS diagram, 26 clears the backup data, 28 initializes everything. The menu leads no
-# further. 30 clears the bookkeeping on the test button, 32 lets the fighters move, 34 plays the
-# motion D_581430, 36 shows the model D_58147C, 38 chooses the stage, and 48 changes bits of a
-# register in the graphics chips. 40 to 45 only place the fighters.
+# The test mode's states 6 to 51 (sub_mode_request; the jumps are in D_245D4). 6 and 7 test the
+# chips of the board and wait for the test button. The others go in pairs: one prepares a screen
+# and steps on, the next runs it in every frame. 8 is the input test, 10 the output test, 12 the
+# sound test, 14 the C.R.T. test, 16 the clock, 18 the game and 20 the coin assignments, 22 the
+# bookkeeping, 24 the VS diagram, 26 clears the backup data, 28 initializes everything. The menu
+# leads no further. 30 clears the bookkeeping on the test button, 32 lets the fighters move, 34
+# plays the motion test_motion_no, 36 shows the model test_model_no, 38 chooses the stage, and 48
+# changes bits of a register in the graphics chips. 40 to 45 only place the fighters.
 func    test_mode_screens
     bl      save_regs
     bl      show_board_test
     print   D_8829A, 15, 45                 # "PRESS TEST BUTTON TO EXIT"
 .L_EF8C:
-    getw    r17, D_580EB0
+    getw    r17, irq_buttons
     btst    r17, 2
     bne-    .L_EF8C
     btst    r17, 31
     bne-    .L_EF8C
 .L_EFA4:
-    getw    r17, D_580EB0
+    getw    r17, irq_buttons
     btst    r17, 2
     bne     .L_EFBC
     btst    r17, 31
     beq-    .L_EFA4
 .L_EFBC:
-    setb    D_58FD9B, 0
+    setb    sub_mode_request, 0
     bl      restore_regs
     b       lbl_E6F4
     # state 8: clears the screen, draws the lines of the input test
 entry   lbl_EFD0                            # test state 8
     bl      draw_input_test
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 9: input test, ON or OFF for every button
 entry   lbl_EFEC                            # test state 9
     bl      draw_input_states
     b       lbl_E6F4
-    # state 12: silence, D_5814D6 = 0
+    # state 12: silence, sound_test_no = 0
 entry   lbl_EFF4                            # test state 12
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
-    seth    D_5814D6, 0
-    addb    D_58FD9B, 1
+    seth    sound_test_no, 0
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 13: sound test
 entry   lbl_F024                            # test state 13
-    getw    r3, D_580EA0
+    getw    r3, buttons_held
     btst    r3, 3
     bne     .L_F05C
     btst    r3, 30
     bne     .L_F05C
-    getw    r3, D_580EA4
+    getw    r3, buttons_pressed
     btst    r3, 2
     bne     .L_F068
     btst    r3, 31
@@ -92,27 +92,27 @@ entry   lbl_F024                            # test state 13
 .L_F068:
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
-    setb    D_58FD9B, 0
+    setb    sub_mode_request, 0
     b       lbl_E6F4
-    # state 14: D_581688 = 0
+    # state 14: test_page_cursor = 0
 entry   lbl_F084                            # test state 14
-    setb    D_581688, 0
-    addb    D_58FD9B, 1
+    setb    test_page_cursor, 0
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 15: C.R.T. test
 entry   lbl_F0A8                            # test state 15
     bl      draw_crt_test
     b       lbl_E6F4
-    # state 18: the cursor D_581465 stands on line 14
+    # state 18: the cursor game_menu_cursor stands on line 14
 entry   lbl_F0B0                            # test state 18
-    setb    D_581465, 14
-    addb    D_58FD9B, 1
+    setb    game_menu_cursor, 14
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 19: game assignments: moves the cursor, changes the value of a line
 entry   lbl_F0D4                            # test state 19
-    getb    r16, D_581465
+    getb    r16, game_menu_cursor
     bl      draw_game_assignments
-    getw    r17, D_580EA4
+    getw    r17, buttons_pressed
     btst    r17, 13
     bne     .L_F17C
     btst    r17, 21
@@ -170,33 +170,33 @@ entry   lbl_F0D4                            # test state 19
 .L_F1B0:
     bl      game_assignment_change
 .L_F1B4:
-    putb    r16, D_581465
+    putb    r16, game_menu_cursor
     b       lbl_E6F4
     # state 20: prepares the coin assignments (coin_settings_load)
 entry   lbl_F1C0                            # test state 20
-    setb    D_581688, 0
+    setb    test_page_cursor, 0
     setb    D_581689, 5
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     bl      coin_settings_load
     b       lbl_E6F4
     # state 21: coin assignments
 entry   lbl_F1F4                            # test state 21
     bl      coin_settings_input
     b       lbl_E6F4
-    # state 22: D_581588 = 0
+    # state 22: test_page_no = 0
 entry   lbl_F1FC                            # test state 22
-    setb    D_581588, 0
-    addb    D_58FD9B, 1
+    setb    test_page_no, 0
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 23: bookkeeping
 entry   lbl_F220                            # test state 23
     bl      draw_bookkeeping
     b       lbl_E6F4
-    # state 24: D_581588 = 0, D_581688 = 13
+    # state 24: test_page_no = 0, test_page_cursor = 13
 entry   lbl_F228                            # test state 24
-    setb    D_581588, 0
-    setb    D_581688, 13
-    addb    D_58FD9B, 1
+    setb    test_page_no, 0
+    setb    test_page_cursor, 13
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 25: VS diagram
 entry   lbl_F258                            # test state 25
@@ -206,22 +206,22 @@ entry   lbl_F258                            # test state 25
 entry   lbl_F260                            # test state 16
     setb    D_58FD9C, 92
     li      r3, 3
-    putb    r3, D_58158A
-    putb    r3, D_58158B
-    setb    D_581588, 0
-    addb    D_58FD9B, 1
+    putb    r3, clock_cursor
+    putb    r3, clock_cursor_old
+    setb    test_page_no, 0
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 17: shows and sets the clock
 entry   lbl_F2A4                            # test state 17
-    getw    r3, D_580EA4
-    getb    r4, D_581588
+    getw    r3, buttons_pressed
+    getb    r4, test_page_no
     cmplwi  r4, 1
     cmplwi  cr1, r4, 2
     cmplwi  cr2, r4, 3
     beq     .L_F33C
     beq     cr1, .L_F4DC
     beq     cr2, .L_F4DC
-    getb    r5, D_58158A
+    getb    r5, clock_cursor
     li32    r2, 0x80000104
     and.    r0, r2, r3
     bne     .L_F320
@@ -233,10 +233,10 @@ entry   lbl_F2A4                            # test state 17
     btst    r3, 13
     beq     lbl_E6F4
 .L_F304:
-    putb    r5, D_58158B
+    putb    r5, clock_cursor_old
     add     r5, r5, r4
     andi.   r5, r5, 0x3
-    putb    r5, D_58158A
+    putb    r5, clock_cursor
     b       lbl_E6F4
 .L_F320:
     cmplwi  r5, 0
@@ -247,7 +247,7 @@ entry   lbl_F2A4                            # test state 17
     beq     cr2, .L_F5B0
     b       .L_F5CC
 .L_F33C:
-    getb    r6, D_58158A
+    getb    r6, clock_cursor
     btst    r3, 4
     bne     .L_F4F0
     li      r8, 1
@@ -257,7 +257,7 @@ entry   lbl_F2A4                            # test state 17
     li      r8, -1
     btst    r3, 13
     bne     .L_F3B4
-    getw    r4, D_580EA0
+    getw    r4, buttons_held
     li32    r2, 0x40000008
     and.    r0, r2, r4
     bne     .L_F3A0
@@ -273,18 +273,18 @@ entry   lbl_F2A4                            # test state 17
     bne     .L_F4F0
     b       lbl_E6F4
 .L_F3B4:
-    addr    r9, D_58158C
+    addr    r9, clock_edit
     lbzx    r3, r6, r9
     addr    r7, D_10F08
     slwi    r5, r6, 2
     lwzx    r4, r5, r7
     cmplwi  r6, 2
     bne     .L_F404
-    getb    r7, D_58158D
+    getb    r7, clock_edit+1
     lbzx    r4, r4, r7
     cmplwi  r7, 2
     bne     .L_F408
-    getb    r7, D_58158C
+    getb    r7, clock_edit
     andi.   r7, r7, 0x3
     bne     .L_F408
     addi    r4, r4, 1
@@ -309,32 +309,32 @@ entry   lbl_F2A4                            # test state 17
     stbx    r3, r6, r9
     b       lbl_E6F4
 .L_F444:
-    putb    r6, D_58158B
+    putb    r6, clock_cursor_old
     cmpwi   r6, 0
     addi    r6, r6, -1
     ble     .L_F4F0
-    putb    r6, D_58158A
+    putb    r6, clock_cursor
     b       lbl_E6F4
 .L_F464:
-    putb    r6, D_58158B
+    putb    r6, clock_cursor_old
     cmplwi  r6, 5
     addi    r6, r6, 1
     bge     .L_F4A4
-    putb    r6, D_58158A
+    putb    r6, clock_cursor
     addr    r3, D_10F20
     slwi    r4, r6, 2
     lwzx    r3, r3, r4
     lbz     r3, 0(r3)
-    addr    r4, D_58158C
+    addr    r4, clock_edit
     stbx    r3, r4, r6
     b       lbl_E6F4
 .L_F4A4:
-    getb    r3, D_58158C
-    getb    r4, D_58158D
-    getb    r5, D_58158E
-    getb    r6, D_58158F
-    getb    r7, D_581590
-    getb    r8, D_581591
+    getb    r3, clock_edit
+    getb    r4, clock_edit+1
+    getb    r5, clock_edit+2
+    getb    r6, clock_edit+3
+    getb    r7, clock_edit+4
+    getb    r8, clock_edit+5
     bl      clock_set
     b       .L_F4F0
 .L_F4DC:
@@ -343,44 +343,44 @@ entry   lbl_F2A4                            # test state 17
     bne     .L_F4F0
     b       lbl_E6F4
 .L_F4F0:
-    getb    r3, D_581588
+    getb    r3, test_page_no
     addi    r3, r3, -1
-    putb    r3, D_58158A
-    putb    r3, D_58158B
-    setb    D_581588, 0
+    putb    r3, clock_cursor
+    putb    r3, clock_cursor_old
+    setb    test_page_no, 0
     setb    D_58FD9C, 92
     b       lbl_E6F4
 .L_F528:
     li      r3, 90
     li      r4, 1
     li      r5, 0
-    putb    r3, D_58158C
-    putb    r4, D_58158D
-    putb    r4, D_58158E
-    putb    r5, D_58158F
-    putb    r5, D_581590
-    putb    r5, D_581591
+    putb    r3, clock_edit
+    putb    r4, clock_edit+1
+    putb    r4, clock_edit+2
+    putb    r5, clock_edit+3
+    putb    r5, clock_edit+4
+    putb    r5, clock_edit+5
     li      r3, 0
-    putb    r3, D_58158A
-    putb    r3, D_58158B
-    setb    D_581588, 1
+    putb    r3, clock_cursor
+    putb    r3, clock_cursor_old
+    setb    test_page_no, 1
     setb    D_58FD9C, 94
     b       lbl_E6F4
 .L_F594:
-    setb    D_581588, 2
+    setb    test_page_no, 2
     setb    D_58FD9C, 96
     b       lbl_E6F4
 .L_F5B0:
-    setb    D_581588, 3
+    setb    test_page_no, 3
     setb    D_58FD9C, 98
     b       lbl_E6F4
 .L_F5CC:
-    setb    D_58FD9B, 0
+    setb    sub_mode_request, 0
     b       lbl_E6F4
-    # state 10: D_581688 = 0
+    # state 10: test_page_cursor = 0
 entry   lbl_F5DC                            # test state 10
-    setb    D_581688, 0
-    addb    D_58FD9B, 1
+    setb    test_page_cursor, 0
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 11: output test
 entry   lbl_F600                            # test state 11
@@ -404,16 +404,16 @@ entry   lbl_F620                            # test state 29
     b       lbl_E6F4
 entry   lbl_F628                            # test state 30
     setb    D_58FD9C, 108
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     b       lbl_E6F4
     # state 31: clears the bookkeeping on the test button
 entry   lbl_F64C                            # test state 31
-    getw    r3, D_580EA4
+    getw    r3, buttons_pressed
     li32    r2, 0x80000104
     and.    r0, r2, r3
     beq     lbl_E6F4
     bl      clear_bookkeeping
-    setb    D_58FD9B, 0
+    setb    sub_mode_request, 0
     b       lbl_E6F4
     # state 32: places the fighters, starts control and collision
 entry   lbl_F678                            # test state 32
@@ -439,7 +439,7 @@ entry   lbl_F678                            # test state 32
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    putb    r4, D_58145A
+    putb    r4, who_plays
     getw    r3, D_7515C
     li      r4, 5
     stb     r4, 0xE2(r3)
@@ -447,12 +447,12 @@ entry   lbl_F678                            # test state 32
     obj_start D_75118, control
     obj_start D_75124, coli
     bl      effects_restart
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
 entry   lbl_F764                            # test state 33
-    getw    r3, D_5813F0
+    getw    r3, game_flags
     lis     r4, 0x3000
     andc    r3, r3, r4
-    putw    r3, D_5813F0
+    putw    r3, game_flags
     b       lbl_E6F4
     # state 34: places the fighters, stops control
 entry   lbl_F780                            # test state 34
@@ -475,16 +475,16 @@ entry   lbl_F780                            # test state 34
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    putb    r4, D_58145A
+    putb    r4, who_plays
     setb    D_58FD9C, 52
-    addb    D_58FD9B, 1
-    # state 35: chooses the motion D_581430 and plays it
+    addb    sub_mode_request, 1
+    # state 35: chooses the motion test_motion_no and plays it
 entry   lbl_F818                            # test state 35
     getw    r14, D_7511C
-    getw    r16, D_581430
-    getw    r17, D_580EA4
-    getw    r18, D_580EA0
-    getw    r19, 0xFF980000
+    getw    r16, test_motion_no
+    getw    r17, buttons_pressed
+    getw    r18, buttons_held
+    getw    r19, CROM_MOTION_COUNT
     btst    r18, 5
     bne     .L_F914
     btst    r17, 13
@@ -544,7 +544,7 @@ entry   lbl_F818                            # test state 35
     geth    r19, 0xC000
     sth     r19, 0xC(r14)
 .L_F914:
-    putw    r16, D_581430
+    putw    r16, test_motion_no
     lhz     r3, 0x5E(r14)
     lhz     r4, 0x1A28(r14)
     cmplw   r3, r4
@@ -582,7 +582,7 @@ entry   lbl_F818                            # test state 35
     mr      r19, r4
 .L_F9A4:
     stb     r19, 0xB8(r14)
-    addb    D_58FD9B, -1
+    addb    sub_mode_request, -1
 .L_F9BC:
     b       lbl_E6F4
 entry   lbl_F9C0                            # test state 36
@@ -591,63 +591,63 @@ entry   lbl_F9C0                            # test state 36
     obj_off D_7511C
     obj_off D_75120
     lfs     f12, FLT_0(0)
-    putf    f12, D_581468
-    putf    f12, D_58146C
+    putf    f12, test_model_x
+    putf    f12, test_model_y
     lfs     f12, FLT_TENTH(0)
-    putf    f12, D_581728
+    putf    f12, test_step_size
     getf    f12, D_110BD8                   # 2.0
-    putf    f12, D_581470
+    putf    f12, test_model_z
     li      r16, 0
-    puth    r16, D_581490
-    puth    r16, D_581492
-    puth    r16, D_581494
-    putw    r16, D_58147C
+    puth    r16, test_model_xang
+    puth    r16, test_model_yang
+    puth    r16, test_model_zang
+    putw    r16, test_model_no
     putb    r16, D_581726
-    putb    r16, D_581725
+    putb    r16, test_guard_frames
     setb    D_58FD9C, 54
-    addb    D_58FD9B, 1
-    # state 37: shows the model D_58147C, moved and turned by the buttons
+    addb    sub_mode_request, 1
+    # state 37: shows the model test_model_no, moved and turned by the buttons
 entry   lbl_FA94                            # test state 37
-    getw    r16, D_58147C
-    getw    r17, D_580EA4
-    getw    r18, D_580EA0
-    getf    f12, D_581468
-    getf    f13, D_58146C
-    getf    f14, D_581470
-    geth    r20, D_581490
-    geth    r21, D_581492
-    geth    r22, D_581494
-    getb    r3, D_581725
+    getw    r16, test_model_no
+    getw    r17, buttons_pressed
+    getw    r18, buttons_held
+    getf    f12, test_model_x
+    getf    f13, test_model_y
+    getf    f14, test_model_z
+    geth    r20, test_model_xang
+    geth    r21, test_model_yang
+    geth    r22, test_model_zang
+    getb    r3, test_guard_frames
     cmpwi   r3, 0
     beq     .L_FB20
     cmpwi   r3, 15
     bge     .L_FB38
     btst    r17, 10
     beq     .L_FB28
-    getb    r4, D_581727
+    getb    r4, test_step_no
     addi    r4, r4, 1
     cmpwi   r4, 4
     blt     .L_FB14
     li      r4, 0
 .L_FB14:
-    putb    r4, D_581727
+    putb    r4, test_step_no
     b       .L_FB38
 .L_FB20:
     btst    r17, 10
     beq     .L_FB44
 .L_FB28:
     addi    r3, r3, 1
-    putb    r3, D_581725
+    putb    r3, test_guard_frames
     b       .L_FB44
 .L_FB38:
     li      r3, 0
-    putb    r3, D_581725
+    putb    r3, test_guard_frames
 .L_FB44:
-    getb    r3, D_581727
+    getb    r3, test_step_no
     mulli   r3, r3, 4
     addr    r4, D_8CECC
     lfsx    f1, r4, r3
-    putf    f1, D_581728
+    putf    f1, test_step_size
     btst    r18, 8
     beq     .L_FB9C
     btst    r18, 9
@@ -792,7 +792,7 @@ entry   lbl_FA94                            # test state 37
     bne     .L_FD4C
     addi    r16, r16, 1
 .L_FD4C:
-    li32    r19, 0xFFDC5000
+    li32    r19, CROM_MODEL_COUNT
     lwz     r19, 0(r19)
     cmpw    r16, r19
     ble     .L_FDF0
@@ -816,7 +816,7 @@ entry   lbl_FA94                            # test state 37
     li      r19, 0
     cmpw    r16, r19
     bge     .L_FDF0
-    li32    r16, 0xFFDC5000
+    li32    r16, CROM_MODEL_COUNT
     lwz     r16, 0(r16)
     b       .L_FDF0
 .L_FDB4:
@@ -839,49 +839,49 @@ entry   lbl_FA94                            # test state 37
 .L_FDEC:
     fsub    f13, f13, f1
 .L_FDF0:
-    putw    r16, D_58147C
-    putf    f12, D_581468
-    putf    f13, D_58146C
-    putf    f14, D_581470
-    puth    r20, D_581490
-    puth    r21, D_581492
-    puth    r22, D_581494
+    putw    r16, test_model_no
+    putf    f12, test_model_x
+    putf    f13, test_model_y
+    putf    f14, test_model_z
+    puth    r20, test_model_xang
+    puth    r21, test_model_yang
+    puth    r22, test_model_zang
     bl      mtx_push
     bl      pmg_push_state
     bl      mtx_identity
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
     bl      mtx_identity
     bl      mtx_push
-    getf    f12, D_581468
-    getf    f13, D_58146C
-    getf    f14, D_581470
+    getf    f12, test_model_x
+    getf    f13, test_model_y
+    getf    f14, test_model_z
     fmr     f1, f12
     fmr     f2, f13
     fmr     f3, f14
     bl      mtx_translate
-    geth    r17, D_581492
+    geth    r17, test_model_yang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    geth    r17, D_581490
+    geth    r17, test_model_xang
     addi    r3, r17, 0
     bl      mtx_rot_x
-    geth    r17, D_581494
+    geth    r17, test_model_zang
     addi    r3, r17, 0
     bl      mtx_rot_z
-    getw    r16, D_58147C
+    getw    r16, test_model_no
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop
     bl      pmg_pop_state
     bl      mtx_pop
-    getf    f1, D_581728
+    getf    f1, test_step_size
     bl      save_regs
     addi    r1, r1, -16
     addr    r3, D_882B4                     # "SPD: %8f"
@@ -914,18 +914,18 @@ entry   lbl_10168                           # test state 38
     obj_off D_75124
     obj_off D_7511C
     obj_off D_75120
-    getb    r3, D_58FD9F
-    putb    r3, D_58FDA2
+    getb    r3, stage_no
+    putb    r3, test_stage_no
     setb    D_58FD9C, 56
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
     # state 39: chooses the stage
 entry   lbl_101E8                           # test state 39
     enter
     stw     r31, 4(r1)
     stw     r30, 8(r1)
     stw     r29, 0xC(r1)
-    getb    r31, D_58FDA2
-    getw    r30, D_580EA4
+    getb    r31, test_stage_no
+    getw    r30, buttons_pressed
     li      r29, 28
     btst    r30, 14
     bne     .L_10224
@@ -949,10 +949,10 @@ entry   lbl_101E8                           # test state 39
 .L_10250:
     add     r31, r31, r29
 .L_10254:
-    putb    r31, D_58FDA2
+    putb    r31, test_stage_no
     andi.   r0, r30, 0x300
     beq     .L_10270
-    putb    r31, D_58FD9F
+    putb    r31, stage_no
     bl      load_stage_record
 .L_10270:
     lwz     r29, 0xC(r1)
@@ -985,9 +985,9 @@ entry   lbl_1028C                           # test state 40
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    putb    r4, D_58145A
+    putb    r4, who_plays
     setb    D_58FD9C, 58
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
 entry   lbl_1034C                           # test state 41
     b       lbl_E6F4
 entry   lbl_10350                           # test state 42
@@ -1014,9 +1014,9 @@ entry   lbl_10350                           # test state 42
     stw     r5, 0(r4)
     stb     r5, 0x56(r3)
     stb     r5, 0x56(r4)
-    putb    r5, D_58145A
+    putb    r5, who_plays
     setb    D_58FD9C, 60
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
 entry   lbl_1040C                           # test state 43
     b       lbl_E6F4
 entry   lbl_10410                           # test state 44
@@ -1044,17 +1044,17 @@ entry   lbl_10410                           # test state 44
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    putb    r4, D_58145A
+    putb    r4, who_plays
     setb    D_58FD9C, 64
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
 entry   lbl_104D0                           # test state 45
     b       lbl_E6F4
 entry   lbl_104D4                           # test state 46, test state 47
     blr
 entry   lbl_104D8                           # test state 48
     setb    D_58FD9C, 68
-    addb    D_58FD9B, 1
-    # state 49: changes bits of D_580E78 and sends them to the graphics chips
+    addb    sub_mode_request, 1
+    # state 49: changes bits of video_mode_bits and sends them to the graphics chips
     # (real3d_set_video_mode)
 entry   lbl_104F8                           # test state 49
     enter
@@ -1062,9 +1062,9 @@ entry   lbl_104F8                           # test state 49
     stw     r30, 8(r1)
     stw     r29, 0xC(r1)
     push    r28
-    getw    r31, D_580EA4
-    getw    r28, D_580EA0
-    getw    r29, D_580E78
+    getw    r31, buttons_pressed
+    getw    r28, buttons_held
+    getw    r29, video_mode_bits
     li      r30, 0
     btst    r31, 16
     beq     .L_10544
@@ -1118,7 +1118,7 @@ entry   lbl_104F8                           # test state 49
     mr      r3, r29
     ccall   real3d_set_video_mode
 .L_105E4:
-    putw    r29, D_580E78
+    putw    r29, video_mode_bits
     pop     r28
     lwz     r29, 0xC(r1)
     lwz     r30, 8(r1)
@@ -1129,7 +1129,7 @@ entry   lbl_10610                           # test state 50
     li      r3, 0
     putb    r3, D_581502
     setb    D_58FD9C, 70
-    addb    D_58FD9B, 1
+    addb    sub_mode_request, 1
 entry   lbl_1063C                           # test state 51
     pushm   16
     enter
@@ -1138,7 +1138,7 @@ entry   lbl_1063C                           # test state 51
     b       lbl_E6F4
 
 # Copies 256 levels from r3 into the brightness curve D_92C34, beginning with entry 1 on both
-# sides, and sets the level that build_grey_palette adds (D_581503) to 0. Nothing calls it.
+# sides, and sets the level that build_grey_palette adds (grey_lift) to 0. Nothing calls it.
 func    copy_brightness_curve
     addr    r4, D_92C34
     li      r6, 256
@@ -1148,7 +1148,7 @@ func    copy_brightness_curve
     addic.  r6, r6, -1
     bne-    .L_10674
     li      r3, 0
-    putb    r3, D_581503
+    putb    r3, grey_lift
     blr
 
 # Fills in the curve D_92C34, 256 bytes, between its 17 corners (D_8CEDC) and builds the colours
@@ -1171,8 +1171,8 @@ func    build_brightness_curve
     popm    16
     blr
 
-# Builds 256 greys from the brightness curve D_92C34 and hands them to gamma_load. D_581503 lifts
-# the dark ones: a level becomes level * (256 - D_581503) / 256 + D_581503, at most 255.
+# Builds 256 greys from the brightness curve D_92C34 and hands them to gamma_load. grey_lift lifts
+# the dark ones: a level becomes level * (256 - grey_lift) / 256 + grey_lift, at most 255.
 func    build_grey_palette
     pushm   16
     enter
@@ -1181,7 +1181,7 @@ func    build_grey_palette
     addi    r31, r1, -4
     li      r30, 256
     addr    r29, D_92C34-1
-    getb    r27, D_581503
+    getb    r27, grey_lift
     subfic  r26, r27, 256
 .L_10724:
     lbzu    r3, 1(r29)

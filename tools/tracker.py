@@ -18,6 +18,7 @@ A snapshot of history.jsonl:
   boot, asm, ...   per category: functions done, functions, bytes done, bytes. A category split
                    off later is missing in older snapshots; its bytes are in their `data`
   named            functions with a real name
+  variables        variables and tables with a real name (since December 20, 2026)
   new, gone        addresses (hex) that count as built from source since the snapshot before,
                    and those that no longer do
   model            those of `new` whose C was drafted by the local model (tools/wave.py)
@@ -195,7 +196,9 @@ def collect(report, gen, objdir):
             u = next(x for x in units if x["start"] <= base + off < x["end"])
             if name not in func_names and not name.startswith((".", "F_", "lbl_")):
                 uses.setdefault(u["start"], set()).add(name)
-    symbols = sorted(set().union(*uses.values()), key=_symbol_key) if uses else []
+    known = fv2.read_names()
+    places = {n: fv2.address(n, known) for n in set().union(*uses.values())} if uses else {}
+    symbols = sorted(places, key=lambda n: (places[n] is None, places[n] or 0, n))
     sym_index = {s: i for i, s in enumerate(symbols)}
 
     rows = []
@@ -225,12 +228,7 @@ def collect(report, gen, objdir):
         r["calls"] = sorted(index[t] for t in calls.get(r["start"], ()))
         r["uses"] = sorted(sym_index[s] for s in uses.get(r["start"], ()))
         r["ptrs"] = pointers.get(r["start"], [])
-    return dict(rows=rows, files=files, symbols=symbols, size=rows[-1]["end"])
-
-
-def _symbol_key(name):
-    m = re.fullmatch(r"[DF]_([0-9A-F]+)", name)
-    return (0, int(m.group(1), 16), name) if m else (1, 0, name)
+    return dict(rows=rows, files=files, symbols=symbols, places=[places[s] for s in symbols], size=rows[-1]["end"])
 
 
 # ---- history -----------------------------------------------------------------------------
@@ -254,7 +252,7 @@ def totals(report, rows):
         out[c["id"]] = [c["funcs_matched"], c["funcs_total"], c["code_matched"] + c["data_matched"],
                         c["code_total"] + c["data_total"]]
     named = sum(1 for r in rows if r["kind"] == 0 and not PLACEHOLDER.fullmatch(r["name"]))
-    return out, named
+    return dict(out, named=named, variables=sum(1 for v in fv2.read_variables() if not PLACEHOLDER.fullmatch(v.name)))
 
 
 def todays_rows(history, report, rows):
@@ -289,10 +287,10 @@ def update_history(report, rows):
     for e in history:
         done = (done | addresses(e, "new")) - addresses(e, "gone")
     now = {r["start"] for r in rows if r["done"]}
-    cats, named = totals(report, rows)
+    count = totals(report, rows)
     last = todays_rows(history, report, rows)[-1] if history else {}
-    if now != done or named != last.get("named") or any(cats[k] != last.get(k) for k in cats):
-        e = dict(date=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **cats, named=named)
+    if now != done or any(v != last.get(k) for k, v in count.items()):
+        e = dict(date=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **count)
         for key, value in (("new", now - done), ("gone", done - now)):
             if value:
                 e[key] = " ".join(f"{a:X}" for a in sorted(value))
@@ -342,6 +340,7 @@ def write_data(data, history, report):
             f"\"history\": [\n{(',' + chr(10)).join(js(e) for e in slim)}\n],\n"
             f"\"files\": {js(data['files'])},\n"
             f"\"symbols\": {js(data['symbols'])},\n"
+            f"\"places\": {js(data['places'])},\n"
             "\"units\": [\n" + ",\n".join(lines) + "\n]\n};\n")
     return _write("data.js", text)
 

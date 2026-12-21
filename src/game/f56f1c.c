@@ -3,7 +3,7 @@
 #include "trail.h"
 
 register Player *g asm("r14");
-extern Trail D_407368[][11];
+extern Trail trail_records[][11];
 
 /* Ends all trails of a fighter. */
 void player_clear_trails(void)
@@ -12,5 +12,5 @@ void player_clear_trails(void)
     int i;
 
     for (i = 10; i >= 0; i--)
-        D_407368[idx][i].on = 0;
+        trail_records[idx][i].on = 0;
 }

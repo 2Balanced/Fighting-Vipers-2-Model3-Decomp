@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern int D_58FDC4;
+extern int mtx_stack_top;
 extern void mtx_push(void), mtx_pop(void), mtx_identity_rot(void), mtx_identity(void);
 extern void mtx_store(float *), mtx_mul(float *);
 extern void mtx_translate(float, float, float);
@@ -28,7 +28,7 @@ void skeleton_animate(Node *n, Joint *j, float t)
     int save;
 
     mtx_push();
-    save = D_58FDC4;
+    save = mtx_stack_top;
     bone_move_turn(n, t);
     n = n->child[0];
     mtx_push();
@@ -409,6 +409,6 @@ void skeleton_animate(Node *n, Joint *j, float t)
     n = n->child[0];
     mtx_translate(q->pos.x, q->pos.y, q->pos.z);
     bone_turn(n, t);
-    D_58FDC4 = save;
+    mtx_stack_top = save;
     mtx_pop();
 }

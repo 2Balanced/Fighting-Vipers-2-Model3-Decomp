@@ -1,9 +1,9 @@
 /* FUNC 0x59760 0x210 */
 /* RODATA 0xB0EC8 */
 /* DATA 0x279648 */
-extern int D_58FD50;
-extern unsigned int D_581438;
-extern unsigned char D_58145A, D_58145B;
+extern int sub_mode_mask;
+extern unsigned int win_streak;
+extern unsigned char who_plays, champion;
 extern unsigned short D_152914[], D_152988[], D_1529FC[], D_152A70[], D_152AE4[], D_152B58[], D_152BCC[], D_152C40[], D_152CB4[], D_152D28[], D_152D9C[];
 extern unsigned short D_152E10[], D_152E84[], D_152EF8[], D_152F6C[], D_152FE0[], D_153054[], D_1530C8[], D_15313C[], D_1531B0[], D_153224[], D_153298[];
 extern void draw_tiles(unsigned short *s, short color, short x, short y, short f);
@@ -22,16 +22,16 @@ void draw_body_figures(void)
         D_152E10, D_152E84, D_152EF8, D_152F6C, D_152FE0, D_153054, D_1530C8, D_15313C, D_1531B0, D_153224, D_153298
     };
 
-    if ((D_58FD50 & 0x200000) || D_581438 <= 1)
-        D_279648 = D_581438;
-    switch (D_58145A) {
+    if ((sub_mode_mask & 0x200000) || win_streak <= 1)
+        D_279648 = win_streak;
+    switch (who_plays) {
     case 1:
         break;
     case 2:
         break;
     case 3:
-        if (D_58145B != 0) {
-            unsigned char k = D_58145B - 1;
+        if (champion != 0) {
+            unsigned char k = champion - 1;
 
             if (D_279648 == 0x4D)
                 n[k] = 10;

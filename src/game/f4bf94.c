@@ -5,8 +5,8 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char D_580F00;
-extern float D_5817F4;
+extern unsigned char board_switches;
+extern float coma_step;
 extern void set_motion(unsigned short);
 extern void player_touch_down(int, int);
 
@@ -37,7 +37,7 @@ void act_throw_kind(unsigned char no)
             {
                 int v = g->action.w;
 
-                if (D_580F00 & 0x80) {
+                if (board_switches & 0x80) {
                     if (!(v & 0xF0000)) {
                         while (1)
                             ;
@@ -77,9 +77,9 @@ void act_throw_kind(unsigned char no)
                 float t = g->motd_follow1 - g->mot_coma;
                 float z;
 
-                x += (g2->old_pos.x - x) * D_5817F4 / t;
+                x += (g2->old_pos.x - x) * coma_step / t;
                 z = g->pos.z;
-                z += (g2->old_pos.z - z) * D_5817F4 / t;
+                z += (g2->old_pos.z - z) * coma_step / t;
                 b &= ~0x80000;
                 g->mot_kind = b;
                 g->pos.x = x;
@@ -102,8 +102,8 @@ void act_throw_kind(unsigned char no)
                 z = g->pos.z;
                 dx = g2->old_pos.x - x;
                 dz = g2->old_pos.z - z;
-                dx = dx * (D_5817F4 * 0.5);
-                dz = dz * (D_5817F4 * 0.5);
+                dx = dx * (coma_step * 0.5);
+                dz = dz * (coma_step * 0.5);
                 g->pos.x = x + dx;
                 g->pos.z = z + dz;
 

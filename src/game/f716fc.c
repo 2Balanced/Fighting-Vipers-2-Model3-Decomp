@@ -3,9 +3,9 @@
 #include "player.h"
 #include "stage.h"
 
-extern unsigned char D_58145A, D_58145C, D_58145F, D_581460;
-extern int D_58142C, D_58FD90, D_58FD94;
-extern unsigned char D_58FD9F;
+extern unsigned char who_plays, match_no, survival_mode, survival_stage_no;
+extern int rounds_to_win, cur_stage, stage_sounds;
+extern unsigned char stage_no;
 
 extern Player *D_75120, *D_7511C;
 extern Stage *D_8D118[];
@@ -25,21 +25,21 @@ void survival_choose_match(void)
     Player *p;
     unsigned char idx;
 
-    if (D_58145A == 1)
+    if (who_plays == 1)
         p = D_75120;
     else
         p = D_7511C;
-    idx = D_58145C;
-    D_58142C = 1;
-    D_58FD9F = D_581460;
-    D_58FD90 = (int)&D_8D118[D_581460];
-    D_58FD94 = (int)D_8D118[D_581460]->sounds;
+    idx = match_no;
+    rounds_to_win = 1;
+    stage_no = survival_stage_no;
+    cur_stage = (int)&D_8D118[survival_stage_no];
+    stage_sounds = (int)D_8D118[survival_stage_no]->sounds;
 
     p->chara = (idx <= 0x3A) ? D_B4150[idx - 1] : 9;
     foe_choose_costume();
 
-    if (D_58145C == 1 || D_58145F == 2)
+    if (match_no == 1 || survival_mode == 2)
         player_load_textures(0);
-    if (D_58145C == 1 || D_58145F == 1)
+    if (match_no == 1 || survival_mode == 1)
         player_load_textures(1);
 }

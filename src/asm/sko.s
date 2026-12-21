@@ -15,33 +15,33 @@
 
     .text
 
-# Chooses the picture that follows the super K.O., D_5818EC: by the number of the match (table
-# D_8CEB8) in the survival mode, by the count of wins in a row (D_8CEA8) when two people play,
-# otherwise by the stage (D_8CE98).
+# Chooses the picture that follows the super K.O., sko_picture_no: by the number of the match
+# (table D_8CEB8) in the survival mode, by the count of wins in a row (D_8CEA8) when two people
+# play, otherwise by the stage (D_8CE98).
 func    sko_pick_picture
-    getb    r3, D_58145F
+    getb    r3, survival_mode
     cmpwi   r3, 0
     beq     .L_D158
-    getb    r3, D_58145C
+    getb    r3, match_no
     andi.   r3, r3, 0xF
     addr    r4, D_8CEB8
     lbzx    r5, r3, r4
     b       .L_D198
 .L_D158:
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 3
     bne     .L_D184
-    getw    r3, D_581438
+    getw    r3, win_streak
     andi.   r3, r3, 0xF
     addr    r4, D_8CEA8
     lbzx    r5, r3, r4
     b       .L_D198
 .L_D184:
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     addr    r4, D_8CE98
     lbzx    r5, r3, r4
 .L_D198:
-    putb    r5, D_5818EC
+    putb    r5, sko_picture_no
     blr
 
 # State "wait for the replay": nothing to do.
@@ -55,28 +55,28 @@ func    sko_replay_wait
 func    sko_set_image_stage
     enter
     li      r3, 0
-    putb    r3, D_58FDA8
+    putb    r3, half_frame_poses
     bl      players_clear_give_way
     bl      stop_stage_ambience
     bl      sko_pick_picture
-    getb    r3, D_5818EC
-    putb    r3, D_58FDA4
+    getb    r3, sko_picture_no
+    putb    r3, sko_stage_no
     getf    f1, D_110BC4                    # 0.25
-    putf    f1, D_5817F4
-    getb    r3, D_58FD9F
-    putb    r3, D_58FDA5
-    getb    r3, D_58FDA4
+    putf    f1, coma_step
+    getb    r3, stage_no
+    putb    r3, sko_return_stage_no
+    getb    r3, sko_stage_no
     addi    r3, r3, -13
     cmpwi   r3, 6
     ble     .L_D214
     li      r3, 7
 .L_D214:
-    putb    r3, D_581887
+    putb    r3, sko_camera_track
     li      r4, 20
-    puth    r4, D_5818D0
-    addb    D_58FDA3, 1
+    puth    r4, sko_wait_frames
+    addb    sko_state, 1
     li      r3, 1
-    putb    r3, D_5818F1
+    putb    r3, music_restart_due
     li32    r3, 0xA0037F
     bl      sound_play_game
     li32    r3, sd_explosion00_16
@@ -87,20 +87,20 @@ func    sko_set_image_stage
 # stage and has its tile sets loaded.
 func    sko_waza_wait
     enter
-    geth    r3, D_5818D0
+    geth    r3, sko_wait_frames
     addi    r3, r3, -1
-    puth    r3, D_5818D0
+    puth    r3, sko_wait_frames
     cmpwi   r3, 0
     bgt     .L_D2D8
     bl      sko_draw_cover
-    getb    r3, D_58FDA4
-    putb    r3, D_58FD9F
+    getb    r3, sko_stage_no
+    putb    r3, stage_no
     bl      load_stage_record
     bl      load_super_ko_tiles
     bl      sko_draw_cover
     li      r3, 1
-    putb    r3, D_58FDA7
-    addb    D_58FDA3, 1
+    putb    r3, hide_stage
+    addb    sko_state, 1
 .L_D2D8:
     return
 
@@ -111,35 +111,35 @@ func    sko_trans_wait
     enter
     bl      sko_draw_cover
     li      r3, 9
-    putb    r3, D_58FDA7
+    putb    r3, hide_stage
     getw    r3, D_2750B8
     cmpwi   r3, 0
     bne     .L_D418
-    getw    r6, D_58FD90
+    getw    r6, cur_stage
     lbz     r3, 0x69(r6)
     lbz     r4, 0x6A(r6)
     lbz     r5, 0x6B(r6)
     lfs     f1, 0x50(r6)
     lfs     f2, 0x54(r6)
     lfs     f3, 0x58(r6)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
     pmg_node
     li      r3, 240
-    putw    r3, D_58FD80
+    putw    r3, sko_image_timer
     li      r3, 0
-    putb    r3, D_58FDA7
+    putb    r3, hide_stage
     bl      play_stage_ambience
-    addb    D_58FDA3, 1
+    addb    sko_state, 1
     getw    r3, D_7515C
     li      r0, 26
     stb     r0, 0xE2(r3)                    # SUPER_KO_INIT
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_D418
     obj_start D_75118, lbl_15A74
@@ -150,19 +150,19 @@ func    sko_trans_wait
 # end the cover comes in front and the camera goes back to mode GAME.
 func    sko_image_disp
     enter
-    getw    r3, D_58FD80
+    getw    r3, sko_image_timer
     addi    r3, r3, -1
-    putw    r3, D_58FD80
+    putw    r3, sko_image_timer
     bl      draw_super_ko_judgement
-    getw    r3, D_58FD80
+    getw    r3, sko_image_timer
     cmpwi   r3, 0
     bne     .L_D4A8
     enter
     bl      sko_draw_cover
     leave
     li      r3, 2
-    putb    r3, D_58FDA7
-    addb    D_58FDA3, 1
+    putb    r3, hide_stage
+    addb    sko_state, 1
     getw    r3, D_7515C
     li      r0, 6
     stb     r0, 0xE2(r3)                    # GAME
@@ -187,7 +187,7 @@ func    sko_reset_stage
     stw     r3, 0(r4)
     bl      stop_stage_ambience
     obj_off D_75158
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_D548
     getw    r3, D_75128
@@ -200,15 +200,15 @@ func    sko_reset_stage
     bl      copy_word_block
     bl      ending_keep_match
 .L_D548:
-    getb    r3, D_58FDA5
-    putb    r3, D_58FD9F
+    getb    r3, sko_return_stage_no
+    putb    r3, stage_no
     bl      load_stage_record
     bl      sko_draw_cover
     bl      load_after_super_ko_tiles
     bl      request_tile_colors
     li      r3, 4
-    putb    r3, D_5818ED
-    addb    D_58FDA3, 1
+    putb    r3, sko_cover_frames
+    addb    sko_state, 1
     return
 
 # Holds the cover in front until everything is loaded. Then puts the motions back to full speed,
@@ -220,14 +220,14 @@ func    sko_trans_wait2
     cmpwi   r3, 0
     bne     .L_D624
     lfs     f1, FLT_1(0)
-    putf    f1, D_5817F4
+    putf    f1, coma_step
     li      r3, 0
-    putw    r3, D_58FD54
-    putb    r3, D_58FDA6
-    putb    r3, D_58FDA7
+    putw    r3, mode_timer
+    putb    r3, sko_image_on
+    putb    r3, hide_stage
     bl      clear_layers_0_2
     bl      sko_draw_cover
-    addb    D_58FDA3, 1
+    addb    sko_state, 1
     getw    r4, D_7511C
     lwz     r3, 0(r4)
     ori     r3, r3, 0x1                     # event
@@ -250,10 +250,10 @@ func    sko_draw_cover
     bl      save_regs
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)

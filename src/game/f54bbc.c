@@ -4,12 +4,12 @@
 
 register Player *g asm("r14");
 
-extern unsigned char D_58FDAF, D_58FDB0;
+extern unsigned char smooth_wait, smooth_paused;
 extern void blend_pose(Player *, float);
 
 /* Mixes this frame's pose with the stance that follows. */
 void fade_to_step(void)
 {
-    if (!(D_58FDAF | D_58FDB0) && (g->flag & 0x20))
+    if (!(smooth_wait | smooth_paused) && (g->flag & 0x20))
         blend_pose(g, 1.0 - g->fade_to);
 }

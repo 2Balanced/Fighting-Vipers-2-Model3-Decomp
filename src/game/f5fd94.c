@@ -4,8 +4,8 @@
 #include "task.h"
 
 extern int D_7511C, D_75120;
-extern unsigned char D_58FDAA, D_58FDB0, D_581892;
-extern float D_580D54;
+extern unsigned char entry_players, smooth_paused, picture_fade_kind;
+extern float picture_fade_fog;
 
 extern void pads_set_repeat(int, int);
 extern void task_stop(int);
@@ -26,9 +26,9 @@ void entry_end(void)
     D_279688.p2 = 0;
     D_279688.p1 = 0;
     zero = 0;
-    D_58FDAA = zero;
+    entry_players = zero;
     clear_layers_0_1();
-    D_581892 = 1;
-    D_58FDB0 = zero;
-    D_580D54 = 0.0f;
+    picture_fade_kind = 1;
+    smooth_paused = zero;
+    picture_fade_fog = 0.0f;
 }

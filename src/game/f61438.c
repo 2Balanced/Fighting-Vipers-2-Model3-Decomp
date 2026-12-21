@@ -6,8 +6,8 @@ extern Rank D_11F668[];
 extern char D_27969C[], D_2796A0[], D_2796A4[], D_2796A8[];
 extern char *D_2796B0[];
 extern short D_2796F0[];
-extern unsigned int D_580A24;
-extern char D_580A40[];
+extern unsigned int ranking_page_frame;
+extern char ranking_text[];
 extern void draw_picture_clipped();
 extern void draw_big_text_clipped();
 extern int sprintf(char *, const char *, ...);
@@ -51,18 +51,18 @@ void draw_time_ranking(unsigned char page)
             frac = (t & 0x3F) * 100 / 64;
         }
         y = i * 5 + 10;
-        if (D_580A24 < 150) {
-            D_2796F0[i] = 0x41 - (D_580A24 * 2 - i * 30);
+        if (ranking_page_frame < 150) {
+            D_2796F0[i] = 0x41 - (ranking_page_frame * 2 - i * 30);
             if (D_2796F0[i] < 5)
                 D_2796F0[i] = 5;
-        } else if (D_580A24 < 290) {
+        } else if (ranking_page_frame < 290) {
             D_2796F0[i] = 5;
-        } else if (D_580A24 < 320) {
+        } else if (ranking_page_frame < 320) {
             D_2796F0[i] -= 2;
         }
         draw_picture_clipped(0xA6, D_2796F0[i], y, 0);
-        sprintf(D_580A40, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name, D_2796B0[chr]);
-        draw_big_text_clipped(D_580A40, D_2796F0[i] + 3, y + 1, 3);
+        sprintf(ranking_text, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name, D_2796B0[chr]);
+        draw_big_text_clipped(ranking_text, D_2796F0[i] + 3, y + 1, 3);
         r++;
         rank++;
     }

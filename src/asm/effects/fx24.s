@@ -4,7 +4,7 @@
 #
 # Only in the picture FINISH02, one of the six that can follow a super K.O. Everything that moves
 # in this picture: one object drifts and turns from point to point, with a scream on the way;
-# films run on its textures, and the picture fades to white. D_5818E4 is the step.
+# films run on its textures, and the picture fades to white. fx24_step is the step.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -17,7 +17,7 @@ func    fx24_setup
     blr
 
 # Clears the effect's record and sets place, angles and size of everything in the picture. The
-# first step takes 160 frames (D_581968).
+# first step takes 160 frames (fx24_step_frames).
 func    fx24_init
     enter
     bl      save_regs
@@ -37,80 +37,80 @@ func    fx24_init
     lhz     r3, 0(r6)
     lhz     r4, 2(r6)
     lhz     r5, 4(r6)
-    putf    f1, D_581958
-    putf    f2, D_58195C
-    putf    f3, D_581960
-    puth    r3, D_5818C2
-    puth    r4, D_5818C4
-    puth    r5, D_5818C6
+    putf    f1, fx24_object_x
+    putf    f2, fx24_object_y
+    putf    f3, fx24_object_z
+    puth    r3, fx24_object_xang
+    puth    r4, fx24_object_yang
+    puth    r5, fx24_object_zang
     lfs     f1, FLT_1(0)
-    putf    f1, D_581964
+    putf    f1, fx24_object_scale
     li      r3, 0
-    putb    r3, D_5818E4
-    putb    r3, D_5818E8
-    puth    r3, D_5818CE
+    putb    r3, fx24_step
+    putb    r3, fx24_film_2_on
+    puth    r3, fx24_film_2_frame
     li      r3, 160
-    putw    r3, D_581968
+    putw    r3, fx24_step_frames
     getf    f1, D_128598                    # 10.3
     getf    f2, D_12859C                    # -3.6
     getf    f3, D_1285A0                    # 169.5
     getf    f4, D_1285A4                    # 0.35
     getf    f5, D_1285A8                    # 0.35
     lfs     f6, FLT_0(0)
-    putf    f1, D_581970
-    putf    f2, D_581974
-    putf    f3, D_581978
-    putf    f4, D_58197C
-    putf    f5, D_581980
-    putf    f6, D_581838
+    putf    f1, fx24_film_x
+    putf    f2, fx24_film_y
+    putf    f3, fx24_film_z
+    putf    f4, fx24_film_x_scale
+    putf    f5, fx24_film_y_scale
+    putf    f6, sko_picture_fade
     getf    f1, D_1285AC                    # -271.6
     getf    f2, D_1285B0                    # -10.158
     getf    f3, D_1285B4                    # -587.96
     getf    f4, D_1285B8                    # -59.5
     getf    f5, D_1285BC                    # -268.8
-    putf    f1, D_581984
-    putf    f2, D_581988
-    putf    f3, D_58198C
-    putf    f1, D_581994
-    putf    f3, D_58199C
-    putf    f4, D_581990
-    putf    f5, D_581998
+    putf    f1, fx24_mover_start_x
+    putf    f2, fx24_mover_y
+    putf    f3, fx24_mover_start_z
+    putf    f1, fx24_mover_x
+    putf    f3, fx24_mover_z
+    putf    f4, fx24_mover_end_x
+    putf    f5, fx24_mover_end_z
     getf    f1, D_1285C0                    # 160.0
-    putf    f1, D_5819B8
+    putf    f1, fx24_mover_frames
     li32    r3, 0xFDE4
     li      r4, 0
     li      r5, 0xBCC
-    puth    r3, D_5818BC
-    puth    r4, D_5818BA
-    puth    r5, D_5818B8
+    puth    r3, fx24_mover_zang
+    puth    r4, fx24_mover_yang
+    puth    r5, fx24_mover_xang
     lfs     f1, FLT_0(0)
     li      r3, 0
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f1, D_58114C
-    putf    f1, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f1, fog_density
+    putf    f1, fog_atten
+    putf    f1, fog_offset
     pmg_node
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: runs the
-# present step, loads the next picture of the first film and, once D_5818E8 is set, goes on with
-# the second one.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: runs the
+# present step, loads the next picture of the first film and, once fx24_film_2_on is set, goes on
+# with the second one.
 func    fx24_move
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2DD14
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2DD2C
 .L_2DD14:
     bl      fx24_run_step
-    getb    r3, D_5818E8
+    getb    r3, fx24_film_2_on
     cmpwi   r3, 0
     beq     .L_2DD2C
     bl      fx24_run_second_film
@@ -118,12 +118,12 @@ func    fx24_move
     bl      restore_regs
     return
 
-# Runs the routine of the present step (D_1285C8, by D_5818E4) and film 4 at place 143 of the
+# Runs the routine of the present step (D_1285C8, by fx24_step) and film 4 at place 143 of the
 # texture memory: 62 pictures, the next one every other frame, over and over.
 func    fx24_run_step
     enter
     addr    r3, D_1285C8
-    getb    r4, D_5818E4
+    getb    r4, fx24_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
     mfctr   r0
@@ -140,7 +140,7 @@ func    fx24_run_step
     lhz     r4, 0(r12)
     li      r5, 143
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2DDCC
     lhz     r3, 2(r12)
@@ -163,10 +163,10 @@ func    fx24_run_step
 # scream; at the end TruckRoll, and the second step begins.
 func    fx24_move_step_1
     enter
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2DEC4
-    getw    r3, D_581968
+    getw    r3, fx24_step_frames
     cmpwi   r3, 150
     bne     .L_2DE2C
     li32    r3, sd_scream22
@@ -191,26 +191,26 @@ func    fx24_move_step_1
     lhz     r8, 0xA(r9)
     li      r10, 160
     bl      fx24_turn_by_part
-    getw    r3, D_581968
+    getw    r3, fx24_step_frames
     addi    r3, r3, -1
-    putw    r3, D_581968
+    putw    r3, fx24_step_frames
     cmpwi   r3, 0
     bgt     .L_2DEC4
     li      r3, 30
-    putw    r3, D_581968
+    putw    r3, fx24_step_frames
     li      r4, 4
-    putb    r4, D_5818E4
+    putb    r4, fx24_step
     li32    r3, sd_TruckRoll22
     bl      sound_play_game
 .L_2DEC4:
     return
 
 # The second step, 30 frames: the object goes from the third point to the fourth and turns from
-# the second angles to the third. When 20 frames are left, D_5818E8 lets the second film begin. At
-# the end there is the sound MountainExplo, and the last step begins.
+# the second angles to the third. When 20 frames are left, fx24_film_2_on lets the second film
+# begin. At the end there is the sound MountainExplo, and the last step begins.
 func    fx24_move_step_2
     enter
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2DFA4
     addr    r3, D_128628
@@ -232,22 +232,22 @@ func    fx24_move_step_2
     lhz     r8, 0x10(r9)
     li      r10, 30
     bl      fx24_turn_by_part
-    getw    r3, D_581968
+    getw    r3, fx24_step_frames
     cmpwi   r3, 20
     bne     .L_2DF64
     li      r4, 1
-    putb    r4, D_5818E8
+    putb    r4, fx24_film_2_on
 .L_2DF64:
     addi    r3, r3, -1
-    putw    r3, D_581968
+    putw    r3, fx24_step_frames
     cmpwi   r3, 0
     bgt     .L_2DFA4
     li      r3, 120
-    putw    r3, D_581968
+    putw    r3, fx24_step_frames
     li      r4, 0
     sth     r4, 0(r12)
     li      r4, 8
-    putb    r4, D_5818E4
+    putb    r4, fx24_step
     li32    r3, sd_MountainExplo22
     bl      sound_play_game
 .L_2DFA4:
@@ -261,15 +261,15 @@ func    fx24_move_by_part
     fdivs   f1, f8, f4
     fdivs   f2, f9, f4
     fdivs   f3, f10, f4
-    getf    f5, D_581958
-    getf    f6, D_58195C
-    getf    f7, D_581960
+    getf    f5, fx24_object_x
+    getf    f6, fx24_object_y
+    getf    f7, fx24_object_z
     fadds   f1, f1, f5
     fadds   f2, f2, f6
     fadds   f3, f3, f7
-    putf    f1, D_581958
-    putf    f2, D_58195C
-    putf    f3, D_581960
+    putf    f1, fx24_object_x
+    putf    f2, fx24_object_y
+    putf    f3, fx24_object_z
     blr
 
 # Turns the object by 1 / r10 of the way from the angles r3 to r5 to the angles r6 to r8.
@@ -281,15 +281,15 @@ func    fx24_turn_by_part
     divw    r3, r16, r10
     divw    r4, r17, r10
     divw    r5, r18, r10
-    geth    r6, D_5818C2
-    geth    r7, D_5818C4
-    geth    r8, D_5818C6
+    geth    r6, fx24_object_xang
+    geth    r7, fx24_object_yang
+    geth    r8, fx24_object_zang
     add     r3, r3, r6
     add     r4, r4, r7
     add     r5, r5, r8
-    puth    r3, D_5818C2
-    puth    r4, D_5818C4
-    puth    r5, D_5818C6
+    puth    r3, fx24_object_xang
+    puth    r4, fx24_object_yang
+    puth    r5, fx24_object_zang
     pop     r16, r17, r18
     blr
 
@@ -301,35 +301,36 @@ func    fx24_empty
 # over and over. Meanwhile the picture fades to white.
 func    fx24_run_second_film
     enter
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2E0A8
     bl      fx24_fade_to_white
 .L_2E0A8:
-    geth    r4, D_5818CE
+    geth    r4, fx24_film_2_frame
     cmpwi   r4, 96
     bge     .L_2E100
     li      r3, 1
-    geth    r4, D_5818CE
+    geth    r4, fx24_film_2_frame
     li      r5, 159
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2E0F0
-    geth    r4, D_5818CE
+    geth    r4, fx24_film_2_frame
     addi    r4, r4, 1
-    puth    r4, D_5818CE
+    puth    r4, fx24_film_2_frame
 .L_2E0F0:
     return
 .L_2E100:
     li      r4, 0
-    puth    r4, D_5818CE
+    puth    r4, fx24_film_2_frame
     return
 
-# Lets the picture fade to white: D_581838 rises by 0.02 a frame, up to 1. Effect 33 uses it too.
+# Lets the picture fade to white: sko_picture_fade rises by 0.02 a frame, up to 1. Effect 33 uses
+# it too.
 func    fx24_fade_to_white
     enter
-    getf    f1, D_581838
+    getf    f1, sko_picture_fade
     getf    f4, D_1285C4                    # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
@@ -337,34 +338,34 @@ func    fx24_fade_to_white
     blt     .L_2E14C
     fmr     f1, f5
 .L_2E14C:
-    putf    f1, D_581838
+    putf    f1, sko_picture_fade
     lfs     f2, FLT_0(0)
     li      r3, 255
     lfs     f3, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f2, D_58114C
-    putf    f3, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f2, fog_density
+    putf    f3, fog_atten
+    putf    f1, fog_offset
     pmg_node
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: moves and
-# draws what is seen, and once D_5818E8 is set the model with the second film as well.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: moves and
+# draws what is seen, and once fx24_film_2_on is set the model with the second film as well.
 func    fx24_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2E214
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2E22C
 .L_2E214:
     bl      fx24_move_and_draw
-    getb    r3, D_5818E8
+    getb    r3, fx24_film_2_on
     cmpwi   r3, 0
     beq     .L_2E22C
     bl      fx24_draw_second_film
@@ -373,12 +374,12 @@ func    fx24_draw
     return
 
 # Draws what the present step shows (D_1285D4), then model 0x11A7 and, turning about Y by 512 a
-# frame, model 0x11AD. In the first step these two move along x and z, in 160 frames from D_581984
-# and D_58198C to D_581990 and D_581998.
+# frame, model 0x11AD. In the first step these two move along x and z, in 160 frames from
+# fx24_mover_start_x and fx24_mover_start_z to fx24_mover_end_x and fx24_mover_end_z.
 func    fx24_move_and_draw
     enter
     addr    r3, D_1285D4
-    getb    r4, D_5818E4
+    getb    r4, fx24_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
     mfctr   r0
@@ -389,42 +390,42 @@ func    fx24_move_and_draw
     mtctr   r0
     addi    r1, r1, 16
     bl      mtx_push
-    getf    f1, D_581984
-    getf    f2, D_58198C
-    getf    f3, D_581990
-    getf    f4, D_581998
-    getb    r4, D_5818E4
+    getf    f1, fx24_mover_start_x
+    getf    f2, fx24_mover_start_z
+    getf    f3, fx24_mover_end_x
+    getf    f4, fx24_mover_end_z
+    getb    r4, fx24_step
     cmpwi   r4, 4
     bge     .L_2E304
-    getf    f6, D_5819B8
+    getf    f6, fx24_mover_frames
     fsubs   f3, f1, f3
     fsubs   f4, f2, f4
     fdivs   f3, f3, f6
     fdivs   f4, f4, f6
-    getf    f1, D_581994
-    getf    f2, D_58199C
-    getw    r5, D_591D14
+    getf    f1, fx24_mover_x
+    getf    f2, fx24_mover_z
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2E304
     fsubs   f1, f1, f3
     fsubs   f3, f2, f4
-    putf    f1, D_581994
-    putf    f3, D_58199C
+    putf    f1, fx24_mover_x
+    putf    f3, fx24_mover_z
 .L_2E304:
-    getf    f29, D_581994
-    getf    f30, D_581988
-    getf    f31, D_58199C
-    geth    r3, D_5818BC
+    getf    f29, fx24_mover_x
+    getf    f30, fx24_mover_y
+    getf    f31, fx24_mover_z
+    geth    r3, fx24_mover_zang
     bl      mtx_rot_z
-    geth    r3, D_5818BA
+    geth    r3, fx24_mover_yang
     bl      mtx_rot_y
-    geth    r3, D_5818B8
+    geth    r3, fx24_mover_xang
     bl      mtx_rot_x
     li      r3, 0x11A7
     bl      pmg_draw_model
-    getf    f29, D_581994
-    getf    f30, D_581988
-    getf    f31, D_58199C
+    getf    f29, fx24_mover_x
+    getf    f30, fx24_mover_y
+    getf    f31, fx24_mover_z
     lhz     r3, 4(r12)
     addi    r3, r3, 512
     sth     r3, 4(r12)
@@ -434,21 +435,21 @@ func    fx24_move_and_draw
     bl      mtx_pop
     return
 
-# Draws the object that drifts, model 0x11A0, at its place, turned by its angles, D_581964 times
-# as large.
+# Draws the object that drifts, model 0x11A0, at its place, turned by its angles,
+# fx24_object_scale times as large.
 func    fx24_draw_object
     enter
     bl      mtx_push
-    getf    f29, D_581958
-    getf    f30, D_58195C
-    getf    f31, D_581960
-    geth    r3, D_5818C6
+    getf    f29, fx24_object_x
+    getf    f30, fx24_object_y
+    getf    f31, fx24_object_z
+    geth    r3, fx24_object_zang
     bl      mtx_rot_z
-    geth    r3, D_5818C4
+    geth    r3, fx24_object_yang
     bl      mtx_rot_y
-    geth    r3, D_5818C2
+    geth    r3, fx24_object_xang
     bl      mtx_rot_x
-    getf    f1, D_581964
+    getf    f1, fx24_object_scale
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -461,11 +462,11 @@ func    fx24_draw_object
 func    fx24_draw_second_film
     enter
     bl      mtx_push
-    getf    f29, D_581970
-    getf    f30, D_581974
-    getf    f31, D_581978
-    getf    f1, D_58197C
-    getf    f2, D_581980
+    getf    f29, fx24_film_x
+    getf    f30, fx24_film_y
+    getf    f31, fx24_film_z
+    getf    f1, fx24_film_x_scale
+    getf    f2, fx24_film_y_scale
     fmr     f3, f1
     bl      mtx_scale
     li      r3, 0x11A5

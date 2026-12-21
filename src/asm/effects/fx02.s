@@ -101,14 +101,14 @@ func    fx02_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_25840
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_25880
 .L_25840:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_25880
     getw    r14, D_7511C
@@ -158,7 +158,7 @@ func    fx02_draw_films
     sth     r3, 0(r29)
     b       .L_2596C
 .L_25918:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_25930
     addi    r4, r4, 4
@@ -193,7 +193,7 @@ func    fx02_draw_films
     sth     r3, 4(r29)
     b       .L_259F8
 .L_259A4:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_259BC
     addi    r4, r4, 4

@@ -1,10 +1,10 @@
 /* FUNC 0x6900C 0xE4 */
+#include "cloth.h"
 #include "player.h"
 
 register Player *g asm("r14");
 
-extern char D_4730A0[];
-extern char D_473048[];
+extern RamObject mirror_objects[];
 
 extern void mtx_push(void);
 extern void mtx_identity(void);
@@ -33,8 +33,8 @@ void armor_piece_matrix(ArmorPiece *p)
     }
     mtx_store(p);
     if (g->chara == 4 && (p->flag & 0x800)) {
-        mtx_store(&D_4730A0[g->no * 0xA0]);
-        ramobj_add(&D_473048[g->no * 0xA0]);
+        mtx_store(mirror_objects[g->no].mtx);
+        ramobj_add(&mirror_objects[g->no]);
     }
     mtx_pop();
 }

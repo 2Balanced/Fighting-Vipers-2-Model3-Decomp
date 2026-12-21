@@ -3,13 +3,13 @@
 extern void fill_word_block(int *, int, int);
 extern void copy_word_block_bswap(int, int *, int);
 
-extern int D_30E94C[];
-extern int D_30E14C[];
-extern int D_310DCC[];
-extern int D_30E54C[];
+extern int layer_0_scroll[];
+extern int layer_1_scroll[];
+extern int layer_2_scroll[];
+extern int layer_3_scroll[];
 
 /* The line scrolls of the four tile layers in memory, 256 words each. */
-int *D_274688[] = {D_30E94C, D_30E14C, D_310DCC, D_30E54C};
+int *D_274688[] = {layer_0_scroll, layer_1_scroll, layer_2_scroll, layer_3_scroll};
 /* Where they lie in the tile memory. */
 int D_274698[] = {0xF10F6000, 0xF10F6400, 0xF10F6800, 0xF10F6C00};
 

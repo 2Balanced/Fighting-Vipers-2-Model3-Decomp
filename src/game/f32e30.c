@@ -1,13 +1,13 @@
 /* FUNC 0x32E30 0x38 */
-extern int D_30A00C[];
-extern unsigned int D_580C88;
+extern int lod_table[];
+extern unsigned int lod_count;
 
-/* Notes the table of the levels of detail (D_30A00C). */
+/* Notes the table of the levels of detail (lod_table). */
 void database_read_lods(int *src, unsigned int n)
 {
     unsigned int i;
 
     for (i = 0; i < n; i++)
-        D_30A00C[i] = src[i];
-    D_580C88 = n;
+        lod_table[i] = src[i];
+    lod_count = n;
 }

@@ -2,12 +2,11 @@
 /* RODATA 0xB2700 */
 #include "camera.h"
 
-extern unsigned int D_5810D8;
+extern unsigned int view_angle;
 extern Camera *D_7515C;
-extern unsigned char D_58145A, D_581895, D_58FD9F;
+extern unsigned char who_plays, drawing_view_2, stage_no;
 extern float D_292440[];
-extern Vec2 D_483310[];
-extern Vec2 D_483314[];
+extern float ground_corners[];
 extern float tan_angle(int);
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *);
@@ -20,24 +19,24 @@ void ground_find_visible(float a, float b, int n, int (*out)[7])
     Vec3 v;
     float one = 1.0f;
     float step = a / n;
-    float scale = tan_angle(D_5810D8 >> 1) * b * 2.0;
+    float scale = tan_angle(view_angle >> 1) * b * 2.0;
     float x, z, d, sx, sy;
     int i, j, f;
 
     mtx_push();
     mtx_load(D_7515C->view);
-    if (D_58145A == 3 && D_7515C->cam_mode == 3 && D_581895 != 0)
+    if (who_plays == 3 && D_7515C->cam_mode == 3 && drawing_view_2 != 0)
         mtx_load(D_7515C->view2);
     z = -a / 2.0f;
     for (i = 0; i < 7; i++) {
         x = -a / 2.0f;
         for (j = 0; j < 7; j++) {
-            mtx_point_to(&v, x, -D_292440[D_58FD9F], z);
+            mtx_point_to(&v, x, -D_292440[stage_no], z);
             d = v.z;
             sx = -v.x / (d * scale);
             sy = -v.y / (d * scale);
-            D_483310[i * 7 + j].x = sx;
-            D_483314[i * 7 + j].x = sy;
+            ground_corners[(i * 7 + j) * 2] = sx;
+            ground_corners[(i * 7 + j) * 2 + 1] = sy;
             f = 0;
             if (d > 0.0f)
                 f = 0x1F;

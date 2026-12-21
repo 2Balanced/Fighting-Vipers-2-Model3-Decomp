@@ -64,5 +64,12 @@
         .set    CROM_TANGENT, 0xFF965204        # tangent of a quarter turn, the same way
         .set    CROM_ARCTANGENT, 0xFF975208     # arctangent of 0..1 as 16-bit angles
         .set    CROM_ARCSINE, 0xFF97D208
+        .set    CROM_MOTION_COUNT, 0xFF980000   # how many motions there are
+        .set    CROM_MOTION_NAMES, 0xFF980004   # where the list of their names is
+        .set    CROM_MODEL_COUNT, 0xFFDC5000    # how many models there are
+        .set    CROM_MODEL_DATA, 0xFFDCB000     # for each model the number of words of its polygons and where they are
+        .set    CROM_MODEL_NODES, 0xFFDFA000    # for each model where its nodes are, from CROM_MODEL_FILES on
+        .set    CROM_RAMOBJ_POINTS, 0xFFE00000  # for each model that moves in RAM where its points are, 0 for others
+        .set    CROM_MODEL_FILES, 0xFFF10000    # where the blocks of models are
 
         .endif

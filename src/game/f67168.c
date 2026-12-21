@@ -7,14 +7,14 @@
    points_outside_view sits 8-aligned from 0xB2008, after demo_draw_far_lights's table and
    10.0f. */
 
-extern int D_5819F8;
+extern int vblank_count;
 extern char D_82C00[];
 extern Camera *D_7515C;
-extern unsigned char D_58145A, D_581895;
-extern float D_5819BC[12];
+extern unsigned char who_plays, drawing_view_2;
+extern float scratch_mtx[12];
 extern Vec3 D_27988C[9][8];
-extern unsigned int D_5810D8;
-extern float D_5810EC, D_5810F0, D_5810F4, D_5810F8;
+extern unsigned int view_angle;
+extern float view_window_left, view_window_top, view_window_right, view_window_bottom;
 
 extern void mtx_push(void);
 extern void mtx_pop(void);
@@ -47,7 +47,7 @@ void demo_draw_far_lights(void)
         mtx_push();
         mtx_translate(arr[i].x, arr[i].y, arr[i].z);
         mtx_scale(10.0f, 10.0f, 10.0f);
-        mtx_turn_y(arr[i].yang + ((unsigned short)D_5819F8 << 7));
+        mtx_turn_y(arr[i].yang + ((unsigned short)vblank_count << 7));
         mtx_turn_z(0x2000);
         pmg_draw_model(arr[i].model);
         mtx_pop();
@@ -68,14 +68,14 @@ void tower_draw_parts(void)
 {
     Camera *o;
 
-    mtx_store(D_5819BC);
+    mtx_store(scratch_mtx);
     o = D_7515C;
     mtx_push();
-    if (D_58145A == 3 && o->cam_mode == 3 && D_581895 != 0)
+    if (who_plays == 3 && o->cam_mode == 3 && drawing_view_2 != 0)
         mtx_load(o->view2);
     else
         mtx_load(o->view);
-    mtx_mul(D_5819BC);
+    mtx_mul(scratch_mtx);
     draw_model_if_visible(0x65A, D_27988C[0]);
     draw_model_if_visible(0x654, D_27988C[1]);
     draw_model_if_visible(0x657, D_27988C[2]);
@@ -105,7 +105,7 @@ void draw_model_if_visible(int a, Vec3 *b)
         v = buf[i] & v;
     if (v == 0) {
         mtx_push();
-        mtx_load(D_5819BC);
+        mtx_load(scratch_mtx);
         pmg_draw_model(a);
         mtx_pop();
     }
@@ -116,8 +116,8 @@ void points_outside_view(int n, Vec3 *v, unsigned char *out)
 {
     Vec3 p;
     float w;
-    float h = (D_5810F8 - D_5810F0) / (D_5810F4 - D_5810EC);
-    float k = tan_angle(D_5810D8 >> 1) * 1.5;
+    float h = (view_window_bottom - view_window_top) / (view_window_right - view_window_left);
+    float k = tan_angle(view_angle >> 1) * 1.5;
     float x, y, z;
     int i;
     unsigned char c;

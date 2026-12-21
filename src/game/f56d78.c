@@ -6,9 +6,9 @@
 
 register Player *g asm("r14");
 
-extern Trail D_407368[][11];
-extern RamObject D_4065A8[][11];
-extern char D_40BC48[][11][0x1000];
+extern Trail trail_records[][11];
+extern RamObject trail_objects[][11];
+extern char trail_memory[][11][0x1000];
 extern void ramobj_load();
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *);
@@ -25,7 +25,7 @@ void trail_start(int n, unsigned char a, float *p, float *q)
 {
     float v[3];
     int k = g->no;
-    Trail *r = &D_407368[k][n];
+    Trail *r = &trail_records[k][n];
     unsigned char *t;
     float *s;
     float (*m)[12];
@@ -42,7 +42,7 @@ void trail_start(int n, unsigned char a, float *p, float *q)
         t = D_2750E8;
     else
         t = D_275100;
-    ramobj_load(&D_4065A8[k][n], 0xD6F, D_40BC48[k][n]);
+    ramobj_load(&trail_objects[k][n], 0xD6F, trail_memory[k][n]);
     mtx_push();
     m = g->mtx[0];
     for (i = 0; i < 2; i++) {

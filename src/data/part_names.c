@@ -7,8 +7,8 @@
    These are the parts that are drawn, each with a model of its own; the skeleton has more bones
    than that. After the names D_274D94, the records of the two players. */
 
-extern Player D_700500[];
-extern Player D_707500[];
+extern Player player0_work[];
+extern Player player1_work[];
 
 char *D_274D14[] = {
     "MUNE_1", "MUNE_2", "KAO", "KATA_R_1", "KATA_R_2", "UDE_R_1", "UDE_R_2", "TE_R",
@@ -17,4 +17,4 @@ char *D_274D14[] = {
     "HIZA_L_1", "HIZA_L_2", "ASI_L", "TOE_L", "BUKI_R", "BUKI2_R", "BUKI_L", "BUKI2_L",
 };
 
-Player *D_274D94[] = {D_700500, D_707500};
+Player *D_274D94[] = {player0_work, player1_work};

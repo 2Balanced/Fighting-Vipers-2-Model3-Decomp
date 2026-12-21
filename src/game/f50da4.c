@@ -2,10 +2,10 @@
 #include "camera.h"
 
 extern Camera *D_7515C;
-extern unsigned char D_580CB9;
+extern unsigned char camera_test_old_mode;
 
 /* Closes the window CAMERA_TEST: the camera goes on in the mode it had. */
 void camera_test_close(void)
 {
-    D_7515C->cam_mode = D_580CB9;
+    D_7515C->cam_mode = camera_test_old_mode;
 }

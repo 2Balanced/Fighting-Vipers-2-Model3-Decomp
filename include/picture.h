@@ -1,6 +1,6 @@
-/* The pictures of the two-dimensional layers, a list in CROM at 0xFFDE0004. map points to the width and
-   the height in tiles and then the tiles; set is the tile set they come from, whose place in the tile
-   memory stands in D_3131CC. */
+/* The pictures of the two-dimensional layers, a list in CROM at 0xFFDE0004. map points to the width
+   and the height in tiles and then the tiles; set is the tile set they come from, whose place in
+   the tile memory stands in tileset_places. */
 #ifndef PICTURE_H
 #define PICTURE_H
 

@@ -7,8 +7,8 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC, D_110498;
-extern int D_300288[], D_580C6C[];
+extern int jtag_other_chips, D_110498;
+extern int jtag_zeros[], chip_culling[];
 extern unsigned int next_test_value(char *, char *);
 extern void test_memory_walk(int, int, int, int, int, int, int, int, int, int *, int, int);
 extern void wait_vblank(void);
@@ -26,15 +26,15 @@ void test_culling_memory(void)
     for (;;) {
         switch (next_test_value("Culling Memory Main Menu", D_274284)) {
         case 0:
-            test_memory_walk(0x80000, D_580BEC + 0x14, 0, 0, 0x12, D_580BEC + 0x20, 0, 0, 0x13, D_580C6C,
-                             D_110498, 0);
+            test_memory_walk(0x80000, jtag_other_chips + 0x14, 0, 0, 0x12, jtag_other_chips + 0x20, 0, 0,
+                             0x13, chip_culling, D_110498, 0);
             break;
         case 1:
             break;
         case 2:
             wait_vblank();
             for (i = 0; i < 0x80000; i += 0x400)
-                real3d_send_to(2, 3, i, D_300288, 0x400);
+                real3d_send_to(2, 3, i, jtag_zeros, 0x400);
             real3d_flush(2);
             break;
         default:

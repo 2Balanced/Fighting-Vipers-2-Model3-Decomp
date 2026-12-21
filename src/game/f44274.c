@@ -4,7 +4,7 @@
 register Player *g asm("r14");
 
 extern Chara *D_7FA08;
-extern unsigned char D_580F00;
+extern unsigned char board_switches;
 extern void player_blink(void *);
 
 /* Puts in the model of the head with the face shown now. */
@@ -22,6 +22,6 @@ void player_set_head(Chara *p)
         s = b[0];
     player_blink(p);
     g->models[3] = s[(signed char)g->eyes];
-    if (!(g->kao_model & 0x80) && (D_580F00 & 0x80))
+    if (!(g->kao_model & 0x80) && (board_switches & 0x80))
         g->models[3] = s[g->kao_model];
 }

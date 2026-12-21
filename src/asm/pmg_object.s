@@ -15,8 +15,9 @@
     .text
 
 # Draws r4 models with the matrix of the open node. r3 = their numbers; they are replaced by the
-# models' words from D_3003CC, with the bytes turned round, and these go on the node's list. Each
-# model's entry in the table at D_580E90, if there is one, is added to D_580E34.
+# models' words from model_addresses, with the bytes turned round, and these go on the node's
+# list. Each model's entry in the table at model_poly_counts, if there is one, is added to
+# poly_count.
 func    pmg_draw_models_in_node
     cmpwi   r4, 0
     beqlr
@@ -25,18 +26,18 @@ func    pmg_draw_models_in_node
     mr      r17, r4
     mr      r18, r16
     mr      r19, r17
-    addr    r4, D_3003CC
+    addr    r4, model_addresses
 .L_653C:
     lwz     r3, 0(r18)
     slwi    r3, r3, 2
-    getw    r2, D_580E90
+    getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6574
     lwzx    r0, r2, r3
-    addr    r2, D_580E34
+    addr    r2, poly_count
     lwz     r2, 0(r2)
     add     r0, r0, r2
-    addr    r2, D_580E34
+    addr    r2, poly_count
     stw     r0, 0(r2)
 .L_6574:
     lwzx    r3, r3, r4
@@ -44,13 +45,13 @@ func    pmg_draw_models_in_node
     addi    r18, r18, 4
     addic.  r19, r19, -1
     bne-    .L_653C
-    getw    r4, D_580FA0
-    addr    r2, D_581034
+    getw    r4, pmg_depth
+    addr    r2, pmg_list_last
     stwx    r3, r2, r4
-    addr    r2, D_580FF4
+    addr    r2, pmg_next_list
     add     r4, r2, r4
     lwz     r6, 0(r4)
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r6, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r16
@@ -69,8 +70,8 @@ func    pmg_draw_models_in_node
 
 # Draws a ready node, the ten words at r3, with the matrix of the open node. Nothing calls it.
 func    pmg_draw_node
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r4, 0
@@ -85,7 +86,7 @@ func    pmg_draw_node
     addi    r4, r4, 4
     bdnz    .L_662C
     addi    r3, r6, 10
-    putw    r3, D_580FA8
+    putw    r3, pmg_next_node
     mr      r3, r6
     b       pmg_add_to_list
 
@@ -93,8 +94,8 @@ func    pmg_draw_node
 # goes below a node of kind 22, which has x, y and z in it. Nothing calls it.
 func    pmg_draw_node_moved
     enter
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r4, 0
@@ -110,25 +111,25 @@ func    pmg_draw_node_moved
     bdnz    .L_668C
     mr      r4, r6
     addi    r6, r6, 10
-    putw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    putw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r3, 22
     addi    r0, r5, 0
     stwbrx  r3, 0, r0
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r0, r5, 4
     stwbrx  r3, 0, r0
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r0, r5, 8
     stwbrx  r3, 0, r0
-    getw    r0, D_58107C, r2
-    getw    r3, D_580FB0
+    getw    r0, pmg_color_table, r2
+    getw    r3, pmg_matrix_no
     or      r3, r3, r0
     addi    r0, r5, 12
     stwbrx  r3, 0, r0
@@ -150,7 +151,7 @@ func    pmg_draw_node_moved
     addi    r0, r5, 28
     stwbrx  r4, 0, r0
     addi    r3, r6, 10
-    putw    r3, D_580FA8
+    putw    r3, pmg_next_node
     mr      r3, r6
     bl      pmg_add_to_list
     return
@@ -162,8 +163,8 @@ func    pmg_draw_node_matrix
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r4, 0
@@ -179,25 +180,25 @@ func    pmg_draw_node_matrix
     bdnz    .L_67C8
     mr      r4, r6
     addi    r6, r6, 10
-    putw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    putw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r3, 6
     addi    r0, r5, 0
     stwbrx  r3, 0, r0
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r0, r5, 4
     stwbrx  r3, 0, r0
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r0, r5, 8
     stwbrx  r3, 0, r0
-    getw    r0, D_58107C, r2
-    getw    r3, D_580FB0
+    getw    r0, pmg_color_table, r2
+    getw    r3, pmg_matrix_no
     or      r3, r3, r0
     addi    r0, r5, 12
     stwbrx  r3, 0, r0
@@ -210,46 +211,46 @@ func    pmg_draw_node_matrix
     stwbrx  r3, 0, r0
     addi    r0, r5, 28
     stwbrx  r4, 0, r0
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     addi    r4, r3, 1
-    putw    r4, D_580FB0
+    putw    r4, pmg_matrix_no
     bl      pmg_store_matrix
     addi    r3, r6, 10
-    putw    r3, D_580FA8
+    putw    r3, pmg_next_node
     mr      r3, r6
     bl      pmg_add_to_list
     lwz     r0, 4(r1)
     mtctr   r0
     return
 
-# Draws model r3 with the matrix of the open node: takes its word from D_3003CC, adds its entry in
-# the table at D_580E90, if there is one, to D_580E34, and runs on into pmg_add_to_list. Nothing
-# calls it.
+# Draws model r3 with the matrix of the open node: takes its word from model_addresses, adds its
+# entry in the table at model_poly_counts, if there is one, to poly_count, and runs on into
+# pmg_add_to_list. Nothing calls it.
 func    pmg_draw_model_in_node
     slwi    r3, r3, 2
-    getw    r2, D_580E90
+    getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_68F4
     lwzx    r0, r2, r3
-    addr    r2, D_580E34
+    addr    r2, poly_count
     lwz     r2, 0(r2)
     add     r0, r0, r2
-    addr    r2, D_580E34
+    addr    r2, poly_count
     stw     r0, 0(r2)
 .L_68F4:
-    addr    r4, D_3003CC
+    addr    r4, model_addresses
     lwzx    r3, r3, r4
 
 # Puts the word r3, a pointer to a model or a node, on the list of the open node and keeps it as
-# the last one (D_581034).
+# the last one (pmg_list_last).
 func    pmg_add_to_list
-    getw    r4, D_580FA0
-    addr    r2, D_581034
+    getw    r4, pmg_depth
+    addr    r2, pmg_list_last
     stwx    r3, r2, r4
-    addr    r2, D_580FF4
+    addr    r2, pmg_next_list
     add     r4, r2, r4
     lwz     r6, 0(r4)
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     addi    r2, r6, 0
     rlwinm  r2, r2, 2, 0xFDFFFFFF
     stwbrx  r3, r2, r0
@@ -260,26 +261,26 @@ func    pmg_add_to_list
 # Ends the list of the open node: its last word gets bit 25, the end mark. If the list is empty
 # the word 0x3040000 is put on it.
 func    pmg_end_list
-    getw    r4, D_580FA0
-    addr    r2, D_581034
+    getw    r4, pmg_depth
+    addr    r2, pmg_list_last
     lwzx    r3, r2, r4
     cmpwi   r3, 0
     bne     .L_6968
     lis     r3, 0x304
     b       pmg_add_to_list
 .L_6968:
-    addr    r2, D_580FF4
+    addr    r2, pmg_next_list
     lwzx    r6, r2, r4
     addi    r6, r6, -1
     oris    r3, r3, 0x200
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     addi    r2, r6, 0
     rlwinm  r2, r2, 2, 0xFDFFFFFF
     stwbrx  r3, r2, r0
     blr
 
 # Fills all 800 nodes of the display list, from word 0x800B40 on, with the empty one at D_110A7C.
-# The first one is the next to be used again (D_580FA8).
+# The first one is the next to be used again (pmg_next_node).
 func    pmg_clear_nodes
     addi    r1, r1, -48
     mr      r5, r1
@@ -295,11 +296,11 @@ func    pmg_clear_nodes
     addic.  r9, r9, -1
     bne     .L_69B0
     li32    r10, 0x800B40
-    putw    r10, D_580FA8
+    putw    r10, pmg_next_node
     li32    r6, 0x800B40
     li32    r4, 0x802A76
 .L_69E8:
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r6, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r5
@@ -321,37 +322,37 @@ func    pmg_clear_nodes
 # has x, y and z in it. Nothing calls it.
 func    pmg_draw_model_moved
     slwi    r3, r3, 2
-    getw    r2, D_580E90
+    getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6A60
     lwzx    r0, r2, r3
-    addr    r2, D_580E34
+    addr    r2, poly_count
     lwz     r2, 0(r2)
     add     r0, r0, r2
-    addr    r2, D_580E34
+    addr    r2, poly_count
     stw     r0, 0(r2)
 .L_6A60:
-    addr    r4, D_3003CC
+    addr    r4, model_addresses
     lwzx    r4, r4, r3
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r3, 22
     addi    r0, r5, 0
     stwbrx  r3, 0, r0
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r0, r5, 4
     stwbrx  r3, 0, r0
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r0, r5, 8
     stwbrx  r3, 0, r0
-    getw    r0, D_58107C, r2
-    getw    r3, D_580FB0
+    getw    r0, pmg_color_table, r2
+    getw    r3, pmg_matrix_no
     or      r3, r3, r0
     addi    r0, r5, 12
     stwbrx  r3, 0, r0
@@ -373,7 +374,7 @@ func    pmg_draw_model_moved
     addi    r0, r5, 28
     stwbrx  r4, 0, r0
     addi    r3, r6, 10
-    putw    r3, D_580FA8
+    putw    r3, pmg_next_node
     mr      r3, r6
     b       pmg_add_to_list
 
@@ -382,37 +383,37 @@ func    pmg_draw_model_moved
 func    pmg_draw_model
     enter
     slwi    r3, r3, 2
-    getw    r2, D_580E90
+    getw    r2, model_poly_counts
     cmpwi   r2, -1
     beq     .L_6B7C
     lwzx    r0, r2, r3
-    addr    r2, D_580E34
+    addr    r2, poly_count
     lwz     r2, 0(r2)
     add     r0, r0, r2
-    addr    r2, D_580E34
+    addr    r2, poly_count
     stw     r0, 0(r2)
 .L_6B7C:
-    addr    r4, D_3003CC
+    addr    r4, model_addresses
     lwzx    r4, r4, r3
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
     li      r3, 6
     addi    r0, r5, 0
     stwbrx  r3, 0, r0
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r0, r5, 4
     stwbrx  r3, 0, r0
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r0, r5, 8
     stwbrx  r3, 0, r0
-    getw    r0, D_58107C, r2
-    getw    r3, D_580FB0
+    getw    r0, pmg_color_table, r2
+    getw    r3, pmg_matrix_no
     or      r3, r3, r0
     addi    r0, r5, 12
     stwbrx  r3, 0, r0
@@ -425,12 +426,12 @@ func    pmg_draw_model
     stwbrx  r3, 0, r0
     addi    r0, r5, 28
     stwbrx  r4, 0, r0
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     addi    r4, r3, 1
-    putw    r4, D_580FB0
+    putw    r4, pmg_matrix_no
     bl      pmg_store_matrix
     addi    r3, r6, 10
-    putw    r3, D_580FA8
+    putw    r3, pmg_next_node
     mr      r3, r6
     bl      pmg_add_to_list
     return
@@ -439,19 +440,19 @@ func    pmg_draw_model
 # drawn until pmg_close_group. Nothing calls it.
 func    pmg_open_group
     enter
-    getw    r3, D_580FA8
+    getw    r3, pmg_next_node
     bl      pmg_add_to_list
-    getw    r6, D_580FA8
-    getw    r0, D_580F9C, r2
+    getw    r6, pmg_next_node
+    getw    r0, pmg_ram, r2
     rlwinm  r5, r6, 2, 0xFDFFFFFF
     add     r5, r5, r0
-    getw    r3, D_580FA0
+    getw    r3, pmg_depth
     addi    r3, r3, 4
-    putw    r3, D_580FA0
-    addr    r4, D_581034
+    putw    r3, pmg_depth
+    addr    r4, pmg_list_last
     li      r2, 0
     stwx    r2, r3, r4
-    addr    r4, D_580FF4
+    addr    r4, pmg_next_list
     lwzx    r3, r3, r4
     oris    r3, r3, 0x400
     addi    r0, r5, 28
@@ -459,27 +460,27 @@ func    pmg_open_group
     li      r3, 6
     addi    r0, r5, 0
     stwbrx  r3, 0, r0
-    getw    r3, D_58128C
+    getw    r3, pmg_scale_sp
     lwz     r4, 0(r3)
-    getw    r2, D_581290
+    getw    r2, pmg_node_scale
     btst    r2, 0
     beq     .L_6CFC
-    getw    r4, D_581298
+    getw    r4, pmg_scale
 .L_6CFC:
     stwu    r4, 4(r3)
-    putw    r3, D_58128C
+    putw    r3, pmg_scale_sp
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r0, r5, 4
     stwbrx  r3, 0, r0
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r0, r5, 8
     stwbrx  r3, 0, r0
-    getw    r0, D_58107C, r2
-    getw    r3, D_580FB0
+    getw    r0, pmg_color_table, r2
+    getw    r3, pmg_matrix_no
     or      r3, r3, r0
     addi    r0, r5, 12
     stwbrx  r3, 0, r0
@@ -490,29 +491,29 @@ func    pmg_open_group
     stwbrx  r3, 0, r0
     addi    r0, r5, 24
     stwbrx  r3, 0, r0
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     addi    r4, r3, 1
-    putw    r4, D_580FB0
+    putw    r4, pmg_matrix_no
     bl      pmg_store_matrix
     addi    r6, r6, 10
-    putw    r6, D_580FA8
+    putw    r6, pmg_next_node
     return
 
 # Closes the node of pmg_open_group: ends its list and goes back to the list above and to the word
-# 1 that nodes had there (D_581298, D_581290). Nothing calls it.
+# 1 that nodes had there (pmg_scale, pmg_node_scale). Nothing calls it.
 func    pmg_close_group
     enter
     bl      pmg_end_list
-    getw    r3, D_580FA0
+    getw    r3, pmg_depth
     addi    r3, r3, -4
-    putw    r3, D_580FA0
-    getw    r4, D_58128C
+    putw    r3, pmg_depth
+    getw    r4, pmg_scale_sp
     lwzu    r3, -4(r4)
-    putw    r3, D_581298
-    putw    r4, D_58128C
+    putw    r3, pmg_scale
+    putw    r4, pmg_scale_sp
     rlwinm  r3, r3, 0, ~0x2
     ori     r3, r3, 0x1
-    putw    r3, D_581290
+    putw    r3, pmg_node_scale
     return
 
 # Writes the current matrix as number r3 into the matrices of the display list, mirrored:
@@ -540,7 +541,7 @@ func    pmg_store_matrix_mirrored
     fneg    f0, f25
     stfs    f0, 0x28(r4)
     stfs    f28, 0x2C(r4)
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r3, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r4
@@ -575,7 +576,7 @@ func    pmg_store_matrix
     stfs    f22, 0x24(r4)
     stfs    f25, 0x28(r4)
     stfs    f28, 0x2C(r4)
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r3, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r4
@@ -612,7 +613,7 @@ func    pmg_store_rot_mirrored
     stfs    f0, 0x28(r4)
     stfs    f28, 0x2C(r4)
     addi    r4, r4, 12
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r3, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r4
@@ -644,7 +645,7 @@ func    pmg_store_rot
     stfs    f25, 0x28(r4)
     stfs    f28, 0x2C(r4)
     addi    r4, r4, 12
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r3, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r4
@@ -659,9 +660,10 @@ func    pmg_store_rot
     addi    r1, r1, 48
     blr
 
-# Returns the number that the next matrix of the display list gets (D_580FB0). Nothing calls it.
+# Returns the number that the next matrix of the display list gets (pmg_matrix_no). Nothing calls
+# it.
 func    pmg_next_matrix
-    getw    r3, D_580FB0
+    getw    r3, pmg_matrix_no
     blr
 
 # Goes on to pmg_store_matrix with the same r3. Nothing calls it.

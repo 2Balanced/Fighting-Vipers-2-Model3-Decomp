@@ -205,19 +205,19 @@ func    draw_texture_sheet
     bl      mtx_push
     bl      pmg_push_state
     bl      mtx_identity
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
     bl      mtx_identity
     bl      mtx_push
-    getf    f12, D_581468
-    getf    f13, D_58146C
-    getf    f14, D_581470
+    getf    f12, test_model_x
+    getf    f13, test_model_y
+    getf    f14, test_model_z
     fmr     f1, f12
     fmr     f2, f13
     fmr     f3, f14
@@ -233,7 +233,7 @@ func    draw_texture_sheet
     return
 
 # Draws an arrow, model 0x1288, which shows where the light comes from, at (0, 1, 0), turned by the two
-# angles D_580EC4 and D_580EC0. The test of the lights calls it.
+# angles vol1 and vol0. The test of the lights calls it.
 func    draw_light_arrow
     enter
     stw     r16, 4(r1)
@@ -241,8 +241,8 @@ func    draw_light_arrow
     stw     r18, 0xC(r1)
     bl      pmg_push_state
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
     bl      mtx_push
     bl      mtx_identity
@@ -250,11 +250,11 @@ func    draw_light_arrow
     lfs     f2, FLT_1(0)
     lfs     f3, FLT_0(0)
     bl      mtx_translate
-    getw    r17, D_580EC4
+    getw    r17, vol1
     rotlwi  r17, r17, 8
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getw    r17, D_580EC0
+    getw    r17, vol0
     rotlwi  r17, r17, 8
     addi    r3, r17, 0
     bl      mtx_rot_x
@@ -267,9 +267,9 @@ func    draw_light_arrow
     lwz     r16, 4(r1)
     return
 
-# Draws the three axes, model 0x12D4, at the middle of the body of the fighter D_580DF8, turned by the
-# angles of the light in the film (D_580DD0 and D_580DCE, LIGHTANG), and once more with the matrix
-# D_580DC8.
+# Draws the three axes, model 0x12D4, at the middle of the body of the fighter demo_fighter,
+# turned by the angles of the light in the film (demo_light_yang and demo_light_xang, LIGHTANG),
+# and once more with the matrix demo_light_mtx.
 func    draw_light_axes
     enter
     stw     r16, 4(r1)
@@ -277,25 +277,25 @@ func    draw_light_axes
     stw     r18, 0xC(r1)
     bl      pmg_push_state
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
     bl      mtx_push
     bl      mtx_identity
-    getw    r3, D_580DF8
+    getw    r3, demo_fighter
     lfs     f1, 0x94(r3)
     lfs     f2, 0x98(r3)
     lfs     f3, 0x9C(r3)
     bl      mtx_translate
-    geth    r17, D_580DD0
+    geth    r17, demo_light_yang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    geth    r17, D_580DCE
+    geth    r17, demo_light_xang
     addi    r3, r17, 0
     bl      mtx_rot_x
     li      r3, 0x12D4
     bl      pmg_draw_model
-    getw    r3, D_580DC8
+    getw    r3, demo_light_mtx
     bl      mtx_load
     li      r3, 0x12D4
     bl      pmg_draw_model
@@ -306,22 +306,22 @@ func    draw_light_axes
     lwz     r16, 4(r1)
     return
 
-# Notes in bit 1 of D_5813F0 that the test button was pressed; read_inputs acts on it. Debug
+# Notes in bit 1 of game_flags that the test button was pressed; read_inputs acts on it. Debug
 # switch 29 turns this off, and so does byte 0x4A of the book-keeping record outside the test
 # mode.
 func    check_test_button
     enter
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 29
     bne     .L_21378
-    getw    r5, D_5813F0
-    getw    r6, D_580EA4
+    getw    r5, game_flags
+    getw    r6, buttons_pressed
     btst    r6, 31
     bne     .L_2133C
     btst    r6, 2
     beq     .L_21378
 .L_2133C:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_21360
     addr    r4, D_11F024
@@ -330,8 +330,8 @@ func    check_test_button
     bne     .L_21378
 .L_21360:
     ori     r5, r5, 0x2
-    putw    r5, D_5813F0
-    getw    r3, D_58FD4C
+    putw    r5, game_flags
+    getw    r3, main_mode_mask
     andi.   r3, r3, 0xC00                   # TEST_INT, TEST_DSP
 .L_21378:
     return
@@ -379,7 +379,7 @@ func    play_char_sound
 # of sounds (at 0xC of its record).
 func    play_stage_hit_sound
     enter
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 0
@@ -387,19 +387,20 @@ func    play_stage_hit_sound
     bl      sound_play_game
     return
 
-# Notes the sound r3 for the replay: up to four in one frame, none of them twice (D_58FD6C;
-# D_58FDAB is their number). record_write_entry takes the first two into the record of the fight.
+# Notes the sound r3 for the replay: up to four in one frame, none of them twice (replay_sounds;
+# replay_sound_count is their number). record_write_entry takes the first two into the record of
+# the fight.
 func    note_sound_for_replay
     enter
     mflr    r2
     bl      save_regs
-    getb    r19, D_58FDAB
+    getb    r19, replay_sound_count
     li      r17, 4
     cmpw    r17, r19
     ble     .L_214D0
     mr      r20, r3
     addi    r19, r19, 1
-    addr    r18, D_58FD68
+    addr    r18, replay_sounds-4
 .L_2148C:
     slwi    r21, r19, 2
     lwzx    r22, r18, r21
@@ -407,25 +408,25 @@ func    note_sound_for_replay
     beq     .L_214D0
     addic.  r19, r19, -1
     bne-    .L_2148C
-    getb    r19, D_58FDAB
+    getb    r19, replay_sound_count
     slwi    r19, r19, 2
-    addr    r18, D_58FD6C
+    addr    r18, replay_sounds
     stwx    r20, r19, r18
-    getb    r19, D_58FDAB
+    getb    r19, replay_sound_count
     addi    r19, r19, 1
-    putb    r19, D_58FDAB
+    putb    r19, replay_sound_count
 .L_214D0:
     bl      restore_regs
     mtlr    r2
     return
 
-# Sound test of the test mode: steps the number of the sound (D_5814D6) by 1 or 10 with the
+# Sound test of the test mode: steps the number of the sound (sound_test_no) by 1 or 10 with the
 # buttons, from 0 to 630, or to 426 when the region is ASIA. Other buttons play it or end the
 # music, the effects or everything.
 func    sound_test_step
     enter
-    geth    r3, D_5814D6
-    getw    r7, D_580EA4
+    geth    r3, sound_test_no
+    getw    r7, buttons_pressed
     btst    r7, 13
     beq     .L_21510
     addi    r3, r3, -1
@@ -471,7 +472,7 @@ func    sound_test_step
 .L_21590:
     add     r3, r3, r5
 .L_21594:
-    puth    r3, D_5814D6
+    puth    r3, sound_test_no
     slwi    r3, r3, 2
     addr    r4, D_EC020
     lwzx    r3, r3, r4

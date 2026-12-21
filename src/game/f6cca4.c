@@ -5,8 +5,8 @@
 #include "text.h"
 
 extern Settings D_120520;
-extern unsigned char D_581465;
-extern unsigned char D_30EDCC[];
+extern unsigned char game_menu_cursor;
+extern unsigned char text_layer[];
 extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
@@ -50,11 +50,11 @@ void draw_game_assignments(void)
     unsigned char i;
 
     clear_text_layer();
-    draw_text(D_2924AC, D_30EDCC, 0x14, D_B2740[D_581465 + 1].y, 0, 0);
-    draw_text("SELECT WITH SERVICE BUTTON", D_30EDCC, 0x12, 0x2D, 0, 0);
-    draw_text("AND PRESS TEST BUTTON", D_30EDCC, 0x14, 0x2E, 0, 0);
+    draw_text(D_2924AC, text_layer, 0x14, D_B2740[game_menu_cursor + 1].y, 0, 0);
+    draw_text("SELECT WITH SERVICE BUTTON", text_layer, 0x12, 0x2D, 0, 0);
+    draw_text("AND PRESS TEST BUTTON", text_layer, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 16; i++) {
-        draw_text(D_B2740[i].text, D_30EDCC, D_B2740[i].x, D_B2740[i].y, 0, 0);
+        draw_text(D_B2740[i].text, text_layer, D_B2740[i].x, D_B2740[i].y, 0, 0);
         switch (i) {
         case 1:
             sprintf(buf, "%d", D_120520.matches_1p);
@@ -105,6 +105,6 @@ void draw_game_assignments(void)
             sprintf(buf, "");
             break;
         }
-        draw_text(buf, D_30EDCC, 0x28, D_B2740[i].y, 0, 0);
+        draw_text(buf, text_layer, 0x28, D_B2740[i].y, 0, 0);
     }
 }

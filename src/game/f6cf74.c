@@ -1,6 +1,6 @@
 /* FUNC 0x6CF74 0x14C */
-extern unsigned char D_581465, D_2924FC, D_12054D, D_120557;
-extern int D_591D14;
+extern unsigned char game_menu_cursor, D_2924FC, D_12054D, D_120557;
+extern int debug_switches;
 extern void change_match_count_1p(signed char), change_match_count_vs(signed char),
     change_round_time_1p(signed char), change_round_time_vs(signed char);
 extern void change_difficulty(signed char), change_energy_1p(signed char), change_energy_vs(signed char),
@@ -12,7 +12,7 @@ extern void game_assignments_default(void), game_assignments_exit(void);
 /* Changes the option under the cursor. */
 void game_assignment_change(signed char dir)
 {
-    switch (D_581465) {
+    switch (game_menu_cursor) {
     case 0:
         change_match_count_1p(dir);
         break;
@@ -41,7 +41,7 @@ void game_assignment_change(signed char dir)
         toggle_survival_mode();
         break;
     case 9:
-        if (D_2924FC != 0 || (D_591D14 & 0x400000))
+        if (D_2924FC != 0 || (debug_switches & 0x400000))
             change_country(dir);
         else
             country_code_step();

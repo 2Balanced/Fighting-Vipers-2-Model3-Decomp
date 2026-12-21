@@ -1,6 +1,6 @@
 /* FUNC 0x55D5C 0x13C */
 /* DATA 0x2750D0 */
-extern unsigned char D_58FDBB;
+extern unsigned char load_in_spare_time;
 extern int D_2750E0, D_2750BC, D_2750E4, D_2750D4;
 extern int frame_time_us(void);
 extern void texture_loader_step(void);
@@ -10,7 +10,7 @@ int D_2750D0 = 0;
 /* Loads textures in what is left of the frame. */
 void texture_loader_run(void)
 {
-    if (D_58FDBB != 0) {
+    if (load_in_spare_time != 0) {
         frame_time_us();
         D_2750E0++;
         D_2750D0 = 0;

@@ -1,8 +1,8 @@
 /* FUNC 0x5FE38 0x34C */
 /* RODATA 0xB1644 */
 extern int *D_75108, *D_7510C;
-extern unsigned short D_58140A;
-extern unsigned char D_58FDAA;
+extern int entry_timer;
+extern unsigned char entry_players;
 extern signed char D_279668[];
 extern void view_set_priority(int), pmg_new_node(void), mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_translate(float, float, float);
@@ -23,7 +23,7 @@ void draw_select(void)
         view_set_priority(3);
         pmg_new_node();
         mtx_push();
-        t = D_58140A >> 6;
+        t = (unsigned short)entry_timer >> 6;
         hi = t / 10;
         mtx_identity();
         mtx_translate(-2.0f, 2.25f, -3.0f);
@@ -34,21 +34,21 @@ void draw_select(void)
         mtx_identity();
         mtx_translate(0, -1.0f, -4.0f);
         pmg_draw_model(0x127D);
-        if ((D_58FDAA & 1) && D_279668[0] <= 10) {
+        if ((entry_players & 1) && D_279668[0] <= 10) {
             mtx_identity();
             mtx_translate(x[D_279668[0]], -1.0f, -4.0f);
             pmg_draw_model(model[fighter_at_cursor(D_279668[0])]);
             pmg_draw_model(0x12C7);
             pmg_draw_model(0x127F);
         }
-        if ((D_58FDAA & 2) && D_279668[1] <= 10) {
+        if ((entry_players & 2) && D_279668[1] <= 10) {
             mtx_identity();
             mtx_translate(x[D_279668[1]], -1.0f, -4.0f);
             pmg_draw_model(model[fighter_at_cursor(D_279668[1])]);
             pmg_draw_model(0x12C8);
             pmg_draw_model(0x1280);
         }
-        if ((D_58FDAA & 1) && (D_58FDAA & 2) && D_279668[0] == D_279668[1] && D_279668[0] <= 10) {
+        if ((entry_players & 1) && (entry_players & 2) && D_279668[0] == D_279668[1] && D_279668[0] <= 10) {
             mtx_identity();
             mtx_translate(x[D_279668[0]], -1.0f, -4.0f);
             pmg_draw_model(0x1281);

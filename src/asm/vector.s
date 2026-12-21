@@ -165,7 +165,7 @@ func    random_hash
     enter
     bl      next_play_count
     mr      r4, r3
-    getw    r3, D_580E28
+    getw    r3, frame_count
     bl      hash2
     return
 

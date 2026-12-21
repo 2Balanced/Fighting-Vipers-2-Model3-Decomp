@@ -2,8 +2,8 @@
 # The Real3D board
 #
 # The Real3D board and Sega's DMA unit. dma_find notes whether the board has the unit (the top bit
-# of D_580E88). If so, the unit copies memory and lists of copies, and the Real3D board is reached
-# through it; if not, the SCSI chip copies (scsi.s) and the Real3D board is read directly.
+# of dma_unit_flags). If so, the unit copies memory and lists of copies, and the Real3D board is
+# reached through it; if not, the SCSI chip copies (scsi.s) and the Real3D board is read directly.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -13,9 +13,9 @@
 # Looks for Sega's DMA unit on the PCI bus (device 13, vendor 0x11DB) and notes whether the board
 # has one.
 func    dma_find
-    getb    r3, D_580E88
+    getb    r3, dma_unit_flags
     rlwinm  r3, r3, 0, ~0x80
-    putb    r3, D_580E88
+    putb    r3, dma_unit_flags
     push    r31, r30, r29, r28
     mflr    r31
     lis     r30, 0xC200
@@ -51,14 +51,14 @@ func    dma_find
     li      r3, 255
     stb     r3, 0xD(r30)
     li      r29, 1
-    getb    r3, D_580E88
+    getb    r3, dma_unit_flags
     ori     r3, r3, 0x80
-    putb    r3, D_580E88
+    putb    r3, dma_unit_flags
 .L_9844:
     li      r3, 0
     li      r4, 0
-    putb    r3, D_581321
-    putb    r4, D_581320
+    putb    r3, dma_flags
+    putb    r4, dma_running
     addi    r3, r29, 0
     mtlr    r31
     pop     r31, r30, r29, r28
@@ -67,7 +67,7 @@ func    dma_find
 # Reads a configuration register of the Real3D board, through the DMA unit if there is one. r3:
 # the register; r4: its size in bytes. Nothing calls it.
 func    real3d_config_read
-    getb    r10, D_580E88
+    getb    r10, dma_unit_flags
     btst    r10, 7
     bne     .L_98C0
     push    r31
@@ -116,7 +116,7 @@ func    real3d_config_read
 # Writes r5 to a configuration register of the Real3D board, through the DMA unit if there is one.
 # r3: the register; r4: its size in bytes.
 func    real3d_config_write
-    getb    r10, D_580E88
+    getb    r10, dma_unit_flags
     btst    r10, 7
     bne     .L_9978
     push    r31
@@ -164,7 +164,7 @@ func    real3d_config_write
 
 # Reads the status word at r3 of the Real3D board, the way the board's version needs.
 func    read_video_word
-    getb    r10, D_580E88
+    getb    r10, dma_unit_flags
     btst    r10, 7
     bne     .L_9A0C
     lis     r10, 0x8400
@@ -194,19 +194,19 @@ func    dma_unit_copy
     addi    r28, r4, 0
     mflr    r30
     addi    r29, r3, 0
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 7
     beq     .L_9A7C
     bl      dma_wait
 .L_9A7C:
-    getb    r4, D_581321
+    getb    r4, dma_flags
     ori     r4, r4, 0x80
-    putb    r4, D_581321
+    putb    r4, dma_flags
     li      r3, 0
     stwbrx  r28, r3, r31
     li      r3, 4
     stwbrx  r29, r3, r31
-    addr    r3, D_5812EC
+    addr    r3, dma_copy_list-4
     li      r4, 4
     lis     r5, 0xC000
     rlwimi  r5, r27, 2, 0x3FFFC
@@ -222,10 +222,10 @@ func    dma_unit_copy
     li      r5, 1
     stwbrx  r5, r3, r4
     add     r3, r3, r4
-    addr    r3, D_5812F0
-    putw    r3, D_581324
+    addr    r3, dma_copy_list
+    putw    r3, dma_next
     li      r4, -1
-    putb    r4, D_581320
+    putb    r4, dma_running
     li      r3, 8
     stwbrx  r27, r3, r31
     addi    r5, r27, 0
@@ -242,7 +242,7 @@ func    dma_unit_run
     mflr    r30
     addi    r29, r3, 0
     lis     r31, 0xC200
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 7
     beq     .L_9B68
     bl      dma_wait
@@ -251,9 +251,9 @@ func    dma_unit_run
     lis     r4, 0x9808
     cmplw   r3, r4
     beq     .L_9BD0
-    getb    r3, D_581321
+    getb    r3, dma_flags
     ori     r3, r3, 0x80
-    putb    r3, D_581321
+    putb    r3, dma_flags
     li      r4, 4
     lwbrx   r4, r4, r29
     li      r3, 0
@@ -262,9 +262,9 @@ func    dma_unit_run
     lwbrx   r4, r4, r29
     li      r3, 4
     stwbrx  r4, r3, r31
-    putw    r29, D_581324
+    putw    r29, dma_next
     li      r3, -1
-    putb    r3, D_581320
+    putb    r3, dma_running
     lwbrx   r4, 0, r29
     rlwinm  r4, r4, 30, 0xFFFF
     li      r3, 8
@@ -278,7 +278,7 @@ func    dma_unit_run
 # The DMA unit's part of the interrupt handler: the next copy of the list, or the end of it.
 func    dma_unit_irq
     push    r31
-    getb    r3, D_580E88
+    getb    r3, dma_unit_flags
     btst    r3, 7
     beq     .L_9C78
     getb    r3, DMA+0xC, r31
@@ -290,9 +290,9 @@ func    dma_unit_irq
     lbz     r3, 0xC(r31)
     and.    r0, r3, r4
     bne-    .L_9C18
-    getw    r5, D_581324
+    getw    r5, dma_next
     addi    r5, r5, 12
-    putw    r5, D_581324
+    putw    r5, dma_next
     lwbrx   r3, 0, r5
     lis     r4, 0x9808
     cmplw   r3, r4
@@ -307,7 +307,7 @@ func    dma_unit_irq
     b       .L_9C78
 .L_9C6C:
     li      r3, 0
-    putb    r3, D_581320
+    putb    r3, dma_running
 .L_9C78:
     pop     r31
     blr

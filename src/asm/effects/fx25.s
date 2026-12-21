@@ -36,10 +36,10 @@ func    fx25_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2C0E8
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     beq     .L_2C0E8
     bl      fx25_init
@@ -83,7 +83,7 @@ func    fx25_start_splash
 .L_2C19C:
     return
 
-# Draws the splashes of both fighters and, from the second round on (D_581456), the moving surface
+# Draws the splashes of both fighters and, from the second round on (round_no), the moving surface
 # of the water.
 func    fx25_draw
     enter
@@ -96,7 +96,7 @@ func    fx25_draw
     getw    r14, D_75120
     getw    r15, D_7511C
     bl      fx25_draw_splash
-    getb    r3, D_581456
+    getb    r3, round_no
     cmpwi   r3, 1
     beq     .L_2C200
     bl      fx25_draw_surface
@@ -109,19 +109,19 @@ func    fx25_draw
 func    fx25_draw_surface
     enter
     addr    r3, D_127DA8
-    geth    r4, D_5818C0
+    geth    r4, fx25_surface_film
     lwzx    r16, r3, r4
     cmpwi   r16, -1
     bne     .L_2C24C
     li      r4, 0
-    puth    r4, D_5818C0
+    puth    r4, fx25_surface_film
     lwzx    r16, r3, r4
 .L_2C24C:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2C268
     addi    r4, r4, 4
-    puth    r4, D_5818C0
+    puth    r4, fx25_surface_film
 .L_2C268:
     lfs     f29, FLT_0(0)
     lfs     f30, FLT_0(0)
@@ -149,7 +149,7 @@ func    fx25_draw_splash
     sth     r5, 0(r29)
     b       .L_2C30C
 .L_2C2D4:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2C2F0
     lhz     r7, 2(r29)

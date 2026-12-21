@@ -264,8 +264,8 @@ func    input_test_old
     bne-    .L_1980
     getw    r16, D_110404
     addr    r17, D_1102F4
-    getw    r18, D_580EB0
-    getb    r19, D_580F00
+    getw    r18, irq_buttons
+    getb    r19, board_switches
 .L_19BC:
     lbz     r3, 0(r17)
     lbz     r4, 1(r17)
@@ -289,7 +289,7 @@ func    input_test_old
     addi    r17, r17, 8
     addic.  r16, r16, -1
     bne-    .L_19BC
-    getb    r3, D_580E88
+    getb    r3, dma_unit_flags
     btst    r3, 4
     beq     .L_1A28
     getw    r7, D_110490
@@ -306,7 +306,7 @@ func    input_test_old
 func    test_vroms
     enter
     li      r3, 0
-    putw    r3, D_580E98
+    putw    r3, test_list_pos
     li32    r3, -64
     addr    r4, D_110434
     ccall   test_rom_checksums
@@ -318,24 +318,25 @@ func    test_vroms
 func    test_memories
     enter
     li      r3, 2
-    putw    r3, D_580E98
+    putw    r3, test_list_pos
     ccall   memory_test_menu
     return
 
 # The boundary scan test: works the test port of the graphics chips (jtag_self_test) and writes
 # the headings (draw_scan_errors_head), then a line for each difference found (draw_scan_error;
-# D_580C34 has their number, the list begins at D_798000), and after the last one clears row 44.
+# scan_error_count has their number, the list begins at dma_buffer), and after the last one clears
+# row 44.
 func    show_board_test
     enter
     li      r3, 0
-    putw    r3, D_580E98
+    putw    r3, test_list_pos
     bl      wait_vblank
     ccall   jtag_self_test
     bl      draw_scan_errors_head
-    getw    r16, D_580C34
+    getw    r16, scan_error_count
     cmpwi   r16, 0
     beq     .L_1B54
-    addr    r17, D_797FFC
+    addr    r17, dma_buffer-4
 .L_1B10:
     lwzu    r3, 4(r17)
     lwzu    r4, 4(r17)
@@ -347,10 +348,10 @@ func    show_board_test
 .L_1B54:
     return
 
-# What is left of turning to a new page of results: looks at D_580C34 and does nothing.
+# What is left of turning to a new page of results: looks at scan_error_count and does nothing.
 func    selftest_new_page
     enter
-    getw    r3, D_580C34
+    getw    r3, scan_error_count
     cmpwi   r3, 0
     beq     .L_1B80
 .L_1B80:
@@ -362,14 +363,14 @@ func    next_list_line
     enter
     li      r6, 14
     li      r7, 11
-    getw    r8, D_580E98
+    getw    r8, test_list_pos
     add     r7, r7, r8
-    getw    r8, D_580E98
+    getw    r8, test_list_pos
     addi    r8, r8, 1
     cmpwi   r8, 29
     blt     .L_1BEC
 .L_1BC4:
-    getw    r6, D_580EB4
+    getw    r6, irq_buttons_pressed
     btst    r6, 2
     bne     .L_1BE0
     btst    r6, 31
@@ -380,7 +381,7 @@ func    next_list_line
     bl      selftest_new_page
     li      r8, 0
 .L_1BEC:
-    putw    r8, D_580E98
+    putw    r8, test_list_pos
     return
 
 # What is left of an older test of the sound ROMs: compares the sums the sound board sent with the
@@ -392,7 +393,7 @@ func    sound_rom_test_old
     getw    r16, D_110430
     addr    r17, D_110408
     li32    r18, -34
-    addr    r19, D_581356
+    addr    r19, sound_queue_data-2
 .L_1C48:
     lbz     r3, 0(r17)
     lbz     r4, 1(r17)
@@ -414,7 +415,7 @@ func    sound_rom_test_old
 
 # Returns where the sums of the sound ROMs arrive.
 func    sound_rom_sums
-    addr    r3, D_581358
+    addr    r3, sound_queue_data
     blr
 
 # What is left of a routine that showed an error. With r3 not 0 it clears the text layer, waits
@@ -445,10 +446,10 @@ func    selftest_clear_text
     bl      clear_text_layer
     return
 
-# Puts r5 and a 0 at D_580E94, which nothing reads.
+# Puts r5 and a 0 at selftest_byte, which nothing reads.
 func    selftest_set_byte
     enter
-    addr    r6, D_580E94
+    addr    r6, selftest_byte
     li      r7, 0
     stb     r5, 0(r6)
     stb     r7, 1(r6)
@@ -542,14 +543,14 @@ entry   D_110288
 
 # Used by input_test_old.
 entry   D_110290
-    .byte   44, 3, 0, 0; .4byte  D_877D8, D_580EC0
-    .byte   44, 5, 0, 0; .4byte  D_877E4, D_580EC4
-    .byte   44, 7, 0, 0; .4byte  D_877F0, D_580EC8
-    .byte   44, 9, 0, 0; .4byte  D_877FC, D_580ECC
-    .byte   44, 11, 0, 0; .4byte  D_87808, D_580ED0
-    .byte   44, 13, 0, 0; .4byte  D_87814, D_580ED4
-    .byte   44, 15, 0, 0; .4byte  D_87820, D_580ED8
-    .byte   44, 17, 0, 0; .4byte  D_8782C, D_580EDC
+    .byte   44, 3, 0, 0; .4byte  D_877D8, vol0
+    .byte   44, 5, 0, 0; .4byte  D_877E4, vol1
+    .byte   44, 7, 0, 0; .4byte  D_877F0, vol2
+    .byte   44, 9, 0, 0; .4byte  D_877FC, vol3
+    .byte   44, 11, 0, 0; .4byte  D_87808, vol4
+    .byte   44, 13, 0, 0; .4byte  D_87814, vol5
+    .byte   44, 15, 0, 0; .4byte  D_87820, vol6
+    .byte   44, 17, 0, 0; .4byte  D_8782C, vol7
 
 entry   D_1102F0
     .4byte  8

@@ -1,9 +1,10 @@
 /* FUNC 0x69574 0x144 */
 #include "book.h"
 
-extern unsigned char D_58145A, D_58145C, D_58145F, D_580B40, D_580B41, D_58FD9A, D_58FD9B;
-extern unsigned int D_580B64, D_580B68, D_580B6C, D_58140C, D_11F6D4;
-extern int D_58FD54;
+extern unsigned char who_plays, match_no, survival_mode, ranking_place, ranking_chara, mode_request,
+    sub_mode_request;
+extern unsigned int ranking_entries, ranking_time, ranking_wins, game_time_copy, D_11F6D4;
+extern int mode_timer;
 extern Best D_11F6E0[], D_11F760[];
 extern unsigned char *D_7511C, *D_75120;
 extern void ranking_make_place(void);
@@ -15,33 +16,33 @@ void name_entry_check(void)
     int n;
     unsigned int t;
 
-    if (D_58145A != 1)
+    if (who_plays != 1)
         p = D_75120;
     else
         p = D_7511C;
     n = p[0xB8];
-    D_580B41 = n;
-    D_580B64 = 0;
-    if (D_58145F != 0) {
-        t = D_58145C - 1;
-        D_580B6C = t;
+    ranking_chara = n;
+    ranking_entries = 0;
+    if (survival_mode != 0) {
+        t = match_no - 1;
+        ranking_wins = t;
         if (D_11F760[n].value < t)
-            D_580B64 = 8;
+            ranking_entries = 8;
     } else {
-        t = D_58140C;
-        D_580B40 = 0;
-        D_580B68 = t;
+        t = game_time_copy;
+        ranking_place = 0;
+        ranking_time = t;
         if (t < D_11F6E0[n].value)
-            D_580B64 = 4;
+            ranking_entries = 4;
         if (t < D_11F6D4) {
             ranking_make_place();
-            D_580B64 |= 2;
+            ranking_entries |= 2;
         }
     }
-    if (D_580B64 != 0) {
-        D_58FD9A = 0xF;
-        D_58FD9B = 0;
-        D_58FD54 = 0x800;
+    if (ranking_entries != 0) {
+        mode_request = 0xF;
+        sub_mode_request = 0;
+        mode_timer = 0x800;
     } else
-        D_58FD9A = 0x12;
+        mode_request = 0x12;
 }

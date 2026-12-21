@@ -3,8 +3,8 @@
 #include "stage.h"
 
 extern Floor D_B1A38[];
-extern unsigned char D_58FD9F;
-extern float D_580D58;
+extern unsigned char stage_no;
+extern float arena_scale;
 
 extern void mtx_push(void);
 extern void mtx_move_y(float);
@@ -16,9 +16,9 @@ extern void mtx_pop(void);
 /* Draws the floor. */
 void arena_draw_floor(void)
 {
-    if (D_B1A38[D_58FD9F].floor >= 0) {
+    if (D_B1A38[stage_no].floor >= 0) {
         mtx_push();
-        switch (D_58FD9F) {
+        switch (stage_no) {
         case 1:
             mtx_move_y(-0.018f);
             break;
@@ -27,9 +27,9 @@ void arena_draw_floor(void)
             mtx_move_y(-0.01f);
             break;
         }
-        mtx_scale_x(D_580D58);
-        mtx_scale_z(D_580D58);
-        pmg_draw_model(D_B1A38[D_58FD9F].floor);
+        mtx_scale_x(arena_scale);
+        mtx_scale_z(arena_scale);
+        pmg_draw_model(D_B1A38[stage_no].floor);
         mtx_pop();
     }
 }

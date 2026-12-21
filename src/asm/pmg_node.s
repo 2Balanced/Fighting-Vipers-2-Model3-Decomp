@@ -3,8 +3,8 @@
 # Display list: nodes
 #
 # A node carries the state of the library. pmg_open_node brings what has changed since the last
-# one into the viewport record D_5811C4, with the routines pmg_apply_..., and copies the record
-# into the list. The board reads every word with its bytes the other way round.
+# one into the viewport record pmg_viewport, with the routines pmg_apply_..., and copies the
+# record into the list. The board reads every word with its bytes the other way round.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -14,7 +14,7 @@
 # Puts the start values D_110994 and three addresses into the library's viewport record, for the
 # Real3D board with the bytes of every word turned round.
 func    pmg_init_viewport
-    addr    r5, D_5811C4
+    addr    r5, pmg_viewport
     addr    r3, D_110994
     mr      r2, r3
     mr      r10, r5
@@ -45,7 +45,7 @@ func    pmg_init_viewport
 
 # Brings a changed viewport choice into the display list.
 func    pmg_apply_viewport
-    getw    r3, D_5810C4
+    getw    r3, view_priority
     addi    r2, r18, 0
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 3, 0x18
@@ -98,23 +98,23 @@ func    pmg_apply_window
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
     getf    f12, D_110974                   # 16.0
-    getf    f14, D_5810F0
+    getf    f14, view_window_top
     fmuls   f13, f12, f14
     ftoi    r3, f13
     addi    r2, r18, 104
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0x3FFF0000
     stwbrx  r0, 0, r2
-    getf    f15, D_5810EC
+    getf    f15, view_window_left
     fmuls   f13, f12, f15
     ftoi    r3, f13
     addi    r2, r18, 104
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0x3FFF
     stwbrx  r0, 0, r2
-    getf    f12, D_5810F8
+    getf    f12, view_window_bottom
     fsubs   f14, f12, f14
-    getf    f12, D_5810F4
+    getf    f12, view_window_right
     fsubs   f15, f12, f15
     getf    f12, D_110978                   # 4.0
     fmuls   f13, f12, f14
@@ -132,16 +132,16 @@ func    pmg_apply_window
     stwbrx  r0, 0, r2
     btst    r16, 30
     beq     .L_5BD4
-    getw    r3, D_5810DC
+    getw    r3, view_angle_right
     bl      tan_angle
     fmr     f16, f1
-    getw    r3, D_5810E0
+    getw    r3, view_angle_left
     bl      tan_angle
     fmr     f17, f1
-    getw    r3, D_5810E4
+    getw    r3, view_angle_bottom
     bl      tan_angle
     fmr     f18, f1
-    getw    r3, D_5810E8
+    getw    r3, view_angle_top
     bl      tan_angle
     fmr     f19, f1
     fsubs   f12, f16, f17
@@ -173,8 +173,8 @@ func    pmg_apply_window
     fres    f12, f12
     b       .L_5AAC
 .L_5A8C:
-    getw    r3, D_5810DC
-    getw    r4, D_5810E0
+    getw    r3, view_angle_right
+    getw    r4, view_angle_left
     subf    r3, r4, r3
     bl      tan_angle
     fmr     f12, f1
@@ -189,8 +189,8 @@ func    pmg_apply_window
     fres    f13, f13
     b       .L_5AEC
 .L_5ACC:
-    getw    r3, D_5810E4
-    getw    r4, D_5810E8
+    getw    r3, view_angle_bottom
+    getw    r4, view_angle_top
     subf    r3, r4, r3
     bl      tan_angle
     fmr     f13, f1
@@ -205,7 +205,7 @@ func    pmg_apply_window
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0xC(r18)
-    getw    r3, D_5810E0
+    getw    r3, view_angle_left
     bl      sincos_angle
     fmr     f12, f1
     fmr     f13, f2
@@ -216,7 +216,7 @@ func    pmg_apply_window
     stfs    f13, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x34(r18)
-    getw    r3, D_5810E8
+    getw    r3, view_angle_top
     bl      sincos_angle
     fmr     f12, f1
     fmr     f13, f2
@@ -227,7 +227,7 @@ func    pmg_apply_window
     stfs    f13, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x3C(r18)
-    getw    r3, D_5810DC
+    getw    r3, view_angle_right
     bl      sincos_angle
     fmr     f12, f1
     fmr     f13, f2
@@ -238,7 +238,7 @@ func    pmg_apply_window
     stfs    f13, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x44(r18)
-    getw    r3, D_5810E4
+    getw    r3, view_angle_bottom
     bl      sincos_angle
     fmr     f12, f1
     fmr     f13, f2
@@ -251,7 +251,7 @@ func    pmg_apply_window
     stw     r0, 0x4C(r18)
     b       .L_5CF8
 .L_5BD4:
-    getw    r3, D_5810D8
+    getw    r3, view_angle
     srwi    r3, r3, 1
     bl      tan_angle
     fmr     f16, f1
@@ -286,7 +286,7 @@ func    pmg_apply_window
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0xC(r18)
-    getw    r3, D_5810D8
+    getw    r3, view_angle
     srwi    r3, r3, 1
     bl      sincos_angle
     fmr     f12, f1
@@ -348,46 +348,46 @@ func    pmg_apply_light
     rlwimi  r0, r3, 0, 0x3FFF
     stwbrx  r0, 0, r2
     getf    f13, D_110980                   # 8.0
-    getf    f12, D_581114
+    getf    f12, spot_y
     fmuls   f12, f12, f13
     ftoi    r3, f12
     addi    r2, r18, 116
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFF
     stwbrx  r0, 0, r2
-    getf    f12, D_581118
+    getf    f12, spot_x
     fmuls   f12, f12, f13
     ftoi    r3, f12
     addi    r2, r18, 120
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFF
     stwbrx  r0, 0, r2
-    getw    r3, D_58111C
+    getw    r3, spot_ysize
     addi    r2, r18, 116
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
-    getw    r3, D_581120
+    getw    r3, spot_xsize
     addi    r2, r18, 120
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
-    getf    f12, D_581124
+    getf    f12, spot_extent
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x7C(r18)
-    getw    r3, D_581128
+    getw    r3, spot_color
     addi    r2, r18, 128
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 11, 0x3800
     stwbrx  r0, 0, r2
-    getw    r3, D_58112C
+    getw    r3, spot_fog_color
     addi    r2, r18, 128
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0x700
     stwbrx  r0, 0, r2
     getf    f13, D_110984                   # 256.0
-    getf    f12, D_58113C
+    getf    f12, fog_scroll_density
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 255
@@ -399,7 +399,7 @@ func    pmg_apply_light
     rlwimi  r0, r3, 0, 0xFF
     stwbrx  r0, 0, r2
     getf    f13, D_110988                   # 1e-09
-    getf    f12, D_581130
+    getf    f12, spot_start
     fsubs   f0, f12, f13
     fsel    f12, f0, f12, f13
     lfs     f13, FLT_1(0)
@@ -407,27 +407,27 @@ func    pmg_apply_light
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x84(r18)
-    getw    r3, D_581140
+    getw    r3, fog_r
     addi    r2, r18, 136
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
-    getw    r3, D_581144
+    getw    r3, fog_g
     addi    r2, r18, 136
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0xFF00
     stwbrx  r0, 0, r2
-    getw    r3, D_581148
+    getw    r3, fog_b
     addi    r2, r18, 136
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFF
     stwbrx  r0, 0, r2
-    getf    f12, D_58114C
+    getf    f12, fog_density
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x8C(r18)
     getf    f13, D_11098C                   # 256.0
-    getf    f12, D_581150
+    getf    f12, fog_atten
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 255
@@ -438,7 +438,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
-    getf    f12, D_581134
+    getf    f12, light_ambient
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 255
@@ -449,7 +449,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0xFF00
     stwbrx  r0, 0, r2
-    getf    f12, D_581138
+    getf    f12, fog_scroll_atten
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 255
@@ -460,7 +460,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFF
     stwbrx  r0, 0, r2
-    getf    f12, D_581158
+    getf    f12, fog_ambient
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 255
@@ -472,7 +472,7 @@ func    pmg_apply_light
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
     getf    f13, D_110990                   # 256.0
-    getf    f12, D_581154
+    getf    f12, fog_offset
     fmuls   f12, f12, f13
     ftoi    r3, f12
     cmpwi   r3, 0x7FFF
@@ -487,7 +487,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFF
     stwbrx  r0, 0, r2
-    getw    r4, D_58115C
+    getw    r4, view_lod
     slwi    r4, r4, 3
     li32    r3, 0x800740
     add     r3, r3, r4
@@ -503,23 +503,23 @@ func    pmg_apply_light
 func    pmg_apply_view
     enter
     bl      mtx_push
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
-    getw    r3, D_580FAC
+    getw    r3, pmg_next_view
     bl      pmg_store_matrix
-    getw    r3, D_580FAC
-    putw    r3, D_5811C0
+    getw    r3, pmg_next_view
+    putw    r3, view_mtx_no
     addi    r3, r3, 1
-    putw    r3, D_580FAC
+    putw    r3, pmg_next_view
     bl      mtx_invert
-    addr    r3, D_581190
+    addr    r3, view_mtx_inverse
     bl      mtx_store
     bl      mtx_pop
     return
 
 # Brings a changed strength of the light into the display list.
 func    pmg_apply_light_power
-    getf    f1, D_5810FC
+    getf    f1, light_direct
     stfs    f1, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x1C(r18)
@@ -529,11 +529,11 @@ func    pmg_apply_light_power
 func    pmg_apply_light_dir
     enter
     bl      mtx_push
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
-    getf    f5, D_581100
-    getf    f6, D_581104
-    getf    f7, D_581108
+    getf    f5, light_dir_x
+    getf    f6, light_dir_y
+    getf    f7, light_dir_z
     fmr     f1, f5
     fmr     f2, f6
     fmr     f3, f7
@@ -575,9 +575,9 @@ func    pmg_apply_light_dir
 func    pmg_open_node
     enter
     push    r16, r17, r18, r19
-    getw    r16, D_5810C0
-    addr    r18, D_5811C4
-    addr    r19, D_581078
+    getw    r16, pmg_flags
+    addr    r18, pmg_viewport
+    addr    r19, pmg_float_tmp
     btst    r16, 29
     rlwinm  r16, r16, 0, ~0x20000000
     bnel    pmg_apply_viewport
@@ -596,10 +596,10 @@ func    pmg_open_node
     btst    r16, 24
     rlwinm  r16, r16, 0, ~0x1000000
     bnel    pmg_apply_light
-    putw    r16, D_5810C0
+    putw    r16, pmg_flags
     pop     r16, r17, r18, r19
-    addr    r5, D_5811C4
-    getw    r6, D_580FA4
+    addr    r5, pmg_viewport
+    getw    r6, pmg_next_viewport
     addi    r3, r6, 58
     addi    r2, r5, 4
     lwbrx   r0, 0, r2
@@ -610,7 +610,7 @@ func    pmg_open_node
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFFFF
     stwbrx  r0, 0, r2
-    getw    r0, D_580F9C, r2
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r6, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r5
@@ -623,16 +623,16 @@ func    pmg_open_node
     addic.  r9, r9, -1
     bne     .L_6350
     addi    r6, r6, 48
-    getw    r4, D_58129C
-    getw    r3, D_581290
+    getw    r4, pmg_scale_stack
+    getw    r3, pmg_node_scale
     btst    r3, 0
     beq     .L_638C
-    getw    r4, D_581298
+    getw    r4, pmg_scale
 .L_638C:
-    addr    r3, D_58129C
+    addr    r3, pmg_scale_stack
     stwu    r4, 4(r3)
-    putw    r3, D_58128C
-    getw    r3, D_5810C0
+    putw    r3, pmg_scale_sp
+    getw    r3, pmg_flags
     btst    r3, 19
     bne     .L_64BC
     addi    r1, r1, -48
@@ -654,34 +654,34 @@ func    pmg_open_node
     rlwimi  r0, r3, 0, 0x7
     stwbrx  r0, 0, r2
     li      r0, 0
-    getw    r3, D_581290
-    putw    r0, D_581290
+    getw    r3, pmg_node_scale
+    putw    r0, pmg_node_scale
     addi    r2, r5, 4
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFFFFFF
     stwbrx  r0, 0, r2
-    getw    r3, D_581288
+    getw    r3, texture_offset
     rlwinm  r0, r3, 0, ~0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r2, r5, 8
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFF
     stwbrx  r0, 0, r2
-    getw    r0, D_58107C, r2
-    getw    r3, D_5811C0
+    getw    r0, pmg_color_table, r2
+    getw    r3, view_mtx_no
     or      r3, r3, r0
     addi    r2, r5, 12
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFFFFFF
     stwbrx  r0, 0, r2
-    getw    r3, D_580FF4
+    getw    r3, pmg_next_list
     addi    r2, r5, 28
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFFFFFF
     stwbrx  r0, 0, r2
     li      r3, 0
-    putw    r3, D_581034
-    getw    r0, D_580F9C, r2
+    putw    r3, pmg_list_last
+    getw    r0, pmg_ram, r2
     rlwinm  r2, r6, 2, 0xFDFFFFFF
     add     r2, r2, r0
     mr      r10, r5
@@ -696,13 +696,13 @@ func    pmg_open_node
     addi    r1, r1, 48
 .L_64BC:
     addi    r6, r6, 10
-    putw    r6, D_580FA4
+    putw    r6, pmg_next_viewport
     return
 
 # Closes the open node.
 func    pmg_close_node
     enter
-    getw    r3, D_5810C0
+    getw    r3, pmg_flags
     btst    r3, 19
     bne     .L_64F8
     bl      pmg_end_list

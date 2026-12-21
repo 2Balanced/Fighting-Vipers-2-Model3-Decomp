@@ -4,7 +4,7 @@ typedef struct {
 } Credits;
 
 extern Credits D_B2F07[];              /* in draw_coin_settings's rodata */
-extern char D_580D7A, D_580D78;
+extern char credit_to_start, credit_to_continue;
 
 /* CREDIT TO START and CREDIT TO CONTINUE go together: one of eleven pairs. The second byte of a
    pair is read as base + i*2 then offset 1 (add, lbz 1(r9)); writing tbl[i * 2 + 1] folds the 1
@@ -16,6 +16,6 @@ void change_credits_to_start(signed char a, signed char *p)
         *p = 10;
     else if (*p > 10)
         *p = 0;
-    D_580D7A = D_B2F07[*p].to_start;
-    D_580D78 = D_B2F07[*p].to_continue;
+    credit_to_start = D_B2F07[*p].to_start;
+    credit_to_continue = D_B2F07[*p].to_continue;
 }

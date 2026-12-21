@@ -7,9 +7,9 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
+extern int jtag_other_chips;
 extern char *D_11049C;
-extern int D_580BF8[], D_300000[], D_300144[];
+extern int chip_polygon[], jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void wait_time(int, int);
@@ -46,22 +46,23 @@ void test_polygon_memory(int mode)
         if (k != 0)
             break;
         title = "Poly RAM Quick Test";
-        jtag_mode_word(0x77, 0x0, D_580BF8);
-        jtag_mode_word(0x77, 0x2000, D_580BF8);
+        jtag_mode_word(0x77, 0x0, chip_polygon);
+        jtag_mode_word(0x77, 0x2000, chip_polygon);
         wait_time(0, 5000);
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
-            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x10, 5, D_580BF8);
-            jtag_scan(out, one, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0x10, 5, chip_polygon);
+            jtag_scan(out, one, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
         }
-        jtag_mode_word(0x77, 0x6000, D_580BF8);
+        jtag_mode_word(0x77, 0x6000, chip_polygon);
         wait_time(0, 5000);
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
-            jtag_scan(out, one, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
-            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x11, 5, D_580BF8, in,
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
+            jtag_scan(out, one, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
+            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x11, 5,
+                                  chip_polygon, in,
                                   "Venus Poly RAM");
             if (r == 1) {
                 test = "Walk 1's";
@@ -69,23 +70,24 @@ void test_polygon_memory(int mode)
             }
         }
         if (r != 1) {
-            jtag_mode_word(0x77, 0x2000, D_580BF8);
+            jtag_mode_word(0x77, 0x2000, chip_polygon);
             wait_time(0, 5000);
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
                 in[0] = ~a & 0x3FFFF;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
                 in[0] = ~a;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x10, 5, D_580BF8);
-                jtag_scan(out, one, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0x10, 5, chip_polygon);
+                jtag_scan(out, one, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
             }
-            jtag_mode_word(0x77, 0x6000, D_580BF8);
+            jtag_mode_word(0x77, 0x6000, chip_polygon);
             wait_time(0, 5000);
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
                 in[0] = ~a & 0x3FFFF;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x1C, 0, 0, 0xC, 5, D_580BF8);
-                jtag_scan(out, one, D_300144, D_580BEC + 0x18, 0, 0, 0xF, 5, D_580BF8);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x1C, 0, 0, 0xC, 5, chip_polygon);
+                jtag_scan(out, one, jtag_mask_all, jtag_other_chips + 0x18, 0, 0, 0xF, 5, chip_polygon);
                 in[0] = ~a;
-                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x11, 5, D_580BF8, in,
+                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x11, 5,
+                                      chip_polygon, in,
                                       "Venus Poly RAM");
             if (r == 1) {
                 test = "Walk 0's";
@@ -99,7 +101,7 @@ void test_polygon_memory(int mode)
             old_number_text(num, a);
             strcpy(msg[0], "Adrs  : ");
             str_append(msg[0], num);
-            jtag_mode_word(0x77, 0, D_580BF8);
+            jtag_mode_word(0x77, 0, chip_polygon);
         } else {
             str_copy(msg[0], 0);
         }

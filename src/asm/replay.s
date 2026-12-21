@@ -3,27 +3,27 @@
 # Recording and playing back a fight
 #
 # Recording a fight and showing it again. While a fight goes on the task record writes 360 bytes a
-# frame, 180 for each fighter, into a ring of 320 entries (D_591E18). The task replay puts them
-# back into the fighters' records and works out motion, armour and points anew from there. There
-# are two kinds. The short replay comes in the middle of a fight, after a move that breaks armour,
-# and after a super K.O.; D_114F51 has its steps, short_replay_check starts it, and the camera has
-# modes of its own for it (S_REP_INIT, S_REPLAY, SR2GAME_INIT). The other one follows a round, in
-# the fight states REPLAY_INT and REPLAY_DSP: replay and replay_play_frame. The last routines
-# belong to the window DEBUG_REPLAY, which goes through the recording by hand.
+# frame, 180 for each fighter, into a ring of 320 entries (replay_frames). The task replay puts
+# them back into the fighters' records and works out motion, armour and points anew from there.
+# There are two kinds. The short replay comes in the middle of a fight, after a move that breaks
+# armour, and after a super K.O.; D_114F51 has its steps, short_replay_check starts it, and the
+# camera has modes of its own for it (S_REP_INIT, S_REPLAY, SR2GAME_INIT). The other one follows a
+# round, in the fight states REPLAY_INT and REPLAY_DSP: replay and replay_play_frame. The last
+# routines belong to the window DEBUG_REPLAY, which goes through the recording by hand.
 
     .include "asm.inc"
     .include "model3.inc"
 
     .text
 
-# Task record: starts the recording of a fight. Empties the 320 frames of D_591E18 and the
+# Task record: starts the recording of a fight. Empties the 320 frames of replay_frames and the
 # counters of its own record, and goes on with record_fight_frames. Nothing while the game is
 # stopped.
 func    record
     enter
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_1E6F0
     li      r3, 1
@@ -48,7 +48,7 @@ func    record
     stb     r3, 0x6F(r12)
     getw    r4, D_7515C
     stb     r3, 0x38D(r4)
-    addr    r3, D_591E18
+    addr    r3, replay_frames
     addi    r3, r3, -4
     li      r4, 0xE10
     mtctr   r4
@@ -72,12 +72,12 @@ func    record
 
 # Task record, each frame of a fight: runs the present step (0x6D of its record) of the list
 # D_114F51, which is short_replay_check, and writes what the replay needs of both fighters into
-# the next of the 320 entries of D_591E18. Before that it notes which armour has been broken: the
-# bits 0x30 of 0xF44 go to 0x60 and 0x64, unless the fighter has lost or is destroying itself
+# the next of the 320 entries of replay_frames. Before that it notes which armour has been broken:
+# the bits 0x30 of 0xF44 go to 0x60 and 0x64, unless the fighter has lost or is destroying itself
 # (zibaku). Bit 2 of its flags leaves out a frame, and with bit 3 it stops at the entry 0x5C.
 # Nothing while the game is stopped.
 func    record_fight_frames
-    getw    r0, D_591D14, r2
+    getw    r0, debug_switches, r2
     btst    r0, 26                          # game stopped
     bnelr
     lwz     r3, 0(r12)
@@ -148,7 +148,7 @@ func    record_fight_frames
     b       .L_1E868
 .L_1E834:
     stw     r8, 0x44(r12)
-    addr    r5, D_591E18
+    addr    r5, replay_frames
     add     r10, r5, r4
     lwz     r9, 0x74(r12)
     getw    r14, D_7511C
@@ -167,7 +167,7 @@ func    record_fight_frames
 # Task replay during the short replay: runs its present step (0x6D of the record) from the list
 # D_114F51. Nothing while the game is stopped.
 func    short_replay
-    getw    r0, D_591D14, r2
+    getw    r0, debug_switches, r2
     btst    r0, 26                          # game stopped
     bnelr
     enter
@@ -190,8 +190,8 @@ func    short_replay
 # Writes what the replay needs of the fighter r14 into the entry r10 of the recording: place,
 # angles, action, motion and frame, flags, energy, armour and the middle of the body, with some
 # values of this side's computer player (D_75110 or D_75114) and of the hit test (D_75124). Also
-# the first two sounds noted in this frame (D_58FD6C, D_58FD70), which it then clears. The byte at
-# 0x50 marks the entry as filled.
+# the first two sounds noted in this frame (replay_sounds, replay_sounds+4), which it then clears.
+# The byte at 0x50 marks the entry as filled.
 func    record_write_entry
     lfs     f1, 0x10(r14)
     lfs     f2, 0x14(r14)
@@ -269,15 +269,15 @@ func    record_write_entry
 .L_1EA1C:
     lwz     r3, 0x5C(r4)
     stw     r3, 0x7C(r10)
-    getw    r3, D_58FD6C
-    getw    r4, D_58FD70
+    getw    r3, replay_sounds
+    getw    r4, replay_sounds+4
     stw     r3, 0x30(r10)
     stw     r4, 0x34(r10)
     li      r3, 0
-    putw    r3, D_58FD6C
-    putw    r3, D_58FD70
-    getb    r3, D_5818A2
-    getb    r4, D_58FDA3
+    putw    r3, replay_sounds
+    putw    r3, replay_sounds+4
+    getb    r3, light_flash_asked
+    getb    r4, sko_state
     stb     r3, 0x6C(r10)
     stb     r4, 0x6D(r10)
     getw    r4, D_75124
@@ -314,17 +314,17 @@ func    record_write_entry
 # Each frame while the fight is recorded: looks whether a short replay has to begin at once. While
 # a fighter's move has the flag replay its frames are counted (0x6B, 0x6C for the other one); when
 # it is over and has broken the opponent's armour (0x64, 0x60), the replay shows that many. After
-# a super K.O. (D_581452 is 3), or with D_114F50 at 1, the frames of the attack are counted
+# a super K.O. (round_end is 3), or with D_114F50 at 1, the frames of the attack are counted
 # instead, up to D_114F44. The start: both bodies' places and the camera are kept, the recorder is
 # switched off, and the task replay runs short_replay.
 func    short_replay_check
-    getb    r3, D_581452
+    getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_1EB84
     getb    r3, D_114F50
     cmpwi   r3, 1
     beq     .L_1EB84
-    getw    r3, D_581404
+    getw    r3, game_timer
     cmpwi   r3, 1
     bgt     .L_1EB20
     li      r5, 0
@@ -421,7 +421,7 @@ func    short_replay_check
     li      r3, 1
     stb     r3, 0x6D(r12)
     li      r3, 1
-    putb    r3, D_581724
+    putb    r3, short_replay_on
     push    r14, r15
     getw    r4, D_7515C
     lfs     f1, 0x94(r14)
@@ -487,7 +487,7 @@ func    short_replay_check
 .L_1EDC0:
     li      r3, 1
     stb     r3, 0x6F(r12)
-    addb    D_58FDA3, 1
+    addb    sko_state, 1
     blr
 
 # The short replay begins: stops both fighters, the hit test, control and the computer players,
@@ -499,7 +499,7 @@ func    short_replay_start
     mfctr   r0
     stw     r0, 4(r1)
     push    r12
-    getw    r12, D_581A04
+    getw    r12, fx08_state
     bl      fx08_init
     pop     r12
     obj_off D_7511C
@@ -509,8 +509,8 @@ func    short_replay_start
     obj_off D_75110
     obj_off D_75114
     li      r3, 1
-    putb    r3, D_58FDB0
-    putb    r3, D_58188F
+    putb    r3, smooth_paused
+    putb    r3, fx_clear_asked
     lwz     r8, 0x44(r12)
     stw     r8, 0x58(r12)
     stw     r8, 0x54(r12)
@@ -549,11 +549,11 @@ func    short_replay_start
 func    short_replay_again
     enter
     push    r12
-    getw    r12, D_581A04
+    getw    r12, fx08_state
     bl      fx08_init
     pop     r12
     li      r3, 1
-    putb    r3, D_58188F
+    putb    r3, fx_clear_asked
     lwz     r8, 0x50(r12)
     bl      replay_show_frame
     lbz     r3, 0x6D(r12)
@@ -577,8 +577,8 @@ func    replay_show_frame
     stw     r14, 4(r1)
     stw     r15, 8(r1)
     li      r3, 1
-    putb    r3, D_58FDAF
-    addr    r10, D_591E18
+    putb    r3, smooth_wait
+    addr    r10, replay_frames
     mulli   r3, r8, 360
     add     r10, r10, r3
     getw    r14, D_7511C
@@ -622,7 +622,7 @@ func    replay_show_frame
 
 # One frame of the short replay: takes both fighters' saved state, moves them, their armour and
 # their points for hits, and steps on. At its last frame the next step shows it again: twice in
-# all, or after a super K.O. (D_581452 is 3) and with D_114F50 at 1 as often as D_114F48 says.
+# all, or after a super K.O. (round_end is 3) and with D_114F50 at 1 as often as D_114F48 says.
 # Then it switches itself off, gives both fighters the flag event and lets the camera go back
 # (SR2GAME_INIT). The recorder runs again (D_75158), and so do the hit test, control and the
 # computer players, but not after a super K.O.
@@ -631,7 +631,7 @@ func    short_replay_play
     stw     r14, 4(r1)
     stw     r15, 8(r1)
     lwz     r8, 0x44(r12)
-    addr    r10, D_591E18
+    addr    r10, replay_frames
     mulli   r3, r8, 360
     add     r10, r10, r3
     getw    r14, D_7511C
@@ -674,7 +674,7 @@ func    short_replay_play
     lwz     r14, 4(r1)
     return
 .L_1F174:
-    getb    r3, D_581452
+    getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_1F1C8
     getb    r3, D_114F50
@@ -704,9 +704,9 @@ func    short_replay_play
     cmpwi   r3, 1
     beq     .L_1F218
     li      r3, 1
-    putb    r3, D_5818EE
+    putb    r3, fade_to_white_on
     lfs     f1, FLT_0(0)
-    putf    f1, D_58186C
+    putf    f1, white_fade
 .L_1F218:
     stb     r4, 0x6D(r12)
     lbz     r3, 0x6A(r12)
@@ -718,11 +718,11 @@ func    short_replay_play
 .L_1F250:
     obj_off D_75128
     li      r3, 0
-    putb    r3, D_58188F
+    putb    r3, fx_clear_asked
     putw    r3, D_114F4C
     putb    r3, D_114F50
     li      r4, 0
-    putb    r4, D_581724
+    putb    r4, short_replay_on
     stb     r4, 0x6D(r12)
     stb     r4, 0x69(r12)
     lwz     r3, 0x54(r12)
@@ -737,7 +737,7 @@ func    short_replay_play
     stb     r4, 0x6D(r12)
     stb     r4, 0x69(r12)
     li      r3, 0
-    putb    r3, D_58FDB0
+    putb    r3, smooth_paused
     lwz     r3, 0(r14)
     lwz     r4, 0(r15)
     ori     r3, r3, 0x1                     # event
@@ -747,7 +747,7 @@ func    short_replay_play
     li      r3, 9
     getw    r4, D_7515C
     stb     r3, 0xE2(r4)                    # SR2GAME_INIT
-    getb    r3, D_581452
+    getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_1F3A0
     obj_start D_75124, coli_step
@@ -760,7 +760,7 @@ func    short_replay_play
 .L_1F3A0:
     li      r3, 1
     stb     r3, 0x6F(r12)
-    addb    D_58FDA3, 1
+    addb    sko_state, 1
     lwz     r3, 0x44(r12)
     stw     r3, 0x5C(r12)
     lwz     r2, 0(r12)
@@ -775,7 +775,7 @@ func    short_replay_play
 # after 0x4C as replay_play_frame does, and goes on with that routine. Nothing while the game is
 # stopped.
 func    replay
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -785,7 +785,7 @@ func    replay
     putw    r3, D_114F4C
     getw    r14, D_7511C
     getw    r15, D_75120
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x4                     # ENDING_DSP
     bne     .L_1F44C
     li      r3, 1
@@ -804,7 +804,7 @@ func    replay
     addi    r4, r4, -1
     stb     r4, 0x6E(r12)
     mulli   r4, r3, 360
-    addr    r5, D_591E18
+    addr    r5, replay_frames
     add     r5, r5, r4
     getw    r6, D_7515C
     lfs     f1, 4(r5)
@@ -836,7 +836,7 @@ func    replay
 .L_1F4E8:
     stw     r4, 0x44(r12)
     mulli   r4, r3, 360
-    addr    r3, D_591E18
+    addr    r3, replay_frames
     add     r10, r3, r4
     lwz     r9, 0x74(r12)
     bl      replay_load_player_state
@@ -883,7 +883,7 @@ func    replay
 # ending.
 func    replay_find_range
     enter
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x4                     # ENDING_DSP
     bne     .L_1F658
     getw    r10, D_75128
@@ -896,7 +896,7 @@ func    replay_find_range
 .L_1F5EC:
     stw     r8, 0x48(r10)
     li      r7, 0
-    addr    r3, D_591E18
+    addr    r3, replay_frames
     mr      r9, r8
 .L_1F600:
     mulli   r4, r9, 360
@@ -928,12 +928,12 @@ func    replay_find_range
     return
 
 # The replay after a round, in each frame unless the game is stopped: takes both fighters' state
-# from the recording (D_591E18, 360 bytes a frame), moves them with their armour and their points
-# for hits, and tests the two bodies against each other. When the frame at 0x44 has come to the
-# last one (0x48), it says so in D_581506, switches itself off and gives both fighters the flag
-# event, except in the ending.
+# from the recording (replay_frames, 360 bytes a frame), moves them with their armour and their
+# points for hits, and tests the two bodies against each other. When the frame at 0x44 has come to
+# the last one (0x48), it says so in replay_done, switches itself off and gives both fighters the
+# flag event, except in the ending.
 func    replay_play_frame
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -943,7 +943,7 @@ func    replay_play_frame
     getw    r15, D_75120
     lwz     r3, 0x44(r12)
     mulli   r4, r3, 360
-    addr    r10, D_591E18
+    addr    r10, replay_frames
     add     r10, r10, r4
     lwz     r9, 0x74(r12)
     bl      replay_load_player_state
@@ -1003,9 +1003,9 @@ func    replay_play_frame
     return
 .L_1F7A0:
     li      r3, 1
-    putb    r3, D_581506
+    putb    r3, replay_done
     obj_off D_75128
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_1F7F8
     getw    r3, D_7511C
@@ -1065,7 +1065,7 @@ func    replay_load_player_state
     sth     r6, 0x10(r9)
     stfs    f1, 0x58(r14)
     lbz     r3, 0x6C(r10)
-    putb    r3, D_5818A2
+    putb    r3, light_flash_asked
     getw    r4, D_75124
     lwz     r3, 0x58(r10)
     stw     r3, 0xC0(r4)
@@ -1196,13 +1196,13 @@ func    debug_replay_open
 func    debug_replay_step
     enter
     bl      replay_advance_frame
-    getw    r3, D_580EA0
+    getw    r3, buttons_held
     btst    r3, 9
     bne     .L_1FAD8
     btst    r3, 17
     beq     .L_1FAE0
 .L_1FAD8:
-    getw    r3, D_580EA4
+    getw    r3, buttons_pressed
 .L_1FAE0:
     getw    r4, D_114F24
     getw    r5, D_114F28
@@ -1290,7 +1290,7 @@ func    replay_advance_frame
     getw    r15, D_75120
     getw    r10, D_114F24
     mulli   r10, r10, 360
-    addr    r3, D_591E18
+    addr    r3, replay_frames
     add     r10, r10, r3
     putw    r10, D_114F34
     getw    r3, D_75158

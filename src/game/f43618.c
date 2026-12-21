@@ -4,7 +4,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern float D_5813E8;
+extern float stage_gravity;
 
 /* Command 3: a jump: its frames, the height on landing and the weight. */
 JumpCmd *move_jump(JumpCmd *s)
@@ -20,6 +20,6 @@ JumpCmd *move_jump(JumpCmd *s)
     g->up_factor = s->factor;
     t = s->weight;
     g->jump_weight = t + 1.0f;
-    g->acc.y = -(t * D_5813E8);
+    g->acc.y = -(t * stage_gravity);
     return s + 1;
 }

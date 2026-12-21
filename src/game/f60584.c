@@ -1,5 +1,5 @@
 /* FUNC 0x60584 0x14C */
-extern unsigned char D_58145A, D_58145B;
+extern unsigned char who_plays, champion;
 extern signed char D_279670[2];
 extern int D_279688[2];
 extern unsigned int D_279694[2];
@@ -10,7 +10,7 @@ int entry_split_costumes(void)
     signed char old[2] = { D_279670[0], D_279670[1] };
     int r = 0;
 
-    switch (D_58145A) {
+    switch (who_plays) {
     case 1:
         D_279670[1] = !D_279670[0];
         break;
@@ -18,7 +18,7 @@ int entry_split_costumes(void)
         D_279670[0] = !D_279670[1];
         break;
     case 3:
-        if (D_58145B == 1)
+        if (champion == 1)
             D_279670[1] = !D_279670[0];
         else
             D_279670[0] = !D_279670[1];

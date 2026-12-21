@@ -9,11 +9,12 @@ register Player *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern short D_580DD2;
-extern Player *D_580DF8, *D_580DE8;
-extern unsigned char D_580DCC, D_292914, D_580F00, D_58FD9F;
-extern int D_580DEC, D_580DB0, D_580E10, D_580E0C, D_580DC0, D_580DC4, D_580E1C;
-extern int D_580DE4, D_580E18, D_580EA0;
+extern short demo_frame;
+extern Player *demo_fighter, *demo_next_fighter;
+extern unsigned char demo_cut_no, D_292914, board_switches, stage_no;
+extern int demo_text_next, demo_text_count, demo_text_clock, demo_text_moving, demo_text_x, demo_text_step,
+    demo_text_y;
+extern int demo_text_frames, demo_text_no, buttons_held;
 extern Wind *D_75130;
 extern Task *D_75140, *D_75144;
 extern void player_run_motion(void), player_make_pose(void), clear_text_layer(void), load_stage_record(void);
@@ -27,57 +28,57 @@ void demo_show_frame(Scene *s)
     int hit;
     Slide *r;
 
-    g = cur = D_580DF8;
-    g2 = D_580DE8;
-    g->mot_comaf = g->mot_coma = D_580DD2;
+    g = cur = demo_fighter;
+    g2 = demo_next_fighter;
+    g->mot_comaf = g->mot_coma = demo_frame;
     player_run_motion();
     player_make_pose();
     hit = 0;
-    if (D_580DD2 >= t[D_580DCC]) {
-        D_580DCC++;
+    if (demo_frame >= t[demo_cut_no]) {
+        demo_cut_no++;
         hit = 1;
     }
-    r = &s->slides[D_580DEC];
+    r = &s->slides[demo_text_next];
     if (D_292914 == 0)
         clear_text_layer();
-    if (D_580DB0 != 0) {
-        if (D_580E10 == r->at) {
-            D_580E0C = 0xF;
-            D_580DC0 = r->x;
-            D_580E1C = r->y;
-            D_580DE4 = r->frames;
-            D_580E18 = r->text;
-            D_580DC4 = r->step;
-            D_580DEC++;
+    if (demo_text_count != 0) {
+        if (demo_text_clock == r->at) {
+            demo_text_moving = 0xF;
+            demo_text_x = r->x;
+            demo_text_y = r->y;
+            demo_text_frames = r->frames;
+            demo_text_no = r->text;
+            demo_text_step = r->step;
+            demo_text_next++;
         }
-        if (D_580DE4 > 0) {
-            D_580DE4--;
-            draw_ending_text(D_580E18, D_580DC0, D_580E1C);
+        if (demo_text_frames > 0) {
+            demo_text_frames--;
+            draw_ending_text(demo_text_no, demo_text_x, demo_text_y);
         }
-        if (D_580E0C > 0) {
-            D_580E0C--;
-            demo_move_text(D_580DC4);
+        if (demo_text_moving > 0) {
+            demo_text_moving--;
+            demo_move_text(demo_text_step);
         }
     }
-    D_580E10++;
-    if (D_580DD2 == 1 || hit) {
+    demo_text_clock++;
+    if (demo_frame == 1 || hit) {
         D_75130->flag |= 0xC;
         D_75140->flag |= 4;
         D_75144->flag |= 4;
-        if (s->fighter == 6 && D_580DCC == 2) {
-            D_58FD9F = 0x16;
+        if (s->fighter == 6 && demo_cut_no == 2) {
+            stage_no = 0x16;
             load_stage_record();
         }
     }
-    if (D_580F00 & 0x80) {
-        if (D_580EA0 & 1)
-            D_580DD2 += 4;
-        else if (D_580EA0 & 2)
-            D_580DD2 -= 4;
+    if (board_switches & 0x80) {
+        if (buttons_held & 1)
+            demo_frame += 4;
+        else if (buttons_held & 2)
+            demo_frame -= 4;
         else
-            D_580DD2++;
-        if (D_580DD2 < 0)
-            D_580DD2 = 0;
+            demo_frame++;
+        if (demo_frame < 0)
+            demo_frame = 0;
     } else
-        D_580DD2++;
+        demo_frame++;
 }

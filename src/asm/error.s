@@ -60,7 +60,7 @@ func    fatal_error
     addi    r1, r1, 16
     addi    r1, r1, -16
     li      r3, 16
-    addr    r4, D_30EDCC
+    addr    r4, text_layer
     li      r5, 18
     li      r6, 30
     li      r7, 0

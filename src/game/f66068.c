@@ -4,7 +4,7 @@
 
 extern Camera *D_7515C;
 extern unsigned char D_2797A8;
-extern int D_581738, D_581950;
+extern int arena_view_bits, knocked_pieces;
 extern void mtx_push(void), mtx_pop(void), pmg_push_state(void), pmg_pop_state(void);
 extern void mtx_translate(float, float, float), mtx_set_translate(float, float, float);
 extern void mtx_turn_y(short);
@@ -23,8 +23,8 @@ void hangar_draw_pieces(void)
     lx = 0.4697f;
     ly = -0.4839f;
     lz = 0.7205f;
-    if (D_2797A8 | (D_581738 & 0x20000000)) {
-        if (D_581950 & 1) {
+    if (D_2797A8 | (arena_view_bits & 0x20000000)) {
+        if (knocked_pieces & 1) {
             mtx_push();
             mtx_set_translate(-12.0f, 2.5f, 9.0f);
             mtx_turn_y(0x71C7);
@@ -35,7 +35,7 @@ void hangar_draw_pieces(void)
         } else {
             pmg_draw_model(0x6BE);
         }
-        if (D_581950 & 2) {
+        if (knocked_pieces & 2) {
             mtx_push();
             mtx_set_translate(-3.4f, 2.5f, 10.7f);
             mtx_turn_y(0x6000);
@@ -46,7 +46,7 @@ void hangar_draw_pieces(void)
         } else if (D_7515C->cam_mode != 3) {
             pmg_draw_model(0x6BF);
         }
-        if (D_581950 & 4) {
+        if (knocked_pieces & 4) {
             mtx_push();
             mtx_set_translate(5.0f, 2.5f, 14.1f);
             mtx_turn_y(0x4E38);
@@ -61,7 +61,7 @@ void hangar_draw_pieces(void)
     lx = 0.011f;
     ly = -0.4512f;
     lz = -0.8923f;
-    if (D_581950 & 8) {
+    if (knocked_pieces & 8) {
         mtx_push();
         mtx_set_translate(18.4f, 2.5f, -8.5f);
         mtx_turn_y(0xC000);
@@ -72,7 +72,7 @@ void hangar_draw_pieces(void)
     } else if (D_7515C->cam_mode != 3) {
         pmg_draw_model(0x6BD);
     }
-    if (D_581950 & 0x10) {
+    if (knocked_pieces & 0x10) {
         mtx_push();
         mtx_set_translate(35.9f, 2.5f, -8.5f);
         mtx_turn_y(0xC000);
@@ -83,7 +83,7 @@ void hangar_draw_pieces(void)
     } else if (D_7515C->cam_mode != 3) {
         pmg_draw_model(0x6C0);
     }
-    if (D_581950 & 0x20) {
+    if (knocked_pieces & 0x20) {
         mtx_push();
         mtx_set_translate(53.4f, 2.5f, -8.5f);
         mtx_turn_y(0xC000);

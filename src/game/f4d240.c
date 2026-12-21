@@ -5,8 +5,8 @@
 
 register Player *g asm("r14");
 
-extern float D_5813E8;
-extern Stage *D_58FD90;
+extern float stage_gravity;
+extern Stage *cur_stage;
 extern int set_motion_hurt(unsigned short);
 extern void player_take_off(int, int);
 extern void player_take_damage(short);
@@ -25,7 +25,7 @@ void act_wall_hit(void)
     case 0:
         set_motion_hurt(g->action.h[1]);
         g->flag |= 0x8000000;
-        g->gravity = D_5813E8;
+        g->gravity = stage_gravity;
         g->spd.x = g->spd.z = 0;
         if (g->spd.y == 0) {
             g->spd.y = 0.08f;
@@ -68,7 +68,7 @@ void act_wall_hit(void)
         }
         w = g->wall_sound;
         if (w == 0)
-            w = *D_58FD90->sounds;
+            w = *cur_stage->sounds;
         note_sound_for_replay(w);
         sound_play_game(w);
         g->step++;

@@ -4,10 +4,10 @@
 extern void wait_frame_part(void);
 extern void dma_copy_and_wait(int, unsigned int *, int);
 extern void real3d_flush(int);
-extern unsigned int D_798000[];
+extern unsigned int dma_buffer[];
 
-/* Sends a list of words, ended by -1, to the address in front of it. The words go to D_798000 in
-   the other byte order first, dma_copy_and_wait sends them. */
+/* Sends a list of words, ended by -1, to the address in front of it. The words go to dma_buffer
+   in the other byte order first, dma_copy_and_wait sends them. */
 void texture_send_list(int *p)
 {
     int n, i, v;
@@ -15,9 +15,9 @@ void texture_send_list(int *p)
 
     wait_frame_part();
     n = *p++;
-    q = D_798000;
+    q = dma_buffer;
     for (i = 0; (v = *p++) != -1; i++)
         STORE_LE32(q++, v);
-    dma_copy_and_wait(n, D_798000, i);
+    dma_copy_and_wait(n, dma_buffer, i);
     real3d_flush(2);
 }

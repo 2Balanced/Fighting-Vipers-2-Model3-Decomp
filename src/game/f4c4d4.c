@@ -9,8 +9,8 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Camera *D_7515C;
-extern float D_5817F4;
-extern Vec3 D_58172C;
+extern float coma_step;
+extern Vec3 scratch_vec;
 extern int set_motion_hurt(unsigned short);
 extern void player_take_off(int, int);
 extern void player_hits_wall(void);
@@ -22,10 +22,10 @@ extern void *find_follow_up(unsigned char);
 /* Go 60 % of the way only; when the player is already in place, take over
    the opponent's speed and stop here.
    The test around this in act_thrown_kind has the same code on both sides. It
-   is needed because the original still had the value of D_5817F4 in use when it
-   got here: that changes which registers the block before gets. The two sides
-   are merged again after that, and the test goes with them, so what it was
-   can no longer be read from the code; the one below is a stand-in. */
+   is needed because the original still had the value of coma_step in use when
+   it got here: that changes which registers the block before gets. The two
+   sides are merged again after that, and the test goes with them, so what it
+   was can no longer be read from the code; the one below is a stand-in. */
 #define EASE_IN() {               \
     x *= 0.6;                     \
     y *= 0.6;                     \
@@ -114,17 +114,17 @@ void act_thrown_kind(unsigned char no)
                     z += p->pos.z;
                 }
                 rotate_2d_to_scratch(x, z, g2->last_yang);
-                x = g2->old_pos.x - D_58172C.x;
-                z = g2->old_pos.z - D_58172C.y;
+                x = g2->old_pos.x - scratch_vec.x;
+                z = g2->old_pos.z - scratch_vec.y;
                 rotate_2d_to_scratch(g->mot_origin.x, g->mot_origin.z, (unsigned short)g->yang);
-                x = x - (g->pos.x - D_58172C.x);
+                x = x - (g->pos.x - scratch_vec.x);
                 y = g->mot_origin.y - g2->old_origin.y;
-                z = z - (g->pos.z - D_58172C.y);
-                x *= D_5817F4;
-                y *= D_5817F4;
-                z *= D_5817F4;
+                z = z - (g->pos.z - scratch_vec.y);
+                x *= coma_step;
+                y *= coma_step;
+                z *= coma_step;
                 if (f & 0x40000000) {
-                    if (D_5817F4 != x) {
+                    if (coma_step != x) {
                         EASE_IN();
                     } else {
                         EASE_IN();

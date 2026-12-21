@@ -1,7 +1,7 @@
 /* FUNC 0x418B0 0xB4 */
 #include "move.h"
 
-extern int D_58FD4C;
+extern int main_mode_mask;
 extern void play_char_sound(int);
 extern void play_stage_hit_sound(void);
 extern void sound_play_game(int);
@@ -11,7 +11,7 @@ void event_sound(short a, short b, SoundEvent **pp)
 {
     SoundEvent *p = *pp;
 
-    if (a == b && !(D_58FD4C & 0xC0000)) {
+    if (a == b && !(main_mode_mask & 0xC0000)) {
         if (p->code == 0xA02E15)
             play_char_sound(0);
         else if (p->code == 0xA02C04)

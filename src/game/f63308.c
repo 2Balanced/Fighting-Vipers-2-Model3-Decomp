@@ -7,7 +7,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char D_58145C;
+extern unsigned char match_no;
 extern unsigned char cpu_random(void);
 extern unsigned int cpu_set_mode(unsigned int, unsigned int);
 
@@ -33,7 +33,7 @@ unsigned int cpu_try_throw(unsigned int a)
     if ((a & 0x4000) && !(g2->mot_kind2 & 0x10000))
         return a;
     d = g->en_dist;
-    if (D_58145C != 8) {
+    if (match_no != 8) {
         if (d > 2.0)
             return a;
     } else {

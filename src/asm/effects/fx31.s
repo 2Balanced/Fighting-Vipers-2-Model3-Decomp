@@ -15,7 +15,7 @@
 func    fx31_setup
     blr
 
-# Clears the effect's state and sets where the beam starts: D_5819EC to D_5819F4, from
+# Clears the effect's state and sets where the beam starts: fx31_beam_x to fx31_beam_z, from
 # part 1 of the body.
 func    fx31_init
     enter
@@ -31,13 +31,13 @@ func    fx31_init
     getf    f1, D_128648                    # 0.45
     getf    f2, D_12864C                    # 0.16
     getf    f3, D_128650                    # 0.05
-    putf    f1, D_5819EC
-    putf    f2, D_5819F0
-    putf    f3, D_5819F4
+    putf    f1, fx31_beam_x
+    putf    f2, fx31_beam_y
+    putf    f3, fx31_beam_z
     li32    r3, 0x9340
-    puth    r3, D_5818BC
+    puth    r3, fx24_mover_zang
     li      r5, 0
-    putb    r5, D_5818F3
+    putb    r5, laser_on
     bl      restore_regs
     return
 
@@ -47,7 +47,7 @@ func    fx31_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2E540
     mr      r29, r12
@@ -62,7 +62,7 @@ func    fx31_move
     return
 
 # Starts both films when the fighter's move asks for it (bit 8 of 0x5E3C) and clears the bit.
-# D_5818F3 says that a laser is fired; effect 1 draws its flash larger meanwhile.
+# laser_on says that a laser is fired; effect 1 draws its flash larger meanwhile.
 func    fx31_start
     enter
     lwz     r3, 0x5E3C(r14)
@@ -76,7 +76,7 @@ func    fx31_start
     ori     r5, r5, 0x1
     sth     r5, 0(r29)
     sth     r5, 4(r29)
-    putb    r5, D_5818F3
+    putb    r5, laser_on
 .L_2E5A0:
     return
 
@@ -85,14 +85,14 @@ func    fx31_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2E5EC
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2E624
 .L_2E5EC:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2E624
     getw    r14, D_7511C
@@ -126,7 +126,7 @@ func    fx31_draw_beam
     sth     r3, 6(r29)
     b       .L_2E704
 .L_2E684:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2E69C
     addi    r4, r4, 4
@@ -135,9 +135,9 @@ func    fx31_draw_beam
     bl      mtx_push
     addi    r3, r14, 0x6368
     bl      mtx_load
-    getf    f12, D_5819EC
-    getf    f13, D_5819F0
-    getf    f14, D_5819F4
+    getf    f12, fx31_beam_x
+    getf    f13, fx31_beam_y
+    getf    f14, fx31_beam_z
     fmr     f1, f12
     fmr     f2, f13
     fmr     f3, f14
@@ -156,7 +156,7 @@ func    fx31_draw_beam
 
 # Draws the flash where the beam leaves the armour, if it is under way: the next model of
 # D_128670, turned towards the camera, with the textures of the player's side (0x8 of the record).
-# Its end, at the -1 of the list, is the end of the laser (D_5818F3). It stands still while the
+# Its end, at the -1 of the list, is the end of the laser (laser_on). It stands still while the
 # game is stopped.
 func    fx31_draw_flash
     enter
@@ -171,10 +171,10 @@ func    fx31_draw_flash
     li      r3, 0
     sth     r3, 0(r29)
     sth     r3, 2(r29)
-    putb    r3, D_5818F3
+    putb    r3, laser_on
     b       .L_2E808
 .L_2E75C:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2E774
     addi    r4, r4, 4
@@ -202,11 +202,11 @@ func    fx31_draw_flash
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop

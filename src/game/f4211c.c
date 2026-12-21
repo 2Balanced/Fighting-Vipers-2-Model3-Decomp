@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern unsigned int D_58FD4C, D_58FD50;
+extern unsigned int main_mode_mask, sub_mode_mask;
 extern float sin_angle(short);
 extern float cos_angle(short);
 
@@ -17,7 +17,7 @@ void event_turn_round_body(int a, int b, ShortEvent **pp)
     short *tb;
     float s, c, r, cx, cz, x, z;
 
-    if (!(D_58FD4C & 0xC0000) && !(D_58FD50 & 0x18000)) {
+    if (!(main_mode_mask & 0xC0000) && !(sub_mode_mask & 0x18000)) {
         tb = (short *)&g->wall_no;
         ang = p->a;
         t = tb[g->wall_no & 3];

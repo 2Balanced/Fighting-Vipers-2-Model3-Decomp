@@ -6,10 +6,11 @@ typedef float Mat[12];
 
 register Player *g asm("r14");
 
-extern unsigned char D_580F00, D_58FDA3, D_58FDA8, D_58FDAC, D_58FDAD, D_58FDAE, D_58FDAF;
-extern int D_58FD4C, D_58FD50, D_591D14;
+extern unsigned char board_switches, sko_state, half_frame_poses, smooth_off, before_coma, after_coma_default,
+    smooth_wait;
+extern int main_mode_mask, sub_mode_mask, debug_switches;
 extern int D_AB414[];
-extern Vec3 D_58172C;
+extern Vec3 scratch_vec;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void), player_turn_pedals(void),
     player_turn_wheels(void), fade_to_step(void), fade_from_step(void), weapon_make_pose(void);
 extern int fade_to_stance(int, int);
@@ -47,7 +48,7 @@ void player_make_pose(void)
                 int k = 0;
 
                 if (a < lim)
-                    g->after_coma = D_58FDAE;
+                    g->after_coma = after_coma_default;
                 else
                     g->after_coma = a - b;
                 if (((f & 0x2000000) && !(n & 0x400)) || (!(f & 0x2000000) && (n & 0x400)))
@@ -61,8 +62,9 @@ void player_make_pose(void)
     else
         q = (int)D_AB414;
     m = g->mot_kind;
-    if (!(D_580F00 & 1)) {
-        if (((D_58FD4C & 0x3000000) && !(D_58FD50 & 0x2000)) || ((D_58FD4C & 0x30000000) && (D_58FD50 & 0x200000)) || (D_58FD4C & 0xC00)) {
+    if (!(board_switches & 1)) {
+        if (((main_mode_mask & 0x3000000) && !(sub_mode_mask & 0x2000)) ||
+            ((main_mode_mask & 0x30000000) && (sub_mode_mask & 0x200000)) || (main_mode_mask & 0xC00)) {
             if (!(f & 0x2000000)) {
                 foot_give_way(&g->asi_l, 0x7F0, &g->asi_l_wait);
                 foot_give_way(&g->asi_r, 0x3F800, &g->asi_r_wait);
@@ -74,8 +76,9 @@ void player_make_pose(void)
     }
     skeleton_set_matrices((int)g->nodes, 0);
     skeleton_animate((int)g->nodes, q, t * (1.0 / 30.0));
-    if (!(D_580F00 & 1)) {
-        if (!(m & 0xA0837000) && ((D_58FD4C & 0xC00) || ((D_58FD4C & 0x3000000) && (D_58FD50 & 0x780000))))
+    if (!(board_switches & 1)) {
+        if (!(m & 0xA0837000) &&
+            ((main_mode_mask & 0xC00) || ((main_mode_mask & 0x3000000) && (sub_mode_mask & 0x780000))))
             f |= 0x400;
         else
             f &= ~0x400;
@@ -86,11 +89,13 @@ void player_make_pose(void)
     skeleton_matrices((int)g->nodes, (int)g->joints);
     player_turn_pedals();
     player_turn_wheels();
-    if ((D_58FDA3 != 0 && (D_58FD4C & 0x3000000) && (D_58FD50 & 0x20000)) || (g->mot_kind & 0x10000) || D_58FDAC != 0 || (D_580F00 & 0x10))
+    if ((sko_state != 0 && (main_mode_mask & 0x3000000) && (sub_mode_mask & 0x20000)) ||
+        (g->mot_kind & 0x10000) || smooth_off != 0 || (board_switches & 0x10))
         f &= ~0x60;
-    if (!(D_591D14 & 0x4000000) && (f & 0x20) && (!(D_58FD4C & 0x3000000) || !(D_58FD50 & 0x18000)))
+    if (!(debug_switches & 0x4000000) && (f & 0x20) &&
+        (!(main_mode_mask & 0x3000000) || !(sub_mode_mask & 0x18000)))
         fade_to_step();
-    if (D_58FDA8 != 0 || (f & 0x60)) {
+    if (half_frame_poses != 0 || (f & 0x60)) {
         skeleton_set_matrices((int)g->nodes, 1);
         skeleton_animate((int)g->nodes, q, (t + dt) * (1.0 / 30.0));
         if (f & 0x2000000)
@@ -106,9 +111,9 @@ void player_make_pose(void)
         float h = g->mtx[0][0][10];
 
         rotate_2d_to_scratch(g->mtx[0][0][9], g->mtx[0][0][11], (unsigned short)g->yang);
-        x -= D_58172C.x;
+        x -= scratch_vec.x;
         y -= h;
-        z -= D_58172C.y;
+        z -= scratch_vec.y;
     }
     mtx_translate(x, y, z);
     mtx_turn_y(-(unsigned short)g->yang);
@@ -130,10 +135,10 @@ void player_make_pose(void)
     g->gpos.z = g->mtx[0][0][11];
     if (g->weapon_flag & 0x20)
         weapon_make_pose();
-    if (!(D_591D14 & 0x4000000)) {
+    if (!(debug_switches & 0x4000000)) {
         if (f & 0x40) {
             fade_from_step();
-            g->fade_from += 1.0 / D_58FDAD;
+            g->fade_from += 1.0 / before_coma;
             if (g->fade_from >= 1.01)
                 f &= ~0x40;
         }
@@ -142,8 +147,8 @@ void player_make_pose(void)
             if (g->fade_to >= 1.01)
                 f &= ~0x20;
         }
-        if (D_58FDAF != 0)
-            D_58FDAF--;
+        if (smooth_wait != 0)
+            smooth_wait--;
     }
     g->flag = f;
 }

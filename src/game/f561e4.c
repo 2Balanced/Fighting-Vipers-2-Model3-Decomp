@@ -4,7 +4,7 @@
 extern int frame_time_us(void);
 extern void dma_copy_and_wait(int, unsigned int *, int);
 extern void real3d_flush(int);
-extern unsigned int D_340504[];
+extern unsigned int texture_buffer[];
 extern int D_2750BC;
 extern int D_2750DC;
 
@@ -15,7 +15,7 @@ void texture_send(int a, int b, unsigned int n)
     unsigned int *p;
 
     t0 = frame_time_us();
-    p = D_340504;
+    p = texture_buffer;
     if (a == 2)
         p += 0x8000;
     STORE_LE32(p, n);

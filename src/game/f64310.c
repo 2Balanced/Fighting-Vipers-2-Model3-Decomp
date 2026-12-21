@@ -4,7 +4,7 @@
 
 register Cpu *cur asm("r12");
 
-extern int D_580E28;
+extern int frame_count;
 extern void cpu_start_sequence(unsigned short, int);
 extern void cpu_end_mode(void);
 
@@ -15,7 +15,7 @@ const unsigned short D_B1972[] = {624, 641, 646, 632, 642, 643, 645, 637};
 void cpu_mode_answer_throw(void)
 {
     if (cur->csw_flag & 1) {
-        cpu_start_sequence(D_B1972[D_580E28 & 7], 0);
+        cpu_start_sequence(D_B1972[frame_count & 7], 0);
         cpu_end_mode();
     }
 }

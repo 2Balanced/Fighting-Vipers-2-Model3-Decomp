@@ -3,7 +3,7 @@
 #ifndef TRAIL_H
 #define TRAIL_H
 
-/* Eleven for each fighter (D_407368). */
+/* Eleven for each fighter (trail_records). */
 typedef struct {
     int on;                             /* 0x0 */
     unsigned char frames;               /* 0x4 since it started */

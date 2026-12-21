@@ -1,5 +1,5 @@
 /* FUNC 0x56CCC 0x68 */
-extern int D_580D44;
+extern int polygon_ram_next;
 extern void crom_bank(int);
 extern void send_model(int);
 
@@ -9,7 +9,7 @@ void send_test_models(short *p)
     short v;
 
     crom_bank(1);
-    D_580D44 = 0;
+    polygon_ram_next = 0;
     while ((v = *p++) >= 0)
         send_model(v);
     crom_bank(3);

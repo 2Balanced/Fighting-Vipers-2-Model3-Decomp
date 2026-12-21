@@ -3,12 +3,12 @@
 #include "move.h"
 #include "skeleton.h"
 
-extern unsigned char D_580F00;
-extern short D_FF980002;
-extern MotionData D_FF980008[];
+extern unsigned char board_switches;
+extern int CROM_MOTION_COUNT;
+extern MotionData CROM_MOTIONS[];
 extern MoveHead *const D_B4368[];
 extern struct { char *name[0x200]; } *D_27439C;
-extern unsigned char D_30EDCC[];
+extern unsigned char text_layer[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
 
@@ -23,13 +23,13 @@ void check_move_frames(void)
     short i, n, cnt;
     FramesCmd *f;
 
-    if (!(D_580F00 & 0x80))
+    if (!(board_switches & 0x80))
         return;
-    cnt = D_FF980002;
+    cnt = CROM_MOTION_COUNT;
     n = 0;
     f = 0;
     for (i = 1; i <= cnt; i++) {
-        MotionData *m = &D_FF980008[i];
+        MotionData *m = &CROM_MOTIONS[i];
         MoveHead *p = D_B4368[i - 1];
         short l;
 
@@ -48,14 +48,14 @@ void check_move_frames(void)
         }
     }
     if (n != 0) {
-        draw_text("wrong data for mothead. follow2_coma > length", D_30EDCC, 0xA, 2, 0, 0);
+        draw_text("wrong data for mothead. follow2_coma > length", text_layer, 0xA, 2, 0, 0);
         for (i = 0; i < n; i++) {
             *(char **)buf = D_27439C->name[no[i]];
-            draw_text(*(char **)buf, D_30EDCC, 0xA, i + 5, 0, 0);
+            draw_text(*(char **)buf, text_layer, 0xA, i + 5, 0, 0);
             sprintf(buf, "%d", want[i]);
-            draw_text(buf, D_30EDCC, 0x26, i + 5, 0, 0);
+            draw_text(buf, text_layer, 0x26, i + 5, 0, 0);
             sprintf(buf, "%d", len[i]);
-            draw_text(buf, D_30EDCC, 0x32, i + 5, 0, 0);
+            draw_text(buf, text_layer, 0x32, i + 5, 0, 0);
         }
         while (1)
             ;

@@ -16,7 +16,7 @@ func    fx17_setup
     blr
 
 # Clears the effect's records and sets two values: the sparks' speed is taken 0.8 times
-# (D_581864), and they last 10 frames (D_581868).
+# (kabe_hit_spd), and they last 10 frames (kabe_hit_time).
 func    fx17_init
     enter
     bl      save_regs
@@ -29,9 +29,9 @@ func    fx17_init
     stwu    r3, 4(r29)
     bdnz    .L_299C0
     getf    f1, D_1271B0                    # 0.8
-    putf    f1, D_581864
+    putf    f1, kabe_hit_spd
     li      r3, 10
-    putw    r3, D_581868
+    putw    r3, kabe_hit_time
     bl      restore_regs
     return
 
@@ -39,7 +39,7 @@ func    fx17_init
 # of 64 bytes serves both, with 32 bytes each.
 func    fx17_move
     enter
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_29A6C
     bl      save_regs
@@ -77,7 +77,7 @@ func    fx17_start_sparks
     ori     r4, r4, 0x2
 .L_29AB4:
     sth     r4, 0(r28)
-    getw    r3, D_581868
+    getw    r3, kabe_hit_time
     stb     r3, 3(r28)
     bl      fx17_place_spark
     bl      fx17_set_angles
@@ -112,7 +112,7 @@ func    fx17_set_angles
 
 # Puts a spark where the fence was struck (0xE38 has a point for each side; the first bit set in
 # 0xEAC says which) and gives it a speed: 0.05 towards the middle of the opponent's body, up to
-# 0.16 to either side along each axis at random, all of it D_581864 times.
+# 0.16 to either side along each axis at random, all of it kabe_hit_spd times.
 func    fx17_place_spark
     enter
     lwz     r5, 0xEAC(r14)
@@ -179,7 +179,7 @@ func    fx17_place_spark
     itof    f4, r10
     getf    f8, D_1271C0                    # 0.01
     fmadds  f3, f4, f8, f7
-    getf    f4, D_581864
+    getf    f4, kabe_hit_spd
     fmuls   f1, f1, f4
     fmuls   f2, f2, f4
     fmuls   f3, f3, f4
@@ -248,23 +248,23 @@ func    fx17_move_sparks
     bne-    .L_29E74
     blr
 
-# Draws the sparks of both fighters, unless D_581747 is set. Not in INTRUDE, nor in the fight's
-# VIC_INT and VIC_DSP.
+# Draws the sparks of both fighters, unless kabe_hit_off is set. Not in INTRUDE, nor in the
+# fight's VIC_INT and VIC_DSP.
 func    fx17_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_29F04
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_29F54
 .L_29F04:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_29F54
-    getb    r3, D_581747
+    getb    r3, kabe_hit_off
     cmpwi   r3, 0
     bne     .L_29F54
     getw    r14, D_7511C
@@ -304,7 +304,7 @@ func    fx17_draw_sparks
     stb     r7, 2(r29)
     b       .L_2A098
 .L_29FC8:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_29FE0
     addi    r5, r5, 4
@@ -324,7 +324,7 @@ func    fx17_draw_sparks
     sth     r4, 0(r29)
     b       .L_2A094
 .L_2A014:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2A02C
     addi    r3, r3, -1

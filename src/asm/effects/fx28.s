@@ -35,7 +35,7 @@ func    fx28_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2CE40
     mr      r29, r12
@@ -100,14 +100,14 @@ func    fx28_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2CF4C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2CF7C
 .L_2CF4C:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2CF7C
     getw    r14, D_7511C
@@ -145,7 +145,7 @@ func    fx28_draw_films
     stw     r3, 0x5E3C(r14)
     b       .L_2D134
 .L_2CFF4:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2D00C
     addi    r4, r4, 4
@@ -176,11 +176,11 @@ func    fx28_draw_films
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r3, r16, 0
     bl      pmg_draw_model
     lfs     f20, 4(r29)
@@ -207,11 +207,11 @@ func    fx28_draw_films
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop

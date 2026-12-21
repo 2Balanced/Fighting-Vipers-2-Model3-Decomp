@@ -3,7 +3,7 @@
 
 register Player *g asm("r14");
 
-extern unsigned char D_58145C, D_581452, D_58145F;
+extern unsigned char match_no, round_end, survival_mode;
 extern unsigned char D_5817FF;
 extern void *D_862A4[];
 extern void player_set_armor_values(void);
@@ -12,9 +12,9 @@ extern void armor_clear_pieces(int, char *, void *);
 /* The armour is whole again; in the survival mode it stays as it was. */
 void player_reset_armor(void)
 {
-    if (D_58145C == 1 || D_581452 == 3)
+    if (match_no == 1 || round_end == 3)
         goto reset;
-    if (D_58145F == (1 << g->no))
+    if (survival_mode == (1 << g->no))
         return;
 reset:
     g->armor_flag = 0;

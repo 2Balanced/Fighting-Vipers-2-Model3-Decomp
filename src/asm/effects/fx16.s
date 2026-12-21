@@ -5,7 +5,7 @@
 # Only in the picture FINISH00, one of the six that can follow a super K.O. Everything that moves
 # in this picture: ten objects fly along straight lines to their targets, with the sounds Sonic00
 # and explosion01, then a film of 96 pictures runs on the textures and the picture fades to white.
-# D_581840 is the step, D_581844 counts the frames in it.
+# sko_picture_step is the step, sko_picture_frame counts the frames in it.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -18,7 +18,7 @@ func    fx16_setup
     blr
 
 # Clears the effect's state, puts the ten objects at their starts and begins with the first step.
-# There is no fog yet; later the picture fades by 0.01 a frame (D_58183C).
+# There is no fog yet; later the picture fades by 0.01 a frame (sko_picture_fade_step).
 func    fx16_init
     enter
     bl      save_regs
@@ -33,68 +33,68 @@ func    fx16_init
     bl      fx16_place_objects
     lfs     f1, FLT_0(0)
     getf    f2, D_127550                    # 0.01
-    putf    f1, D_581838
-    putf    f2, D_58183C
+    putf    f1, sko_picture_fade
+    putf    f2, sko_picture_fade_step
     li      r3, 0
-    putw    r3, D_581840
-    putw    r3, D_581844
+    putw    r3, sko_picture_step
+    putw    r3, sko_picture_frame
     lfs     f1, FLT_0(0)
     li      r3, 0
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f1, D_58114C
-    putf    f1, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f1, fog_density
+    putf    f1, fog_atten
+    putf    f1, fog_offset
     pmg_node
     bl      restore_regs
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: calls the
-# routine for the present step, D_581840, from D_127560, unless the game is stopped. The branch at
-# the start jumps over a set-up like that of fx16_init.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
+# routine for the present step, sko_picture_step, from D_127560, unless the game is stopped. The
+# branch at the start jumps over a set-up like that of fx16_init.
 func    fx16_move
     enter
     bl      save_regs
     b       .L_2AA64
     li      r3, 0
-    putw    r3, D_581840
-    putw    r3, D_581844
+    putw    r3, sko_picture_step
+    putw    r3, sko_picture_frame
     bl      fx16_place_objects
     lfs     f1, FLT_0(0)
     getf    f2, D_127554                    # 0.01
     li      r3, 255
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f1, D_581838
-    putf    f2, D_58183C
-    putf    f1, D_58114C
-    putf    f1, D_581154
-    flag_on D_5810C0, 24
-    getw    r2, D_5810C0
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f1, sko_picture_fade
+    putf    f2, sko_picture_fade_step
+    putf    f1, fog_density
+    putf    f1, fog_offset
+    flag_on pmg_flags, 24
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_2AA4C
     bl      pmg_close_node
     b       .L_2AA60
 .L_2AA4C:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_2AA60:
     bl      pmg_open_node
 .L_2AA64:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2AA84
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2AAB4
 .L_2AA84:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2AAB4
     mr      r29, r12
-    getw    r3, D_581840
+    getw    r3, sko_picture_step
     addr    r4, D_127560
     lwzx    r5, r3, r4
     mtlr    r5
@@ -108,9 +108,9 @@ func    fx16_move
 # y = -200 a film starts, at y = -50; its record is 360 bytes further on.
 func    fx16_move_step_1
     enter
-    getw    r3, D_581844
+    getw    r3, sko_picture_frame
     addi    r3, r3, 1
-    putw    r3, D_581844
+    putw    r3, sko_picture_frame
     cmpwi   r3, 5
     beq     .L_2AB1C
     cmpwi   r3, 15
@@ -208,16 +208,16 @@ func    fx16_move_step_1
 # 96, without number 80. From frame 10 on the picture fades to white.
 func    fx16_move_step_2
     enter
-    getw    r3, D_581844
+    getw    r3, sko_picture_frame
     cmpwi   r3, 96
     bgt     .L_2ACA8
     li      r3, 1
-    getw    r4, D_581844
+    getw    r4, sko_picture_frame
     li      r5, 159
     bl      texture_send_vrom
 .L_2ACA8:
-    getw    r4, D_581844
-    getw    r6, D_591D14
+    getw    r4, sko_picture_frame
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2ACD8
     addi    r4, r4, 1
@@ -225,7 +225,7 @@ func    fx16_move_step_2
     bne     .L_2ACD0
     addi    r4, r4, 1
 .L_2ACD0:
-    putw    r4, D_581844
+    putw    r4, sko_picture_frame
 .L_2ACD8:
     cmpwi   r4, 10
     blt     .L_2ACE4
@@ -238,27 +238,28 @@ func    fx16_move_step_2
 func    fx16_empty
     blr
 
-# Lets the picture fade to white: D_581838 rises by D_58183C a frame, up to 1.
+# Lets the picture fade to white: sko_picture_fade rises by sko_picture_fade_step a frame, up to
+# 1.
 func    fx16_fade_to_white
     enter
-    getf    f1, D_581838
-    getf    f2, D_58183C
+    getf    f1, sko_picture_fade
+    getf    f2, sko_picture_fade_step
     fadds   f1, f1, f2
     lfs     f3, FLT_1(0)
     fcmpu   cr0, f1, f3
     blt     .L_2AD28
     fmr     f1, f3
 .L_2AD28:
-    putf    f1, D_581838
+    putf    f1, sko_picture_fade
     li      r3, 255
     lfs     f4, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r3, D_581144
-    putw    r3, D_581148
-    putf    f4, D_58114C
-    putf    f4, D_581150
-    putf    f1, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r3, fog_g
+    putw    r3, fog_b
+    putf    f4, fog_density
+    putf    f4, fog_atten
+    putf    f1, fog_offset
     pmg_node
     return
 
@@ -320,20 +321,20 @@ func    fx16_place_objects
     bne-    .L_2AE8C
     return
 
-# While the picture is on the screen (D_58FDA3 is 4, IMAGE_DISP) or in the test mode: calls the
-# drawing routine for the present step, D_581840, from D_127570.
+# While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
+# drawing routine for the present step, sko_picture_step, from D_127570.
 func    fx16_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_2AEE0
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2AF00
 .L_2AEE0:
     mr      r29, r12
-    getw    r3, D_581840
+    getw    r3, sko_picture_step
     addr    r4, D_127570
     lwzx    r5, r3, r4
     mtlr    r5
@@ -360,7 +361,7 @@ func    fx16_draw_step_1
     lwzx    r16, r3, r4
     b       .L_2AFAC
 .L_2AF4C:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2AF64
     addi    r3, r3, 4
@@ -398,7 +399,7 @@ func    fx16_draw_step_1
     addr    r3, D_127604
     lhz     r4, 2(r28)
     lwzx    r16, r3, r4
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2AFFC
     addi    r4, r4, 4
@@ -431,13 +432,13 @@ func    fx16_draw_step_1
     li      r3, 0xD5D
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r3, D_581844
+    getw    r3, sko_picture_frame
     cmpwi   r3, 75
     ble     .L_2B0A0
     li      r3, 4
-    putw    r3, D_581840
+    putw    r3, sko_picture_step
     li      r3, 0
-    putw    r3, D_581844
+    putw    r3, sko_picture_frame
     li32    r3, sd_explosion01_16
     bl      sound_play_game
     li32    r3, sd_MountainExplo22
@@ -457,7 +458,7 @@ func    fx16_draw_step_2
     bl      pmg_draw_model
     bl      mtx_pop
     addr    r3, D_127708
-    getw    r4, D_581844
+    getw    r4, sko_picture_frame
     cmpwi   r4, 16
     bgt     .L_2B11C
     mulli   r5, r4, 4
@@ -472,13 +473,13 @@ func    fx16_draw_step_2
     bl      pmg_draw_model
     bl      mtx_pop
 .L_2B11C:
-    getw    r4, D_581844
+    getw    r4, sko_picture_frame
     cmpwi   r4, 110
     blt     .L_2B144
     li      r4, 0
-    putw    r4, D_581844
+    putw    r4, sko_picture_frame
     li      r3, 8
-    putw    r3, D_581840
+    putw    r3, sko_picture_step
 .L_2B144:
     return
 

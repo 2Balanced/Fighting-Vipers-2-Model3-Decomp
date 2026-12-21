@@ -24,14 +24,14 @@
 # after it (s_counter) an eighth. The opponent gets YARARE, or DOWN when in the air, on the ground
 # or hit too hard. The push (0xF8 to 0x100) follows from strength, weight (0xA0) and kind, and
 # player_take_damage takes the energy. If nothing would be left, get_finish is set; a blow no
-# stronger than D_58143C would leave one point instead, but that is always 0.
+# stronger than spare_damage would leave one point instead, but that is always 0.
 func    apply_attack_hit
     mflr    r2
     bl      save_regs
     lwz     r2, 0x5DE4(r14)
     addi    r2, r2, 1
     stw     r2, 0x5DE4(r14)
-    getb    r3, D_580F00
+    getb    r3, board_switches
     btst    r3, 7
     beq     .L_136E0
     lbz     r3, 0x1A76(r14)
@@ -312,7 +312,7 @@ func    apply_attack_hit
     stw     r3, 0x2338(r14)
     stw     r3, 0x233C(r14)
     li      r3, 1
-    putb    r3, D_5818A2
+    putb    r3, light_flash_asked
     b       .L_13B40
 .L_13B20:
     lwz     r4, 0x70(r15)
@@ -399,7 +399,7 @@ func    apply_attack_hit
     stb     r4, 0x6053(r15)
     cmpwi   r4, 4
     blt     .L_13C60
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r3, r3, 0x18                    # FIGHT_INT, FIGHT_DSP
     beq     .L_13C60
     li      r3, 1
@@ -516,7 +516,7 @@ func    apply_attack_hit
     srwi    r3, r28, 2
     subf    r28, r3, r28
 .L_13DF4:
-    getw    r3, D_581404
+    getw    r3, game_timer
     cmpwi   r3, 0
     ble     .L_13EB8
     lhz     r3, 0x66(r15)
@@ -526,7 +526,7 @@ func    apply_attack_hit
     bgt     .L_13EB8
     cmpwi   r3, 1
     beq     .L_13E38
-    getw    r4, D_58143C
+    getw    r4, spare_damage
     cmpw    r4, r28
     blt     .L_13E38
     addi    r28, r3, -1
@@ -550,14 +550,14 @@ func    apply_attack_hit
     btst    r3, 29                          # replay
     beq     .L_13EB8
 .L_13E7C:
-    getb    r5, D_581454
+    getb    r5, rounds_won_1
     lbz     r3, 8(r14)
     and.    r0, r3, r3
     beq     .L_13E98
-    getb    r5, D_581455
+    getb    r5, rounds_won_2
 .L_13E98:
     add     r5, r5, r4
-    getw    r4, D_58142C
+    getw    r4, rounds_to_win
     cmpw    r5, r4
     blt     .L_13EB8
     lbz     r3, 0xEFA(r14)
@@ -575,7 +575,7 @@ func    apply_attack_hit
     li      r0, 0
     stw     r0, 0x5DD8(r14)
 .L_13EDC:
-    getw    r0, D_591D14, r2
+    getw    r0, debug_switches, r2
     btst    r0, 22                          # debug displays
     beq     .L_13EF8
     stw     r23, 0x60A4(r14)
@@ -730,7 +730,7 @@ func    apply_attack_hit
     lbz     r4, 0x6054(r15)
     addi    r4, r4, 1
     stb     r4, 0x6054(r15)
-    getw    r0, D_591D14, r2
+    getw    r0, debug_switches, r2
     btst    r0, 22                          # debug displays
     beq     .L_14128
 .L_14128:
@@ -1065,7 +1065,7 @@ func    calc_profit_guard
 # opponent's record has the motions of the last 16 blows; if the present one is there three times
 # or more, as many frames are taken off, six at most, but 8 stay. Not in the test mode.
 func    reduce_if_repeated
-    getw    r0, D_58FD4C, r2
+    getw    r0, main_mode_mask, r2
     andi.   r0, r0, 0xC00                   # TEST_INT, TEST_DSP
     beq     .L_14608
     blr

@@ -37,34 +37,34 @@ func    irq_time_end
 
 # Waits for the next frame interrupt.
 func    wait_vblank
-    getb    r3, D_580E5C
+    getb    r3, irq_frame_count
 .L_A038:
-    getb    r4, D_580E5C
+    getb    r4, irq_frame_count
     cmpw    r4, r3
     beq-    .L_A038
     li      r4, 0
-    putb    r4, D_580E5C
+    putb    r4, irq_frame_count
     addr    r4, TILE_REGS+0xC
     li      r3, 3
     stwbrx  r3, 0, r4
     blr
 
 # Waits, once a frame, until 0xCE4 ticks (0.2 ms) after the frame interrupt. The time spent goes
-# to D_580E70.
+# to frame_part_wait_ticks.
 func    wait_frame_part
-    getb    r3, D_580E32
+    getb    r3, frame_part_waited
     cmpwi   r3, 0
     bnelr
     mftb    r5
     li      r4, 0xCE4
-    getw    r6, D_580E58
+    getw    r6, dec_start
     subf    r6, r4, r6
     mfspr   r4, DEC
     cmpwi   r4, 0
     bgt     .L_A0B0
-    getb    r3, D_580E5C
+    getb    r3, irq_frame_count
 .L_A0A0:
-    getb    r4, D_580E5C
+    getb    r4, irq_frame_count
     cmpw    r4, r3
     beq-    .L_A0A0
 .L_A0B0:
@@ -73,17 +73,17 @@ func    wait_frame_part
     bgt-    .L_A0B0
     mftb    r6
     subf    r6, r5, r6
-    putw    r6, D_580E70
+    putw    r6, frame_part_wait_ticks
     li      r4, 0
-    putb    r4, D_580E5C
+    putb    r4, irq_frame_count
     li      r3, 1
-    putb    r3, D_580E32
+    putb    r3, frame_part_waited
     blr
 
 # Ends a frame: finishes the display (windows_draw, F_3B444), saves the book-keeping record, and
 # with the switch for debug displays writes how long everything took (POWER, FALSE, POLY, GP, DP).
-# Then it waits for the next interrupt of the decrementer (D_580E5F). If there have been two since
-# the last time, the frame was too long; D_580E31 counts those.
+# Then it waits for the next interrupt of the decrementer (irq_dec_count). If there have been two
+# since the last time, the frame was too long; false_frames counts those.
 func    end_frame
     enter
     mfctr   r0
@@ -103,7 +103,7 @@ func    end_frame
     getw    r3, D_27430C
     subf    r3, r3, r4
     putw    r3, D_274300
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 22                          # debug displays
     beq     .L_A2E0
     utof    f1, r5
@@ -118,7 +118,7 @@ func    end_frame
     li      r6, 42
     bl      print_int
     addi    r1, r1, 16
-    getb    r31, D_580E31
+    getb    r31, false_frames
     addi    r1, r1, -16
     addr    r3, D_8819A                     # "FALSE:%8d"
     addi    r4, r31, 0
@@ -126,7 +126,7 @@ func    end_frame
     li      r6, 43
     bl      print_int
     addi    r1, r1, 16
-    getw    r31, D_580E34
+    getw    r31, poly_count
     addi    r1, r1, -16
     addr    r3, D_881A4                     # " POLY:%8d"
     addi    r4, r31, 0
@@ -135,8 +135,8 @@ func    end_frame
     bl      print_int
     addi    r1, r1, 16
     li      r3, 0
-    putw    r3, D_580E34
-    getw    r31, D_580E50
+    putw    r3, poly_count
+    getw    r31, timer_a_ticks
     utof    f1, r31
     fmuls   f1, f1, f12
     ftoi    r31, f1
@@ -147,7 +147,7 @@ func    end_frame
     li      r6, 45
     bl      print_int
     addi    r1, r1, 16
-    getw    r31, D_580E54
+    getw    r31, timer_b_ticks
     utof    f1, r31
     fmuls   f1, f1, f12
     ftoi    r31, f1
@@ -165,21 +165,21 @@ func    end_frame
     addr    r4, TILE_REGS+0xC
     li      r3, 3
     stwbrx  r3, 0, r4
-    getb    r4, D_580E5F
+    getb    r4, irq_dec_count
 .L_A304:
-    getb    r3, D_580E5F
+    getb    r3, irq_dec_count
     cmpw    r3, r4
     beq-    .L_A304
     cmpwi   r3, 2
     blt     .L_A330
-    getb    r3, D_580E31
+    getb    r3, false_frames
     addi    r3, r3, 1
-    putb    r3, D_580E31
+    putb    r3, false_frames
 .L_A330:
     li      r3, 0
-    putb    r3, D_580E5F
+    putb    r3, irq_dec_count
     li      r3, 0
-    putb    r3, D_580E32
+    putb    r3, frame_part_waited
     popf    f12
     lwz     r31, 0xC(r1)
     lwz     r30, 8(r1)
@@ -190,26 +190,26 @@ func    end_frame
 # Waits for the next interrupt 0x08. Nothing calls it.
 func    wait_irq_08
     push    r2, r3, r4
-    getb    r3, D_580E5D
+    getb    r3, irq_tile_08_count
 .L_A388:
-    getb    r4, D_580E5D
+    getb    r4, irq_tile_08_count
     cmpw    r4, r3
     beq-    .L_A388
     li      r4, 0
-    putb    r4, D_580E5D
+    putb    r4, irq_tile_08_count
     pop     r2, r3, r4
     blr
 
 # Waits for the next interrupt 0x04. Nothing calls it.
 func    wait_irq_04
     push    r2, r3, r4
-    getb    r3, D_580E5E
+    getb    r3, irq_tile_04_count
 .L_A3D0:
-    getb    r4, D_580E5E
+    getb    r4, irq_tile_04_count
     cmpw    r4, r3
     beq-    .L_A3D0
     li      r4, 0
-    putb    r4, D_580E5E
+    putb    r4, irq_tile_04_count
     pop     r2, r3, r4
     blr
 

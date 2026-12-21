@@ -1,6 +1,6 @@
 /* FUNC 0x5E13C 0x370 */
 /* RODATA 0xB144C */
-extern unsigned char D_4836E4[];
+extern unsigned char course_ways[];
 extern void draw_picture(int, int, int, int);
 extern void erase_tiles_zero(short, short, short, short, short);
 
@@ -17,7 +17,7 @@ void draw_course_title(unsigned char n, unsigned char m)
     };
     int k;
 
-    k = D_4836E4[n] != 0;
+    k = course_ways[n] != 0;
     draw_picture(a[k][n], 0, 4, 0);
     draw_picture(0x8B, 0, 0x28, 0);
     draw_picture(b[m], 0x20, 0x28, 0);
@@ -33,62 +33,62 @@ void draw_course_title(unsigned char n, unsigned char m)
         draw_picture(0xAB, 0x5, 0x28, 0);
         break;
     case 3:
-        if (D_4836E4[3] == 0)
+        if (course_ways[3] == 0)
             draw_picture(0xAC, 0x5, 0x28, 0);
         else
             draw_picture(0xAD, 0x5, 0x28, 0);
         break;
     case 4:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xAE, 0x5, 0x28, 0);
         else
             draw_picture(0xAF, 0x5, 0x28, 0);
         break;
     case 5:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xB2, 0x5, 0x28, 0);
         else
             draw_picture(0xB3, 0x5, 0x28, 0);
         break;
     case 6:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xB0, 0x5, 0x28, 0);
         else
             draw_picture(0xB1, 0x5, 0x28, 0);
-        if (D_4836E4[6] == 0)
+        if (course_ways[6] == 0)
             draw_picture(0xB4, 0x14, 0x28, 0);
         else
             draw_picture(0xB5, 0x14, 0x28, 0);
         break;
     case 7:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xB0, 0x5, 0x28, 0);
         else
             draw_picture(0xB1, 0x5, 0x28, 0);
-        if (D_4836E4[6] == 0)
+        if (course_ways[6] == 0)
             draw_picture(0xB6, 0x14, 0x28, 0);
-        else if (D_4836E4[7] == 0)
+        else if (course_ways[7] == 0)
             draw_picture(0xB7, 0x14, 0x28, 0);
         else
             draw_picture(0xB8, 0x14, 0x28, 0);
         break;
     case 8:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xB0, 0x5, 0x28, 0);
         else
             draw_picture(0xB1, 0x5, 0x28, 0);
         draw_picture(0xB9, 0x14, 0x28, 0);
         break;
     case 9:
-        if (D_4836E4[4] == 0)
+        if (course_ways[4] == 0)
             draw_picture(0xB0, 0x5, 0x28, 0);
         else
             draw_picture(0xB1, 0x5, 0x28, 0);
-        if (D_4836E4[6] == 0)
+        if (course_ways[6] == 0)
             draw_picture(0xBA, 0x14, 0x28, 0);
-        else if (D_4836E4[7] == 0)
+        else if (course_ways[7] == 0)
             draw_picture(0xBB, 0x14, 0x28, 0);
-        else if (D_4836E4[8] == 0)
+        else if (course_ways[8] == 0)
             draw_picture(0xBC, 0x14, 0x28, 0);
         else
             draw_picture(0xBD, 0x14, 0x28, 0);

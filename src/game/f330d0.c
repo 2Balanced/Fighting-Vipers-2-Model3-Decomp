@@ -1,8 +1,8 @@
 /* FUNC 0x330D0 0xB8 */
 #include "ppc.h"
 
-extern int D_3003CC[];
-extern unsigned int D_580C78;
+extern int model_addresses[];
+extern unsigned int model_count;
 extern void wait_vblank(void);
 extern void real3d_flush(int);
 extern void database_load_nodes(void *);
@@ -18,8 +18,8 @@ void database_add(unsigned int *p, int idx)
     val = LOAD_LE32(q++);
     if (count == val) {
         for (i = 0; i < count; i++)
-            D_3003CC[idx + i] = LOAD_LE32(q++) & 0xFFFFFF;
-        D_580C78 += count;
+            model_addresses[idx + i] = LOAD_LE32(q++) & 0xFFFFFF;
+        model_count += count;
         wait_vblank();
         real3d_flush(2);
         wait_vblank();

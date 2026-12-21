@@ -4,7 +4,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern float D_5813E8;
+extern float stage_gravity;
 
 /* Command 9: a leap at the opponent. */
 LeapCmd *move_leap(LeapCmd *s)
@@ -13,7 +13,7 @@ LeapCmd *move_leap(LeapCmd *s)
 
     g->air_time = s->frames;
     z = s->weight;
-    t = z * D_5813E8;
+    t = z * stage_gravity;
     g->jump_weight = z + 1.0f;
     g->acc.y = -t;
     g->leap_x = s->x;

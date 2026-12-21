@@ -2,27 +2,29 @@
 #include "book.h"
 
 extern Settings D_120520;
-extern unsigned char D_580D75, D_580D76, D_580D77, D_580D78, D_580D79, D_580D7A;
-extern unsigned char D_580D7B, D_580D7C, D_580D7D, D_580D7E, D_580D7F, D_580D80, D_580D83;
-extern unsigned char D_58FD9B;
+extern unsigned char coin_setting_no, bonus_adder_man, coin_manual_page, credit_to_continue, D_580D79,
+    credit_to_start;
+extern unsigned char bonus_adder, chute_type, chute2_coin_rate_man, coin_credit_pair, D_580D7F,
+    chute1_coin_rate_man, coin_to_credit_man;
+extern unsigned char sub_mode_request;
 extern void save_bookkeep_assignment(void);
 
 /* Puts the coin settings back into the saved options and leaves the page. */
 void coin_settings_save(void)
 {
-    D_58FD9B = 0;
-    D_120520.chute_type = D_580D7C;
-    D_120520.credit_pair = D_580D7E;
-    D_120520.credit_to_start = D_580D7A;
-    D_120520.credit_to_continue = D_580D78;
-    D_120520.manual_page = D_580D77;
-    D_120520.setting_no = D_580D75;
+    sub_mode_request = 0;
+    D_120520.chute_type = chute_type;
+    D_120520.credit_pair = coin_credit_pair;
+    D_120520.credit_to_start = credit_to_start;
+    D_120520.credit_to_continue = credit_to_continue;
+    D_120520.manual_page = coin_manual_page;
+    D_120520.setting_no = coin_setting_no;
     D_120520.bD = D_580D79;
     D_120520.bE = D_580D7F;
-    D_120520.bonus_adder = D_580D7B;
-    D_120520.coin_to_credit_man = D_580D83;
-    D_120520.chute1_coin_rate_man = D_580D80;
-    D_120520.chute2_coin_rate_man = D_580D7D;
-    D_120520.bonus_adder_man = D_580D76;
+    D_120520.bonus_adder = bonus_adder;
+    D_120520.coin_to_credit_man = coin_to_credit_man;
+    D_120520.chute1_coin_rate_man = chute1_coin_rate_man;
+    D_120520.chute2_coin_rate_man = chute2_coin_rate_man;
+    D_120520.bonus_adder_man = bonus_adder_man;
     save_bookkeep_assignment();
 }

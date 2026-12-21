@@ -5,7 +5,7 @@
 
 extern Window *D_79F58[];
 extern char D_B4350[];
-extern unsigned char D_30EDCC[];
+extern unsigned char text_layer[];
 extern int sprintf(char *, const char *, ...);
 extern void str_fill_spaces(char *p, unsigned int n);
 extern void str_pad(char *, unsigned int);
@@ -39,7 +39,7 @@ void window_draw(Window *p, int attr)
         str_put_at_space(s + 1, buf, 0x40);
     }
     str_pad(s, p->w);
-    draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 1, attr, 0);
+    draw_text(s + 1, text_layer, p->x + 1, p->y + 1, attr, 0);
     k = p->top;
     n = q->count;
     for (i = 0; i < p->h; i++, k++) {
@@ -67,6 +67,6 @@ void window_draw(Window *p, int attr)
             window_draw_line(it, i, s, p->w, (int)p->base, p->column);
         }
         str_pad(s, p->w);
-        draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 2 + i, attr, 0);
+        draw_text(s + 1, text_layer, p->x + 1, p->y + 2 + i, attr, 0);
     }
 }

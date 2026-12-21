@@ -40,7 +40,7 @@ PLACES = {0x700500: ("fighter",), 0x707500: ("fighter",), 0x71B200: ("camera",)}
 # Switches of the window CONFIG, in the order of the bits from bit 31 down.
 CONFIG = {20: "CLIP_OFF", 21: "ALL S.K.O.", 22: "NEGATIVE CLAMP", 23: "ENERGY CONFIG", 24: "CONSOLE OFF", 25: "CB FLUSH", 26: "CB DISP",
           27: "EFFECT OFF", 28: "SUPER KO", 29: "DISP ANGLE", 30: "HP HERAN", 31: "TIME HERAN"}
-# Two of the debug switches in D_591D14; these words are ours.
+# Two of the bits of debug_switches; these words are ours.
 SWITCHES = {5: "game stopped", 9: "debug displays"}
 # Names of the stages, from their records (src/data/stages.s).
 STAGES = """TEST WESTERN AC_CARRIER ROOM_00 GREAT_BM FURNACE STORE HANGAR CAPSULE DAM TOWER BUILDING MUSEUM FINISH00 FINISH01 FINISH02

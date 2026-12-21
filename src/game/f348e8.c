@@ -5,10 +5,11 @@ typedef struct {
     unsigned int p : 4, v : 4, e : 4, r : 4, j : 4;
 } Ver;
 
-extern Ver D_580CA4;
-extern unsigned char D_580C18;
-extern int D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, D_580C54;
-extern unsigned int D_300288[], D_300000[];
+extern Ver chip_revisions;
+extern unsigned char real3d_processors;
+extern int jtag_id_bits, jtag_id_command_0, jtag_id_command_1, jtag_id_command_2, jtag_id_command_bits,
+    jtag_id_place;
+extern unsigned int jtag_zeros[], jtag_mask_none[];
 extern char D_15[], D_16[], D_17[], D_18[], D_19[], D_1A[];
 extern void jtag_scan();
 extern void fatal_error(char *);
@@ -22,10 +23,11 @@ void jtag_check_chips(void)
     unsigned int e, j, r, v, p, p2, v2, p3, p4;
 
     m[0] = 3;
-    m[1] = D_580C54;
-    switch (D_580C18) {
+    m[1] = jtag_id_place;
+    switch (real3d_processors) {
     case 2:
-        jtag_scan(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
+        jtag_scan(buf, jtag_zeros, jtag_mask_none, jtag_id_bits, jtag_id_command_0, jtag_id_command_1,
+                  jtag_id_command_2, jtag_id_command_bits, m);
         e = (buf[9] << 27) | (buf[8] >> 5);
         j = (buf[8] << 27) | (buf[7] >> 5);
         r = (buf[7] << 27) | (buf[6] >> 5);
@@ -75,7 +77,8 @@ void jtag_check_chips(void)
             fatal_error(D_17);
         break;
     case 1:
-        jtag_scan(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, m);
+        jtag_scan(buf, jtag_zeros, jtag_mask_none, jtag_id_bits, jtag_id_command_0, jtag_id_command_1,
+                  jtag_id_command_2, jtag_id_command_bits, m);
         e = (buf[6] << 31) | (buf[5] >> 1);
         j = (buf[5] << 31) | (buf[4] >> 1);
         r = (buf[4] << 31) | (buf[3] >> 1);
@@ -108,10 +111,10 @@ void jtag_check_chips(void)
             fatal_error(D_18);
         break;
     }
-    D_580CA4.p = p >> 28;
-    D_580CA4.v = v >> 28;
-    D_580CA4.e = e >> 28;
-    D_580CA4.r = r >> 28;
-    D_580CA4.j = j >> 28;
-    D_580CA4.valid = 1;
+    chip_revisions.p = p >> 28;
+    chip_revisions.v = v >> 28;
+    chip_revisions.e = e >> 28;
+    chip_revisions.r = r >> 28;
+    chip_revisions.j = j >> 28;
+    chip_revisions.valid = 1;
 }

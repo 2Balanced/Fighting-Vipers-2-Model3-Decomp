@@ -12,9 +12,9 @@
 
     .text
 
-# Lets interrupts in again, with the mask D_580E30.
+# Lets interrupts in again, with the mask irq_mask.
 func    irq_on
-    getb    r3, D_580E30
+    getb    r3, irq_mask
     addr    r5, TILE_IRQ_ACK
     stwbrx  r3, 0, r5
     putb    r3, SYS_IRQ_ENABLE
@@ -57,12 +57,12 @@ func    irq_handler
     bl      dma_unit_irq
     bl      scsi_irq
     getb    r3, SYS_IRQ_STATUS
-    getb    r4, D_580E30
+    getb    r4, irq_mask
     and     r3, r3, r4
     rlwinm  r5, r3, 0, 0xFF
     mtcrf   3, r5
     bne     cr5, .L_3D24
-    getb    r3, D_581321
+    getb    r3, dma_flags
     btst    r3, 6
     beq     .L_3D24
     bl      scsi_irq_wait
@@ -91,7 +91,7 @@ func    irq_handler
     addi    r1, r1, 64
     rfi
 
-# The decrementer interrupt, a little before the next frame: counts in D_580E5F, for which
+# The decrementer interrupt, a little before the next frame: counts in irq_dec_count, for which
 # end_frame waits, and stops timer A.
 func    dec_handler
     addi    r1, r1, -64
@@ -110,9 +110,9 @@ func    dec_handler
     ori     r5, r5, 0x1032
     mtmsr   r5
     isync
-    getb    r5, D_580E5F
+    getb    r5, irq_dec_count
     addi    r5, r5, 1
-    putb    r5, D_580E5F
+    putb    r5, irq_dec_count
     bl      timer_a_stop
     addi    r1, r1, 64
     lmw     r26, -0x18(r1)
@@ -151,12 +151,12 @@ func    irq_tile_01
     bne-    .L_3E40
     blr
 
-# Interrupt 0x02 of the tile generator, once a frame: sets the decrementer (D_580E58), writes the
+# Interrupt 0x02 of the tile generator, once a frame: sets the decrementer (dec_start), writes the
 # outputs, reads the buttons and the status of the Real3D board, sees to coins, coin counters and
 # book-keeping (count_frame), and sends the tile maps (irq_time_end). Then it runs the hook
-# D_580E3C, if there is one, and counts the frame in D_580E5C and D_5819F8.
+# irq_frame_hook, if there is one, and counts the frame in irq_frame_count and vblank_count.
 func    irq_frame
-    getw    r3, D_580E58
+    getw    r3, dec_start
     mtspr   DEC, r3
     enter
     bl      irq_time_start
@@ -168,17 +168,17 @@ func    irq_frame
     bl      coin_counter_pulse
     bl      count_frame
     bl      irq_time_end
-    getw    r2, D_580E3C
+    getw    r2, irq_frame_hook
     cmpwi   r2, 0
     mtlr    r2
     bnelrl
     leave
-    getb    r3, D_580E5C
+    getb    r3, irq_frame_count
     addi    r3, r3, 1
-    putb    r3, D_580E5C
-    getw    r3, D_5819F8
+    putb    r3, irq_frame_count
+    getw    r3, vblank_count
     addi    r3, r3, 1
-    putw    r3, D_5819F8
+    putw    r3, vblank_count
     li      r4, 2
     addr    r5, TILE_IRQ_ACK
 .L_3EE8:
@@ -188,19 +188,19 @@ func    irq_frame
     bne-    .L_3EE8
     blr
 
-# Interrupt 0x08 of the tile generator: starts timer A, runs the hook D_580E44 and counts in
-# D_580E5D.
+# Interrupt 0x08 of the tile generator: starts timer A, runs the hook irq_tile_08_hook and counts
+# in irq_tile_08_count.
 func    irq_tile_08
     enter
     bl      timer_a_start
-    getw    r2, D_580E44
+    getw    r2, irq_tile_08_hook
     cmpwi   r2, 0
     mtlr    r2
     bnelrl
     leave
-    getb    r3, D_580E5D
+    getb    r3, irq_tile_08_count
     addi    r3, r3, 1
-    putb    r3, D_580E5D
+    putb    r3, irq_tile_08_count
     li      r4, 8
     addr    r5, TILE_IRQ_ACK
 .L_3F50:
@@ -210,19 +210,19 @@ func    irq_tile_08
     bne-    .L_3F50
     blr
 
-# Interrupt 0x04 of the tile generator: starts timer B, runs the hook D_580E40 and counts in
-# D_580E5E.
+# Interrupt 0x04 of the tile generator: starts timer B, runs the hook irq_tile_04_hook and counts
+# in irq_tile_04_count.
 func    irq_tile_04
     enter
     bl      timer_b_start
-    getw    r2, D_580E40
+    getw    r2, irq_tile_04_hook
     cmpwi   r2, 0
     mtlr    r2
     bnelrl
     leave
-    getb    r3, D_580E5E
+    getb    r3, irq_tile_04_count
     addi    r3, r3, 1
-    putb    r3, D_580E5E
+    putb    r3, irq_tile_04_count
     li      r4, 4
     addr    r5, TILE_IRQ_ACK
 .L_3FB8:
@@ -259,12 +259,13 @@ func    irq_20
     bne-    .L_4004
     blr
 
-# Reads nine status words of the Real3D board to D_581328 and takes five flags out of the first.
+# Reads nine status words of the Real3D board to video_status and takes five flags out of the
+# first.
 func    read_video_status
     push    r31, r30, r29
     enter
     li      r30, 0
-    addr    r29, D_581324
+    addr    r29, video_status-4
     li      r31, 9
 .L_4044:
     addi    r3, r30, 0
@@ -273,24 +274,24 @@ func    read_video_status
     addi    r30, r30, 4
     addic.  r31, r31, -1
     bne-    .L_4044
-    getw    r3, D_581328
+    getw    r3, video_status
     rlwinm  r4, r3, 5, 0x1
-    putb    r4, D_58134C
+    putb    r4, video_status_bits
     rlwinm  r4, r3, 6, 0x1
-    putb    r4, D_58134D
+    putb    r4, video_status_bits+1
     rlwinm  r4, r3, 7, 0x1
-    putb    r4, D_58134E
+    putb    r4, video_status_bits+2
     rlwinm  r4, r3, 8, 0x1
-    putb    r4, D_58134F
+    putb    r4, video_status_bits+3
     rlwinm  r4, r3, 9, 0x1
-    putb    r4, D_581350
+    putb    r4, video_status_bits+4
     leave
     pop     r31, r30, r29
     blr
 
 # Measures how long a frame is and how long before its end the Real3D board changes the flag
-# D_58134E. The difference goes to D_580E58, the start value of the decrementer, whose interrupt
-# then comes at that point.
+# video_status_bits+2. The difference goes to dec_start, the start value of the decrementer, whose
+# interrupt then comes at that point.
 func    measure_frame
     enter
     push    r16, r17
@@ -302,10 +303,10 @@ func    measure_frame
     li      r3, 2
     ccall   real3d_flush
     bl      read_video_status
-    getb    r16, D_58134E
+    getb    r16, video_status_bits+2
 .L_4108:
     bl      read_video_status
-    getb    r17, D_58134E
+    getb    r17, video_status_bits+2
     cmpw    r16, r17
     beq-    .L_4108
     mftb    r16
@@ -318,46 +319,46 @@ func    measure_frame
     li      r3, 32
 .L_413C:
     subf    r3, r3, r18
-    putw    r3, D_580E58
+    putw    r3, dec_start
     pop     r16, r17
     return
 
-# Stops timer A: the time since timer_a_start goes to D_580E50.
+# Stops timer A: the time since timer_a_start goes to timer_a_ticks.
 func    timer_a_stop
     mftb    r3
-    getw    r4, D_580E48
+    getw    r4, timer_a_from
     li      r5, 0
     cmpwi   r4, 0
     beq     .L_4180
     subf    r5, r4, r3
 .L_4180:
-    putw    r5, D_580E50
+    putw    r5, timer_a_ticks
     li      r4, 0
-    putw    r4, D_580E48
+    putw    r4, timer_a_from
     blr
 
-# Stops timer B: the time since timer_b_start goes to D_580E54.
+# Stops timer B: the time since timer_b_start goes to timer_b_ticks.
 func    timer_b_stop
     mftb    r3
-    getw    r4, D_580E4C
+    getw    r4, timer_b_from
     li      r5, 0
     cmpwi   r4, 0
     beq     .L_41B4
     subf    r5, r4, r3
 .L_41B4:
-    putw    r5, D_580E54
+    putw    r5, timer_b_ticks
     li      r4, 0
-    putw    r4, D_580E4C
+    putw    r4, timer_b_from
     blr
 
 # Starts timer A.
 func    timer_a_start
     mftb    r3
-    putw    r3, D_580E48
+    putw    r3, timer_a_from
     blr
 
 # Starts timer B.
 func    timer_b_start
     mftb    r3
-    putw    r3, D_580E4C
+    putw    r3, timer_b_from
     blr

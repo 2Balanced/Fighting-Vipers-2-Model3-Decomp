@@ -6,7 +6,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char D_58145C, D_580F00;
+extern unsigned char match_no, board_switches;
 
 #define min(a, b) (short)((a) < (b) ? (a) : (b))
 
@@ -30,7 +30,7 @@ void cpu_set_rates(void)
     f = cur->cpu_flag;
     if (!(f & 1) && !(cur->csw_flag & 4))
         cur->csw_flag |= 1;
-    if (D_58145C > 2) {
+    if (match_no > 2) {
         a = cur->rate.attack;
         b = cur->rate.nage;
         if (f & 0x20) {
@@ -68,7 +68,7 @@ void cpu_set_rates(void)
     if (g->mot_kind & 4)
         e = 0;
     cur->rate.guard = min(e, lim);
-    if (D_580F00 & 0x80) {
+    if (board_switches & 0x80) {
         for (p = ((unsigned char *)&cur->Drate), q = ((unsigned char *)&cur->rate), i = 0; i < 8; i++, p++, q++) {
             if (*p != 0)
                 *q = *p;

@@ -3,7 +3,7 @@
 /* DATA 0x2794A4 */
 extern void copy_tile_colors(unsigned short *, int, int, int);
 extern unsigned char D_279654;
-extern int D_5819F8;
+extern int vblank_count;
 
 /* Colours of tiles, 15 bits each, the first of eight steps: eight colours that are the same in all
    steps, nine empty ones and seven that change. glow_rank_colors goes up the steps and back down. */
@@ -66,7 +66,7 @@ void glow_rank_colors(void)
     };
 
     copy_tile_colors(tbl[D_279654], 0x2c, 0, 0x18);
-    if (D_5819F8 & 3) {
+    if (vblank_count & 3) {
         if (++D_279654 > 13)
             D_279654 = 0;
     }

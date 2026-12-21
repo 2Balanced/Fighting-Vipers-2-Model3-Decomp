@@ -29,10 +29,10 @@ func    fx06_init
     stwu    r3, 4(r29)
     bdnz    .L_264B0
     li      r3, 0
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
     lfs     f1, FLT_1(0)
-    putf    f1, D_581768
-    putf    f1, D_58176C
+    putf    f1, fx_x_scale
+    putf    f1, fx_y_scale
     addr    r28, D_1264B8
     mr      r29, r12
 .L_264E4:
@@ -51,18 +51,18 @@ func    fx06_init
 
 # Fills the records of the effect's objects, 32 bytes each, from the table D_1264B8, 24 bytes
 # each: place and size, an angle, and which list of models in D_125A00. The last one has -1 at
-# 0x17. D_5817FA counts them.
+# 0x17. fx_object_count counts them.
 func    fx06_move
     enter
     bl      save_regs
     addr    r28, D_1264B8
     mr      r29, r12
     li      r3, 0
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
 .L_26548:
-    getb    r3, D_5817FA
+    getb    r3, fx_object_count
     addi    r3, r3, 1
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
     lfs     f1, 0(r28)
     lfs     f2, 4(r28)
     lfs     f3, 8(r28)
@@ -95,12 +95,12 @@ func    fx06_set_picture
     sth     r16, 4(r29)
     blr
 
-# Draws all the pictures, D_5817FA of them.
+# Draws all the pictures, fx_object_count of them.
 func    fx06_draw
     enter
     bl      save_regs
     mr      r29, r12
-    getb    r30, D_5817FA
+    getb    r30, fx_object_count
     cmpwi   r30, 0
     ble     .L_2660C
 .L_265FC:
@@ -130,7 +130,7 @@ func    fx06_draw_picture
     lwzx    r16, r16, r4
     b       .L_26674
 .L_2665C:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_26674
     addi    r4, r4, 4
@@ -153,19 +153,19 @@ func    fx06_draw_picture
 .L_266AC:
     return
 
-# Draws model r16 at the place D_58175C to D_581764, turned about Y by D_5817F8, D_581768 times as
-# wide and D_58176C times as high. Nothing calls it.
+# Draws model r16 at the place fx_xpos to fx_zpos, turned about Y by fx_ang, fx_x_scale times as
+# wide and fx_y_scale times as high. Nothing calls it.
 func    fx06_draw_at_variables
     enter
     bl      mtx_push
-    getf    f29, D_58175C
-    getf    f30, D_581760
-    getf    f31, D_581764
-    geth    r17, D_5817F8
+    getf    f29, fx_xpos
+    getf    f30, fx_ypos
+    getf    f31, fx_zpos
+    geth    r17, fx_ang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getf    f1, D_581768
-    getf    f2, D_58176C
+    getf    f1, fx_x_scale
+    getf    f2, fx_y_scale
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     addi    r3, r16, 0

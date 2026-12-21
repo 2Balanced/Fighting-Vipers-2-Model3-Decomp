@@ -3,7 +3,7 @@
 
 register Cpu *cur asm("r12");
 
-extern unsigned char D_580F00;
+extern unsigned char board_switches;
 extern int cpu_random(unsigned short *);
 extern int cpu_start_sequence(unsigned short, unsigned short *);
 
@@ -17,7 +17,7 @@ int cpu_pick_sequence(unsigned short **table, short n)
     v = cpu_random(table) & 0xFF;
     r = v % n;
 
-    if (D_580F00 & 0x80) {
+    if (board_switches & 0x80) {
         if (r >= n)
             for (;;) ;
     } else {

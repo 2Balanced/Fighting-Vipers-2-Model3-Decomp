@@ -16,9 +16,9 @@ typedef struct {
     char pad0[0x28 - 0x0];
     unsigned int debug;                 /* 0x28 switches of the debug windows */
     char pad2C[0x30 - 0x2C];
-    int spare_damage;                   /* 0x30 a blow no stronger than this leaves one point of energy
-                                           (D_58143C); nothing sets it, so it is 0 */
-    int first_frame;                    /* 0x34 where the frame counter D_580E28 starts; the same */
+    int spare_damage;                   /* 0x30 a blow no stronger than this leaves one point of energy;
+                                           nothing sets it, so it is 0 */
+    int first_frame;                    /* 0x34 where the frame counter frame_count starts; the same */
     int play_count;                     /* 0x38 next_play_count */
     unsigned char kuhn_found;           /* 0x3C fighter 13 can be chosen */
     unsigned char delsol_found;         /* 0x3D fighter 14 can be chosen */
@@ -133,7 +133,7 @@ typedef struct {
     unsigned char no;                   /* 0x4 */
 } NameNumber;                           /* 0x8 */
 
-/* One match of a game, kept for the ending (D_483744). */
+/* One match of a game, kept for the ending (ending_matches). */
 typedef struct {
     unsigned char chara1;               /* 0x0 */
     unsigned char chara2;               /* 0x1 */

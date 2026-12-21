@@ -6,7 +6,7 @@ extern void mtx_turn_y(short);
 extern void mtx_turn_x(short);
 extern void mtx_vec_to(float *, float, float, float);
 extern void mtx_pop(void);
-extern float D_581100, D_581104, D_581108;
+extern float light_dir_x, light_dir_y, light_dir_z;
 
 /* Sets the direction of the light by two angles. */
 void set_light_angles(short a, short b)
@@ -18,8 +18,8 @@ void set_light_angles(short a, short b)
     mtx_turn_y(b);
     mtx_turn_x(a);
     mtx_vec_to(out, 0.0f, 0.0f, 1.0f);
-    D_581100 = out[0];
-    D_581104 = out[1];
-    D_581108 = out[2];
+    light_dir_x = out[0];
+    light_dir_y = out[1];
+    light_dir_z = out[2];
     mtx_pop();
 }

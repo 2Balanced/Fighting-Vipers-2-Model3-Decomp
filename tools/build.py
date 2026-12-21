@@ -125,6 +125,23 @@ def open_names(objs):
     return {n: u for n, u in need.items() if n not in have}
 
 
+def check_variables(elf):
+    """One name for one place: what variables.txt names lies there in the program, and nothing calls
+    it by its address any more."""
+    variables = fv2.read_variables()
+    where = {v.name: v.addr for v in variables}
+    name_at = {v.addr: v.name for v in variables}
+    for line in fv2.run([fv2.tool("nm"), elf]).splitlines():
+        f = line.split()
+        if len(f) != 3:
+            continue
+        a, n = int(f[0], 16), f[2]
+        if where.get(n, a) != a:
+            raise BuildError(f"{n} is at {a:#x}, but variables.txt says {where[n]:#x}")
+        if re.fullmatch(r"D_[0-9A-F]+", n) and name_at.get(a, n) != n:
+            raise BuildError(f"{n} is called {name_at[a]} in variables.txt, but something still says {n}")
+
+
 # ---- the build -------------------------------------------------------------------------
 def build(jobs=8, quiet=False):
     say = (lambda *a: None) if quiet else print
@@ -259,9 +276,9 @@ def build(jobs=8, quiet=False):
             raise BuildError(f"{l0} ({a0:#x}+{n0:#x}) overlaps {l1} at {a1:#x}")
     if placements[0][0] != 0 or placements[-1][0] + placements[-1][1] != len(img):
         raise BuildError("placements do not cover the whole image")
-    address = {s.name: s.addr for s in reversed(symbols)}
+    names = fv2.read_names()
     for s in sources:
-        address.update(s.syms)
+        names.update(s.syms)
     pieces = {p[4] for p in placements}
     shared = {n: w for n, w in fv2.read_shared().items() if w[0] is None or w[0] in pieces}
     fixed = []                  # names for memory outside the pieces built from source
@@ -269,10 +286,10 @@ def build(jobs=8, quiet=False):
     for n, users in sorted(open_names([p[2] for p in placements] + [p[2] for p in bss]).items()):
         if n in shared:
             continue
-        m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", n)
-        a = address.get(n, int(m.group(1), 16) if m else None)
+        a = fv2.address(n, names)
         if a is None:
-            raise BuildError(f"{n} is defined nowhere, used by {', '.join(sorted(users)[:3])}")
+            raise BuildError(f"{n} is defined nowhere, used by {', '.join(sorted(users)[:3])}"
+                             " (a variable in memory belongs into variables.txt)")
         if a < len(img) and not any(q <= a < q + n and sec == ".fv2data" for q, n, _, sec, _ in placements):
             lost.append(f"{n} ({', '.join(sorted(users)[:3])})")
         fixed.append((a, n))
@@ -301,6 +318,7 @@ def build(jobs=8, quiet=False):
     write_if_changed(rsp, "\n".join(o.replace("\\", "/") for o in objects) + "\n")
     fv2.run([fv2.tool("ld"), "-T", script, "--no-warn-rwx-segments", "-Map",
              os.path.join(fv2.BUILD, fv2.VERSION + ".map"), "-o", elf, "@" + rsp])
+    check_variables(elf)
     fv2.run([fv2.tool("objcopy"), "-O", "binary", "-j", ".image", elf, out])
     built = open(out, "rb").read()
 

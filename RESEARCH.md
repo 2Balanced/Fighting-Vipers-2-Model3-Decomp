@@ -216,6 +216,31 @@ A matching build keeps these too. The routines' comments say more.
 - A page of the bookkeeping lists the games of one player by how long they took, and above them how
   many were won in all. The sum starts afresh in every line, so it has only the last one's
   (`draw_bookkeeping_1p_times`).
+- `coin_service`, the credit for the service button, reads the kind of the coin chutes
+  (`chute_type`, a byte) as a half word. Its test is meant for chutes that count apart, and is never
+  true for them. With the settings of the first start it is true for chutes that count together, as
+  the byte behind is 1. Then coin setting 15 counts as free play there: the button gives no credit.
+- JUDGE adds points for the rank when the player has won the match (`vipers_rank`). One of them is
+  for four blows in a row, but it is always read from player 2's record: the register that should
+  still say who plays holds `game_flags` by then.
+- JUDGE adds the energy left to the VIPERS POINTS. After a K.O. that the replay shows like a super
+  K.O. half of it is to come on top. It is worked out, but another register is added, a 0.
+- When the loser of a match of two players comes back, CONTINUE counts it in `who_came_back`, but
+  stores a part of the number of a sound: `sound_play_game` has taken the register. Nothing uses
+  the count.
+- The window STAGE_TEST gives the direct and the ambient light back the wrong way round
+  (`stage_test_restore_light`).
+- The window SCROLL_TEST takes the number of pictures in the CROM for a pointer to it, so its list
+  has no end (`scroll_test_step`).
+- ADV_INT puts back the word that keeps the fighters visible for the window DEBUG_REPLAY
+  (D_114F30), but clears only the first byte, where the 1 isn't.
+- `fog_set`, `fog_set_scroll` and `view_set_window` are to note in `pmg_flags` that the fog or the
+  window has changed, bits 24 and 28. They take the number of the bit, counted from the top as in
+  the manuals of the PowerPC, for the mask: 7 and 3. It does no harm. `light_set_ambient`, which is
+  always called with them, sets bit 24, and nothing calls `view_set_window`.
+- `picture_fade_end`, which sets the light and the fog of the stage before each replay of the
+  ending, gives the density of the fog as its offset too. The records of four stages have an offset
+  of their own, so the fog of the replays there isn't what the record says.
 
 ### Names the program brings along
 The program still has its debug windows, 97 of them (`src/data/menus.s`), and the words they
@@ -227,10 +252,10 @@ With the names in the ROMs that is where most names in the sources come from.
   over from Virtua Fighter 3: their names hold AKIRA, JACKY, LAU, PAI, KAGE or VF3.
 - **Sounds**: 631 names (`src/data/names.s`). **Stages**: 27, in their records. **Camera modes**:
   41, and the routines in `src/asm/camera.s` are named after them.
-- **States**: D_58FD98 is the main state (WARNING, ADV, SEL, GAME, CONTINUE, INTRUDE, ENDING,
-  NAME, RANKING, OVER, TEST, RESULT, each as _INT to set it up and _DSP to run it), D_58FD99
-  the state within it. The words D_58FD4C and D_58FD50 hold the same as a mask: state n is bit
-  31 - n. In the names a ROUND is a whole match and a SET one round of it.
+- **States**: `main_mode` is the main state (WARNING, ADV, SEL, GAME, CONTINUE, INTRUDE, ENDING,
+  NAME, RANKING, OVER, TEST, RESULT, each as _INT to set it up and _DSP to run it), `sub_mode`
+  the state within it. `main_mode_mask` and `sub_mode_mask` hold the same as a mask: state n is
+  bit 31 - n. In the names a ROUND is a whole match and a SET one round of it.
 - **What a fighter is doing** is a number at 0x4C of the record (0 MOTION, 1 KAMAE, 2 SYAGAMI,
   ... 10 DOWN, 11 RISE, 12 NAGE, 13 NAGERARE, 14 YARARE, 15 GUARD; D_7A958).
 - **Flags** of a fighter:
@@ -273,38 +298,39 @@ from the words and from what the code does:
 | asi | foot | buki | weapon |
 
 ### Variables that come up everywhere
-The variables still have their address for a name. These are the ones most routines go by, read from
-the code, the debug windows and the tables. The fields of a fighter's record are in
-`include/player.h`.
+`config/fvipers2/variables.txt` has every variable in memory, with its type and what it holds, and
+the places of the board and of the CROM. Where a debug window shows one under a word that can be a
+name, it has that word. These are the ones most routines go by. The fields of a fighter's record
+are in `include/player.h`.
 
 | Variables | What |
 |---|---|
-| D_58FD98, D_58FD99 | The main state and the state within it. D_58FD4C and D_58FD50 hold the same as masks, D_58FD9A and D_58FD9B the states to go to next, D_58FD54 the timer |
-| D_5819F8, D_580E28 | Count the frames, the first one in the interrupt |
-| D_580EA0, D_580EA4 | Buttons held, and just pressed: player 1 from bit 8 on, player 2 from bit 16 on (punch, kick, guard, the unused ESCAPE, down, up, right, left), start in bits 4 and 5 |
-| D_580F00, D_591D14 | Switches of the board; debug mode (bit 22 the debug displays, 26 the game is stopped) |
-| D_5813F0 | Flags of the game: 0 the copyright text is wrong, 2 the survival mode can be chosen, 3 the ending follows, 27 the deciding round after a draw, 28 and 29 player 2 and player 1 have paid, 30 the match is over, 31 the time is up |
-| D_58145A, D_58145B | Who plays (1, 2, or 3 for both), and who won the last match of two players |
-| D_5814A9, D_581592 | The player who began, went on or won last, and what stood there before |
-| D_58145C, D_58145D | Number of the match (8 the bonus stage, 9 the last one), and which way the course takes (`src/data/course.c`) |
-| D_58145F | Survival mode: the number of its player, else 0 |
-| D_581456, D_58142C | Number of the round, and how many it takes to win. D_581454 and D_581455 count those won by player 1 and 2 |
-| D_581404 | Time left in the round, 64 to the second |
-| D_581452, D_581453 | How the round ended (0 K.O., 2 time is up, 3 super K.O.) and who won it (0 player 1, 1 player 2, 2 nobody) |
-| D_581457 | Winner of the match, 0 or 1. D_581508 and D_58150C point to the winner's record and the loser's |
-| D_581438, D_581448 | Wins in a row; points for the rank |
-| D_581410, D_581414 | Time played in the whole game and in this match, 64 to the second |
-| D_5817F4 | Speed of the motions, 1.0 is the usual |
-| D_5818EC, D_58FDA3 | The picture that follows a super K.O., and its step (4: it is on the screen) |
-| D_58FD9F, D_58FD90 | Number of the stage, and its record (`src/data/stages.s`) |
-| D_5813E8, D_5813F8, D_5813FC, D_581400 | Gravity; half the width of the ring, its height above the ground around it and the height of its walls (STAGE_X, STAGE_H and CAGE_HEIGHT in the debug windows) |
-| D_581738 | Four bits each, from the one given downwards: walls seen from inside (31), broken ones (27), walls not seen from inside (23), corners in view (19), corners between two broken walls (15) |
-| D_581950, D_58194C | Which pieces around the ring have been knocked down, a bit for each, and the last one |
-| D_5810FC to D_581108 | Light: its strength, then its direction. D_581134 is the light from everywhere |
-| D_581140 to D_581154 | Fog: red, green, blue, density, the light left in it, offset |
-| D_581288 | Where the textures of the next model lie: bits 0-6 and 7-13 in steps of 32 down and across, 14 the half of the memory, 15 says that it counts |
+| `main_mode`, `sub_mode` | The main state and the state within it. `main_mode_mask` and `sub_mode_mask` hold the same as masks, `mode_request` and `sub_mode_request` the states to go to next, `mode_timer` the timer |
+| `vblank_count`, `frame_count` | Count the frames, the first one in the interrupt |
+| `buttons_held`, `buttons_pressed` | Buttons held, and just pressed: player 1 from bit 8 on, player 2 from bit 16 on (punch, kick, guard, the unused ESCAPE, down, up, right, left), start in bits 4 and 5 |
+| `board_switches`, `debug_switches` | Switches of the board; those for debugging (bit 22 the debug displays, 26 the game is stopped, 29 the debug mode is on) |
+| `game_flags` | Flags of the game: 0 the copyright text is wrong, 1 the test button was pressed, 2 the survival mode can be chosen, 3 the ending follows, 5 the film runs, 22 there is a new champion, 23 and 24 the loser came back, 25 a single player went on and 26 start was pressed in the attract mode (both without effect), 27 the deciding round after a draw, 28 and 29 player 2 and player 1 have paid, 30 the match is over, 31 the time is up |
+| `who_plays`, `champion` | Who plays (1, 2, or 3 for both), and who won the last match of two players |
+| `last_player`, `last_player_before` | The player who began, went on or won last, and what stood there before |
+| `match_no`, `course_way` | Number of the match (8 the bonus stage, 9 the last one), and which way the course takes (`src/data/course.c`) |
+| `survival_mode` | Survival mode: the number of its player, else 0 |
+| `round_no`, `rounds_to_win` | Number of the round, and how many it takes to win. `rounds_won_1` and `rounds_won_2` count those won by player 1 and 2 |
+| `game_timer` | Time left in the round, 64 to the second |
+| `round_end`, `round_winner` | How the round ended (0 K.O., 2 time is up, 3 super K.O.) and who won it (0 player 1, 1 player 2, 2 nobody) |
+| `match_winner` | Winner of the match, 0 or 1. `winner_player` and `loser_player` point to the winner's record and the loser's |
+| `win_streak`, `vipers_rank` | Wins in a row; points for the rank |
+| `game_time`, `match_time` | Time played in the whole game and in this match, 64 to the second |
+| `coma_step` | Speed of the motions, 1.0 is the usual |
+| `sko_picture_no`, `sko_state` | The picture that follows a super K.O., and its step (4: it is on the screen) |
+| `stage_no`, `cur_stage` | Number of the stage, and its record (`src/data/stages.s`) |
+| `stage_gravity`, `stage_x`, `stage_h`, `cage_height` | Gravity; half the width of the ring, its height above the ground around it and the height of its walls |
+| `arena_view_bits` | Four bits each, from the one given downwards: walls seen from inside (31), broken ones (27), walls not seen from inside (23), corners in view (19), corners between two broken walls (15) |
+| `knocked_pieces`, `knocked_piece` | Which pieces around the ring have been knocked down, a bit for each, and the last one |
+| `light_direct`, `light_dir_x` to `light_dir_z` | Light: its strength, then its direction. `light_ambient` is the light from everywhere |
+| `fog_r` to `fog_ambient` | Fog: red, green, blue, how fast it grows with the distance, what it takes from the spotlight, how thick it is at the eye, how bright without the direct light |
+| `texture_offset` | Where the textures of the next model lie: bits 0-6 and 7-13 in steps of 32 down and across, 14 the half of the memory, 15 says that it counts |
+| `replay_frames` | What the replay shows: the last 320 frames, 180 bytes for each fighter |
 | D_7511C, D_75120 | The records of player 1's and player 2's fighter. D_7515C is the camera's, D_75124 that of the task coli |
-| D_591E18 | What the replay shows: the last 320 frames, 180 bytes for each fighter |
 | D_120520, D_11F024 | The settings and the book-keeping. D_11F668 holds the best times, D_11F7E0 the numbers of the VS DIAGRAM (`include/book.h`) |
 
 ## 3. Dreamcast (SH-4)
@@ -489,14 +515,14 @@ Wave 1 added more (each one is a rule in `tools/wave.py`'s prompt now):
 Wave 2 added (0x44-0x80):
 - A field through a pointer and a plain global are assumed never to overlap
   (GCC 2.7's `MEM_IN_STRUCT_P` rule), so the scheduler moves one past the
-  other: `D_75130->flags &= ~2` next to `D_5813F0 &= ~0x20` (0x73720). As
+  other: `D_75130->flags &= ~2` next to `game_flags &= ~0x20` (0x73720). As
   `*(int *)p` the order stays as written.
 - A table named through a local pointer keeps the index arithmetic apart from
-  its address: `E *e = D_FF980008; f(&e[i - 1]);` (0x53A8C). Named directly,
+  its address: `E *e = CROM_MOTIONS; f(&e[i - 1]);` (0x53A8C). Named directly,
   the -1 folds into the address.
 - A value just stored to a global is reused when the source names the global
-  again, so `D_580B48 = 0; D_580B4C[D_580B48] = 0;` keeps a 0 index in a
-  register (0x6A31C).
+  again, so `name_letter_no = 0; name_letters[name_letter_no] = 0;` keeps a 0
+  index in a register (0x6A31C).
 - Strength reduction turns `tbl[i].a` in a loop into a stepped pointer; the
   source still indexes (0x564E0, 0x52A98), also in two dimensions
   (`D[i][j].a`, 0x56D34).
@@ -551,9 +577,9 @@ mistake.
 
 **The "scheduler gap" was a missing argument.** real3d_set_video_mode,
 real3d_loading_on, real3d_loading_off, real3d_loading_off_now and load_dbase store a
-constant to the stack before they load D_580BEC. That is no different scheduler:
+constant to the stack before they load `jtag_other_chips`. That is no different scheduler:
 jtag_scan takes nine arguments, and the ninth goes to the stack (`jtag_scan(out, v,
-D_300144, D_580BEC + 0x20, 0, 0, 8, 5, &D_580C08)`).
+jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_video)`).
 
 Wave 3 added (0x84-0x100):
 - CSE never records an expression that involves a global register variable
@@ -635,8 +661,8 @@ Wave 3 added (0x84-0x100):
 - Stack slots: arrays lie in the order of their declaration, and a variable whose
   address is taken gets its slot where `&x` first appears. An array above that slot
   was declared in an inner block (0x33D68).
-- Through a pointer global, `D_580C38[n].id = v;` adds offset + base; a
-  pointer local `p = &D_580C38[n];` adds base + offset (0x33C68).
+- Through a pointer global, `scan_errors[n].id = v;` adds offset + base; a
+  pointer local `p = &scan_errors[n];` adds base + offset (0x33C68).
 - When two pseudos trade registers, count uses: global-alloc serves the one
   with more uses per instruction it lives across first. `p->b = c ? t[i] : 9;`
   gives the pointer one use more than a `val` local does (0x716FC).
@@ -736,13 +762,18 @@ files use are in 22 headers in `include/`. The image is still byte-identical. 39
 fields of `Player` have no name, because the code shows no purpose: 30 are only cleared, the
 others are written but never read, or read but never set.
 
+Done 2026-12-20: names for the variables in memory and for the addresses of the board
+(WAVES.md, "Names for the variables in memory"). `config/fvipers2/variables.txt` has them with
+their types and what they hold. 49 variables keep their address: nearly all are only written,
+or only a debug window shows them.
+
 Next, in no fixed order:
 1. Source files as in the original, by their constant pools and by the order of the
    functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
    that functions of one such file shared.
-2. Names for the variables and tables. All of them are still named by address. "Variables that
-   come up everywhere" explains the most important ones; the comments of the tables in
-   `src/data/` and of the functions say what most of the others are.
+2. Names for the tables and variables in the image: 1,544 that code reads, 92 places in the 2D
+   graphics, and 9,536 that only other tables point to. The comments in `src/data/` and of the
+   functions say what most of them are.
 3. The older revision (`fvipers2o`) against this one: which functions changed.
 4. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

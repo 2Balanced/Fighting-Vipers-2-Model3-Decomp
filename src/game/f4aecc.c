@@ -3,7 +3,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern float D_581400;
+extern float cage_height;
 
 /* Starts climbing up a wall. */
 void wall_jump_climb(void)
@@ -11,7 +11,7 @@ void wall_jump_climb(void)
     float v;
 
     g->sankaku_step = 3;
-    g->sankaku_top.y = g->land_height + D_581400;
+    g->sankaku_top.y = g->land_height + cage_height;
     v = (g->sankaku_top.y - g->pos.y) / g->motd_follow1;
     g->mot_kind2 &= ~0x10;
     g->sankaku_time = g->motd_leng - 1;

@@ -1,5 +1,5 @@
 /* FUNC 0x61070 0x1F4 */
-extern unsigned char D_580A21;
+extern unsigned char ranking_kind;
 extern unsigned short D_252C34[];
 extern void clear_text_layer(void), ranking_next_page(void);
 extern void draw_picture(int, int, int, int);
@@ -12,7 +12,7 @@ void draw_rankings(void)
 {
     clear_text_layer();
     ranking_next_page();
-    switch (D_580A21) {
+    switch (ranking_kind) {
     case 0:
         break;
     case 1:

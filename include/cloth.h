@@ -43,7 +43,7 @@ typedef struct Neighbours {
     char pad18[0x1C - 0x18];
 } Neighbours;                           /* 0x1C */
 
-/* Two fighters have 16 each (D_471C48). */
+/* Two fighters have 16 each (cloth_objects). */
 typedef struct {
     char pad0[0x28 - 0x0];
     short size;                         /* 0x28 words of its polygons, 0: there is none */

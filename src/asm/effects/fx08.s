@@ -25,7 +25,7 @@ func    fx08_init
     enter
     bl      save_regs
     mr      r29, r12
-    putw    r12, D_581A04
+    putw    r12, fx08_state
     li      r3, 0
     addi    r29, r29, -4
     li      r4, 0x420
@@ -35,21 +35,21 @@ func    fx08_init
     bdnz    .L_27930
     li      r3, 0
     putb    r3, D_5817FB
-    puth    r3, D_5817FC
-    puth    r3, D_5818C8
-    putw    r3, D_581950
-    putb    r3, D_5818D9
-    putw    r3, D_5818B4
+    puth    r3, fx08_side_angle_1
+    puth    r3, fx08_side_angle_2
+    putw    r3, knocked_pieces
+    putb    r3, fx08_side_count
+    putw    r3, fx08_broken_before
     li      r3, -1
-    putw    r3, D_58194C
-    getw    r5, D_58FD90
+    putw    r3, knocked_piece
+    getw    r5, cur_stage
     lwz     r3, 0x24(r5)
     lfs     f1, 0x38(r5)
     putf    f1, D_581770
     getf    f1, D_126A9C                    # -0.0045
-    putf    f1, D_581778
+    putf    f1, kabe_grv
     lfs     f1, 4(r3)
-    putf    f1, D_58177C
+    putf    f1, kabe_hanekaeri
     lfs     f1, 8(r3)
     lfs     f2, 0xC(r3)
     lfs     f3, 0x10(r3)
@@ -58,14 +58,14 @@ func    fx08_init
     lfs     f6, FLT_TENTH(0)
     lfs     f7, 0x14(r3)
     lfs     f8, FLT_HALF(0)
-    putf    f1, D_58178C
-    putf    f2, D_581790
-    putf    f3, D_581794
-    putf    f4, D_581780
-    putf    f5, D_581784
-    putf    f6, D_581788
-    putf    f7, D_581798
-    putf    f8, D_58179C
+    putf    f1, kabe_moment_x
+    putf    f2, kabe_moment_y
+    putf    f3, kabe_moment_z
+    putf    f4, kabe_omega_x
+    putf    f5, kabe_omega_y
+    putf    f6, kabe_omega_z
+    putf    f7, kabe_shituryou
+    putf    f8, kabe_mu
     mr      r29, r12
     bl      fx08_set_sound_counts
     addi    r29, r12, 528
@@ -89,29 +89,29 @@ func    fx08_set_sound_counts
     blr
 
 # Each frame: starts the sides of the fence that broke just now, then moves the pieces of those
-# under way (D_5818D9 of them). Nothing happens while the game is stopped or D_58FDA6 or D_58FDA3
-# is set, outside GAME and ENDING, and in GAME not in ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP
-# and NEXT_PROG_SEL. REPLAY_INT starts it all afresh.
+# under way (fx08_side_count of them). Nothing happens while the game is stopped or sko_image_on
+# or sko_state is set, outside GAME and ENDING, and in GAME not in ROUND_MASK_INT, ROUND_DSP,
+# VIC_INT, VIC_DSP and NEXT_PROG_SEL. REPLAY_INT starts it all afresh.
 func    fx08_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_27B50
-    getb    r3, D_58FDA6
+    getb    r3, sko_image_on
     cmpwi   r3, 0
     bne     .L_27B50
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 0
     bne     .L_27B50
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_27AF0
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_27B50
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x84007000
     and.    r0, r2, r3                      # ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP, NEXT_PROG_SEL
     bne     .L_27B50
@@ -120,38 +120,38 @@ func    fx08_move
     bl      fx08_init
 .L_27AF0:
     bl      fx08_start_broken_sides
-    getb    r20, D_5818D9
+    getb    r20, fx08_side_count
     cmpwi   r20, 0
     beq     .L_27B50
     li      r3, 0
-    putb    r3, D_5818E3
-    addr    r30, D_581A1C
+    putb    r3, fx08_landed
+    addr    r30, fx08_bodies_1
     mr      r17, r12
-    geth    r18, D_5817FC
+    geth    r18, fx08_side_angle_1
 .L_27B24:
     bl      fx08_move_pieces
-    addr    r30, D_58589C
+    addr    r30, fx08_bodies_2
     addi    r17, r12, 528
-    geth    r18, D_5818C8
+    geth    r18, fx08_side_angle_2
     addic.  r20, r20, -1
     bne-    .L_27B24
     li      r3, 0
-    putb    r3, D_5818E3
+    putb    r3, fx08_landed
 .L_27B50:
     pop     r14, r15
     bl      restore_regs
     return
 
 # Finds the sides of the fence that broke in this frame, the bits 0 to 3 that changed at 0xC0 in
-# the record of the hit test (D_5818B4 = before), and has their pieces made. r18 = the way the
-# side faces: 0, 0xC000, 0x8000 or 0x4000.
+# the record of the hit test (fx08_broken_before = before), and has their pieces made. r18 = the
+# way the side faces: 0, 0xC000, 0x8000 or 0x4000.
 func    fx08_start_broken_sides
     enter
     getw    r5, D_75124
     lwz     r3, 0xC0(r5)
-    getw    r4, D_5818B4
+    getw    r4, fx08_broken_before
     xor     r20, r3, r4
-    putw    r3, D_5818B4
+    putw    r3, fx08_broken_before
     btst    r20, 0
     beq     .L_27BB0
     li      r18, 0
@@ -178,25 +178,26 @@ func    fx08_start_broken_sides
 .L_27BF4:
     return
 
-# Places the 32 pieces of a side that broke, evenly over its whole width, which is twice D_5813F8,
-# at y 1.8 and z minus D_5813F8. The first side under way gets the first half of the effect's
-# memory and D_5817FC for its angle r18, another one the second half and D_5818C8. A 33rd entry is
-# for the film in the middle (fx08_draw_film). Plays the sound at 0x8 of D_58FD94.
+# Places the 32 pieces of a side that broke, evenly over its whole width, which is twice stage_x,
+# at y 1.8 and z minus stage_x. The first side under way gets the first half of the effect's
+# memory and fx08_side_angle_1 for its angle r18, another one the second half and
+# fx08_side_angle_2. A 33rd entry is for the film in the middle (fx08_draw_film). Plays the sound
+# at 0x8 of stage_sounds.
 func    fx08_place_pieces
     enter
     mr      r29, r12
-    getb    r3, D_5818D9
+    getb    r3, fx08_side_count
     cmpwi   r3, 0
     beq     .L_27C34
-    puth    r18, D_5818C8
+    puth    r18, fx08_side_angle_2
     addi    r29, r29, 528
     b       .L_27C3C
 .L_27C34:
-    puth    r18, D_5817FC
+    puth    r18, fx08_side_angle_1
 .L_27C3C:
     addi    r3, r3, 1
-    putb    r3, D_5818D9
-    getf    f1, D_5813F8
+    putb    r3, fx08_side_count
+    getf    f1, stage_x
     fadds   f6, f1, f1
     li      r3, 32
     itof    f2, r3
@@ -216,9 +217,9 @@ func    fx08_place_pieces
     addic.  r16, r16, -1
     bne-    .L_27CB0
     lfs     f4, FLT_HALF(0)
-    getw    r3, D_58FD90
+    getw    r3, cur_stage
     lfs     f1, FLT_0(0)
-    getf    f3, D_5813F8
+    getf    f3, stage_x
     lfs     f2, 0x38(r3)
     fmuls   f2, f2, f4
     fneg    f3, f3
@@ -229,30 +230,30 @@ func    fx08_place_pieces
     li      r4, 1
     stb     r3, 0xD(r29)
     stb     r4, 0xC(r29)
-    getw    r4, D_58FD94
+    getw    r4, stage_sounds
     lwz     r3, 8(r4)
     bl      sound_play_game
     return
 
-# Makes the 32 pieces rigid bodies, 436 bytes each, from D_581A1C on for the first side under way,
-# from D_58589C on for another: 1 / mass, moments of inertia, fall, bounce and friction from the
-# values fx08_init has set, a random speed, a turning, and the eight corners of the piece's model
-# from the stage's list (0x24 of its record).
+# Makes the 32 pieces rigid bodies, 436 bytes each, from fx08_bodies_1 on for the first side under
+# way, from fx08_bodies_2 on for another: 1 / mass, moments of inertia, fall, bounce and friction
+# from the values fx08_init has set, a random speed, a turning, and the eight corners of the
+# piece's model from the stage's list (0x24 of its record).
 func    fx08_build_pieces
     enter
     bl      mtx_push
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     lwz     r3, 0x24(r4)
     lwz     r26, 0(r3)
     addi    r25, r3, 24
     mr      r16, r12
     li      r17, 32
-    addr    r27, D_581A1C
-    getb    r3, D_5818D9
+    addr    r27, fx08_bodies_1
+    getb    r3, fx08_side_count
     cmpwi   r3, 1
     beq     .L_27D7C
     addi    r16, r16, 528
-    addr    r27, D_58589C
+    addr    r27, fx08_bodies_2
 .L_27D7C:
     addi    r31, r27, 196
     addi    r30, r27, 328
@@ -264,13 +265,13 @@ func    fx08_build_pieces
     addi    r3, r31, 16
     bl      mtx_store
     lfs     f1, FLT_0(0)
-    getf    f2, D_581798
-    getf    f3, D_58178C
-    getf    f4, D_581790
-    getf    f5, D_581794
-    getf    f6, D_581778
-    getf    f7, D_58177C
-    getf    f8, D_58179C
+    getf    f2, kabe_shituryou
+    getf    f3, kabe_moment_x
+    getf    f4, kabe_moment_y
+    getf    f5, kabe_moment_z
+    getf    f6, kabe_grv
+    getf    f7, kabe_hanekaeri
+    getf    f8, kabe_mu
     fres    f2, f2
     fres    f3, f3
     fres    f4, f4
@@ -286,7 +287,7 @@ func    fx08_build_pieces
     stfs    f8, 0x68(r31)
     bl      fx08_random_speed
     fmr     f4, f1
-    getf    f5, D_581784
+    getf    f5, kabe_omega_y
     addr    r3, D_126AE0
     mulli   r4, r17, 4
     lfsx    f6, r3, r4
@@ -555,7 +556,7 @@ func    fx08_ground_height
     addi    r19, r30, 196
     addi    r3, r19, 16
     bl      mtx_mul
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     cmpwi   r3, 2                           # AC_CARRIER
     bne     .L_28318
     getf    f4, D_126AC0                    # -15.7
@@ -598,7 +599,7 @@ func    fx08_ground_height
 
 # The piece r17 has touched the ground. One that fell out of sight (1 at 0xC) isn't drawn any more
 # (2). The byte at 0xD counts the touches down; as it goes from 1 to 0 the piece makes the sound
-# at 0x4 of D_58FD94, but only one piece a frame, none that is out of sight, and not in stages
+# at 0x4 of stage_sounds, but only one piece a frame, none that is out of sight, and not in stages
 # with 90 or more at 0x34 of their record.
 func    fx08_piece_lands
     enter
@@ -619,62 +620,62 @@ func    fx08_piece_lands
 .L_283B4:
     addi    r3, r3, -1
     stb     r3, 0xD(r17)
-    getw    r3, D_58FD90
+    getw    r3, cur_stage
     lfs     f5, 0x34(r3)
     getf    f4, D_126AD8                    # 90.0
     fcmpu   cr0, f5, f4
     bge     .L_28410
-    getb    r3, D_5818E3
+    getb    r3, fx08_landed
     addi    r3, r3, 1
-    putb    r3, D_5818E3
+    putb    r3, fx08_landed
     cmpwi   r3, 2
     bge     .L_28410
     lbz     r4, 0xC(r17)
     cmpwi   r4, 2
     beq     .L_28410
-    getw    r4, D_58FD94
+    getw    r4, stage_sounds
     lwz     r3, 4(r4)
     bl      sound_play_game
 .L_28410:
     return
 
-# Draws the pieces and the film of each side under way (D_5818D9 of them), also while the game is
-# stopped. Otherwise it rests whenever fx08_move does, and in INTRUDE_INT.
+# Draws the pieces and the film of each side under way (fx08_side_count of them), also while the
+# game is stopped. Otherwise it rests whenever fx08_move does, and in INTRUDE_INT.
 func    fx08_draw
     enter
     bl      save_regs
-    getb    r3, D_58FDA6
+    getb    r3, sko_image_on
     cmpwi   r3, 0
     bne     .L_284E0
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 0
     bne     .L_284E0
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_28498
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_284E0
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x84007000
     and.    r0, r2, r3                      # ROUND_MASK_INT, ROUND_DSP, VIC_INT, VIC_DSP, NEXT_PROG_SEL
     bne     .L_284E0
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x20                    # INTRUDE_INT
     bne     .L_284E0
 .L_28498:
-    getb    r20, D_5818D9
+    getb    r20, fx08_side_count
     cmpwi   r20, 0
     beq     .L_284E0
-    addr    r17, D_581A1C
+    addr    r17, fx08_bodies_1
     mr      r29, r12
-    geth    r21, D_5817FC
+    geth    r21, fx08_side_angle_1
 .L_284BC:
     bl      fx08_draw_pieces
     bl      fx08_draw_film
-    addr    r17, D_58589C
+    addr    r17, fx08_bodies_2
     addi    r29, r12, 528
-    geth    r21, D_5818C8
+    geth    r21, fx08_side_angle_2
     addic.  r20, r20, -1
     bne-    .L_284BC
 .L_284E0:
@@ -726,7 +727,7 @@ func    fx08_draw_film
     stb     r3, 0xC(r29)
     b       .L_285F4
 .L_2859C:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_285B4
     addi    r4, r4, 4

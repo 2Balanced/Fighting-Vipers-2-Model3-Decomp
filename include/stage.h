@@ -2,7 +2,7 @@
 #ifndef STAGE_H
 #define STAGE_H
 
-/* The record of a stage; D_58FD90 has that of the running one. */
+/* The record of a stage; cur_stage has that of the running one. */
 typedef struct {
     int w0;                             /* 0x0 3 in all */
     char *name;                         /* 0x4 */

@@ -10,8 +10,8 @@ extern Player *D_7511C, *D_75120;
 extern Coli *D_75124;
 extern Replay *D_75128;
 extern Camera *D_7515C;
-extern int D_580D9C, D_580DA0, D_580DA8, D_5819F8;
-extern unsigned char D_58FDB4, D_58FDB5;
+extern int ending_load_start, ending_part_start, ending_texture_wait, vblank_count;
+extern unsigned char ending_state, ending_page;
 extern void task_stop(void *);
 extern void ending_take_match(void), player(void), load_stage_record(void), send_stage_dspcc(void),
     play_stage_ambience(void);
@@ -42,12 +42,12 @@ void ending_load_match(void)
         player();
         player_load_textures(1);
     }
-    D_580DA8 = 0;
-    D_580DA0 = D_580D9C = D_5819F8;
+    ending_texture_wait = 0;
+    ending_part_start = ending_load_start = vblank_count;
     D_75124->wall_break = 0;
     load_stage_record();
     send_stage_dspcc();
     play_stage_ambience();
-    draw_staff_page(D_58FDB5);
-    D_58FDB4++;
+    draw_staff_page(ending_page);
+    ending_state++;
 }

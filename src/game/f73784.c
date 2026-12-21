@@ -2,10 +2,10 @@
 #include "player.h"
 #include "scene.h"
 
-extern unsigned char D_580F00, D_580DDA;
-extern short D_580DD2;
-extern Scene *D_580DF0;
-extern Player *D_580DF8;
+extern unsigned char board_switches, demo_show_light_axes;
+extern short demo_frame;
+extern Scene *demo_scene;
+extern Player *demo_fighter;
 extern float D_2928F0, D_2928F4, D_2928F8, D_2928FC;
 extern unsigned short D_292904, D_292906, D_292908;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
@@ -20,15 +20,15 @@ extern void demo_set_light(Scene *);
 /* Film: draws the things of the scene. */
 void demo_draw_things(void)
 {
-    Scene *st = D_580DF0;
+    Scene *st = demo_scene;
     Thing **p = st->things;
 
     for (; *p != 0; p++) {
-        if (st->fighter == 6 && D_580DD2 <= 0x68)
+        if (st->fighter == 6 && demo_frame <= 0x68)
             break;
         mtx_push();
         mtx_identity();
-        if (D_580F00 & 1) {
+        if (board_switches & 1) {
             mtx_translate((*p)->pos.x + D_2928F4, (*p)->pos.y + D_2928F8, (*p)->pos.z + D_2928FC);
             mtx_turn_z((*p)->zang + D_292904);
             mtx_turn_y((*p)->yang + D_292906);
@@ -50,13 +50,13 @@ void demo_draw_things(void)
             }
         }
         if ((*p)->by_fighter == 1)
-            model_set_texture_offset(0, D_580DF8->no * 8, -1);
+            model_set_texture_offset(0, demo_fighter->no * 8, -1);
         pmg_draw_model((*p)->model);
         mtx_pop();
     }
     if ((st->stage == 0x15 || st->stage == 0x16) && st->fighter != 6)
         demo_draw_far_lights();
     demo_set_light(st);
-    if (D_580DDA != 0)
+    if (demo_show_light_axes != 0)
         draw_light_axes();
 }

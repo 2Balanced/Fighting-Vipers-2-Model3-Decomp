@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern unsigned int D_591D14;
+extern unsigned int debug_switches;
 extern void mtx_push(void);
 extern void mtx_load(float *);
 extern void chest_step(void);
@@ -25,7 +25,7 @@ void draw_honey_chest(void)
     if (g->armor_flag & 4) {
         mtx_push();
         mtx_load(g->mtx[0][1]);
-        if (!(D_591D14 & 0x4000000))
+        if (!(debug_switches & 0x4000000))
             chest_step();
         g->chest_model = D_B2558[g->chest_shape];
         model_set_texture_offset(0, g->no << 3, -1);

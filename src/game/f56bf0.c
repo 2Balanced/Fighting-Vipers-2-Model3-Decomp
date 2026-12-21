@@ -17,9 +17,9 @@ extern void mtx_pop(void);
 extern void pmg_pop_state(void);
 extern void send_test_models(void *);
 
-extern ModelData D_FFDCB000[];
-extern float D_581468, D_58146C, D_581470;
-extern unsigned short D_580ECA, D_580EC6, D_580EC2;
+extern ModelData CROM_MODEL_DATA[];
+extern float test_model_x, test_model_y, test_model_z;
+extern int vol0, vol1, vol2;
 
 /* Draws the model of the window POLYGON_TEST. */
 void polygon_test_step(void)
@@ -30,7 +30,7 @@ void polygon_test_step(void)
     struct { short a; short b; } s;
     short *p = (short *)&D_115754;
 
-    if (D_FFDCB000[D_115754].size != 0) {
+    if (CROM_MODEL_DATA[D_115754].size != 0) {
         s.a = p[1];
         s.b = -1;
         send_test_models(&s);
@@ -41,10 +41,10 @@ void polygon_test_step(void)
     view_set_matrix();
     view_set_priority(3);
     pmg_open_node();
-    mtx_translate(D_581468, D_58146C, D_581470);
-    mtx_rot_z_back(D_580ECA << 8);
-    mtx_rot_y_back(D_580EC6 << 8);
-    mtx_rot_x_back(D_580EC2 << 8);
+    mtx_translate(test_model_x, test_model_y, test_model_z);
+    mtx_rot_z_back((unsigned short)vol2 << 8);
+    mtx_rot_y_back((unsigned short)vol1 << 8);
+    mtx_rot_x_back((unsigned short)vol0 << 8);
     pmg_draw_model(D_115754);
     mtx_pop();
     pmg_pop_state();

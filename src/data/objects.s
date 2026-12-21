@@ -10,95 +10,95 @@
 
 # entry1
 entry   D_75108
-    .4byte  D_700000
+    .4byte  entry1_work
 
 # entry2
 entry   D_7510C
-    .4byte  D_700100
+    .4byte  entry2_work
 
 # cpu0
 entry   D_75110
-    .4byte  D_700200
+    .4byte  cpu0_work
 
 # cpu1
 entry   D_75114
-    .4byte  D_700300
+    .4byte  cpu1_work
 
 # control
 entry   D_75118
-    .4byte  D_700400
+    .4byte  control_work
 
 # player0
 entry   D_7511C
-    .4byte  D_700500
+    .4byte  player0_work
 
 # player1
 entry   D_75120
-    .4byte  D_707500
+    .4byte  player1_work
 
 # coli
 entry   D_75124
-    .4byte  D_70E500
+    .4byte  coli_work
 
 # replay
 entry   D_75128
-    .4byte  D_70E600
+    .4byte  replay_work
 
 # game_disp
 entry   D_7512C
-    .4byte  D_70E700
+    .4byte  game_disp_work
 
 # osage
 entry   D_75130
-    .4byte  D_70E800
+    .4byte  osage_work
 
 # joint_pol0
 entry   D_75134
-    .4byte  D_70E900
+    .4byte  joint_pol0_work
 
 # joint_pol1
 entry   D_75138
-    .4byte  D_70EA00
+    .4byte  joint_pol1_work
 
 # zanzou
 entry   D_7513C
-    .4byte  D_70EB00
+    .4byte  zanzou_work
 
 # cloth0
 entry   D_75140
-    .4byte  D_70EC00
+    .4byte  cloth0_work
 
 # cloth1
 entry   D_75144
-    .4byte  D_70ED00
+    .4byte  cloth1_work
 
 # get_game_info
 entry   D_75148
-    .4byte  D_70EE00
+    .4byte  get_game_info_work
 
 # effect
 entry   D_7514C
-    .4byte  D_70EF00
+    .4byte  effect_work
 
 # efc_snd
 entry   D_75150
-    .4byte  D_71AF00
+    .4byte  efc_snd_work
 
 # ramobj
 entry   D_75154
-    .4byte  D_71B000
+    .4byte  ramobj_work
 
 # record
 entry   D_75158
-    .4byte  D_71B100
+    .4byte  record_work
 
 # camera
 entry   D_7515C
-    .4byte  D_71B200
+    .4byte  camera_work
 
 # trash
 entry   D_75160
-    .4byte  D_71B700
+    .4byte  trash_work
 
 entry   D_75164
     .4byte  23

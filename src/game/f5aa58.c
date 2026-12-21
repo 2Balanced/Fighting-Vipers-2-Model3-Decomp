@@ -1,6 +1,6 @@
 /* FUNC 0x5AA58 0x27C */
-extern unsigned char D_58145A, D_58145F, D_58145C;
-extern int D_581410, D_581414;
+extern unsigned char who_plays, survival_mode, match_no;
+extern int game_time, match_time;
 extern void draw_digit_3x2(short, short, short, short);
 extern void draw_picture(int, int, int, int);
 
@@ -11,16 +11,16 @@ void draw_total_time(void)
     unsigned short t, min, sec, frac, hi, lo;
     int n;
 
-    if (D_58145A == 3 || D_58145F != 0 || D_58145C == 8)
+    if (who_plays == 3 || survival_mode != 0 || match_no == 8)
         return;
-    n = (D_581410 + D_581414) / 64;
+    n = (game_time + match_time) / 64;
     if (n >= 0x176F)
         n = 0x176F;
     t = n;
     min = t / 60;
     sec = t % 60;
-    frac = (D_581410 + D_581414) & 0x3F;
-    if (D_581410 + D_581414 > 0x5DBFE)
+    frac = (game_time + match_time) & 0x3F;
+    if (game_time + match_time > 0x5DBFE)
         frac = 99;
     else
         frac = frac * 100 / 64;
@@ -50,7 +50,7 @@ void draw_total_time(void)
         }
         draw_picture(0x44, 0x36, 0x2C, 0);
     }
-    if (D_581410 + D_581414 != 0) {
+    if (game_time + match_time != 0) {
         hi = frac / 10;
         lo = frac % 10;
         draw_digit_3x2(hi, 0x37, 0x2C, 0);

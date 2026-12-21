@@ -3,8 +3,9 @@
 /* DATA 0x292504 */
 #include "text.h"
 
-extern unsigned char D_30EDCC[];
-extern signed char D_580D75, D_580D76, D_580D77, D_580D7C, D_580D7D, D_580D7E, D_580D80, D_580D82, D_580D83;
+extern unsigned char text_layer[];
+extern signed char coin_setting_no, bonus_adder_man, coin_manual_page, chute_type, chute2_coin_rate_man,
+    coin_credit_pair, chute1_coin_rate_man, coin_menu_cursor, coin_to_credit_man;
 extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
@@ -42,10 +43,11 @@ TextLine D_292548[5] = {
 /* what a press changes, and the value it changes, per line of each page */
 void (*D_292570[5])(int, int) = {change_chute_type, change_credits_to_start, change_coin_setting,
     open_manual_setting, close_coin_settings};
-signed char *D_292584[5] = {&D_580D7C, &D_580D7E, &D_580D75, &D_580D77, 0};
+signed char *D_292584[5] = {&chute_type, &coin_credit_pair, &coin_setting_no, &coin_manual_page, 0};
 void (*D_292598[5])(int, int) = {change_manual_value, change_manual_value, change_manual_value,
     change_manual_value, close_manual_setting};
-signed char *D_2925AC[5] = {&D_580D83, &D_580D76, &D_580D80, &D_580D7D, 0};
+signed char *D_2925AC[5] = {&coin_to_credit_man, &bonus_adder_man, &chute1_coin_rate_man,
+    &chute2_coin_rate_man, 0};
 static const TextLine chute[2] = {
     {0x23, 0x6, "  COMMON  "},
     {0x23, 0x6, "INDIVIDUAL"},
@@ -156,43 +158,43 @@ void draw_coin_settings(void)
 
     clear_text_layer();
     for (i = 0; i < 3; i++)
-        draw_text(top[i].text, D_30EDCC, top[i].x, top[i].y, 0, 0);
-    if (D_580D77 == 0) {
-        draw_text(D_292504, D_30EDCC, 0xF, pageY[D_580D82], 0, 0);
+        draw_text(top[i].text, text_layer, top[i].x, top[i].y, 0, 0);
+    if (coin_manual_page == 0) {
+        draw_text(D_292504, text_layer, 0xF, pageY[coin_menu_cursor], 0, 0);
         for (i = 0; i < 8; i++)
-            draw_text(D_292508[i].text, D_30EDCC, D_292508[i].x, D_292508[i].y, 0, 0);
+            draw_text(D_292508[i].text, text_layer, D_292508[i].x, D_292508[i].y, 0, 0);
         for (i = 0; i < 5; i++) {
             signed char k, j, n, m, *p;
 
             switch (i) {
             case 0:
-                draw_text(chute[D_580D7C].text, D_30EDCC, chute[D_580D7C].x, chute[D_580D7C].y, 0, 0);
+                draw_text(chute[chute_type].text, text_layer, chute[chute_type].x, chute[chute_type].y, 0, 0);
                 break;
             case 1:
-                sprintf(a, "%d", D_B2F07[D_580D7E][0]);
-                sprintf(b, "%d", D_B2F07[D_580D7E][1]);
-                draw_text(a, D_30EDCC, 0x24, 8, 0, 0);
-                draw_text(b, D_30EDCC, 0x24, 0xA, 0, 0);
+                sprintf(a, "%d", D_B2F07[coin_credit_pair][0]);
+                sprintf(b, "%d", D_B2F07[coin_credit_pair][1]);
+                draw_text(a, text_layer, 0x24, 8, 0, 0);
+                draw_text(b, text_layer, 0x24, 0xA, 0, 0);
                 break;
             case 2:
-                k = D_580D75;
-                if (D_580D7C == 1) {
+                k = coin_setting_no;
+                if (chute_type == 1) {
                     k = D_B30D4[k];
-                    draw_text("  ", D_30EDCC, 0x1C, 0x10, 0, 0);
-                    draw_text("             ", D_30EDCC, 0x11, 0x16, 0, 0);
+                    draw_text("  ", text_layer, 0x1C, 0x10, 0, 0);
+                    draw_text("             ", text_layer, 0x11, 0x16, 0, 0);
                 }
                 if (k == 0) {
-                    draw_text("  ", D_30EDCC, 0x25, 0xC, 0, 0);
+                    draw_text("  ", text_layer, 0x25, 0xC, 0, 0);
                 } else {
                     sprintf(a, "%d", k);
-                    draw_text(a, D_30EDCC, 0x26, 0xC, 0, 0);
+                    draw_text(a, text_layer, 0x26, 0xC, 0, 0);
                 }
-                for (j = 0; j <= (signed char)(D_580D7C ^ 1); j++) {
+                for (j = 0; j <= (signed char)(chute_type ^ 1); j++) {
                     p = D_292614[k][j];
                     n = *p++;
                     m = 0;
                     while ((unsigned int)n-- > 0) {
-                        draw_text(D_2925C0[*p], D_30EDCC, 0x20, D_292764[j] + m, 0, 0);
+                        draw_text(D_2925C0[*p], text_layer, 0x20, D_292764[j] + m, 0, 0);
                         p++;
                         m++;
                     }
@@ -201,29 +203,29 @@ void draw_coin_settings(void)
             }
         }
     } else {
-        draw_text("MANUAL SETTING", D_30EDCC, 0x18, 5, 0, 0);
-        draw_text(D_292504, D_30EDCC, 0xF, manualY[D_580D82], 0, 0);
+        draw_text("MANUAL SETTING", text_layer, 0x18, 5, 0, 0);
+        draw_text(D_292504, text_layer, 0xF, manualY[coin_menu_cursor], 0, 0);
         for (i = 0; i < 5; i++) {
-            draw_text(D_292548[i].text, D_30EDCC, D_292548[i].x, D_292548[i].y, 0, 0);
+            draw_text(D_292548[i].text, text_layer, D_292548[i].x, D_292548[i].y, 0, 0);
             switch (i) {
             case 0:
-                draw_text(D_292768[D_580D83], D_30EDCC, 0x20, 8, 0, 0);
+                draw_text(D_292768[coin_to_credit_man], text_layer, 0x20, 8, 0, 0);
                 break;
             case 1:
-                draw_text(D_292790[D_580D76], D_30EDCC, 0x20, 0xC, 0, 0);
+                draw_text(D_292790[bonus_adder_man], text_layer, 0x20, 0xC, 0, 0);
                 break;
             case 2:
-                draw_text(D_2927B8[D_580D80], D_30EDCC, 0x15, 0x12, 0, 0);
+                draw_text(D_2927B8[chute1_coin_rate_man], text_layer, 0x15, 0x12, 0, 0);
                 break;
             case 3:
-                if (D_580D7C == 0)
-                    draw_text(D_2927B8[D_580D7D], D_30EDCC, 0x15, 0x18, 0, 0);
+                if (chute_type == 0)
+                    draw_text(D_2927B8[chute2_coin_rate_man], text_layer, 0x15, 0x18, 0, 0);
                 break;
             }
         }
-        if (D_580D7C == 1) {
-            draw_text("                        ", D_30EDCC, 0x11, 0x16, 0, 0);
-            draw_text("  ", D_30EDCC, 0x1C, 0x10, 0, 0);
+        if (chute_type == 1) {
+            draw_text("                        ", text_layer, 0x11, 0x16, 0, 0);
+            draw_text("  ", text_layer, 0x1C, 0x10, 0, 0);
         }
     }
 }

@@ -7,8 +7,8 @@ Each source file holds directives in comments:
     /* RODATA 0xA0EE0 */         where the file's .rodata (float constants,
                                  switch tables if any) sits in the original
     /* FLAGS -O2 -mcpu=603 */    cc1 flags (default: DEFAULT_FLAGS below)
-External symbols named D_<hex> / F_<hex> resolve to that address, others to the one in
-symbols.txt or in /* SYM name 0xaddr */.
+External symbols resolve to the address in symbols.txt, variables.txt or a comment
+/* SYM name 0xaddr */, and D_<hex> / F_<hex> to the one they are made of.
 
 usage: py -3.14 -I tools/match.py [--cc1 TAG] [-v] [--flags ...] <file.c|pattern>...
        e.g. src/game/*.c   (default TAG: gcc-960510-sega)
@@ -27,6 +27,9 @@ import sys
 
 from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script folder out
+import fv2  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAM = os.path.join(ROOT, "orig", "model3", "fvipers2_ram.bin")
 BIN = os.environ.get("FV2_BINUTILS", r"C:\devkitPro\msys2\opt\devkitpro\devkitPPC\bin")
@@ -34,15 +37,8 @@ FLAGS_OVERRIDE = None
 # FV2's build keeps FPRs f12, f13 and f20-f31 out of allocation: the C code never
 # touches f12/f13 (the hand-asm library uses them across calls) and only reaches
 # f20-f31 through local register variables, which the prologue still saves.
-# cc1 takes register numbers here: fN = 32 + N.
-FIXED_FPRS = [12, 13] + list(range(20, 32))
-DEFAULT_FLAGS = ["-O2", "-mcpu=603"] + [f"-ffixed-{32 + n}" for n in FIXED_FPRS]
-try:    # the project's flags live in fv2.py (f14-f19 call-used, r12 fixed)
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from fv2 import DEFAULT_CFLAGS as DEFAULT_FLAGS
-except ImportError:
-    pass
-SYMBOLS = os.path.join(ROOT, "config", "fvipers2", "symbols.txt")
+# The project's flags live in fv2.py (f14-f19 call-used, r12 fixed).
+DEFAULT_FLAGS = fv2.DEFAULT_CFLAGS
 INCLUDE = os.path.join(ROOT, "include")
 
 
@@ -58,20 +54,8 @@ def run(cmd, **kw):
     return r.stdout
 
 
-def read_symbols():
-    """name -> address, and the sorted unit starts, from config/fvipers2/symbols.txt."""
-    names, starts = {}, []
-    for line in open(SYMBOLS, encoding="utf-8"):
-        f = line.split("#", 1)[0].split()
-        if len(f) >= 3:
-            names[f[2]] = int(f[0], 0)
-            if f[1] in ("func", "data"):
-                starts.append(int(f[0], 0))
-    return names, sorted(starts)
-
-
 def func_starts():
-    return read_symbols()[1]
+    return sorted(s.addr for s in fv2.read_symbols() if s.kind in ("func", "data"))
 
 
 def build(src, tag, outdir):
@@ -86,7 +70,7 @@ def build(src, tag, outdir):
     flags = fl.group(1).split() if fl else list(DEFAULT_FLAGS)
     if FLAGS_OVERRIDE:
         flags = FLAGS_OVERRIDE
-    syms = dict(read_symbols()[0])
+    syms = fv2.read_names()
     syms.update({n: int(a, 16) for n, a in re.findall(r"/\*\s*SYM\s+(\w+)\s+(0x[0-9A-Fa-f]+)\s*\*/", text)})
 
     base = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0])
@@ -103,13 +87,10 @@ def build(src, tag, outdir):
     for name in undef:
         if name == "U":
             continue
-        mm = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", name)
-        if mm:
-            defs += ["--defsym", f"{name}=0x{mm.group(1)}"]
-        elif name in syms:
-            defs += ["--defsym", f"{name}=0x{syms[name]:X}"]
-        else:
+        a = fv2.address(name, syms)
+        if a is None:
             raise RuntimeError(f"{src}: unresolved symbol {name}")
+        defs += ["--defsym", f"{name}=0x{a:X}"]
     ld = [os.path.join(BIN, "powerpc-eabi-ld.exe"), "-N", "-e", "0", "-Ttext", f"0x{addr:X}"]
     dat = re.search(r"/\*\s*DATA\s+(0x[0-9A-Fa-f]+)\s*\*/", text)
     if rod:

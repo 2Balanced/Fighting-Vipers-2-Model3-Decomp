@@ -4,7 +4,7 @@
 register Player *p asm("r14");
 register Player *q asm("r15");
 
-extern unsigned int D_591D14, D_58FD4C, D_58FD50;
+extern unsigned int debug_switches, main_mode_mask, sub_mode_mask;
 extern Player *D_7511C, *D_75120;
 extern void player_set_state(void);
 extern void player_set_foe_info(void);
@@ -12,8 +12,8 @@ extern void player_set_foe_info(void);
 /* The task "get_game_info": works out for both fighters where they are and what they could do. */
 void get_game_info(void)
 {
-    if (!(D_591D14 & 0x4000000) && !(D_58FD4C & 0xC00000)
-        && (!(D_58FD4C & 0x1000000) || !(D_58FD50 & 0x1000))) {
+    if (!(debug_switches & 0x4000000) && !(main_mode_mask & 0xC00000)
+        && (!(main_mode_mask & 0x1000000) || !(sub_mode_mask & 0x1000))) {
         if (D_7511C->flag & 1) {
             if (D_75120->flag & 1) {
                 p = D_7511C;

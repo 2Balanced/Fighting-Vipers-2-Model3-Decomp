@@ -7,9 +7,9 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
+extern int jtag_other_chips;
 extern char *D_1104A0;
-extern int D_580BF8[], D_300000[], D_300144[];
+extern int chip_polygon[], jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void wait_time(int, int);
@@ -46,21 +46,22 @@ void test_polygon_fifo(int mode)
             break;
         title = "Poly FIFO Quick Test";
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
-            jtag_mode_word(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, chip_polygon);
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
-            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-            jtag_mode_word(0x77, 0x38000, D_580BF8);
-            jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x12, 5, chip_polygon);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x13, 5, chip_polygon);
+            jtag_mode_word(0x77, 0x38000, chip_polygon);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0x14, 5, chip_polygon);
         }
         for (a = 1; a <= 0x3FFFF; a <<= 1) {
-            jtag_mode_word(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, chip_polygon);
             in[0] = a + 1;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x12, 5, chip_polygon);
             in[0] = a;
-            jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-            jtag_mode_word(0x77, 0x28000, D_580BF8);
-            r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in,
+            jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x13, 5, chip_polygon);
+            jtag_mode_word(0x77, 0x28000, chip_polygon);
+            r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x15, 5,
+                                  chip_polygon, in,
                                   "Venus Poly FIFO");
             if (r == 1) {
                 test = "Walk 1's";
@@ -68,23 +69,24 @@ void test_polygon_fifo(int mode)
             }
         }
         if (r != 1) {
-            jtag_mode_word(0x77, 0x38010, D_580BF8);
+            jtag_mode_word(0x77, 0x38010, chip_polygon);
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
-                jtag_mode_word(0x77, 0x38010, D_580BF8);
+                jtag_mode_word(0x77, 0x38010, chip_polygon);
                 in[0] = ~a;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
-                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-                jtag_mode_word(0x77, 0x38000, D_580BF8);
-                jtag_scan(out, in, D_300144, D_580BEC + 0x20, 0, 0, 0x14, 5, D_580BF8);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x12, 5, chip_polygon);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x13, 5, chip_polygon);
+                jtag_mode_word(0x77, 0x38000, chip_polygon);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 0x14, 5, chip_polygon);
             }
             for (a = 1; a <= 0x3FFFF; a <<= 1) {
-                jtag_mode_word(0x77, 0x38010, D_580BF8);
+                jtag_mode_word(0x77, 0x38010, chip_polygon);
                 in[0] = ~a + 1;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x12, 5, D_580BF8);
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x12, 5, chip_polygon);
                 in[0] = ~a;
-                jtag_scan(out, in, D_300144, D_580BEC + 0x12, 0, 0, 0x13, 5, D_580BF8);
-                jtag_mode_word(0x77, 0x28000, D_580BF8);
-                r = jtag_scan_compare(out, in, D_300000, D_580BEC + 0x20, 0, 0, 0x15, 5, D_580BF8, in,
+                jtag_scan(out, in, jtag_mask_all, jtag_other_chips + 0x12, 0, 0, 0x13, 5, chip_polygon);
+                jtag_mode_word(0x77, 0x28000, chip_polygon);
+                r = jtag_scan_compare(out, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 0x15, 5,
+                                      chip_polygon, in,
                                       "Venus Poly FIFO");
             if (r == 1) {
                 test = "Walk 0's";

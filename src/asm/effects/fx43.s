@@ -28,7 +28,7 @@ func    fx43_init
     stwu    r3, 4(r29)
     bdnz    .L_320A4
     li      r3, 0
-    putb    r3, D_5818F5
+    putb    r3, lightning_flags
     bl      restore_regs
     return
 
@@ -44,9 +44,10 @@ func    fx43_move
     bl      restore_regs
     return
 
-# Goes back to the beginning of the film when a new flash is asked for (bits 0 and 1 of D_5818F5).
+# Goes back to the beginning of the film when a new flash is asked for (bits 0 and 1 of
+# lightning_flags).
 func    fx43_restart_film
-    getb    r3, D_5818F5
+    getb    r3, lightning_flags
     btst    r3, 0
     beq     .L_3213C
     btst    r3, 1
@@ -56,19 +57,19 @@ func    fx43_restart_film
 .L_3213C:
     blr
 
-# Draws the lightning, if there is any (D_5818F5): the next model of D_12F214, twice as large, and
-# at the beginning the sound Thunder1. It ends at the -1 of the list and stands still while the
-# game is stopped.
+# Draws the lightning, if there is any (lightning_flags): the next model of D_12F214, twice as
+# large, and at the beginning the sound Thunder1. It ends at the -1 of the list and stands still
+# while the game is stopped.
 func    fx43_draw
     enter
     bl      save_regs
-    getb    r3, D_5818F5
+    getb    r3, lightning_flags
     cmpwi   r3, 0
     beq     .L_321F4
     btst    r3, 1
     beq     .L_32180
     rlwinm  r3, r3, 0, ~0x2
-    putb    r3, D_5818F5
+    putb    r3, lightning_flags
     li32    r3, sd_Thunder1_22
     bl      sound_play_game
 .L_32180:
@@ -78,11 +79,11 @@ func    fx43_draw
     cmpwi   r16, -1
     bne     .L_321AC
     li      r3, 0
-    putb    r3, D_5818F5
+    putb    r3, lightning_flags
     sth     r3, 2(r12)
     b       .L_321F4
 .L_321AC:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_321C4
     addi    r4, r4, 4

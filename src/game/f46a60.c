@@ -3,7 +3,7 @@
 /* DATA 0x274930 */
 #include "player.h"
 
-extern float D_274960, D_5813F8;
+extern float D_274960, stage_x;
 extern void vec_clear(Vec3 *);
 extern float wall_distance(float, float, float), wall_overlap(float, float);
 
@@ -48,42 +48,42 @@ void player_test_walls(Player *p)
             pz = b;
             mz = ab;
         }
-        t = wall_distance(z, r, -D_5813F8);
+        t = wall_distance(z, r, -stage_x);
         if (t < d0)
             d0 = t;
-        t = wall_distance(x, r, D_5813F8);
+        t = wall_distance(x, r, stage_x);
         if (t < d1)
             d1 = t;
-        t = wall_distance(z, r, D_5813F8);
+        t = wall_distance(z, r, stage_x);
         if (t < d2)
             d2 = t;
-        t = wall_distance(x, r, -D_5813F8);
+        t = wall_distance(x, r, -stage_x);
         if (t < d3)
             d3 = t;
     }
-    if (mx > D_274960 - D_5813F8)
-        D_274960 = mx + D_5813F8;
-    if (mz > D_274960 - D_5813F8)
-        D_274960 = mz + D_5813F8;
+    if (mx > D_274960 - stage_x)
+        D_274960 = mx + stage_x;
+    if (mz > D_274960 - stage_x)
+        D_274960 = mz + stage_x;
     if (!(p->mot_kind2 & 0x400000)) {
         p->coli_wall.x = px;
         p->coli_wall.z = pz;
     } else {
-        if (p->gpos.x > D_5813F8) {
-            p->pos.x -= p->gpos.x - D_5813F8;
-            p->gpos.x = D_5813F8;
+        if (p->gpos.x > stage_x) {
+            p->pos.x -= p->gpos.x - stage_x;
+            p->gpos.x = stage_x;
         }
-        if (p->gpos.x < -D_5813F8) {
-            p->pos.x -= p->gpos.x + D_5813F8;
-            p->gpos.x = -D_5813F8;
+        if (p->gpos.x < -stage_x) {
+            p->pos.x -= p->gpos.x + stage_x;
+            p->gpos.x = -stage_x;
         }
-        if (p->gpos.z > D_5813F8) {
-            p->pos.z -= p->gpos.z - D_5813F8;
-            p->gpos.z = D_5813F8;
+        if (p->gpos.z > stage_x) {
+            p->pos.z -= p->gpos.z - stage_x;
+            p->gpos.z = stage_x;
         }
-        if (p->gpos.z < -D_5813F8) {
-            p->pos.z -= p->gpos.z + D_5813F8;
-            p->gpos.z = -D_5813F8;
+        if (p->gpos.z < -stage_x) {
+            p->pos.z -= p->gpos.z + stage_x;
+            p->gpos.z = -stage_x;
         }
     }
     p->remain[0] = d0;
@@ -126,14 +126,14 @@ void player_test_walls(Player *p)
         c = &p->points[13];
         v->x = c->x;
         v->y = c->y;
-        v->z = -D_5813F8;
+        v->z = -stage_x;
     } else {
         vec_clear(v);
     }
     v = &p->wall_points[1];
     if (m & 2) {
         c = &p->points[13];
-        v->x = D_5813F8;
+        v->x = stage_x;
         v->y = c->y;
         v->z = c->z;
     } else {
@@ -144,14 +144,14 @@ void player_test_walls(Player *p)
         c = &p->points[13];
         v->x = c->x;
         v->y = c->y;
-        v->z = D_5813F8;
+        v->z = stage_x;
     } else {
         vec_clear(v);
     }
     v = &p->wall_points[3];
     if (m & 8) {
         c = &p->points[13];
-        v->x = -D_5813F8;
+        v->x = -stage_x;
         v->y = c->y;
         v->z = c->z;
     } else {

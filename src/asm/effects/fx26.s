@@ -17,10 +17,10 @@
 func    fx26_setup
     blr
 
-# Sets how fast the pieces fall, -0.0001 (D_581954).
+# Sets how fast the pieces fall, -0.0001 (fx26_gravity).
 func    fx26_init
     getf    f1, D_127EAC                    # -0.0001
-    putf    f1, D_581954
+    putf    f1, fx26_gravity
 
 # Clears the effect's state. The 30 pieces and the three explosions belong to nothing yet (-1).
 func    fx26_restart
@@ -35,7 +35,7 @@ func    fx26_restart
     stwu    r3, 4(r29)
     bdnz    .L_2C354
     li      r3, -1
-    putw    r3, D_58194C
+    putw    r3, knocked_piece
     mr      r29, r12
     li      r4, 30
 .L_2C370:
@@ -61,18 +61,18 @@ func    fx26_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2C400
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2C400
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     beq     .L_2C400
     bl      fx26_restart
 .L_2C400:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2C438
     getw    r14, D_7511C
@@ -92,7 +92,7 @@ func    fx26_move
 # (REPLAY_INT).
 func    fx26_spawn_player_tick
     enter
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     bne     .L_2C478
     bl      fx26_start
@@ -111,7 +111,7 @@ func    fx26_start
     lwz     r17, 0x5DFC(r14)
     cmpwi   r17, -1
     beq     .L_2C4D8
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     addr    r4, D_127FB0
     mulli   r5, r3, 4
     lwzx    r6, r5, r4
@@ -212,7 +212,7 @@ func    fx26_update_moving_fx
     lhz     r4, 2(r16)
     lbz     r5, 1(r16)
     bl      texture_send_vrom
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2C670
     lhz     r3, 2(r16)
@@ -308,7 +308,7 @@ func    fx26_start_pieces
     stfs    f2, 0x18(r28)
     stfs    f3, 0x1C(r28)
     addr    r3, D_128044
-    getb    r4, D_58FD9F
+    getb    r4, stage_no
     mulli   r4, r4, 4
     lwzx    r5, r3, r4
     lwzx    r4, r5, r26
@@ -324,7 +324,7 @@ func    fx26_start_pieces
 .L_2C7D4:
     return
 
-# Moves the 30 pieces by their speed and turns them. The speed upwards loses 0.0001 (D_581954)
+# Moves the 30 pieces by their speed and turns them. The speed upwards loses 0.0001 (fx26_gravity)
 # times the number of frames since the start, every frame. After 60 frames a piece is gone.
 func    fx26_move_pieces
     mr      r28, r29
@@ -350,7 +350,7 @@ func    fx26_move_pieces
     stb     r5, 4(r28)
 .L_2C834:
     itof    f7, r3
-    getf    f8, D_581954
+    getf    f8, fx26_gravity
     fmadds  f9, f7, f8, f5
     stfs    f9, 0x18(r28)
     fadds   f1, f1, f4
@@ -460,7 +460,7 @@ func    fx26_draw_explosions
     li      r21, 0xF2E
 .L_2CA78:
     lwz     r7, 4(r29)
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2CA94
     addi    r7, r7, 1

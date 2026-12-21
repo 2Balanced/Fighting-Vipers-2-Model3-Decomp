@@ -5,7 +5,7 @@
 
 register Player *g asm("r14");
 extern Camera *D_7515C;
-extern unsigned int D_58FD4C, D_58FD50;
+extern unsigned int main_mode_mask, sub_mode_mask;
 
 /* Event 46: starts the camera of a throw. */
 void event_throw_camera(short v, int unused, ShortEvent **pp)
@@ -25,9 +25,9 @@ void event_throw_camera(short v, int unused, ShortEvent **pp)
     }
     D_7515C->nage_flag = r->b;
     flag = 0;
-    if (!(D_58FD4C & 0x3000000))
+    if (!(main_mode_mask & 0x3000000))
         flag = 1;
-    else if (!(D_58FD50 & 0x18000))
+    else if (!(sub_mode_mask & 0x18000))
         flag = 1;
     if ((r->b & 1) && flag == 1) {
         D_7515C->nage_back = D_7515C->cam_mode;

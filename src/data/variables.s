@@ -117,7 +117,7 @@ entry   D_120558
 
 entry   D_12055C
     .2byte  8192, 0
-    .4byte  D_300000, D_798000
+    .4byte  0x300000, 0x798000
 
 # What the book-keeping record holds at the first start. "SEGA", 0x8221 and 0x312 are checked at every
 # start.

@@ -22,60 +22,60 @@ func    win_snd_tmp
 
 # Window SOUND: keeps the sound chosen as snd_code1.
 func    win_snd_save1
-    getw    r3, D_5814D8
-    putw    r3, D_5814E0
+    getw    r3, snd_code
+    putw    r3, snd_code1
     blr
 
 # Window SOUND: keeps the sound chosen as snd_code2.
 func    win_snd_save2
-    getw    r3, D_5814D8
-    putw    r3, D_5814E4
+    getw    r3, snd_code
+    putw    r3, snd_code2
     blr
 
 # Window SOUND: keeps the sound chosen as snd_code3.
 func    win_snd_save3
-    getw    r3, D_5814D8
-    putw    r3, D_5814E8
+    getw    r3, snd_code
+    putw    r3, snd_code3
     blr
 
 # Window SOUND: plays snd_code1, snd_code2 and snd_code3 together.
 func    win_snd_play_ex
     enter
-    getw    r3, D_5814E0
+    getw    r3, snd_code1
     bl      sound_play_game
-    getw    r3, D_5814E4
+    getw    r3, snd_code2
     bl      sound_play_game
-    getw    r3, D_5814E8
+    getw    r3, snd_code3
     bl      sound_play_game
     return
 
-# Window SOUND: takes the name and the code of sound number D_5814D6 out of the two lists, for the
-# lines Name and snd_code.
+# Window SOUND: takes the name and the code of sound number sound_test_no out of the two lists,
+# for the lines Name and snd_code.
 func    snd_test_select_entry
-    addr    r4, D_5814D6
+    addr    r4, sound_test_no
     lhz     r3, 0(r4)
     slwi    r3, r3, 2
     addr    r4, D_EC9FC
     lwzx    r5, r3, r4
-    addr    r4, D_5814DC
+    addr    r4, snd_name_adr
     stw     r5, 0(r4)
     addr    r4, D_EC020
     lwzx    r5, r3, r4
-    addr    r4, D_5814D8
+    addr    r4, snd_code
     stw     r5, 0(r4)
     blr
 
 # Window SOUND, when it opens: clears the upper half of snd_code.
 func    snd_test_zero_sound_number
     li      r3, 0
-    addr    r4, D_5814D8
+    addr    r4, snd_code
     sth     r3, 0(r4)
     blr
 
 # Window SOUND: plays the sound chosen.
 func    win_snd_test
     enter
-    geth    r3, D_5814D6
+    geth    r3, sound_test_no
     slwi    r3, r3, 2
     addr    r4, D_EC020
     lwzx    r3, r3, r4
@@ -136,13 +136,13 @@ func    win_snd_engine
     enter
     return
 
-# Window CV_TEST: plays the voice chosen, number D_5814F9 times 16 plus D_5814F8 of D_ED480, or of
-# D_ED9C0 when the region is ASIA.
+# Window CV_TEST: plays the voice chosen, number cv_test_no times 16 plus cv_test_chara of
+# D_ED480, or of D_ED9C0 when the region is ASIA.
 func    win_cv_test
     enter
-    getb    r4, D_5814F9
+    getb    r4, cv_test_no
     mulli   r4, r4, 16
-    getb    r5, D_5814F8
+    getb    r5, cv_test_chara
     add     r4, r4, r5
     addr    r10, D_120520
     lbz     r9, 0x37(r10)
@@ -160,18 +160,18 @@ func    win_cv_test
     bl      sound_play_game
     return
 
-# Puts the two numbers of the debug window CV_TEST (D_5814F8 and D_5814F9) back to 0.
+# Puts the two numbers of the debug window CV_TEST (cv_test_chara and cv_test_no) back to 0.
 func    win_cv_test_clear
     li      r3, 0
-    putb    r3, D_5814F8
-    putb    r3, D_5814F9
+    putb    r3, cv_test_chara
+    putb    r3, cv_test_no
     blr
 
 # Sends the sound board the setting the stage has for its effects processor, sd_DSPCC_DEF or
 # sd_DSPCC_ON: the seventh entry in the stage's list of sounds.
 func    send_stage_dspcc
     enter
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 24
@@ -184,7 +184,7 @@ func    send_stage_dspcc
 # processor.
 func    play_stage_music
     enter
-    getb    r4, D_58FD9F
+    getb    r4, stage_no
     cmpwi   r4, 3                           # ROOM_00
     bne     .L_219A0
     lbz     r4, 0xB8(r14)
@@ -197,14 +197,14 @@ func    play_stage_music
     li32    r3, sd_PorkerFace
     b       .L_219B8
 .L_219A0:
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 12
     lwzx    r3, r4, r5
 .L_219B8:
     bl      sound_play_game
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 24
@@ -213,17 +213,17 @@ func    play_stage_music
     return
 
 # Starts the sound that goes on in the background of a stage, the fifth entry in its list (the
-# fire of WESTERN, the idling Harrier of AC_CARRIER). Not on stage 9 (DAM) while D_581456 is 1.
+# fire of WESTERN, the idling Harrier of AC_CARRIER). Not on stage 9 (DAM) while round_no is 1.
 func    play_stage_ambience
     enter
-    getb    r4, D_58FD9F
+    getb    r4, stage_no
     cmpwi   r4, 9                           # DAM
     bne     .L_21A14
-    getb    r4, D_581456
+    getb    r4, round_no
     cmpwi   r4, 1
     beq     .L_21A30
 .L_21A14:
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 16
@@ -235,7 +235,7 @@ func    play_stage_ambience
 # Ends the sound in the background: the sixth entry in the stage's list, the ..._off of the fifth.
 func    stop_stage_ambience
     enter
-    getw    r4, D_58FD90
+    getw    r4, cur_stage
     li      r5, 12
     lwzx    r4, r4, r5
     li      r5, 20

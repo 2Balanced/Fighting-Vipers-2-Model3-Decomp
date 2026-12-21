@@ -4,9 +4,9 @@
 
 register Cpu *cur asm("r12");
 
-extern int D_58FD4C, D_58FD50, D_581428;
-extern unsigned int D_581414;
-extern unsigned char D_58145A, D_58145C, D_58145F;
+extern int main_mode_mask, sub_mode_mask, cpu_difficulty;
+extern unsigned int match_time;
+extern unsigned char who_plays, match_no, survival_mode;
 extern const unsigned char D_B1890[][10];
 extern CpuLevel D_82F88[];
 
@@ -27,20 +27,20 @@ void cpu_set_level(void)
     unsigned char n;
     unsigned int k;
 
-    if (!(D_58FD4C & 0x1000000))
+    if (!(main_mode_mask & 0x1000000))
         return;
-    if (!(D_58FD50 & 0x180000))
+    if (!(sub_mode_mask & 0x180000))
         return;
-    if (!(D_58145A == 1 || D_58145A == 2))
+    if (!(who_plays == 1 || who_plays == 2))
         return;
-    if (D_58145F == 0 && D_58145C > 2) {
-        n = D_581414 / 960;
-        n += D_B1890[D_581428][D_58145C - 1];
+    if (survival_mode == 0 && match_no > 2) {
+        n = match_time / 960;
+        n += D_B1890[cpu_difficulty][match_no - 1];
     } else {
-        k = D_58145C - 1;
+        k = match_no - 1;
         if (k > 31)
             k = 31;
-        n = D_B18C2[D_581428][k];
+        n = D_B18C2[cpu_difficulty][k];
     }
     if (n > 30)
         n = 30;

@@ -1,10 +1,10 @@
 /* FUNC 0x6F910 0x28 */
-extern unsigned char D_580B85, D_580B84, D_58FD9B;
+extern unsigned char clear_cursor, completed_timer, sub_mode_request;
 
 /* Opens the page that clears the bookkeeping; the cursor is on NO. */
 void open_bookkeeping_clear(void)
 {
-    D_580B85 = 1;
-    D_580B84 = 0;
-    D_58FD9B = 0x1B;
+    clear_cursor = 1;
+    completed_timer = 0;
+    sub_mode_request = 0x1B;
 }

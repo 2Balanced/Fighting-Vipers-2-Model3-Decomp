@@ -5,7 +5,7 @@
 register Cpu *cur asm("r12");
 register Player *g asm("r14");
 
-extern unsigned int D_591D14;
+extern unsigned int debug_switches;
 extern void cpu_set_level(void), cpu_look(void), cpu_count_down(void), cpu_set_rates(void);
 extern void cpu_run_mode(void), cpu_run_sequence(void);
 extern unsigned char cpu_mirror_buttons(unsigned char);
@@ -18,7 +18,7 @@ void cpu_step(void)
 {
     unsigned short *e;
 
-    if (D_591D14 & 0x4000000)
+    if (debug_switches & 0x4000000)
         return;
     if (cur->waza_chk_flag != 0) {
         cpu_look();

@@ -14,10 +14,10 @@ extern void mtx_rot_x_back(int);
 extern void pmg_draw_model(int);
 extern void mtx_pop(void);
 extern void pmg_pop_state(void);
-extern float D_581468, D_58146C, D_581470;
-extern unsigned short D_580ECA, D_580EC6, D_580EC2;
-extern unsigned char D_58FD9F;
-extern int D_580D64;
+extern float test_model_x, test_model_y, test_model_z;
+extern int vol0, vol1, vol2;
+extern unsigned char stage_no;
+extern int ground_piece_no;
 extern Ground D_75E5C[], D_75FA0[];
 
 /* Draws one piece of the ground, chosen in a debug window. Nothing calls it. */
@@ -31,16 +31,16 @@ void ground_draw_one(void)
     view_set_matrix();
     view_set_priority(3);
     pmg_new_node();
-    mtx_translate(D_581468, D_58146C, D_581470);
-    mtx_rot_z_back(D_580ECA << 8);
-    mtx_rot_y_back(D_580EC6 << 8);
-    mtx_rot_x_back((D_580EC2 << 8) - 0x4000);
-    p = D_75E5C[D_58FD9F].models;
-    q = D_75FA0[D_58FD9F].models;
-    if (p[D_580D64] != -1)
-        pmg_draw_model(p[D_580D64]);
-    if (q[D_580D64] != -1)
-        pmg_draw_model(q[D_580D64]);
+    mtx_translate(test_model_x, test_model_y, test_model_z);
+    mtx_rot_z_back((unsigned short)vol2 << 8);
+    mtx_rot_y_back((unsigned short)vol1 << 8);
+    mtx_rot_x_back(((unsigned short)vol0 << 8) - 0x4000);
+    p = D_75E5C[stage_no].models;
+    q = D_75FA0[stage_no].models;
+    if (p[ground_piece_no] != -1)
+        pmg_draw_model(p[ground_piece_no]);
+    if (q[ground_piece_no] != -1)
+        pmg_draw_model(q[ground_piece_no]);
     mtx_pop();
     pmg_pop_state();
 }

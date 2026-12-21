@@ -65,35 +65,35 @@ func    camera
     getf    f2, D_1113BC                    # 10000.0
     getf    f3, D_1113C0                    # 248.0
     getf    f4, D_1113C4                    # 192.0
-    putb    r3, D_5818DF
-    putb    r3, D_5818E9
-    putb    r4, D_5818E0
-    putb    r5, D_5818E1
-    putf    f1, D_581900
-    putf    f2, D_581904
-    putf    f3, D_5818F8
-    putf    f4, D_5818FC
+    putb    r3, fighter_spot_col_now
+    putb    r3, fighter_spot_col
+    putb    r4, fighter_spot_xsize
+    putb    r5, fighter_spot_ysize
+    putf    f1, fighter_spot_start
+    putf    f2, fighter_spot_extent
+    putf    f3, fighter_spot_xpos
+    putf    f4, fighter_spot_ypos
     lfs     f1, FLT_1(0)
     getf    f2, D_1113C8                    # 0.6
-    putf    f2, D_5817E0
-    putf    f1, D_5817E4
-    putf    f1, D_5817E8
+    putf    f2, fighter_light_ambient
+    putf    f1, fighter_ambient_fog
+    putf    f1, fighter_light_intensity
     getf    f1, D_1113CC                    # 30.0
-    putf    f1, D_5817F0
+    putf    f1, fighter_light_distance
     li32    r3, 0x9A00
-    puth    r3, D_5817EC
-    puth    r3, D_5817EE
+    puth    r3, fighter_light_xang
+    puth    r3, fighter_light_yang
     getf    f1, D_1113D0                    # 0.3
     getf    f2, D_1113D4                    # -0.4
     getf    f3, D_1113D8                    # -0.5
     lfs     f4, FLT_0(0)
     getf    f5, D_1113DC                    # 0.64
     getf    f6, D_1113E0                    # 0.01
-    putf    f1, D_581808
-    putf    f2, D_58180C
-    putf    f3, D_581810
-    putf    f4, D_581800
-    putf    f5, D_581804
+    putf    f1, swing_light_x_vec
+    putf    f2, swing_light_y_vec
+    putf    f3, swing_light_z_vec
+    putf    f4, swing_light_ambi
+    putf    f5, swing_light_intensity
     putf    f6, D_581814
     putf    f6, D_581818
     lfs     f1, FLT_0(0)
@@ -129,17 +129,17 @@ func    camera
 # TEST), makes the view matrix, shaken if need be, and draws the whole picture: covers and wipes,
 # the effects, both fighters and the stage. In the scene before a fight between two people the
 # screen is split, with a camera for each fighter; with one player it shows only the opponent.
-# While D_58FDA3 is 4, the stage is seen by the second camera.
+# While sko_state is 4, the stage is seen by the second camera.
 func    camera_draw_view
     enter
     lwz     r3, 0(r12)
     btst    r3, 15
     bne     .L_198E4
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_190F8
     lbz     r3, 0xE2(r12)
-    getb    r4, D_580F00
+    getb    r4, board_switches
     btst    r4, 1
     beq     .L_190CC
     cmpwi   r3, 1                           # TEST
@@ -157,10 +157,10 @@ func    camera_draw_view
 .L_190E0:
     calltab_lr r3, D_1AD2C
 .L_190F8:
-    getw    r10, D_58FD4C
+    getw    r10, main_mode_mask
     andi.   r0, r10, 0xC00                  # TEST_INT, TEST_DSP
     beq     .L_19128
-    getb    r10, D_58FD99
+    getb    r10, sub_mode
     cmpwi   r10, 32
     blt     .L_198E4
     cmpwi   r10, 37
@@ -169,9 +169,9 @@ func    camera_draw_view
     bge     .L_198E4
 .L_19128:
     lhz     r3, 0x29A(r12)
-    flag_on D_5810C0, 28
-    flag_off D_5810C0, 30
-    putw    r3, D_5810D8
+    flag_on pmg_flags, 28
+    flag_off pmg_flags, 30
+    putw    r3, view_angle
     bl      mtx_identity
     lhz     r3, 0xE(r12)
     neg     r3, r3
@@ -191,7 +191,7 @@ func    camera_draw_view
     bl      mtx_translate
     getf    f12, D_1113F0                   # -0.5
     getf    f13, D_1113F4                   # 0.00625
-    getw    r16, D_580E28
+    getw    r16, frame_count
     li      r17, 0
     lwz     r3, 0xA0(r12)
     lwz     r4, 0xA4(r12)
@@ -231,55 +231,55 @@ func    camera_draw_view
 .L_1923C:
     addi    r3, r12, 236
     bl      mtx_store
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     pmg_node
     bl      mtx_identity
     bl      cam_empty3
-    getb    r3, D_5818ED
+    getb    r3, sko_cover_frames
     cmpwi   r3, 0
     ble     .L_192D0
     addi    r3, r3, -1
-    putb    r3, D_5818ED
+    putb    r3, sko_cover_frames
     bl      sko_draw_cover
 .L_192D0:
     bl      fade_to_white
     bl      fade_from_white
     bl      picture_fade_step
     bl      camera_draw_wipe
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
     beq     .L_19308
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x10                    # FIGHT_INT
     beq     .L_19308
     bl      camera_start_wipe
     bl      fx37_draw_wipe
 .L_19308:
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 5                           # SEL_DSP
     bne     .L_1931C
     bl      draw_select
 .L_1931C:
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 4
     beq     .L_195A4
     getw    r4, D_7515C
     lbz     r3, 0xE2(r4)
     cmpwi   r3, 3                           # SET
     bne     .L_19854
-    getb    r3, D_581456
+    getb    r3, round_no
     cmpwi   r3, 1
     bne     .L_19854
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 3
     beq     .L_19384
-    getb    r3, D_581461
+    getb    r3, bonus_stg_flag
     cmpwi   r3, 0
     bne     .L_19714
-    getb    r3, D_5814FB
+    getb    r3, opening_stage_view
     cmpwi   r3, 0
     bne     .L_19854
     b       .L_19714
@@ -288,21 +288,21 @@ func    camera_draw_view
     getf    f2, D_1113F8                    # 70.0
     getf    f3, D_1113FC                    # 247.0
     getf    f4, D_111400                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     pmg_node
     bl      camera_draw_effects
     bl      camera_draw_player_1
-    setb    D_581895, 0
+    setb    drawing_view_2, 0
     bl      camera_draw_stage
     bl      draw_trails
     lhz     r3, 0x416(r12)
-    flag_on D_5810C0, 28
-    flag_off D_5810C0, 30
-    putw    r3, D_5810D8
+    flag_on pmg_flags, 28
+    flag_off pmg_flags, 30
+    putw    r3, view_angle
     bl      mtx_identity
     lhz     r3, 0x414(r12)
     neg     r3, r3
@@ -322,24 +322,24 @@ func    camera_draw_view
     bl      mtx_translate
     addi    r3, r12, 284
     bl      mtx_store
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     pmg_node
     getf    f1, D_111404                    # 249.0
     lfs     f2, FLT_0(0)
     getf    f3, D_111408                    # 500.0
     getf    f4, D_11140C                    # 314.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     pmg_node
     bl      camera_draw_effects
     bl      camera_draw_player_2
-    setb    D_581895, 1
+    setb    drawing_view_2, 1
     bl      camera_draw_stage
     bl      draw_trails
     b       .L_198E4
@@ -348,20 +348,20 @@ func    camera_draw_view
     lfs     f2, FLT_0(0)
     getf    f3, D_111410                    # 496.0
     getf    f4, D_111414                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     pmg_node
     bl      camera_draw_effects
     bl      camera_draw_player_1
     bl      camera_draw_player_2
     bl      draw_trails
     lhz     r3, 0x416(r12)
-    flag_on D_5810C0, 28
-    flag_off D_5810C0, 30
-    putw    r3, D_5810D8
+    flag_on pmg_flags, 28
+    flag_off pmg_flags, 30
+    putw    r3, view_angle
     bl      mtx_identity
     lhz     r3, 0x414(r12)
     neg     r3, r3
@@ -379,45 +379,45 @@ func    camera_draw_view
     fneg    f2, f2
     fneg    f3, f3
     bl      mtx_translate
-    flag_on D_5810C0, 27
-    flag_on D_5810C0, 25
-    addr    r3, D_581160
+    flag_on pmg_flags, 27
+    flag_on pmg_flags, 25
+    addr    r3, view_mtx
     bl      mtx_store
     pmg_node
     bl      camera_draw_stage
     b       .L_198E4
 .L_19714:
     li      r3, 0x2800
-    flag_on D_5810C0, 28
-    flag_off D_5810C0, 30
-    putw    r3, D_5810D8
-    getb    r3, D_58145F
+    flag_on pmg_flags, 28
+    flag_off pmg_flags, 30
+    putw    r3, view_angle
+    getb    r3, survival_mode
     cmpwi   r3, 0
     beq     .L_197A8
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     getf    f3, D_111418                    # 496.0
     getf    f4, D_11141C                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     b       .L_197F8
 .L_197A8:
     lfs     f1, FLT_0(0)
     getf    f2, D_111420                    # 62.0
     getf    f3, D_111424                    # 496.0
     getf    f4, D_111428                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
 .L_197F8:
     pmg_node
     bl      camera_draw_effects
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 1
     beq     .L_19844
     bl      camera_draw_player_1
@@ -433,11 +433,11 @@ func    camera_draw_view
     lfs     f2, FLT_0(0)
     getf    f3, D_11142C                    # 496.0
     getf    f4, D_111430                    # 384.0
-    flag_on D_5810C0, 28
-    putf    f1, D_5810EC
-    putf    f2, D_5810F0
-    putf    f3, D_5810F4
-    putf    f4, D_5810F8
+    flag_on pmg_flags, 28
+    putf    f1, view_window_left
+    putf    f2, view_window_top
+    putf    f3, view_window_right
+    putf    f4, view_window_bottom
     pmg_node
     bl      camera_draw_effects
     bl      camera_draw_player_1
@@ -451,14 +451,14 @@ func    camera_draw_view
 func    camera_draw_effects
     enter
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
-    getw    r3, D_58FD4C
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
     beq     .L_19950
     li      r3, 1
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
 .L_19950:
     pmg_node
     getw    r4, D_7514C
@@ -478,8 +478,8 @@ func    camera_draw_player_1
     getw    r14, D_7511C
     getw    r15, D_75120
     li      r3, 1
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     lwz     r3, 0(r14)
     btst    r3, 15                          # ring_out
     bne     .L_19A54
@@ -489,16 +489,16 @@ func    camera_draw_player_1
     lwz     r3, 0x70(r14)
     btst    r3, 22                          # stand_wall
     bne     .L_19A54
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_19A54
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x7E6000
     and.    r0, r2, r3                      # READY_INT, READY_DSP, FIGHT_INT, FIGHT_DSP, JUDGE, JUDGE_DSP, VIC_INT, VIC_DSP
     beq     .L_19A54
     li      r3, 2
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
 .L_19A54:
     pmg_node
     bl      draw_fighter_if_shown
@@ -510,8 +510,8 @@ func    camera_draw_player_2
     getw    r14, D_75120
     getw    r15, D_7511C
     li      r3, 1
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     lwz     r3, 0(r14)
     btst    r3, 15                          # ring_out
     bne     .L_19B40
@@ -521,16 +521,16 @@ func    camera_draw_player_2
     lwz     r3, 0x70(r14)
     btst    r3, 22                          # stand_wall
     bne     .L_19B40
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_19B40
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x7E6000
     and.    r0, r2, r3                      # READY_INT, READY_DSP, FIGHT_INT, FIGHT_DSP, JUDGE, JUDGE_DSP, VIC_INT, VIC_DSP
     beq     .L_19B40
     li      r3, 2
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
 .L_19B40:
     pmg_node
     bl      draw_fighter_if_shown
@@ -538,7 +538,7 @@ func    camera_draw_player_2
 
 # Draws the second and third group of the stage's effects, then the stage itself with the light
 # for it, dimmed or flashing if need be. While a fighter is chosen there is no stage, in the
-# attract mode only during the replay and the demo, and never while D_58FDA7 hides it.
+# attract mode only during the replay and the demo, and never while hide_stage hides it.
 func    camera_draw_stage
     enter
     lbz     r3, 0xE2(r12)
@@ -551,46 +551,46 @@ func    camera_draw_stage
     li      r3, 4
     bl      effects_draw
     li      r3, 1
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
     li      r3, 2
     bl      effects_draw
 .L_19C10:
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 4                           # SEL_INT
     beq     .L_19CCC
     cmpwi   r3, 5                           # SEL_DSP
     beq     .L_19CCC
     cmpwi   r3, 7                           # GAME_DSP
     bge     .L_19C54
-    getb    r3, D_58149C
+    getb    r3, adv_sub_mode
     cmpwi   r3, 10
     beq     .L_19C50
-    getb    r3, D_580E08
+    getb    r3, demo_state
     cmpwi   r3, 2                           # adv_demo_main
     bne     .L_19CCC
 .L_19C50:
     bl      adv_dim_light
 .L_19C54:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_19C68
     bl      light_flash_step
 .L_19C68:
-    getb    r3, D_58FDA7
+    getb    r3, hide_stage
     cmpwi   r3, 0
     bne     .L_19CCC
     li      r3, 1
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
-    getw    r2, D_5810C0
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_19CB0
     bl      pmg_close_node
     b       .L_19CC4
 .L_19CB0:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_19CC4:
     bl      pmg_open_node
     bl      draw_stage
@@ -606,19 +606,19 @@ func    camera_draw_stage
 func    camera_draw_wipe
     enter
     stw     r16, 4(r1)
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_19E2C
-    getb    r3, D_58145F
+    getb    r3, survival_mode
     cmpwi   r3, 0
     beq     .L_19E2C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x40                    # READY_INT
     beq     .L_19D34
     li      r4, 0
-    putb    r4, D_5818F4
+    putb    r4, survival_wipe_place
 .L_19D34:
-    getb    r5, D_58145C
+    getb    r5, match_no
     cmpwi   r5, 1
     bne     .L_19D58
     li32    r2, 0xFC011000
@@ -631,25 +631,25 @@ func    camera_draw_wipe
     beq     .L_19E2C
 .L_19D68:
     addr    r5, D_111470
-    getb    r4, D_5818F4
+    getb    r4, survival_wipe_place
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_19D8C
     li      r16, 0x1002
     b       .L_19DA8
 .L_19D8C:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_19DA8
     addi    r4, r4, 4
-    putb    r4, D_5818F4
+    putb    r4, survival_wipe_place
 .L_19DA8:
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
@@ -664,18 +664,18 @@ func    camera_draw_wipe
     return
 
 # In the demo: starts the change of picture that D_111438 has for this scene and frame, by setting
-# its kind D_5818D4 and first step D_5818D6 for effect 37.
+# its kind wipe_kind and first step wipe_place for effect 37.
 func    camera_start_wipe
     li      r8, 0
 .L_19E44:
     addr    r3, D_111438
     add     r4, r3, r8
-    getb    r5, D_580DFC
+    getb    r5, demo_scene_no
     lbz     r6, 2(r4)
     cmpw    r5, r6
     bne     .L_19EB0
     lhz     r7, 0(r4)
-    geth    r9, D_580DD2
+    geth    r9, demo_frame
     cmpw    r7, r9
     bne     .L_19EB0
     lbz     r10, 3(r4)
@@ -690,8 +690,8 @@ func    camera_start_wipe
     li      r10, 1
 .L_19E9C:
     li      r9, 0
-    puth    r10, D_5818D4
-    puth    r9, D_5818D6
+    puth    r10, wipe_kind
+    puth    r9, wipe_place
 .L_19EB0:
     lbz     r10, 3(r4)
     extsb   r10, r10
@@ -712,28 +712,28 @@ func    fighter_flash
     lbz     r6, 8(r14)
     cmpwi   r6, 0
     beq     .L_19F0C
-    getw    r3, D_5818B0
-    getw    r4, D_591D14
+    getw    r3, fighter_flash_frame
+    getw    r4, debug_switches
     btst    r4, 26                          # game stopped
     bne     .L_19F0C
     addi    r3, r3, 1
-    putw    r3, D_5818B0
+    putw    r3, fighter_flash_frame
 .L_19F0C:
     addr    r5, D_11F024
     lwz     r4, 0x28(r5)
     btst    r4, 4                           # EFFECT OFF
     bne     .L_1A110
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
     beq     .L_19F40
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x10                    # FIGHT_INT
     bne     .L_1A110
 .L_19F40:
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_19F60
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_1A110
 .L_19F60:
@@ -764,47 +764,47 @@ func    fighter_flash
     fsubs   f13, f13, f1
     fsubs   f14, f14, f2
     fsubs   f15, f15, f3
-    getw    r3, D_5818B0
+    getw    r3, fighter_flash_frame
     getf    f12, D_1114B4                   # 0.02
     btst    r3, 1
     beq     .L_19FE8
     lfs     f12, FLT_1(0)
 .L_19FE8:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     beq     .L_1A06C
-    getb    r3, D_5818DA
-    getb    r4, D_5818DB
-    getb    r5, D_5818DC
-    getf    f1, D_5818A4
-    getf    f2, D_5818A8
-    getf    f3, D_5818AC
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    getb    r3, fighter_fog_red
+    getb    r4, fighter_fog_green
+    getb    r5, fighter_fog_blue
+    getf    f1, fighter_fog_den
+    getf    f2, fighter_fog_atn
+    getf    f3, fighter_fog_ofs
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
 .L_1A06C:
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_1(0)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
-    flag_on D_5810C0, 26
-    putf    f12, D_5810FC
-    flag_on D_5810C0, 25
-    putf    f13, D_581100
-    putf    f14, D_581104
-    putf    f15, D_581108
-    getw    r2, D_5810C0
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
+    flag_on pmg_flags, 26
+    putf    f12, light_direct
+    flag_on pmg_flags, 25
+    putf    f13, light_dir_x
+    putf    f14, light_dir_y
+    putf    f15, light_dir_z
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_1A0F8
     bl      pmg_close_node
     b       .L_1A10C
 .L_1A0F8:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_1A10C:
     bl      pmg_open_node
 .L_1A110:
@@ -818,33 +818,33 @@ func    fighter_light
     enter
     bl      save_regs
     bl      fighter_spotlight
-    getb    r3, D_5818DF
-    getb    r4, D_5818E0
-    getb    r5, D_5818E1
-    getf    f1, D_5818F8
-    getf    f2, D_5818FC
-    getf    f3, D_581900
-    getf    f4, D_581904
-    flag_on D_5810C0, 24
-    putw    r3, D_581128
-    putw    r3, D_58112C
-    putw    r4, D_581120
-    putw    r5, D_58111C
-    putf    f1, D_581118
-    putf    f2, D_581114
-    putf    f3, D_581130
-    putf    f4, D_581124
+    getb    r3, fighter_spot_col_now
+    getb    r4, fighter_spot_xsize
+    getb    r5, fighter_spot_ysize
+    getf    f1, fighter_spot_xpos
+    getf    f2, fighter_spot_ypos
+    getf    f3, fighter_spot_start
+    getf    f4, fighter_spot_extent
+    flag_on pmg_flags, 24
+    putw    r3, spot_color
+    putw    r3, spot_fog_color
+    putw    r4, spot_xsize
+    putw    r5, spot_ysize
+    putf    f1, spot_x
+    putf    f2, spot_y
+    putf    f3, spot_start
+    putf    f4, spot_extent
     pmg_node
-    getb    r7, D_58FD98
+    getb    r7, main_mode
     cmpwi   r7, 3                           # ADV_DSP
     bne     .L_1A214
-    getb    r7, D_58FD99
+    getb    r7, sub_mode
     cmpwi   r7, 10                          # READY_DSP
     beq     .L_1A4A4
 .L_1A214:
-    getf    f12, D_5817E0
-    getf    f13, D_5817E4
-    getf    f14, D_5817E8
+    getf    f12, fighter_light_ambient
+    getf    f13, fighter_ambient_fog
+    getf    f14, fighter_light_intensity
     bl      mtx_push
     bl      mtx_identity
     lfs     f29, FLT_0(0)
@@ -853,7 +853,7 @@ func    fighter_light
     li      r3, 0x7038
     getw    r4, D_7515C
     lhz     r5, 0xC(r4)
-    getb    r8, D_58145A
+    getb    r8, who_plays
     cmpwi   r8, 3
     bne     .L_1A284
     lbz     r6, 8(r14)
@@ -866,33 +866,33 @@ func    fighter_light
     lhz     r5, 0x412(r4)
 .L_1A284:
     add     r3, r3, r5
-    puth    r3, D_5817EE
+    puth    r3, fighter_light_yang
     bl      mtx_rot_y
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC00                   # SEL_INT, SEL_DSP
     beq     .L_1A2D4
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andis.  r0, r4, 0x8000
     beq     .L_1A2D4
     li32    r3, 0xC000
     getf    f1, D_1114B8                    # 2.0
-    puth    r3, D_5817EC
-    putf    f1, D_5817F0
+    puth    r3, fighter_light_xang
+    putf    f1, fighter_light_distance
 .L_1A2D4:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_1A314
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andis.  r0, r4, 0x50                    # READY_INT, FIGHT_INT
     beq     .L_1A314
     li32    r3, 0x9A00
     getf    f1, D_1114BC                    # 30.0
-    puth    r3, D_5817EC
-    putf    f1, D_5817F0
+    puth    r3, fighter_light_xang
+    putf    f1, fighter_light_distance
 .L_1A314:
-    geth    r3, D_5817EC
+    geth    r3, fighter_light_xang
     bl      mtx_rot_x
-    getf    f1, D_5817F0
+    getf    f1, fighter_light_distance
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -909,70 +909,70 @@ func    fighter_light
     fsubs   f15, f1, f29
     fsubs   f16, f2, f30
     fsubs   f17, f3, f31
-    putf    f15, D_5817D4
-    putf    f16, D_5817D8
-    putf    f17, D_5817DC
+    putf    f15, fighter_light_xvec
+    putf    f16, fighter_light_yvec
+    putf    f17, fighter_light_zvec
     bl      mtx_pop
-    getb    r3, D_58FDA3
+    getb    r3, sko_state
     cmpwi   r3, 0
     bne     .L_1A408
-    getb    r3, D_5818DA
-    getb    r4, D_5818DB
-    getb    r5, D_5818DC
-    getf    f1, D_5818A4
-    getf    f2, D_5818A8
-    getf    f3, D_5818AC
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    getb    r3, fighter_fog_red
+    getb    r4, fighter_fog_green
+    getb    r5, fighter_fog_blue
+    getf    f1, fighter_fog_den
+    getf    f2, fighter_fog_atn
+    getf    f3, fighter_fog_ofs
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
 .L_1A408:
-    flag_on D_5810C0, 24
-    putf    f12, D_581134
-    putf    f13, D_581158
-    flag_on D_5810C0, 26
-    putf    f14, D_5810FC
-    flag_on D_5810C0, 25
-    putf    f15, D_581100
-    putf    f16, D_581104
-    putf    f17, D_581108
-    getw    r2, D_5810C0
+    flag_on pmg_flags, 24
+    putf    f12, light_ambient
+    putf    f13, fog_ambient
+    flag_on pmg_flags, 26
+    putf    f14, light_direct
+    flag_on pmg_flags, 25
+    putf    f15, light_dir_x
+    putf    f16, light_dir_y
+    putf    f17, light_dir_z
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_1A48C
     bl      pmg_close_node
     b       .L_1A4A0
 .L_1A48C:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_1A4A0:
     bl      pmg_open_node
 .L_1A4A4:
     bl      restore_regs
     return
 
-# Sets the light for a fighter in a scene of the attract mode from the scene's own values: ambient
-# light, strength and direction.
+# Sets the light for a fighter in a scene of the attract mode from the scene's own values: the
+# ambient light, the direct light and its direction.
 func    scene_light
     enter
     pmg_node
-    getf    f1, D_580E14
-    getf    f2, D_5817E4
-    getf    f3, D_580DD4
-    addr    r3, D_5809E0
+    getf    f1, demo_light_ambient
+    getf    f2, fighter_ambient_fog
+    getf    f3, demo_light_direct
+    addr    r3, demo_light_dir
     lfs     f4, 0(r3)
     lfs     f5, 4(r3)
     lfs     f6, 8(r3)
-    flag_on D_5810C0, 24
-    putf    f1, D_581134
-    putf    f2, D_581158
-    flag_on D_5810C0, 26
-    putf    f3, D_5810FC
-    flag_on D_5810C0, 25
-    putf    f4, D_581100
-    putf    f5, D_581104
-    putf    f6, D_581108
+    flag_on pmg_flags, 24
+    putf    f1, light_ambient
+    putf    f2, fog_ambient
+    flag_on pmg_flags, 26
+    putf    f3, light_direct
+    flag_on pmg_flags, 25
+    putf    f4, light_dir_x
+    putf    f5, light_dir_y
+    putf    f6, light_dir_z
     pmg_node
     return
 
@@ -982,38 +982,38 @@ func    scene_light
 # round and a replay it is turned off.
 func    fighter_spotlight
     enter
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_1A64C
     andis.  r0, r3, 0x3000                  # ADV_INT, ADV_DSP
     beq     .L_1A600
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x20                    # READY_DSP
     bne     .L_1A64C
 .L_1A600:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_1A628
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0xA414000
     and.    r0, r2, r3                      # ROUND_INT, SET_INT, READY_INT, REPLAY_INT, VIC_INT
     bne     .L_1A638
 .L_1A628:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC00                   # SEL_INT, SEL_DSP
     beq     .L_1A64C
 .L_1A638:
     li      r3, 0
-    putb    r3, D_5818DF
-    putb    r3, D_5818DD
+    putb    r3, fighter_spot_col_now
+    putb    r3, fighter_spot_flags
 .L_1A64C:
     li      r3, 0
     li      r4, 16
     li      r5, 16
-    getf    f3, D_581900
-    getf    f4, D_581904
-    getf    f1, D_5818F8
-    getf    f2, D_5818FC
+    getf    f3, fighter_spot_start
+    getf    f4, fighter_spot_extent
+    getf    f1, fighter_spot_xpos
+    getf    f2, fighter_spot_ypos
     lhz     r7, 0x5DC0(r14)
     lhz     r8, 0x5DC0(r15)
     or      r7, r7, r8
@@ -1047,21 +1047,21 @@ func    fighter_spotlight
     ftoi_near r4, f7
     mulli   r4, r4, 6
     mr      r5, r4
-    putb    r4, D_5818E0
-    putb    r5, D_5818E1
+    putb    r4, fighter_spot_xsize
+    putb    r5, fighter_spot_ysize
     addi    r6, r4, 20
-    putb    r6, D_5818DE
+    putb    r6, fighter_spot_end_size
     li      r6, 0
     ori     r6, r6, 0x1
     ori     r6, r6, 0x2
-    putb    r6, D_5818DD
+    putb    r6, fighter_spot_flags
     b       .L_1A760
 .L_1A744:
-    getb    r6, D_5818DD
+    getb    r6, fighter_spot_flags
     btst    r6, 0
     beq     .L_1A804
     rlwinm  r6, r6, 0, ~0x2
-    putb    r6, D_5818DD
+    putb    r6, fighter_spot_flags
 .L_1A760:
     lfs     f1, 0x94(r14)
     lfs     f2, 0x98(r14)
@@ -1078,136 +1078,136 @@ func    fighter_spotlight
     fmuls   f3, f3, f7
     bl      find_on_screen
     li      r3, 6
-    getb    r3, D_5818E9
-    getb    r4, D_5818E0
-    getb    r5, D_5818E1
+    getb    r3, fighter_spot_col
+    getb    r4, fighter_spot_xsize
+    getb    r5, fighter_spot_ysize
     lbz     r6, 8(r14)
     cmpwi   r6, 0
     beq     .L_1A7F4
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_1A7D8
     addi    r4, r4, 2
     addi    r5, r5, 2
 .L_1A7D8:
-    getb    r6, D_5818DE
+    getb    r6, fighter_spot_end_size
     cmpw    r4, r6
     blt     .L_1A7F4
     li      r6, 0
-    putb    r6, D_5818DD
+    putb    r6, fighter_spot_flags
 .L_1A7F4:
-    getf    f3, D_581900
-    getf    f4, D_581904
+    getf    f3, fighter_spot_start
+    getf    f4, fighter_spot_extent
 .L_1A804:
-    putb    r3, D_5818DF
-    putb    r4, D_5818E0
-    putb    r5, D_5818E1
-    putf    f1, D_5818F8
-    putf    f2, D_5818FC
-    putf    f3, D_581900
-    putf    f4, D_581904
+    putb    r3, fighter_spot_col_now
+    putb    r4, fighter_spot_xsize
+    putb    r5, fighter_spot_ysize
+    putf    f1, fighter_spot_xpos
+    putf    f2, fighter_spot_ypos
+    putf    f3, fighter_spot_start
+    putf    f4, fighter_spot_extent
     return
 
-# While D_5818EE is set: lets everything fade into white fog, by 1/16 a frame. At the end the
-# cover comes in front and the flag is cleared.
+# While fade_to_white_on is set: lets everything fade into white fog, by 1/16 a frame. At the end
+# the cover comes in front and the flag is cleared.
 func    fade_to_white
     enter
-    getb    r3, D_5818EE
+    getb    r3, fade_to_white_on
     cmpwi   r3, 0
     beq     .L_1A948
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_1A948
     lfs     f5, FLT_1(0)
-    getf    f3, D_58186C
+    getf    f3, white_fade
     getf    f4, D_1114C0                    # 0.0625
     fadds   f3, f3, f4
     fcmpu   cr0, f3, f5
     blt     .L_1A8B8
     li      r7, 0
-    putb    r7, D_5818EE
+    putb    r7, fade_to_white_on
     pushf   f3
     bl      sko_draw_cover
     popf    f3
 .L_1A8B8:
-    putf    f3, D_58186C
+    putf    f3, white_fade
     li      r3, 255
     li      r4, 255
     li      r5, 255
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
-    getw    r2, D_5810C0
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_1A930
     bl      pmg_close_node
     b       .L_1A944
 .L_1A930:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_1A944:
     bl      pmg_open_node
 .L_1A948:
     return
 
-# While D_58188E is set: brings the picture back out of the white by 0.05 a frame, until the
-# stage's own fog is reached. NEXT_PROG_SEL sets that fog at once.
+# While fade_from_white_on is set: brings the picture back out of the white by 0.05 a frame, until
+# the stage's own fog is reached. NEXT_PROG_SEL sets that fog at once.
 func    fade_from_white
     enter
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_1A98C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x1000                  # NEXT_PROG_SEL
     beq     .L_1A98C
     bl      set_stage_fog
     b       .L_1AA80
 .L_1A98C:
-    getb    r3, D_58188E
+    getb    r3, fade_from_white_on
     cmpwi   r3, 0
     beq     .L_1AA80
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_1AA80
-    getw    r6, D_58FD90
+    getw    r6, cur_stage
     li      r3, 255
     li      r4, 255
     li      r5, 255
     lfs     f1, 0x50(r6)
     lfs     f2, 0x54(r6)
     lfs     f5, 0x58(r6)
-    getf    f3, D_58186C
+    getf    f3, white_fade
     getf    f4, D_1114C4                    # 0.05
     fsubs   f3, f3, f4
     fcmpu   cr0, f3, f5
     bgt     .L_1AA04
     li      r7, 0
-    putb    r7, D_58188E
+    putb    r7, fade_from_white_on
     fmr     f3, f5
     lbz     r3, 0x69(r6)
     lbz     r4, 0x6A(r6)
     lbz     r5, 0x6B(r6)
 .L_1AA04:
-    putf    f3, D_58186C
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
-    getw    r2, D_5810C0
+    putf    f3, white_fade
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
+    getw    r2, pmg_flags
     btst    r2, 31
     beq     .L_1AA68
     bl      pmg_close_node
     b       .L_1AA7C
 .L_1AA68:
-    flag_on D_5810C0, 31
+    flag_on pmg_flags, 31
 .L_1AA7C:
     bl      pmg_open_node
 .L_1AA80:
@@ -1218,21 +1218,21 @@ func    fade_from_white
 func    set_stage_fog
     enter
     li      r3, 0
-    putb    r3, D_58188E
-    getw    r6, D_58FD90
+    putb    r3, fade_from_white_on
+    getw    r6, cur_stage
     lbz     r3, 0x69(r6)
     lbz     r4, 0x6A(r6)
     lbz     r5, 0x6B(r6)
     lfs     f1, 0x50(r6)
     lfs     f2, 0x54(r6)
     lfs     f3, 0x58(r6)
-    flag_on D_5810C0, 24
-    putw    r3, D_581140
-    putw    r4, D_581144
-    putw    r5, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    flag_on pmg_flags, 24
+    putw    r3, fog_r
+    putw    r4, fog_g
+    putw    r5, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
     pmg_node
     return
 
@@ -1243,7 +1243,7 @@ func    find_on_screen
     mflr    r31
     addi    r30, r3, 0
     bl      mtx_push
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_mul_point
     bl      mtx_pop
@@ -1394,8 +1394,8 @@ func    cam_fix
 func    cam_test
     mflr    r2
     bl      save_regs
-    getw    r3, D_58FD4C
-    getb    r4, D_58FD9B
+    getw    r3, main_mode_mask
+    getb    r4, sub_mode_request
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     beq     .L_1AE04
     cmplwi  r4, 37
@@ -1403,7 +1403,7 @@ func    cam_test
     cmplwi  r4, 36
     beq     .L_1B524
 .L_1AE04:
-    getw    r18, D_580EA0
+    getw    r18, buttons_held
     btst    r18, 8
     beq     .L_1AE54
     btst    r18, 9
@@ -1451,38 +1451,38 @@ func    cam_test
     lfs     f18, FLT_0(0)
     lfs     f19, FLT_0(0)
     lfs     f11, FLT_0(0)
-    getw    r19, D_580EA4
-    getb    r3, D_581725
+    getw    r19, buttons_pressed
+    getb    r3, test_guard_frames
     cmpwi   r3, 0
     beq     .L_1AF18
     cmpwi   r3, 15
     bge     .L_1AF30
     btst    r19, 10
     beq     .L_1AF20
-    getb    r4, D_581727
+    getb    r4, test_step_no
     addi    r4, r4, 1
     cmpwi   r4, 4
     blt     .L_1AF0C
     li      r4, 0
 .L_1AF0C:
-    putb    r4, D_581727
+    putb    r4, test_step_no
     b       .L_1AF30
 .L_1AF18:
     btst    r19, 10
     beq     .L_1AF3C
 .L_1AF20:
     addi    r3, r3, 1
-    putb    r3, D_581725
+    putb    r3, test_guard_frames
     b       .L_1AF3C
 .L_1AF30:
     li      r3, 0
-    putb    r3, D_581725
+    putb    r3, test_guard_frames
 .L_1AF3C:
-    getb    r3, D_581727
+    getb    r3, test_step_no
     mulli   r3, r3, 4
     addr    r4, D_1114F0
     lfsx    f1, r4, r3
-    putf    f1, D_581728
+    putf    f1, test_step_size
     btst    r18, 8
     beq     .L_1AF7C
     btst    r18, 9
@@ -1537,7 +1537,7 @@ func    cam_test
     lfs     f18, FLT_0(0)
     lfs     f19, FLT_0(0)
     lfs     f11, FLT_0(0)
-    getf    f1, D_581728
+    getf    f1, test_step_size
     btst    r18, 16
     beq     .L_1B044
     btst    r18, 17
@@ -1707,7 +1707,7 @@ func    cam_test
     addi    r1, r1, 16
     print   D_888F6, 2, 3                   # "camera test mode"
     print   D_88907, 2, 4                   # "speed change(1p:G double click)"
-    getf    f1, D_581728
+    getf    f1, test_step_size
     addi    r1, r1, -16
     addr    r3, D_88927                     # "SPD: %8f"
     li      r4, 2
@@ -1803,19 +1803,19 @@ func    load_stage_light
     lfs     f1, 0x44(r3)
     lfs     f2, 0x48(r3)
     lfs     f3, 0x4C(r3)
-    puth    r5, D_5813F4
-    puth    r6, D_5813F6
-    putf    f1, D_5810FC
-    putf    f2, D_581134
-    putf    f3, D_581158
+    puth    r5, light_xang
+    puth    r6, light_yang
+    putf    f1, light_direct
+    putf    f2, light_ambient
+    putf    f3, fog_ambient
     mr      r3, r5
     mr      r4, r6
     li      r5, 0
     bl      set_light_angles
     lis     r3, 0x700
-    getw    r4, D_5810C0
+    getw    r4, pmg_flags
     or      r4, r4, r3
-    putw    r4, D_5810C0
+    putw    r4, pmg_flags
     return
 
 # Takes over the stage's fog from its record at r3: colour, density, attenuation and offset.
@@ -1828,16 +1828,16 @@ func    load_stage_fog
     lfs     f3, 0x58(r3)
     lfs     f4, 0x4C(r3)
     lfs     f5, 0x44(r3)
-    putw    r5, D_581140
-    putw    r6, D_581144
-    putw    r7, D_581148
-    putf    f1, D_58114C
-    putf    f2, D_581150
-    putf    f3, D_581154
+    putw    r5, fog_r
+    putw    r6, fog_g
+    putw    r7, fog_b
+    putf    f1, fog_density
+    putf    f2, fog_atten
+    putf    f3, fog_offset
     lis     r3, 0x700
-    getw    r4, D_5810C0
+    getw    r4, pmg_flags
     or      r4, r4, r3
-    putw    r4, D_5810C0
+    putw    r4, pmg_flags
     blr
 
 # Does nothing.
@@ -1856,7 +1856,7 @@ func    cam_empty6
 # Camera mode TEST: marks the point the camera looks at with a small ball, and draws another
 # marker near the ground.
 func    cam_test_marker
-    getw    r3, D_580EA0
+    getw    r3, buttons_held
     li32    r4, 0x80800
     and.    r0, r3, r4
     bnelr
@@ -2578,7 +2578,7 @@ func    fight_camera_jump
 # says from whom to keep what distance, whom to look at, and the view angle. The camera stays
 # above the ground. Then goes to mode S_REPLAY.
 func    cam_s_rep_init
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -2694,7 +2694,7 @@ func    cam_s_rep_init
 # Camera mode S_REPLAY: stays in place and keeps looking at the middle of the fighter the view is
 # meant for.
 func    cam_s_replay
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -2735,7 +2735,7 @@ func    cam_sr_to_game_init
 
 # Camera mode VIC_INIT: starts the winner's track at its first frame and goes to mode VICTORY.
 func    cam_vic_init
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -2748,9 +2748,9 @@ func    cam_vic_init
     return
 
 # Camera mode VICTORY: goes along the track for the winner's pose, by fighter and pose in
-# D_114264, or along D_114220 when D_5814FC is 2.
+# D_114264, or along D_114220 when tetsuzan_finish is 2.
 func    cam_victory
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -2759,7 +2759,7 @@ func    cam_victory
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getw    r5, D_581508
+    getw    r5, winner_player
     lbz     r3, 0xB8(r5)
     mulli   r3, r3, 204
     addr    r4, D_114264
@@ -2767,7 +2767,7 @@ func    cam_victory
     lbz     r3, 0x5DD4(r5)
     mulli   r3, r3, 68
     add     r3, r4, r3
-    getb    r4, D_5814FC
+    getb    r4, tetsuzan_finish
     cmpwi   r4, 2
     bne     .L_1C5BC
     addr    r3, D_114220
@@ -2840,7 +2840,7 @@ func    cam_rep_init
 # fighters; or, when a fighter has lost and 0x5DD2 of the record is 5 or 11, at that fighter from
 # the winner's place.
 func    cam_replay
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -3063,7 +3063,7 @@ func    camera_reset
 
 # Camera mode SET_INIT: starts the scene before a fight at its first frame and goes to mode SET.
 func    cam_set_init
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -3077,10 +3077,10 @@ func    cam_set_init
 
 # Camera mode SET, the scene before a fight: the first camera goes along a track around player 1,
 # the second one around player 2, chosen by fighter and pose (D_113450). When player 1 plays
-# alone, the second becomes the first, so that the opponent is seen. With one player and D_5814FB
-# set, it is the stage's own track (D_112F44) instead.
+# alone, the second becomes the first, so that the opponent is seen. With one player and
+# opening_stage_view set, it is the stage's own track (D_112F44) instead.
 func    cam_set
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -3089,16 +3089,16 @@ func    cam_set
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 3
     beq     .L_1CBC8
-    getb    r3, D_581461
+    getb    r3, bonus_stg_flag
     cmpwi   r3, 0
     bne     .L_1CBC8
-    getb    r3, D_5814FB
+    getb    r3, opening_stage_view
     cmpwi   r3, 0
     beq     .L_1CBC8
-    getb    r4, D_58FD9F
+    getb    r4, stage_no
     addr    r5, D_112F44
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
@@ -3202,7 +3202,7 @@ func    cam_set
     bl      vec_to_yaw_pitch
     sth     r9, 0x410(r12)
     sth     r10, 0x412(r12)
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 3
     beq     .L_1CD84
     cmpwi   r3, 1
@@ -3315,15 +3315,15 @@ func    cam_set_to_game
 # with a wide view angle of 90 degrees and tilted by 42. Then goes to mode FIX, so that it stays
 # there.
 func    cam_lose_init
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
     bl      camera_reset
-    getw    r4, D_581508
-    getw    r5, D_58150C
+    getw    r4, winner_player
+    getw    r5, loser_player
     lwz     r2, 0x6C(r4)
     btst    r2, 26                          # move
     bne     .L_1CF88
@@ -3419,7 +3419,7 @@ func    cam_lose_init
 
 # Camera mode LOSE: turns the camera to the point it looks at.
 func    cam_lose
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     enter
@@ -3720,7 +3720,7 @@ func    cam_super_ko
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
     bl      cam_game
-    getb    r4, D_581887
+    getb    r4, sko_camera_track
     slwi    r4, r4, 2
     addr    r5, D_111858
     lwzx    r3, r4, r5
@@ -3761,8 +3761,8 @@ func    cam_demo_init
     lwz     r16, 4(r1)
     return
 
-# Camera mode DEMO: goes along the track of the demo's scene (D_581A08) by its frame counter
-# D_580DD2, raised by D_580E04.
+# Camera mode DEMO: goes along the track of the demo's scene (demo_track) by its frame counter
+# demo_frame, raised by demo_height.
 func    cam_demo
     enter
     stw     r16, 4(r1)
@@ -3770,13 +3770,13 @@ func    cam_demo
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getw    r3, D_581A08
-    geth    r4, D_580DD2
+    getw    r3, demo_track
+    geth    r4, demo_frame
     addi    r4, r4, -1
     bl      camera_track_sample
     addi    r4, r4, 1
     sth     r4, 0x3EC(r12)
-    getf    f8, D_580E04
+    getf    f8, demo_height
     fadds   f13, f13, f8
     fadds   f17, f17, f8
     stfs    f12, 0x10(r12)
@@ -4565,7 +4565,7 @@ func    camera_move
 # Turns a player's stick into a step for camera_move: left and right along x, up and down along y,
 # with guard held along z.
 func    camera_button_axes
-    getw    r16, D_580EA0
+    getw    r16, buttons_held
     mulli   r5, r3, -8
     fmr     f4, f1
     lfs     f1, FLT_0(0)
@@ -4844,7 +4844,7 @@ entry   D_1114E4
 entry   D_1114E8
     .float  0.01, 0.0
 
-# How far one step of the camera test goes: guard twice chooses the next (D_581727).
+# How far one step of the camera test goes: guard twice chooses the next (test_step_no).
 # Used by cam_test.
 entry   D_1114F0
     .float  0.001, 0.01, 0.1, 1.0
@@ -5107,7 +5107,7 @@ entry   D_111834
 entry   D_111854
     .space  4
 
-# The tracks of the camera for the pictures after a super K.O., by D_581887.
+# The tracks of the camera for the pictures after a super K.O., by sko_camera_track.
 # Used by cam_super_ko.
 entry   D_111858
     .4byte  D_111874, D_1118B8, D_1118FC, D_111940, D_111984, D_1119C8
@@ -5633,7 +5633,7 @@ entry   D_1141DC
     .byte   1, 0, 0, 0; .4byte  D_27B10C, D_27B16C, D_27B170, D_27B1D0, D_27B1D4, D_27B234, D_27B238
         .4byte  D_27B278, D_27B27C, D_27B2BC, D_27B2C0, D_27B300, D_27B304, D_27B324, D_27B328, D_27B388
 
-# The same at the end of a match, when D_5814FC is 2.
+# The same at the end of a match, when tetsuzan_finish is 2.
 # Used by cam_victory.
 entry   D_114220
     .byte   1, 0, 0, 0; .4byte  D_27F97C, D_27F9EC, D_27F9F0, D_27FA60, D_27FA64, D_27FAD4, D_27FAD8

@@ -4,7 +4,7 @@
 
 register Player *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
-extern int D_581404;
+extern int game_timer;
 extern const signed char D_B2080[][2];
 
 void player_lose_all_armor(Player *p);
@@ -127,7 +127,7 @@ void armor_take_damage(void)
     signed char k;
     int f;
 
-    if (D_581404 <= 0)
+    if (game_timer <= 0)
         return;
     if (g2->flag & 2)
         return;

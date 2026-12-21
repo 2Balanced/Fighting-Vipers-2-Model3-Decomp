@@ -78,7 +78,7 @@ func    fx39_run_films
     lhz     r4, 4(r12)
     li      r5, 157
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_31558
     lhz     r3, 6(r12)

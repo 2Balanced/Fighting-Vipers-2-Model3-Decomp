@@ -30,15 +30,15 @@ func    fx38_init
     bl      restore_regs
     return
 
-# Each frame: when frame D_580DD2 of scene 2 of the demo (D_580DFC) is 120, starts the effect;
-# then moves it on.
+# Each frame: when frame demo_frame of scene 2 of the demo (demo_scene_no) is 120, starts the
+# effect; then moves it on.
 func    fx38_move
     enter
     bl      save_regs
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 2
     bne     .L_312D8
-    geth    r3, D_580DD2
+    geth    r3, demo_frame
     cmpwi   r3, 120
     bne     .L_312D4
     li      r3, 1
@@ -65,7 +65,7 @@ func    fx38_run_film
     lhz     r4, 2(r12)
     li      r5, 159
     bl      texture_send_vrom
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_31350
     lhz     r3, 4(r12)
@@ -83,11 +83,11 @@ func    fx38_run_film
     sth     r4, 2(r12)
     return
 
-# Draws the effect, only in scene 2 of the demo (D_580DFC).
+# Draws the effect, only in scene 2 of the demo (demo_scene_no).
 func    fx38_draw
     enter
     bl      save_regs
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 2
     bne     .L_3139C
     bl      fx38_draw_film

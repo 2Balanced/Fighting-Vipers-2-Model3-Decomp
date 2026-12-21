@@ -2,7 +2,7 @@
 /* RODATA 0xA1E18 */
 #include "vec.h"
 
-extern Vec3 D_58172C;
+extern Vec3 scratch_vec;
 extern void xform_point_to_scratch(float, float, float);
 extern short atan2_angle(float, float);
 
@@ -14,13 +14,13 @@ int facing_of_axes(Vec3 *p, Vec3 *out)
     short base, r;
 
     xform_point_to_scratch(p[0].x, p[0].y, p[0].z);
-    ax = D_58172C.x;
-    ay = D_58172C.y;
-    az = D_58172C.z;
+    ax = scratch_vec.x;
+    ay = scratch_vec.y;
+    az = scratch_vec.z;
     xform_point_to_scratch(p[1].x, p[1].y, p[1].z);
-    bx = D_58172C.x;
-    by = D_58172C.y;
-    bz = D_58172C.z;
+    bx = scratch_vec.x;
+    by = scratch_vec.y;
+    bz = scratch_vec.z;
     if (out) {
         out[0].x = ax;
         out[0].y = ay;

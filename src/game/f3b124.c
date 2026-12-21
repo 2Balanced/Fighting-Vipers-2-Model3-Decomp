@@ -7,7 +7,7 @@ extern int D_75164;
 extern Task *D_8CEFC[][6];
 extern TaskSetup D_8CEF0[];
 extern char *D_27436C[2];
-extern unsigned char D_30EDCC[];
+extern unsigned char text_layer[];
 extern char D_A1190[];
 extern int sprintf(char *, const char *, ...);
 extern void str_pad(char *, unsigned int);
@@ -34,6 +34,6 @@ void window_draw_task_list(Window *p, int a, char *s)
         str_pad(s, p->w);
         str_ncopy(s + 0xA, buf, p->w);
         str_pad(s, p->w);
-        draw_text(s + 1, D_30EDCC, p->x + 1, p->y + 4 + i, 0, 0);
+        draw_text(s + 1, text_layer, p->x + 1, p->y + 4 + i, 0, 0);
     }
 }

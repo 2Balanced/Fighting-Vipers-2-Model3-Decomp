@@ -1,7 +1,8 @@
 /* FUNC 0x3277C 0x384 */
-extern int D_580BEC, D_580E78, D_11F04C;
-extern int D_580BC8[], D_580BD4[], D_580BF8[], D_580C00[], D_580C08[], D_580C1C[], D_580C2C[], D_580C3C[], D_580C6C[];
-extern int D_300144[];
+extern int jtag_other_chips, video_mode_bits, D_11F04C;
+extern int chip_texture_01[], chip_texture_10[], chip_polygon[], chip_pixel_0[], chip_video[],
+    chip_texture_00[], chip_pixel_1[], chip_texture_11[], chip_culling[];
+extern int jtag_mask_all[];
 extern void jtag_scan();
 extern void wait_vblank(void);
 extern void real3d_config_write(int, int, int);
@@ -21,21 +22,21 @@ void real3d_start(int x)
     real3d_config_write(0x10, 4, 0x80000000);
     wait_vblank();
     src[0] = 0xC;
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C6C);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_culling);
     src[0] = 0;
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580BF8);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_polygon);
     src[0] = 1;
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C00);
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C2C);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_pixel_0);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_pixel_1);
     src[0] = 1;
     if (D_11F04C & 0x200)
         src[0] = 0x40001;
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C1C);
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580BC8);
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580BD4);
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C3C);
-    D_580E78 = src[0] = 0x4000008;
-    jtag_scan(dst, src, D_300144, D_580BEC + 0x20, 0, 0, 8, 5, D_580C08);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_00);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_01);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_10);
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_11);
+    video_mode_bits = src[0] = 0x4000008;
+    jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_video);
     wait_vblank();
     wait_vblank();
     F_334DC(2, 0x7FFC, 4, 0x20000);

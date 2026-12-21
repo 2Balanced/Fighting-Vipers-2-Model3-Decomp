@@ -1,8 +1,8 @@
 /* FUNC 0x3BDB8 0xDC */
 #include "picture.h"
 
-extern Picture D_FFDE0004[];
-extern short D_30EDCC[], D_3111CC[], D_3139CC[], D_3159CC[];
+extern Picture CROM_PICTURES[];
+extern short text_layer[], layer_2[], layer_3[], layer_1[];
 extern int D_274640;
 
 /* Puts spaces where picture n was. */
@@ -14,20 +14,20 @@ void erase_picture(int n, short x, short y, short mode)
 
     switch (mode) {
     case 1:
-        p = D_3159CC;
+        p = layer_1;
         break;
     case 2:
-        p = D_3111CC;
+        p = layer_2;
         break;
     case 3:
-        p = D_3139CC;
+        p = layer_3;
         break;
     case 0:
     default:
-        p = D_30EDCC;
+        p = text_layer;
         break;
     }
-    s = D_FFDE0004[n].map;
+    s = CROM_PICTURES[n].map;
     w = s[0];
     h = s[1];
     p += y * 64 + x;

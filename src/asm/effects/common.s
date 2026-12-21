@@ -75,15 +75,15 @@ func    reflection_tex_coords
     return
 
 # Says where the textures of the next model lie: r3 and r4 are added to their x and y in steps of
-# 32, r5 is the half of the texture memory. Kept in D_581288, with bit 15 so that it counts.
+# 32, r5 is the half of the texture memory. Kept in texture_offset, with bit 15 so that it counts.
 # Nothing calls it: the other routines do the same in place.
 func    set_texture_offset
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     rlwimi  r2, r5, 14, 0x4000
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     blr
 
 # Kind 3 of the RAM objects: moves the texture over a model. From the polygons in the CROM (0x30)

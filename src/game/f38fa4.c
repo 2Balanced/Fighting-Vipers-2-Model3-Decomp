@@ -1,13 +1,12 @@
 /* FUNC 0x38FA4 0xEC */
-/* SYM D_FE10001C 0xFE10001C */
 extern unsigned int D_274314;
-extern volatile unsigned char D_FE10001C;
-extern int D_580E28;
+extern volatile unsigned char SYS_LED;
+extern int frame_count;
 extern unsigned char D_110B20;
-extern unsigned char D_580F00, D_580F01, D_580F02, D_580F03;
-extern unsigned int D_591D14;
-extern unsigned int D_58FD4C;
-extern unsigned char D_58FD99;
+extern unsigned char board_switches, board_switches_on, board_switches_off, switches_toggled;
+extern unsigned int debug_switches;
+extern unsigned int main_mode_mask;
+extern unsigned char sub_mode;
 
 extern void F_3B440(void);
 extern void read_inputs(void);
@@ -31,20 +30,20 @@ void game_frame(void)
 
     asm volatile ("mftb %0" : "=r" (t));
     D_274314 = t;
-    D_FE10001C = -D_580E28++;
+    SYS_LED = -frame_count++;
     F_3B440();
     read_inputs();
     if (D_110B20 != 1) {
-        D_580F03 = 0;
-        D_580F02 = 0;
-        D_580F01 = 0;
-        D_580F00 = 0;
-        D_591D14 = 0;
+        switches_toggled = 0;
+        board_switches_off = 0;
+        board_switches_on = 0;
+        board_switches = 0;
+        debug_switches = 0;
     }
     update_debug_switches();
     check_test_button();
     start_buttons_step();
-    if ((D_58FD4C & 0xC00) && D_58FD99 < 0x20) {
+    if ((main_mode_mask & 0xC00) && sub_mode < 0x20) {
         save_regs();
         main_state_step();
         restore_regs();

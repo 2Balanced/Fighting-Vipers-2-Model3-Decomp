@@ -1,7 +1,7 @@
 /* FUNC 0x60E8C 0xB4 */
 #include "book.h"
 
-extern unsigned char D_58FDB3;
+extern unsigned char adv_page;
 extern int D_274634;
 extern Settings D_120520;
 extern void draw_rankings(void);
@@ -12,7 +12,7 @@ extern void draw_super_ko_page(void);
 void adv_draw_page(void)
 {
     D_274634 = 0;
-    switch (D_58FDB3) {
+    switch (adv_page) {
     case 0:
         if (D_120520.survival)
             draw_survival_page();

@@ -1,7 +1,7 @@
 /* FUNC 0x5051C 0x9C */
 #include "task.h"
 
-extern unsigned int D_591D14;
+extern unsigned int debug_switches;
 extern int D_75164;
 extern Task *D_8CEFC[][6];
 
@@ -11,7 +11,7 @@ void tasks_update_times(void)
     int i;
     Task *s;
 
-    if (D_591D14 & 0x4000000)
+    if (debug_switches & 0x4000000)
         return;
     for (i = 0; i < D_75164; i++) {
         s = D_8CEFC[i][0];

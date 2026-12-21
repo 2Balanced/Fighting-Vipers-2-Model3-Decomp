@@ -1,7 +1,8 @@
 # How the work went
 
 Most of this file is about the C, which came first. The assembly, the tables and the text
-followed, and then names for the C functions; the last two sections are about them.
+followed, and then names, first for the C functions, then for the variables in memory. The last
+three sections are about them.
 
 Small functions were drafted by a language model running on a local PC, in four waves of
 growing size. Everything the model missed was then worked out one function at a time by
@@ -474,3 +475,84 @@ the function was right and the note on what it calls was wrong: `dma_copy` count
 In the rest it had misread the code, argued with itself, or didn't know what the code can't show: it
 took the fighters' names for portraits, and a timer that runs down for one that runs up. Each
 finding took a look at the code, but seldom more than a minute, so the review was worth it.
+
+
+## Names for the variables in memory (2026-12-20)
+
+The variables came next: 1,054 names made of addresses, for places in memory and for the registers
+of the board. Code reads 835 of them, 188 only stand in tables, and 31 belong to the board.
+
+| Now | |
+|---|---|
+| have a name of their own | 767 |
+| are a place inside a record or an array that has a name | 238 |
+| keep their address | 49 |
+
+Of the 49, 34 are written and never read. Two bytes of the saved options only go back there, six are
+numbers of a display node that only routines nobody calls would change, four are tested but never
+set, two are only shown in a debug window (as `light` and `test`), and one is always 3.
+
+**The list.** `D_5813F0` says where it is, `game_flags` doesn't. So `config/fvipers2/variables.txt`
+has the address, the name, the type and a line on what is in it, for 824 places, and the build, the
+tools and the map of the progress page take the addresses from there. The C files still declare the
+variables they use, each with the type its code needs: the compiler makes other code for a signed
+byte than for an unsigned one. Where the files differ, the list has the right type.
+
+**Where the names come from.** The debug windows show 175 of the variables with a label. 72 took the
+label as it stands (`vipers_rank`, `meteo_spd`, `kabe_mu`), 63 more contain it. The record of a task
+has the name of the task. For the others a script put together every place that reads or writes a
+variable, with the name and comment of the routine, the neighbours in memory, and the program's words
+for flags and states.
+
+The names went into 478 C files. In 38 of them the code changed too, because what looked like a
+variable of its own is a field of a record or a place in an array. Six of these had to be matched
+again.
+
+### How the names were checked
+
+Every entry was read again beside all its uses, twice, and then came scripts and random samples.
+All this changed 20 names. Most of them had been too general (`switches`, `pads`), three were wrong.
+
+| What | How much | Wrong or inexact |
+|---|---|---|
+| Variables picked at random, read in full | 284, in eleven rounds | 13 |
+| "Nothing reads it", beside the machine code | 62 notes | 1 |
+| Names and notes, beside the labels of the debug windows | 175 | none |
+| Bits, values, numbers and directions in the notes, beside the code | all | 8 |
+| Tests of a button in C, beside the comments | 30 files | 1 |
+| C functions, beside the variables they use | 509 | 1 function name, 1 field |
+| "Where it begins" and the like, beside arithmetic on the variable | 82 | 1 |
+| Second opinion of the local model | 720 variables | 1 name, 5 notes |
+
+Two mistakes were typical. One is a word that fits a single use: the place of a meteor was "where it
+begins", but the effect moves it there. The other is a number with two meanings: 0x200 is the kick in
+the word of the buttons, but up in the record of a pad, so RAXEL's other guitar was said to come with
+the kick button held. It is the stick.
+
+The names also showed what was wrong elsewhere. `lzss_set_output`, the small function behind the LZSS
+decoder, doesn't tell it where to write; it empties a list of the RAM objects, and is now called
+`ramobj_clear_dma_list`. And they showed more slips of the original (RESEARCH.md), such as a test that
+reads a byte as a half word.
+
+### The local model: a second opinion
+
+It was tried first on 107 variables whose meaning was known. For each it got every use, the words of
+the debug windows and the neighbours in memory, and gave a name, a description and how sure it was.
+84 answers were right, 8 half right, 13 wrong and 2 of no use. Of the 80 it was sure of, 71 were
+right.
+
+That is good, but not good enough for names that nobody checks. So the names were made without it, and
+it was asked about 720 others for comparison: 222 requests, 2.1 million tokens, 76 minutes (the trial
+took 33).
+
+| Its answers | Sure | Less sure | Unsure | All |
+|---|---|---|---|---|
+| say the same as the list | 272 | 155 | 19 | 446 |
+| half right, or vague | 25 | 59 | 26 | 110 |
+| wrong | 14 | 74 | 18 | 106 |
+| no idea | 0 | 1 | 29 | 30 |
+| no name here either | 0 | 1 | 27 | 28 |
+
+It chose exactly the same name 44 times. Where it was sure and wrong, it had mostly described the
+variable next to the right one. Every difference was looked up in the code. In one name and five notes
+it was the list that was wrong or inexact.

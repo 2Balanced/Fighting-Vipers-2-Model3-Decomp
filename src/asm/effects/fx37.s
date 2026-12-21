@@ -17,7 +17,7 @@ func    fx37_setup
     blr
 
 # When the scene is set up: clears the effect's state and the number of its objects, and puts
-# D_581768 and D_58176C at 1.0.
+# fx_x_scale and fx_y_scale at 1.0.
 func    fx37_init
     enter
     bl      save_regs
@@ -30,24 +30,24 @@ func    fx37_init
     stwu    r3, 4(r29)
     bdnz    .L_30D70
     li      r3, 0
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
     lfs     f1, FLT_1(0)
-    putf    f1, D_581768
-    putf    f1, D_58176C
+    putf    f1, fx_x_scale
+    putf    f1, fx_y_scale
     bl      restore_regs
     return
 
-# Each frame: in scene 9 of the demo (D_580DFC) puts up the objects, in scene 8 starts a change of
-# picture when it is time.
+# Each frame: in scene 9 of the demo (demo_scene_no) puts up the objects, in scene 8 starts a
+# change of picture when it is time.
 func    fx37_move
     enter
     bl      save_regs
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 9
     bne     .L_30DD0
     bl      fx37_fill_objects
 .L_30DD0:
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 8
     bne     .L_30DE4
     bl      fx37_start_wipe
@@ -57,7 +57,7 @@ func    fx37_move
 
 # Scene 8: starts a change of picture of kind 2 at frames 26 and 77.
 func    fx37_start_wipe
-    geth    r3, D_580DD2
+    geth    r3, demo_frame
     cmpwi   r3, 26
     beq     .L_30E10
     cmpwi   r3, 77
@@ -65,22 +65,22 @@ func    fx37_start_wipe
 .L_30E10:
     li      r4, 2
     li      r5, 0
-    puth    r4, D_5818D4
-    puth    r5, D_5818D6
+    puth    r4, wipe_kind
+    puth    r5, wipe_place
 .L_30E28:
     blr
 
-# Scene 9: puts up the D_5817FA objects of the list D_12EA60, each with its place, direction, size
-# and row of models.
+# Scene 9: puts up the fx_object_count objects of the list D_12EA60, each with its place,
+# direction, size and row of models.
 func    fx37_fill_objects
     addr    r28, D_12EA60
     mr      r29, r12
     li      r3, 0
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
 .L_30E44:
-    getb    r3, D_5817FA
+    getb    r3, fx_object_count
     addi    r3, r3, 1
-    putb    r3, D_5817FA
+    putb    r3, fx_object_count
     lfs     f1, 0(r28)
     lfs     f2, 4(r28)
     lfs     f3, 8(r28)
@@ -106,21 +106,21 @@ func    fx37_fill_objects
     bne-    .L_30E44
     blr
 
-# Draws the effect: in scene 8 of the demo (D_580DFC) the change of picture, in scene 9 the
+# Draws the effect: in scene 8 of the demo (demo_scene_no) the change of picture, in scene 9 the
 # objects.
 func    fx37_draw
     enter
     bl      save_regs
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 8
     bne     .L_30EE0
     bl      fx37_draw_wipe_2
 .L_30EE0:
-    getb    r3, D_580DFC
+    getb    r3, demo_scene_no
     cmpwi   r3, 9
     bne     .L_30F14
     mr      r29, r12
-    getb    r30, D_5817FA
+    getb    r30, fx_object_count
     cmpwi   r30, 0
     ble     .L_30F14
 .L_30F04:
@@ -132,12 +132,12 @@ func    fx37_draw
     bl      restore_regs
     return
 
-# Draws a change of picture of kind 1 or 3 (D_5818D4): the next model of its row, D_12EB38 or
+# Draws a change of picture of kind 1 or 3 (wipe_kind): the next model of its row, D_12EB38 or
 # D_12EB7C, 0.3 in front of the camera and with priority 3. At the end of the row the kind goes
 # back to 0. Called by the camera.
 func    fx37_draw_wipe
     enter
-    geth    r3, D_5818D4
+    geth    r3, wipe_kind
     cmpwi   r3, 0
     beq     .L_31038
     cmpwi   r3, 2
@@ -147,21 +147,21 @@ func    fx37_draw_wipe
     bne     .L_30F64
     addr    r4, D_12EB38
 .L_30F64:
-    geth    r5, D_5818D6
+    geth    r5, wipe_place
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_30F90
     li      r3, 0
-    puth    r3, D_5818D4
-    puth    r3, D_5818D6
+    puth    r3, wipe_kind
+    puth    r3, wipe_place
     b       .L_31038
 .L_30F90:
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
@@ -171,39 +171,39 @@ func    fx37_draw_wipe
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_31038
-    geth    r5, D_5818D6
+    geth    r5, wipe_place
     addi    r5, r5, 4
-    puth    r5, D_5818D6
+    puth    r5, wipe_place
 .L_31038:
     return
 
 # Draws a change of picture of kind 2 in the same way, with the row D_12EBC0.
 func    fx37_draw_wipe_2
     enter
-    geth    r3, D_5818D4
+    geth    r3, wipe_kind
     cmpwi   r3, 0
     beq     .L_31148
     cmpwi   r3, 2
     bne     .L_31148
     addr    r4, D_12EBC0
-    geth    r5, D_5818D6
+    geth    r5, wipe_place
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_310A0
     li      r3, 0
-    puth    r3, D_5818D4
-    puth    r3, D_5818D6
+    puth    r3, wipe_kind
+    puth    r3, wipe_place
     b       .L_31148
 .L_310A0:
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
@@ -213,12 +213,12 @@ func    fx37_draw_wipe_2
     addi    r3, r16, 0
     bl      pmg_draw_model
     bl      mtx_pop
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_31148
-    geth    r5, D_5818D6
+    geth    r5, wipe_place
     addi    r5, r5, 4
-    puth    r5, D_5818D6
+    puth    r5, wipe_place
 .L_31148:
     return
 
@@ -259,19 +259,19 @@ func    fx37_draw_object
 .L_311D4:
     return
 
-# Draws model r16 with place, angle and size from the variables D_58175C to D_58176C and D_5817F8,
+# Draws model r16 with place, angle and size from the variables fx_xpos to fx_y_scale and fx_ang,
 # as in fx06_draw_at_variables. Nothing calls it.
 func    fx37_draw_at_variables
     enter
     bl      mtx_push
-    getf    f29, D_58175C
-    getf    f30, D_581760
-    getf    f31, D_581764
-    geth    r17, D_5817F8
+    getf    f29, fx_xpos
+    getf    f30, fx_ypos
+    getf    f31, fx_zpos
+    geth    r17, fx_ang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getf    f1, D_581768
-    getf    f2, D_58176C
+    getf    f1, fx_x_scale
+    getf    f2, fx_y_scale
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     addi    r3, r16, 0

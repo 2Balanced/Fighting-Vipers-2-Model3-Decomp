@@ -7,7 +7,7 @@ register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern int D_580E28;
+extern int frame_count;
 extern int set_motion(unsigned short);
 extern ThrowCmd *find_move_command(unsigned short, unsigned char);
 extern void player_take_off(int, int), player_start_throw(ThrowCmd *);
@@ -175,7 +175,7 @@ void players_match_throws(void)
         ThrowCmd *r;
 
         if (a == 0x26 && b == 0x26) {
-            if (D_580E28 & 1) {
+            if (frame_count & 1) {
                 g = q;
                 g2 = p;
             }
@@ -200,7 +200,7 @@ void players_match_throws(void)
         ThrowCmd *r;
 
         if (a == 0x22 && b == 0x22) {
-            if (D_580E28 & 1) {
+            if (frame_count & 1) {
                 g = q;
                 g2 = p;
             }
@@ -232,7 +232,7 @@ void players_match_throws(void)
         ThrowCmd *r;
 
         if (a == 0x29 && b == 0x29) {
-            if (D_580E28 & 1) {
+            if (frame_count & 1) {
                 g = q;
                 g2 = p;
             }
@@ -253,7 +253,7 @@ void players_match_throws(void)
         ThrowCmd *r;
 
         if (a == 0x1E && b == 0x1E) {
-            if (D_580E28 & 1) {
+            if (frame_count & 1) {
                 g = q;
                 g2 = p;
             }
@@ -283,7 +283,7 @@ void players_match_throws(void)
         ThrowCmd *r;
 
         if (a == 0xC && b == 0xC) {
-            if (D_580E28 & 1) {
+            if (frame_count & 1) {
                 g = q;
                 g2 = p;
             }

@@ -2,9 +2,9 @@
 /* RODATA 0xA2570 */
 #include "skeleton.h"
 
-extern unsigned short *D_580D08, *D_580D00;
-extern unsigned char *D_580D0C;
-extern unsigned short D_580D04;
+extern unsigned short *unpack_counts, *unpack_times;
+extern unsigned char *unpack_kinds;
+extern unsigned short unpack_frames;
 extern Key *keys_take(int count);
 extern void key_unpack(int n, Key *v);
 
@@ -19,7 +19,7 @@ void curve_unpack(int *cnt, Key **out, int on)
     if (on != 0) {
         int k, a, b;
 
-        n = *D_580D08++;
+        n = *unpack_counts++;
         m = n + 2;
         *cnt = m;
         *out = keys_take(m);
@@ -33,7 +33,7 @@ void curve_unpack(int *cnt, Key **out, int on)
         if (*cnt & 3)
             k++;
         for (a = 0; a < k; a++) {
-            unsigned char c = *D_580D0C++;
+            unsigned char c = *unpack_kinds++;
 
             for (b = 3; b >= 0; b--) {
                 *p++ = c >> 6;
@@ -46,10 +46,10 @@ void curve_unpack(int *cnt, Key **out, int on)
         p++;
         v++;
         for (i = 0; i < n; i++, p++, v++) {
-            v->t = *D_580D00++ * (1.0 / 30.0);
+            v->t = *unpack_times++ * (1.0 / 30.0);
             key_unpack(*p, v);
         }
-        v->t = (D_580D04 - 1) * (1.0 / 30.0);
+        v->t = (unpack_frames - 1) * (1.0 / 30.0);
         key_unpack(*p, v);
     } else {
         *out = 0;

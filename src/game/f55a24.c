@@ -1,9 +1,9 @@
 /* FUNC 0x55A24 0x18 */
-extern int D_580D30, D_580D24;
+extern int first_queue_write, first_queue_read;
 
 /* Clears the queue that goes before the others. */
 void texture_queue_clear_first(void)
 {
-    D_580D30 = 0;
-    D_580D24 = 0;
+    first_queue_write = 0;
+    first_queue_read = 0;
 }

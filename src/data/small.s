@@ -17,7 +17,7 @@ entry   D_8CE90
 entry   D_8CE98
     .byte   13, 13, 14, 16, 18, 17, 15, 14, 16, 13, 14, 14, 17, 0, 0, 0
 
-# The same by the number of wins in a row (D_581438), for two players.
+# The same by the number of wins in a row (win_streak), for two players.
 # Used by sko_pick_picture.
 entry   D_8CEA8
     .byte   13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 17, 17, 17, 16, 16, 16

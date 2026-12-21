@@ -8,8 +8,8 @@ typedef struct {
 
 register Player *g asm("r14");
 
-extern unsigned char D_581452, D_58FDA3;
-extern int D_591D14;
+extern unsigned char round_end, sko_state;
+extern int debug_switches;
 extern Burst *D_872C8[];
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_translate(float, float, float);
@@ -23,7 +23,7 @@ void armor_draw_burst(void)
     short n;
     signed char i;
 
-    if (D_581452 == 3 && D_58FDA3 > 3)
+    if (round_end == 3 && sko_state > 3)
         return;
     if (g->burst == 0)
         return;
@@ -47,7 +47,7 @@ void armor_draw_burst(void)
         mtx_pop();
     }
     mtx_pop();
-    if (!(D_591D14 & 0x4000000) && (g->flag & 0x10000)) {
+    if (!(debug_switches & 0x4000000) && (g->flag & 0x10000)) {
         i++;
         if (i > 0x3F) {
             g->burst_frame = 0;

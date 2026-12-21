@@ -2,12 +2,12 @@
 extern void name_entry_init(void);
 extern void name_entry_input(void);
 extern void name_entry_show(void);
-extern unsigned char D_58FD9B;
+extern unsigned char sub_mode_request;
 
 /* Runs the state of the name entry. */
 void name_entry_run(void)
 {
-    switch (D_58FD9B) {
+    switch (sub_mode_request) {
     case 0: name_entry_init(); break;
     case 1: name_entry_input(); break;
     case 2: name_entry_show(); break;

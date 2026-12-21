@@ -1,7 +1,7 @@
 /* FUNC 0x5CC4C 0x80 */
 /* DATA 0x27963F */
 extern char D_277EA4[], D_2780A4[];
-extern unsigned int D_58FD54;
+extern unsigned int mode_timer;
 extern void load_tile_colors(char *, int);
 
 unsigned char D_27963F = 0;
@@ -12,7 +12,7 @@ void flicker_course_colors(void)
 {
     char *tbl[2] = { D_277EA4, D_2780A4 };
 
-    if ((D_58FD54 & 3) == 0)
+    if ((mode_timer & 3) == 0)
         D_27963F++;
     load_tile_colors(tbl[D_27963F & 1], 0x1a);
 }

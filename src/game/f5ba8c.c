@@ -1,5 +1,5 @@
 /* FUNC 0x5BA8C 0x64 */
-extern unsigned char D_58FD98;
+extern unsigned char main_mode;
 extern void *D_7511C, *D_75120;
 extern void load_fight_tiles(void);
 extern void load_fighter_name_tiles(void *, void *);
@@ -12,7 +12,7 @@ void send_fight_tiles(void)
     void *a = D_7511C;
     void *b = D_75120;
 
-    switch (D_58FD98) {
+    switch (main_mode) {
     case 6:
     case 7:
         load_fight_tiles();

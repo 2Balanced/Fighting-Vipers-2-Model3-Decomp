@@ -9,9 +9,9 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Coli *D_75124;
-extern Vec3 D_58172C;
-extern float D_5813E8;
-extern unsigned char D_580F00;
+extern Vec3 scratch_vec;
+extern float stage_gravity;
+extern unsigned char board_switches;
 extern const WallJump D_A1970[16];
 extern int set_motion(unsigned short);
 extern void F_4B35C(void), wall_jump_climb(void), wall_jump_aim(void);
@@ -72,7 +72,7 @@ void jump_off_wall(void)
                     x = -lim;
                 else
                     x = lim;
-                if (D_580F00 & 0x80) {
+                if (board_switches & 0x80) {
                     if (z > lim)
                         while (1) ;
                 }
@@ -84,7 +84,7 @@ void jump_off_wall(void)
                     z = -lim;
                 else
                     z = lim;
-                if (D_580F00 & 0x80) {
+                if (board_switches & 0x80) {
                     if (x > lim)
                         while (1) ;
                 }
@@ -172,8 +172,8 @@ void jump_off_wall(void)
             a = g->sankaku_pos.x;
             b = g->sankaku_pos.y;
             c = g->sankaku_pos.z;
-            a += D_58172C.x;
-            c += D_58172C.y;
+            a += scratch_vec.x;
+            c += scratch_vec.y;
             b += g->sankaku_up * u;
             g->pos.x = a;
             g->pos.y = b;
@@ -187,9 +187,9 @@ void jump_off_wall(void)
     case 4:
         if (g->action_arg & 0x2000000) {
             set_motion(g->action.h[1]);
-            g->gravity = D_5813E8;
+            g->gravity = stage_gravity;
             g->ground_y = 0;
-            g->spd.y = D_5813E8 * 3.0f * g->jump_weight;
+            g->spd.y = stage_gravity * 3.0f * g->jump_weight;
             k = frames_to_land(g->land_height);
             g->air_time = (k - 3) * 2;
             g->sankaku_step = 5;

@@ -5,8 +5,8 @@
 
 register Coli *cur asm("r12");
 
-extern float D_274950, D_274954, D_5813F8;
-extern unsigned char D_58FDA3;
+extern float D_274950, D_274954, stage_x;
+extern unsigned char sko_state;
 extern void player_move_by(Player *, float, float, float);
 extern void player_slide_on_wall(Player *, float *, float *);
 
@@ -26,15 +26,15 @@ void player_push_from_wall(Player *p)
             p->wall_stop = 0;
             player_move_by(p, p->coli_wall.x, p->coli_wall.y, p->coli_wall.z);
         }
-        if (!(p->wall_stop & 2) && D_58FDA3 == 0) {
+        if (!(p->wall_stop & 2) && sko_state == 0) {
             top = D_274950;
             hi = top + 0.2;
-            lim = D_5813F8 + D_274954;
+            lim = stage_x + D_274954;
             out = lim + 0.2;
             lo = top - 0.2;
             if (y < hi && y > top) {
                 if (ax < out && az < out) {
-                    if (ax > D_5813F8 || az > D_5813F8) {
+                    if (ax > stage_x || az > stage_x) {
                         p->wall_stop |= 2;
                         p->follow_kind = 0x1F;
                         p->follow_move = 0x7A6;
@@ -71,14 +71,14 @@ void player_push_from_wall(Player *p)
                 step = 0.05f;
                 q = p->points;
                 for (i = 0; i < 28; i++, q++) {
-                    if ((p->touch & 5) && __builtin_fabs(q->z) - 0.1 < D_5813F8) {
+                    if ((p->touch & 5) && __builtin_fabs(q->z) - 0.1 < stage_x) {
                         if (p->touch & 1)
                             p->pos.z -= step;
                         if (p->touch & 4)
                             p->pos.z += step;
                         break;
                     }
-                    if ((p->touch & 0xA) && __builtin_fabs(q->x) - 0.1 < D_5813F8) {
+                    if ((p->touch & 0xA) && __builtin_fabs(q->x) - 0.1 < stage_x) {
                         if (p->touch & 2)
                             p->pos.x += step;
                         if (p->touch & 8)

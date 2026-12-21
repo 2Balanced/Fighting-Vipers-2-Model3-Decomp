@@ -1,7 +1,7 @@
 /* FUNC 0x6AB98 0x9C */
 /* RODATA 0xB24F8 */
 
-extern char D_580B44[];
+extern char entry_name[];
 
 /* Whether the name is one of four that are replaced by FV2. */
 int name_is_rude(void)
@@ -10,7 +10,7 @@ int name_is_rude(void)
     unsigned char i;
 
     for (i = 0; i < 4; i++)
-        if (D_580B44[0] == buf[i][0] && D_580B44[1] == buf[i][1] && D_580B44[2] == buf[i][2])
+        if (entry_name[0] == buf[i][0] && entry_name[1] == buf[i][1] && entry_name[2] == buf[i][2])
             return 1;
     return 0;
 }

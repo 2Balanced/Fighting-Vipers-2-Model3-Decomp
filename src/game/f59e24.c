@@ -1,9 +1,9 @@
 /* FUNC 0x59E24 0x4C0 */
 /* RODATA 0xB0F60 */
 /* DATA 0x279624 */
-extern unsigned char D_279640, D_120554, D_581453, D_581454, D_581455, D_581456;
-extern unsigned char D_581896[], D_581897[];
-extern int D_58142C, D_5813F0, D_5819F8, D_58FD50;
+extern unsigned char D_279640, D_120554, round_winner, rounds_won_1, rounds_won_2, round_no;
+extern unsigned char round_results[];
+extern int rounds_to_win, game_flags, vblank_count, sub_mode_mask;
 extern void draw_picture(int, int, int, int);
 
 unsigned short D_279624 = 0x0000;
@@ -18,9 +18,9 @@ void draw_round_marks(void)
     unsigned short x1 = 0x19, x2 = 0x23;
     unsigned short i;
 
-    if (D_58FD50 & 0x20000) {
-        if (D_5819F8 & 3) {
-            switch (D_581453) {
+    if (sub_mode_mask & 0x20000) {
+        if (vblank_count & 3) {
+            switch (round_winner) {
             case 0:
                 D_279624++;
                 break;
@@ -37,22 +37,22 @@ void draw_round_marks(void)
         D_279626 = 0;
         D_279624 = 0;
     }
-    for (i = 0; i < D_58142C; i++)
+    for (i = 0; i < rounds_to_win; i++)
         draw_picture(0xA, 0x19 - i * 2, 7, 0);
-    for (i = 0; i < D_58142C; i++)
+    for (i = 0; i < rounds_to_win; i++)
         draw_picture(0xA, i * 2 + 0x23, 7, 0);
     if (D_120554 == 0) {
-        if (D_581454 != 0) {
-            for (i = 0; i < D_581454; i++)
+        if (rounds_won_1 != 0) {
+            for (i = 0; i < rounds_won_1; i++)
                 draw_picture(a[D_279624], 0x19 - i * 2, 7, 0);
         }
-        if (D_581455 != 0) {
-            for (i = 0; i < D_581455; i++)
+        if (rounds_won_2 != 0) {
+            for (i = 0; i < rounds_won_2; i++)
                 draw_picture(a[D_279626], i * 2 + 0x23, 7, 0);
         }
-    } else if (D_581454 != 0 || D_581455 != 0) {
-        for (i = 0; i < D_581456; i++) {
-            switch (D_581897[i]) {
+    } else if (rounds_won_1 != 0 || rounds_won_2 != 0) {
+        for (i = 0; i < round_no; i++) {
+            switch (round_results[i + 1]) {
             case 1:
                 draw_picture(a[D_279624], x1, 7, 0);
                 x1 -= 2;
@@ -77,10 +77,10 @@ void draw_round_marks(void)
                 break;
             }
         }
-        if ((D_5813F0 & 0x8000000) && D_279640 == 1) {
+        if ((game_flags & 0x8000000) && D_279640 == 1) {
             draw_picture(0xA, x1 + 2, 7, 0);
             draw_picture(0xA, x2 - 2, 7, 0);
-            D_581896[D_581456] = 0;
+            round_results[round_no] = 0;
             D_279640 = 0;
         }
     }

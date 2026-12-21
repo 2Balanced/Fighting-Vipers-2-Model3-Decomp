@@ -2,15 +2,15 @@
 #include "book.h"
 
 extern Bookkeeping D_11F024;
-extern unsigned char D_4836FF[];
-extern int D_580E28;
+extern unsigned char stage_used[];
+extern int frame_count;
 
 /* All stages may come up again: 1 marks the ones that may not. Stage 4 is free only now and then,
    and only once KUHN has been found. */
 void random_stages_reset(void)
 {
     int i;
-    unsigned char *p = D_4836FF;
+    unsigned char *p = stage_used;
 
     for (i = 0; i <= 26; i++, p++) {
         switch (i) {
@@ -20,7 +20,7 @@ void random_stages_reset(void)
             *p = 1;
             break;
         case 4:
-            if (D_11F024.kuhn_found != 0 && (D_580E28 & 7) == 0)
+            if (D_11F024.kuhn_found != 0 && (frame_count & 7) == 0)
                 *p = 0;
             else
                 *p = 1;

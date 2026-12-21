@@ -2,7 +2,7 @@
 /* RODATA 0xB0E98 */
 #include "player.h"
 
-extern unsigned char D_58FD9F;
+extern unsigned char stage_no;
 extern int find_obstacle(float, float);
 extern int find_breakable(float, float);
 
@@ -17,7 +17,7 @@ void player_meet_obstacles(Player *o)
     if (o->flag & 8)
         return;
     if (find_obstacle(x, z) >= 0) {
-        if (D_58FD9F == 5) {
+        if (stage_no == 5) {
             o->spd.x = 0.0f;
             o->spd.z = 0.0f;
         } else {

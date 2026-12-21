@@ -45,6 +45,7 @@ const byName = new Map(units.map(u => [u.name, u]));
 const users = P.symbols.map(() => []);
 for (const u of units) for (const s of u.uses) users[s].push(u.i);
 const symbolIndex = new Map(P.symbols.map((s, i) => [s, i]));
+const symbolAt = new Map(P.places.map((a, i) => [a, i]));                 // variables and tables by address
 const unitAt = a => {
   let lo = 0, hi = units.length - 1;
   while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (units[mid].start <= a) lo = mid; else hi = mid - 1; }
@@ -414,7 +415,7 @@ function stateOf(u) {
 const KIND = u => u.kind === FUNC ? (CATS[u.cat].unit === "routine" ? "Assembly routine" : "Function") : u.kind === TABLE ? "Data between routines"
   : u.kept ? "Table file" : "Data";
 const chipTo = u => el("button", { type: "button", class: "chip", title: `${hex(u.start)}, ${bytes(u.size)}`, onclick: () => select(u.i) }, u.name);
-const chipSymbol = s => el("button", { type: "button", class: "chip", title: `Used by ${plural(users[s].length, "function")}: show them`,
+const chipSymbol = s => el("button", { type: "button", class: "chip", title: `${P.places[s] === null ? "" : `${hex(P.places[s])}, `}used by ${plural(users[s].length, "function")}: show them`,
   onclick: () => set({ query: P.symbols[s], part: "code", show: "all" }) }, P.symbols[s]);
 function chips(title, items, make, none) {
   const box = el("div", { class: "chips" }), LIMIT = 24;
@@ -658,10 +659,10 @@ function drawChart() {
   drawChart.mark();
 }
 function drawHistoryTable() {
-  const head = ["Date", "Build", "Functions in C", "Routines in assembly", ...SERIES.map(s => s.name), "Real names"];
+  const head = ["Date", "Build", "Functions in C", "Routines in assembly", ...SERIES.map(s => s.name), "Named functions", "Named variables"];
   $("history-table").replaceChildren(el("thead", {}, el("tr", {}, ...head.map((t, i) => el("th", { scope: "col", class: i > 1 ? "num" : "" }, t)))),
     el("tbody", {}, ...HISTORY.map(e => el("tr", {}, ...[moment.format(new Date(e.date)), nameOf(e), int(e.game[0] + e.libc[0]), int(e.asm[0] + e.boot[0]),
-      ...SERIES.map(s => share(s.value(e))), int(e.named)].map((t, i) => el("td", { class: i > 1 ? "num" : "" }, t))))));
+      ...SERIES.map(s => share(s.value(e))), int(e.named), int(e.variables ?? 0)].map((t, i) => el("td", { class: i > 1 ? "num" : "" }, t))))));
 }
 
 // ---- replay ------------------------------------------------------------------------------
@@ -695,7 +696,8 @@ function drawTime() {
 // ---- filters, address bar, theme -----------------------------------------------------------
 function filter() {
   const q = state.query.trim(), low = q.toLowerCase(), show = SHOW.find(s => s[0] === state.show)[2];
-  const symbol = symbolIndex.get(q), digits = /^(?:0x)?([0-9a-f]{3,6})$/i.exec(q), address = digits ? parseInt(digits[1], 16) : -1;
+  const digits = /^(?:0x|[DF]_)?([0-9a-f]{3,8})$/i.exec(q), address = digits ? parseInt(digits[1], 16) : -1;
+  const symbol = symbolIndex.get(q) ?? symbolAt.get(address);
   const holder = address >= 0 ? holding(address)?.i : -1;
   const using = symbol !== undefined ? new Set(users[symbol]) : null;
   for (const u of units) {

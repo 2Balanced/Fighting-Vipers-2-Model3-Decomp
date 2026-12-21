@@ -37,7 +37,7 @@ func    fx22_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x14000
     and.    r0, r2, r3                      # REPLAY_INT, VIC_INT
     beq     .L_2BDEC
@@ -105,7 +105,7 @@ func    fx22_step_object
     li      r5, 143
     bl      texture_send_vrom
     lhz     r3, 2(r29)
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2BF4C
     cmpwi   r3, 7
@@ -130,7 +130,7 @@ func    fx22_step_object
 func    fx22_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2BF8C
     mr      r29, r12
@@ -177,7 +177,7 @@ func    fx22_draw_flames
     li      r3, 0xEE7
 .L_2C030:
     lwz     r7, 4(r29)
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2C04C
     addi    r7, r7, 1

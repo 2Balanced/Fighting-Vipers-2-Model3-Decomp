@@ -12,20 +12,20 @@
 
 # Seeds the second random generator with the frame counter. Nothing calls it.
 func    rand2_seed
-    addr    r4, D_580E28
+    addr    r4, frame_count
     lwz     r3, 0(r4)
-    addr    r4, D_5814AC
+    addr    r4, rand2_state
     stw     r3, 0(r4)
     blr
 
 # The second random generator, as in the C library: 0 to 32767. r3 is the state to go on from.
 # Nothing calls it.
 func    rand2
-    addr    r6, D_5814AC
+    addr    r6, rand2_state
     stw     r3, 0(r6)
     li32    r3, 0x41C64E6D
     li      r4, 0x3039
-    addr    r6, D_5814AC
+    addr    r6, rand2_state
     lwz     r5, 0(r6)
     mullw   r3, r5, r3
     add     r3, r3, r4
@@ -38,7 +38,7 @@ func    rand2
 # points at, somewhere in the first 64 KB of the program; its last bits choose one of eight
 # multipliers and one of four additions.
 func    rand_seed
-    getw    r3, D_580E28
+    getw    r3, frame_count
     rlwinm  r4, r3, 2, 0x1C
     rlwinm  r5, r3, 1, 0x6
     rlwinm  r3, r3, 0, 0xFFFF
@@ -47,38 +47,38 @@ func    rand_seed
     lwz     r3, 0(r3)
     lwzx    r4, r4, r6
     lhzx    r5, r5, r7
-    putw    r3, D_5814CC
-    putw    r4, D_5814D0
-    puth    r5, D_5814D4
+    putw    r3, rand_state
+    putw    r4, rand_factor
+    puth    r5, rand_add
     blr
 
 # Seeds the random generator so that it always gives the same numbers. Nothing calls it.
 func    rand_seed_fixed
     li      r3, 1
     li32    r4, 0x5D588B65
-    putw    r3, D_5814CC
-    putw    r4, D_5814D0
-    puth    r3, D_5814D4
+    putw    r3, rand_state
+    putw    r4, rand_factor
+    puth    r3, rand_add
     blr
 
 # Random number from 0 to 32767.
 func    rand_next
-    getw    r3, D_5814CC
-    getw    r2, D_5814D0
+    getw    r3, rand_state
+    getw    r2, rand_factor
     mullw   r3, r3, r2
-    geth    r2, D_5814D4
+    geth    r2, rand_add
     add     r3, r3, r2
-    putw    r3, D_5814CC
+    putw    r3, rand_state
     rlwinm  r3, r3, 16, 0x7FFF
     blr
 
 # The same, always with the multiplier of rand_seed_fixed. Nothing calls it.
 func    rand_next_fixed
-    getw    r3, D_5814CC
+    getw    r3, rand_state
     li32    r2, 0x5D588B65
     mullw   r3, r3, r2
     addi    r3, r3, 1
-    putw    r3, D_5814CC
+    putw    r3, rand_state
     rlwinm  r3, r3, 16, 0x7FFF
     blr
 

@@ -5,14 +5,14 @@
 #include "pad.h"
 
 extern Camera *D_7515C;
-extern signed char D_580B49[], D_580B48;
-extern unsigned char D_58FD9B, D_58145A;
-extern signed char D_580B4C[];
-extern short D_580B52, D_580B50;
-extern short D_580B5C[], D_580B54[];
-extern float D_580B70;
-extern int D_58FD54;
-extern Pad D_3179CC[];
+extern signed char name_letter_step[], name_letter_no;
+extern unsigned char sub_mode_request, who_plays;
+extern signed char name_letters[];
+extern short name_cube_ystep, name_cube_xstep;
+extern short name_cube_yang[], name_cube_xang[];
+extern float name_cube_slide;
+extern int mode_timer;
+extern Pad player_pads[];
 extern const TurningLetter D_B2230[];
 extern void name_cube_draw(void), name_cube_done(void);
 extern void pmg_push_state(void), pmg_pop_state(void);
@@ -34,26 +34,26 @@ void name_cube_init(void)
     p->yang = 0;
     p->view_ang = 0x2000;
     p->cam_mode = 0;
-    D_580B49[0] = 0;
-    D_580B48 = 0;
-    D_580B52 = 0;
-    D_580B50 = 0;
+    name_letter_step[0] = 0;
+    name_letter_no = 0;
+    name_cube_ystep = 0;
+    name_cube_xstep = 0;
     p->pos.x = 0.0f;
     p->pos.y = 1.0f;
     p->pos.z = 5.0f;
-    D_580B5C[0] = 0;
-    D_580B54[0] = 0;
-    D_580B4C[0] = 1;
-    D_58FD9B = 1;
+    name_cube_yang[0] = 0;
+    name_cube_xang[0] = 0;
+    name_letters[0] = 1;
+    sub_mode_request = 1;
 }
 
 /* The older name entry: turns the cubes with the stick and takes the letters. */
 void name_cube_input(void)
 {
     int lo = 0, hi = 0;
-    int n = D_58145A != 1;
+    int n = who_plays != 1;
 
-    switch (D_580B48) {
+    switch (name_letter_no) {
     case 0:
         lo = 1;
         hi = 0x1E;
@@ -68,65 +68,65 @@ void name_cube_input(void)
         hi = 0x1F;
         break;
     }
-    if (D_580B54[D_580B48] == 0) {
-        if (D_3179CC[n].held & 0x200) {
-            D_580B50 = -0x1000;
-            D_580B49[0] = -1;
-        } else if (D_3179CC[n].held & 0x100) {
-            D_580B50 = 0x1000;
-            D_580B49[0] = 1;
-        } else if (D_3179CC[n].held & 0x800) {
-            D_580B52 = -0x1000;
-            D_580B49[0] = -1;
-        } else if (D_3179CC[n].held & 0x400) {
-            D_580B52 = 0x1000;
-            D_580B49[0] = 1;
+    if (name_cube_xang[name_letter_no] == 0) {
+        if (player_pads[n].held & 0x200) {
+            name_cube_xstep = -0x1000;
+            name_letter_step[0] = -1;
+        } else if (player_pads[n].held & 0x100) {
+            name_cube_xstep = 0x1000;
+            name_letter_step[0] = 1;
+        } else if (player_pads[n].held & 0x800) {
+            name_cube_ystep = -0x1000;
+            name_letter_step[0] = -1;
+        } else if (player_pads[n].held & 0x400) {
+            name_cube_ystep = 0x1000;
+            name_letter_step[0] = 1;
         }
     }
-    D_580B54[D_580B48] += D_580B50;
-    if (D_580B54[D_580B48] == 0x4000 || D_580B54[D_580B48] == -0x4000) {
-        D_580B54[D_580B48] += 0x8000;
-        D_580B4C[D_580B48] += D_580B49[0];
-        if (D_580B4C[D_580B48] < lo)
-            D_580B4C[D_580B48] = hi;
-        if (D_580B4C[D_580B48] > hi)
-            D_580B4C[D_580B48] = lo;
-        D_580B49[0] = 0;
-    } else if (D_580B54[D_580B48] == 0)
-        D_580B50 = 0;
-    D_580B5C[D_580B48] += D_580B52;
-    if (D_580B5C[D_580B48] == 0x4000 || D_580B5C[D_580B48] == -0x4000) {
-        D_580B5C[D_580B48] += 0x8000;
-        D_580B4C[D_580B48] += D_580B49[0];
-        if (D_580B4C[D_580B48] < lo)
-            D_580B4C[D_580B48] = hi;
-        if (D_580B4C[D_580B48] > hi)
-            D_580B4C[D_580B48] = lo;
-        D_580B49[0] = 0;
-    } else if (D_580B5C[D_580B48] == 0)
-        D_580B52 = 0;
+    name_cube_xang[name_letter_no] += name_cube_xstep;
+    if (name_cube_xang[name_letter_no] == 0x4000 || name_cube_xang[name_letter_no] == -0x4000) {
+        name_cube_xang[name_letter_no] += 0x8000;
+        name_letters[name_letter_no] += name_letter_step[0];
+        if (name_letters[name_letter_no] < lo)
+            name_letters[name_letter_no] = hi;
+        if (name_letters[name_letter_no] > hi)
+            name_letters[name_letter_no] = lo;
+        name_letter_step[0] = 0;
+    } else if (name_cube_xang[name_letter_no] == 0)
+        name_cube_xstep = 0;
+    name_cube_yang[name_letter_no] += name_cube_ystep;
+    if (name_cube_yang[name_letter_no] == 0x4000 || name_cube_yang[name_letter_no] == -0x4000) {
+        name_cube_yang[name_letter_no] += 0x8000;
+        name_letters[name_letter_no] += name_letter_step[0];
+        if (name_letters[name_letter_no] < lo)
+            name_letters[name_letter_no] = hi;
+        if (name_letters[name_letter_no] > hi)
+            name_letters[name_letter_no] = lo;
+        name_letter_step[0] = 0;
+    } else if (name_cube_yang[name_letter_no] == 0)
+        name_cube_ystep = 0;
     name_cube_draw();
-    if (D_58FD54 <= 0x80)
+    if (mode_timer <= 0x80)
         name_cube_done();
-    if (D_3179CC[n].pressed & 0xE0) {
-        switch (D_B2230[D_580B4C[D_580B48]].model) {
+    if (player_pads[n].pressed & 0xE0) {
+        switch (D_B2230[name_letters[name_letter_no]].model) {
         case 0x125C:
-            D_580B48--;
+            name_letter_no--;
             break;
         case 0x12C4:
             name_cube_done();
             break;
         default:
-            D_580B54[D_580B48] = D_580B5C[D_580B48] = 0;
-            D_580B50 = D_580B52 = 0;
-            D_580B48++;
-            D_580B54[D_580B48] = D_580B5C[D_580B48] = 0;
-            D_580B4C[D_580B48] = D_580B48 == 3 ? 0x1E : D_580B4C[D_580B48 - 1];
+            name_cube_xang[name_letter_no] = name_cube_yang[name_letter_no] = 0;
+            name_cube_xstep = name_cube_ystep = 0;
+            name_letter_no++;
+            name_cube_xang[name_letter_no] = name_cube_yang[name_letter_no] = 0;
+            name_letters[name_letter_no] = name_letter_no == 3 ? 0x1E : name_letters[name_letter_no - 1];
             break;
         }
-    } else if (D_3179CC[n].pressed & 0x10) {
-        if (D_580B48 > 0)
-            D_580B48--;
+    } else if (player_pads[n].pressed & 0x10) {
+        if (name_letter_no > 0)
+            name_letter_no--;
     }
 }
 
@@ -143,23 +143,23 @@ void name_cube_show(void)
     pmg_new_node();
     mtx_push();
     i = 0;
-    if (D_580B70 <= 0.0)
-        D_580B70 += 0.01;
-    while (i <= D_580B48) {
+    if (name_cube_slide <= 0.0)
+        name_cube_slide += 0.01;
+    while (i <= name_letter_no) {
         mtx_identity();
         switch (i) {
         case 0:
-            mtx_translate(D_580B70 - 1.0, 1.0f, 0);
+            mtx_translate(name_cube_slide - 1.0, 1.0f, 0);
             break;
         case 1:
-            mtx_translate(D_580B70 + 0.0, 1.0f, 0);
+            mtx_translate(name_cube_slide + 0.0, 1.0f, 0);
             break;
         case 2:
-            mtx_translate(D_580B70 + 1.0, 1.0f, 0);
+            mtx_translate(name_cube_slide + 1.0, 1.0f, 0);
             break;
         }
         mtx_turn_y(-0x8000);
-        pmg_draw_model(D_B2230[D_580B4C[i]].model);
+        pmg_draw_model(D_B2230[name_letters[i]].model);
         i++;
     }
     mtx_pop();

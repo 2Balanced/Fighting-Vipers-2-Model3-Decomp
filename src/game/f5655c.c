@@ -1,12 +1,12 @@
 /* FUNC 0x5655C 0x250 */
 /* The decoder of Okumura's LZSS.C, made to stop after a time slice and go on
-   in the next call; lzss_set_output after it sets the output address. */
+   in the next call; after it a small function for the RAM objects. */
 extern int D_2750BC, D_2750C0, D_2750C4;
-extern unsigned char D_33E504[];
-extern unsigned char *D_580D18, *D_580D1C, *D_580D3C, D_3C2D84[];
-extern int D_580D14, D_580D28;
-extern unsigned int D_580D2C;
-extern unsigned char D_58FDBB;
+extern unsigned char lzss_window[];
+extern unsigned char *lzss_src, *lzss_dst, *ramobj_dma_end, ramobj_dma_list[];
+extern int lzss_left, lzss_ring_pos;
+extern unsigned int lzss_flags;
+extern unsigned char load_in_spare_time;
 extern int frame_time_us(void);
 
 #define GETC(c) { c = *src++; if (--n == 0) break; }
@@ -23,15 +23,15 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
         src++;
         dst++;
         for (i = 0; i < 0xFEE; i++)
-            D_33E504[i] = 0;
+            lzss_window[i] = 0;
         r = 0xFEE;
         flags = 0;
     } else {
-        src = D_580D18;
-        n = D_580D14;
-        dst = D_580D1C;
-        flags = D_580D2C;
-        r = D_580D28;
+        src = lzss_src;
+        n = lzss_left;
+        dst = lzss_dst;
+        flags = lzss_flags;
+        r = lzss_ring_pos;
     }
     for (;;) {
         unsigned int j, k;
@@ -44,7 +44,7 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
         if (flags & 1) {
             GETC(c);
             *dst++ = c;
-            D_33E504[r++] = c;
+            lzss_window[r++] = c;
             r &= 0xFFF;
         } else {
             GETC(i);
@@ -52,19 +52,19 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
             i |= (j & 0xF0) << 4;
             j = (j & 0xF) + 2;
             for (k = 0; k <= j; k++) {
-                c = D_33E504[(i + k) & 0xFFF];
+                c = lzss_window[(i + k) & 0xFFF];
                 *dst++ = c;
-                D_33E504[r++] = c;
+                lzss_window[r++] = c;
                 r &= 0xFFF;
             }
         }
-        if (D_58FDBB == 0 || (frame_time_us(), frame_time_us() <= 0x40C8))
+        if (load_in_spare_time == 0 || (frame_time_us(), frame_time_us() <= 0x40C8))
             continue;
-        D_580D18 = src;
-        D_580D14 = n;
-        D_580D1C = dst;
-        D_580D2C = flags;
-        D_580D28 = r;
+        lzss_src = src;
+        lzss_left = n;
+        lzss_dst = dst;
+        lzss_flags = flags;
+        lzss_ring_pos = r;
         D_2750C0 = 0;
         D_2750BC = 1;
         D_2750C4++;
@@ -74,8 +74,9 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
     D_2750BC = 0;
 }
 
-/* Sets another place for what lzss_unpack writes. Nothing calls it. */
-void lzss_set_output(void)
+/* Empties the list of RAM objects for the DMA. Nothing calls it: ramobj and ramobj_step (src/asm/parts.s)
+   do it themselves. */
+void ramobj_clear_dma_list(void)
 {
-    D_580D3C = D_3C2D84;
+    ramobj_dma_end = ramobj_dma_list;
 }

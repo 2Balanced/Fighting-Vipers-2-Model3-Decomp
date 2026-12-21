@@ -6,7 +6,7 @@ extern Window *D_79F58[];
 extern unsigned int D_11F020;
 extern int D_27437C;
 extern char *D_2742F0, *D_2742F4;
-extern char D_30E0CC[];
+extern char window_title[];
 extern int sprintf(char *, const char *, ...);
 extern int windows_count_open(void);
 extern void window_draw_front(Window *), window_draw_back(void *);
@@ -19,7 +19,7 @@ void windows_draw(void)
     Window *o;
 
     if (D_27437C != 0) {
-        sprintf(D_30E0CC, "%s.%s", D_2742F0, D_2742F4);
+        sprintf(window_title, "%s.%s", D_2742F0, D_2742F4);
         k = windows_count_open();
         for (i = 1; i <= k; i++) {
             for (j = 0; j < n; j++) {

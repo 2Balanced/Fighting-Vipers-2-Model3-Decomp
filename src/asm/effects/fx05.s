@@ -91,14 +91,14 @@ func    fx05_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_26364
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_263A4
 .L_26364:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_263A4
     getw    r14, D_7511C
@@ -126,7 +126,7 @@ func    fx05_draw_flash
     lwzx    r16, r16, r4
     cmpwi   r16, -1
     beq     .L_26468
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2640C
     addi    r4, r4, 4

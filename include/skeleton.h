@@ -50,7 +50,7 @@ typedef struct Node {
     struct Node *parent;                /* 0xA0 */
 } Node;                                 /* 0xA4 */
 
-/* A motion with its keys packed (D_FF980008, by number from 1 on). */
+/* A motion with its keys packed (CROM_MOTIONS, by number from 1 on). */
 typedef struct {
     unsigned short *length;             /* 0x0 in frames */
     unsigned short *bones;              /* 0x4 for each bone with keys its number, then a bit for each of its curves
@@ -77,7 +77,8 @@ typedef struct Object {
     float mtx[4][12];                   /* 0x24 */
 } Object;                               /* 0xE4 */
 
-/* What the debug window MOT_TEST shows, for each fighter (D_3179EC, D_3179F8). */
+/* What the debug window MOT_TEST shows, for each fighter (mot_test_1,
+   mot_test_2). */
 typedef struct {
     float frame;                        /* 0x0 */
     unsigned int motion;                /* 0x4 its number */

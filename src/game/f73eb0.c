@@ -3,7 +3,7 @@
 
 extern Object *D_274DB4[];
 extern Node *D_274DD4[];
-extern MotionData D_FF980008[];
+extern MotionData CROM_MOTIONS[];
 extern void skeleton_build(int, int, Node *, int);
 extern void skeleton_set_parents(Node *, Node *);
 extern void object_unpack_motion(Object *, unsigned short);
@@ -23,7 +23,7 @@ void stage_start_objects(Group *a)
 
         if (f & mask) {
             unsigned short n;
-            MotionData *m = &D_FF980008[*h];
+            MotionData *m = &CROM_MOTIONS[*h];
 
             n = *m[-1].length;
             o->on = 1;

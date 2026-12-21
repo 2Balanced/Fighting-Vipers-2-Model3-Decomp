@@ -2,13 +2,13 @@
 /* RODATA 0xB428C */
 #include "scene.h"
 
-extern unsigned char D_580DCC;
-extern unsigned char D_580F00;
-extern float D_580DD4, D_580E14, D_5817E8;
-extern short D_580DCE, D_580DD0;
+extern unsigned char demo_cut_no;
+extern unsigned char board_switches;
+extern float demo_light_direct, demo_light_ambient, fighter_light_intensity;
+extern short demo_light_xang, demo_light_yang;
 extern float D_292900;
 extern short D_292904, D_292906;
-extern char D_5809E0[];
+extern char demo_light_dir[];
 extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
 extern void mtx_turn_y(short), mtx_turn_x(short);
 extern void mtx_vec_to(void *, float, float, float);
@@ -16,21 +16,21 @@ extern void mtx_vec_to(void *, float, float, float);
 /* Film: the light of the scene. */
 void demo_set_light(Scene *a)
 {
-    Light *r = &a->lights[D_580DCC];
+    Light *r = &a->lights[demo_cut_no];
 
     mtx_push();
     mtx_identity();
-    if (!(D_580F00 & 1)) {
-        D_580DD4 = D_5817E8;
-        D_580E14 = r->strength;
-        mtx_turn_y(D_580DD0 = r->turn_y);
-        mtx_turn_x(D_580DCE = r->turn_x);
+    if (!(board_switches & 1)) {
+        demo_light_direct = fighter_light_intensity;
+        demo_light_ambient = r->ambient;
+        mtx_turn_y(demo_light_yang = r->turn_y);
+        mtx_turn_x(demo_light_xang = r->turn_x);
     } else {
-        D_580DD4 = D_5817E8;
-        D_580E14 = D_292900;
-        mtx_turn_y(D_580DD0 = D_292906);
-        mtx_turn_x(D_580DCE = D_292904);
+        demo_light_direct = fighter_light_intensity;
+        demo_light_ambient = D_292900;
+        mtx_turn_y(demo_light_yang = D_292906);
+        mtx_turn_x(demo_light_xang = D_292904);
     }
-    mtx_vec_to(D_5809E0, 0, 0, 1.0f);
+    mtx_vec_to(demo_light_dir, 0, 0, 1.0f);
     mtx_pop();
 }

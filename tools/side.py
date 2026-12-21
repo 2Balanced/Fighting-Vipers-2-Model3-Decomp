@@ -23,12 +23,6 @@ import fv2  # noqa: E402
 import wave  # noqa: E402
 
 
-def address(ctx, name):
-    """Where a name of symbols.txt, or one made from an address (F_4F880), lies; else None."""
-    m = re.fullmatch(r"[DF]_([0-9A-F]+)", name)
-    return ctx.names.get(name, int(m.group(1), 16) if m else None)
-
-
 def compile_file(ctx, cc, path):
     """([(address, end, our bytes)], verdict on the data sections), or (error text, None)."""
     src = fv2.scan_source(path)
@@ -46,7 +40,7 @@ def compile_file(ctx, cc, path):
     text = index[".text"]
     starts = sorted((y["value"], y["name"]) for y in syms if y["shndx"] == text and y["bind"] == 1)
     ends = [v for v, _ in starts[1:]] + [len(secs[text]["data"])]
-    unknown = [n for _, n in starts if address(ctx, n) is None]
+    unknown = [n for _, n in starts if fv2.address(n, ctx.names) is None]
     if unknown:
         return f"not in symbols.txt: {', '.join(unknown)}", None
     placed = {}                                     # section index -> address
@@ -62,12 +56,15 @@ def compile_file(ctx, cc, path):
     def text_addr(off):
         for (v, n), e in zip(starts, ends):
             if v <= off < e:
-                return address(ctx, n) + off - v
+                return fv2.address(n, ctx.names) + off - v
 
     def value(k):
         y = syms[k]
         if y["shndx"] == 0:
-            return src.syms.get(y["name"]) or ctx.names.get(y["name"]) or address(ctx, y["name"])
+            a = src.syms.get(y["name"]) or fv2.address(y["name"], ctx.names)
+            if a is None:
+                raise wave.Unresolved(y["name"])
+            return a
         if y["shndx"] == text:
             return text_addr(y["value"])
         if y["shndx"] in placed:
@@ -76,7 +73,7 @@ def compile_file(ctx, cc, path):
 
     out = []
     for (v, n), e in zip(starts, ends):
-        a = address(ctx, n)
+        a = fv2.address(n, ctx.names)
         buf = bytearray(secs[text]["data"][v:e])
         wave.apply_relocs(buf, a, [(o - v, t, k, add) for o, t, k, add in relocs.get(text, []) if v <= o < e], value)
         u = ctx.by_start.get(a)

@@ -3,7 +3,7 @@
 /* DATA 0x2764EC */
 #include "stage.h"
 
-extern signed char D_58FD9F;
+extern signed char stage_no;
 extern int find_area(int, Area *, float, float);
 
 extern Area D_275280[];
@@ -41,7 +41,7 @@ char *D_2765C4[] = {"ball", "xy", "yz", "xz"};
    (r3 is left as it is when n <= 0). */
 int find_breakable(float x, float y)
 {
-    int i = D_58FD9F;
+    int i = stage_no;
     int n = D_2764EC[i].count;
     Area *p = D_2764EC[i].areas;
 

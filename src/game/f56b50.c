@@ -1,13 +1,13 @@
 /* FUNC 0x56B50 0xA0 */
 #include "model.h"
 
-extern int D_580D44;
-extern int D_FFDC5000;
+extern int polygon_ram_next;
+extern int CROM_MODEL_COUNT;
 extern void crom_bank(int);
 extern void end_frame(void);
 extern void send_model(int);
 
-extern ModelData D_FFDCB000[];
+extern ModelData CROM_MODEL_DATA[];
 
 /* Sends all models of the program to the graphics board, behind the first 0x10000 words. Nothing
    calls it. The count is read into a local before end_frame because the code loads it there and
@@ -17,11 +17,11 @@ void send_all_models(void)
     int i, n;
 
     crom_bank(1);
-    D_580D44 = 0x10000;
-    n = D_FFDC5000;
+    polygon_ram_next = 0x10000;
+    n = CROM_MODEL_COUNT;
     end_frame();
     for (i = 0; i < n; i++)
-        if (D_FFDCB000[i].size)
+        if (CROM_MODEL_DATA[i].size)
             send_model(i);
     crom_bank(3);
 }

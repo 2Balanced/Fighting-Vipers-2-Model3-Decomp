@@ -14,7 +14,7 @@ register Player *g2 asm("r15");
 
 extern Player *D_7511C, *D_75120;
 extern int D_274A14;
-extern MotionTest D_3179EC, D_3179F8;
+extern MotionTest mot_test_1, mot_test_2;
 extern void mot_test_step_player(MotionTest *, MotionTest *, void (*)(void));
 
 extern void mot_test_place_0();
@@ -45,13 +45,13 @@ void mot_test_step(void)
     val0 = D_274A78[idx].p1;
     val1 = D_274A78[idx].p2;
 
-    mot_test_step_player(&D_3179EC, &D_3179F8, val0);
+    mot_test_step_player(&mot_test_1, &mot_test_2, val0);
 
     cur = D_75120;
     g = D_75120;
     g2 = D_7511C;
 
-    mot_test_step_player(&D_3179F8, &D_3179EC, val1);
+    mot_test_step_player(&mot_test_2, &mot_test_1, val1);
 
     g = D_7511C;
     g2 = D_75120;

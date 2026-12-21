@@ -8,16 +8,18 @@ register Player *g2 asm("r15");
 
 extern Settings D_120520;
 extern Bookkeeping D_11F024;
-extern Player *D_7511C, *D_75120, *D_581508, *D_58150C;
-extern unsigned char D_580E30, D_580F00, D_581460, D_5814AB, D_581694, D_581695, D_581696, D_581697, D_5816BC, D_58FD98, D_58FD9A, D_58FD9F, D_58FDA0, D_58FDAA;
-extern short D_5814D6;
-extern int D_580C78, D_580C80, D_580E28, D_5813F0, D_581418, D_58141C, D_581420, D_581424, D_581428, D_58142C, D_58143C, D_5814B4, D_58FD4C, D_591D14;
-extern float D_581138, D_58113C, D_5813E8, D_5813F8, D_5813FC, D_581400, D_5817F4;
-extern int D_5900C8[], D_591D10[], D_8D11C[], D_FFDC5004[], D_FFF10000[];
-extern char D_FFDF9800[];
-extern int D_30E00C[], D_30E04C[], D_30E08C[];
-extern int *D_58FD90, *D_58FDC4, *D_5900CC, *D_580E90;
-extern void clear_play_counts(void), irq_on(void), read_switches(void), bookkeep_load_all(void),
+extern Player *D_7511C, *D_75120, *winner_player, *loser_player;
+extern unsigned char irq_mask, board_switches, survival_stage_no, cpu_match_over, D_581694, D_581695,
+    D_581696, D_581697, D_5816BC, main_mode, mode_request, stage_no, loaded_stage_no, entry_players;
+extern short sound_test_no;
+extern int model_count, D_580C80, frame_count, game_flags, game_frame_1p, game_frame_vs, adv_frame, svv_frame,
+    cpu_difficulty, rounds_to_win, spare_damage, stage_draw_flags, main_mode_mask, debug_switches;
+extern float fog_scroll_atten, fog_scroll_density, stage_gravity, stage_x, stage_h, cage_height, coma_step;
+extern int mtx_stack_end[], pmg_stack_end[], D_8D11C[], CROM_MODEL_POLYGONS[], CROM_MODEL_FILES[];
+extern char CROM_REAL3D_DATA[];
+extern int check_timer0[], check_timer1[], check_timer2[];
+extern int *cur_stage, *mtx_stack_top, *pmg_stack_top, *model_poly_counts;
+extern void clear_irq_hooks(void), irq_on(void), read_switches(void), bookkeep_load_all(void),
     bookkeep_empty(void), clock_init(void), security_start_check(void), sound_reset(void), tasks_init(void),
     event_max_init(void), texture_queues_init(void),
     tilemap_init(void), windows_init(void), real3d_init(void), measure_frame(void), pmg_init(void),
@@ -35,11 +37,11 @@ void game_main(void)
 {
     int *p;
 
-    D_580E30 = 0x6E;
-    D_5813F0 = 0;
-    D_58FDC4 = D_5900C8;
-    D_5900CC = D_591D10;
-    clear_play_counts();
+    irq_mask = 0x6E;
+    game_flags = 0;
+    mtx_stack_top = mtx_stack_end;
+    pmg_stack_top = pmg_stack_end;
+    clear_irq_hooks();
     irq_on();
     read_switches();
     bookkeep_load_all();
@@ -56,35 +58,35 @@ void game_main(void)
     windows_init();
     real3d_init();
     D_580C80 = 0;
-    real3d_start(D_FFDF9800);
-    p = D_FFF10000;
+    real3d_start(CROM_REAL3D_DATA);
+    p = CROM_MODEL_FILES;
     while (*++p != -1)
-        database_add((char *)D_FFF10000 + *p, D_580C78);
-    D_580E90 = D_FFDC5004;
+        database_add((char *)CROM_MODEL_FILES + *p, model_count);
+    model_poly_counts = CROM_MODEL_POLYGONS;
     measure_frame();
     pmg_init();
     real3d_loading_off();
     rand_seed();
-    D_581138 = 0;
-    D_58113C = 0;
+    fog_scroll_atten = 0;
+    fog_scroll_density = 0;
     F_39218();
-    D_591D14 = 0;
-    D_5813E8 = 0.0040833335f;
+    debug_switches = 0;
+    stage_gravity = 0.0040833335f;
     players_init();
-    D_581508 = g;
-    D_58150C = g2;
+    winner_player = g;
+    loser_player = g2;
     g->chara = 1;
     g2->chara = 3;
     g->energy_max = D_120520.energy_vs;
     g2->energy_max = D_120520.energy_vs;
-    D_58142C = D_120520.matches_1p;
-    D_581428 = D_120520.difficulty;
-    D_58143C = D_11F024.spare_damage;
-    D_580E28 = D_11F024.first_frame;
-    D_581418 = D_120520.round_time_1p << 6;
-    D_58141C = D_120520.round_time_vs << 6;
-    D_581420 = D_120520.adv_time << 6;
-    D_581424 = D_120520.svv_time << 6;
+    rounds_to_win = D_120520.matches_1p;
+    cpu_difficulty = D_120520.difficulty;
+    spare_damage = D_11F024.spare_damage;
+    frame_count = D_11F024.first_frame;
+    game_frame_1p = D_120520.round_time_1p << 6;
+    game_frame_vs = D_120520.round_time_vs << 6;
+    adv_frame = D_120520.adv_time << 6;
+    svv_frame = D_120520.svv_time << 6;
     g->armor_flag = 0;
     g2->armor_flag = 0;
     player_set_armor_values();
@@ -99,25 +101,25 @@ void game_main(void)
     D_581695 = 0;
     D_581696 = 0;
     D_581697 = 0;
-    D_5814D6 = 0;
+    sound_test_no = 0;
     D_5816BC = 0;
-    D_58FDAA = 0;
-    D_5814AB = 0;
-    D_58FD9A = 0;
-    D_58FD98 = 0;
-    D_58FD4C = 0x80000000;
-    D_5817F4 = 1.0f;
+    entry_players = 0;
+    cpu_match_over = 0;
+    mode_request = 0;
+    main_mode = 0;
+    main_mode_mask = 0x80000000;
+    coma_step = 1.0f;
     coin_init();
-    D_58FDA0 = 0xFF;
-    D_58FD9F = 1;
-    D_58FD90 = D_8D11C;
-    D_5813FC = 0;
-    D_5814B4 = 0;
-    D_581460 = 6;
-    D_5813F8 = 5.0f;
-    D_581400 = 2.7f;
+    loaded_stage_no = 0xFF;
+    stage_no = 1;
+    cur_stage = D_8D11C;
+    stage_h = 0;
+    stage_draw_flags = 0;
+    survival_stage_no = 6;
+    stage_x = 5.0f;
+    cage_height = 2.7f;
     if (D_120520.survival != 0)
-        D_5813F0 |= 4;
+        game_flags |= 4;
     ramobj_reset();
     crom_bank(3);
     camera_load_defaults();
@@ -126,12 +128,12 @@ void game_main(void)
     random_fighters_reset(0);
     random_stages_reset();
     billboard_init();
-    fill_word_block(D_30E00C, 0x10, 0);
-    fill_word_block(D_30E04C, 0x10, 0);
-    fill_word_block(D_30E08C, 0x10, 0);
+    fill_word_block(check_timer0, 0x10, 0);
+    fill_word_block(check_timer1, 0x10, 0);
+    fill_word_block(check_timer2, 0x10, 0);
     g = D_7511C;
     g2 = D_75120;
-    if (D_580F00 & 4)
+    if (board_switches & 4)
         check_move_frames();
     for (;;) {
         game_frame();

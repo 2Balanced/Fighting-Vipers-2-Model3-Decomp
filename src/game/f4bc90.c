@@ -5,7 +5,7 @@
 
 register Player *g asm("r14");
 
-extern Vec3 D_58172C;
+extern Vec3 scratch_vec;
 extern int set_motion(unsigned short);
 extern void measure_room_to_roll(void);
 extern void rise_with_move(char *, unsigned char);
@@ -71,8 +71,8 @@ void act_rise(void)
             rise_with_move(p->get_up_back, 3);
         else {
             measure_room_to_roll();
-            x = D_58172C.x;
-            y = D_58172C.y;
+            x = scratch_vec.x;
+            y = scratch_vec.y;
             if (k & 0x10) {
                 if (k & 0x40) {
                     if (x >= 10000.0f) {

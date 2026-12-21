@@ -1,6 +1,6 @@
 /* FUNC 0x65C40 0x104 */
-extern float D_580D58;
-extern int D_581738;
+extern float arena_scale;
+extern int arena_view_bits;
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
 extern void pmg_draw_model(int);
@@ -10,27 +10,27 @@ extern void pmg_draw_model(int);
 void ac_carrier_draw_shadows(void)
 {
     mtx_push();
-    mtx_scale_x(D_580D58);
-    mtx_scale_z(D_580D58);
-    if (!(D_581738 & 0x8000000))
+    mtx_scale_x(arena_scale);
+    mtx_scale_z(arena_scale);
+    if (!(arena_view_bits & 0x8000000))
         pmg_draw_model(0x6A1);
-    if (!(D_581738 & 0x4000000))
+    if (!(arena_view_bits & 0x4000000))
         pmg_draw_model(0x6A8);
-    if (!(D_581738 & 0x2000000))
+    if (!(arena_view_bits & 0x2000000))
         pmg_draw_model(0x6A6);
-    if (!(D_581738 & 0x1000000))
+    if (!(arena_view_bits & 0x1000000))
         pmg_draw_model(0x6A3);
-    if (!(D_581738 & 0x8000)) {
+    if (!(arena_view_bits & 0x8000)) {
         pmg_draw_model(0x8D2);
         pmg_draw_model(0x8D7);
     }
-    if (!(D_581738 & 0x4000))
+    if (!(arena_view_bits & 0x4000))
         pmg_draw_model(0x8D5);
-    if (!(D_581738 & 0x2000)) {
+    if (!(arena_view_bits & 0x2000)) {
         pmg_draw_model(0x8D4);
         pmg_draw_model(0x8D6);
     }
-    if (!(D_581738 & 0x1000))
+    if (!(arena_view_bits & 0x1000))
         pmg_draw_model(0x8D3);
     mtx_pop();
 }

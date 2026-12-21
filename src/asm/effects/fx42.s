@@ -3,8 +3,8 @@
 # Effect 42, the end of a match won with TETSUZAN, in every arena
 #
 # In the list of effects of all twelve arenas. When BAHN wins the match with the move TETSUZAN, a
-# film rises from below right in front of the camera. It also sets D_5814FC to 1, which opens
-# BAHN's fourth winning pose (src/asm/poses.s).
+# film rises from below right in front of the camera. It also sets tetsuzan_finish to 1, which
+# opens BAHN's fourth winning pose (src/asm/poses.s).
 
     .include "asm.inc"
     .include "model3.inc"
@@ -37,10 +37,10 @@ func    fx42_move
     enter
     bl      save_regs
     push    r14, r15
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_31E24
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     li32    r2, 0x1E000
     and.    r0, r2, r4                      # REPLAY_INT, REPLAY_DSP, VIC_INT, VIC_DSP
     bne     .L_31E44
@@ -56,8 +56,8 @@ func    fx42_move
     bl      restore_regs
     return
 
-# When BAHN's TETSUZAN ends the match (get_finish), notes it in D_5814FC, for the winner's pose,
-# and starts the film.
+# When BAHN's TETSUZAN ends the match (get_finish), notes it in tetsuzan_finish, for the winner's
+# pose, and starts the film.
 func    fx42_set_start_flag
     lwz     r3, 0xE8(r14)
     btst    r3, 4                           # get_finish
@@ -69,7 +69,7 @@ func    fx42_set_start_flag
     cmpwi   r5, 0x432                       # TETSUZAN
     bne     .L_31EAC
     li      r6, 1
-    putb    r6, D_5814FC
+    putb    r6, tetsuzan_finish
     li      r7, 0
     getf    f1, D_12F1B0                    # -7.0
     sth     r6, 0(r29)
@@ -84,15 +84,15 @@ func    fx42_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_31EF4
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     li32    r2, 0x1E000
     and.    r0, r2, r4                      # REPLAY_INT, REPLAY_DSP, VIC_INT, VIC_DSP
     bne     .L_31F24
 .L_31EF4:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_31F24
     mr      r29, r12
@@ -116,10 +116,10 @@ func    fx42_draw_film
     beq     .L_3206C
     bl      mtx_push
     li      r3, 3
-    flag_on D_5810C0, 29
-    putw    r3, D_5810C4
+    flag_on pmg_flags, 29
+    putw    r3, view_priority
     pmg_node
-    addr    r3, D_581160
+    addr    r3, view_mtx
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
@@ -143,14 +143,14 @@ func    fx42_draw_film
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     addi    r3, r16, 0
     bl      pmg_draw_model
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_32068
     lfs     f1, 4(r29)

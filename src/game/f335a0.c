@@ -1,7 +1,7 @@
 /* FUNC 0x335A0 0x20C */
-extern int D_580CA0;
-extern int D_580BC4, D_580C50, D_580C44, D_580C48, D_580C54;
-extern int D_580C98, D_580C9C, D_580C8C, D_580C94, D_580C90;
+extern int jtag_state;
+extern int jtag_id_command_0, jtag_id_command_1, jtag_id_command_2, jtag_id_command_bits, jtag_id_place;
+extern int jtag_sent_command_0, jtag_sent_command_1, jtag_sent_command_2, jtag_sent_bits, jtag_sent_place;
 extern void jtag_clock(), jtag_shift_data(), jtag_shift_command();
 
 /* Sends the bits b to chip m and takes the bits a that come out. The command (e, f, h; k bits) is only
@@ -10,26 +10,27 @@ void jtag_scan(int *a, int *b, int *c, int d, int e, int f, int h, int k, int *m
 {
     int i;
 
-    if (D_580CA0 == -1) {
+    if (jtag_state == -1) {
         for (i = 1; i <= 6; i++)
             jtag_clock(0, 1);
         jtag_clock(0, 0);
-        D_580CA0 = 0;
-        D_580C98 = D_580BC4;
-        D_580C9C = D_580C50;
-        D_580C8C = D_580C44;
-        D_580C94 = D_580C48;
-        D_580C90 = D_580C54;
+        jtag_state = 0;
+        jtag_sent_command_0 = jtag_id_command_0;
+        jtag_sent_command_1 = jtag_id_command_1;
+        jtag_sent_command_2 = jtag_id_command_2;
+        jtag_sent_bits = jtag_id_command_bits;
+        jtag_sent_place = jtag_id_place;
     }
-    if (e == D_580C98 && f == D_580C9C && h == D_580C8C && k == D_580C94 && m[1] == D_580C90) {
+    if (e == jtag_sent_command_0 && f == jtag_sent_command_1 && h == jtag_sent_command_2 &&
+        k == jtag_sent_bits && m[1] == jtag_sent_place) {
         jtag_shift_data(a, b, c, d, 0, m[0]);
     } else {
         jtag_shift_command(e, f, h, k, m[1]);
         jtag_shift_data(a, b, c, d, -1, m[0]);
-        D_580C98 = e;
-        D_580C9C = f;
-        D_580C8C = h;
-        D_580C94 = k;
-        D_580C90 = m[1];
+        jtag_sent_command_0 = e;
+        jtag_sent_command_1 = f;
+        jtag_sent_command_2 = h;
+        jtag_sent_bits = k;
+        jtag_sent_place = m[1];
     }
 }

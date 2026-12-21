@@ -13,9 +13,9 @@
 # (armor_flag: 4 the upper half is off, 8 the lower) the list for the upper and for the lower body.
 # Used by joint_load, joint_get_lists.
 entry   D_7AAD4
-    .4byte  D_405BA8, D_3E43A8, D_3C0504, D_3E43A8, D_405BA8, D_3C0F04
-    .4byte  D_3C0504, D_3C0F04, D_3C2304, D_3C1904, D_3C39A8, D_3C1904
-    .4byte  D_3C2304, D_4051A8, D_3C39A8, D_4051A8
+    .4byte  joints_1_upper, joints_1_lower, joints_1_upper_bare, joints_1_lower, joints_1_upper, joints_1_lower_bare
+    .4byte  joints_1_upper_bare, joints_1_lower_bare, joints_2_upper, joints_2_lower, joints_2_upper_bare, joints_2_lower
+    .4byte  joints_2_upper, joints_2_lower_bare, joints_2_upper_bare, joints_2_lower_bare
 
 # With what an attack strikes, by its unit (attk_unit): the balls of the fighter's own body, one bit
 # for each.
@@ -1474,8 +1474,8 @@ entry   D_7FB30
     .float  0.5, 0.15, 0.1
     .4byte  -1, -1
 
-# RAXEL with the other guitar: the player chose it by holding kick when the choice of the fighters
-# began (D_5818F6).
+# RAXEL with the other guitar: the player chose it by holding the stick up when the choice of the
+# fighters began (raxel_guitar_2).
 # Used by player_load_chara.
 entry   D_7FB64
     .2byte  0, 5034, 5034, 5129, 0, 4954, 4954, 5130

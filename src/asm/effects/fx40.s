@@ -38,9 +38,9 @@ func    fx40_move
     bl      restore_regs
     return
 
-# Starts the first film at frame 70 of the scene (D_580DD2).
+# Starts the first film at frame 70 of the scene (demo_frame).
 func    fx40_start_first_film
-    geth    r3, D_580DD2
+    geth    r3, demo_frame
     cmpwi   r3, 70
     bne     .L_316D0
     li      r3, 1
@@ -50,9 +50,9 @@ func    fx40_start_first_film
 .L_316D0:
     blr
 
-# Starts the second film at frame 45 of the scene (D_580DD2).
+# Starts the second film at frame 45 of the scene (demo_frame).
 func    fx40_start_second_film
-    geth    r3, D_580DD2
+    geth    r3, demo_frame
     cmpwi   r3, 45
     bne     .L_316F4
     li      r3, 1
@@ -72,10 +72,10 @@ func    fx40_draw
     bl      restore_regs
     return
 
-# Draws model 0x75C up to frame 70 of the scene (D_580DD2); then the first film takes its place.
+# Draws model 0x75C up to frame 70 of the scene (demo_frame); then the first film takes its place.
 func    fx40_draw_still_part
     enter
-    geth    r3, D_580DD2
+    geth    r3, demo_frame
     cmpwi   r3, 70
     bgt     .L_31760
     bl      mtx_push
@@ -109,7 +109,7 @@ func    fx40_draw_first_film
     sth     r4, 2(r12)
     b       .L_317E0
 .L_317C0:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_317D8
     addi    r4, r4, 4
@@ -142,7 +142,7 @@ func    fx40_draw_second_film
     sth     r4, 6(r12)
     b       .L_3187C
 .L_31848:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_31860
     addi    r4, r4, 4

@@ -1,7 +1,7 @@
 /* FUNC 0x3AE48 0x170 */
 #include "window.h"
 
-extern unsigned char D_30EDCC[];
+extern unsigned char text_layer[];
 extern int value_get_int(char *, int *, unsigned int);
 extern void str_fill_spaces(char *, unsigned int);
 extern int str_length(const char *);
@@ -37,6 +37,6 @@ void window_draw_bits(Window *p, WindowLine *q, char *s)
             str_ncopy(s + 0xF, t, n);
         }
         str_pad(s, p->w);
-        draw_text(s + 1, D_30EDCC, p->x + 1, p->y + p->chosen + 2 + i, 0, 0);
+        draw_text(s + 1, text_layer, p->x + 1, p->y + p->chosen + 2 + i, 0, 0);
     }
 }

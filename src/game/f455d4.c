@@ -14,7 +14,7 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Player *D_7511C, *D_75120;
-extern unsigned char D_580F00;
+extern unsigned char board_switches;
 
 extern void mtx_push(void), mtx_pop(void);
 extern float rsqrt_step2(float, float, float);
@@ -196,7 +196,7 @@ void player_struck_parts(Player *a, Player *b)
         }
     }
     b->yara_mask = acc;
-    if (D_580F00 & 0x80) {
+    if (board_switches & 0x80) {
         if (acc == 0) {
             for (;;) ;
         }

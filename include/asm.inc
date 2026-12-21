@@ -392,7 +392,7 @@
         .macro  print text, column, row
         addi    r1, r1, -16
         addr    r3, \text
-        addr    r4, D_30EDCC
+        addr    r4, text_layer
         li      r5, \column
         li      r6, \row
         li      r7, 0
@@ -403,12 +403,12 @@
 
 # Begin a new node of the display list with the state set so far: closes the open one.
         .macro  pmg_node
-        getw    r2, D_5810C0
+        getw    r2, pmg_flags
         btst    r2, 31
         beq     .+12
         bl      pmg_close_node
         b       .+24
-        flag_on D_5810C0, 31
+        flag_on pmg_flags, 31
         bl      pmg_open_node
         .endm
 

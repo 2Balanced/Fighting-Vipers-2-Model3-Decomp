@@ -25,12 +25,12 @@ func    control
     stw     r3, 4(r12)
 entry   lbl_15A74
     enter
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_15B28
     getw    r14, D_7511C
     getw    r15, D_75120
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_15AC4
     getw    r3, D_75108
@@ -38,7 +38,7 @@ entry   lbl_15A74
     btst    r4, 1
     beq     .L_15AD8
 .L_15AC4:
-    getw    r3, D_580EA0
+    getw    r3, buttons_held
     rlwinm  r10, r3, 24, 0xFF
     rlwimi  r10, r3, 31, 0x8
     stb     r10, 0x2318(r14)
@@ -46,7 +46,7 @@ entry   lbl_15A74
     bl      control_step_player
     getw    r14, D_75120
     getw    r15, D_7511C
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_15B10
     getw    r3, D_7510C
@@ -54,7 +54,7 @@ entry   lbl_15A74
     btst    r4, 1
     beq     .L_15B24
 .L_15B10:
-    getw    r3, D_580EA0
+    getw    r3, buttons_held
     rlwinm  r10, r3, 16, 0xFF
     rlwimi  r10, r3, 30, 0x8
     stb     r10, 0x2318(r14)
@@ -65,7 +65,7 @@ entry   lbl_15A74
 
 # One frame for the fighter r14, whose buttons stand at 0x2318: writes them into the history of 64
 # frames (0x1B18, 32 bytes each) and counts how long they are held. Bit 28 of 0x2324 starts
-# everything afresh; nothing counts as pressed while D_581452 is 3. r20 becomes the fighter's
+# everything afresh; nothing counts as pressed while round_end is 3. r20 becomes the fighter's
 # command script, or the place in it where a command under way goes on (0x2338). Shaking oneself
 # free (GACHA) and getting up (RISE, with the way to roll) are settled here, the rest in
 # control_player_step.
@@ -76,7 +76,7 @@ func    control_step_player
     lwz     r22, 0x2324(r14)
     lbz     r30, 0x2318(r14)
     li      r20, 0
-    getb    r3, D_581452
+    getb    r3, round_end
     cmpwi   r3, 3
     bne     .L_15B70
     li      r30, 0
@@ -115,11 +115,11 @@ func    control_step_player
     stb     r3, 0x231B(r14)
     b       lbl_1696C
 .L_15BF4:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     lis     r4, 0x100
     cmpw    r3, r4
     bne     .L_15C1C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x60                    # READY_INT, READY_DSP
     beq     .L_15C1C
     andi.   r30, r30, 0xD4
@@ -1965,7 +1965,7 @@ entry   lbl_16C00
     addi    r20, r20, 8
     b       .L_16C68
 .L_17510:
-    getw    r3, D_5814B0
+    getw    r3, stage_flags
     andi.   r0, r3, 0xE
     beq     .L_17AF4
     addi    r20, r20, 4
@@ -1975,7 +1975,7 @@ entry   lbl_16C00
     addi    r3, r3, 240
     lbzx    r4, r3, r14
     addi    r4, r4, 24
-    getw    r3, D_5814B0
+    getw    r3, stage_flags
     rlwnm.  r2, r3, r4, 0x80000000
     beq     .L_17AF4
     addi    r20, r20, 4
@@ -2091,7 +2091,7 @@ entry   lbl_16C00
     b       .L_16C68
 .L_176CC:
     lhz     r3, 2(r20)
-    getw    r4, D_581404
+    getw    r4, game_timer
     cmpw    r3, r4
     bgt     .L_17AF4
     addi    r20, r20, 4
@@ -2540,11 +2540,11 @@ func    control_hold_state
 .L_17D18:
     blr
 
-# Clears the input history of one fighter, the 96 bytes at D_591D18 + 96 times its number: player
-# 1 if D_5814A9 is 1, otherwise player 2.
+# Clears the input history of one fighter, the 96 bytes at input_history + 96 times its number:
+# player 1 if last_player is 1, otherwise player 2.
 func    clear_input_history
     push    r14, r15
-    getb    r3, D_5814A9
+    getb    r3, last_player
     getw    r14, D_7511C
     getw    r15, D_75120
     cmplwi  r3, 1
@@ -2553,7 +2553,7 @@ func    clear_input_history
     mr      r14, r15
     mr      r15, r0
 .L_17D54:
-    addr    r3, D_591D14
+    addr    r3, debug_switches
     lbz     r4, 8(r14)
     mulli   r4, r4, 96
     add     r3, r3, r4
@@ -2566,12 +2566,12 @@ func    clear_input_history
     pop     r14, r15
     blr
 
-# Notes the stick and buttons (0x2318) of one fighter, player 1 if D_5814A9 is 1, otherwise player
-# 2, in its history at D_591D18: 32 values, then for how many frames each was held. 0x604C is the
-# newest entry, 0x6042 the one of the frame before.
+# Notes the stick and buttons (0x2318) of one fighter, player 1 if last_player is 1, otherwise
+# player 2, in its history at input_history: 32 values, then for how many frames each was held.
+# 0x604C is the newest entry, 0x6042 the one of the frame before.
 func    record_input_history
     push    r14, r15
-    getb    r3, D_5814A9
+    getb    r3, last_player
     getw    r14, D_7511C
     getw    r15, D_75120
     cmplwi  r3, 1
@@ -2580,7 +2580,7 @@ func    record_input_history
     mr      r14, r15
     mr      r15, r0
 .L_17DC4:
-    addr    r16, D_591D18
+    addr    r16, input_history
     lbz     r3, 8(r14)
     mulli   r3, r3, 96
     add     r16, r16, r3

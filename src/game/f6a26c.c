@@ -2,8 +2,8 @@
 #include "book.h"
 
 extern Rank D_11F668[];
-extern unsigned int D_580B68;
-extern unsigned char D_580B40;
+extern unsigned int ranking_time;
+extern unsigned char ranking_place;
 
 /* Moves the worse times of the ranking down and notes the free place. */
 void ranking_make_place(void)
@@ -12,8 +12,8 @@ void ranking_make_place(void)
 
     i = 8;
     while (i >= 0) {
-        if (D_11F668[i].time < D_580B68) {
-            D_580B40 = i + 1;
+        if (D_11F668[i].time < ranking_time) {
+            ranking_place = i + 1;
             i = -1;
         } else {
             D_11F668[i + 1].time = D_11F668[i].time;
@@ -27,7 +27,7 @@ void ranking_make_place(void)
             D_11F668[i + 1].name[3] = D_11F668[i].name[3];
             i--;
             if (i < 0)
-                D_580B40 = 0;
+                ranking_place = 0;
         }
     }
 }

@@ -2,8 +2,8 @@
 #include "book.h"
 
 extern Bookkeeping D_11F024;
-extern unsigned char D_58145A, D_580D7C, D_27963C;
-extern signed char D_580D7A, D_580D75;
+extern unsigned char who_plays, chute_type, D_27963C;
+extern signed char credit_to_start, coin_setting_no;
 extern const signed char D_B30D4[];
 extern unsigned char slide_lines(unsigned short a, unsigned short b);
 
@@ -20,35 +20,35 @@ void draw_join_line(void)
     int k;
     int c;                         /* also set below without being read: keeps the branches */
 
-    if (D_58145A == 1) {
+    if (who_plays == 1) {
         v[0] = 0;
         i = 1;
     } else {
         v[1] = 0;
     }
-    if (D_580D7C == 0) {
+    if (chute_type == 0) {
         k = 0;
         if (n[0] == 0) {
             k = 1;
-        } else if (n[0] < D_580D7A) {
+        } else if (n[0] < credit_to_start) {
             k = 2;
             c = 2;
         } else {
             k = 3;
         }
-        if (D_580D75 == 0x1B)
+        if (coin_setting_no == 0x1B)
             k = 0;
     } else {
         k = 0;
         if (n[i] == 0) {
             k = 1;
-        } else if (n[i] < D_580D7A) {
+        } else if (n[i] < credit_to_start) {
             k = 2;
             c = 2;
         } else {
             k = 3;
         }
-        if (D_B30D4[D_580D75] == 0x1B)
+        if (D_B30D4[coin_setting_no] == 0x1B)
             k = 0;
     }
     switch (k) {

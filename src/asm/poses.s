@@ -11,14 +11,14 @@
 # The match is won (VIC_INT): puts both fighters in the middle, at rest, takes the loser out and
 # starts the winner's pose. It is the third one with the energy untouched, the second with a
 # quarter or more left, else the first. BAHN has a fourth: for it the match has to be won with
-# TETSUZAN (effect 42 leaves a 1 in D_5814FC) and punch, kick and guard have to be held. The state
-# lasts as long as the pose, 256 frames at least.
+# TETSUZAN (effect 42 leaves a 1 in tetsuzan_finish) and punch, kick and guard have to be held.
+# The state lasts as long as the pose, 256 frames at least.
 func    start_winner_pose
     enter
     lfs     f1, FLT_0(0)
     obj_off D_75118
     obj_off D_75124
-    getw    r3, D_58150C
+    getw    r3, loser_player
     li      r0, 0
     stw     r0, 0x1C(r3)
     stw     r0, 0x20(r3)
@@ -52,7 +52,7 @@ func    start_winner_pose
     lwz     r2, 0(r3)
     rlwinm  r2, r2, 0, 0xFFFFFFFE           # event
     stw     r2, 0(r3)
-    getw    r3, D_581508
+    getw    r3, winner_player
     lfs     f1, FLT_0(0)
     li      r0, 0
     stw     r0, 0x1C(r3)
@@ -84,7 +84,7 @@ func    start_winner_pose
     rlwinm  r5, r5, 0, ~0x20000000          # fix_hara
     rlwinm  r5, r5, 0, ~0x10000000          # ypos_chk_pass
     stw     r5, 0(r3)
-    getw    r3, D_581508
+    getw    r3, winner_player
     mr      r7, r3
     lhz     r5, 0x68(r3)
     lhz     r6, 0x66(r3)
@@ -103,14 +103,14 @@ func    start_winner_pose
     stb     r8, 0x5DD4(r3)
     cmpwi   r8, 0
     bne     .L_272D4
-    getb    r5, D_5814FC
+    getb    r5, tetsuzan_finish
     cmpwi   r5, 1
     bne     .L_272D4
     lbz     r5, 0xB8(r3)
     cmpwi   r5, 1                           # BAHN
     bne     .L_272D4
     lbz     r5, 8(r3)
-    getw    r6, D_580EA0
+    getw    r6, buttons_held
     srwi    r6, r6, 8
     cmpwi   r5, 0
     beq     .L_272B0
@@ -121,7 +121,7 @@ func    start_winner_pose
     cmpw    r6, r5
     bne     .L_272D4
     li      r5, 2
-    putb    r5, D_5814FC
+    putb    r5, tetsuzan_finish
     li32    r4, 218
 .L_272D4:
     bl      start_basic_motion
@@ -133,7 +133,7 @@ func    start_winner_pose
     bge     .L_272F4
     mr      r3, r5
 .L_272F4:
-    putw    r3, D_58FD54
+    putw    r3, mode_timer
     return
 
 # The computer has won the match (VIC_INT): both fighters go back into their stance, unless the
@@ -142,7 +142,7 @@ func    start_winner_pose
 func    start_defeat_scene
     enter
     obj_off D_75118
-    getw    r3, D_58150C
+    getw    r3, loser_player
     lwz     r4, 0x6C(r3)
     btst    r4, 17                          # down
     bne     .L_27354
@@ -154,24 +154,24 @@ func    start_defeat_scene
     lfs     f1, 0x94(r3)
     lfs     f2, 0x98(r3)
     lfs     f3, 0x9C(r3)
-    getw    r3, D_581508
+    getw    r3, winner_player
     mr      r7, r3
     li32    r4, 0
     bl      start_basic_motion
     li      r3, 1
     sth     r3, 0x5E(r7)
-    getw    r3, D_58150C
+    getw    r3, loser_player
     lwz     r2, 0(r3)
     rlwinm  r2, r2, 0, 0xFFFFFFFE           # event
     stw     r2, 0(r3)
-    getw    r5, D_581508
+    getw    r5, winner_player
     lwz     r3, 0(r5)
-    getw    r5, D_58150C
+    getw    r5, loser_player
     lwz     r4, 0(r5)
     or      r3, r3, r4
     btst    r3, 15                          # ring_out
     beq     .L_274B4
-    getw    r3, D_581508
+    getw    r3, winner_player
     lfs     f1, FLT_0(0)
     li      r0, 0
     stw     r0, 0x1C(r3)
@@ -200,7 +200,7 @@ func    start_defeat_scene
     rlwinm  r5, r5, 0, ~0x20000000          # fix_hara
     rlwinm  r5, r5, 0, ~0x10000000          # ypos_chk_pass
     stw     r5, 0(r3)
-    getw    r3, D_58150C
+    getw    r3, loser_player
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_1(0)
     li      r0, 0
@@ -237,15 +237,15 @@ func    start_defeat_scene
 # Starts the poses of both fighters before the first round. The state lasts as long as the longer
 # of the two, 192 frames at least. For each side it tells choose_opening_pose whether the computer
 # plays it (bit 1 of r4) and whether it is BM who breaks in as the last opponent (bit 2, from
-# D_581461).
+# bonus_stg_flag).
 func    start_opening_poses
     enter
     li      r4, 0
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 2
     bne     .L_27500
     li      r4, 2
-    getb    r3, D_581461
+    getb    r3, bonus_stg_flag
     cmpwi   r3, 2
     bne     .L_27500
     ori     r4, r4, 0x4
@@ -254,11 +254,11 @@ func    start_opening_poses
     bl      choose_opening_pose
     mr      r10, r5
     li      r4, 0
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 1
     bne     .L_2753C
     li      r4, 2
-    getb    r3, D_581461
+    getb    r3, bonus_stg_flag
     cmpwi   r3, 1
     bne     .L_2753C
     ori     r4, r4, 0x4
@@ -283,7 +283,7 @@ func    start_opening_poses
     b       .L_27584
     li      r4, 256
 .L_27584:
-    putw    r4, D_58FD54
+    putw    r4, mode_timer
     getw    r5, D_7515C
     lhz     r4, 0x418(r5)
     return
@@ -302,7 +302,7 @@ func    choose_opening_pose
     b       .L_27674
 .L_275CC:
     lbz     r7, 8(r3)
-    getw    r6, D_580EA0
+    getw    r6, buttons_held
     srwi    r6, r6, 8
     cmpwi   r7, 0
     beq     .L_275E8
@@ -365,19 +365,19 @@ func    choose_opening_pose
 # against the computer can't be skipped, nor can anything while bit 29 of the debug switches is
 # set.
 func    skip_opening_poses
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 29
     bnelr
     enter
     stw     r14, 4(r1)
     stw     r15, 8(r1)
-    getb    r3, D_58145A
+    getb    r3, who_plays
     cmpwi   r3, 1
     cmpwi   cr1, r3, 2
     beq     .L_276F0
     bne     cr1, .L_27700
 .L_276F0:
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     cmpwi   r3, 4                           # GREAT_BM
     beq     .L_277A4
 .L_27700:
@@ -396,12 +396,12 @@ func    skip_opening_poses
     sth     r4, 0x5E(r3)
     li      r3, 1
     li      r4, 79
-    geth    r5, D_581500
+    geth    r5, set_dsp_frames
     cmpw    r5, r4
     bge     .L_27758
     subf    r3, r5, r4
 .L_27758:
-    putw    r3, D_58FD54
+    putw    r3, mode_timer
     getw    r4, D_7515C
     li      r0, 5
     stb     r0, 0xE2(r4)                    # GAME_INIT
@@ -411,9 +411,9 @@ func    skip_opening_poses
     bl      sound_play_game
     bl      show_fight_objects
     li      r4, 1
-    putb    r4, D_5814FA
+    putb    r4, opening_over
     li      r4, 10
-    putb    r4, D_58FDAF
+    putb    r4, smooth_wait
 .L_277A4:
     lwz     r15, 8(r1)
     lwz     r14, 4(r1)
@@ -465,14 +465,14 @@ func    start_basic_motion
     andi.   r5, r5, 0xFFF
     return
 
-# Returns 1 when someone who plays has just pressed start, else 0. D_58145A says who plays: 1 or 2
-# one of the two, 3 both.
+# Returns 1 when someone who plays has just pressed start, else 0. who_plays says who plays: 1 or
+# 2 one of the two, 3 both.
 func    start_pressed
     enter
     li      r6, 0
     li      r3, 0
-    getb    r7, D_58145A
-    getw    r8, D_580EA4
+    getb    r7, who_plays
+    getw    r8, buttons_pressed
     cmpwi   r7, 3
     cmpwi   cr1, r7, 1
     beq     .L_278C4

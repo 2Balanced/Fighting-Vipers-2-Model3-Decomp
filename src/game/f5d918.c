@@ -3,8 +3,8 @@
 
 extern unsigned char D_279641;
 extern SlidingTexts D_279642;
-extern unsigned short D_580D50;
-extern int D_5819F8;
+extern unsigned short slide_lines_timer;
+extern int vblank_count;
 extern void erase_tiles(short w, short h, short x, short y, short f);
 extern void erase_picture(int n, short x, short y, short mode);
 extern void draw_slide_line(unsigned short n, short x);
@@ -24,12 +24,12 @@ int slide_lines(unsigned short a, unsigned short b)
         if (D_279642.left > 6) {
             D_279642.left = 6;
             D_279642.right = 0x24;
-            D_580D50 = 0;
+            slide_lines_timer = 0;
             D_279641++;
         }
         break;
     case 1:
-        if ((D_5819F8 & 0x1F) <= 0x18) {
+        if ((vblank_count & 0x1F) <= 0x18) {
             if (a)
                 draw_slide_line(a, D_279642.left);
             if (b)
@@ -38,8 +38,8 @@ int slide_lines(unsigned short a, unsigned short b)
             erase_picture(0x97, 6, 1, 0);
             erase_picture(0x97, 0x24, 1, 0);
         }
-        if (++D_580D50 > 0x80) {
-            D_580D50 = 0;
+        if (++slide_lines_timer > 0x80) {
+            slide_lines_timer = 0;
             D_279641++;
         }
         break;

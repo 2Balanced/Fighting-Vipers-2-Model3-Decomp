@@ -28,8 +28,8 @@ func    fx20_init
     bdnz    .L_2B694
     getf    f1, D_1278E4                    # 1.5
     getf    f2, D_1278E8                    # 1.3
-    putf    f1, D_58190C
-    putf    f2, D_581910
+    putf    f1, sou_x_scale
+    putf    f2, sou_y_scale
     bl      restore_regs
     return
 
@@ -39,13 +39,13 @@ func    fx20_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2B74C
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2B74C
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2B74C
     mr      r29, r12
@@ -85,13 +85,13 @@ func    fx20_draw
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_2B834
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2B834
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2B834
     getw    r14, D_7511C
@@ -107,9 +107,9 @@ func    fx20_draw
     bl      restore_regs
     return
 
-# Draws the dust, if there is any: the next model of D_1278EC, turned towards the camera, D_58190C
-# times as wide and D_581910 times as high. It ends at the -1 of the list and stands still while
-# the game is stopped.
+# Draws the dust, if there is any: the next model of D_1278EC, turned towards the camera,
+# sou_x_scale times as wide and sou_y_scale times as high. It ends at the -1 of the list and
+# stands still while the game is stopped.
 func    fx20_draw_dust
     enter
     lhz     r3, 0(r29)
@@ -125,7 +125,7 @@ func    fx20_draw_dust
     sth     r3, 2(r29)
     b       .L_2B8F8
 .L_2B894:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2B8AC
     addi    r4, r4, 4
@@ -140,8 +140,8 @@ func    fx20_draw_dust
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getf    f1, D_58190C
-    getf    f2, D_581910
+    getf    f1, sou_x_scale
+    getf    f2, sou_y_scale
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     addi    r3, r16, 0

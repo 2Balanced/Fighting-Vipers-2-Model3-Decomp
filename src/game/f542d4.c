@@ -2,7 +2,7 @@
 /* RODATA 0xA2588 */
 #include "skeleton.h"
 
-extern float *D_580CF4;
+extern float *unpack_values;
 
 /* Reads the numbers of one key: none, the value, one slope for both sides and the value, or both
    slopes and the value. */
@@ -17,17 +17,17 @@ void key_unpack(int n, Key *v)
     case 0:
         break;
     case 1:
-        z = *D_580CF4++;
+        z = *unpack_values++;
         break;
     case 2:
-        y = *D_580CF4++;
-        z = *D_580CF4++;
+        y = *unpack_values++;
+        z = *unpack_values++;
         x = y;
         break;
     case 3:
-        x = *D_580CF4++;
-        y = *D_580CF4++;
-        z = *D_580CF4++;
+        x = *unpack_values++;
+        y = *unpack_values++;
+        z = *unpack_values++;
         break;
     }
     v->in = x;

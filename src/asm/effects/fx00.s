@@ -27,7 +27,7 @@ func    fx00_init
     enter
     bl      save_regs
     mr      r29, r12
-    putw    r12, D_581A0C
+    putw    r12, fx00_state
     li      r3, 0
     addi    r29, r29, -4
     li      r4, 10
@@ -49,10 +49,10 @@ func    fx00_move
     enter
     bl      save_regs
     push    r14, r15
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_24764
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_247A0
 .L_24764:
@@ -77,7 +77,7 @@ func    fx00_move
 # of models.
 func    fx00_start_flash
     enter
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_248D8
     lhz     r3, 0x5DC0(r14)
@@ -87,13 +87,13 @@ func    fx00_start_flash
     lbz     r4, 0x6D(r3)
     cmpwi   r4, 1
     bgt     .L_2486C
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2486C
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_24834
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r3                      # REPLAY_INT, REPLAY_DSP
     bne     .L_2486C
@@ -165,14 +165,14 @@ func    fx00_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_24954
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_24994
 .L_24954:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_24994
     getw    r14, D_7511C
@@ -209,17 +209,17 @@ func    fx00_draw_flash
     sth     r3, 0x10(r29)
     b       .L_24ADC
 .L_249FC:
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_24A50
     getw    r5, D_75158
     lbz     r4, 0x6D(r5)
     cmpwi   r4, 1
     bgt     .L_24A50
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_24A48
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r4                      # REPLAY_INT, REPLAY_DSP
     bne     .L_24A50

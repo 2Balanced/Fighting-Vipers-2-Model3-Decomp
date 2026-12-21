@@ -1,7 +1,7 @@
 /* FUNC 0x5EA98 0x94 */
 /* RODATA 0xB1528 */
 extern unsigned char D_279653;
-extern int D_5819F8;
+extern int vblank_count;
 extern int draw_tiles(int, int, int, int, int);
 
 /* Fourteen pictures by their addresses, shown in turn: up to the eighth and back down. */
@@ -17,7 +17,7 @@ void draw_super_ko_discs(void)
 
     memcpy(buf, D_B1528, 0x38);
     draw_tiles(buf[D_279653], 0x25, 0x1a, 0x20, 0);
-    if (D_5819F8 & 3) {
+    if (vblank_count & 3) {
         D_279653++;
         if ((D_279653 & 0xFF) > 0xd)
             D_279653 = 0;

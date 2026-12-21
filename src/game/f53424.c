@@ -3,8 +3,8 @@
 
 register Player *g asm("r14");
 
-extern int *D_580D10;
-extern int D_580CF8;
+extern int *key_pool_used;
+extern int key_pool;
 extern int fade_from_pose(int);
 extern void players_stance_names(void);
 extern void motion_unpack(unsigned short);
@@ -15,8 +15,8 @@ extern void weapon_unpack_motion(void);
 void player_start_motion(void)
 {
     g->flag = fade_from_pose(g->flag & ~0x20);
-    D_580D10 = &g->keys_used;
-    D_580CF8 = (int)g->keys;
+    key_pool_used = &g->keys_used;
+    key_pool = (int)g->keys;
     players_stance_names();
     motion_unpack(g->mot_num);
     if (g->weapon_flag & 0x20)

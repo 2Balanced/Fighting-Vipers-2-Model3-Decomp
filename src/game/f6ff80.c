@@ -2,26 +2,26 @@
 #include "book.h"
 #include "task.h"
 
-extern unsigned int D_58FD4C;
-extern unsigned char D_58FD98;
+extern unsigned int main_mode_mask;
+extern unsigned char main_mode;
 extern Bookkeeping D_11F024;
-extern unsigned char D_58145A;
-extern IntPair D_58FD84;
-extern BytePair D_58FDB1;
+extern unsigned char who_plays;
+extern IntPair play_time;
+extern BytePair play_time_on;
 
 /* Bookkeeping: one more frame, by who plays. */
 void count_frame(void)
 {
     Bookkeeping *r;
 
-    if (D_58FD4C & 0xC00)
+    if (main_mode_mask & 0xC00)
         return;
     r = &D_11F024;
     r->total_time++;
-    if (D_58FD98 <= 3)
+    if (main_mode <= 3)
         return;
-    if (D_58FD4C & 0x3000000) {
-        switch (D_58145A) {
+    if (main_mode_mask & 0x3000000) {
+        switch (who_plays) {
         case 1:
         case 2:
             r->time_1p++;
@@ -30,10 +30,10 @@ void count_frame(void)
             r->time_vs++;
             break;
         }
-        if (D_58FDB1.p1 != 0)
-            D_58FD84.p1++;
-        if (D_58FDB1.p2 != 0)
-            D_58FD84.p2++;
+        if (play_time_on.p1 != 0)
+            play_time.p1++;
+        if (play_time_on.p2 != 0)
+            play_time.p2++;
     } else {
         r->time_idle++;
     }

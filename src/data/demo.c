@@ -31,7 +31,7 @@ extern Track D_111A50[];
 char *D_2928DC[] = {"adv_demo_init", "adv_demo_wait", "adv_demo_main", "adv_demo_title", "adv_demo_exit"};
 
 /* While switch 1 of the board is on, the models of a scene can be moved with the debug window:
-   size, place and angles, and the strength of the light. */
+   size, place and angles, and the ambient light. */
 float D_2928F0 = 1.0;
 
 float D_2928F4 = 0;
@@ -136,7 +136,7 @@ Group D_2931EC = {1, {D_292BF0 + 9}, {D_292B00}, {1.0}, {3002 /* ST_ACC_HAR_POSI
 /* By the lowest bit of the frame's number when a set starts. */
 Group *D_293260[] = {&D_293090, &D_293104, &D_293104, &D_293104};
 
-/* The first when D_581456 is 2, otherwise the second. */
+/* The first when round_no is 2, otherwise the second. */
 Group *D_293270[] = {&D_293178, &D_2931EC, &D_2931EC, &D_2931EC};
 
 /* Models that belong to a scene: the place, the size, 1 for the colours of the player, the model
@@ -237,7 +237,7 @@ Slide D_293598[] = {
 /* No light of its own. */
 Light D_2935C8 = {0};
 
-/* The light of each cut: its direction as two angles, and its strength. */
+/* The light of each cut: its direction as two angles, and the ambient light. */
 Light D_2935D0[] = {
     {28672, -16384, 0.1},
     {-4096, -16384, 0.25},

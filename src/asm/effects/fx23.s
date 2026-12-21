@@ -42,18 +42,18 @@ func    fx23_init
     bl      restore_regs
     return
 
-# Moves the water on, once a frame: from the second round on (D_581456), not in the ending and not
+# Moves the water on, once a frame: from the second round on (round_no), not in the ending and not
 # while the game is stopped.
 func    fx23_move
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2BA9C
-    getb    r3, D_581456
+    getb    r3, round_no
     cmpwi   r3, 1
     ble     .L_2BA9C
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2BA9C
     bl      fx23_move_textures
@@ -85,10 +85,10 @@ func    fx23_move_textures
 func    fx23_draw
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_2BB28
-    getb    r3, D_581456
+    getb    r3, round_no
     cmpwi   r3, 1
     ble     .L_2BB28
     bl      fx23_draw_water
@@ -123,11 +123,11 @@ func    fx23_draw_water
     sth     r7, 2(r12)
     lwzx    r4, r6, r7
 .L_2BBAC:
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     li      r3, 0x12F1
     bl      pmg_draw_model
     getf    f29, D_1279E4                   # 7.78653
@@ -151,11 +151,11 @@ func    fx23_draw_water
     sth     r7, 6(r12)
     lwzx    r4, r6, r7
 .L_2BC30:
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     li      r3, 0x12F2
     bl      pmg_draw_model
     getf    f29, D_1279F0                   # 22.61577
@@ -179,11 +179,11 @@ func    fx23_draw_water
     sth     r7, 0xA(r12)
     lwzx    r4, r6, r7
 .L_2BCB4:
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     li      r3, 0x12F1
     bl      pmg_draw_model
     getf    f29, D_1279FC                   # 36.85168
@@ -207,11 +207,11 @@ func    fx23_draw_water
     sth     r7, 0xE(r12)
     lwzx    r4, r6, r7
 .L_2BD38:
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     li      r3, 0x12F2
     bl      pmg_draw_model
     bl      mtx_pop

@@ -13,9 +13,9 @@
 # Resets the port of the sound board and empties the queue.
 func    sound_reset
     li      r3, 0x7F01
-    putw    r3, D_580E8C
+    putw    r3, sound_queue_state
     li      r3, 255
-    putw    r3, D_5813D4
+    putw    r3, sound_queue_data+124
     li      r3, 0
     li      r4, 64
     li      r5, 78
@@ -56,14 +56,14 @@ func    sound_reset
     addic.  r2, r2, -1
     bne     .L_74C8
     li      r3, 0
-    putw    r3, D_580E8C
+    putw    r3, sound_queue_state
     blr
 
 # Queues a sound command, but not in the attract mode unless the settings allow sound there.
 func    sound_play
     push    r4, r5, r6, r7
     push    r8
-    getb    r5, D_58FD98
+    getb    r5, main_mode
     cmpwi   r5, 3                           # ADV_DSP
     bne     lbl_7584
     b       sound_play_demo
@@ -72,7 +72,7 @@ func    sound_play
 func    sound_play_game
     push    r4, r5, r6, r7
     push    r8
-    getb    r5, D_58FD98
+    getb    r5, main_mode
     cmpwi   r5, 3                           # ADV_DSP
     beq     lbl_75E8
     b       lbl_7584
@@ -96,14 +96,14 @@ entry   lbl_7584
 .L_7584:
     cmpwi   r3, 0
     beq     .L_75E8
-    addr    r4, D_580E8C
+    addr    r4, sound_queue_state
     lwarx   r5, 0, r4
     rlwinm  r6, r5, 0, 0xFF
     rlwinm  r7, r5, 16, 0xFF
     addi    r6, r6, 1
     cmpwi   r6, 32
     bgt     .L_7584
-    addr    r8, D_581358
+    addr    r8, sound_queue_data
     stwx    r3, r7, r8
     addi    r7, r7, 4
     andi.   r7, r7, 0x7F
@@ -125,7 +125,7 @@ entry   lbl_75E8
 # Sends the next byte of the queue to the sound board, from its interrupt: the last three of each
 # word. When the queue is empty, it switches the interrupt off.
 func    sound_send_byte
-    addr    r3, D_580E8C
+    addr    r3, sound_queue_state
     lwzx    r4, 0, r3
     rlwinm  r5, r4, 0, 0xFF
     rlwinm  r6, r4, 24, 0xFF
@@ -133,7 +133,7 @@ func    sound_send_byte
     bne     .L_7628
     addi    r6, r6, 1
 .L_7628:
-    addr    r8, D_581358
+    addr    r8, sound_queue_data
     lbzx    r8, r6, r8
     addr    r9, SOUND_DATA
     stb     r8, 0(r9)

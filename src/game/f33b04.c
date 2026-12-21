@@ -1,6 +1,7 @@
 /* FUNC 0x33B04 0xB4 */
-extern int D_580C54, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48;
-extern char D_300288[], D_300000[];
+extern int jtag_id_place, jtag_id_bits, jtag_id_command_0, jtag_id_command_1, jtag_id_command_2,
+    jtag_id_command_bits;
+extern char jtag_zeros[], jtag_mask_none[];
 extern void jtag_clock();
 extern void jtag_scan();
 
@@ -15,6 +16,7 @@ void jtag_reset(void)
         jtag_clock(0, 1);
     jtag_clock(0, 0);
     pair[0] = 3;
-    pair[1] = D_580C54;
-    jtag_scan(buf, D_300288, D_300000, D_580C4C, D_580BC4, D_580C50, D_580C44, D_580C48, pair);
+    pair[1] = jtag_id_place;
+    jtag_scan(buf, jtag_zeros, jtag_mask_none, jtag_id_bits, jtag_id_command_0, jtag_id_command_1,
+              jtag_id_command_2, jtag_id_command_bits, pair);
 }

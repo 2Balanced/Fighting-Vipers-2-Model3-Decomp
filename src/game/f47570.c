@@ -7,7 +7,7 @@ register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_274958, D_27495C, D_5813F8;
+extern float D_274958, D_27495C, stage_x;
 extern void note_max_distance(float *);
 extern void player_push_from_wall(Player *);
 
@@ -25,7 +25,7 @@ void coli_push_from_walls(void)
         g2->coli_wall.z = g->coli_wall.z = g->coli_wall.z + g2->coli_wall.z;
     }
     m = cur->wall_break;
-    lim = D_5813F8 + 0.2;
+    lim = stage_x + 0.2;
     x = (float)__builtin_fabs(g->gpos.x);
     z = (float)__builtin_fabs(g->gpos.z);
     if (m == 0 || (x < lim && z < lim && (g->touch_org & ~m)))

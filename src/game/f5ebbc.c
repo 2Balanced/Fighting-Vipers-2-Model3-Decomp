@@ -1,7 +1,7 @@
 /* FUNC 0x5EBBC 0xB8 */
 /* RODATA 0xB1598 */
 /* DATA 0x279656 */
-extern int D_5819F8;
+extern int vblank_count;
 extern void copy_tile_colors(int, int, int, int);
 
 unsigned char D_279656 = 0;
@@ -21,7 +21,7 @@ void glow_name_colors(void)
     unsigned char i;
 
     memcpy(buf, D_B1598, 0x78);
-    if (!(D_5819F8 & 7)) {
+    if (!(vblank_count & 7)) {
         for (i = 0; i <= 10; i++)
             copy_tile_colors(buf[D_279656], i + 10, 0, 0x38);
         if (++D_279656 > 29)

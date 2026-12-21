@@ -11,11 +11,11 @@
 
     .text
 
-# Pushes the current matrix (f20-f31) on the matrix stack, whose top is in D_58FDC4. The endless
-# loop at the end was for a full stack; nothing goes there any more.
+# Pushes the current matrix (f20-f31) on the matrix stack, whose top is in mtx_stack_top. The
+# endless loop at the end was for a full stack; nothing goes there any more.
 func    mtx_push
     push    r3
-    addr    r3, D_58FDC4
+    addr    r3, mtx_stack_top
     lwz     r2, 0(r3)
     addi    r2, r2, -48
     stfs    f20, 0(r2)
@@ -40,7 +40,7 @@ func    mtx_push
 # empty stack.
 func    mtx_pop
     push    r3
-    addr    r3, D_58FDC4
+    addr    r3, mtx_stack_top
     lwz     r2, 0(r3)
     lfs     f20, 0(r2)
     lfs     f21, 4(r2)

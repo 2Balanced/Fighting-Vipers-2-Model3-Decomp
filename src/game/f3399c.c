@@ -1,5 +1,5 @@
 /* FUNC 0x3399C 0x168 */
-extern unsigned int D_580BD0;
+extern unsigned int jtag_command_bits;
 extern int jtag_clock();
 
 /* Shifts a command of up to 96 bits into the chip at place s; all others get the command to let the
@@ -12,8 +12,8 @@ void jtag_shift_command(unsigned int a, unsigned int b, unsigned int c, unsigned
     jtag_clock(0, 1);
     jtag_clock(0, 0);
     jtag_clock(0, 0);
-    for (i = 0; i < D_580BD0; i++) {
-        last = i == D_580BD0 - 1;
+    for (i = 0; i < jtag_command_bits; i++) {
+        last = i == jtag_command_bits - 1;
         if (i >= s && i < s + n) {
             k = i - s;
             if (k < 0x20)

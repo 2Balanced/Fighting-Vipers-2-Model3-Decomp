@@ -2,7 +2,7 @@
 /* DATA 0x276414 */
 #include "stage.h"
 
-extern signed char D_58FD9F;
+extern signed char stage_no;
 extern int find_area(int, Area *, float, float);
 
 extern Area D_275118[];
@@ -36,7 +36,7 @@ AreaList D_276414[27] = {
    find_area in f1 and f2 untouched. */
 int find_obstacle(float x, float y)
 {
-    int i = D_58FD9F;
+    int i = stage_no;
     int n = D_276414[i].count;
     Area *p = D_276414[i].areas;
 

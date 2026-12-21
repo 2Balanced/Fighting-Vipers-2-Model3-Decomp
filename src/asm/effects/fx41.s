@@ -15,7 +15,7 @@
 func    fx41_setup
     blr
 
-# Clears the effect's records and their number (D_5818F2).
+# Clears the effect's records and their number (fx41_piece_count).
 func    fx41_init
     enter
     bl      save_regs
@@ -28,7 +28,7 @@ func    fx41_init
     stwu    r3, 4(r29)
     bdnz    .L_318B8
     li      r3, 0
-    putb    r3, D_5818F2
+    putb    r3, fx41_piece_count
     bl      restore_regs
     return
 
@@ -39,15 +39,15 @@ func    fx41_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_31920
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     beq     .L_31920
     bl      fx41_init
 .L_31920:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_31958
     getw    r14, D_7511C
@@ -66,7 +66,7 @@ func    fx41_move
 # Looks whether the pieces around the fighter r14 have to start, except in REPLAY_INT.
 func    fx41_spawn_gate
     enter
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0x1                     # REPLAY_INT
     bne     .L_31998
     bl      fx41_start
@@ -89,8 +89,8 @@ func    fx41_start
     return
 
 # Starts the pieces of the thing r17 at the middle of the body, unless there are some already: one
-# for each model in its list (D_12EED0), with a random speed and random angles. D_5818F2 gets
-# their number.
+# for each model in its list (D_12EED0), with a random speed and random angles. fx41_piece_count
+# gets their number.
 func    fx41_start_pieces
     enter
     lbz     r3, 4(r29)
@@ -119,7 +119,7 @@ func    fx41_start_pieces
     stfs    f2, 0xC(r29)
     stfs    f3, 0x10(r29)
     addi    r16, r16, 1
-    putb    r16, D_5818F2
+    putb    r16, fx41_piece_count
     addi    r29, r29, 40
     b       .L_31A20
 .L_31A6C:
@@ -163,7 +163,7 @@ func    fx41_set_random_angles
 # Moves the pieces by their speed and turns them. The speed upwards loses 0.0002 times the number
 # of frames since the start, every frame.
 func    fx41_move_pieces
-    getb    r16, D_5818F2
+    getb    r16, fx41_piece_count
     cmpwi   r16, 0
     beq     .L_31C6C
 .L_31BC4:
@@ -214,7 +214,7 @@ func    fx41_draw
 # start, down to nothing.
 func    fx41_draw_pieces
     enter
-    getb    r16, D_5818F2
+    getb    r16, fx41_piece_count
     cmpwi   r16, 0
     beq     .L_31D8C
 .L_31CB8:
@@ -231,7 +231,7 @@ func    fx41_draw_pieces
     lhz     r3, 0x20(r29)
     bl      mtx_rot_x
     lhz     r4, 6(r29)
-    getw    r5, D_591D14
+    getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_31D04
     addi    r3, r4, 1

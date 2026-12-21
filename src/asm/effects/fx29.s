@@ -37,7 +37,7 @@ func    fx29_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2D1DC
     mr      r29, r12
@@ -53,10 +53,10 @@ func    fx29_move
     bl      restore_regs
     return
 
-# Starts the flash when the guard shift of the fighter r14 has caught a blow: D_5818A2 says that
-# one has done so in this frame, bit 16 of the action word 0x4C whose it was.
+# Starts the flash when the guard shift of the fighter r14 has caught a blow: light_flash_asked
+# says that one has done so in this frame, bit 16 of the action word 0x4C whose it was.
 func    fx29_start_flash
-    getb    r3, D_5818A2
+    getb    r3, light_flash_asked
     cmpwi   r3, 0
     beq     .L_2D228
     lwz     r3, 0x4C(r14)
@@ -109,14 +109,14 @@ func    fx29_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_58FD98
+    getb    r3, main_mode
     cmpwi   r3, 7                           # GAME_DSP
     bne     .L_2D2E8
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2D328
 .L_2D2E8:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     li32    r2, 0x303000
     and.    r0, r2, r3                      # INTRUDE_INT, INTRUDE_DSP, OVER_INT, OVER_DSP
     bne     .L_2D328
@@ -151,7 +151,7 @@ func    fx29_draw_flash
     sth     r4, 0xA(r29)
     b       .L_2D3F0
 .L_2D388:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2D3A4
     lhz     r4, 0xA(r29)
@@ -201,7 +201,7 @@ func    fx29_draw_film
     sth     r3, 2(r29)
     b       .L_2D554
 .L_2D450:
-    getw    r6, D_591D14
+    getw    r6, debug_switches
     btst    r6, 26                          # game stopped
     bne     .L_2D468
     addi    r4, r4, 4

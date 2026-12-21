@@ -16,7 +16,7 @@ func    fx07_setup
     blr
 
 # Clears the effect's state (288 entries of 72 bytes, half of each for either fighter) and the two
-# bytes D_581886 and D_58188F.
+# bytes fx07_active and fx_clear_asked.
 func    fx07_init
     enter
     bl      save_regs
@@ -29,22 +29,22 @@ func    fx07_init
     stwu    r3, 4(r29)
     bdnz    .L_26750
     li      r3, 0
-    putb    r3, D_581886
-    putb    r3, D_58188F
+    putb    r3, fx07_active
+    putb    r3, fx_clear_asked
     bl      restore_regs
     return
 
 # Moves the burst once a frame, except while the game is stopped or in the winner's pose: for each
 # fighter starts it when the opponent's last blow ended the match, then moves the sparks, leaves
-# new pieces of their trails and moves the rays. D_58188F asks for a fresh start.
+# new pieces of their trails and moves the rays. fx_clear_asked asks for a fresh start.
 func    fx07_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_26884
-    getb    r3, D_58188F
+    getb    r3, fx_clear_asked
     cmpwi   r3, 0
     beq     .L_267E4
     mr      r29, r12
@@ -56,12 +56,12 @@ func    fx07_move
     stwu    r3, 4(r29)
     bdnz    .L_267D0
     li      r3, 0
-    putb    r3, D_581886
+    putb    r3, fx07_active
 .L_267E4:
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_26804
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_26884
 .L_26804:
@@ -70,7 +70,7 @@ func    fx07_move
     mr      r29, r12
     bl      fx07_start_sparks
     bl      fx07_start_rays
-    getb    r3, D_581886
+    getb    r3, fx07_active
     cmpwi   r3, 0
     beq     .L_26844
     bl      fx07_place_sparks
@@ -84,7 +84,7 @@ func    fx07_move
     addi    r29, r12, 36
     bl      fx07_start_sparks
     bl      fx07_start_rays
-    getb    r3, D_581886
+    getb    r3, fx07_active
     cmpwi   r3, 0
     beq     .L_26884
     bl      fx07_place_sparks
@@ -107,7 +107,7 @@ func    fx07_start_rays
     li      r5, 288
     li      r6, 0
     li      r3, 1
-    putb    r3, D_581886
+    putb    r3, fx07_active
 .L_268C8:
     lhz     r3, 0(r28)
     btst    r3, 0
@@ -260,7 +260,7 @@ func    fx07_start_sparks
     beq     .L_26BB0
     mr      r28, r29
     li      r5, 18
-    putb    r5, D_581886
+    putb    r5, fx07_active
 .L_26B84:
     li      r4, 0
     sth     r4, 4(r28)
@@ -424,17 +424,17 @@ func    fx07_draw
     enter
     bl      save_regs
     push    r14, r15
-    getb    r3, D_581886
+    getb    r3, fx07_active
     cmpwi   r3, 0
     beq     .L_26F50
-    getb    r4, D_58FD98
+    getb    r4, main_mode
     cmpwi   r4, 7                           # GAME_DSP
     bne     .L_26F08
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_26F50
 .L_26F08:
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_26F50
     getw    r14, D_7511C
@@ -482,7 +482,7 @@ func    fx07_draw_sparks
     bl      mtx_pop
     b       .L_2702C
 .L_26FDC:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_27000
     lhz     r6, 0(r28)

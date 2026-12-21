@@ -3,8 +3,8 @@
 #include "cloth.h"
 #include "player.h"
 
-extern float D_421C48[];
-extern float D_429C48[];
+extern float cloth_speeds[];
+extern float cloth_forces[];
 
 /* Empties one piece of cloth. */
 void cloth_clear(Player *info, RamObject *data)
@@ -13,8 +13,8 @@ void cloth_clear(Player *info, RamObject *data)
     int val = info->no;
     int i;
 
-    a = D_421C48 + val * 4096;
-    b = D_429C48 + val * 4096;
+    a = cloth_speeds + val * 4096;
+    b = cloth_forces + val * 4096;
     s = data->source;
     d = data->points;
     for (i = 0; i < data->count * 3; i++) {

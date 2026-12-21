@@ -1,24 +1,24 @@
 /* FUNC 0x55FD8 0x98 */
-extern int D_580D24, D_580D30, D_2750BC, D_2750D8;
-extern int D_33ACDC[];
+extern int first_queue_read, first_queue_write, D_2750BC, D_2750D8;
+extern int texture_first_jobs[];
 extern void texture_load_piece(int *, int);
 extern void texture_queue_clear_first(void);
 
 /* Loads a piece of the first queue. 0 if it is empty. */
 int texture_loader_step_first(void)
 {
-    int *tbl = D_33ACDC;
-    int i = D_580D24;
+    int *tbl = texture_first_jobs;
+    int i = first_queue_read;
     int *a = &tbl[i * 4];
     int b = *a;
 
-    if (i != D_580D30) {
+    if (i != first_queue_write) {
         texture_load_piece(a, b);
         if (D_2750BC == 0) {
             D_2750D8 = 0x63;
-            D_580D24 = D_580D24 + 1;
-            if (D_580D24 > 0xff)
-                D_580D24 = D_2750BC;
+            first_queue_read = first_queue_read + 1;
+            if (first_queue_read > 0xff)
+                first_queue_read = D_2750BC;
         }
         return 1;
     }

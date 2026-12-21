@@ -1,9 +1,9 @@
 /* FUNC 0x56070 0x174 */
 #include "texture.h"
 
-extern unsigned char D_58FDBB;
+extern unsigned char load_in_spare_time;
 extern int D_2750BC, D_2750C8, D_2750CC;
-extern unsigned char D_34050B[], D_34050C[];
+extern unsigned char texture_buffer[];
 extern void crom_bank(int);
 extern void lzss_unpack(unsigned char *, int, unsigned char *);
 extern void copy_word_block(unsigned char *, int *, unsigned int);
@@ -17,13 +17,13 @@ void texture_load_piece(TextureJob *p, PackedTexture *q)
 {
     unsigned int n;
 
-    if (D_58FDBB != 0) {
+    if (load_in_spare_time != 0) {
         if (D_2750BC != 2) {
             crom_bank(p->bank);
             if (q->kind == 2)
-                lzss_unpack(q->data, q->length, D_34050B);
+                lzss_unpack(q->data, q->length, texture_buffer + 7);
             else if (q->kind == 0)
-                copy_word_block(D_34050C, &q->length, ((p->size >> 1) + 2) >> 2);
+                copy_word_block(texture_buffer + 8, &q->length, ((p->size >> 1) + 2) >> 2);
             crom_bank(3);
         }
         if (D_2750BC == 1)
@@ -42,9 +42,9 @@ void texture_load_piece(TextureJob *p, PackedTexture *q)
     } else {
         crom_bank(p->bank);
         if (q->kind == 2)
-            lzss_unpack(q->data, q->length, D_34050B);
+            lzss_unpack(q->data, q->length, texture_buffer + 7);
         else if (q->kind == 0)
-            copy_word_block(D_34050C, &q->length, ((p->size >> 1) + 2) >> 2);
+            copy_word_block(texture_buffer + 8, &q->length, ((p->size >> 1) + 2) >> 2);
         crom_bank(3);
     }
     texture_send(p->kind, p->place, p->size);

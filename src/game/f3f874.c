@@ -7,11 +7,11 @@ register Player *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char D_581456, D_58145F;
-extern signed char D_58145C;
-extern float D_5817F4, D_5813E8;
-extern int D_11F04C, D_5813F0;
-extern char D_3E51A8[], D_3C43A8[], D_30E04C[];
+extern unsigned char round_no, survival_mode;
+extern signed char match_no;
+extern float coma_step, stage_gravity;
+extern int D_11F04C, game_flags;
+extern char joint_memory_1[], joint_memory_2[], check_timer1[];
 extern int D_75140, D_75144;
 extern void stopwatch1_start(void), player_clear_give_way(void), player_load_chara(void), player_step(void);
 extern void joint_load(char *);
@@ -38,7 +38,7 @@ void player(void)
     g2 = g->enemy;
     g->routine = player_step;
     bit = 1 << g->no;
-    if (D_581456 > 1 || (D_58145F == bit && D_58145C != 1))
+    if (round_no > 1 || (survival_mode == bit && match_no != 1))
         g->flag &= 0x803;
     else
         g->flag &= 1;
@@ -219,11 +219,11 @@ void player(void)
     g->beside_ring = 0;
     g->eyes = 0;
     g->slow_frames = 0;
-    D_5817F4 = 1.0f;
+    coma_step = 1.0f;
     g->old_spd.x = 0;
     g->old_spd.y = 0;
     g->old_spd.z = 0;
-    g->gravity = D_5813E8;
+    g->gravity = stage_gravity;
     g->message = 0;
     g->parts_on_ring = 0x4217;
     g->parts_on_ground = 0;
@@ -245,9 +245,9 @@ void player(void)
         n = g->energy_max = *D_2748C0[g->no];
     else
         n = g->energy_max;
-    if (D_5813F0 & 0x8000000)
+    if (game_flags & 0x8000000)
         n = 0xF;
-    if (D_58145C == 1 || D_58145F != 1 << g->no)
+    if (match_no == 1 || survival_mode != 1 << g->no)
         g->start_energy = g->energy = n;
     player_load_chara();
     g->points = g->points1;
@@ -276,12 +276,12 @@ void player(void)
         }
     }
     if (g->no == 0) {
-        joint_load(D_3E51A8);
+        joint_load(joint_memory_1);
         task_start(D_75140, cloth0);
     } else {
-        joint_load(D_3C43A8);
+        joint_load(joint_memory_2);
         task_start(D_75144, cloth1);
     }
-    stopwatch1_read(D_30E04C);
+    stopwatch1_read(check_timer1);
     stopwatch1_start();
 }

@@ -12,9 +12,9 @@ typedef struct {
 } Keys;
 
 extern const Sides D_B1CD8;
-extern float D_580D58;
-extern unsigned char D_2797A8, D_58145A, D_581895;
-extern int D_581738, D_5819F8;
+extern float arena_scale;
+extern unsigned char D_2797A8, who_plays, drawing_view_2;
+extern int arena_view_bits, vblank_count;
 extern Camera *D_7515C;
 extern Player *D_7511C, *D_75120;
 extern unsigned char D_2797B8[], D_2797B4[];
@@ -33,29 +33,29 @@ extern void points_outside_view(int, Vec3 *, unsigned char *);
 void furnace_draw_surroundings(void)
 {
     mtx_push();
-    mtx_scale_x(D_580D58);
-    mtx_scale_z(D_580D58);
+    mtx_scale_x(arena_scale);
+    mtx_scale_z(arena_scale);
     if (D_2797A8 == 0) {
-        if ((D_581738 & 0x44400000) == 0x40000000) {
+        if ((arena_view_bits & 0x44400000) == 0x40000000) {
             pmg_draw_model(0x63F);
             pmg_draw_model(0x672);
         }
-        if ((D_581738 & 0x11100000) == 0x10000000) {
+        if ((arena_view_bits & 0x11100000) == 0x10000000) {
             pmg_draw_model(0x63E);
             pmg_draw_model(0x671);
         }
-        if (D_581738 & 0x20000000) {
+        if (arena_view_bits & 0x20000000) {
             if (D_7515C->cam_mode != 3) {
                 mtx_identity();
                 pmg_draw_model(0x62F);
             }
         }
     } else {
-        if (!(D_581738 & 0x4000000)) {
+        if (!(arena_view_bits & 0x4000000)) {
             pmg_draw_model(0x63F);
             pmg_draw_model(0x672);
         }
-        if (!(D_581738 & 0x1000000)) {
+        if (!(arena_view_bits & 0x1000000)) {
             pmg_draw_model(0x63E);
             pmg_draw_model(0x671);
         }
@@ -66,7 +66,7 @@ void furnace_draw_surroundings(void)
     }
     mtx_identity();
     mtx_translate(0.0f, 7.0f, -360.0f);
-    mtx_turn_z(D_5819F8 << 8);
+    mtx_turn_z(vblank_count << 8);
     pmg_draw_model(0x6C2);
     mtx_pop();
 }
@@ -113,9 +113,9 @@ void wall_chains_swing(unsigned char i)
 void capsule_draw_sides(void)
 {
     mtx_push();
-    mtx_scale_x(D_580D58);
-    mtx_scale_z(D_580D58);
-    if ((D_2797A8 | (D_581738 & 0x80000000)) == 0) {
+    mtx_scale_x(arena_scale);
+    mtx_scale_z(arena_scale);
+    if ((D_2797A8 | (arena_view_bits & 0x80000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -124,7 +124,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (D_581738 & 0x40000000)) == 0) {
+    if ((D_2797A8 | (arena_view_bits & 0x40000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -133,7 +133,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (D_581738 & 0x20000000)) == 0) {
+    if ((D_2797A8 | (arena_view_bits & 0x20000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -142,7 +142,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (D_581738 & 0x10000000)) == 0) {
+    if ((D_2797A8 | (arena_view_bits & 0x10000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -173,7 +173,7 @@ void capsule_draw_surroundings(void)
     int i;
 
     mtx_push();
-    if (D_58145A == 3 && c->cam_mode == 3 && D_581895 != 0)
+    if (who_plays == 3 && c->cam_mode == 3 && drawing_view_2 != 0)
         mtx_load(c->view2);
     else
         mtx_load(c->view);

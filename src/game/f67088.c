@@ -2,7 +2,7 @@
 /* RODATA 0xB1FC4 */
 #include "stage.h"
 
-extern int D_5819F8;
+extern int vblank_count;
 extern void mtx_push(void);
 extern void mtx_translate(float, float, float);
 extern void mtx_scale(float, float, float);
@@ -26,7 +26,7 @@ void building_draw_far_lights(void)
         mtx_push();
         mtx_translate(v[i].x, v[i].y, v[i].z);
         mtx_scale(100.0f, 100.0f, 100.0f);
-        mtx_turn_y(v[i].yang + (unsigned short)D_5819F8 * 0x80);
+        mtx_turn_y(v[i].yang + (unsigned short)vblank_count * 0x80);
         mtx_turn_z(0x2000);
         pmg_draw_model(v[i].model);
         mtx_pop();

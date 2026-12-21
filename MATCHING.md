@@ -447,7 +447,7 @@ file.
 |---|---|---|
 | event_run_to_foe | a byte is loaded into a call-saved register and never read, and a call's result is sign-extended before a `sth` | two `switch`es on the byte: one whose results are never used, one whose cases all make the same call |
 | act_jump | a variable no longer used still keeps others out of its register | `if (f & X) F(A); else F(A);` |
-| act_thrown_kind | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (D_5817F4 != x)` |
+| act_thrown_kind | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (coma_step != x)` |
 | draw_join_line | `if/else` with constants keeps its branches | `c = 2;` in one arm, never read |
 | draw_select_credits | `mr r11,r30` copies a register that is known to be 0 | `side` set by a test and set again below |
 

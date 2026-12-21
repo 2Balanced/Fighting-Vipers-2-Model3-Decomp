@@ -1,8 +1,8 @@
 /* FUNC 0x55E98 0x140 */
 #include "texture.h"
 
-extern int D_2750E4, D_580D20, D_2750BC, D_2750D8;
-extern TextureQueue D_33BCDC[];
+extern int D_2750E4, texture_queue_no, D_2750BC, D_2750D8;
+extern TextureQueue texture_queues[];
 extern int texture_loader_step_first(void);
 extern void texture_load_piece(TextureJob *, int *);
 extern void texture_queue_clear(int);
@@ -17,29 +17,29 @@ void texture_loader_step(void)
 
     if (texture_loader_step_first() == 1) {
         D_2750E4 = 0;
-        D_580D20 = -1;
+        texture_queue_no = -1;
     } else {
-        D_580D20++;
-        if (D_580D20 > 4)
-            D_580D20 = 0;
-        n = D_33BCDC[D_580D20].tail;
-        e = &D_33BCDC[D_580D20].jobs[n];
+        texture_queue_no++;
+        if (texture_queue_no > 4)
+            texture_queue_no = 0;
+        n = texture_queues[texture_queue_no].tail;
+        e = &texture_queues[texture_queue_no].jobs[n];
         q = e->data;
-        if (n != D_33BCDC[D_580D20].head) {
+        if (n != texture_queues[texture_queue_no].head) {
             D_2750E4 = 0;
             texture_load_piece(e, q);
             if (D_2750BC != 0) {
-                D_2750D8 = D_580D20;
-                D_580D20--;
+                D_2750D8 = texture_queue_no;
+                texture_queue_no--;
             } else {
                 D_2750D8 = 0x63;
                 n++;
                 if (n >= 0x80)
                     n = 0;
-                D_33BCDC[D_580D20].tail = n;
+                texture_queues[texture_queue_no].tail = n;
             }
         } else {
-            texture_queue_clear(D_580D20);
+            texture_queue_clear(texture_queue_no);
             D_2750E4 = 1;
         }
     }

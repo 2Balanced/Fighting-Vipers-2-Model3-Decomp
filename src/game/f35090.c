@@ -7,8 +7,8 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern int D_580BEC;
-extern int D_300000[], D_300144[], D_300288[];
+extern int jtag_other_chips;
+extern int jtag_mask_none[], jtag_mask_all[], jtag_zeros[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
 extern void jtag_scan();
@@ -39,7 +39,7 @@ int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, i
     unsigned int a, lim, bit;
     unsigned char r;
 
-    lim = 1 << (a1 - D_580BEC - 1);
+    lim = 1 << (a1 - jtag_other_chips - 1);
     msg[0] = text;
     r = 0;
     msg[1] = 0;
@@ -47,7 +47,7 @@ int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, i
     str_append(title, pos);
     k = 0;
     bit = lim;
-    jtag_scan(save, in, D_300000, D_580BEC + 0x20, 0, 0, 8, 5, m);
+    jtag_scan(save, in, jtag_mask_none, jtag_other_chips + 0x20, 0, 0, 8, 5, m);
     for (;;) {
         jtag_mode_word(0x77, save[0], m);
         if (mode == 0)
@@ -59,14 +59,14 @@ int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, i
             str_append(line, pos);
             for (a = 1; a < lim; a <<= 1) {
                 in[0] = a | bit;
-                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                 in[0] = a;
-                jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                jtag_scan(out, in, jtag_mask_all, a2, b2, c2, d2, 5, m);
             }
             for (a = 1; a < lim; a <<= 1) {
                 in[0] = a;
-                jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
-                r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
+                r = jtag_scan_compare(out, jtag_zeros, jtag_mask_none, a2, b2, c2, d2, 5, m, in, line);
                 if (r == 1) {
                     test = "Walk 1's";
                     break;
@@ -77,15 +77,15 @@ int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, i
                 str_append(line, pos);
                 for (a = 1; a < lim; a <<= 1) {
                     in[0] = ~a | bit;
-                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    jtag_scan(out, in, D_300144, a2, b2, c2, d2, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a2, b2, c2, d2, 5, m);
                 }
                 for (a = 1; a < lim; a <<= 1) {
                     in[0] = ~a & ~bit;
-                    jtag_scan(out, in, D_300144, a1, b1, c1, d1, 5, m);
+                    jtag_scan(out, in, jtag_mask_all, a1, b1, c1, d1, 5, m);
                     in[0] = ~a;
-                    r = jtag_scan_compare(out, D_300288, D_300000, a2, b2, c2, d2, 5, m, in, line);
+                    r = jtag_scan_compare(out, jtag_zeros, jtag_mask_none, a2, b2, c2, d2, 5, m, in, line);
                     if (r == 1) {
                         test = "Walk 0's";
                         break;

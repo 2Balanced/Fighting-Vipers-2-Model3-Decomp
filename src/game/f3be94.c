@@ -1,5 +1,5 @@
 /* FUNC 0x3BE94 0xCC */
-extern short D_3159CC[], D_3111CC[], D_3139CC[], D_30EDCC[];
+extern short layer_1[], layer_2[], layer_3[], text_layer[];
 extern int D_274640;
 
 /* Fills a block of w by h tiles with spaces. */
@@ -10,19 +10,19 @@ void erase_tiles(short w, short h, short x, short y, short type)
 
     switch (type) {
     case 0:
-        p = D_30EDCC;
+        p = text_layer;
         break;
     case 1:
-        p = D_3159CC;
+        p = layer_1;
         break;
     case 2:
-        p = D_3111CC;
+        p = layer_2;
         break;
     case 3:
-        p = D_3139CC;
+        p = layer_3;
         break;
     default:
-        p = D_30EDCC;
+        p = text_layer;
         break;
     }
     p += (y << 6) + x;

@@ -23,32 +23,32 @@ func    check_abs_gt_5
     fcmpu   cr0, f0, f3
     blr
 
-# Keeps f1 and f2 in the scratch floats D_58172C. Nothing calls it.
+# Keeps f1 and f2 in the scratch floats scratch_vec. Nothing calls it.
 func    store_two_floats
     enter
     fmr     f8, f1
     fmr     f9, f2
     fmr     f10, f3
     fmr     f11, f4
-    addr    r3, D_58172C
+    addr    r3, scratch_vec
     stfs    f1, 0(r3)
     stfs    f2, 4(r3)
     return
 
-# Keeps f1, f3 and f4 in the scratch floats D_58172C. event_run_to_foe, a command of the motion
+# Keeps f1, f3 and f4 in the scratch floats scratch_vec. event_run_to_foe, a command of the motion
 # scripts, calls it.
 func    store_three_floats
     enter
-    addr    r4, D_58172C
+    addr    r4, scratch_vec
     stfs    f1, 0(r4)
     stfs    f3, 4(r4)
     stfs    f4, 8(r4)
     return
 
 # Measures for a fighter who gets up, in act_rise, whether there is room to roll to either side.
-# D_58172C gets how far from the middle of the ring the body would be 1.2 to the one side and 1.2
-# to the other; 10000.0 stands for a side where part 1 or part 17 of the body would be more than
-# 5.0 away along x or z.
+# scratch_vec gets how far from the middle of the ring the body would be 1.2 to the one side and
+# 1.2 to the other; 10000.0 stands for a side where part 1 or part 17 of the body would be more
+# than 5.0 away along x or z.
 func    measure_room_to_roll
     enter
     getf    f1, D_110BF0                    # 1.2
@@ -101,17 +101,17 @@ func    measure_room_to_roll
     bl      sqrt_fast
     fmr     f10, f1
 .L_11B44:
-    addr    r3, D_58172C
+    addr    r3, scratch_vec
     stfs    f9, 0(r3)
     stfs    f10, 4(r3)
     return
 
 # rotate_2d for C: turns the point f1, f2 by the angle r3 and leaves it in the scratch floats
-# D_58172C.
+# scratch_vec.
 func    rotate_2d_to_scratch
     enter
     bl      rotate_2d
-    addr    r3, D_58172C
+    addr    r3, scratch_vec
     stfs    f1, 0(r3)
     stfs    f2, 4(r3)
     return
@@ -124,11 +124,11 @@ func    mtx_pos_clear
     blr
 
 # mtx_mul_point for C: moves the point f1 to f3 by the current matrix and leaves it in the scratch
-# floats D_58172C.
+# floats scratch_vec.
 func    xform_point_to_scratch
     enter
     bl      mtx_mul_point
-    addr    r3, D_58172C
+    addr    r3, scratch_vec
     stfs    f1, 0(r3)
     stfs    f2, 4(r3)
     stfs    f3, 8(r3)
@@ -328,7 +328,7 @@ func    calc_lying_direction
 # lies there; a throw is not braked. In the air nothing happens while 0xF28 counts, nor before
 # frame 0x1A32 of the motion; after that gravity (0x1B0) pulls, as long as the motion leaves the
 # height to the program (fix_hara). The place changes by the velocity times the speed of the
-# motions (D_5817F4) and by a second velocity, 0x108.
+# motions (coma_step) and by a second velocity, 0x108.
 func    player_move_step
     push    r16, r17
     addi    r1, r1, -32
@@ -340,7 +340,7 @@ func    player_move_step
     stfs    f17, 0x14(r1)
     stfs    f18, 0x18(r1)
     stfs    f19, 0x1C(r1)
-    getf    f19, D_5817F4
+    getf    f19, coma_step
     lfs     f12, 0x1B0(r14)
     lfs     f1, 0x1A08(r14)
     fmuls   f12, f12, f1
@@ -451,7 +451,7 @@ func    player_move_step
 # fight itself, a fighter who stands beside the ring below its edge has to jump back onto it (JUMP
 # 5), or to get up (RISE) after a defeat.
 func    player_landing_check
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bnelr
     lwz     r3, 0(r14)
@@ -470,7 +470,7 @@ func    player_landing_check
 .L_12118:
     lwz     r30, 0(r15)
     or      r30, r30, r16
-    getw    r29, D_5813F0
+    getw    r29, game_flags
     li      r27, 0
     lfs     f15, FLT_TENTH(0)
     lwz     r17, 0x6C(r14)
@@ -506,7 +506,7 @@ func    player_landing_check
     rlwinm  r17, r17, 0, ~0x8000000         # air
     cmpw    r20, r27
     beq     .L_122BC
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     lis     r0, 0x8
     and.    r0, r0, r3                      # FIGHT_DSP
     bne     .L_122BC
@@ -580,7 +580,7 @@ func    player_landing_check
     b       .L_122BC
 .L_122BC:
     stw     r16, 0(r14)
-    putw    r29, D_5813F0
+    putw    r29, game_flags
     stw     r17, 0x6C(r14)
     bl      restore_regs
     mtlr    r2
@@ -591,7 +591,7 @@ func    player_landing_check
 # frame 0x1A60. Another who meets the wall within 30 degrees with the back, or lies the other way
 # round with the front, and whose body is 0.6 high or more, sticks to it: the facing is r19, the
 # upward speed falls to 0.4, 0x19F0 becomes 0x409E, and r31 returns 1. Otherwise r31 is 0 and the
-# horizontal speed falls to 0.4. After frame 0x1A60 the wall sounds (D_58FD94) and the camera
+# horizontal speed falls to 0.4. After frame 0x1A60 the wall sounds (stage_sounds) and the camera
 # shakes a little.
 func    player_hits_wall
     lfs     f18, FLT_0(0)
@@ -604,7 +604,7 @@ func    player_hits_wall
     lhz     r20, 0x1AE(r14)
     btst    r16, 12                         # nagerare
     beq     .L_12354
-    getw    r3, D_581404
+    getw    r3, game_timer
     cmpwi   r3, 0
     ble     .L_12354
     lhz     r3, 0x1A60(r14)
@@ -700,7 +700,7 @@ func    player_hits_wall
     lhz     r4, 0x5E(r14)
     cmpw    r3, r4
     bge     .L_1249C
-    getw    r4, D_58FD94
+    getw    r4, stage_sounds
     lwz     r3, 0(r4)
     bl      sound_play_game
     getw    r3, D_7515C
@@ -712,12 +712,12 @@ func    player_hits_wall
 # Says in r3 whether the fighter is drawn: always in the ending, during a replay and while
 # D_114F30 is 1, otherwise once the fighter is active and set up.
 func    fighter_is_shown
-    getw    r4, D_58FD4C
+    getw    r4, main_mode_mask
     andis.  r0, r4, 0xC                     # ENDING_INT, ENDING_DSP
     bne     .L_12518
     andis.  r0, r4, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_12500
-    getw    r4, D_58FD50
+    getw    r4, sub_mode_mask
     li32    r2, 0x18000
     and.    r0, r2, r4                      # REPLAY_INT, REPLAY_DSP
     bne     .L_12518

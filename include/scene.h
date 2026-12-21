@@ -35,7 +35,7 @@ typedef struct {
 typedef struct {
     short turn_x;                       /* 0x0 */
     short turn_y;                       /* 0x2 */
-    float strength;                     /* 0x4 */
+    float ambient;                      /* 0x4 the light from everywhere */
 } Light;                                /* 0x8 */
 
 /* A text that slides over the picture. */

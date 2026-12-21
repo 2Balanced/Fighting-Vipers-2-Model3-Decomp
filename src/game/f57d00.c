@@ -3,7 +3,7 @@
 #include "cloth.h"
 #include "player.h"
 
-extern RamObject D_471C48[2][16];
+extern RamObject cloth_objects[2][16];
 extern char D_2766D0[], D_276720[], D_276738[], D_276750[], D_276954[], D_27696C[], D_2768CC[], D_2767F4[], D_276844[], D_2769BC[], D_276A60[], D_276AE8[];
 extern void cloth_step(Player *, RamObject *, void *);
 extern void player_draw_sanman_cloth(Player *);
@@ -22,29 +22,29 @@ void player_move_cloth(Player *p)
 
     switch (p->chara) {
     case 1:
-        cloth_step(p, &D_471C48[no][0], D_2766D0);
-        ramobj_add(&D_471C48[no][1]);
+        cloth_step(p, &cloth_objects[no][0], D_2766D0);
+        ramobj_add(&cloth_objects[no][1]);
         break;
     case 2:
-        cloth_step(p, &D_471C48[no][0], D_276720);
-        cloth_step(p, &D_471C48[no][1], D_276738);
-        cloth_step(p, &D_471C48[no][2], D_276750);
+        cloth_step(p, &cloth_objects[no][0], D_276720);
+        cloth_step(p, &cloth_objects[no][1], D_276738);
+        cloth_step(p, &cloth_objects[no][2], D_276750);
         break;
     case 11:
-        cloth_step(p, &D_471C48[no][1], D_276954);
-        cloth_step(p, &D_471C48[no][2], D_27696C);
+        cloth_step(p, &cloth_objects[no][1], D_276954);
+        cloth_step(p, &cloth_objects[no][2], D_27696C);
         if (!(p->armor_flag & 4)) {
-            cloth_step(p, &D_471C48[no][0], D_2768CC);
-            ramobj_add(&D_471C48[no][3]);
-            ramobj_add(&D_471C48[no][4]);
-            ramobj_add(&D_471C48[no][5]);
-            ramobj_add(&D_471C48[no][6]);
+            cloth_step(p, &cloth_objects[no][0], D_2768CC);
+            ramobj_add(&cloth_objects[no][3]);
+            ramobj_add(&cloth_objects[no][4]);
+            ramobj_add(&cloth_objects[no][5]);
+            ramobj_add(&cloth_objects[no][6]);
         }
         if (!(p->armor_flag & 8)) {
-            ramobj_add(&D_471C48[no][7]);
-            ramobj_add(&D_471C48[no][8]);
+            ramobj_add(&cloth_objects[no][7]);
+            ramobj_add(&cloth_objects[no][8]);
         }
-        c = D_471C48[no];
+        c = cloth_objects[no];
         c[3].tex_x += 8;
         c[4].tex_x -= 8;
         t = c[4].tex_time++;
@@ -54,17 +54,17 @@ void player_move_cloth(Player *p)
         c[8].tex_x = D_276B10[t & 7];
         break;
     case 3:
-        cloth_step(p, &D_471C48[no][0], D_2767F4);
-        cloth_step(p, &D_471C48[no][1], D_276844);
+        cloth_step(p, &cloth_objects[no][0], D_2767F4);
+        cloth_step(p, &cloth_objects[no][1], D_276844);
         break;
     case 0:
         if (p->armor_flag & 4)
-            cloth_step(p, &D_471C48[no][0], D_2769BC);
+            cloth_step(p, &cloth_objects[no][0], D_2769BC);
         break;
     case 6:
-        if (D_471C48[no][0].size != 0) {
-            cloth_step(p, &D_471C48[no][0], D_276A60);
-            cloth_step(p, &D_471C48[no][1], D_276AE8);
+        if (cloth_objects[no][0].size != 0) {
+            cloth_step(p, &cloth_objects[no][0], D_276A60);
+            cloth_step(p, &cloth_objects[no][1], D_276AE8);
         }
         break;
     case 4:

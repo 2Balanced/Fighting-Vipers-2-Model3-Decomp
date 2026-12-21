@@ -103,6 +103,7 @@ checked to assemble back to the same word.
 |---|---|
 | `config/fvipers2/regions.txt` | The address map: every byte in one region, with kind (code/data), language (asm/C) and progress category |
 | `config/fvipers2/symbols.txt` | Units and names: `func` and `data` symbols split the code into units; `label` names a place inside one. Rename, split or merge here |
+| `config/fvipers2/variables.txt` | The variables in memory, the places of the board and of the CROM: address, name, type, what each holds. Their addresses stand only here |
 | `config/fvipers2/categories.txt` | Category names, in report order |
 | `config/fvipers2/asmfiles.txt` | Which routines are in which file of `src/asm/` |
 | `config/fvipers2/shared.txt` | Constants that several files use, and which file holds each |
@@ -157,13 +158,20 @@ variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 ## Names
 
 All routines have names but 23 of the C functions, whose code doesn't show what they are for; 15 of
-those are empty. They are named by address (`F_67900`), and so are all variables and tables
-(`D_591D14`). Some names are the original's: the program holds lists that pair names with
-routines, such as the tasks' (`src/data/tasks.s`), messages that name themselves, and debug
-windows that name states, flags and fields (`src/data/menus.s`). The others are ours.
+those are empty. They are named by address (`F_67900`). So are most tables and variables inside the
+program itself (`D_29284C`). The variables in memory have names, and `variables.txt` says what each
+holds. The few without one are written somewhere and never read, or the other way round.
 
-To rename something, change it in `config/fvipers2/symbols.txt` and in the sources that use it.
-The name of a C file doesn't change: it is the address of its first function.
+Some names are the original's: the program holds lists that pair names with routines, such as the
+tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,
+flags, fields and variables (`src/data/menus.s`). The others are ours.
+
+To rename something, change it in `config/fvipers2/symbols.txt` or `variables.txt` and in the
+sources that use it. The name of a C file doesn't change: it is the address of its first function.
+
+The type in `variables.txt` is the right one. A C file can declare a variable in another way, for
+instance an unsigned byte as a signed one or a record as an array, because only then does the
+compiler make the original's code.
 
 A structure that several C files use is in a header in `include/`, with the offset of each
 field. The code shows no purpose for a field that has a letter and its offset for a name

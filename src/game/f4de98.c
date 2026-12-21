@@ -10,7 +10,7 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Camera *D_7515C;
-extern int D_58FD4C, D_58FD50;
+extern int main_mode_mask, sub_mode_mask;
 extern const Vec3 D_A1DC8[2], D_A1DE0[2];
 extern void player_find_ground(void), mtx_push(void), mtx_pos_clear(void), mtx_pop(void),
     player_landing_check(void);
@@ -46,7 +46,7 @@ void player_set_state(void)
         s &= ~0x200000;
     g->old_parts_on = g->parts_on;
     g->parts_on = g->parts_on_ring | g->parts_on_ground;
-    if (!(D_58FD4C & 0x1000000) || !(D_58FD50 & 0x18000)) {
+    if (!(main_mode_mask & 0x1000000) || !(sub_mode_mask & 0x18000)) {
         g->old_get_on = g->get_on;
         g->get_on = g->on_ring | g->on_ground;
     }

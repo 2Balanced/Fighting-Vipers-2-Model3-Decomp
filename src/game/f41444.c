@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern unsigned int D_58FD4C, D_58FD50;
+extern unsigned int main_mode_mask, sub_mode_mask;
 
 extern void set_motion(unsigned short);
 extern void motion_get_origin(void *, float);
@@ -85,7 +85,7 @@ void player_run_motion(void)
     m = g->motd_kind;
     if (h & 0x800) {
         h &= ~0x800;
-        if ((D_58FD4C & 0xC0000) == 0 && (D_58FD50 & 0x18000) == 0) {
+        if ((main_mode_mask & 0xC0000) == 0 && (sub_mode_mask & 0x18000) == 0) {
             g->yang ^= 0x8000;
             g->no_revise = g->yang;
         }

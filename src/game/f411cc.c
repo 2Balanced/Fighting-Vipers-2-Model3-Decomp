@@ -3,7 +3,7 @@
 #include "move.h"
 
 extern MoveHead *D_B4368[];
-extern unsigned short D_FF980002;
+extern int CROM_MOTION_COUNT;
 
 /* How many bytes each command in the data of a motion takes (D_274750 has their routines). The
    search ends at command 0 or 8. */
@@ -19,7 +19,7 @@ unsigned char *find_move_command(unsigned short a, unsigned char b)
     unsigned char *p;
     unsigned char c;
 
-    if (i >= D_FF980002)
+    if (i >= (unsigned short)CROM_MOTION_COUNT)
         return 0;
     p = (unsigned char *)D_B4368[i];
     p += sizeof(MoveHead);

@@ -12,7 +12,7 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern MoveHead *D_B4368[];
-extern unsigned short *D_FF980008[];
+extern unsigned short *CROM_MOTIONS[];
 extern unsigned char D_7AC38[], D_7AC04[];
 extern Range D_7ACB4[];
 extern void player_clear_trails(void);
@@ -97,7 +97,7 @@ void start_move(short n)
     g->prev_mot_kind = g->mot_kind;
     g->prev_motd_kind = g->motd_kind;
     g->prev_motd_follow2 = g->motd_follow2;
-    g->motd_follow2 = g->motd_follow1 = g->motd_leng = *D_FF980008[n * 6];
+    g->motd_follow2 = g->motd_follow1 = g->motd_leng = *CROM_MOTIONS[n * 6];
     f = ((MoveHead *)p)->status;
     g->motd_kind = f;
     f &= ~0x400;

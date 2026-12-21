@@ -28,12 +28,12 @@ func    efc_snd
 func    effect_snd_step
     enter
     bl      save_regs
-    getw    r3, D_58FD4C
+    getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_21AD8
     andis.  r0, r3, 0x300                   # GAME_INT, GAME_DSP
     beq     .L_21AE4
-    getw    r3, D_58FD50
+    getw    r3, sub_mode_mask
     andis.  r0, r3, 0xAC00
     bne     .L_21AE4
 .L_21AD8:
@@ -62,7 +62,7 @@ func    part_empty3
 # What is left of a debug display: does nothing, whether the switch for debug displays is on or
 # not.
 func    debug_display_noop
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 22                          # debug displays
     beqlr
     enter
@@ -79,7 +79,7 @@ func    debug_display_noop
 func    ramobj_reset
     enter
     li      r3, 0x800
-    putw    r3, D_580D4C
+    putw    r3, ramobj_polygon_next
     bl      ramobj_clear_list
     return
 
@@ -98,7 +98,7 @@ func    ramobj_load
     mr      r21, r5
     li      r2, 0
     sth     r2, 0x28(r16)
-    li32    r17, 0xFFE00000
+    li32    r17, CROM_RAMOBJ_POINTS
     slwi    r0, r4, 2
     lwzx    r17, r17, r0
     or.     r17, r17, r17
@@ -158,9 +158,9 @@ func    ramobj_load
     mr      r21, r18
     lwz     r3, 0x40(r16)
     lwz     r4, 0x44(r16)
-    addr    r5, D_7A8000
+    addr    r5, face_normals
     bl      mesh_face_normals
-    addr    r3, D_7A8000
+    addr    r3, face_normals
     lwz     r4, 0x48(r16)
     mr      r5, r21
     bl      mesh_point_normals
@@ -182,7 +182,7 @@ func    ramobj_load
 # Returns 0 if there is no such model, otherwise -1.
 func    ramobj_load_header
     mr      r9, r3
-    li32    r5, 0xFFDCB000
+    li32    r5, CROM_MODEL_DATA
     lis     r6, 0xFF00
     slwi    r7, r4, 3
     lwzx    r3, r5, r7
@@ -192,8 +192,8 @@ func    ramobj_load_header
     addi    r7, r7, 4
     lwzx    r2, r5, r7
     stw     r2, 0x30(r9)
-    li32    r7, 0xFFF10000
-    li32    r5, 0xFFDFA000
+    li32    r7, CROM_MODEL_FILES
+    li32    r5, CROM_MODEL_NODES
     slwi    r2, r4, 2
     lwzx    r6, r5, r2
     add     r6, r6, r7
@@ -219,8 +219,8 @@ func    ramobj
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     bl      ramobj_clear_list
-    addr    r3, D_3C2D84
-    addr    r4, D_580D3C
+    addr    r3, ramobj_dma_list
+    addr    r4, ramobj_dma_end
     stw     r3, 0(r4)
     addr    r3, ramobj_step
     stw     r3, 4(r12)
@@ -240,8 +240,8 @@ func    ramobj_step
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     li      r3, 0x800
-    putw    r3, D_580D4C
-    addr    r18, D_3E4DA4
+    putw    r3, ramobj_polygon_next
+    addr    r18, ramobj_list-4
     li      r0, 256
     mtctr   r0
 .L_21E74:
@@ -261,8 +261,8 @@ func    ramobj_step
 .L_21EAC:
     bl      ramobj_clear_list
     bl      ramobj_start_dma
-    addr    r3, D_3C2D84
-    addr    r4, D_580D3C
+    addr    r3, ramobj_dma_list
+    addr    r4, ramobj_dma_end
     stw     r3, 0(r4)
     lwz     r17, 0xC(r1)
     lwz     r16, 8(r1)
@@ -283,9 +283,9 @@ func    ramobj_start_dma
     btst    r3, 1
     bne     .L_21F5C
     bl      wait_frame_part
-    addr    r17, D_580D3C
+    addr    r17, ramobj_dma_end
     lwz     r16, 0(r17)
-    addr    r2, D_3C2D84
+    addr    r2, ramobj_dma_list
     cmpw    r16, r2
     beq     .L_21F5C
     mr      r3, r16
@@ -296,7 +296,7 @@ func    ramobj_start_dma
     stwbrx  r5, r10, r3
     li      r10, 4
     stwbrx  r6, r10, r3
-    addr    r3, D_3C2D84
+    addr    r3, ramobj_dma_list
     bl      dma_run
 .L_21F5C:
     lwz     r17, 0xC(r1)
@@ -308,8 +308,8 @@ func    ramobj_start_dma
 
 # Puts a RAM object on the list for the DMA. Three words, their bytes turned round: 4 times its
 # number of words (0x28) with 0xC0000000 added, its address in RAM (0x34), and the target
-# 0x98000000 + 4 times D_580D4C, the next free word of the polygon RAM, which moves on. The object
-# keeps the target at 0x4C and in the low 24 bits of 0x1C.
+# 0x98000000 + 4 times ramobj_polygon_next, the next free word of the polygon RAM, which moves on.
+# The object keeps the target at 0x4C and in the low 24 bits of 0x1C.
 func    ramobj_add_dma
     enter
     mfctr   r0
@@ -317,14 +317,14 @@ func    ramobj_add_dma
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     mr      r16, r3
-    addr    r4, D_580D3C
+    addr    r4, ramobj_dma_end
     lwz     r3, 0(r4)
     lhz     r5, 0x28(r16)
     lwz     r6, 0x34(r16)
-    getw    r7, D_580D4C
+    getw    r7, ramobj_polygon_next
     stw     r7, 0x4C(r16)
     add     r10, r7, r5
-    putw    r10, D_580D4C
+    putw    r10, ramobj_polygon_next
     lwz     r2, 0x1C(r16)
     rlwimi  r2, r7, 0, 0xFFFFFF
     stw     r2, 0x1C(r16)
@@ -348,12 +348,13 @@ func    ramobj_add_dma
     mtctr   r0
     return
 
-# Empties the list of RAM objects: its end mark -1 goes to the start, and D_580D38 points there.
+# Empties the list of RAM objects: its end mark -1 goes to the start, and ramobj_list_end points
+# there.
 func    ramobj_clear_list
     li      r5, -1
-    addr    r3, D_3E4DA8
+    addr    r3, ramobj_list
     stw     r5, 0(r3)
-    addr    r4, D_580D38
+    addr    r4, ramobj_list_end
     stw     r3, 0(r4)
     blr
     .space  16
@@ -371,9 +372,9 @@ func    ramobj_put_points_normals
     beq     .L_221EC
     lwz     r3, 0x40(r16)
     lwz     r4, 0x44(r16)
-    addr    r5, D_7A8000
+    addr    r5, face_normals
     bl      mesh_face_normals
-    addr    r3, D_7A8000
+    addr    r3, face_normals
     lwz     r4, 0x48(r16)
     lwz     r5, 0x50(r16)
     bl      mesh_point_normals
@@ -383,7 +384,7 @@ func    ramobj_put_points_normals
     getf    f16, D_120DBC                   # 1.0737418e+09
     lfs     f17, FLT_0(0)
     lwz     r7, 0x34(r16)
-    addr    r8, D_7A7FFC
+    addr    r8, face_normals-4
     lwz     r18, 0x40(r16)
     lwz     r19, 0x44(r16)
     addi    r19, r19, -2
@@ -635,7 +636,7 @@ func    ramobj_add
     lhz     r10, 0x28(r3)
     or.     r10, r10, r10
     beq     .L_224E8
-    addr    r5, D_580D38
+    addr    r5, ramobj_list_end
     lwz     r4, 0(r5)
     stw     r3, 0(r4)
     li      r6, -1
@@ -652,10 +653,10 @@ func    load_colors
     stw     r16, 4(r1)
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_22570
-    addr    r18, D_3C2D04
+    addr    r18, polygon_colors
     getw    r3, D_7511C
     bl      get_costume_colors
     lwz     r4, 0(r3)
@@ -668,18 +669,18 @@ func    load_colors
     lwz     r5, 4(r3)
     stw     r4, 8(r18)
     stw     r5, 0xC(r18)
-    getb    r3, D_58FD9F
+    getb    r3, stage_no
     slwi    r3, r3, 2
     addr    r4, D_111318
     lwzx    r3, r3, r4
     stw     r3, 0x40(r18)
 .L_22570:
     li32    r3, 0x98001000
-    addr    r4, D_3C2D04
+    addr    r4, polygon_colors
     li      r5, 32
     ccall   dma_copy_and_wait
     lis     r3, 0x2000
-    putw    r3, D_58107C
+    putw    r3, pmg_color_table
     lwz     r18, 0xC(r1)
     lwz     r17, 8(r1)
     lwz     r16, 4(r1)
@@ -708,20 +709,20 @@ func    get_costume_colors
     .space  12
 
 # Starts the joints of player 1, the models between two parts of the body: loads them (memory from
-# D_3E51A8 on) and runs joint_step_p1 each frame.
+# joint_memory_1 on) and runs joint_step_p1 each frame.
 func    joint_pol0
     addr    r3, joint_step_p1
     stw     r3, 4(r12)
     getw    r14, D_7511C
-    addr    r3, D_3E51A8
+    addr    r3, joint_memory_1
     b       joint_load
 
-# The same for player 2: memory from D_3C43A8 on, joint_step_p2.
+# The same for player 2: memory from joint_memory_2 on, joint_step_p2.
 func    joint_pol1
     addr    r3, joint_step_p2
     stw     r3, 4(r12)
     getw    r14, D_75120
-    addr    r3, D_3C43A8
+    addr    r3, joint_memory_2
     b       joint_load
 
 # Loads the joints of the fighter r14 into the memory from r3 on: 11 for the upper and 10 for the
@@ -1064,11 +1065,11 @@ func    joint_draw_list
     or.     r3, r3, r3
     beq     .L_22C2C
     li      r3, 0
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r19, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     enter
     mfctr   r0
     stw     r0, 4(r1)
@@ -1121,7 +1122,7 @@ func    ramobj_put_points
     lfs     f17, FLT_0(0)
     lwz     r26, 0x34(r16)
     mr      r7, r26
-    addr    r8, D_7A7FFC
+    addr    r8, face_normals-4
     lwz     r18, 0x40(r16)
     lwz     r19, 0x44(r16)
     addi    r19, r19, -2
@@ -1137,7 +1138,7 @@ func    ramobj_put_points
     beq-    .L_22CEC
     mtctr   r9
     addi    r7, r26, 28
-    addr    r25, D_7CFFFC
+    addr    r25, point_buffer-4
     addi    r1, r1, -48
     addi    r8, r1, 12
 .L_22D14:
@@ -1156,7 +1157,7 @@ func    ramobj_put_points
     stfsu   f3, 4(r25)
     bl      ramobj_put_point
     bdnz    .L_22D14
-    addr    r10, D_7CFFFC
+    addr    r10, point_buffer-4
     lfsu    f7, 4(r10)
     lfsu    f8, 4(r10)
     lfsu    f9, 4(r10)
@@ -1484,7 +1485,7 @@ func    osage_step
     lwz     r3, 0(r12)
     btst    r3, 31
     beq     .L_23230
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_232DC
 .L_23230:
@@ -2134,11 +2135,11 @@ func    osage_draw_piece
     li      r3, 0
     lbz     r4, 8(r14)
     slwi    r4, r4, 3
-    getw    r2, D_581288
+    getw    r2, texture_offset
     rlwimi  r2, r3, 7, 0x3F80
     rlwimi  r2, r4, 0, 0x7F
     ori     r0, r2, 0x8000
-    putw    r0, D_581288
+    putw    r0, texture_offset
     lhz     r3, 0xC(r28)
     bl      pmg_draw_model
     addi    r28, r28, 28
@@ -2324,7 +2325,7 @@ func    osage_wind
     mtctr   r0
     return
 
-# After ten wins in a row (D_581438), PICKY's motions PKY_BOAD_HADOU and PKY_BOAD_HADOU2 blow
+# After ten wins in a row (win_streak), PICKY's motions PKY_BOAD_HADOU and PKY_BOAD_HADOU2 blow
 # everything upwards: in their frames 24 to 39 a value of D_120E4C is added to the wind's y in
 # f13.
 func    osage_wind_picky
@@ -2333,7 +2334,7 @@ func    osage_wind_picky
     stw     r0, 4(r1)
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
-    getw    r3, D_581438
+    getw    r3, win_streak
     cmpwi   r3, 10
     blt     .L_24078
     getw    r3, D_7511C
@@ -2392,13 +2393,13 @@ func    ramobj_put_reflection
     lwz     r3, 0x94(r16)
     lwz     r4, 0x40(r16)
     lhz     r5, 0x2A(r16)
-    addr    r6, D_7C8000
+    addr    r6, reflection_coords
     bl      reflection_tex_coords
     getw    r10, D_7515C
     lfs     f12, 0x10(r10)
     lfs     f13, 0x14(r10)
     lfs     f14, 0x18(r10)
-    addr    r27, D_7C8000
+    addr    r27, reflection_coords
     lwz     r26, 0x34(r16)
     lwz     r18, 0x40(r16)
     lwz     r19, 0x44(r16)
@@ -2772,7 +2773,7 @@ entry   D_122144
     .2byte  0, 1, 48, 0; .float  2.0000014; .2byte  15959, 2621, 0, 0; .float  -0.1; .2byte  0, 3, 0
         .2byte  144; .4byte  0, 0; .float  0.065
     .2byte  15902, -18350, 0, 2; .float  0.1; .2byte  16422, 26214, 1285, 1285; .float  0.04
-        .2byte  0, 31744, 0, 0; .4byte  1, D_300000; .float  2.0000014
+        .2byte  0, 31744, 0, 0; .4byte  1; .2byte  48, 0; .float  2.0000014
     .2byte  15959, 2621, 0, 0; .float  0.1; .2byte  0, 2, 15820, -13107; .float  2.6; .2byte  1292
         .2byte  1292, 15651, -10486; .4byte  1024, 0; .float  0.0
 

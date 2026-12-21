@@ -9,9 +9,9 @@ register Player *g2 asm("r15");
 
 extern Coli *D_75124;
 extern Player *D_7511C, *D_75120;
-extern int D_591D14, D_274964;
+extern int debug_switches, D_274964;
 extern char *D_274990;
-extern char D_30E00C[], D_30E010[], D_30E014[], D_30E018[], D_30E01C[], D_30E020[], D_30E024[], D_30E028[], D_30E02C[], D_30E030[], D_30E034[], D_30E038[], D_30E03C[], D_30E040[], D_30E044[];
+extern int check_timer0[];
 extern const unsigned int D_7AB14[];
 extern void stopwatch0_start(void), coli_set_direction(void), coli_step(void);
 extern void vec_clear(float *), player_part_factors(Player *), player_part_radii(Player *),
@@ -25,7 +25,7 @@ extern int stopwatch0_read();
 /* First call of the task "coli", the collisions: clears what is kept from frame to frame. */
 void coli(void)
 {
-    if (!(D_591D14 & 0x4000000)) {
+    if (!(debug_switches & 0x4000000)) {
         cur = D_75124;
         g = D_7511C;
         g2 = D_75120;
@@ -62,7 +62,7 @@ void coli(void)
         fill_word_block(g->points1, 0x240, 0);
         fill_word_block(g2->points1, 0x240, 0);
         cur->routine = coli_step;
-        stopwatch0_read(D_30E00C);
+        stopwatch0_read(&check_timer0[0]);
         stopwatch0_start();
     }
 }
@@ -73,7 +73,7 @@ void coli_step(void)
     float zero = 0;
 
     stopwatch0_start();
-    if (D_591D14 & 0x4000000)
+    if (debug_switches & 0x4000000)
         return;
     g = D_7511C;
     g2 = D_75120;
@@ -132,45 +132,45 @@ void coli_step(void)
     player_part_factors(g2);
     player_part_radii(g);
     player_part_radii(g2);
-    stopwatch0_read(D_30E010);
+    stopwatch0_read(&check_timer0[1]);
     stopwatch0_start();
     coli_sidestep();
-    stopwatch0_read(D_30E014);
+    stopwatch0_read(&check_timer0[2]);
     stopwatch0_start();
     coli_push_sideways();
-    stopwatch0_read(D_30E018);
+    stopwatch0_read(&check_timer0[3]);
     stopwatch0_start();
     coli_set_direction();
-    stopwatch0_read(D_30E01C);
+    stopwatch0_read(&check_timer0[4]);
     stopwatch0_start();
     coli_set_dir_diff();
-    stopwatch0_read(D_30E020);
+    stopwatch0_read(&check_timer0[5]);
     stopwatch0_start();
     coli_next_tables();
-    stopwatch0_read(D_30E024);
+    stopwatch0_read(&check_timer0[6]);
     stopwatch0_start();
     coli_bodies();
-    stopwatch0_read(D_30E028);
+    stopwatch0_read(&check_timer0[7]);
     stopwatch0_start();
     coli_heights();
-    stopwatch0_read(D_30E02C);
+    stopwatch0_read(&check_timer0[8]);
     stopwatch0_start();
     coli_walls();
-    stopwatch0_read(D_30E030);
+    stopwatch0_read(&check_timer0[9]);
     stopwatch0_start();
     coli_push_from_walls();
-    stopwatch0_read(D_30E034);
+    stopwatch0_read(&check_timer0[10]);
     stopwatch0_start();
     coli_move_matrices();
-    stopwatch0_read(D_30E038);
+    stopwatch0_read(&check_timer0[11]);
     stopwatch0_start();
     coli_hits();
-    stopwatch0_read(D_30E03C);
+    stopwatch0_read(&check_timer0[12]);
     stopwatch0_start();
     player_meet_obstacles(D_7511C);
-    stopwatch0_read(D_30E040);
+    stopwatch0_read(&check_timer0[13]);
     stopwatch0_start();
     player_meet_obstacles(D_75120);
-    stopwatch0_read(D_30E044);
+    stopwatch0_read(&check_timer0[14]);
     stopwatch0_start();
 }

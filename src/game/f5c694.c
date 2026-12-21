@@ -1,9 +1,9 @@
 /* FUNC 0x5C694 0xCC */
 /* RODATA 0xB1110 */
-extern unsigned char D_581453;
-extern int D_58FD80;
+extern unsigned char round_winner;
+extern int sko_image_timer;
 extern unsigned char D_279653;
-extern int D_5819F8;
+extern int vblank_count;
 extern void draw_picture(int, short, short, short);
 extern void draw_tiles(int, short, short, short, short);
 
@@ -19,13 +19,13 @@ void draw_super_ko_win(void)
     int buf[14];
 
     memcpy(buf, D_B1110, 0x38);
-    if (!D_581453)
+    if (!round_winner)
         draw_picture(0x9F, 9, 11, 0);
     else
         draw_picture(0xA0, 9, 11, 0);
-    if (D_58FD80 <= 0x60) {
+    if (sko_image_timer <= 0x60) {
         draw_tiles(buf[D_279653], 15, 22, 31, 0);
-        if (D_5819F8 & 3) {
+        if (vblank_count & 3) {
             if (++D_279653 > 13)
                 D_279653 = 0;
         }

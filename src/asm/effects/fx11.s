@@ -42,13 +42,13 @@ func    fx11_init
     bl      restore_regs
     return
 
-# Puts the four pictures on the corners of the ring, D_5813F8 away from the middle along x and z
+# Puts the four pictures on the corners of the ring, stage_x away from the middle along x and z
 # and 4.3 high, every frame.
 func    fx11_move
     enter
     bl      save_regs
     mr      r29, r12
-    getf    f1, D_5813F8
+    getf    f1, stage_x
     getf    f2, D_126FD0                    # 4.3
     fneg    f3, f1
     stfs    f1, 4(r29)
@@ -73,7 +73,7 @@ func    fx11_move
 func    fx11_draw
     enter
     bl      save_regs
-    getw    r7, D_58FD50
+    getw    r7, sub_mode_mask
     andis.  r0, r7, 0x280                   # in a fight: SET_INT, SET_DSP
     bne     .L_28CF0
     mr      r29, r12
@@ -102,7 +102,7 @@ func    fx11_draw_picture
     lwzx    r16, r3, r4
     b       .L_28D50
 .L_28D38:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_28D50
     addi    r4, r4, 4
@@ -121,7 +121,7 @@ func    fx11_draw_picture
     bl      mtx_pop
     return
 
-# The same with place, angle and size from the variables D_58175C to D_58176C and D_5817F8, as in
+# The same with place, angle and size from the variables fx_xpos to fx_y_scale and fx_ang, as in
 # fx06_draw_at_variables. Nothing calls it.
 func    fx11_draw_at_variables
     enter
@@ -135,21 +135,21 @@ func    fx11_draw_at_variables
     lwzx    r16, r3, r4
     b       .L_28DDC
 .L_28DC4:
-    getw    r3, D_591D14
+    getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_28DDC
     addi    r4, r4, 4
     sth     r4, 0(r29)
 .L_28DDC:
     bl      mtx_push
-    getf    f29, D_58175C
-    getf    f30, D_581760
-    getf    f31, D_581764
-    geth    r17, D_5817F8
+    getf    f29, fx_xpos
+    getf    f30, fx_ypos
+    getf    f31, fx_zpos
+    geth    r17, fx_ang
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getf    f1, D_581768
-    getf    f2, D_58176C
+    getf    f1, fx_x_scale
+    getf    f2, fx_y_scale
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     addi    r3, r16, 0

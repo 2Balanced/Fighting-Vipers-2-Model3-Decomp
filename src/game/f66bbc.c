@@ -3,9 +3,9 @@
 #include "camera.h"
 
 extern Camera *D_7515C;
-extern unsigned char D_58145A, D_581895;
-extern float D_5819BC[];
-extern int D_5819F8;
+extern unsigned char who_plays, drawing_view_2;
+extern float scratch_mtx[];
+extern int vblank_count;
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(float *), mtx_store(float *);
 extern void mtx_translate(float, float, float);
@@ -26,7 +26,7 @@ void draw_helicopter(float x, float y, float z, short a, short b)
     int i;
 
     mtx_push();
-    if (D_58145A == 3 && p->cam_mode == 3 && D_581895 != 0)
+    if (who_plays == 3 && p->cam_mode == 3 && drawing_view_2 != 0)
         mtx_load(p->view2);
     else
         mtx_load(p->view);
@@ -41,19 +41,19 @@ void draw_helicopter(float x, float y, float z, short a, short b)
     mtx_turn_x(a);
     mtx_turn_y(b);
     mtx_turn_z(a);
-    mtx_store(D_5819BC);
+    mtx_store(scratch_mtx);
     if (all == 0) {
         pmg_draw_model(0x716);
-        mtx_load(D_5819BC);
+        mtx_load(scratch_mtx);
         mtx_translate(0.3f, 4.0f, 0);
-        mtx_turn_y((unsigned short)D_5819F8 << 13);
+        mtx_turn_y((unsigned short)vblank_count << 13);
         pmg_draw_model(0x72F);
-        mtx_load(D_5819BC);
+        mtx_load(scratch_mtx);
         mtx_translate(-16.8f, 1.85f, -0.8f);
-        mtx_turn_z((unsigned short)D_5819F8 << 13);
+        mtx_turn_z((unsigned short)vblank_count << 13);
         pmg_draw_model(0x72B);
     }
-    mtx_load(D_5819BC);
+    mtx_load(scratch_mtx);
     mtx_translate(5.0f, -3.3f, 0);
     pmg_draw_model(0x721);
     mtx_pop();

@@ -349,8 +349,13 @@ class Parser:
         return ["expr", e]
 
 
-def typedef_names(head):
+def typedef_names(head, seen=()):
+    """The types a file defines itself, and those of the shared headers it includes (include/)."""
     out = set()
+    for h in re.findall(r'^\s*#\s*include\s+"([^"]+)"', head, re.M):
+        path = os.path.join(fv2.ROOT, "include", h)
+        if h not in seen and os.path.exists(path):
+            out |= typedef_names(open(path, encoding="utf-8").read(), (*seen, h))
     for m in re.finditer(r"\btypedef\b", head):
         d, j = 0, m.end()
         while j < len(head) and not (head[j] == ";" and d == 0):
@@ -1395,7 +1400,7 @@ def m_array(fn, rng):
     for x in walk(fn[5]):
         if x[2][0] == "id":
             used.add(x[2][1])
-    ms = [m for m in re.finditer(r"^extern\s+([\w\s]*?[\s\*])(D_\w+)(\[\])?\s*;", fn[1], re.M) if m.group(2) in used]
+    ms = [m for m in re.finditer(r"^extern\s+([\w\s]*?[\s\*])(\w+)(\[\])?\s*;", fn[1], re.M) if m.group(2) in used]
     m = choose(rng, ms)
     if not m:
         return

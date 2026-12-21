@@ -110,7 +110,7 @@ func    wait_button
     enter
     bl      wait_vblank
 .L_1F30:
-    getw    r3, D_580EB4
+    getw    r3, irq_buttons_pressed
     li32    r4, 0xC000000C
     and.    r4, r4, r3
     beq-    .L_1F30
@@ -133,13 +133,13 @@ func    wait_button
 .L_1F80:
     return
 
-# Returns the next word of list D_1104BC; D_580E98 counts. It gets the title (r3) and the lines (r4)
-# of a menu, but shows neither.
+# Returns the next word of list D_1104BC; test_list_pos counts. It gets the title (r3) and the
+# lines (r4) of a menu, but shows neither.
 func    next_test_value
-    getw    r3, D_580E98
+    getw    r3, test_list_pos
     slwi    r5, r3, 2
     addi    r3, r3, 1
-    putw    r3, D_580E98
+    putw    r3, test_list_pos
     addr    r4, D_1104BC
     lwzx    r3, r4, r5
     blr

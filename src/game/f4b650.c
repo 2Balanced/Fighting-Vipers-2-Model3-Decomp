@@ -8,7 +8,7 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern Camera *D_7515C;
-extern Vec2 D_58172C;
+extern Vec2 scratch_vec;
 extern void rotate_2d_to_scratch(float, float, int);
 extern void play_char_sound_noted(int);
 extern int set_motion_hurt(unsigned short);
@@ -77,8 +77,8 @@ void act_air_recovery(void)
                 dx = 0;
             }
             rotate_2d_to_scratch(dx, dz, (unsigned short)D_7515C->yang);
-            dx = D_58172C.x;
-            dz = D_58172C.y;
+            dx = scratch_vec.x;
+            dz = scratch_vec.y;
             y = g->spd.y;
             x = g->spd.x - dx;
             z = g->spd.z + dz;
