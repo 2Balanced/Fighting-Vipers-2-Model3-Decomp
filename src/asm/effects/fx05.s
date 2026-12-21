@@ -29,8 +29,8 @@ func    fx05_init
     stwu    r3, 4(r29)
     bdnz    .L_26218
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     li      r4, 0
     stb     r4, 0x5DC8(r14)
     stb     r4, 0x5DC8(r15)
@@ -44,12 +44,12 @@ func    fx05_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx05_start_check
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 2
     bl      fx05_start_check
     pop     r14, r15
@@ -101,12 +101,12 @@ func    fx05_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_263A4
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx05_draw_flash
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 2
     bl      fx05_draw_flash
 .L_263A4:
@@ -121,7 +121,7 @@ func    fx05_draw_flash
     lbz     r3, 0(r29)
     btst    r3, 0
     beq     .L_26458
-    addr    r16, D_1259B0
+    addr    r16, fx05_film
     lbz     r4, 1(r29)
     lwzx    r16, r16, r4
     cmpwi   r16, -1
@@ -136,7 +136,7 @@ func    fx05_draw_flash
     lfs     f29, 0x94(r14)
     lfs     f30, 0x98(r14)
     lfs     f31, 0x9C(r14)
-    getw    r18, D_7515C
+    getw    r18, camera_ptr
     lhz     r4, 0xC(r18)
     addi    r3, r4, 0
     bl      mtx_rot_y
@@ -165,7 +165,7 @@ func    fx05_draw_flash
 
 # The flash of breaking a fall: 16 models, one a frame, ended by -1.
 # Used by fx05_draw_flash.
-entry   D_1259B0
+entry   fx05_film
     .4byte  2738, 2736, 2742, 2740, 2732, 2730, 2735, 2734
     .4byte  2729, 2728, 2739, 2737, 2743, 2741, 2733, 2731
     .4byte  -1, 0, 0, 0

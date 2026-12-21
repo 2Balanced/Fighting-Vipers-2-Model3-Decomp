@@ -8,11 +8,11 @@ register Player *g2 asm("r15");
 extern void trail_start(unsigned char, int, char *, char *);
 extern unsigned char zanzou_unit;
 extern short zanzou_end;
-extern char D_2748AC[];
-extern int D_7511C;
-extern int D_75120;
+extern char zanzou_leaf_x[];
+extern int player0_ptr;
+extern int player1_ptr;
 
-int D_2748A0[] = {0};
+int zanzou_root_x[] = {0};
 
 /* The entry zanzou_debug of the debug windows: starts a trail. */
 void zanzou_debug(void)
@@ -21,11 +21,11 @@ void zanzou_debug(void)
     Player *save_g2;
 
     save_g = g;
-    g = (Player *)D_7511C;
+    g = (Player *)player0_ptr;
     save_g2 = g2;
-    g2 = (Player *)D_75120;
+    g2 = (Player *)player1_ptr;
 
-    trail_start(zanzou_unit, zanzou_end, D_2748A0, D_2748AC);
+    trail_start(zanzou_unit, zanzou_end, zanzou_root_x, zanzou_leaf_x);
 
     g = save_g;
     g2 = save_g2;

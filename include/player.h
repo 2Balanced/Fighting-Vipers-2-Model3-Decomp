@@ -1,11 +1,12 @@
-/* The record of one fighter, 0x7000 bytes: player 1 at 0x700500 (D_7511C), player 2 at 0x707500
-   (D_75120). While a fighter's routines run, r14 holds the address of the own record and r15 that of
-   the opponent's.
+/* The record of one fighter, 0x7000 bytes: player 1 at 0x700500 (player0_ptr), player 2 at 0x707500
+   (player1_ptr). While a fighter's routines run, r14 holds the address of the own record and r15
+   that of the opponent's.
 
-   Names in small letters are the game's own, from its debug windows (src/data/menus.s), and Japanese
-   where those are: nage throw, kao head, mune chest, te hand, asi foot, yara(re) being hit. The
-   bits of the flag words are in those windows too; tools/flagnames.py lists them. A field without a
-   name has its offset for one: w word, h and s half words, b byte, f float, v vector, p pointer. */
+   Names in small letters are the game's own, from its debug windows (src/data/menus.s), and
+   Japanese where those are: nage throw, kao head, mune chest, te hand, asi foot, yara(re) being
+   hit. The bits of the flag words are in those windows too; tools/flagnames.py lists them. A field
+   without a name has its offset for one: w word, h and s half words, b byte, f float, v vector,
+   p pointer. */
 #ifndef PLAYER_H
 #define PLAYER_H
 
@@ -368,20 +369,21 @@ typedef struct Player {
     short mov_yang;                     /* 0x1A6C how far the motion turns the body (with the bit turn) */
     char pad1A6E[0x1A70 - 0x1A6E];
     unsigned char motd_damage;          /* 0x1A70 */
-    unsigned char hit_sounds;           /* 0x1A71 number of the list of sounds */
+    unsigned char hit_sounds;           /* 0x1A71 its own list of sounds (hit_sound_lists): four times its
+                                           place, and 1; 0 none */
     unsigned char jump_flag;            /* 0x1A72 1 not moved to the centre of gravity, 2 free to act 10 frames after a hit */
     unsigned char prev_attk_limbs;      /* 0x1A73 of the attack before */
-    unsigned char attk_unit;            /* 0x1A74 what strikes (D_7AB14), and with it the reaction */
+    unsigned char attk_unit;            /* 0x1A74 what strikes (attk_unit_balls), and with it the reaction */
     unsigned char attk_point;           /* 0x1A75 0 high punch, 7 high kick, 1 middle, 3 from a jump,
                                            2, 5 and 6 low, 4 at one who lies, 8 and 9 throws */
-    unsigned char strength;             /* 0x1A76 how hard the blow is (D_74E30) */
+    unsigned char strength;             /* 0x1A76 how hard the blow is (strength_effects) */
     unsigned char nChoices;             /* 0x1A77 */
     unsigned char b1A78;                /* 0x1A78 a number that a mirrored fighter exchanges for the one of
                                            the other side (D_7AC38); nothing sets it */
     char pad1A79[0x1A7A - 0x1A79];
     unsigned char wall_no;              /* 0x1A7A the wall a wall jump turns to */
     unsigned char attk_limbs;           /* 0x1A7B the limbs that strike, 1 and 2 the arms, 4 and 8 the legs
-                                           (D_7AC04); not read */
+                                           (attk_unit_limbs); not read */
     unsigned char b1A7C;                /* 0x1A7C only cleared */
     unsigned char cancel_last;          /* 0x1A7D frames in which the move can be broken off */
     unsigned char cancel_back;          /* 0x1A7E */
@@ -579,7 +581,8 @@ typedef struct Player {
     unsigned char b6058;                /* 0x6058 only cleared */
     unsigned char answer_wait2;         /* 0x6059 frames left to ask for an answer, less five */
     unsigned char answer_wait;          /* 0x605A all of them */
-    int recovery_kind;                  /* 0x605C which air recovery the last blow allows (D_750F8) */
+    /* 0x605C which air recovery the last blow allows (strength_is_hard) */
+    int recovery_kind;
     int tire_flag;                      /* 0x6060 */
     int vipers;                         /* 0x6064 points */
     float piece_speed;                  /* 0x6068 of the armour that comes off, and the angle upwards */
@@ -616,7 +619,7 @@ typedef struct Player {
     char pad6E1C[0x7000 - 0x6E1C];
 } Player;                               /* 0x7000 */
 
-/* One of the 16 fighters (D_7F9CC, src/data/fighters.s). */
+/* One of the 16 fighters (chara_records, src/data/fighters.s). */
 typedef struct Chara {
     int *models[4];                     /* 0x0 with all armour, upper off, lower off, all off */
     int *shadows[4];                    /* 0x10 the same for the shadow */

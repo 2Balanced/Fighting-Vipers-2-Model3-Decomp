@@ -7,7 +7,7 @@ extern void draw_digit_3x4(unsigned short, short, short, short);
 extern void draw_digit_2x4(unsigned short, short, short, short);
 extern void erase_tiles(short w, short h, short x, short y, short f);
 
-unsigned char D_27963A = 0;
+unsigned char round_timer_blink = 0;
 
 /* Draws the time left in the round. */
 void draw_round_timer(void)
@@ -22,31 +22,31 @@ void draw_round_timer(void)
         b = t / 10;
     a = t % 10;
     if ((sub_mode_mask & 0x28000) || (b == 0 && a == 0)) {
-        D_27963A = 0;
+        round_timer_blink = 0;
     } else {
         if (game_timer < 0x40) {
             if (!(game_timer & 1))
-                D_27963A++;
+                round_timer_blink++;
         } else if (game_timer < 0x80) {
             if (!(game_timer & 3))
-                D_27963A++;
+                round_timer_blink++;
         } else if (game_timer < 0xC0) {
             if (game_timer % 6 == 0)
-                D_27963A++;
+                round_timer_blink++;
         } else if (game_timer < 0x100) {
             if (!(game_timer & 7))
-                D_27963A++;
+                round_timer_blink++;
         } else if (game_timer < 0x140) {
             if (game_timer % 10 == 0)
-                D_27963A++;
+                round_timer_blink++;
         } else if (game_timer < 0x280) {
             if (game_timer % 12 == 0)
-                D_27963A++;
+                round_timer_blink++;
         } else {
-            D_27963A = 0;
+            round_timer_blink = 0;
         }
     }
-    if (!(D_27963A & 1)) {
+    if (!(round_timer_blink & 1)) {
         if (survival_mode == 0) {
             draw_digit_3x4(b, 0x1C, 3, 0);
             draw_digit_3x4(a, 0x1F, 3, 0);

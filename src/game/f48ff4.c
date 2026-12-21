@@ -3,7 +3,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern const Action D_A17D0[];
+extern const Action actions[];
 
 /* One frame of the action that runs. */
 void player_run_action(void)
@@ -12,7 +12,7 @@ void player_run_action(void)
 
     if (g->action.b[0] < 0x34) {
         if (g->action.w != 0) {
-            e = &D_A17D0[g->action.b[0]];
+            e = &actions[g->action.b[0]];
             if (e->frame != 0)
                 e->frame();
         }

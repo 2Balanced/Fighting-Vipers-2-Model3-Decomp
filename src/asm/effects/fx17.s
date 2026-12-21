@@ -28,7 +28,7 @@ func    fx17_init
 .L_299C0:
     stwu    r3, 4(r29)
     bdnz    .L_299C0
-    getf    f1, D_1271B0                    # 0.8
+    getf    f1, kabe_hit_spd_default        # 0.8
     putf    f1, kabe_hit_spd
     li      r3, 10
     putw    r3, kabe_hit_time
@@ -44,13 +44,13 @@ func    fx17_move
     bne     .L_29A6C
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx17_start_sparks
     bl      fx17_move_sparks
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 32
     bl      fx17_start_sparks
     bl      fx17_move_sparks
@@ -157,7 +157,7 @@ func    fx17_place_spark
     fmr     f6, f1
     fmr     f7, f1
 .L_29BF0:
-    getf    f4, D_1271B4                    # 0.05
+    getf    f4, fx17_spark_inward           # 0.05
     fmuls   f5, f5, f4
     fmuls   f6, f6, f4
     fmuls   f7, f7, f4
@@ -267,12 +267,12 @@ func    fx17_draw
     getb    r3, kabe_hit_off
     cmpwi   r3, 0
     bne     .L_29F54
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx17_draw_sparks
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 32
     bl      fx17_draw_sparks
 .L_29F54:
@@ -281,7 +281,7 @@ func    fx17_draw
     return
 
 # Draws the 19 sparks for as many frames as they last, model 0xD69 turned along the flight and 0.8
-# times as large, and the flash: the next model of D_1271E0, turned towards the camera and 1.2
+# times as large, and the flash: the next model of fx17_film, turned towards the camera and 1.2
 # times as large, up to the -1 of the list. All of it stands still while the game is stopped.
 func    fx17_draw_sparks
     enter
@@ -293,7 +293,7 @@ func    fx17_draw_sparks
     li      r16, 0xD69
     btst    r3, 1
     beq     .L_29FE0
-    addr    r4, D_1271E0
+    addr    r4, fx17_film
     lbz     r5, 2(r29)
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -342,12 +342,12 @@ func    fx17_draw_sparks
     bl      mtx_scale
     b       .L_2A08C
 .L_2A05C:
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getf    f12, D_1271D8                   # 1.2
+    getf    f12, fx17_film_scale            # 1.2
     fmr     f1, f12
     fmr     f2, f12
     fmr     f3, f12
@@ -367,10 +367,10 @@ func    fx17_draw_sparks
 
     .data
 
-entry   D_1271B0
+entry   kabe_hit_spd_default
     .float  0.8
 
-entry   D_1271B4
+entry   fx17_spark_inward
     .float  0.05
 
 entry   D_1271B8
@@ -398,12 +398,12 @@ entry   D_1271D4
     .float  0.8
 
 # Used by fx17_draw_sparks.
-entry   D_1271D8
+entry   fx17_film_scale
     .float  1.2, 0.0
 
 # The flash: one model a frame, ended by -1.
 # Used by fx17_draw_sparks.
-entry   D_1271E0
+entry   fx17_film
     .4byte  3759, 3753, 3771, 3765, 3780, 3776, 3790, 3785
     .4byte  3799, 3795, 3760, 3754, 3772, 3766, 3781, 3777
     .4byte  3791, 3786, 3800, 3796, 3758, 3752, 3770, 3764

@@ -4,7 +4,7 @@
 /* Lines of the screen that clears the battery memory */
 
 /* Place and text of the lines. The cursor stands at the second or the third. */
-const TextLine D_B3EA0[] = {
+const TextLine backup_clear_lines[] = {
     {23, 3, "BACKUP DATA CLEAR"},
     {25, 22, "YES(CLEAR)"},
     {25, 24, "NO (CANCEL)"},

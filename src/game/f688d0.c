@@ -4,8 +4,8 @@
 
 register Player *g asm("r14");
 
-extern const float D_B20B4[];
-extern const unsigned short D_B2134[];
+extern const float armor_piece_speeds[];
+extern const unsigned short armor_piece_yangs[];
 extern float cos_angle(short), sin_angle(short);
 extern float length2(float, float);
 extern int atan2_angle(float, float);
@@ -19,8 +19,8 @@ void armor_piece_start(ArmorPiece *p)
     float r, x, y, z, d;
 
     r = g->piece_speed;
-    b = g->yang + (D_B2134[i] + g->attk_angle);
-    d = D_B20B4[i];
+    b = g->yang + (armor_piece_yangs[i] + g->attk_angle);
+    d = armor_piece_speeds[i];
     g->piece_no = (i + 1) & 0x1F;
     x = r * cos_angle(a) + d;
     y = r * sin_angle(a) + d;

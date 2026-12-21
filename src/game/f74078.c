@@ -3,8 +3,8 @@
 
 extern int debug_switches;
 extern unsigned char stage_no, round_no;
-extern unsigned short D_292918;
-extern short D_29291A;
+extern unsigned short harrier_sound_0_frame;
+extern short harrier_sound_1_frame;
 extern void object_make_pose(Object *);
 extern void sound_play_game();
 extern void mtx_push(void), mtx_pop(void);
@@ -28,12 +28,12 @@ void object_draw(Object *p)
             p->frame = p->length;
         if (stage_no == 2 && round_no == 2) {
             int n = p->frame;
-            int t = D_292918;
+            int t = harrier_sound_0_frame;
 
             if (n == t || n == t + 10 || n == t + 20 || n == t + 25 || n == t + 30
                 || n == t + 35 || n == t + 40 || n == t + 50 || n == t + 70 || n == t + 90)
                 sound_play_game(0xA02E0F);
-            if (n == D_29291A) {
+            if (n == harrier_sound_1_frame) {
                 sound_play_game(0xA02E10);
                 sound_play_game(0xA02E10);
                 sound_play_game(0xA02E10);

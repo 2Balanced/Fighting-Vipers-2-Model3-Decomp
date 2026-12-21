@@ -4,7 +4,7 @@
 
 extern unsigned int main_mode_mask;
 extern unsigned char main_mode;
-extern Bookkeeping D_11F024;
+extern Bookkeeping bookkeep;
 extern unsigned char who_plays;
 extern IntPair play_time;
 extern BytePair play_time_on;
@@ -16,7 +16,7 @@ void count_frame(void)
 
     if (main_mode_mask & 0xC00)
         return;
-    r = &D_11F024;
+    r = &bookkeep;
     r->total_time++;
     if (main_mode <= 3)
         return;

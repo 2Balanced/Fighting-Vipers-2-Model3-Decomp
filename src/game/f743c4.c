@@ -2,7 +2,7 @@
 #include "skeleton.h"
 
 extern int heli_info_no;
-extern Object *D_274DB4[];
+extern Object *moving_objects[];
 extern int heli_info_object;
 extern float heli_info_x, heli_info_y, heli_info_z;
 
@@ -12,7 +12,7 @@ void heli_info_step(void)
     Object *p;
     float *m;
 
-    p = D_274DB4[heli_info_no];
+    p = moving_objects[heli_info_no];
     heli_info_object = (int)p;
     m = p->mtx[0];
     heli_info_x = m[9];

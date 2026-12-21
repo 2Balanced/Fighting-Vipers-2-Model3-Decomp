@@ -7,7 +7,7 @@
 
 /* By the number of the match: the stage and the opponent, first the usual way, then the other one.
    The last two pairs are never taken. */
-const unsigned char D_B4100[][4][2] = {
+const unsigned char course[][4][2] = {
     {{9, 10}, {0, 9}, {0, 9}, {0, 9}},
     {{1, 11}, {0, 9}, {0, 9}, {0, 9}},
     {{7}, {11, 6}, {0, 9}, {0, 9}},

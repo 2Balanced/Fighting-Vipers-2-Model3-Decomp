@@ -10,7 +10,7 @@
     .section .rodata
 
 # Used by sound_test_step, snd_test_select_entry, win_snd_test, draw_sound_test.
-entry   D_EC020
+entry   test_sounds
     .4byte  sd_ALL_SOUND_OFF, sd_BGM_OFF, sd_SE_OFF, sd_PAUSE, sd_BGM_VOLUME
     .4byte  sd_FADE_OUT, sd_DSPCC_DEF, sd_DSPCC_ON, sd_CV_OFF, sd_CV_OFF_2P
     .4byte  sd_Choose, sd_Western, sd_NightCall, sd_Ravin, sd_LSD
@@ -140,7 +140,7 @@ entry   D_EC020
     .4byte  sd_DEL_W03_2P
 
 # Used by snd_test_select_entry, draw_sound_test.
-entry   D_EC9FC
+entry   test_sound_names
     .4byte  D_106018, D_106029, D_106034, D_10603E, D_106047, D_106055
     .4byte  D_106061, D_10606E, D_10607A, D_106084, D_106091, D_10609B
     .4byte  D_1060A6, D_1060B3, D_1060BC, D_1060C3, D_1060CE, D_1060DD
@@ -249,7 +249,7 @@ entry   D_EC9FC
     .4byte  D_107E76
 
 # Used by apply_attack_hit.
-entry   D_ED3D8
+entry   hit_sound_lists
     .4byte  D_ED418, D_ED418, D_ED450, D_ED434, D_ED43C, D_ED444
     .4byte  D_ED428, D_ED458, D_ED400, D_ED408
 
@@ -281,12 +281,12 @@ entry   D_ED458
     .4byte  sd_Khit1_22, 0
 
 # Used by play_char_sound_noted, play_char_sound.
-entry   D_ED460
+entry   char_sounds
     .4byte  sd_Down05_16, sd_ChainFall00_16, sd_Khit6_22, sd_Khit6_22, sd_punchD_2_22
     .4byte  sd_punchD_2_22, 0, 0
 
 # Used by win_cv_test, event_voice, event_voice_if.
-entry   D_ED480
+entry   cry_sounds
     .4byte  sd_GRA_10, sd_BAH_00, sd_RAX_06, sd_TKO_17, sd_SAN_07
     .4byte  sd_JAN_3, sd_HNY_03, sd_PKY_26, sd_MAH_09, 0
     .4byte  sd_CHA_00, sd_EMI_0A, 0, 0, sd_DEL_H
@@ -357,7 +357,7 @@ entry   D_ED480
     .4byte  0
 
 # Used by win_cv_test, event_voice, event_voice_if.
-entry   D_ED9C0
+entry   cry_sounds_asia
     .4byte  sd_GRA_10, sd_BAH_07, sd_RAX_06, sd_TKO_17, sd_SAN_07
     .4byte  sd_JAN_3, sd_HNY_07, sd_PKY_26, sd_MAH_09, 0
     .4byte  sd_CHA_00, sd_EMI_0A, 0, 0, sd_DEL_03
@@ -427,14 +427,16 @@ entry   D_ED9C0
     .4byte  sd_CHA_01, sd_EMI_0A, 0, 0, sd_DEL_03
     .4byte  0
 
-entry   D_EDF00
+entry   blow_materials
     .byte   0, 3, 3, 3, 3, 1, 1, 2, 2, 2, 2, 2, 2, 3, 2, 2
     .byte   4, 3, 4, 4, 4, 2, 4, 4, 1, 1, 1, 1, 2, 2, 4, 4
     .byte   4, 4, 4, 4, 2, 2, 2, 3, 3, 4, 4, 5, 5, 1, 1, 1
     .byte   2, 2, 2, 2
 
-# Used by get_hit_sound.
-entry   D_EDF34
+# The sounds of a blow, four for each material: blocked, weak or strong, and not blocked, weak or
+# strong. 1 to 4 are from blow_materials, 5 to 7 the weapons of RAXEL, PICKY and CHARLIE, 8 is for a
+# blow at KUHN. Used by get_hit_sound.
+entry   blow_sounds
     .4byte  0, 0, 0, 0, sd_Specialhit2e_22
     .4byte  sd_Specialhit2e_22, sd_Khit1_22, sd_Phit6_16, sd_Specialhit2e_22, sd_Specialhit2e_22
     .4byte  sd_Khit1_22, sd_Khit1_22, sd_Specialhit2e_22, sd_Specialhit2e_22, sd_Khit1_22
@@ -446,27 +448,27 @@ entry   D_EDF34
     .4byte  sd_KuhnHit2_22, 0, 0, 0, 0
 
 # Used by main_state_step.
-entry   D_EDFD4
+entry   round_sounds
     .4byte  sd_01, sd_02, sd_03, sd_04, sd_05
     .4byte  sd_06, sd_07, sd_08, sd_09, sd_10
     .4byte  0
 
 # Used by entry_step.
-entry   D_EE000
+entry   choose_sounds
     .4byte  sd_GRA_W06, sd_BAH_17, sd_RAX_W09, sd_TKO_W00, sd_SAN_00
     .4byte  sd_JAN_7, sd_HNY_00, sd_PKY_26, sd_MAH_13, sd_BM_2
     .4byte  sd_CHA_00, sd_EMI_10, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_HE
     .4byte  sd_submission01_22
 
 # Used by entry_step.
-entry   D_EE040
+entry   choose_sounds_2
     .4byte  sd_GRA_YEAH00, sd_BAH_W31, sd_RAX_W02, sd_TKO_17, sd_SAN_23
     .4byte  sd_JAN_BA, sd_HNY_L01, sd_PKY_5, sd_MAH_19, sd_BM_2
     .4byte  sd_CHA_04, sd_EMI_1A, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_HE
     .4byte  sd_submission01_22
 
 # Used by entry_step.
-entry   D_EE080
+entry   choose_sounds_asia
     .4byte  sd_GRA_W06, sd_BAH_07, sd_RAX_W09, sd_TKO_17, sd_SAN_00
     .4byte  sd_JAN_7, sd_HNY_L01, sd_PKY_26, sd_MAH_13, sd_BM_2
     .4byte  sd_CHA_00, sd_EMI_0A, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_03

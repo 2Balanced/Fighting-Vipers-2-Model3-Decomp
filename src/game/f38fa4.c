@@ -1,8 +1,8 @@
 /* FUNC 0x38FA4 0xEC */
-extern unsigned int D_274314;
+extern unsigned int frame_start;
 extern volatile unsigned char SYS_LED;
 extern int frame_count;
-extern unsigned char D_110B20;
+extern unsigned char switches_unlocked;
 extern unsigned char board_switches, board_switches_on, board_switches_off, switches_toggled;
 extern unsigned int debug_switches;
 extern unsigned int main_mode_mask;
@@ -29,11 +29,11 @@ void game_frame(void)
     unsigned int t;
 
     asm volatile ("mftb %0" : "=r" (t));
-    D_274314 = t;
+    frame_start = t;
     SYS_LED = -frame_count++;
     F_3B440();
     read_inputs();
-    if (D_110B20 != 1) {
+    if (switches_unlocked != 1) {
         switches_toggled = 0;
         board_switches_off = 0;
         board_switches_on = 0;

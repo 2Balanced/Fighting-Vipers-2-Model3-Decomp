@@ -5,8 +5,1357 @@
 #   differ from it where the compiler needs that. [] is an array of unknown length.
 #   D_<address> has no name because nothing shows what it is for; what is known stands beside it.
 #   UPPER-CASE names are places of the board and of the CROMs.
-# No source file defines a variable in memory, so its address stands only here: the build and the
-# tools take it from this list. Renaming one here means renaming it in the sources too.
+# No source file defines a variable in memory or a place in the 2D graphics, so their addresses
+# stand only here: the build and the tools take them from this list. The tables and numbers of the
+# program are defined in the sources, and the build checks that each lies where the list says.
+# Renaming one here means renaming it in the sources too.
+0x004EAC pmg_axes_mtx f32[12] The matrix pmg_init loads and stores as number 0, ahead of all others: it exchanges the axes
+0x009EB0 security_text_size s32 How many bytes security_start_check compares: 128
+0x009EB4 security_text char[132] The copyright text the security board must make of security_data
+0x009F38 security_data_size s32 How many bytes security_start_check sends: 130
+0x009F3C security_data u8[130] What the security board has to decode at the start, into security_text
+0x010EE8 cpu_test_steps void(*[4])() The steps of the test of the CPU's memory, by test_step
+0x010EF8 video_test_steps void(*[4])() The steps of the test of the graphics memory, by test_step
+0x010F08 clock_max u8*[6] CLOCK SETTING: the largest year, month, day, hour, minute and second; for the day a list by month
+0x010F20 clock_min u8*[6] CLOCK SETTING: the smallest ones
+0x01AD2C cam_mode_routines void(*[41])() By cam_mode: what the camera does
+0x024354 main_mode_jumps void(*[24])() By main_mode: the place in main_state_step
+0x0243B4 game_sub_mode_jumps void(*[20])() By sub_mode during a game: the place in main_state_step
+0x024404 sel_sub_mode_jumps void(*[6])() By sub_mode during the choice of the fighters: the place in main_state_step
+0x02441C adv_sub_mode_jumps void(*[12])() By sub_mode during the attract mode: the place in main_state_step
+0x02444C ending_steps void(*[10])() By ending_state: the steps of the ending
+0x024474 sko_steps void(*[8])() By sko_state: the steps of what follows a super K.O.
+0x024494 main_mode_names char*[24] By main_mode: its name
+0x0244F4 game_sub_mode_names char*[20] By sub_mode during a game: its name
+0x024544 sel_sub_mode_names char*[6] By sub_mode during the choice of the fighters: its name
+0x02455C adv_sub_mode_names char*[30] By sub_mode during the attract mode: its name, for 0 to 11. Behind them are the names for the ten steps of the ending and the eight after a super K.O., which nothing uses
+0x0245D4 test_sub_mode_jumps void(*[52])() By sub_mode in the test mode: the place in post_match_main_states
+0x074C40 vector_sources u16[26] copy_player_vectors, which nothing calls: the places in a fighter's record of the points it copies. It goes through 28, so the last two come from vector_targets
+0x074C74 vector_targets u16[26] copy_player_vectors: where in the record it copies them to
+0x074CA8 chest_axes_old Vec3[2] calc_lying_direction, which nothing calls: the two axes of the chest that facing_of_axes looks at, as in chest_axes
+0x074CC0 foot_axes_old Vec3[2] calc_lying_direction: the two axes of a foot, as in foot_axes
+0x074CD8 cam_test_marker_models s16[32] cam_test_marker: the models of the marks. Only the first is ever drawn; the 32 numbers behind them aren't used
+0x074D98 body_ball_models u16[32] The models draw_body_balls draws for the 32 balls of the hit test
+0x074DD8 armor_hit_jumps void(*[11])() By attk_point, the place in adjust_for_armor for the armour that protects there: upper, lower or both
+0x074E04 guard_frame_gaps s16[11] calc_stun_guarded, by attk_point: how many frames sooner than the attacker the one who blocks the blow is free again, less than 0 for later
+0x074E1A guard_frame_gaps_2 s16[11] The same when bit 0x2000 of the attacker's field stun is set
+0x074E30 strength_effects u8[13][52] By the strength of the blow, what a hit does: eleven factors and four angles
+0x0750D4 blow_push_scale f32 Factor for the push of a blow: the root of its damage times 30 times this
+0x0750D8 max_throw_up_angle u16 The steepest angle a blow can throw someone up at: 0x4000, straight up. The 15 numbers behind it are not used
+0x0750F8 strength_is_hard u8[16] By the strength of the blow, 1 if it is of the hard kind; the one who is hit gets it as recovery_kind
+0x075108 entry1_ptr Entry* The record of the task ENTRY1. The first of 23 such pointers in the order of task_setups: tasks_run and tasks_init go through all of them from here
+0x07510C entry2_ptr Entry* The record of the task ENTRY2
+0x075110 cpu0_ptr Cpu* The record of the task CPU0: the computer, when it plays for player 1
+0x075114 cpu1_ptr Cpu* The record of the task CPU1: the computer, when it plays for player 2
+0x075118 control_ptr Task* The record of the task CONTROL
+0x07511C player0_ptr Player* The record of the task PLAYER0: player 1's fighter
+0x075120 player1_ptr Player* The record of the task PLAYER1: player 2's fighter
+0x075124 coli_ptr Coli* The record of the task COLI: what hits what
+0x075128 replay_ptr Replay* The record of the task REPLAY
+0x07512C game_disp_ptr Task* The record of the task GAME_DISP
+0x075130 osage_ptr Task* The record of the task OSAGE
+0x075134 joint_pol0_ptr Task* The record of the task JOINT_POL0
+0x075138 joint_pol1_ptr Task* The record of the task JOINT_POL1
+0x07513C zanzou_ptr TrailTask* The record of the task ZANZOU
+0x075140 cloth0_ptr Task* The record of the task CLOTH0
+0x075144 cloth1_ptr Task* The record of the task CLOTH1
+0x075148 get_game_info_ptr Task* The record of the task GET_GAME_INFO
+0x07514C effect_ptr Task* The record of the task EFFECT, with the records of all effects behind it
+0x075150 efc_snd_ptr Task* The record of the task EFC_SND
+0x075154 ramobj_ptr Task* The record of the task RAMOBJ
+0x075158 record_ptr Replay* The record of the task RECORD
+0x07515C camera_ptr Camera* The record of the task CAMERA
+0x075160 trash_ptr Task* The record of the task TRASH
+0x075164 task_count s32 How many tasks there are: 23
+0x075E5C ground_layer_1 Ground[27] What lies around the ring, by stage, in 6 by 6 squares; the stages without it have size 0
+0x075FA0 ground_layer_2 Ground[27] The second layer of it, by stage
+0x0760E4 stage_extra_models s16*[27] More models by stage, which draw_stage_extras draws
+0x079F58 windows Window*[97] The debug windows by number
+0x07AAD4 joint_lists Joint*[2][4][2] The lists of joints for drawing, by player and by the armour that is off (armor_flag: 4 upper, 8 lower): for the upper and the lower body
+0x07AB14 attk_unit_balls u32[48] By attk_unit, with what an attack strikes: the balls of the fighter's own body, one bit for each. It goes into attk_mask
+0x07ABD4 attk_unit_mirrored u8[48] By attk_unit: the unit for the same attack with the other side of the body
+0x07AC04 attk_unit_limbs u8[52] By attk_unit: the limbs that strike, 1 and 2 the arms, 4 and 8 the legs
+0x07AC38 D_7AC38 u8[124] For a mirrored fighter: the number of the other side for the one in its field b1A78, which nothing sets. Only the first 18 are filled in
+0x07ACB4 attk_factor_limits f32[8][2] By attk_point: the least and the most of a factor start_move works out. All are 0, and nothing reads the factor
+0x07F9CC chara_records Chara*[16] The fighters by number
+0x07FB64 raxel_other_guitar PartModel[] RAXEL's parts with the other guitar, for a player who held the stick up when the choice of the fighters began; -1 ends the list
+0x07FC7C charlie_no_logo PartModel[] CHARLIE's parts without the logos of the bike, for the option BIKE LOGO set to OFF and every country but Japan; -1 ends the list
+0x0829C0 face_skins s16[16][8][2] By fighter, for each of the eight faces: where its texture lies in texture_offset, across, and down from the place of the player's colours
+0x082BC0 one_skin_heads u16[16][2] By fighter: the heads for the models with one skin, with and without the upper armour
+0x082C00 models_to_send s16[] The models send_listed_models sends to the graphics chips at the end of the first page of the attract mode (WARNING_DSP): 4848 to 5063 and 5244 to 5297, ended by -1
+0x082F88 cpu_levels CpuLevel[32] The strength of the computer player in 32 levels: waits and chances
+0x083188 sequence_buttons u8*[684] The buttons of each sequence of the computer player, step by step, ended by 255
+0x083C38 sequence_frames u8*[684] How many frames each step of a sequence lasts, ended by 0
+0x0846E8 cpu_rise_sequences u16[8] The sequences to get up with; one is taken at random
+0x0846F8 cpu_attacks CpuList[16] The computer player's attacks, by fighter; cpu_mode_attack takes one of these if no other list fits
+0x084778 cpu_attacks_foe_attacks CpuList[16] Its attacks while the opponent attacks
+0x0847F8 cpu_attacks_crouching CpuList[16] Its attacks while the opponent attacks and it crouches itself
+0x084878 cpu_attacks_air CpuList[16] Its attacks while it is in the air: one list for all
+0x0848F8 cpu_attacks_foe_down CpuList[16] Its attacks at an opponent who lies on the ground
+0x084978 cpu_attacks_foe_behind CpuList[16] Its attacks at an opponent close behind it
+0x0849F8 cpu_throws CpuList[16] Its throws, by fighter
+0x084A78 cpu_throws_foe_crouches CpuList[16] Its throws at an opponent who crouches
+0x084AF8 cpu_back_throws CpuList[16] Its throws from behind the opponent
+0x084B78 cpu_back_throws_crouches CpuList[16] Its throws from behind at one who crouches
+0x084BF8 cpu_attacks_stance CpuList[16] Its attacks in a special stance (sp_kamae): CHARLIE on the bike, EMI in NE_POSE
+0x084C78 cpu_stance_foe_behind CpuList[16] The same when the opponent is behind it
+0x084CF8 cpu_low_guard_attacks u16[16] By fighter: the sequence of the guard attack against low blows
+0x084D18 cpu_guard_attacks u16[16][4] By fighter: four guard attacks against other blows; one is taken at random
+0x0862A4 armor_starts PieceStart**[16] The pieces of armour of each fighter: where each of them begins when it comes off
+0x0872C8 armor_bursts Burst*[2] The flash where the armour comes off, by player
+0x08CE90 crom_bank_values u8[8] What crom_bank writes into the board's register for each of the eight banks
+0x08CE98 sko_picture_by_stage u8[16] The picture that follows a super K.O., by stage: 13 to 18 are FINISH00 to FINISH05
+0x08CEA8 sko_picture_by_streak u8[16] The same between two players, by the number of wins in a row
+0x08CEB8 sko_picture_by_match u8[20] The same in the survival mode, by the number of the match
+0x08CECC model_view_steps f32[4] Test mode, the viewer of the models: how far one step goes
+0x08CEDC brightness_corners u8[17] The 17 corners of the curve that build_brightness_curve makes; between two of them it goes up evenly
+0x08CEF0 task_setups TaskSetup[23] The list of the tasks: entry_task, record, size, name and so on
+0x08CEFC task_works Task*[][6] The field work of task_setups: entry [i][0] is the record of task i
+0x08D118 stage_records Stage*[27] The records of the stages by number; cur_stage holds the one in use
+0x092C34 brightness_curve u8[256] The curve of the brightness: for each level the one that goes to the screen. At the start every level stays as it is; build_brightness_curve puts another curve here
+0x092D8C jtag_answer_mask u32[82] The self-test of the graphics chips: which of the 2,604 bits that come back count
+0x092ED4 jtag_patterns u32[27][82] The patterns that go through the chain of the chips. There are 28: the last one is in the first row of jtag_answers
+0x09516C jtag_answers u32[29][82] The answers: row i belongs to pattern i - 1. Row 0 is the last pattern
+0x097694 jtag_answer_mask_a u32[82] For the boards with two chains, the first chain: which bits count
+0x0977DC jtag_answer_mask_b u32[82] The second chain: which bits count
+0x097924 jtag_patterns_a u32[28][82] The first chain: the 28 patterns
+0x099D04 jtag_patterns_b u32[27][82] The second chain: the 24 patterns; the three rows behind them are empty
+0x09BF9C jtag_answers_a u32[28][82] The first chain: the answers; row i belongs to pattern i - 1, row 0 is empty. The last answer is the first row of jtag_answers_b
+0x09E37C jtag_answers_b u32[29][82] The second chain: the answers; row i belongs to pattern i - 1. Row 0 is the last answer of the first chain, the last four rows are empty
+0x0A12D8 fighter_name_tiles u16[2][16] By costume and fighter: the number of the tile set with the fighter's name
+0x0A13D8 attk_scales f32[5] How much larger the balls of the part that strikes become (attk_scale), by the second byte of the command
+0x0A13EC move_command_sizes u8[28] How many bytes each command in the data of a motion takes
+0x0A1408 turn_rules TurnRule[10] The ten ways in which a fighter may turn: the most in a frame, the largest difference, and what happens beyond that
+0x0A14C4 nearest_quarter s8[16] By the upper four bits of an angle, the nearest of the four directions in quarter_yangs
+0x0A14D4 quarter_yangs u16[4] The four directions as angles
+0x0A14DC grace_hand_film s16[8] The models of GRACE's hand in shape 7 of event_hand, shown in turn for two frames each; then the hand gets shape 1
+0x0A1780 wall_directions Vec3[4] The direction in which each of the four walls lies: 0 at -z, 1 at +x, 2 at +z, 3 at -x
+0x0A17D0 actions Action[52] What a fighter can do, by the numbers in command and action: the routine that starts it and the one that runs in every frame
+0x0A1970 wall_jumps WallJump[16] How a fighter comes off a wall, by kind: the speed that is left, how many frames longer it stays in the air, a motion
+0x0A1A28 walls_behind u8[16] By the upper four bits of a fighter's direction, the walls behind it: 1, 2, 4 and 8 are the walls 0 to 3
+0x0A1DC8 chest_axes Vec3[2] The two axes of the chest that facing_of_axes looks at: the second one if the first points up or down
+0x0A1DE0 foot_axes Vec3[2] The same for a foot
+0x0A1DF8 free_kinds s8[2][3] What frames_until_free notes as free_kind, by what is asked: the motion is past its end, not a fighter who is down, one who is down
+0x0AB414 tokio_joints Joint[64] TOKIO's 64 bones: name, number, place, turn, scale, children. The motions of most fighters are played on them too
+0x0B0F40 energy_bar_ends_1 u16[8] Player 1's energy: the picture for the last part of the bar, by the eighths that are left
+0x0B0F50 energy_bar_ends_2 u16[8] The same for player 2
+0x0B1110 sko_win_glow s32[14] draw_super_ko_win: fourteen pictures by their addresses, shown in turn, up to the eighth and back
+0x0B1148 super_ko_upper_glow char*[12] glow_super_ko_colors: the twelve steps of the upper half, super_ko_upper_0 to _6 and back
+0x0B1178 super_ko_lower_glow char*[12] The same for the lower half
+0x0B1528 sko_discs_glow s32[14] draw_super_ko_discs: fourteen pictures by their addresses, shown in turn, up to the eighth and back
+0x0B1598 name_glow s32[30] glow_name_colors: thirty places of colours by their addresses, up and back; a new one every eighth frame
+0x0B1610 select_start_x f32[2] By player: what entry_start_x takes whenever another fighter is chosen. Nothing reads that: a new fighter comes down from above
+0x0B1618 select_x f32[2] By player: where the fighter stands on the selection screen
+0x0B1620 select_yang u16[2] By player: the direction in which the fighter looks on the selection screen
+0x0B1624 select_busy_bits s32[2] By player: the bit of tex_send_flag for textures of the fighter that are still under way
+0x0B162C select_busy_bits_2 s32[2] By player: a second such bit
+0x0B17D0 ranking_pages u8[12] The pages of the rankings in the order they are shown, without the survival mode
+0x0B17DC ranking_pages_survival u8[12] The same with the pages of the survival mode, 6 to 8
+0x0B1890 cpu_levels_by_match s8[5][10] By difficulty and by the number of the match: the level of the computer player, an index into cpu_levels
+0x0B18C2 cpu_levels_by_match_2 u8[5][32] The same for the first two matches and for the survival mode, up to the 32nd match
+0x0B1962 cpu_recover_sequences s16[8] cpu_mode_recover: the sequence by the lowest three bits of the frame's number
+0x0B1972 cpu_answer_sequences u16[8] cpu_mode_answer_throw: the sequence by the lowest three bits of the frame's number
+0x0B1982 cpu_run_sequences s16[11] cpu_mode_attack while the computer's fighter runs: the sequence by the lowest three bits of the frame's number; the last three are never taken
+0x0B1A38 arena_floors Floor[27] By stage: the models of the floor, of the post in a corner and of a second floor, -1 none
+0x0B1ADA arena_walls s16[27][4] By stage: the models of the walls 0 to 3, -1 none
+0x0B1BB4 arena_wall_scale f32[27] By stage: how far out arena_find_visible_walls takes the walls to be; 1.0 is the edge of the ring
+0x0B1C20 wall_inside_bits s32[5] Bits of arena_view_bits, by wall: it is seen from inside. The fifth is the first again, as in the next four
+0x0B1C34 corner_seen_bits s32[5] Bits of arena_view_bits, by corner: it is seen, and at least one of the walls beside it still stands
+0x0B1C48 corner_open_bits s32[5] Bits of arena_view_bits, by corner: both walls beside it are broken
+0x0B1C5C wall_broken_bits s32[5] Bits of arena_view_bits, by wall: it is broken
+0x0B1C70 wall_broken_bits_coli s32[5] The same bits in the order of wall_break_bits
+0x0B1C84 wall_outside_bits s32[5] Bits of arena_view_bits, by wall: it is seen from outside, or not at all
+0x0B1C98 wall_break_bits s32[4] The bits for broken walls in wall_break of the task COLI
+0x0B1CA8 turned_walls_stages u8[16] By stage, 1: a wall that is seen from outside is turned round, so that its face shows. Stage 18 has walls too and reads behind the end, where a 0 stands
+0x0B1CD8 box_side_corners u8[4][4] The corners of the four sides of a box, as places in box_corners; the last one of the third side should be 6
+0x0B2080 attk_point_armor s8[10][2] By attk_point: the half of the armour an attack can knock off (0 upper, 1 lower) and the half it wears down
+0x0B2094 armor_piece_turns u16[16] How a piece of armour that flies off starts to turn, sixteen by turns
+0x0B20B4 armor_piece_speeds f32[32] How much the speed of each piece of armour differs
+0x0B2134 armor_piece_yangs u16[46] How much the direction of each piece of armour differs; only the first 32 are taken
+0x0B2230 letter_models TurningLetter[32] Name entry with the cubes: the models of the letters that turn, in the order of letter_pictures
+0x0B22B0 letter_pictures Letter[42] Name entry: the pictures of each letter, large and small, and its character
+0x0B2520 emi_bear_shapes u16[7][4] draw_emi_bear_old, which nothing calls: two models of EMI's bear, with the upper armour and without it, and the frame of the motion from which on they are shown
+0x0B2558 honey_chest_models u16[17] HONEY's chest without the upper armour in 17 shapes, by chest_shape
+0x0B257A grace_chest_models u16[17] GRACE's chest without the upper armour in 17 shapes, by chest_shape
+0x0B259C jane_chest_models u16[18] JANE's chest without the upper armour in 17 shapes, by chest_shape
+0x0B2740 game_menu_lines TextLine[16] The page GAME ASSIGNMENTS: place and text of its lines
+0x0B2960 test_menu_lines MenuLine[14] The menu of the test mode: place and text of its lines, and the state each one leads to
+0x0B2ADC input_test_lines TextLine[15] The input test: place and text of its lines
+0x0B2BFC input_test_switches SwitchLine[20] The input test: where ON or OFF stands for each of the 20 inputs, and its bit
+0x0B2C9C output_test_lines TextLine[4] The output test: place and text of its lines
+0x0B2F07 credit_pairs s8[11][2] COIN ASSIGNMENTS: the pairs of credits to start and to continue
+0x0B30D4 individual_settings s8[16] COIN ASSIGNMENTS: the coin settings there are when the chutes are INDIVIDUAL, by their number on the page
+0x0B3420 bookkeep_titles TextLine[5] BOOKKEEPING: the titles of the five pages
+0x0B3498 bookkeep_global_lines TextLine[20] BOOKKEEPING, page GLOBAL DATA: place and text of its lines
+0x0B3690 bookkeep_1p_lines TextLine[38] BOOKKEEPING, page 1P PLAY DATA 1: place and text of its lines
+0x0B39A8 bookkeep_stage_lines TextLine[5] BOOKKEEPING, page 1P PLAY DATA 2: place and text of its lines
+0x0B3A00 bookkeep_vs_lines TextLine[37] BOOKKEEPING, page VS GAME DATA: place and text of its lines
+0x0B3CE8 bookkeep_chara_lines TextLine[2] BOOKKEEPING, page CHARACTER DATA: place and text of its lines
+0x0B3EA0 backup_clear_lines TextLine[5] BACKUP DATA CLEAR: place and text of its lines
+0x0B3F2C all_initialize_lines TextLine[5] ALL INITIALIZE: place and text of its lines
+0x0B4100 course u8[10][4][2] By the number of the match and by the way (course_way): the stage and the opponent
+0x0B4150 survival_charas u8[64] The survival mode: the opponents one after the other; behind the list comes always 9, B.M.
+0x0B4368 moves MoveHead*[3003] Every move by its number, from 1 on
+0x0EA0D0 attack_hit_tables u8*[44] attack_hit_table_lookup, by the lowest byte of attk_bits: the table with the motions for the one who is hit
+0x0EC020 test_sounds s32[631] All sounds in the order of the sound test
+0x0EC9FC test_sound_names char*[631] Their names, in the same order
+0x0ED3D8 hit_sound_lists s32*[10] By the field hit_sounds, which is four times the place plus 1: the sounds of a blow, a list that ends with 0
+0x0ED460 char_sounds s32[4][2] By the kind of sound, the one for most fighters and the one for KUHN: 0 hitting the ground (player_land_hurt, and the motions' sound 0xA02E15), 1 landing (after a jump, a breakfall or a jump that becomes a throw, and the motions' sound 0xA02C04), 2 landing from a jump with bit 0x20000000 of its argument; 3 is empty. Only the first differs for KUHN
+0x0ED480 cry_sounds s32[21][16] By the number of the cry in a motion and by fighter: its sound, 0 none
+0x0ED9C0 cry_sounds_asia s32[21][16] The same for the country Asia
+0x0EDF00 blow_materials u8[52] By attk_unit: what strikes, for the sound of the blow. 1 to 5; 5 stands for a weapon of the fighter's own
+0x0EDF34 blow_sounds s32[10][4] By material (blow_materials, but 6 for PICKY's weapon, 7 for CHARLIE's and 8 for a blow at KUHN): the sound of a blow that is blocked, weak or strong, and of one that isn't, weak or strong
+0x0EDFD4 round_sounds s32[11] The voice that says the number of the round
+0x0EE000 choose_sounds s32[16] By fighter: what it says when a player has chosen it
+0x0EE040 choose_sounds_2 s32[16] The same in the other costume
+0x0EE080 choose_sounds_asia s32[16] The same for the country Asia
+0x110000 rom_sums_found u16[40] test_roms: the sums it found, from the second halfword on; nothing reads them
+0x110050 rom_tests u8[20][20] test_roms, one record for each of the 20 program and data ROMs: column, row, bank and offset (bytes), then words: name, address, count and one that nothing reads
+0x1101E0 rom_test_count s32 How many records rom_tests has: 20
+0x1101E4 ram_tests u8[4][20] test_rams, one record for each RAM area: column and row (bytes), then words: name, address, count, the bits to test
+0x110234 ram_test_count s32 How many records ram_tests has: 4
+0x110238 ram_tests_mpc106 u8[4][20] The same for boards with the PCI bridge MPC106
+0x110288 ram_test_count_mpc106 s32 How many records ram_tests_mpc106 has: 4. The word behind it, 0x1234567, isn't used
+0x110290 volume_lines_old u8[8][12] input_test_old: column and row, then pointers to the name and to the value of each volume (vol0 to vol7)
+0x1102F0 volume_line_count_old s32 How many records volume_lines_old has: 8
+0x1102F4 switch_lines_old u8[34][8] input_test_old, a record for each button and switch: column, row, bit, 1 for a switch of the board; then its name
+0x110404 switch_line_count_old s32 How many records switch_lines_old has: 34
+0x110408 sound_rom_lines_old u8[5][8] sound_rom_test_old: column and row, then the name of each sound ROM
+0x110430 sound_rom_count s32 How many records sound_rom_lines_old has: 5
+0x110434 vrom_names char*[16] The names of the 16 video ROMs for test_rom_checksums
+0x110474 sound_rom_good_text char* GOOD, for sound_rom_test_old, which doesn't draw it
+0x110478 sound_rom_bad_text char* BAD, the same
+0x11047C good_text char* GOOD, for the tests of ROMs and RAMs
+0x110480 bad_text char* BAD, for the tests of ROMs and RAMs
+0x110484 on_text_old char* ON, for input_test_old, which doesn't draw it
+0x110488 off_text_old char* OFF, the same
+0x11048C eeprom_good_text_old char* EEPROM GOOD, the same
+0x110490 eeprom_bad_text_old char* EEPROM BAD, the same; behind it TESTING NOW, which nothing uses
+0x110498 culling_chips_text char* What show_error gets for an error of the culling memory: its name and its chips
+0x11049C polygon_chips_text char* The same for the memory of the polygons
+0x1104A0 polygon_fifo_chips_text char* The same for the queue of the polygons
+0x1104A4 depth_chips_text char* The same for the depth buffers
+0x1104A8 video_chips_text char* The same for the video memory
+0x1104AC texture_00_chips_text char* The same for the texture memory 00
+0x1104B0 texture_01_chips_text char* The same for the texture memory 01
+0x1104B4 texture_10_chips_text char* The same for the texture memory 10
+0x1104B8 texture_11_chips_text char* The same for the texture memory 11
+0x1104BC test_menu_answers s32[38] What next_test_value answers instead of a person, by test_list_pos: the choices in the menus of the tests of ROMs and memories
+0x110554 crc_table u16[256] crc_rom: the table of CRC-16 with the polynomial 0x1021
+0x110760 atan_angle_consts f32[14] atan_angle; it takes only the ninth number, 16384, a quarter of a turn
+0x110798 sincos_coeffs f64[15] sincos_float: the polynomials for sine and cosine, 2 divided by pi, and -0.5
+0x110814 quarter_pi_single f32 A quarter of pi. atan2_float loads it and then takes quarter_pi instead; the two numbers behind it aren't used
+0x110820 quarter_pi f64 A quarter of pi
+0x110828 atan_coeffs f64[7] atan_poly: the coefficients of the two polynomials
+0x110860 individual_coin_settings u8[16] The coin settings there are when the chutes are INDIVIDUAL, by the setting's number; then the index into coin_rates
+0x110870 coin_rates u8[28][4] By coin setting: coins for a credit, the value of a coin in each chute, coins for one extra coin
+0x1108E0 fatal_error_texts char*[27] The messages of fatal_error by the number of the error, each with a byte ahead of it
+0x11095C light_dir_y_default f32 What light_dir_y starts with
+0x110960 spot_x_default f32 What spot_x starts with
+0x110964 spot_y_default f32 What spot_y starts with
+0x110968 spot_start_default f32 What spot_start starts with
+0x11096C spot_extent_default f32 What spot_extent starts with
+0x110970 lod_least_range f32 pmg_set_lod: a range in which a level fades in counts as at least this
+0x110988 spot_start_least f32 pmg_apply_light takes spot_start to be at least this, 1e-9, before it divides by it
+0x110994 default_viewport u8[0xC0] What pmg_viewport holds at the start
+0x110A54 default_node u8[0x28] What pmg_open_node puts into a new node
+0x110A7C empty_node u8[0x58] The node pmg_clear_nodes fills the lists with
+0x110AEC tick_us_end_frame f32 Microseconds of one tick of the time base, for end_frame
+0x110AF0 tick_us_stopwatch f32 The same for stopwatch3_read
+0x110AF4 tick_us_frame_time f32 The same for frame_time_us
+0x110AF8 rand_factors s32[8] rand_seed: the eight factors one of which becomes rand_factor
+0x110B18 rand_adds u16[4] rand_seed: the four numbers one of which becomes rand_add
+0x110B20 switches_unlocked u8 1: the switches on the board and the debug switches work. The code unlock_code sets it; until then game_frame clears them in every frame
+0x110B21 unlock_code_pos u8 How far the code unlock_code has been entered, in steps of 4
+0x110B24 unlock_code u32[16] ADV_DSP: what player 1 must press, one after the other, while the SERVICE button is held, to set switches_unlocked: left, right, punch, kick, left, right, punch, kick, guard, up, down, kick, left, right, punch, guard. A 17th word, guard again, isn't reached
+0x110B69 secret_chara_code_pos u8 How far the code secret_chara_code has been entered, in steps of 4
+0x110B6C secret_chara_code u32[16] ADV_DSP: what player 1 must press, one after the other, while player 2 holds the guard, to find KUHN and DELSOL: up, down, up, down, four times guard, up, down, up, down, kick, punch, guard, guard. A 17th word, guard again, isn't reached
+0x110BB0 sega_light_distance f32 ADV_SEGA_INT: what fighter_light_distance is set to
+0x110BB4 adv_replay_player_1_x f32 ADV_REPLAY_INT: where player 1 starts, x
+0x110BB8 adv_replay_player_2_x f32 ADV_REPLAY_INT: where player 2 starts, x
+0x110BBC round_start_x_1 f32 SET_INT: where player 1 starts, x before it is turned by the stage's angle
+0x110BC0 round_start_x_2 f32 SET_INT: where player 2 starts, x before it is turned by the stage's angle
+0x110BC4 sko_slow_motion f32 What coma_step is set to at a super K.O. with a picture: a quarter of the speed
+0x110BC8 sko_cover_distance f32 How far in front of the camera sko_draw_cover draws the cover, along z
+0x110BCC test_32_player_1_x f32 Test mode, screen 32: where player 1 stands, x
+0x110BD0 motion_test_x f32 The motion test: where player 1 stands, x
+0x110BD4 motion_test_x_reset f32 The motion test: the x player 1 gets back with a kick
+0x110BD8 test_model_z_default f32 The model test: what test_model_z starts with
+0x110BDC test_model_z_reset f32 The model test: what test_model_z gets back with punch, kick and start of player 1
+0x110BE0 test_40_player_1_x f32 Test mode, screen 40: where player 1 stands, x
+0x110BE4 test_42_player_1_x f32 Test mode, screen 42: where player 1 stands, x
+0x110BE8 test_44_player_1_x f32 Test mode, screen 44: where player 1 stands, x
+0x110BEC roll_ring_edge f32 check_abs_gt_5: how far from the middle of the ring, along x or z, there is still room to roll
+0x110BF0 roll_width f32 measure_room_to_roll: how far to the side a roll goes
+0x110BF4 roll_no_room_1 f32 measure_room_to_roll: the distance that stands for no room on the first side
+0x110BF8 roll_no_room_2 f32 measure_room_to_roll: the distance that stands for no room on the other side
+0x110BFC lying_foot_height f32 calc_lying_direction: a foot counts when its height differs by no more than this from that of the body's middle
+0x110C04 friction_lying f32 player_move_step, on the ground: the part of the speed that is left after a frame for one who lies, before friction_common
+0x110C0C friction_standing f32 The same for one who stands
+0x110C10 friction_common f32 What both are multiplied by, 1 / 1.02
+0x110C14 land_margin f32 player_landing_check: a fighter lands when the body is this much above the height for it, or lower
+0x110C18 wall_stick_y_back f32 player_hits_wall: the least height of the body for a fighter to stick to the wall; their direction (0x1AE) is that of the wall, and they have the flag back
+0x110C1C wall_stick_y_front f32 The same for the opposite direction, without the flag back
+0x110C20 wall_stick_y_high f32 Above this the motion could be another one, but both ways set the same, 0x409E
+0x110C24 wall_stick_up_speed f32 What is left of the upward speed of one who sticks to the wall
+0x110C28 wall_bump_speed f32 What is left of the horizontal speed of one who doesn't
+0x110C2C shadow_ring_height f32 How far above the ring's floor the shadow lies
+0x110C30 shadow_ground_height f32 How far above the lower ground around the ring the shadow lies
+0x110C34 shadow_light_least f32 make_shadow_matrix: the least sine of the light's height, so that light from below counts as light from above
+0x110C38 sign_codes_all u8[8] Codes of the light sign that flag 31 sends, up to 255: those of sign_codes_fight and of sign_codes_end
+0x110C40 sign_codes_end u8[4] Codes of the light sign that flag 28 sends, up to 255
+0x110C44 sign_codes_fight u8[8] Codes of the light sign that flag 29 sends, up to 255
+0x110C54 blow_push_weight f32 apply_attack_hit: how much the weight of the one who is hit, weight_all, counts for how far the blow pushes
+0x110C58 blow_push_weight_base f32 What is added to that
+0x110C5C reaction_low_y f32 reaction_by_height: the body's height up to which 876 becomes 879
+0x110C60 reaction_low_y_back f32 The same with the back turned, for 878 and 880
+0x110C68 stick_to_command void(*[4])() control_step_player: from the direction of the stick as the fighter sees it, the place that sets the buttons
+0x110C78 stick_to_command_back void(*[4])() The same for a fighter who lies face down
+0x110C88 stick_angles s16[16] By the four bits of the stick: its direction as an angle
+0x110CA8 command_scripts u16*[16] By fighter: the script that turns the buttons into moves
+0x110CE8 fixed_command u16[26] The script of run_fixed_command
+0x110D1C script_commands void(*[113])() run_command_script: the commands of the scripts by number
+0x110EE0 last_script_command u8 run_command_script notes the first byte of the command it is at; nothing reads it
+0x110EE4 history_chars u8[9] input_history_to_text: a letter for each button
+0x110EED history_stick_chars u8[16] input_history_rest: the sign for each direction of the stick
+0x110EFD history_button_chars u16[16][4] input_history_rest: by the low four bits of a value in the history, the signs of the buttons in it, two bytes each and four to a set; it lies at an odd address
+0x110F8C tower_helicopter_y f32 TOWER: how high above the ring the helicopter is
+0x110F9C building_helicopter_y f32 BUILDING: how high above the ring the helicopter is
+0x110FB8 wind_settings WindSettings[27] The winds there are; each stage names two of them
+0x111318 shadow_colors u8[30][4] By stage, the colour of the shadows: blue, green, red. It goes to place 16 of the polygons' colour table; the window SHADOW_COLOR shows it
+0x11139C cam_ypos_bias_default f32 What ypos_bias of the camera's record starts with
+0x1113A0 cam_dist_bias_default f32 What dist_bias of the camera's record starts with
+0x1113A4 cam_dist_ratio_default f32 What dist_ratio of the camera's record starts with
+0x1113A8 cam_jump_ratio_default f32 What jump_ratio of the camera's record starts with, 0x54
+0x1113AC cam_height_default f32 The fight camera's height, for 0x44 of its record
+0x1113B0 cam_height_rise_default f32 How much higher it is for each unit it is farther away than cam_rise_dist, for 0x48 of its record
+0x1113B4 cam_aim_height_default f32 The height of the point the fight camera looks at, for 0x4C of its record
+0x1113B8 cam_aim_rise_default f32 How much higher that point is for each unit the camera is farther away than cam_rise_dist, for 0x50 of its record
+0x1113BC fighter_spot_extent_default f32 What fighter_spot_extent starts with
+0x1113C0 fighter_spot_xpos_default f32 What fighter_spot_xpos starts with: the middle of the screen
+0x1113C4 fighter_spot_ypos_default f32 What fighter_spot_ypos starts with: the middle of the screen
+0x1113C8 fighter_ambient_default f32 What fighter_light_ambient starts with
+0x1113CC fighter_light_dist_default f32 What fighter_light_distance starts with
+0x1113D0 swing_light_x_default f32 What swing_light_x_vec starts with
+0x1113D4 swing_light_y_default f32 What swing_light_y_vec starts with
+0x1113D8 swing_light_z_default f32 What swing_light_z_vec starts with
+0x1113DC swing_light_direct_default f32 What swing_light_intensity starts with
+0x1113E4 cam_test_aim_z_start f32 Camera mode TEST: the z of the point looked at, when the task starts
+0x1113E8 cam_z_start f32 The camera's z when its task starts, for mode TEST too
+0x1113F0 cam_shake_decay f32 A shaking camera: every second frame the shift is multiplied by this, so that it swings back half as far
+0x1113F4 cam_shake_least f32 Once the shift is no more than this, the camera stops shaking
+0x1113F8 split_1_top f32 The screen split before the first round between two people, player 1's part: its top edge
+0x1113FC split_1_right f32 Player 1's part: its right edge
+0x111400 split_1_bottom f32 Player 1's part: its bottom edge
+0x111404 split_2_left f32 Player 2's part: its left edge
+0x111408 split_2_right f32 Player 2's part: its right edge
+0x11140C split_2_bottom f32 Player 2's part: its bottom edge
+0x111420 vs_view_top f32 The scene before the first round with one player, outside the survival mode: the picture's top edge
+0x111434 survival_wipe_distance f32 How far in front of the camera camera_draw_wipe draws the wipe of the survival mode, along z
+0x111438 demo_wipe_cues u8[14][4] camera_start_wipe, the cuts in the film of the attract mode, one record each: the frame (a halfword), the scene and the kind, 0 for wipe_kind 1, 1 for 3; -1 ends the list
+0x111470 survival_wipe_models s32[17] The picture that covers the change of the opponent in the survival mode: sixteen models, one a frame, ended by -1
+0x1114B4 fighter_flash_dim f32 fighter_flash: the light in the two dim frames; in the two bright ones it is 1
+0x1114B8 select_light_distance f32 How far the light on the fighters is away while the fighter is chosen
+0x1114BC fight_light_distance f32 How far away the light on the fighters is in READY_INT and FIGHT_INT
+0x1114C0 fade_to_white_step f32 By how much white_fade rises in a frame while the picture fades to white
+0x1114C4 fade_from_white_step f32 By how much white_fade falls in a frame while the picture comes back
+0x1114C8 screen_angle_left f32 The left edge of the screen as an angle, for find_on_screen
+0x1114CC screen_angle_right f32 The right edge of the screen as an angle
+0x1114D0 screen_angle_y_0 f32 The edge of the screen where y is 0, as an angle
+0x1114D4 screen_angle_y_384 f32 The edge of the screen where y is 384, as an angle
+0x1114E0 cam_test_z_reset f32 Camera mode TEST: the camera's z after punch, kick and start of player 1
+0x1114E4 cam_test_aim_z_reset f32 The z of the point looked at after the same buttons
+0x1114E8 look_angles_least_dist f32 look_angles: a distance that is smaller counts as this
+0x1114F0 cam_test_steps f32[4] Camera mode TEST: how far one step goes, by test_step_no
+0x111500 cam_select_y f32 The camera's height while the fighter is chosen
+0x111504 cam_select_z f32 The camera's z while the fighter is chosen
+0x111508 cam_test_ball_size f32 Camera mode TEST: the size of the ball at the point looked at
+0x11150C cam_test_marker_step f32 Camera mode TEST: the next of the other markers would stand this part of the way nearer to the camera; there is only one
+0x111518 cam_lost_near f32 cam_game, for a fighter who has lost: with f19 up to this the point looked at follows slowest. f19 is the room of fight_camera_focus, but nothing sets it here
+0x11151C cam_lost_rate_near f32 Which part of the way it goes in a frame then
+0x111520 cam_lost_far f32 From here on f19 doesn't make it faster
+0x111524 cam_lost_near_again f32 cam_lost_near once more, taken off f19
+0x111528 cam_lost_rate_slope f32 By how much the part of the way grows with each unit of f19
+0x11152C cam_lost_rate_least f32 The part of the way it grows from
+0x111530 cam_room_least f32 fight_camera_focus: the least room the fighters take up
+0x111534 cam_room_most f32 fight_camera_focus: the most room they take up
+0x11153C cam_follow_near f32 fight_camera_follow: a motion that carries the fighter along makes the camera faster only when the room is more than this
+0x111540 cam_follow_rate f32 Which part of the way the point looked at goes in a frame as a rule
+0x111544 cam_follow_far f32 From this room on the camera doesn't get faster
+0x111548 cam_follow_near_again f32 cam_follow_near once more, taken off the room
+0x11154C cam_follow_rate_slope f32 By how much the part of the way grows with each unit of room
+0x111550 cam_follow_rate_least f32 The part of the way it grows from
+0x111554 cam_turn_near f32 fight_camera_turn: with no more room than this the camera doesn't turn; but the room is never less than cam_room_least
+0x111558 cam_dist_grow_rate f32 fight_camera_move: which part of what is missing the camera moves away in a frame
+0x11155C cam_dist_keep_limit f32 fight_camera_move: the camera doesn't come nearer by this or less in a frame in which player 2's motion changes to one on the ground
+0x111560 cam_dist_shrink_rate f32 fight_camera_move: which part of what is too much it comes nearer in a frame
+0x111564 cam_rise_dist f32 fight_camera_move: farther away than this the camera and the point it looks at rise
+0x111568 cam_escape_rate f32 fight_camera_move: which part of the way the camera goes in a frame while a fighter escapes; otherwise half
+0x11156C cam_rise_dist_jump f32 The same as cam_rise_dist, for fight_camera_jump
+0x111570 s_rep_y_least_out f32 The short replay: the camera's least height beyond s_rep_ring_edge
+0x111574 s_rep_ring_edge f32 How far from the middle along x or z that is
+0x111578 s_rep_y_least f32 The camera's least height inside
+0x11157C cam_replay_x f32 Camera mode REPLAY: where the camera is, x
+0x111580 cam_replay_y f32 Camera mode REPLAY: where the camera is, y
+0x111584 cam_replay_z f32 Camera mode REPLAY: where the camera is, z
+0x111590 cam_set_to_game_dist f32 Camera mode SET2GAME: how far from the point looked at the fight camera starts
+0x111594 cam_sic_shift_x f32 Camera mode SIC: by how much tower_flight_track is moved, x
+0x111598 cam_sic_shift_y f32 Camera mode SIC: by how much tower_flight_track is moved, y
+0x11159C cam_sic_shift_z f32 Camera mode SIC: by how much tower_flight_track is moved, z
+0x1115A4 cam_adv_near f32 cam_adv_replay: with f19 up to this the point looked at follows slowest. f19 is the room of fight_camera_focus, but nothing sets it here
+0x1115A8 cam_adv_rate_near f32 Which part of the way it goes in a frame then
+0x1115AC cam_adv_far f32 From here on f19 doesn't make it faster
+0x1115B0 cam_adv_near_again f32 cam_adv_near once more, taken off f19
+0x1115B4 cam_adv_rate_slope f32 By how much the part of the way grows with each unit of f19
+0x1115B8 cam_adv_rate_least f32 The part of the way it grows from
+0x1115BC cam_proto1_behind f32 Camera mode PROTO1: how far behind the fighter it stands, as a negative number
+0x1115C0 cam_proto1_above f32 Camera mode PROTO1: how far above the fighter's third part it stands
+0x1115C4 proto2_room_least f32 proto2_focus: the least room the fighters take up
+0x1115C8 proto2_room_most f32 proto2_focus: the most room they take up
+0x1115CC proto2_aim_y_least f32 Camera mode PROTO2, for a fighter who has lost: the least height of the point looked at
+0x1115D0 proto2_aim_rate f32 Which part of the way that point goes in a frame
+0x1115D4 proto2_lost_rate f32 Which part of the way the camera itself goes in a frame then
+0x1115D8 proto2_dist_ratio f32 Camera mode PROTO2: how much farther away the camera is for each unit of room; dist_ratio of the fight camera
+0x1115DC proto2_dist_grow_rate f32 The same as cam_dist_grow_rate, for mode PROTO2
+0x1115E0 proto2_dist_keep_limit f32 The same as cam_dist_keep_limit, for mode PROTO2
+0x1115E4 proto2_dist_shrink_rate f32 The same as cam_dist_shrink_rate, for mode PROTO2
+0x1115E8 proto2_y_least f32 Camera mode PROTO2: the camera's least height
+0x1115EC vec_to_yaw_least_dist f32 vec_to_yaw_pitch: a distance that is smaller counts as this
+0x1115F0 camera_move_speed f32 camera_move: how far the camera or the point it looks at goes in a frame, as a part of the distance between them
+0x1115F4 camera_move_shadow_y f32 camera_move: how high above the ground the marker's shadow is drawn
+0x1115F8 proto2_aims Vec3[4] Camera mode PROTO2: the place beside the fighter to look at, by the number of the start
+0x111628 proto2_starts Vec3[4] Camera mode PROTO2: four places to start from
+0x111658 proto2_angles u16[4] Camera mode PROTO2: four angles; by a mistake only the first is ever read
+0x111660 s_rep_views_above u8[9][24] The short replay in a fight, when one fighter is above the other: nine views. The distance (three floats), whom it is kept from and who is looked at (the field of the camera's record that points there), the view angle (a halfword)
+0x111738 s_rep_views_beside u8[9][24] The same when the fighters are farther apart than one is above the other
+0x111810 cam_marker_models s32[8] The marker of the camera test: eight models, one a frame
+0x111830 cam_marker_model_no s32 The marker of the camera test: the place in cam_marker_models
+0x111834 cam_marker_sizes f32[8] The marker of the camera test: its sizes, two frames each
+0x111854 cam_marker_size_time s32 The marker of the camera test: the place in cam_marker_sizes, times two
+0x111858 sko_camera_tracks s32*[7] By sko_camera_track: the track of the camera for the picture that follows a super K.O.
+0x111E4C adv_replay_track s32[2][17] Camera mode ADV_REPLAY: its track; nothing uses the second one
+0x112EC4 nage_camera_tracks s32*[32] By nage_no: the track of the camera for a throw, and behind each its mirror image
+0x112F44 stage_camera_tracks s32*[34] Camera mode SET: the track that shows the stage, by stage; 0: default_stage_track
+0x112FCC default_stage_track s32[17] Camera mode SET: the track for the stages without one of their own
+0x113340 building_flight_track s32[17] BUILDING: the flight of the helicopter over the city
+0x113384 tower_flight_track s32[17] TOWER: the flight of the helicopter over the city; camera mode SIC takes it too
+0x1133C8 building_harrier_track_1 s32[17] BUILDING: the way of the first of two Harriers that fly past
+0x11340C building_harrier_track_2 s32[17] BUILDING: the way of the second one
+0x113450 opening_camera_tracks s32[17][3][17] Camera mode SET: the track around a fighter before a match, by fighter and pose (0x5DD4 of its record). Nothing uses the seventeenth set
+0x1141DC opening_camera_track_3 s32[17] Camera mode SET: the track for pose 3, the same for every fighter
+0x114220 tetsuzan_camera_track s32[17] Camera mode VICTORY: the track when tetsuzan_finish is 2
+0x114264 victory_camera_tracks s32[16][3][17] Camera mode VICTORY: the track around the winner, by fighter and pose
+0x114F24 replay_now_ptr s32 Window DEBUG_REPLAY: the place in replay_frames that is shown (now_ptr)
+0x114F28 replay_start_ptr s32 Window DEBUG_REPLAY: the oldest place there (start_ptr)
+0x114F2C replay_end_ptr s32 Window DEBUG_REPLAY: the newest place there (end_ptr)
+0x114F30 debug_replay_on s32 1 while the window DEBUG_REPLAY is open
+0x114F34 debug_replay_rob0 s32* Window DEBUG_REPLAY: the entry of replay_frames that is shown, player 1's half. The windows of the recording show what it holds
+0x114F38 debug_replay_rob1 s32* The same, player 2's half
+0x114F3C replay_cam_fix s32 Window DEBUG_REPLAY: 1 if the camera stays where it is, 0 if the camera of the fight goes with it (*cam_fix?)
+0x114F40 short_replay_lead s32 The short replay after a super K.O.: how many frames it shows before those of the blow
+0x114F44 short_replay_blow_max s32 The most frames of a blow that count for it
+0x114F48 short_replay_sko_times s32 How often it is shown then
+0x114F4C short_replay_count s32 Which showing of the short replay this is; nothing uses it
+0x114F50 short_replay_like_sko u8 1: the match was decided by a blow of strength 5 or 11, and its short replay goes as after a super K.O.
+0x114F51 short_replay_steps void(*[34])() The steps of the short replay: the check in every frame of a fight, then start, play, again and play, over and over
+0x114FE0 effect_list u32[44][7] The effects by number: the routines for the start of the program, for a new stage, for starting afresh, for each frame and for drawing, the size of the record, and 1 if the effect is there
+0x1154B0 western_effects u8[25] WESTERN: the effects of the stage, each number plus 1, ended by 0
+0x1155D0 pad_words u32*[4] fill_pad_record: the button words, ended by 0
+0x1155E0 pad_fields s32[4] fill_pad_record: where each of them goes in a pad record
+0x1155F0 pad_bits u32[11] fill_pad_record: the bits of a pad record, ended by 0
+0x11561C pad_masks_1 u32[11] Where player 1 has these bits in the button words, ended by 0
+0x115648 pad_masks_2 u32[11] The same for player 2
+0x115674 font_test_text u8[96] write_font_test: every letter of the narrow font
+0x115734 int_step s32 The debug windows: how many steps at once an integer changes with the button for speed held (*INT STEP)
+0x115738 float_step f32 The same for a real number (*FLOAT STEP)
+0x115744 win_config_font s32 Window CONFIG (*FONT); nothing but the window uses it
+0x115748 win_config_color_0 s32 Window CONFIG (*COLOR 0); nothing but the window uses it
+0x11574C win_config_color_1 s32 Window CONFIG (*COLOR 1); nothing but the window uses it
+0x115750 sound_window_name s32 Window SOUND, the line Name, which shows the sound's name from snd_name_adr; this only gives the line a place
+0x115754 loc_or_pol_num s32 The windows that send a texture from the ROMs: where it goes (*loc_num). The window for polygons: the model shown (*pol_num)
+0x115758 tex_num s32 The windows that send a texture: its number (*tex_num)
+0x11575C buf_or_map_num s32 The window that sends a texture from the program's lists: which memory it goes to, -1 to 1 (*buf). The one that sends it from the ROMs: the number of its reduced pictures (*map_num)
+0x115760 light_changed_flags s32 stage_test_step and stage_test_restore_light: the bits 24 to 26 of pmg_flags, fog and light have changed
+0x115764 pos_unit s32 The window for the models of a fighter's body: the part they belong to, by unit_names (*POS UNIT)
+0x115768 point_shown_no s32 set_point_shown, which nothing calls: which of the 32 places of the body to show
+0x11F020 window_count s32 How many debug windows there are: 97
+0x11F024 bookkeep Bookkeeping The book-keeping record as the program has it; the battery RAM keeps a copy
+0x11F04C config_flags u32 The switches of the window CONFIG, in bookkeep: 1 TIME HERAN, 2 HP HERAN, 4 DISP ANGLE, 8 SUPER KO, 0x10 EFFECT OFF, 0x20 CB DISP, 0x40 CB FLUSH, 0x80 CONSOLE OFF, 0x100 ENERGY CONFIG, 0x200 NEGATIVE CLAMP, 0x400 ALL S.K.O., 0x800 CLIP_OFF
+0x11F194 coin_cnt1 s32 Coins in chute 1, in bookkeep (coin_cnt1 in the window COIN)
+0x11F198 coin_cnt2 s32 Coins in chute 2, in bookkeep (coin_cnt2)
+0x11F19C coin_credits s32 Credits from coins, in bookkeep (coin_credits)
+0x11F1A0 service_credits s32 Credits from the service button, in bookkeep (service_credits)
+0x11F1A4 credit1 u8 Credits of chute 1 that are still there, in bookkeep (credit1)
+0x11F1A5 credit2 u8 Credits of chute 2 that are still there, in bookkeep (credit2)
+0x11F668 time_ranking Rank[9] The ranking of the best times; its tenth and last place is time_ranking_last
+0x11F6D4 time_ranking_last Rank The tenth place of time_ranking: a better time than this one gets into the ranking
+0x11F6E0 best_times Best[16] The best time with each fighter
+0x11F760 survival_records Best[16] The most wins in the survival mode with each fighter
+0x11F7E0 vs_diagram Fights[16] What each fighter has done between two players (page VS DIAGRAM)
+0x120520 bookkeep_assignment Settings The settings of the game as the test mode sets them; the battery RAM keeps a copy
+0x120540 energy_1p s16 Energy against the computer, in bookkeep_assignment (*1P ENERGY in the window CONFIG)
+0x120542 energy_vs s16 Energy between two players, in bookkeep_assignment (*VS ENERGY)
+0x120544 energy1 s16 Player 1's energy while ENERGY CONFIG is on, in bookkeep_assignment (*ENERGY1)
+0x120546 energy2 s16 Player 2's energy while ENERGY CONFIG is on, in bookkeep_assignment (*ENERGY2)
+0x120548 adv_time s16 Length of a fight in the attract mode, in steps of 64 frames, in bookkeep_assignment (*ADV TIME)
+0x12054A svv_time s16 Time the survival mode gives in all, in steps of 64 frames, in bookkeep_assignment (*SVV TIME)
+0x12054C match_point_1p s8 Rounds to win against the computer, in bookkeep_assignment (*1P MATCH POINT)
+0x12054D match_point_vs s8 Rounds to win between two players, in bookkeep_assignment (*VS MATCH POINT)
+0x12054E difficulty s8 DIFFICULTY, 0 to 4, in bookkeep_assignment; the byte behind it is ADVERTISE SOUND
+0x120550 survival_kanou u8 1: the option for the survival mode is on, in bookkeep_assignment (*SURVIVAL KANOU; kanou: possible)
+0x120554 super_ko_option s8 The option SUPER K.O., in bookkeep_assignment: a match between two players that goes over three rounds can be decided by it
+0x120555 game_time_1p s8 Length of a round against the computer, in steps of 64 frames, in bookkeep_assignment (*1P GAME TIME)
+0x120556 game_time_vs s8 Length of a round between two players, in steps of 64 frames, in bookkeep_assignment (*VS GAME TIME)
+0x120557 country s8 COUNTRY, in bookkeep_assignment: 0 Japan, 1 U.S.A., 2 export, 3 Asia
+0x120558 vs_finish u8 The option VS FINISH, in bookkeep_assignment; 1: a match between two players ends the game for both. Behind it bike_logo
+0x120568 default_bookkeep Bookkeeping What bookkeep holds at the first start. "SEGA", 0x8221 and 0x312 at its beginning are checked at every start
+0x120BAC default_rankings u8[0x178] The rankings at the first start: ten places of time_ranking, then best_times and survival_records
+0x120D24 default_assignment Settings What bookkeep_assignment holds at the first start
+0x120D60 voice_offset_2p s32[16] By fighter: what is added to the number of a cry for player 2, for the fighter's second voice. KUHN and KUMA have only one
+0x120DA0 ramobj_put_routines void(*[4])() ramobj_step: what is written anew for each of the four kinds of RAM objects
+0x120DD8 osage_gravity_default f32 What falls on the fighters, the hair and other chains: by how much faster in a frame, for 0x78 of the task osage
+0x120DDC osage_init_routines void(*[3])() What happens with the three kinds of entries in a fighter's list when the chains start: a point where a chain hangs, a piece, a solid
+0x120DE8 osage_move_routines void(*[3])() The same when the chains move
+0x120DF4 osage_turn_routines void(*[8])() The eight ways of turning a piece towards the direction in which it hangs
+0x120E14 osage_keep_out_routines void(*[4])() Keeping a point out of a solid, by its shape: a ball, cylinders along z, x and y
+0x120E24 osage_draw_routines void(*[3])() The three kinds of entries when the chains are drawn
+0x120E30 osage_draw_solid_routines void(*[4])() Routines that would show the four shapes of solids; nothing calls them
+0x120E4C osage_picky_gust f32[17] osage_wind_picky: the gust of PICKY's motions, frame by frame from 24 on
+0x120E90 osage_lists s32*[16][4] By fighter and by the armour that is left: the list of what swings
+0x120F90 osage_no_list s32[4] The empty list: for EMI while bit 1 of the task's flags is set
+0x122480 osage_pieces_1 u8[64][84] The state of player 1's swinging pieces: place, speed at 0xC and matrix at 0x24
+0x123980 osage_pieces_2 u8[64][84] The same for player 2
+0x124E9C D_124E9C u8[572] osage_keep_out and osage_draw_solids take its address and go 16 bytes further with each solid, but nothing is read or written there
+0x1250D8 D_1250D8 u8[444] osage_move_anchor takes its address and osage_move_piece goes 12 bytes further with each piece, but nothing is read or written there
+0x125520 pmg_push_size s32 How many bytes of the library's state pmg_push_state keeps
+0x125524 pmg_state_size s32[3] pmg_pop_state: how many words the state of the library for the graphics has; then an address and the size in bytes, which nothing reads
+0x125530 fx00_break_size f32 Effect 0, the flash: its size after a blow that breaks the guard
+0x125534 fx00_counter_size f32 Effect 0: its size after a counter
+0x125538 fx00_hit_size f32 Effect 0: its size after any other hit
+0x12553C fx00_guard_size f32 Effect 0: its size after a blow that is blocked
+0x125540 fx00_film_hit s32[5] The flash of a blow that hits: a film
+0x125554 fx00_film_counter s32[9] The flash of a counter: a film
+0x125578 fx00_film_guard s32[13] The flash of a blow that is blocked: a film
+0x1255AC fx00_film_guard_break s32[13] The flash of a blow that breaks the guard: a film
+0x1255E0 fx01_scale_default f32 What fx01_scale starts with
+0x1255E4 fx01_xz_spd_default f32 What fx01_xz_spd starts with
+0x1255E8 fx01_y_spd_default f32 What fx01_y_spd starts with
+0x1255EC hit_spd_default f32 What hit_spd starts with
+0x1255F0 hit_scale_default f32 What hit_scale starts with
+0x1255F4 fx01_slow_down_default f32 What fx01_slow_down starts with
+0x1255F8 fx01_spark_shrink f32 By how much fx01_spark_scale falls in a frame
+0x1255FC fx01_counter_spd f32 Effect 1: how fast the sparks of a counter fly; hit_spd for a plain hit
+0x125600 fx01_counter_scale f32 Effect 1: the size of the sparks of a counter; hit_scale for a plain hit
+0x125604 fx01_guard_spd f32 Effect 1: how fast the sparks of a blocked blow fly
+0x125608 fx01_guard_scale f32 Effect 1: the size of the sparks of a blocked blow
+0x12560C fx01_break_spd f32 Effect 1: how fast the sparks fly when the guard breaks
+0x125610 fx01_break_scale f32 Effect 1: the size of the sparks when the guard breaks
+0x125624 fx01_blow_spd f32 fx01_add_scaled_dir: the largest part of the speed that the direction of the blow adds
+0x125628 fx01_blow_y_part f32 fx01_add_scaled_dir: the part of it that counts along y
+0x12562C fx01_laser_spark_size f32 Effect 1, while the laser is on: how much larger the sparks of a blow are that is blocked or breaks the guard
+0x125630 fx01_spark_models s32[8] The models of the sparks; with this list some of the sparks are streaks instead
+0x125650 fx01_spark_models_guard s32[8] The same for a blow that is blocked, without streaks
+0x125670 fx02_film_1 s32[9] The light of an attack with the flag g_atk: the first film
+0x125694 fx02_film_1_low s32[9] The same for a low attack or a throw (attk_point 2, 5, 6 and 9)
+0x1256B8 fx02_film_2 s32[10] The light of an attack with the flag g_atk: the second film
+0x1256E0 smk_scale_default f32 What smk_scale starts with
+0x1256E4 fx03_slide_clouds s32*[6][2] The dust behind a fighter who slides: the frame in which each cloud starts, and its film; ended by -1
+0x125714 fx03_fall_cloud s32*[2][2] The same for a hard fall; it is loaded, but nothing reads it
+0x125724 fx03_slide_clouds_back s32*[10][2] The same for a slide the other way round
+0x125774 fx03_film_cloud s32[32] The film of a cloud of dust
+0x1257F4 fx03_film_small_cloud s32[9] The film of a small cloud, drawn at smk_scale times its size
+0x125818 fx03_film_fall s32[26] The film of the dust of a hard fall, sixteen models; what stands behind the first -1 isn't reached
+0x125880 fx04_film_jane_charlie s32[25] The glow on a hand or foot of JANE and CHARLIE: a film
+0x1258E4 fx04_film s32[25] The same for all the others but DELSOL
+0x125948 fx04_film_delsol s32[26] The same for DELSOL
+0x1259B0 fx05_film s32[20] The flash of breaking a fall: a film
+0x125A00 fx06_films s32*[7] The seven films of the pictures of effect 6 by number; effect 37 shows them too
+0x1264B8 fx06_pictures u8[59][24] The pictures of effect 6: place, width and height (floats), direction and number of the film (bytes 0x14 and 0x16), -1 in the last one
+0x126A4C fx07_spark_gravity f32 Effect 7: how much faster the sparks fall in each frame
+0x126A50 fx07_ray_scale f32 How much larger the rays are drawn. The three words behind it aren't used
+0x126A60 fx07_film s32[12] A spark with the piece of the trail it leaves: a film
+0x126A90 opening_pose_places s32[3] choose_opening_pose: where the three poses before a fight stand in a fighter's list of motions, in bytes
+0x126A9C kabe_grv_default f32 What kabe_grv starts with
+0x126AA0 kabe_omega_y_default f32 What kabe_omega_y starts with
+0x126AA4 fx08_piece_y f32 Effect 8: how high the pieces of a side of the fence start
+0x126ABC fx08_rest_turn f32 Effect 8: a piece that turns no more than this about x and z comes to rest
+0x126AC0 carrier_ground_z_least f32 AC_CARRIER: beyond this z there is no ground for the pieces
+0x126AC4 carrier_ground_z_most f32 AC_CARRIER: the other end
+0x126AC8 fx08_no_ground_1 f32 The height of the ground beyond carrier_ground_z_least: out of sight
+0x126ACC fx08_no_ground_2 f32 The same beyond carrier_ground_z_most
+0x126AD0 store_ground_x_least f32 STORE: beyond this x there is no ground for the pieces
+0x126AD4 fx08_no_ground_3 f32 The height of the ground there
+0x126AD8 fx08_silent_drop f32 Effect 8: where the ground outside is this much lower or more (drop of the stage's record), no piece makes a sound as it lands
+0x126AE0 fx08_piece_spins f32[32] How fast each piece of the broken fence turns about z. The pieces count from 32 down to 1, so the first number isn't used
+0x126B60 fx08_film s32[9] A side of the fence that breaks: a film
+0x126B84 fx08_sound_touches u8[44] At which touch of the ground each piece of the broken fence makes a sound
+0x126BB0 fx09_film_1 s32[97] The first of two films, over and over
+0x126D34 fx09_film_2 s32[129] The second one
+0x126F38 fx09_pictures u8[4][20] The four pictures of effect 9: place and size (four floats), direction (a halfword), -1 in the last one, number of the film (a byte each)
+0x126F90 fx10_film s32[7] The flashes on the loser's hands and feet at the last hit: a film
+0x126FAC fx10_film_body s32[9] The flash on the loser's body at the last hit: a film
+0x126FD0 fx11_picture_y f32 Effect 11: how high the four pictures on the corners of the ring are
+0x126FD4 fx11_film s32[67] The pictures on the corners of ROOM_00: a film, over and over
+0x1270E0 fx12_film s32[12] The flash when armour breaks: a film
+0x127118 fx13_spark_gravity f32 Effect 13: what the speed upwards of a spark loses in a frame, times the frames since the start
+0x127120 fx13_film s32[5] The flash of a blow inside a throw: a film
+0x127134 fx13_spark_film s32[9] The sparks of a blow inside a throw: eight models, three frames each
+0x127158 fx13_mirrored_parts u8[40] By part of the body: the part on the other side, for a fighter who is mirrored
+0x127180 fx15_film s32[12] The trail of a kick or a punch: a film
+0x1271B0 kabe_hit_spd_default f32 What kabe_hit_spd starts with
+0x1271B4 fx17_spark_inward f32 Effect 17: how fast a spark flies towards the middle of the opponent's body
+0x1271D8 fx17_film_scale f32 How much larger the flash of the fence is drawn. The word behind it isn't used
+0x1271E0 fx17_film s32[28] The flash where a fighter strikes the fence: a film
+0x127250 fx14_fog_density_default f32 What fx14_fog_density starts with
+0x127258 fx14_fade_step f32 What sko_picture_fade_step is set to for effect 14
+0x12725C meteo_x_default f32 What meteo_x starts with
+0x127260 meteo_y_default f32 What meteo_y starts with
+0x127264 meteo_z_default f32 What meteo_z starts with
+0x127268 meteo_size_default f32 Effect 14, the meteor: the size it starts with
+0x12726C meteo_spd_default f32 What meteo_spd starts with
+0x127270 meteo_scale_default f32 What meteo_scale starts with
+0x12728C fx14_fog_thin_step f32 By how much fx14_fog_density falls in a frame
+0x127290 fx14_white_step f32 fx14_fade_to_white: by how much sko_picture_fade rises in a frame
+0x127294 fx14_step_1_density f32 FINISH01: the density of the haze in the first step. The two words behind it aren't used
+0x1272A0 fx14_move_steps void(*[4])() FINISH01: what is done in each of the four steps
+0x1272B0 fx14_draw_steps void(*[4])() FINISH01: what is drawn in each of them
+0x1272C0 fx14_meteo_film s32[33] FINISH01: the thing that comes down, a film, over and over
+0x127344 fx14_step_3_film s32[131] FINISH01: the film of the third step
+0x127550 fx16_fade_step f32 What sko_picture_fade_step is set to for effect 16
+0x127558 fx16_impact_y f32 Effect 16: below this height one of the ten objects has come down
+0x12755C fx16_impact_film_y f32 Effect 16: how high the film of that is drawn
+0x127560 fx16_move_steps void(*[4])() FINISH00: what is done in each of the four steps
+0x127570 fx16_draw_steps void(*[4])() FINISH00: what is drawn in each of them
+0x127580 fx16_object_film s32[33] FINISH00: the ten objects that fly, a film, over and over
+0x127604 fx16_impact_film s32[65] FINISH00: where one of them came down, a film
+0x127708 fx16_step_2_film s32[17] FINISH00: the film of the second step
+0x12774C fx16_object_ways f32[11][8] FINISH00: the ways of the ten objects: start, target, the number of frames between them, size
+0x1278B0 fx18_film s32[13] The flash of reaching for a throw: a film
+0x1278E4 sou_x_scale_default f32 What sou_x_scale starts with
+0x1278E8 sou_y_scale_default f32 What sou_y_scale starts with
+0x1278EC fx20_film s32[25] The dust of a landing: a film
+0x127950 fx21_film s32[34] The moving part of STORE: a film, over and over. The slower one behind the first -1 isn't reached
+0x1279D8 fx23_water_1_x f32 Effect 23: where the first part of the water lies, x
+0x1279DC fx23_water_1_y f32 Effect 23: where the first part of the water lies, y
+0x1279E0 fx23_water_1_z f32 Effect 23: where the first part of the water lies, z
+0x1279E4 fx23_water_2_x f32 Effect 23: the second part, x
+0x1279E8 fx23_water_2_y f32 Effect 23: the second part, y
+0x1279EC fx23_water_2_z f32 Effect 23: the second part, z
+0x1279F0 fx23_water_3_x f32 Effect 23: the third part, x
+0x1279F4 fx23_water_3_y f32 Effect 23: the third part, y
+0x1279F8 fx23_water_3_z f32 Effect 23: the third part, z
+0x1279FC fx23_water_4_x f32 Effect 23: the fourth part, x
+0x127A00 fx23_water_4_y f32 Effect 23: the fourth part, y
+0x127A04 fx23_water_4_z f32 Effect 23: the fourth part, z
+0x127A08 fx23_water_u s32[97] The water of DAM: how many times 32 its textures lie to the right, frame by frame
+0x127B8C fx23_water_v s32[97] The same downwards
+0x127D10 fx22_no_ground f32 Effect 22: where the ground is this low or lower there is none
+0x127D14 fx22_flames_y f32 Effect 22: how low a fighter must have fallen for the flames to start
+0x127D20 fx25_splash_y f32 Effect 25: how low a fighter must have fallen for the splash
+0x127D24 fx25_splash_film s32[33] The splash of a fighter who falls into the water of DAM: a film
+0x127DA8 fx25_surface_film_models s32[65] The surface of the water of DAM: a film, over and over
+0x127EAC fx26_gravity_default f32 What fx26_gravity starts with
+0x127EBC fx26_shrink_step f32 Effect 26: how much smaller a piece gets with each frame since the start, after 40 frames
+0x127EC0 fx26_starts_x Vec3[10] Where the ten pieces start, seen from the middle of the body: in a row along x
+0x127F38 fx26_starts_z Vec3[10] The same along z
+0x127FB0 fx26_rows_by_stage u8*[18] By stage: a list with a byte for each thing around the ring, 1 if the pieces start along x, 0 along z
+0x12801C fx26_piece_angles s16[10][2] Two angles for each piece; they are loaded, but 0 is stored instead
+0x128044 fx26_models_by_stage u16*[16] By stage: the models of the ten pieces
+0x12814C fx27_film s32[22] The light under a super K.O. attack: a film
+0x1281A4 fx28_film_1_x f32 Effect 28: where the first film lies in the matrix kept for it, x
+0x1281A8 fx28_film_1_z f32 Effect 28: where the first film lies in the matrix kept for it, z
+0x1281AC fx28_film_2_x f32 Effect 28: the same for the second film, x
+0x1281B0 fx28_film_2_z f32 Effect 28: the same for the second film, z
+0x1281B4 fx28_film s32[33] SANMAN's armour: a film, one model a frame, ended by -1; fx28_draw_films shows the same model at both places
+0x12823C fx29_film_stand_y f32 Effect 29: where the film for a fighter who stands lies at part 6 of the body, y
+0x128240 fx29_film_mirror_x f32 Effect 29: where it lies at part 10 for a mirrored fighter, x
+0x128244 fx29_film_mirror_y f32 Effect 29: where it lies at part 10 for a mirrored fighter, y
+0x128248 fx29_film_mirror_z f32 Effect 29: where it lies at part 10 for a mirrored fighter, z
+0x128250 fx29_film_stand s32[15] The light of a guard shift, for a fighter who stands: a film
+0x12828C fx29_film_crouch s32[15] The same for a fighter who crouches
+0x1282C8 fx29_flash_film s32[17] The flash when a guard shift has caught a blow: a film
+0x12830C fx29_crouch_places f32[16][4] By fighter, the light of a guard shift while crouching: the place beside part 1 of the body, and the size
+0x12840C fx30_place_1_y f32 Effect 30: the first of the four places of the film in their matrices, y
+0x128410 fx30_place_1_z f32 Effect 30: the first place, z
+0x128420 fx30_place_2_y f32 Effect 30: the second place, y
+0x128424 fx30_place_2_z f32 Effect 30: the second place, z
+0x128434 fx30_place_3_y f32 Effect 30: the third place, y
+0x128438 fx30_place_3_z f32 Effect 30: the third place, z
+0x128448 fx30_place_4_y f32 Effect 30: the fourth place, y
+0x12844C fx30_place_4_z f32 Effect 30: the fourth place, z
+0x12845C fx30_film_small s32[21] EMI's armour: the film of version 2
+0x1284B0 fx30_film_large s32[25] EMI's armour: the film of version 4, drawn twice as large
+0x128514 fx30_film_long s32[33] EMI's armour: the film for neither version. fx30_start always asks for one of the two, so it is never shown
+0x128598 fx24_film_x_default f32 What fx24_film_x starts with
+0x12859C fx24_film_y_default f32 What fx24_film_y starts with
+0x1285A0 fx24_film_z_default f32 What fx24_film_z starts with
+0x1285A4 fx24_film_x_scale_default f32 What fx24_film_x_scale starts with
+0x1285A8 fx24_film_y_scale_default f32 What fx24_film_y_scale starts with
+0x1285AC fx24_mover_x_from f32 What fx24_mover_start_x is set to
+0x1285B0 fx24_mover_y_default f32 What fx24_mover_y is set to
+0x1285B4 fx24_mover_z_from f32 What fx24_mover_start_z is set to
+0x1285B8 fx24_mover_x_to f32 What fx24_mover_end_x is set to
+0x1285BC fx24_mover_z_to f32 What fx24_mover_end_z is set to
+0x1285C0 fx24_mover_time f32 What fx24_mover_frames is set to
+0x1285C4 fx24_white_step f32 fx24_fade_to_white: by how much sko_picture_fade rises in a frame
+0x1285C8 fx24_move_steps void(*[3])() FINISH02: what is done in each of the three steps
+0x1285D4 fx24_draw_steps void(*[3])() FINISH02: what is drawn in each of them
+0x1285E0 fx24_object_places Vec3[6] FINISH02: the way of the object, from the first place to the second, then from the third to the fourth; the last two aren't used
+0x128628 fx24_object_times f32[3] FINISH02: how many frames the steps take; the third number isn't read
+0x128634 fx24_object_angles s16[10] FINISH02: the object's angles, three for each end of the way
+0x128648 fx31_beam_x_default f32 What fx31_beam_x starts with
+0x12864C fx31_beam_y_default f32 What fx31_beam_y starts with
+0x128650 fx31_beam_z_default f32 What fx31_beam_z starts with
+0x128660 fx31_flash_x f32 Effect 31: where the flash lies at part 1 of the body, x
+0x128664 fx31_flash_y f32 Effect 31: where the flash lies at part 1 of the body, y
+0x128670 fx31_flash_film s32[17] The laser of EMI's bear: the flash where it leaves the armour, a film
+0x1286B4 fx31_beam_film s32[17] The laser of EMI's bear: the beam, a film
+0x1286F8 fx32_film s32[66] What a hard fall sets off in GREAT_BM: a film
+0x128800 fx33_object_start_x f32 Effect 33: where the object starts, x
+0x128804 fx33_object_start_y f32 Effect 33: where the object starts, y
+0x128808 fx33_object_start_z f32 Effect 33: where the object starts, z
+0x12880C fx33_film_y_default f32 What fx33_film_y starts with
+0x128810 fx33_step_1_time f32 Effect 33: in how many frames the object goes the way of the first step
+0x128814 fx33_step_2_x f32 Effect 33: where the object is at the beginning of the second step, x
+0x128818 fx33_step_2_y f32 Effect 33: where the object is at the beginning of the second step, y
+0x12881C fx33_step_2_z f32 Effect 33: where the object is at the beginning of the second step, z
+0x128820 fx33_step_2_time f32 Effect 33: in how many frames it goes the way of the second step
+0x128824 fx33_film_x f32 Effect 33: where the film is drawn, x; fx33_film_y has the height
+0x128828 fx33_film_z f32 Effect 33: where the film is drawn, z
+0x12882C fx33_film_y_most f32 Effect 33: how high the film rises
+0x128834 fx33_object_film_y f32 Effect 33: how far below the object, along its own axis, its film is drawn
+0x128838 fx33_step_2_model_x f32 Effect 33: where model 0x11F8 stands in the second step, x
+0x12883C fx33_step_2_model_y f32 Effect 33: where model 0x11F8 stands in the second step, y
+0x128840 fx33_step_2_model_z f32 Effect 33: where model 0x11F8 stands in the second step, z
+0x128844 fx33_move_steps void(*[4])() FINISH03: what is done in each step
+0x128854 fx33_draw_steps void(*[4])() FINISH03: what is drawn in each step
+0x128864 fx33_object_places Vec3[4] FINISH03: the way of the object, from the first place to the second, then from the third to the fourth
+0x128894 fx33_object_angles s16[4][3] FINISH03: the angles at these four places
+0x1288AC fx33_film s32[33] FINISH03: the film below the object, over and over
+0x128930 fx34_object_1_x f32 Effect 34: where the first object starts, x
+0x128934 fx34_object_1_y f32 Effect 34: where the first object starts, y
+0x128938 fx34_object_1_z f32 Effect 34: where the first object starts, z
+0x12893C fx34_object_2_x f32 Effect 34: where the second object starts, x
+0x128940 fx34_object_2_y f32 Effect 34: where the second object starts, y
+0x128944 fx34_object_2_z f32 Effect 34: where the second object starts, z
+0x128948 fx34_fade_default f32 Effect 34: what sko_picture_fade starts with
+0x12894C fx34_piece_x f32 Effect 34: where the pieces start, x
+0x128950 fx34_piece_y f32 Effect 34: where the pieces start, y
+0x128954 fx34_piece_z f32 Effect 34: where the pieces start, z
+0x128964 fx34_piece_gravity f32 Effect 34: what the speed upwards of a piece loses in a frame, times the frames since the start
+0x128968 fx34_fade_step f32 fx34_fade_out: by how much sko_picture_fade rises in a frame
+0x12896C fx34_move_steps void(*[4])() FINISH04: what is done in each step
+0x12897C fx34_film_2 s32[65] FINISH04: the second film, over and over
+0x128A80 fx34_object_1_angles s16[4][3] FINISH04: the angles of the first object at the ends of the three steps
+0x128A98 fx34_object_2_angles s16[4][3] FINISH04: the same for the second object
+0x128AB0 fx34_piece_times u8[304] FINISH04: how many frames each of the 300 pieces lives
+0x128BE0 fx35_moment_x_default f32 What fx35_moment_x starts with
+0x128BE4 fx35_moment_z_default f32 What fx35_moment_z starts with
+0x128BE8 fx35_omega_x_default f32 What fx35_omega_x starts with
+0x128BEC fx35_omega_y_default f32 What fx35_omega_y starts with
+0x128BF0 fx35_omega_z_default f32 What fx35_omega_z starts with
+0x128BF4 fx35_mass_default f32 What fx35_mass starts with
+0x128BF8 fx35_gravity_default f32 What fx35_gravity starts with
+0x128BFC fx35_bounce_default f32 What fx35_bounce starts with
+0x128C00 fx35_speed_x_default f32 What fx35_speed_x starts with
+0x128C04 fx35_speed_y_default f32 What fx35_speed_y starts with
+0x128C08 fx35_speed_z_default f32 What fx35_speed_z starts with
+0x128C20 fx35_floor_y f32 Effect 35: the height of the floor the pieces fall on
+0x128C28 fx35_rest_turn f32 fx35_stop_slow_piece, which nothing calls: a piece that turns no more than this about x and z comes to rest
+0x128C2C fx35_light_1_x f32 Effect 35, the light on the pieces of exhibit 1: which way it shines, x
+0x128C30 fx35_light_1_y f32 Effect 35, the light on the pieces of exhibit 1: which way it shines, y
+0x128C34 fx35_light_1_z f32 Effect 35, the light on the pieces of exhibit 1: which way it shines, z
+0x128C38 fx35_light_2_ambient f32 Effect 35, exhibit 2: the ambient light on its pieces
+0x128C3C fx35_light_2_x f32 Effect 35, the light on the pieces of exhibit 2: which way it shines, x
+0x128C40 fx35_light_2_y f32 Effect 35, the light on the pieces of exhibit 2: which way it shines, y
+0x128C44 fx35_light_2_z f32 Effect 35, the light on the pieces of exhibit 2: which way it shines, z
+0x128C48 fx35_light_3_ambient f32 Effect 35, exhibit 3: the ambient light on its pieces
+0x128C4C fx35_light_3_x f32 Effect 35, the light on the pieces of exhibit 3: which way it shines, x
+0x128C50 fx35_light_3_y f32 Effect 35, the light on the pieces of exhibit 3: which way it shines, y
+0x128C54 fx35_light_3_z f32 Effect 35, the light on the pieces of exhibit 3: which way it shines, z
+0x128C58 fx35_light_4_ambient f32 Effect 35, exhibit 4: the ambient light on its pieces
+0x128C5C fx35_light_4_x f32 Effect 35, the light on the pieces of exhibit 4: which way it shines, x
+0x128C60 fx35_light_4_y f32 Effect 35, the light on the pieces of exhibit 4: which way it shines, y
+0x128C64 fx35_light_4_z f32 Effect 35, the light on the pieces of exhibit 4: which way it shines, z
+0x128C68 fx35_piece_places Vec3*[5] By exhibit: the places of its pieces
+0x128C7C fx35_piece_models u16*[5] By exhibit: the models of its pieces
+0x128C90 fx35_exhibit_places Vec3[5] Where each exhibit stands
+0x128CCC fx35_exhibit_angles u16[10] Which way each exhibit faces; only the first five are used
+0x129880 fx35_piece_corners Vec3(*[5])[8] By exhibit: the eight corners of each of its pieces
+0x12E820 fx36_front_distance f32 Effect 36: how far in front of the camera its first film is drawn, along z
+0x12E828 fx36_lightning_frames s16[7] FINISH05: the frames in which lightning strikes, ended by -1
+0x12E836 fx36_film_2_frames s16[5] FINISH05: the frames in which the second film starts, ended by -1
+0x12E840 fx36_lightning_film s32[28] FINISH05: the lightning, a film
+0x12E8B0 fx36_film_2 s32[33] FINISH05: the second film
+0x12E934 fx36_front_film s32[71] FINISH05: the film in front of the camera
+0x12EA50 fx37_wipe_distance f32 Effect 37: how far in front of the camera the kinds 1 and 3 are drawn, along z
+0x12EA54 fx37_wipe_2_distance f32 Where the second kind of change of picture stands: 0.3 in front of the camera. The two words behind it aren't used
+0x12EA60 fx37_objects u8[9][24] The film of the attract mode, scene 9: its objects. Place and two sizes (floats), direction and number of the film (bytes 0x14 and 0x16), -1 in the last one
+0x12EB38 fx37_wipe_1_film s32[17] The change of picture of kind 1: a film
+0x12EB7C fx37_wipe_3_film s32[17] Kind 3: the same the other way round
+0x12EBC0 fx37_wipe_2_film s32[28] Kind 2: begins like kind 1 and goes on with models of its own
+0x12EC30 fx38_film_x f32 Effect 38: where the film is drawn, x
+0x12EC34 fx38_film_y f32 Effect 38: where the film is drawn, y
+0x12EC38 fx38_film_z f32 Effect 38: where the film is drawn, z
+0x12EC40 fx39_film s32[65] The fifth part of the water in ADV_DAM: a film, over and over
+0x12ED44 fx40_film_2_y f32 Effect 40: how high the second film is drawn
+0x12ED4C fx40_film_1 s32[34] The first film in ADV_BM
+0x12EDD4 fx40_film_2 s32[58] The second film in ADV_BM
+0x12EEC8 fx41_piece_gravity f32 Effect 41: what the speed upwards of a piece loses in a frame, times the frames since the start
+0x12EECC fx41_shrink_step f32 Effect 41: how much smaller a piece gets with each frame since the start, after 40 frames
+0x12EED0 fx41_piece_lists s32*[16] WESTERN, by the number of the thing a fighter is thrown into: its pieces
+0x12F1B0 fx42_film_z_start f32 Effect 42: how far in front of the camera the film starts, along z; fx42_film_speed brings it nearer
+0x12F1B4 fx42_film_speed f32 How much nearer the film of the move TETSUZAN comes each frame. The two words behind it aren't used
+0x12F1C0 fx42_film s32[20] The end of a match won with TETSUZAN: a film
+0x12F214 fx43_film s32[28] The lightning of the name entry: a film
+0x151200 tiles_sko_title_jp u16[706] The page that explains the super K.O., Japanese: SUPER K.O.
+0x151784 tiles_sko_text_1_jp u16[562] Its first text: if the finishing blow is a super K.O. move ...
+0x151BE8 tiles_sko_text_2_jp u16[562] Its second text: ... it counts as two rounds won
+0x15204C tiles_sko_text_3_jp u16[562] Its third text: the command
+0x1524B0 tiles_sko_text_4_jp u16[562] Its fourth text: only once, after the armour is gone
+0x152914 tiles_body_left_0 u16[57] The body figure of player 1, as it usually stands
+0x152988 tiles_body_left_1 u16[57] The body figure of player 1, pose 1 of a champion
+0x1529FC tiles_body_left_2 u16[57] The body figure of player 1, pose 2 of a champion
+0x152A70 tiles_body_left_3 u16[57] The body figure of player 1, pose 3 of a champion
+0x152AE4 tiles_body_left_4 u16[57] The body figure of player 1, pose 4 of a champion
+0x152B58 tiles_body_left_5 u16[57] The body figure of player 1, pose 5 of a champion
+0x152BCC tiles_body_left_6 u16[57] The body figure of player 1, pose 6 of a champion
+0x152C40 tiles_body_left_7 u16[57] The body figure of player 1, pose 7 of a champion
+0x152CB4 tiles_body_left_8 u16[57] The body figure of player 1, pose 8 of a champion
+0x152D28 tiles_body_left_9 u16[57] The body figure of player 1, pose 9 of a champion
+0x152D9C tiles_body_left_10 u16[57] The body figure of player 1, pose 10 of a champion
+0x152E10 tiles_body_right_0 u16[57] The body figure of player 2, as it usually stands
+0x152E84 tiles_body_right_1 u16[57] The body figure of player 2, pose 1 of a champion
+0x152EF8 tiles_body_right_2 u16[57] The body figure of player 2, pose 2 of a champion
+0x152F6C tiles_body_right_3 u16[57] The body figure of player 2, pose 3 of a champion
+0x152FE0 tiles_body_right_4 u16[57] The body figure of player 2, pose 4 of a champion
+0x153054 tiles_body_right_5 u16[57] The body figure of player 2, pose 5 of a champion
+0x1530C8 tiles_body_right_6 u16[57] The body figure of player 2, pose 6 of a champion
+0x15313C tiles_body_right_7 u16[57] The body figure of player 2, pose 7 of a champion
+0x1531B0 tiles_body_right_8 u16[57] The body figure of player 2, pose 8 of a champion
+0x153224 tiles_body_right_9 u16[57] The body figure of player 2, pose 9 of a champion
+0x153298 tiles_body_right_10 u16[57] The body figure of player 2, pose 10 of a champion
+0x15330C tiles_super_ko u16[46] SUPER K.O.!, the sign of a fighter who can do it
+0x153370 tiles_sudden_death u16[184] SUDDEN DEATH
+0x19E218 tiles_name_end u16[37] Name entry, the last choice: END
+0x19E26C tiles_name_back u16[37] Name entry, the last choice: the arrow that goes back
+0x19F0E0 tiles_logo u16[2978] The logo of the title
+0x1A0824 own_tilesets s32[49] The tile sets in the image: how many there are, then the addresses of the tiles and the colours of each, from number 66 on
+0x1B4388 tiles_crt_colors u16[2978] C.R.T. TEST: the colours
+0x1B5ACC tiles_crt_grid u16[2978] C.R.T. TEST: the grid
+0x212670 tiles_staff_0 u16[170] The pages of the staff at the end: the heading
+0x2127C4 tiles_staff_1 u16[405] Director, game coordinator
+0x212AF8 tiles_staff_2 u16[653] Chief programmer, chief designer, sound director
+0x21301C tiles_staff_3 u16[702] Programmers
+0x2135A0 tiles_staff_4 u16[631] Motion designers
+0x213A94 tiles_staff_5 u16[743] Character designers
+0x214068 tiles_staff_6 u16[629] Stage designers, visual effects
+0x21455C tiles_staff_7 u16[497] Special thanks
+0x214940 tiles_staff_8 u16[1186] Publicity, assistant companies
+0x215284 tiles_staff_9 u16[248] Presented by SEGA
+0x215800 tiles_letter_2 u16[226] The letters of the name entry, small: 2
+0x21727C tiles_letter_f u16[226] The same: F. name_entry_show writes FV2 in place of a rude name
+0x2195CC tiles_letter_v u16[226] The same: V
+0x22BFEC tiles_sko_title_en u16[738] The page that explains the super K.O., English: SUPER K.O.
+0x22C5B0 tiles_sko_text_1_en u16[562] Its first text
+0x22CA14 tiles_sko_text_2_en u16[562] Its second text
+0x22CE78 tiles_sko_text_3_en u16[562] Its third text: the command
+0x22D2DC tiles_sko_text_4_en u16[562] Its fourth text
+0x2371CC tiles_judge_draw u16[192] DRAW
+0x237350 tiles_judge_ko u16[192] K.O.
+0x2374D4 tiles_judge_perfect u16[192] PERFECT
+0x237658 tiles_judge_time_is_up u16[192] TIME IS UP
+0x242AA8 tiles_survival_page_en u16[1060] The page that explains the survival mode, English
+0x24D248 tiles_survival_page_jp u16[1060] The page that explains the survival mode, Japanese
+0x252C34 tiles_survival_title u16[382] The heading of the ranking of the survival mode
+0x252F38 tiles_survival_row u16[266] The bar behind each line of that ranking
+0x2611D8 tiles_staff_back u16[2978] The picture behind the pages of the staff
+0x2661A8 tiles_rank_a u16[162] YOU ARE A RANK VIPER
+0x2662EC tiles_rank_b u16[162] The same for rank B
+0x266430 tiles_rank_c u16[162] Rank C
+0x266574 tiles_rank_d u16[162] Rank D
+0x2666B8 tiles_rank_e u16[162] Rank E
+0x2667FC tiles_rank_f u16[162] Rank F
+0x266BC8 tiles_rank_master u16[162] Rank MASTER
+0x266D0C tiles_rank_super_a u16[162] Rank SuperA
+0x26941C tiles_clear_time u16[50] Name entry: CLEAR TIME
+0x269480 tiles_name_entry u16[56] NAME ENTRY
+0x2694F4 tiles_place_nd u16[14] Name entry, behind the place: ND
+0x269518 tiles_place_rd u16[14] RD
+0x26953C tiles_place_st u16[14] ST
+0x269560 tiles_place_th u16[14] TH
+0x269584 tiles_wins u16[22] Name entry: WINS
+0x26BBC4 tiles_sega u16[2978] The SEGA logo
+0x26FC54 tiles_random_mode u16[134] Selection screen: RANDOM MODE
+0x26FD68 tiles_survival_mode u16[134] Selection screen: SURVIVAL MODE
+0x273E88 tiles_line_challenger u16[42] The lines at the top: CHALLENGER
+0x273EDC tiles_line_champion u16[42] CHAMPION
+0x273F30 tiles_line_credits u16[42] CREDIT(S)
+0x273F84 tiles_line_free_play u16[42] FREE PLAY
+0x273FD8 tiles_line_insert_coin u16[42] INSERT COIN(S)
+0x27402C tiles_line_insert_more u16[42] INSERT MORE COIN(S)
+0x274080 tiles_line_press_start u16[42] PRESS START BUTTON
+0x2740D4 tiles_line_streak_jp u16[18] Japanese: wins in a row
+0x2740F8 tiles_line_survival u16[42] SURVIVAL MODE
+0x27414C tiles_line_waiting_jp u16[42] Japanese: challenger wanted
+0x2741A0 tiles_line_waiting u16[42] WAITING for CHALLENGER
+0x2741F4 tiles_line_streak u16[42] WINNING STREAK!
+0x274248 memory_test_items char*[12] The menu of memory_test_menu: its lines, ended by 0
+0x274278 memory_walk_items char*[3] The menu of test_memory_walk: its lines, ended by 0
+0x274284 culling_memory_items char*[4] The menu of test_culling_memory: its lines, ended by 0
+0x274294 polygon_memory_items char*[4] The menu of test_polygon_memory: its lines, ended by 0
+0x2742A4 polygon_fifo_items char*[4] The menu of test_polygon_fifo: its lines, ended by 0
+0x2742B4 depth_buffer_items char*[3] The menu of test_depth_buffer: its lines, ended by 0
+0x2742C0 video_memory_items char*[3] The menu of test_video_memory: its lines, ended by 0
+0x2742CC texture_memory_items char*[4] The menu of test_texture_memory: its lines, ended by 0
+0x2742DC rom_checksum_items char*[2] The menu of test_rom_checksums: its line, ended by 0
+0x2742E4 viper_rank_drawn u8 1 once game_disp_continue has drawn the VIPER RANK; SEL and GAME set it back
+0x2742F0 main_mode_name char* The name of the main state, which windows_draw shows
+0x2742F4 sub_mode_name char* The name of the step the main state is in, which windows_draw shows
+0x2742F8 irq_interval_ticks s32 How long after the last frame interrupt this one came, in ticks of the time base; only written
+0x2742FC irq_length_ticks s32 How long the frame interrupt took, with the tile maps it sends; only written
+0x274300 frame_delay_ticks s32 How long after the frame interrupt the frame began; only written
+0x274304 frame_length_ticks s32 How long the work of the frame took; only written, end_frame shows the same number as POWER
+0x274308 irq_last_start s32 The time of the frame interrupt before the last one; only written
+0x27430C irq_start s32 The time of the last frame interrupt
+0x274310 irq_end s32 When the frame interrupt was finished; only written
+0x274314 frame_start u32 When game_frame began the frame
+0x274318 frame_end s32 When the work of the frame was done; only written
+0x27431C window_value_formats char*[13] By the way a line of a debug window shows its value: the format for a number
+0x274350 window_bit_names char*[2] How a line of a debug window shows a bit: OFF or ON
+0x274358 window_cursor_text char[4] The sign for the chosen line of a debug window
+0x27435C window_frame_back char[8] The six characters of the frame around a debug window without the keys: the lines and corners
+0x274364 window_frame_front char[8] The six characters of the frame around the debug window that has the keys: all 15, a cross
+0x27436C task_enable_names char*[2] How the lists of tasks show whether one runs: DIS or EN
+0x274374 no_sub_mode_name char[4] An empty text: the name of the step until the main state sets one
+0x274378 windows_active s32 1 while the debug windows take the buttons of both players: switch 29 of debug_switches
+0x27437C windows_visible s32 1 while the debug windows are drawn: the board's switches 7 and 8
+0x274384 window_take_pressed s32 Guard pressed twice gives a debug window the keys: 1 after the first time
+0x274388 window_take_frames s32 How many frames ago that was; after 30 it doesn't count any more
+0x27438C window_close_pressed s32 Kick pressed twice closes the window with the keys: 1 after the first time
+0x274390 window_close_frames s32 How many frames ago that was; after 30 it doesn't count any more
+0x274394 window_open_pressed s32 Punch pressed twice opens the main window: 1 after the first time
+0x274398 window_open_frames s32 How many frames ago that was; after 30 it doesn't count any more
+0x27439C motion_names char** The names of the motions in the data ROM, by number
+0x2743A4 window_line_no u32 window_draw: the number of the line it draws; only written
+0x2743A8 windows_open s32 How many debug windows are open; only written
+0x2743AC window_front_no s32 The number of the debug window that has the keys, or -1; only written
+0x2743B0 window_top_no s32 The number of the uppermost debug window, or -1; only written
+0x2743B4 window_pick_keys KeyCall[2] Buttons of the debug windows and what they do: pick a window or a line
+0x2743C4 window_line_keys KeyCall[2] The same: to another line
+0x2743D4 window_move_keys KeyCall[4] The same: move the window
+0x2743F4 window_value_keys KeyCall[4] The same: change the value of a line
+0x274414 adv_tile_colors u16[272] The attract mode's colours of palette 0x2F, 15 bits each; only the first 256 are loaded
+0x274634 tile_colors_requested u32 1: in the next gap between two frames send_mode_colors loads the colours for the main state. It stays 1 while colours glow
+0x274638 fight_tiles_requested s32 1: in the next gap between two frames send_fight_tiles loads the pictures for a fight
+0x27463C line_scroll_layers s32 Bits 0 to 3: the layers whose scroll of each line is sent every frame. 0, nothing writes it
+0x274640 layer_2_requested s32 1: in the next gap between two frames layer 2 is sent instead of the text
+0x274644 tile_reg_08 s32 The tile generator's register 0x08: 0xEF
+0x274654 layer_priority s32 The tile generator's register 0x20: bits 8 to 11 say which of the four layers lie in front of the 3D picture (0xF00 all, 0x300 the first two)
+0x274658 layer_brightness_0 s32 The tile generator's register 0x40: what is added to red, green and blue, one signed byte each
+0x27465C layer_brightness_1 s32 The tile generator's register 0x44: the same for the other two layers
+0x274660 layer_0_place s32 The tile generator's register 0x60, put together by tilemap_pack_scroll: layer_0_y from bit 16 on, layer_0_on in bit 31, layer_0_line_scroll in bit 15, layer_0_x in bits 0 to 8. That the upper half moves the layer up and down is how the emulator Supermodel reads the register
+0x274664 layer_1_place s32 The tile generator's register 0x64
+0x274668 layer_2_place s32 The tile generator's register 0x68
+0x27466C layer_3_place s32 The tile generator's register 0x6C
+0x274670 layer_0_y s16 How far layer 0 is moved up or down; only tilemap_reset_scroll writes it, with 0
+0x274672 layer_0_x s16 How far layer 0 is moved sideways; only tilemap_reset_scroll writes it, with 0
+0x274674 layer_1_y s16 The same for layer 1
+0x274676 layer_1_x s16 The same for layer 1
+0x274678 layer_2_y s16 The same for layer 2
+0x27467A layer_2_x s16 The same for layer 2
+0x27467C layer_3_y s16 The same for layer 3
+0x27467E layer_3_x s16 The same for layer 3
+0x274680 layer_0_on u8 1 while layer 0 is shown
+0x274681 layer_1_on u8 The same for layer 1
+0x274682 layer_2_on u8 The same for layer 2
+0x274683 layer_3_on u8 The same for layer 3
+0x274684 layer_0_line_scroll u8 1 to move each line of layer 0 by its own amount
+0x274685 layer_1_line_scroll u8 The same for layer 1
+0x274686 layer_2_line_scroll u8 The same for layer 2
+0x274687 layer_3_line_scroll u8 The same for layer 3
+0x274688 layer_scrolls s32*[4] By layer: how far each line is moved sideways, in memory
+0x274698 layer_scroll_places u32[4] By layer: where that lies in the tile generator's memory
+0x2746A8 print_buffer char[128] Where print_int and print_float put their text together
+0x274728 pad_repeat_buttons u32[10] The buttons that repeat while they are held
+0x274750 motion_commands u8*(*[29])(u8*) What start_move does for each command in the head of a move, by its number
+0x2747C4 event_routines void(*[54])(int,int,Event**) What run_events does for each event of a move, by its kind
+0x27489C revise_limit s16 REVISE LIMIT: player_turn_by_rule leaves a smaller difference to the opponent as it is
+0x2748A0 zanzou_root_x f32 The trail of the window ZANZOU: its inner end beside the bone (root_x)
+0x2748A4 zanzou_root_y f32 The inner end, y (root_y)
+0x2748A8 zanzou_root_z f32 The inner end, z (root_z)
+0x2748AC zanzou_leaf_x f32 The same for its outer end (leaf_x)
+0x2748B0 zanzou_leaf_y f32 The outer end, y (leaf_y)
+0x2748B4 zanzou_leaf_z f32 The outer end, z (leaf_z)
+0x2748B8 loaded_charas u8[2] By player: the fighter whose textures are loaded, 255 for none
+0x2748BC loaded_colors u8[2] By player: the costume whose textures are loaded, 255 for none
+0x2748C0 config_energies s16*[2] By player: the energy while ENERGY CONFIG is on
+0x2748C8 player_place_objects Player**[2] player_place: by player, where the address of the record is kept
+0x2748D0 player_load_objects Player**[2] The same for player_load_textures; the two words behind it aren't used
+0x2748E0 coli_base_max f32 How much of the overlap of two bodies each fighter moves back while more than 15 pairs of parts overlap (base MAX)
+0x2748E4 coli_base_l f32 The same for 11 to 15 pairs (base L)
+0x2748E8 coli_base_m f32 The same for 6 to 10 (base M)
+0x2748EC coli_base_s f32 The same for up to 5 (base S)
+0x2748F0 coli_attk_attack f32 Only one attacks: the factor on that for the one who does (ATTK ATTACK)
+0x2748F4 coli_attk_normal f32 Only one attacks: the factor for the other one (ATTK NORMAL)
+0x2748F8 coli_attk_both f32 Both attack: the factor for both (ATTK BOTH)
+0x2748FC coli_air_combo f32 AIR COMBO; only a debug window shows it
+0x274900 coli_down_down f32 Only one lies on the ground: the factor for that one (DOWN DOWN)
+0x274904 coli_down_stand f32 Only one lies on the ground: the factor for the other one (DOWN STAND)
+0x274908 coli_ride_on f32 One sits on the one who lies: the factor for the one on top; the other one isn't moved (RIDE ON)
+0x27490C coli_ride_on_y f32 The same while one of them attacks or jumps: how much of the overlap the one on top is lifted (RIDE ON Y)
+0x274910 coli_nosink f32 An attack from nearer than coli_dist, both on the ground or both in the air: how much of the overlap both move back (NOSINK)
+0x274914 coli_dist f32 How near that is (DIST)
+0x274918 coli_abs_dist f32 Nearer than this, with nobody in the air, both are moved back by half of it (ABS DIST)
+0x27491C coli_lim_dist_wal f32 With one at a wall, the direction of the push is kept while they are nearer than this; otherwise the limit is reendir_gnd + 0.1 (LIM DIST WAL)
+0x274920 coli_lim_dist_air f32 With just one in the air, and farther apart than this, the push takes the direction from before the jump (LIM DIST AIR)
+0x274924 coli_lim_ypos f32 For that, both must not be at the same height; a head counts as at most this high (LIM YPOS)
+0x274928 coli_lim_dir s16 LIM DIR; only a debug window shows it
+0x27492C D_27492C s32 main_state_step sets it to 0 when a fight starts, nothing reads it
+0x274930 coli_remain_limit f32 How near a wall counts as touched: REMAIN LIMIT
+0x274934 coli_near_limit f32 How near a wall counts as near: NEAR LIMIT
+0x274938 coli_near_2_limit f32 The same for the second, wider sign (near2)
+0x27493C coli_cb_kao_sya f32 The factor for the size of the head's ball while the fighter crouches (KAO SYA)
+0x274940 coli_cb_def_multi f32 The factor for the size of the balls that strike during an attack when the motion gives none (DEF MULTI)
+0x274944 coli_cb_down f32 The factor for the size of all balls while the fighter lies or gets up (DOWN)
+0x274948 coli_over_ctr s32 OVER CTR; only a debug window shows it
+0x27494C coli_over_ratio f32 OVER RATIO; only a debug window shows it
+0x274950 hang_height f32 Where a fighter who comes down on a wall hangs on it: how high, from the stage's record (HANG HEIGHT)
+0x274954 hang_width f32 And how far outside the ring, beyond stage_x, from the stage's record (HANG WIDTH)
+0x274958 max_distance_0 f32 The farthest a fighter was from the middle of the stage, before the walls push them back: MAX 0
+0x27495C max_distance_1 f32 The same after it: MAX 1
+0x274960 max_distance_2 f32 The same for the parts of the body: MAX 2
+0x274964 remain_ctr s32 How often a fighter was still in a wall in this frame: REMAIN CTR
+0x274968 dir_not_calc char* dir_calc, how the direction of a push was found: NOT CALC, which nothing sets
+0x27496C dir_nocalc_lim char* dir_calc: too near to find one
+0x274970 dir_nocalc_grd char* dir_calc: one of them guards, so the direction is kept (NOCALC GRD)
+0x274974 dir_nocalc_atk char* dir_calc: NOCALC ATK, which nothing sets
+0x274978 dir_nage char* dir_calc: a throw
+0x27497C dir_revise char* dir_calc: REVISE, which nothing sets
+0x274980 dir_right_ang char* dir_calc: RIGHT_ANG, which nothing sets
+0x274984 dir_jump char* dir_calc: a jump
+0x274988 dir_illigal char* dir_calc: ILLIGAL, which nothing sets
+0x27498C dir_diff char* dir_calc: DIFF, which nothing sets
+0x274990 dir_none char* dir_calc at the start of the search
+0x274994 ra_diff f32 How far coli_sidestep moves both sideways in a frame, times their distance, which counts as at most 2; a quarter of it during an attack (RA DIFF)
+0x274998 ra_limit f32 It stops once the line between the fighters is this near a right angle to a wall (RA LIMIT)
+0x2749DC wal_gu_mul f32 A guarded blow with a wall at one's back: how fast the opponent slides away for 12 frames (WAL GU MUL)
+0x2749E0 wal_gu_gen f32 What is left of that speed in the next frame (WAL GU GEN)
+0x2749E4 wall_by_direction s8[16] By the upper four bits of a direction: the wall of the stage that lies there, -1 between two
+0x2749F4 foe_run_dist f32 From how far away the sign run in en_flag is set
+0x2749F8 recalc_dist f32 Nearer than its square root the distance to the opponent stays as it was: RECALC DIST
+0x2749FC reendir_air f32 How far away the opponent must be for a new direction to them, while one of the two is in the air: REENDIR AIR
+0x274A00 reendir_gnd f32 The same on the ground: REENDIR GND
+0x274A04 facing_dist f32 Nearer than this, with one of the two in the air, the signs of who faces whom stay as they are
+0x274A08 mot_test_first s32 The motion viewer: the lowest number, 0
+0x274A0C mot_test_count s32 The motion viewer: how many motions the data ROM has
+0x274A10 mot_test_mode u32 The motion viewer, MODE: 0 ONCE, 1 REPEAT, 2 SETP (a step for each press), 3 SLOW, 4 BEFORE
+0x274A14 mot_test_sync s32 The motion viewer, SYNC: 0 NO SYNC, 1 SYNC, 2 REV SYNC; also chooses the routines in mot_test_roles
+0x274A18 mot_test_slow_step f32 The motion viewer, STEP: how much of a frame slow motion goes on each time
+0x274A1C mot_test_dist f32 The motion viewer, DIST: how far each fighter stands from the middle
+0x274A24 pmg_error_text char* What pmg_end_frame had too many of, or NON ERROR
+0x274A28 stance_name_0 char* The stance of player 1's fighter as text (END STYLE)
+0x274A2C stance_name_1 char* The same for player 2's fighter
+0x274A30 cell_test_line s32 The windows CELL_TEST and cell_info: the first line of 16 characters that they show. SAMPLE counts frames in it
+0x274A34 scroll_test_no s32 The window SCROLL_TEST: the number of the picture
+0x274A38 scroll_test_x s32 The window SCROLL_TEST: how far it is moved sideways
+0x274A3C scroll_test_y s32 The window SCROLL_TEST: how far it is moved up
+0x274A40 recalc_info_0_node Node* The bone that the window recalc_info_0 shows
+0x274A44 recalc_info_0_unit s32 Its number (UNIT)
+0x274A48 recalc_info_1_node Node* The bone that the window recalc_info_1 shows
+0x274A4C recalc_info_1_unit s32 Its number (UNIT)
+0x274A50 recalc_info_b0_node Node* The bone that the window recalc_info_b0 shows
+0x274A54 recalc_info_b0_unit s32 Its number (UNIT)
+0x274A58 recalc_info_b1_node Node* The bone that the window recalc_info_b1 shows
+0x274A5C recalc_info_b1_unit s32 Its number (UNIT)
+0x274A60 mirror_info_unit s32 The window mirror_info: the number of the line in mirror_bones (UNIT)
+0x274A64 mirror_info_line s32* The window mirror_info: that line
+0x274A68 mirror_info2_unit u32 The window mirror_info2: the number of the line in mirror_angle_pairs (UNIT)
+0x274A6C mirror_info2_line s32(*)[3] The window mirror_info2: that line
+0x274A70 mirror_info3_unit s32 The window mirror_info3: the number of the line in mirror_place_pairs (UNIT)
+0x274A74 mirror_info3_line s32(*)[3] The window mirror_info3: that line
+0x274A78 mot_test_roles Roles[3] The motion viewer: what the two players do, by mot_test_sync
+0x274A90 chara_names char*[16] The fighters' names for the debug windows, older than the game
+0x274AD0 bone_names char*[64] The names of a fighter's bones, for the debug windows
+0x274BD0 weapon_bone_names char*[2] The names of the weapon's two bones
+0x274BD8 unit_names char*[28] The names of a fighter's units, for POS UNIT
+0x274C48 mirror_bone_names char*[11] The names of the lines in mirror_bones
+0x274C74 mirror_angle_pair_names char*[13] The names of the lines in mirror_angle_pairs
+0x274CA8 mirror_place_pair_names char*[7] The names of the lines in mirror_place_pairs
+0x274CD4 mirror_sign_names char*[8] Which of the three values change their sign, for the debug windows
+0x274CF4 mot_test_mode_names char*[5] The names for mot_test_mode
+0x274D08 mot_test_sync_names char*[3] The names for mot_test_sync
+0x274D14 part_names char*[32] The names of the 32 parts of a fighter that are drawn
+0x274D94 player_works Player*[2] The records of the two players
+0x274D9C player_node_lists Node*[2] By player: the bones
+0x274DA4 weapon_node_lists Node*[2] By player: the weapon's bones
+0x274DAC player_key_places u32[2] By player: where the keys of the motion are unpacked to
+0x274DB4 moving_objects Object*[8] The eight moving objects of a stage or of the film
+0x274DD4 moving_object_nodes Node*[8] The first bone of each
+0x274DF4 moving_object_key_places u32[9] Where the keys of each one's motion are unpacked to; the last one isn't used
+0x274E18 mirror_bones s32[37] The mirror image of a motion, bones in the middle: the bone, then how each of its three angles changes
+0x274EAC weapon_mirror_0 s32[4] The same for the weapon's first bone, without its number: how each of its three angles changes; the fourth word isn't used
+0x274EBC weapon_mirror_1 s32[7] The same for the weapon's second bone; the last four words aren't used
+0x274ED8 mirror_angle_pairs s32[14][3] The mirror image of a motion: pairs of bones that exchange their angles, and which of these change their sign
+0x274F80 mirror_place_pairs s32[7][3] The mirror image of a motion: pairs of bones that exchange their places, and which values change their sign
+0x274FD4 mirror_weapon_signs s32 The same for the place of the weapon (BUKI)
+0x274FD8 smooth_limit f32 SMOOTH LIMIT; only a debug window shows it
+0x274FDC blend_test_ratio f32 blend_test: the share of the second matrix
+0x274FE0 adj_yang s16 ADJ YANG; only a debug window shows it
+0x274FE2 adj_zang s16 What player_look_at_foe adds to the turn of the face (ADJ ZANG)
+0x274FE4 smooth_ratio f32 smooth_angle: the share of the old angle (RATIO)
+0x274FE8 sink_speed_a f32 How fast a foot gives way to a push during an attack (speed+A)
+0x274FEC sink_speed_n f32 How fast a foot gives way to a push, except during an attack (speed+N); the same for a hand in hand_give_way, which nothing calls
+0x274FF0 sink_speed_back f32 What is left in the next frame of how far a foot has given way (speed-); the same for face and hands in two routines nothing calls
+0x274FF8 sink_kao_max f32 kao MAX; only a debug window shows it
+0x274FFC sink_mune_max f32 mune MAX; only a debug window shows it
+0x275000 sink_te_max f32 How far a hand gives way at most (te MAX), in hand_give_way, which nothing calls
+0x275004 sink_asi_max f32 How far a foot gives way at most (asi MAX)
+0x2750B8 tex_send_flag u32 Bits 0 to 4: the texture queues that aren't empty, bit 31 the first queue
+0x2750BC lzss_retry s32 1 while a piece is only half unpacked, 2 once it is unpacked but not yet sent; texture_load_piece goes on there next time (LZSS RETRY)
+0x2750C0 lzss_running s32 1 during lzss_unpack; only written
+0x2750C4 lzss_miss s32 How often lzss_unpack stopped because the frame was over (LZSS MISS)
+0x2750C8 dma_miss s32 How often a piece was ready too late in the frame to be sent and waited for the next one (DMA MISS)
+0x2750CC dma_vwait s32 How often sending waited until the frame was far enough, wait_frame_part (DMA VWAIT)
+0x2750D0 lzss_comp s32 How many pieces were unpacked in this frame (LZSS COMP)
+0x2750D4 lzss_max_comp s32 The most pieces in one frame (MAX COMP)
+0x2750D8 texture_retry_queue s32 The queue whose piece isn't finished, 99 for none
+0x2750DC dma_time s32 The longest time it took to send a piece, in microseconds (DMA TIME)
+0x2750E0 tex_exec_count s32 How many frames the loader of textures had something to do (EXEC COUNT)
+0x2750E4 tex_trans s32 1 when the queue looked at last was empty, 0 when a piece was loaded (TEX TRANS)
+0x2750E8 trail_parts u8[12][2] The two parts of the body each trail hangs between
+0x275100 trail_parts_mirrored u8[12][2] The same for a fighter who is mirrored
+0x276414 obstacle_lists AreaList[27] By stage: what stops a fighter who flies out of the arena
+0x2764EC breakable_lists AreaList[27] By stage: what such a fighter knocks down
+0x2765C4 cloth_shape_names char*[4] The names of the shapes cloth can't go through; nothing uses them
+0x2765D4 cloth_test_shapes Solid[6] Debugging: the shapes that draw_cloth_shapes shows on a fighter's chest; also what TOKIO's second piece of cloth can't go through
+0x2766D0 bahn_cloth Swing[1] BAHN's piece of cloth
+0x276720 raxel_cloth_0 Swing[1] RAXEL's first piece
+0x276738 raxel_cloth_1 Swing[1] RAXEL's second piece
+0x276750 raxel_cloth_2 Swing[1] RAXEL's third piece
+0x2767F4 tokio_cloth_0 Swing[1] TOKIO's first piece
+0x276844 tokio_cloth_1 Swing[1] TOKIO's second piece
+0x2768CC emi_cloth_0 Swing[1] EMI's first piece
+0x276954 emi_cloth_1 Swing[1] EMI's second piece
+0x27696C emi_cloth_2 Swing[1] EMI's third piece
+0x2769BC grace_cloth Swing[1] GRACE's piece, once the upper armour is lost
+0x276A60 honey_cloth_0 Swing[1] HONEY's first piece
+0x276AE8 honey_cloth_1 Swing[1] HONEY's second piece
+0x276B00 cloth_more_stiffness f32 What cloth_step adds to the stiffness of every piece: 0, nothing writes it
+0x276B04 cloth_more_damping f32 The same for the speed it keeps
+0x276B08 cloth_more_weight f32 The same for its extra weight
+0x276B0C cloth_more_reach f32 The same for how far its points can be apart
+0x276B10 emi_texture_steps s16[10] The eight places through which the textures of EMI's last pieces move, 512 apart; the last two aren't used
+0x276B24 body_figure_colors u16[384] The colours of both body figures before any armour is loose; only the first 256 are loaded
+0x276E24 loose_armor_upper_0 u16[24] The body figure, upper half, while its armour is loose: the colours of step 0 of 16
+0x276E54 loose_armor_lower_0 u16[24] The body figure, lower half, while its armour is loose: the colours of step 0 of 16
+0x276E84 loose_armor_upper_1 u16[24] The body figure, upper half, while its armour is loose: the colours of step 1 of 16
+0x276EB4 loose_armor_lower_1 u16[24] The body figure, lower half, while its armour is loose: the colours of step 1 of 16
+0x276EE4 loose_armor_upper_2 u16[24] The body figure, upper half, while its armour is loose: the colours of step 2 of 16
+0x276F14 loose_armor_lower_2 u16[24] The body figure, lower half, while its armour is loose: the colours of step 2 of 16
+0x276F44 loose_armor_upper_3 u16[24] The body figure, upper half, while its armour is loose: the colours of step 3 of 16
+0x276F74 loose_armor_lower_3 u16[24] The body figure, lower half, while its armour is loose: the colours of step 3 of 16
+0x276FA4 loose_armor_upper_4 u16[24] The body figure, upper half, while its armour is loose: the colours of step 4 of 16
+0x276FD4 loose_armor_lower_4 u16[24] The body figure, lower half, while its armour is loose: the colours of step 4 of 16
+0x277004 loose_armor_upper_5 u16[24] The body figure, upper half, while its armour is loose: the colours of step 5 of 16
+0x277034 loose_armor_lower_5 u16[24] The body figure, lower half, while its armour is loose: the colours of step 5 of 16
+0x277064 loose_armor_upper_6 u16[24] The body figure, upper half, while its armour is loose: the colours of step 6 of 16
+0x277094 loose_armor_lower_6 u16[24] The body figure, lower half, while its armour is loose: the colours of step 6 of 16
+0x2770C4 loose_armor_upper_7 u16[24] The body figure, upper half, while its armour is loose: the colours of step 7 of 16
+0x2770F4 loose_armor_lower_7 u16[24] The body figure, lower half, while its armour is loose: the colours of step 7 of 16
+0x277124 loose_armor_upper_8 u16[24] The body figure, upper half, while its armour is loose: the colours of step 8 of 16
+0x277154 loose_armor_lower_8 u16[24] The body figure, lower half, while its armour is loose: the colours of step 8 of 16
+0x277184 loose_armor_upper_9 u16[24] The body figure, upper half, while its armour is loose: the colours of step 9 of 16
+0x2771B4 loose_armor_lower_9 u16[24] The body figure, lower half, while its armour is loose: the colours of step 9 of 16
+0x2771E4 loose_armor_upper_10 u16[24] The body figure, upper half, while its armour is loose: the colours of step 10 of 16
+0x277214 loose_armor_lower_10 u16[24] The body figure, lower half, while its armour is loose: the colours of step 10 of 16
+0x277244 loose_armor_upper_11 u16[24] The body figure, upper half, while its armour is loose: the colours of step 11 of 16
+0x277274 loose_armor_lower_11 u16[24] The body figure, lower half, while its armour is loose: the colours of step 11 of 16
+0x2772A4 loose_armor_upper_12 u16[24] The body figure, upper half, while its armour is loose: the colours of step 12 of 16
+0x2772D4 loose_armor_lower_12 u16[24] The body figure, lower half, while its armour is loose: the colours of step 12 of 16
+0x277304 loose_armor_upper_13 u16[24] The body figure, upper half, while its armour is loose: the colours of step 13 of 16
+0x277334 loose_armor_lower_13 u16[24] The body figure, lower half, while its armour is loose: the colours of step 13 of 16
+0x277364 loose_armor_upper_14 u16[24] The body figure, upper half, while its armour is loose: the colours of step 14 of 16
+0x277394 loose_armor_lower_14 u16[24] The body figure, lower half, while its armour is loose: the colours of step 14 of 16
+0x2773C4 loose_armor_upper_15 u16[24] The body figure, upper half, while its armour is loose: the colours of step 15 of 16
+0x2773F4 loose_armor_lower_15 u16[24] The body figure, lower half, while its armour is loose: the colours of step 15 of 16
+0x277424 energy_colors_green u16[80] The energy bar as it is at first
+0x2774C4 energy_colors_yellow u16[80] The energy bar of a fighter who has lost one half of the armour
+0x277564 energy_colors_red u16[80] The energy bar of a fighter who has lost all of it
+0x277604 lost_armor_upper_0 u16[24] The body figure, upper half, once its armour is gone: the colours of step 0 of 16
+0x277634 lost_armor_lower_0 u16[24] The body figure, lower half, once its armour is gone: the colours of step 0 of 16
+0x277664 lost_armor_upper_1 u16[24] The body figure, upper half, once its armour is gone: the colours of step 1 of 16
+0x277694 lost_armor_lower_1 u16[24] The body figure, lower half, once its armour is gone: the colours of step 1 of 16
+0x2776C4 lost_armor_upper_2 u16[24] The body figure, upper half, once its armour is gone: the colours of step 2 of 16
+0x2776F4 lost_armor_lower_2 u16[24] The body figure, lower half, once its armour is gone: the colours of step 2 of 16
+0x277724 lost_armor_upper_3 u16[24] The body figure, upper half, once its armour is gone: the colours of step 3 of 16
+0x277754 lost_armor_lower_3 u16[24] The body figure, lower half, once its armour is gone: the colours of step 3 of 16
+0x277784 lost_armor_upper_4 u16[24] The body figure, upper half, once its armour is gone: the colours of step 4 of 16
+0x2777B4 lost_armor_lower_4 u16[24] The body figure, lower half, once its armour is gone: the colours of step 4 of 16
+0x2777E4 lost_armor_upper_5 u16[24] The body figure, upper half, once its armour is gone: the colours of step 5 of 16
+0x277814 lost_armor_lower_5 u16[24] The body figure, lower half, once its armour is gone: the colours of step 5 of 16
+0x277844 lost_armor_upper_6 u16[24] The body figure, upper half, once its armour is gone: the colours of step 6 of 16
+0x277874 lost_armor_lower_6 u16[24] The body figure, lower half, once its armour is gone: the colours of step 6 of 16
+0x2778A4 lost_armor_upper_7 u16[24] The body figure, upper half, once its armour is gone: the colours of step 7 of 16
+0x2778D4 lost_armor_lower_7 u16[24] The body figure, lower half, once its armour is gone: the colours of step 7 of 16
+0x277904 lost_armor_upper_8 u16[24] The body figure, upper half, once its armour is gone: the colours of step 8 of 16
+0x277934 lost_armor_lower_8 u16[24] The body figure, lower half, once its armour is gone: the colours of step 8 of 16
+0x277964 lost_armor_upper_9 u16[24] The body figure, upper half, once its armour is gone: the colours of step 9 of 16
+0x277994 lost_armor_lower_9 u16[24] The body figure, lower half, once its armour is gone: the colours of step 9 of 16
+0x2779C4 lost_armor_upper_10 u16[24] The body figure, upper half, once its armour is gone: the colours of step 10 of 16
+0x2779F4 lost_armor_lower_10 u16[24] The body figure, lower half, once its armour is gone: the colours of step 10 of 16
+0x277A24 lost_armor_upper_11 u16[24] The body figure, upper half, once its armour is gone: the colours of step 11 of 16
+0x277A54 lost_armor_lower_11 u16[24] The body figure, lower half, once its armour is gone: the colours of step 11 of 16
+0x277A84 lost_armor_upper_12 u16[24] The body figure, upper half, once its armour is gone: the colours of step 12 of 16
+0x277AB4 lost_armor_lower_12 u16[24] The body figure, lower half, once its armour is gone: the colours of step 12 of 16
+0x277AE4 lost_armor_upper_13 u16[24] The body figure, upper half, once its armour is gone: the colours of step 13 of 16
+0x277B14 lost_armor_lower_13 u16[24] The body figure, lower half, once its armour is gone: the colours of step 13 of 16
+0x277B44 lost_armor_upper_14 u16[24] The body figure, upper half, once its armour is gone: the colours of step 14 of 16
+0x277B74 lost_armor_lower_14 u16[24] The body figure, lower half, once its armour is gone: the colours of step 14 of 16
+0x277BA4 lost_armor_upper_15 u16[24] The body figure, upper half, once its armour is gone: the colours of step 15 of 16
+0x277BD4 lost_armor_lower_15 u16[24] The body figure, lower half, once its armour is gone: the colours of step 15 of 16
+0x277C04 super_ko_upper_0 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 0 of 7
+0x277C34 super_ko_lower_0 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 0 of 7
+0x277C64 super_ko_upper_1 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 1 of 7
+0x277C94 super_ko_lower_1 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 1 of 7
+0x277CC4 super_ko_upper_2 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 2 of 7
+0x277CF4 super_ko_lower_2 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 2 of 7
+0x277D24 super_ko_upper_3 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 3 of 7
+0x277D54 super_ko_lower_3 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 3 of 7
+0x277D84 super_ko_upper_4 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 4 of 7
+0x277DB4 super_ko_lower_4 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 4 of 7
+0x277DE4 super_ko_upper_5 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 5 of 7
+0x277E14 super_ko_lower_5 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 5 of 7
+0x277E44 super_ko_upper_6 u16[24] The body figure, upper half, while the fighter can do the super K.O.: the colours of step 6 of 7
+0x277E74 super_ko_lower_6 u16[24] The body figure, lower half, while the fighter can do the super K.O.: the colours of step 6 of 7
+0x277EA4 flicker_colors_0 u16[256] The map of the matches and the ending: one of two sets of colours by turns
+0x2780A4 flicker_colors_1 u16[2560] The other one; only the first 256 are loaded
+0x2794A4 rank_colors_0 u16[24] The letters of the rank while they glow: the colours of step 0 of 8
+0x2794D4 rank_colors_1 u16[24] The letters of the rank while they glow: the colours of step 1 of 8
+0x279504 rank_colors_2 u16[24] The letters of the rank while they glow: the colours of step 2 of 8
+0x279534 rank_colors_3 u16[24] The letters of the rank while they glow: the colours of step 3 of 8
+0x279564 rank_colors_4 u16[24] The letters of the rank while they glow: the colours of step 4 of 8
+0x279594 rank_colors_5 u16[24] The letters of the rank while they glow: the colours of step 5 of 8
+0x2795C4 rank_colors_6 u16[24] The letters of the rank while they glow: the colours of step 6 of 8
+0x2795F4 rank_colors_7 u16[24] The letters of the rank while they glow: the colours of step 7 of 8
+0x279624 round_glow_step_1 u16 Which of 14 pictures the discs of player 1's rounds show while they glow
+0x279626 round_glow_step_2 u16 The same for player 2
+0x279628 armor_glow_step s16 Which of thirty steps the glowing halves of the body figures are at
+0x27962A D_27962A s16 fight_status_reset sets it to 0, nothing reads it
+0x27962C D_27962C s16 fight_status_reset sets it to 0, nothing reads it
+0x27962E D_27962E s16 fight_status_reset sets it to 0, nothing reads it
+0x279630 super_ko_glow_step s16 The place in super_ko_upper_glow and super_ko_lower_glow
+0x279632 D_279632 u8 set_view_for_model sets it to 0, nothing reads it
+0x279633 D_279633 u8 fight_status_reset sets it to 0, nothing reads it
+0x279634 D_279634 u8 fight_status_reset sets it to 0, nothing reads it
+0x279635 D_279635 u8 fight_status_reset sets it to 0, nothing reads it
+0x279636 D_279636 u8 fight_status_reset sets it to 0, nothing reads it
+0x279638 shake_stick_steps u8[2] By player: the lowest bit chooses one of the two pictures of the sign that tells to shake the stick
+0x27963A round_timer_blink u8 The last seconds of a round: the time is hidden while the lowest bit is set
+0x27963B streak_line_text u8 The champion's line at the top, from the second win on: 0 CHAMPION, 1 the wins in a row
+0x27963C join_line_text u8 Which of its texts draw_join_line shows
+0x27963E continue_blink u8 CONTINUE: changes every 64 frames; which of two texts is shown
+0x27963F flicker_colors_step u8 The lowest bit chooses flicker_colors_0 or _1
+0x279640 sudden_death_noted u8 1 once note_sudden_death was called, until the results of the rounds are cleared
+0x279641 slide_lines_state u8 The texts that slide in from both sides: 0 they come in, 1 they stand, 2 they leave
+0x279642 slide_lines_columns SlidingTexts The columns of both; they start outside the screen
+0x279648 body_figure_streak s32 The wins in a row by which draw_body_figures chooses the champion's figure
+0x27964C streak_line_wins s32 The wins in a row by which draw_streak_line chooses its texts
+0x279650 ending_colors_state u8 1 while the colours of the ending are loaded, one set a frame
+0x279651 ending_colors_step u8 Which of the eleven sets is the next
+0x279652 D_279652 u8 wait_ending_colors sets it to 15, nothing reads it
+0x279653 sko_glow_step u8 The place in sko_win_glow or sko_discs_glow: which of 14 pictures the sign SUPER K.O. shows
+0x279654 rank_glow_step u8 Which of 14 steps the glowing letters of the rank are at
+0x279655 over_colors_loaded u8 1 once the colours for CONTINUE or OVER are loaded; from then on the rank glows
+0x279656 name_glow_step u8 glow_name_colors: the place in name_glow
+0x279657 name_colors_loaded u8 1 once the colours for the name entry are loaded; from then on its letters glow
+0x279658 rank_marks_old char[4][4] A copy of the four signs rank_st to rank_th; nothing uses it
+0x279668 entry_cursors s8[2] By player: the place of the cursor on the selection screen, 0 to 14; fighter_at_cursor has the fighters
+0x279669 entry_cursor_2 s8 Player 2's place in entry_cursors, as entry_show_fighters reads it
+0x27966C entry_last_cursors BytePair[2] By player: entry_cursors in the last frame
+0x279670 entry_costumes BytePair[2] By player: the costume, 0 or 1
+0x279674 entry_last_costumes BytePair[2] By player: entry_costumes in the last frame
+0x27967C entry_kept_cursors BytePair[2] By player: where entry_keep_cursors, which nothing calls, keeps entry_cursors
+0x279680 entry_start_x f32[2] By player: select_start_x whenever another fighter is chosen; only written
+0x279688 entry_decide_times s32[2] By player: entry_timer when they decided, 0 before
+0x27968C entry_decide_time_2 s32 Player 2's time in entry_decide_times
+0x279690 select_credits_step u8 Which of three texts draw_select_credits shows
+0x279691 kuhn_shown u8 1: KUHN can be chosen this time, as a player found them at the edge with up held
+0x279692 delsol_shown u8 The same for DELSOL
+0x279693 entry_found_now u8 entry_move_cursor: 1 when the cursor has just found a hidden fighter, so that it doesn't move on
+0x279694 entry_still_times u32[2] By player: for how many frames the cursor has stayed where it is
+0x27969C rank_st char[4] The sign ST behind a place in the ranking
+0x2796A0 rank_nd char[4] The sign ND
+0x2796A4 rank_rd char[4] The sign RD
+0x2796A8 rank_th char[4] The sign TH
+0x2796B0 ranking_chara_names char*[16] The fighters' names as the rankings show them
+0x2796F0 time_ranking_columns s16[5] The column of each line of the time ranking, which slide in
+0x2796FA best_times_columns s16[6] The same for the page of the best times
+0x279706 survival_columns s16[6] The same for the page of the survival mode
+0x279712 streak_columns s16[9] The same for the page of the wins in a row; the last three aren't used
+0x279724 cpu_modes CpuMode[16] By cpu_mode: what chooses the next one, and what runs it
+0x2797A4 wall_view_margin f32 How much nearer arena_find_visible_walls takes the walls to be: 0, nothing writes it
+0x2797A8 all_walls_shown u8 1 while the walls are drawn from every side
+0x2797AA chain_angles s16[5] The chains on the four walls of ROOM_00: how far each one has swung; the fifth isn't used
+0x2797B4 chain_directions u8[4] Which way each one swings: 0 up, 1 down
+0x2797B8 chain_swings u8[4] How often each one has swung after a blow, from 1 on; 0 at rest
+0x2797BC box_corners f32[8][3] The eight corners of a box, seen from the middle of its floor
+0x27981C western_pieces WesternPiece[14] WESTERN, the pieces around the ring: the model while it stands, the one once it lies, its bit in knocked_pieces
+0x27988C tower_view_boxes Vec3[9][8] TOWER: the corners of the boxes around nine large models
+0x279BFC name_last_choice_tiles u16*[2] Name entry: the pictures of the last choice, by name_letters[3]: END, and the arrow that goes back
+0x279C04 wheel_speed s16 How far turn_wheel turns a wheel in a frame
+0x292440 ground_depths f32[27] By stage: how deep the ground lies under the arena
+0x2924AC game_cursor_text char[4] The sign for the chosen line of the game assignments
+0x2924B0 off_on_texts char*[2] OFF and ON
+0x2924B8 difficulty_texts char*[5] The steps of the option DIFFICULTY
+0x2924CC country_texts char*[4] The countries of the option COUNTRY
+0x2924E4 country_code s32[6] The buttons that unlock the option COUNTRY, one after another; any of the buttons in a word will do
+0x2924FC country_unlocked u8 1: the option COUNTRY can be changed, until the page is left
+0x292500 test_cursor_text char[4] The sign for the chosen line of the test menu
+0x292504 coin_cursor_text char[2] The sign for the chosen line of the coin assignments
+0x292508 coin_page_lines TextLine[8] COIN ASSIGNMENTS: place and text of its lines
+0x292548 manual_page_lines TextLine[5] MANUAL SETTING: place and text of its lines
+0x292570 coin_page_routines void(*[5])() COIN ASSIGNMENTS: what changes the value of each line
+0x292584 coin_page_values s8*[5] COIN ASSIGNMENTS: the value of each line
+0x292598 manual_page_routines void(*[5])() MANUAL SETTING: what changes the value of each line
+0x2925AC manual_page_values s8*[5] MANUAL SETTING: the value of each line
+0x2925C0 coin_setting_texts char*[21] COIN ASSIGNMENTS: the lines that say what coins give, such as 1 COIN 2 CREDITS
+0x292614 coin_setting_lines s8[28][2][6] By coin setting and chute: how many lines say what it gives, then their numbers in coin_setting_texts
+0x292764 coin_setting_rows s8[2] COIN ASSIGNMENTS: the row where those lines begin, by chute
+0x292768 coin_to_credit_texts char*[10] MANUAL SETTING: what COIN TO CREDIT means, by its value
+0x292790 bonus_adder_texts char*[10] MANUAL SETTING: what BONUS ADDER means, by its value
+0x2927B8 coin_rate_texts char*[10] MANUAL SETTING: what COIN CHUTE MULTIPLIER means, by its value
+0x2927E4 chara_numbers NumberName[13] The fighters in the order of the pages of the rankings and the book-keeping: number and name
+0x29284C stage_numbers NameNumber[13] BOOKKEEPING: the stages in the order of the page, and the place of each in bookkeep
+0x2928B4 clear_cursor_text char[4] The sign for the chosen line of the pages that clear the record
+0x2928B8 vs_cursor_text char[4] The sign for the chosen line of the VS diagram
+0x2928BC light_swing_step s16 What light_swing adds to light_swing_xang each frame: 0x100 or -0x100
+0x2928C0 light_pulse_step f32 What light_pulse adds to light_pulse_level each frame: 0.01 or -0.01
+0x2928C4 light_cursor_text char[4] The sign for a chosen line once more; nothing uses it
+0x2928C8 demo_states void(*[5])() The film of the attract mode: by demo_state, what is done
+0x2928DC demo_state_names char*[5] By demo_state: its name (SUBMODE)
+0x2928F0 demo_obj_scale f32 Switch 1 of the board: the models of a scene get this size (OBJ SCALE)
+0x2928F4 demo_obj_xpos f32 Switch 1 of the board: how far the models of a scene are moved along x (OBJ XPOS)
+0x2928F8 demo_obj_ypos f32 The same along y (OBJ YPOS)
+0x2928FC demo_obj_zpos f32 The same along z (OBJ ZPOS)
+0x292900 demo_adj_amb f32 Switch 1 of the board: the ambient light of a scene (ADJ AMB)
+0x292904 demo_obj_xang u16 Switch 1 of the board: added to the angle of a scene's models about z, and the angle of the light about x (OBJ XANG, ADJ XANG)
+0x292906 demo_obj_yang u16 Switch 1 of the board: added to the angle of a scene's models about y, and the angle of the light about y (OBJ YANG, ADJ YANG)
+0x292908 demo_obj_zang u16 Switch 1 of the board: added to the angle of a scene's models about x (OBJ ZANG)
+0x29290A heli_main_speed u16 How far a helicopter's main rotor turns in a frame (SPEED 0)
+0x29290C heli_tail_speed u16 How far its tail rotor turns (SPEED 1)
+0x29290E heli_yang u16[3] YANG; only a debug window shows it
+0x292914 adv_no_clear u8 1: demo_show_frame leaves the text as it is (ADV NO CLEAR)
+0x292915 adv_demo_next u8 1: the film comes after the title, 0: a match out of the attract mode's recordings. Changes each time
+0x292916 demo_eight_bears u8 1: EMI's scene shows emi_eight_bears instead of one bear, as both players held just the kick when the film started
+0x292918 harrier_sound_0_frame u16 AC_CARRIER, second round: the frame of the Harrier's motion with the first of ten sounds (SOUND00)
+0x29291A harrier_sound_1_frame s16 The frame with the last sound (SOUND01)
+0x293260 great_bm_groups Group*[4] GREAT_BM: the helicopter's motion, by the lowest bit of frame_count when a set starts
+0x293270 ac_carrier_groups Group*[4] AC_CARRIER: the Harrier's motion, the first one in round 2
+0x293494 emi_eight_bears Thing*[9] The film of the attract mode, EMI's scene with demo_eight_bears: the eight bears; 0 ends the list
+0x293754 demo_scenes Scene[16] The film of the attract mode: its scenes
+0x293A9C billboard_request u8 What billboard_step is to send to the billboard: 1 to 8, 0 for nothing
+0x293A9D billboard_blink u8 The attract mode: which of two pairs of signs is sent to the billboard
 0x300000 jtag_mask_none u32[81] All bits 0, for jtag_scan: the chip keeps what it has
 0x300144 jtag_mask_all u32[81] All bits 1, for jtag_scan: the chip takes the new bits
 0x300288 jtag_zeros u32[81] All bits 0, for jtag_scan: the bits to send
@@ -30,23 +1379,23 @@
 0x3179F8 mot_test_2 MotionTest Window MOT_TEST for fighter 2
 0x317A04 config_pos_2 Vec3 Window CONFIG: where player 2's fighter stands
 0x317A10 config_pos_1 Vec3 Window CONFIG: where player 1's fighter stands
-0x317A1C moving_object_4 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
-0x317B00 moving_object_6 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x317A1C moving_object_4 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
+0x317B00 moving_object_6 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
 0x317BE4 moving_nodes_6 Node[4] The bones of moving_object_6
 0x31FB74 moving_nodes_7 Node[4] The bones of moving_object_7
 0x31FE04 moving_nodes_1 Node[4] The bones of moving_object_1
-0x320094 moving_object_2 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
-0x320178 moving_object_7 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x320094 moving_object_2 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
+0x320178 moving_object_7 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
 0x327F5C moving_nodes_0 Node[4] The bones of moving_object_0; the film's window shows the angles of the last one as SEARCH X, Y, Z
 0x3281EC weapon_nodes_2 Node[2] Fighter 2: the bones of what it holds
-0x329C34 moving_object_0 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x329C34 moving_object_0 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
 0x329D18 weapon_nodes_1 Node[2] Fighter 1: the bones of what it holds
 0x329E60 player_nodes_2 Node[64] Fighter 2: the bones of the body
-0x32C760 moving_object_3 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x32C760 moving_object_3 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
 0x32FA44 moving_nodes_4 Node[4] The bones of moving_object_4
 0x3315D4 moving_nodes_5 Node[4] The bones of moving_object_5
-0x331864 moving_object_1 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
-0x333248 moving_object_5 Object A thing in the scenery that moves by a motion (D_274DB4 has all eight)
+0x331864 moving_object_1 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
+0x333248 moving_object_5 Object A thing in the scenery that moves by a motion (moving_objects has all eight)
 0x334C2C moving_nodes_2 Node[4] The bones of moving_object_2
 0x334EBC player_nodes_1 Node[64] Fighter 1: the bones of the body
 0x3377BC moving_nodes_3 Node[4] The bones of moving_object_3
@@ -95,7 +1444,7 @@
 0x580A18 relocated_from u32 The last address relocate_nodes found in a model, as it was; nothing reads it
 0x580A1C relocated_to u32 What relocate_nodes made of the address in relocated_from; nothing reads it
 0x580A21 ranking_kind u8 Which ranking is drawn: times, best times, streaks or survival mode, and which part of it
-0x580A22 ranking_page u8 The number of the page, an index into D_B17D0 or D_B17DC
+0x580A22 ranking_page u8 The number of the page, an index into ranking_pages or ranking_pages_survival
 0x580A24 ranking_page_frame u32 Frames since the page came, up to 320
 0x580A28 adv_page_time u32 Attract mode: what mode_timer stands at when the light behind the page has finished changing
 0x580A2C adv_light_direct f32 Behind the pages of the attract mode: the direct light, on its way to 1.0
@@ -110,7 +1459,7 @@
 0x580B44 entry_name char[4] The name that was entered
 0x580B48 name_letter_no s8 Name entry: which letter is being chosen
 0x580B49 name_letter_step s8 1 the next letter of the alphabet is asked for, -1 the one before, 0 neither
-0x580B4C name_letters s8[4] The letters chosen, as indexes into D_B22B0 or D_B2230
+0x580B4C name_letters s8[4] The letters chosen, as indexes into letter_pictures or letter_models
 0x580B50 name_cube_xstep s16 The older name entry: how far the cube turns round x in a frame
 0x580B52 name_cube_ystep s16 The older name entry: how far the cube turns round y in a frame
 0x580B54 name_cube_xang s16[4] The older name entry: the angles of the cubes round x
@@ -240,7 +1589,7 @@
 0x580D7B bonus_adder u8 The bonus adder that was saved (bonus_adder); goes back unread
 0x580D7C chute_type u8 1: the two chutes count apart, each for its player; 0: together (chute_type)
 0x580D7D chute2_coin_rate_man u8 MANUAL SETTING: what a coin in chute 2 counts (chute2_coin_rate_man)
-0x580D7E coin_credit_pair u8 CREDIT TO START and CREDIT TO CONTINUE: which of the pairs in D_B2F07
+0x580D7E coin_credit_pair u8 CREDIT TO START and CREDIT TO CONTINUE: which of the pairs in credit_pairs
 0x580D7F D_580D7F u8 Byte 0xE of the saved options; goes back there unread
 0x580D80 chute1_coin_rate_man u8 MANUAL SETTING: what a coin in chute 1 counts (chute1_coin_rate_man)
 0x580D82 coin_menu_cursor s8 COIN ASSIGNMENTS: the line the cursor is on
@@ -276,7 +1625,7 @@
 0x580DFC demo_scene_no u8 Film: the number of the scene (SCENE No.)
 0x580E00 heli_info_no s32 Window HELI_INFO: the object it shows (*No.)
 0x580E04 demo_height f32 Film: how high the place of the scene is
-0x580E08 demo_state u8 The state of the film, an index into D_2928C8 (SUBMODE); 2 adv_demo_main
+0x580E08 demo_state u8 The state of the film, an index into demo_states (SUBMODE); 2 adv_demo_main
 0x580E0C demo_text_moving s32 Film: for how many frames the text still moves, from 15
 0x580E10 demo_text_clock s32 Film: frames since the scene began, for its texts
 0x580E14 demo_light_ambient f32 Film: the ambient light (*AMBIENT)
@@ -311,7 +1660,7 @@
 0x580E8C sound_queue_state u32 Of the queue for the sound board, from the top: one byte unused, where the next command goes, which byte is sent next, how many commands wait
 0x580E90 model_poly_counts int* How many polygons each model has, or -1
 0x580E94 selftest_byte u8[2] selftest_set_byte puts a byte and a 0 here; nothing reads it
-0x580E98 test_list_pos s32 The place in a list of the self tests: the line, the answer in D_1104BC, the first difference shown
+0x580E98 test_list_pos s32 The place in a list of the self tests: the line, the answer in test_menu_answers, the first difference shown
 0x580EA0 buttons_held u32 The buttons that are held: player 1 in bits 8-15, player 2 in bits 16-23, the others below and above
 0x580EA4 buttons_pressed u32 The buttons that were just pressed, as in buttons_held
 0x580EA8 buttons_released u32 The buttons that were just let go, as in buttons_held; only read_pads takes them
@@ -381,9 +1730,9 @@
 0x5810F4 view_window_right f32 The part of the screen the viewport takes: its right edge
 0x5810F8 view_window_bottom f32 The part of the screen the viewport takes: its lower edge
 0x5810FC light_direct f32 How strong the direct light is
-0x581100 light_dir_x f32 Where the light comes from, a vector of length 1: x
-0x581104 light_dir_y f32 Where the light comes from, a vector of length 1: y
-0x581108 light_dir_z f32 Where the light comes from, a vector of length 1: z
+0x581100 light_dir_x f32 Which way the light shines, a vector of any length: x
+0x581104 light_dir_y f32 Which way the light shines, a vector of any length: y
+0x581108 light_dir_z f32 Which way the light shines, a vector of any length: z
 0x58110C D_58110C f32 Times 16 the upper half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
 0x581110 D_581110 f32 Times 16 the lower half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
 0x581114 spot_y f32 The spotlight: its middle on the screen, from the top
@@ -426,8 +1775,8 @@
 0x5813D8 kept_words u32[2] The two words that outlive clear_ram
 0x5813E8 stage_gravity f32 How much faster a body falls with each frame, from the stage's record
 0x5813F0 game_flags u32 Bit 0 the copyright text is wrong, 1 the test button was pressed, 2 survival mode can be chosen, 3 the ending follows, 5 the film runs, 22 there is a new champion, 23 and 24 the loser came back, 25 a single player went on and 26 start was pressed in the attract mode (both without effect), 27 the deciding round after a draw, 28 and 29 player 2 and 1 have paid, 30 the match is over, 31 the time is up
-0x5813F4 light_xang s16 Where the light comes from: the angle round x (XANG in the debug windows)
-0x5813F6 light_yang s16 Where the light comes from: the angle round y (YANG)
+0x5813F4 light_xang s16 Which way the light shines: the angle round x, 0x4000 straight down (XANG in the debug windows)
+0x5813F6 light_yang s16 Which way the light shines: the angle round y (YANG)
 0x5813F8 stage_x f32 Half the width of the ring (STAGE_X)
 0x5813FC stage_h f32 How far it goes down outside the ring (STAGE_H)
 0x581400 cage_height f32 The height of the fence (CAGE_HEIGHT)
@@ -580,9 +1929,9 @@
 0x5817C8 fx35_speed_x f32 Effect 35, the pieces of an exhibit: what their speed along x is multiplied by
 0x5817CC fx35_speed_y f32 Effect 35, the pieces of an exhibit: what their speed along y is multiplied by
 0x5817D0 fx35_speed_z f32 Effect 35, the pieces of an exhibit: what their speed along z is multiplied by
-0x5817D4 fighter_light_xvec f32 Window ROB_LIGHT: where the light on the fighters comes from (xvec); only the window reads it
-0x5817D8 fighter_light_yvec f32 Window ROB_LIGHT: where the light on the fighters comes from (yvec); only the window reads it
-0x5817DC fighter_light_zvec f32 Window ROB_LIGHT: where the light on the fighters comes from (zvec); only the window reads it
+0x5817D4 fighter_light_xvec f32 Window ROB_LIGHT: the way from the light on the fighters to the fighter (xvec); only the window reads it
+0x5817D8 fighter_light_yvec f32 Window ROB_LIGHT: the way from the light on the fighters to the fighter (yvec); only the window reads it
+0x5817DC fighter_light_zvec f32 Window ROB_LIGHT: the way from the light on the fighters to the fighter (zvec); only the window reads it
 0x5817E0 fighter_light_ambient f32 Window ROB_LIGHT: the ambient light on the fighters (ambient)
 0x5817E4 fighter_ambient_fog f32 Window ROB_LIGHT: how bright the fog on the fighters is without direct light (ambient_fog)
 0x5817E8 fighter_light_intensity f32 Window ROB_LIGHT: how strong the direct light on the fighters is (intensity)
@@ -598,9 +1947,9 @@
 0x5817FF D_5817FF u8 Cleared with the armour; nothing reads it
 0x581800 swing_light_ambi f32 Window EFC_TOBI: the ambient light for light_swing, which nothing calls (ambi)
 0x581804 swing_light_intensity f32 Window EFC_TOBI: the direct light for light_swing, which nothing calls (intensity)
-0x581808 swing_light_x_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (x_vec); only the window reads it
-0x58180C swing_light_y_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (y_vec); only the window reads it
-0x581810 swing_light_z_vec f32 Window EFC_TOBI, beside swing_light_intensity: where a light comes from (z_vec); only the window reads it
+0x581808 swing_light_x_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (x_vec); only the window reads it
+0x58180C swing_light_y_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (y_vec); only the window reads it
+0x581810 swing_light_z_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (z_vec); only the window reads it
 0x581814 D_581814 f32 camera sets it to 0.01; nothing reads it
 0x581818 D_581818 f32 camera sets it to 0.01; nothing reads it
 0x58181C meteo_x f32 Effect 14, the meteor: where it is, x (meteo_x)
@@ -735,7 +2084,7 @@
 0x58FD8C ending_replay_start s32 Ending: vblank_count when the replay of the match began
 0x58FD90 cur_stage Stage* The stage in use
 0x58FD94 stage_sounds s32* The sounds of the stage: of the wall, of pieces that land, in the background
-0x58FD98 main_mode u8 What the game is doing: WARNING, ADV, SEL, GAME, CONTINUE and so on; D_24494 has the names
+0x58FD98 main_mode u8 What the game is doing: WARNING, ADV, SEL, GAME, CONTINUE and so on; main_mode_names has the names
 0x58FD99 sub_mode u8 The step within the main mode; its names depend on that
 0x58FD9A mode_request u8 The main mode of the next frame
 0x58FD9B sub_mode_request u8 The sub mode of the next frame
@@ -743,7 +2092,7 @@
 0x58FD9F stage_no u8 The number of the stage in use
 0x58FDA0 loaded_stage_no u8 The stage whose textures are loaded, 255 for none yet
 0x58FDA2 test_stage_no u8 The stage chosen in the test mode's state 39, 0 to 27
-0x58FDA3 sko_state u8 Where the picture after a super K.O. is: an index into D_24474 (4 IMAGE_DISP, 7 done); 0 without one
+0x58FDA3 sko_state u8 Where the picture after a super K.O. is: an index into sko_steps (4 IMAGE_DISP, 7 done); 0 without one
 0x58FDA4 sko_stage_no u8 The stage that shows the picture after a super K.O.
 0x58FDA5 sko_return_stage_no u8 The stage of the fight, to go back to after the picture
 0x58FDA6 sko_image_on u8 1: this K.O. is followed by the picture stage
@@ -758,7 +2107,7 @@
 0x58FDB0 smooth_paused u8 1: transitions between motions are not drawn
 0x58FDB1 play_time_on u8[2] 1: the player's play_time runs
 0x58FDB3 adv_page u8 Which page of the attract mode: 1 and 3 the rankings, 0 the survival mode and 2 super K.O., if these options are on
-0x58FDB4 ending_state u8 The step of the ending, an index into D_2444C
+0x58FDB4 ending_state u8 The step of the ending, an index into ending_steps
 0x58FDB5 ending_page u8 The page of the staff, from 1, and the match that is shown with it
 0x58FDB6 test_step u8 The step of the test of the CPU's memory or the video memory
 0x58FDB7 D_58FDB7 u8 Always 3. With 1, draw_super_ko_judgement would write SUPER K.O. without its worth

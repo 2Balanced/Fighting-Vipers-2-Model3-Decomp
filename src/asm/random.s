@@ -42,8 +42,8 @@ func    rand_seed
     rlwinm  r4, r3, 2, 0x1C
     rlwinm  r5, r3, 1, 0x6
     rlwinm  r3, r3, 0, 0xFFFF
-    addr    r6, D_110AF8
-    addr    r7, D_110B18
+    addr    r6, rand_factors
+    addr    r7, rand_adds
     lwz     r3, 0(r3)
     lwzx    r4, r4, r6
     lhzx    r5, r5, r7
@@ -87,10 +87,10 @@ func    rand_next_fixed
     .data
 
 # Used by rand_seed.
-entry   D_110AF8
+entry   rand_factors
     .2byte  1, 3533, 25, 26125, 608, -17195, 745, 3805, 16838, 20077, 23896, -29851
     .2byte  27655, -30363, 32043, -30243
 
 # Used by rand_seed.
-entry   D_110B18
+entry   rand_adds
     .2byte  1, 17, 113, 12345

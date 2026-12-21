@@ -133,14 +133,14 @@ func    wait_button
 .L_1F80:
     return
 
-# Returns the next word of list D_1104BC; test_list_pos counts. It gets the title (r3) and the
-# lines (r4) of a menu, but shows neither.
+# Returns the next word of list test_menu_answers; test_list_pos counts. It gets the title (r3)
+# and the lines (r4) of a menu, but shows neither.
 func    next_test_value
     getw    r3, test_list_pos
     slwi    r5, r3, 2
     addi    r3, r3, 1
     putw    r3, test_list_pos
-    addr    r4, D_1104BC
+    addr    r4, test_menu_answers
     lwzx    r3, r4, r5
     blr
 

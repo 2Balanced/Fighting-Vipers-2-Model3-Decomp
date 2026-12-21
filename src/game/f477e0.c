@@ -5,7 +5,7 @@
 
 register Coli *cur asm("r12");
 
-extern float D_274950, D_274954, stage_x;
+extern float hang_height, hang_width, stage_x;
 extern unsigned char sko_state;
 extern void player_move_by(Player *, float, float, float);
 extern void player_slide_on_wall(Player *, float *, float *);
@@ -27,9 +27,9 @@ void player_push_from_wall(Player *p)
             player_move_by(p, p->coli_wall.x, p->coli_wall.y, p->coli_wall.z);
         }
         if (!(p->wall_stop & 2) && sko_state == 0) {
-            top = D_274950;
+            top = hang_height;
             hi = top + 0.2;
-            lim = stage_x + D_274954;
+            lim = stage_x + hang_width;
             out = lim + 0.2;
             lo = top - 0.2;
             if (y < hi && y > top) {

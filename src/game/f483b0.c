@@ -10,8 +10,8 @@ register Player *g2 asm("r15");
 
 extern void player_sidestep_limit(Player *, float *, float);
 
-float D_274994 = 0.012;
-float D_274998 = 0.05;
+float ra_diff = 0.012;
+float ra_limit = 0.05;
 
 /* As long as the fighters don't touch: moves them a little sideways, until the line between them is at
    a right angle to a wall (RA in the debug window). */
@@ -31,7 +31,7 @@ void coli_sidestep(void)
         return;
     if ((g2->motd_kind & 0x802000) && (g2->mot_kind & 0x20000000))
         return;
-    v = D_274994 * (g->en_dist > 2.0 ? 2.0 : g->en_dist);
+    v = ra_diff * (g->en_dist > 2.0 ? 2.0 : g->en_dist);
     x = cur->dir_x;
     y = cur->dir_z;
     ax = __builtin_fabs(x);
@@ -39,7 +39,7 @@ void coli_sidestep(void)
     if (f & 0x800000)
         v *= 0.25;
     if (ax < ay) {
-        if (ax < D_274998)
+        if (ax < ra_limit)
             return;
         if (x < 0)
             v = -v;
@@ -47,7 +47,7 @@ void coli_sidestep(void)
         player_sidestep_limit(g2, &g2->coli_right.x, v);
         cur->ra_calc = 1;
     } else {
-        if (ay < D_274998)
+        if (ay < ra_limit)
             return;
         if (y < 0)
             v = -v;

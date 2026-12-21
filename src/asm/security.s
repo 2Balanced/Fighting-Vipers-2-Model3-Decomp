@@ -117,17 +117,17 @@ func    security_exchange
     pop     r16, r17, r18, r19
     blr
 
-# Has the security board decode the 130 bytes D_9F3C, which must give the copyright text D_9EB4.
-# If not, sets bit 0 of the game flags.
+# Has the security board decode the 130 bytes security_data, which must give the copyright text
+# security_text. If not, sets bit 0 of the game flags.
 func    security_start_check
     enter
     addi    r1, r1, -256
     li      r3, 544
     mr      r4, r1
-    addr    r5, D_9EB4                      # "************* [[ Fighting Vipers 2 ]] in <<MODEL-3>> Copy..."
-    getw    r6, D_9EB0
-    addr    r7, D_9F3C
-    getw    r8, D_9F38
+    addr    r5, security_text               # "************* [[ Fighting Vipers 2 ]] in <<MODEL-3>> Copy..."
+    getw    r6, security_text_size
+    addr    r7, security_data
+    getw    r8, security_data_size
     bl      security_check
     cmpwi   r3, -1
     beq     .L_9E9C
@@ -138,19 +138,19 @@ func    security_start_check
     addi    r1, r1, 256
     return
 
-table   D_9EB0
-    # bytes of the right answer, D_9EB4
+table   security_text_size
+    # bytes of the right answer, security_text
     .4byte  128
 
-entry   D_9EB4
+entry   security_text
     .asciz  "************* [[ Fighting Vipers 2 ]] in <<MODEL-3>> Copyright (C)1998 SEGA Enterprises,LTD.   All right reserved. *************"
     .space  3
 
-entry   D_9F38
-    # bytes that go to the board, D_9F3C
+entry   security_data_size
+    # bytes that go to the board, security_data
     .4byte  130
 
-entry   D_9F3C
+entry   security_data
     .byte   0x6E, 0x67, 0xE4, 0xE1, 0x7C, 0x9C, 0xC0, 0x64, 0x92, 0xE6, 0x68, 0x60, 0x9A, 0x2B, 0x6E, 0xF5
     .byte   0x94, 0x40, 0xFE, 0x32, 0x8E, 0x32, 0x2E, 0x0B, 0x48, 0xD8, 0x28, 0x44, 0xC5, 0x70, 0xE4, 0x1F
     .byte   0x50, 0xD6, 0x6F, 0xDF, 0x95, 0xAF, 0x45, 0x86, 0x0D, 0x88, 0xFD, 0xAD, 0x5F, 0x44, 0x3D, 0x4F

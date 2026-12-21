@@ -2,7 +2,7 @@
 /* DATA 0x125A00 */
 # Effect 6, moving pictures around the arena, in WESTERN
 #
-# Only in the arena WESTERN. Flat moving pictures that stand around the arena. D_1264B8 lists
+# Only in the arena WESTERN. Flat moving pictures that stand around the arena. fx06_pictures lists
 # them: the place, width and height, the direction and which of seven films runs. Each film is a
 # long list of models that starts again at its end.
 
@@ -33,7 +33,7 @@ func    fx06_init
     lfs     f1, FLT_1(0)
     putf    f1, fx_x_scale
     putf    f1, fx_y_scale
-    addr    r28, D_1264B8
+    addr    r28, fx06_pictures
     mr      r29, r12
 .L_264E4:
     bl      rand_next
@@ -49,13 +49,13 @@ func    fx06_init
     bl      restore_regs
     return
 
-# Fills the records of the effect's objects, 32 bytes each, from the table D_1264B8, 24 bytes
-# each: place and size, an angle, and which list of models in D_125A00. The last one has -1 at
+# Fills the records of the effect's objects, 32 bytes each, from the table fx06_pictures, 24 bytes
+# each: place and size, an angle, and which list of models in fx06_films. The last one has -1 at
 # 0x17. fx_object_count counts them.
 func    fx06_move
     enter
     bl      save_regs
-    addr    r28, D_1264B8
+    addr    r28, fx06_pictures
     mr      r29, r12
     li      r3, 0
     putb    r3, fx_object_count
@@ -81,9 +81,9 @@ func    fx06_move
     return
 
 # Fills one record: place, width and height from f1 to f5, the angle r16, and the film number r18
-# of D_125A00.
+# of fx06_films.
 func    fx06_set_picture
-    addr    r4, D_125A00
+    addr    r4, fx06_films
     mulli   r5, r18, 4
     lwzx    r3, r4, r5
     stw     r3, 0x1C(r29)
@@ -179,7 +179,7 @@ func    fx06_draw_at_variables
 
 # The seven films by number.
 # Used by fx06_set_picture, fx37_fill_objects.
-entry   D_125A00
+entry   fx06_films
     .4byte  D_125A1C, D_125BA0, D_12602C, D_1261B0, D_125D24, D_125EA8
     .4byte  D_126334
 
@@ -292,7 +292,7 @@ entry   D_126334
 # The pictures, 24 bytes each: place, width, height, direction, number of the film, -1 in the last
 # one.
 # Used by fx06_init, fx06_move.
-entry   D_1264B8
+entry   fx06_pictures
     .float  -17.0, 0.0, -6.8, 1.5, 1.5; .2byte  16384, 0
     .float  -15.8, 3.0, -11.5, 2.4, 2.4; .2byte  16384, 512
     .float  -18.0, 0.0, -10.0, 3.6, 1.8; .2byte  16384, 256

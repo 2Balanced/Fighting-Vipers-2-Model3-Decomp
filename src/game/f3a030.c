@@ -2,7 +2,7 @@
 #include "window.h"
 
 extern int window_get_top(void);
-extern Window *D_79F58[];
+extern Window *windows[];
 
 /* Gives the keys to the uppermost window again, or opens the main menu. */
 void window_take_keys(void)
@@ -11,10 +11,10 @@ void window_take_keys(void)
     int i = window_get_top();
 
     if (i == -1) {
-        o = D_79F58[0];
+        o = windows[0];
         o->order = 1;
     } else {
-        o = D_79F58[i];
+        o = windows[i];
     }
     o->state = 2;
 }

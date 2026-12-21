@@ -2,105 +2,105 @@
 # The work areas of the tasks
 #
 # Where the work area of each task is, in the order of tasks.s. Much of the game starts from here:
-# D_7511C is player 1, D_75120 player 2.
+# player0_ptr is player 1, player1_ptr player 2.
 
     .include "asm.inc"
 
     .section .rodata
 
 # entry1
-entry   D_75108
+entry   entry1_ptr
     .4byte  entry1_work
 
 # entry2
-entry   D_7510C
+entry   entry2_ptr
     .4byte  entry2_work
 
 # cpu0
-entry   D_75110
+entry   cpu0_ptr
     .4byte  cpu0_work
 
 # cpu1
-entry   D_75114
+entry   cpu1_ptr
     .4byte  cpu1_work
 
 # control
-entry   D_75118
+entry   control_ptr
     .4byte  control_work
 
 # player0
-entry   D_7511C
+entry   player0_ptr
     .4byte  player0_work
 
 # player1
-entry   D_75120
+entry   player1_ptr
     .4byte  player1_work
 
 # coli
-entry   D_75124
+entry   coli_ptr
     .4byte  coli_work
 
 # replay
-entry   D_75128
+entry   replay_ptr
     .4byte  replay_work
 
 # game_disp
-entry   D_7512C
+entry   game_disp_ptr
     .4byte  game_disp_work
 
 # osage
-entry   D_75130
+entry   osage_ptr
     .4byte  osage_work
 
 # joint_pol0
-entry   D_75134
+entry   joint_pol0_ptr
     .4byte  joint_pol0_work
 
 # joint_pol1
-entry   D_75138
+entry   joint_pol1_ptr
     .4byte  joint_pol1_work
 
 # zanzou
-entry   D_7513C
+entry   zanzou_ptr
     .4byte  zanzou_work
 
 # cloth0
-entry   D_75140
+entry   cloth0_ptr
     .4byte  cloth0_work
 
 # cloth1
-entry   D_75144
+entry   cloth1_ptr
     .4byte  cloth1_work
 
 # get_game_info
-entry   D_75148
+entry   get_game_info_ptr
     .4byte  get_game_info_work
 
 # effect
-entry   D_7514C
+entry   effect_ptr
     .4byte  effect_work
 
 # efc_snd
-entry   D_75150
+entry   efc_snd_ptr
     .4byte  efc_snd_work
 
 # ramobj
-entry   D_75154
+entry   ramobj_ptr
     .4byte  ramobj_work
 
 # record
-entry   D_75158
+entry   record_ptr
     .4byte  record_work
 
 # camera
-entry   D_7515C
+entry   camera_ptr
     .4byte  camera_work
 
 # trash
-entry   D_75160
+entry   trash_ptr
     .4byte  trash_work
 
-entry   D_75164
+entry   task_count
     .4byte  23
 
 entry   D_75168

@@ -3,7 +3,7 @@
 extern unsigned int mode_timer;
 extern void draw_picture(int, short, short, short);
 
-unsigned char D_279638[2] = {0};
+unsigned char shake_stick_steps[2] = {0};
 
 /* The stick that goes left and right: the player of side c is to shake it. */
 void draw_shake_stick(unsigned char c)
@@ -12,6 +12,6 @@ void draw_shake_stick(unsigned char c)
     unsigned short a[2] = {0x5f, 0x60};
 
     if ((mode_timer & 7) == 0)
-        D_279638[c]++;
-    draw_picture(a[D_279638[c] & 1], b[c][0], b[c][1], 0);
+        shake_stick_steps[c]++;
+    draw_picture(a[shake_stick_steps[c] & 1], b[c][0], b[c][1], 0);
 }

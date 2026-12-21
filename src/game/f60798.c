@@ -3,18 +3,19 @@
 /* DATA 0x279690 */
 #include "book.h"
 
-extern unsigned short D_273FD8[], D_273F30[], D_27414C[], D_2741A0[], D_27402C[], D_274080[], D_273F84[];
-extern Bookkeeping D_11F024;
+extern unsigned short tiles_line_insert_coin[], tiles_line_credits[], tiles_line_waiting_jp[],
+    tiles_line_waiting[], tiles_line_insert_more[], tiles_line_press_start[], tiles_line_free_play[];
+extern Bookkeeping bookkeep;
 extern int vblank_count;
-extern unsigned char entry_players, chute_type, D_120557, coin_setting_no;
+extern unsigned char entry_players, chute_type, country, coin_setting_no;
 extern signed char credit_to_start;
-extern const signed char D_B30D4[];
+extern const signed char individual_settings[];
 extern void draw_tiles();
 extern void erase_tiles(short, short, short, short, short);
 extern void draw_big_text(char *, short, short, short);
 extern int sprintf(char *, const char *, ...);
 
-unsigned char D_279690 = 0;
+unsigned char select_credits_step = 0;
 
 /* The blinking messages on the free side during the choice: INSERT COIN(S), PRESS START BUTTON,
    credits or wins. */
@@ -23,8 +24,9 @@ void draw_select_credits(void)
     unsigned short x[2] = { 6, 0x24 };
     unsigned short x2[2] = { 6, 0x24 };
     char buf[4];
-    unsigned char win[2] = { D_11F024.left[0], D_11F024.left[1] };
-    unsigned short *spr[7] = { D_273FD8, D_273F30, D_27414C, D_2741A0, D_27402C, D_274080, D_273F84 };
+    unsigned char win[2] = { bookkeep.left[0], bookkeep.left[1] };
+    unsigned short *spr[7] = { tiles_line_insert_coin, tiles_line_credits, tiles_line_waiting_jp,
+        tiles_line_waiting, tiles_line_insert_more, tiles_line_press_start, tiles_line_free_play };
     int k = 0;
     int s;
     int side;
@@ -44,12 +46,12 @@ void draw_select_credits(void)
     }
     side = s ^ 1;
     if (!(vblank_count & 0x3F))
-        D_279690++;
-    if (D_279690 > 2)
-        D_279690 = 0;
+        select_credits_step++;
+    if (select_credits_step > 2)
+        select_credits_step = 0;
     if (chute_type == 0) {
         if (win[0] == 0) {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
                 k = 0;
                 break;
@@ -57,14 +59,14 @@ void draw_select_credits(void)
                 k = 1;
                 break;
             case 2:
-                if (D_120557 == 0)
+                if (country == 0)
                     k = 2;
                 else
                     k = 3;
                 break;
             }
         } else if (win[0] < credit_to_start) {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
             case 1:
                 k = 4;
@@ -74,7 +76,7 @@ void draw_select_credits(void)
                 break;
             }
         } else {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
             case 1:
                 k = 5;
@@ -85,7 +87,7 @@ void draw_select_credits(void)
             }
         }
         if (coin_setting_no == 0x1B) {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
                 k = 5;
                 break;
@@ -101,7 +103,7 @@ void draw_select_credits(void)
                 sprintf(buf, "%d", win[0]);
                 draw_big_text(buf, x2[side] + 0x10, 0x2D, 4);
                 if (credit_to_start > 1) {
-                    if (D_120557 != 1) {
+                    if (country != 1) {
                         sprintf(buf, "%s", "/");
                         draw_big_text(buf, x2[side] + 0x11, 0x2D, 4);
                         sprintf(buf, "%d", credit_to_start);
@@ -119,7 +121,7 @@ void draw_select_credits(void)
         }
     } else {
         if (win[side] == 0) {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
                 k = 0;
                 break;
@@ -127,14 +129,14 @@ void draw_select_credits(void)
                 k = 1;
                 break;
             case 2:
-                if (D_120557 == 0)
+                if (country == 0)
                     k = 2;
                 else
                     k = 3;
                 break;
             }
         } else if (win[side] < credit_to_start) {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
             case 1:
                 k = 4;
@@ -144,7 +146,7 @@ void draw_select_credits(void)
                 break;
             }
         } else {
-            switch (D_279690) {
+            switch (select_credits_step) {
             case 0:
             case 1:
                 k = 5;
@@ -154,8 +156,8 @@ void draw_select_credits(void)
                 break;
             }
         }
-        if (D_B30D4[(signed char)coin_setting_no] == 0x1B) {
-            switch (D_279690) {
+        if (individual_settings[(signed char)coin_setting_no] == 0x1B) {
+            switch (select_credits_step) {
             case 0:
                 k = 5;
                 break;
@@ -171,7 +173,7 @@ void draw_select_credits(void)
                 sprintf(buf, "%d", win[side]);
                 draw_big_text(buf, x2[side] + 0x10, 0x2D, 4);
                 if (credit_to_start > 1) {
-                    if (D_120557 != 1) {
+                    if (country != 1) {
                         sprintf(buf, "%s", "/");
                         draw_big_text(buf, x2[side] + 0x11, 0x2D, 4);
                         sprintf(buf, "%d", credit_to_start);

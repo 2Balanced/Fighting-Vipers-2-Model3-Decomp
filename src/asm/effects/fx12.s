@@ -35,12 +35,12 @@ func    fx12_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx12_start_flash
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 4
     bl      fx12_start_flash
     pop     r14, r15
@@ -64,27 +64,27 @@ func    fx12_draw
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx12_draw_flash
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 4
     bl      fx12_draw_flash
     pop     r14, r15
     bl      restore_regs
     return
 
-# Draws the flash of the fighter r14, if there is one: the next model of D_1270E0 at the middle of
-# the body, turned towards the camera. It ends at the -1 of the list and stands still while the
+# Draws the flash of the fighter r14, if there is one: the next model of fx12_film at the middle
+# of the body, turned towards the camera. It ends at the -1 of the list and stands still while the
 # game is stopped.
 func    fx12_draw_flash
     enter
     lhz     r3, 0(r29)
     btst    r3, 0
     beq     .L_28FF8
-    addr    r3, D_1270E0
+    addr    r3, fx12_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -99,7 +99,7 @@ func    fx12_draw_flash
     lfs     f29, 0x94(r14)
     lfs     f30, 0x98(r14)
     lfs     f31, 0x9C(r14)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -121,6 +121,6 @@ func    fx12_draw_flash
 
 # The flash: one model a frame, ended by -1.
 # Used by fx12_draw_flash.
-entry   D_1270E0
+entry   fx12_film
     .4byte  2778, 2780, 2782, 2784, 2786, 2788, 2789, 2790
     .4byte  2792, -1, 0, 0

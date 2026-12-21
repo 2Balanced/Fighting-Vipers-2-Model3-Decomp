@@ -5,8 +5,8 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern const signed char D_A14C4[16];
-extern const unsigned short D_A14D4[4];
+extern const signed char nearest_quarter[16];
+extern const unsigned short quarter_yangs[4];
 
 /* Sets both fighters up for a throw: messages, counters and the angles at the wall. */
 void player_start_throw(unsigned char *p)
@@ -68,7 +68,7 @@ void player_start_throw(unsigned char *p)
     if (g2->mot_kind2 & 0xC0000)
         return;
     v = g->command.w;
-    b = D_A14C4[(unsigned short)g->gyang >> 12];
+    b = nearest_quarter[(unsigned short)g->gyang >> 12];
     a = b;
     if (!(v & 0x800000))
         b += 2;
@@ -82,8 +82,8 @@ void player_start_throw(unsigned char *p)
     g->to_walls[1].x = g->remain[1];
     g->to_walls[2].y = g->remain[2];
     g->to_walls[3].x = -g->remain[3];
-    g->yang = D_A14D4[a];
-    g2->yang = D_A14D4[b & 3];
+    g->yang = quarter_yangs[a];
+    g2->yang = quarter_yangs[b & 3];
     g->mov_yang = 0;
     g2->mov_yang = 0;
     g->mot_kind &= ~0x2000000;

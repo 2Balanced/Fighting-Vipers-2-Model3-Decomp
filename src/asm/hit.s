@@ -17,8 +17,8 @@
 
 # What a blow does that has hit: r14 has dealt it, r15 is hit. KAESHI leads to start_answer_throw
 # instead, and one in YOKE isn't hit. The strength comes from 0x1A70 and the table for the kind of
-# blow (D_74E30). Whether it is blocked depends on the opponent's guard, the level of the blow
-# (0x1A75) and its flags at 0x19E8: the opponent gets GUARD, or half of it goes through
+# blow (strength_effects). Whether it is blocked depends on the opponent's guard, the level of the
+# blow (0x1A75) and its flags at 0x19E8: the opponent gets GUARD, or half of it goes through
 # (guard_half), or the guard breaks (guard_hazusi, YARARE). Otherwise it hits. If the opponent was
 # striking, or in a guard shift, it is a counter and half the strength of that blow is added;
 # after it (s_counter) an eighth. The opponent gets YARARE, or DOWN when in the air, on the ground
@@ -74,21 +74,21 @@ func    apply_attack_hit
     fmr     f12, f1
     getf    f1, D_110C50                    # 30.0
     fmuls   f12, f12, f1
-    addr    r3, D_750D4
+    addr    r3, blow_push_scale
     lfs     f1, 0(r3)
     fmuls   f12, f12, f1
     lbz     r26, 0x1A76(r14)
     mulli   r26, r26, 52
-    addis   r26, r26, D_74E30@ha
-    addi    r26, r26, D_74E30@l
+    addis   r26, r26, strength_effects@ha
+    addi    r26, r26, strength_effects@l
     lfs     f1, 0(r26)
     fmuls   f12, f12, f1
     mr      r3, r28
     bl      adjust_for_armor
     mr      r28, r3
     lbz     r3, 0x1A76(r14)
-    addis   r3, r3, D_750F8@ha
-    addi    r3, r3, D_750F8@l
+    addis   r3, r3, strength_is_hard@ha
+    addi    r3, r3, strength_is_hard@l
     lbz     r3, 0(r3)
     stw     r3, 0x605C(r15)
     lwz     r3, 0x6C(r14)
@@ -348,7 +348,7 @@ func    apply_attack_hit
     mr      r3, r14
     mr      r4, r15
     mr      r5, r31
-    bl      calc_hit_frame_counts
+    bl      calc_stun_guarded
 .L_13B98:
     sth     r3, 0xAE(r15)
     addi    r3, r3, 4
@@ -539,7 +539,7 @@ func    apply_attack_hit
     li      r4, 2
     btst    r3, 3                           # super_ko
     beq     .L_13E70
-    addr    r5, D_120520
+    addr    r5, bookkeep_assignment
     lbz     r5, 0x34(r5)
     cmpwi   r5, 1
     beq     .L_13E7C
@@ -602,7 +602,7 @@ func    apply_attack_hit
     li      r3, 29
 .L_13F44:
     addi    r3, r3, -1
-    addr    r4, D_ED3D8
+    addr    r4, hit_sound_lists
     lwzx    r4, r4, r3
     addi    r4, r4, -4
 .L_13F58:
@@ -880,14 +880,14 @@ func    apply_attack_hit
     bge     .L_14350
     mr      r25, r3
 .L_14350:
-    geth    r3, D_750D8
+    geth    r3, max_throw_up_angle
     cmpw    r25, r3
     ble     .L_14364
     mr      r25, r3
 .L_14364:
     lfs     f14, 0xA0(r15)
-    getf    f1, D_110C54                    # 0.2
-    getf    f2, D_110C58                    # 17.5
+    getf    f1, blow_push_weight            # 0.2
+    getf    f2, blow_push_weight_base       # 17.5
     fmadds  f14, f14, f1, f2
     fdivs   f13, f12, f14
     fmr     f1, f13
@@ -977,12 +977,16 @@ entry   lbl_14464
     mtlr    r2
     blr
 
-# Works out how long the fighter who was hit is held, at most 26 frames: the frames the blow still
-# lasts, less the number in D_74E04 or D_74E1A for its kind; or, with bit 15 of 0x1A5E, from its
-# strength r6. Fewer if the same motion has hit often (reduce_if_repeated). 0xEEE of both records
-# gets the difference: how many frames sooner than the other the fighter is free, less than 0 for
-# later.
-func    calc_hit_frame_counts
+# Works out for how many frames a fighter who blocks a blow can't act: the attack's own number at
+# 0x1A80 if it has one. If not, 26 at most: the frames the attack still lasts, less the number in
+# guard_frame_gaps or guard_frame_gaps_2 for r5, its 0x1A75; or with bit 15 of 0x1A5E two thirds of
+# r6, its damage, and 4. Fewer if the same motion has hit often, but at least 8 (reduce_if_repeated).
+# 0xEEE of both records gets the difference: how many frames sooner than the other the fighter is
+# free, less than 0 for later. apply_attack_hit doesn't hand over the damage: r6 holds the 0 that
+# attack_hit_table_lookup has left there, so with bit 15 it is always 8 (4 in the test mode). When
+# the one who blocks is in GUARD_SHIFT or kabe_shift, that lookup is skipped and r6 still holds a
+# quarter of the damage, from adjust_for_armor.
+func    calc_stun_guarded
     push    r14, r15, r31, r28
     enter
     mr      r14, r3
@@ -998,10 +1002,10 @@ func    calc_hit_frame_counts
     lhz     r4, 0x1A5E(r14)
     btst    r4, 15
     bne     .L_14530
-    addr    r5, D_74E1A
+    addr    r5, guard_frame_gaps_2
     btst    r4, 13
     bne     .L_14514
-    addr    r5, D_74E04
+    addr    r5, guard_frame_gaps
 .L_14514:
     lhz     r3, 0x1A30(r14)
     lhz     r4, 0x5E(r14)
@@ -1039,7 +1043,7 @@ func    calc_hit_frame_counts
     pop     r14, r15, r31, r28
     blr
 
-# After a blow that is blocked: works out which of the two can move first, the numbers "profit
+# After a blow that breaks the guard: works out which of the two can move first, the numbers "profit
 # GUARD" (0xEF0) and "profit" (0xEEE) of the debug windows. r3 = how long the opponent is busy
 # with it. What is left of the motion, up to 0x1A30, is taken off it: from 0x1A2C on for the first
 # number, from the present frame for the second, there with r3 made smaller if the same blow comes
@@ -1203,7 +1207,7 @@ func    adjust_for_armor
     mr      r6, r3
     lwz     r4, 0xF44(r15)
     srwi    r6, r6, 2
-    jumptab r31, D_74DD8
+    jumptab r31, armor_hit_jumps
 entry   lbl_147EC
     btst    r4, 2
     bne     .L_1481C
@@ -1229,16 +1233,16 @@ entry   lbl_14804
 # combines the attack kind with the opponent's motion state and a parity bit from both fighters'
 # states. Kinds 5 to 7 use fixed base offsets; kind 8 adds 8 when the opponent's back is turned
 # and skips further adjustments. Other kinds add 4 when the opponent is crouching, or for kind 0
-# when a specific opponent flag is set. A further +2 is added when the opponent lies still with
-# the back turned, or is behind and not lying still. Returns the word at that index.
+# when a specific opponent flag is set. A further +2 is added when the opponent lies still face
+# down, or doesn't lie still and has the attacker behind it. Returns the word at that index.
 func    attack_hit_table_lookup
     mr      r6, r3
     lwz     r7, 0x6C(r15)
     lwz     r9, 0x19E8(r14)
     andi.   r3, r9, 0xFF
     slwi    r3, r3, 2
-    addis   r3, r3, D_EA0D0@ha
-    addi    r3, r3, D_EA0D0@l
+    addis   r3, r3, attack_hit_tables@ha
+    addi    r3, r3, attack_hit_tables@l
     lwz     r10, 0(r3)
     cmpwi   r6, 8
     bne     .L_1486C
@@ -1322,7 +1326,7 @@ func    reaction_by_height
     btst    r0, 8                           # back
     bne     .L_14970
     lfs     f1, 0x98(r15)
-    getf    f2, D_110C5C                    # 0.4
+    getf    f2, reaction_low_y              # 0.4
     fcmpu   cr0, f1, f2
     bgtlr
     li      r3, 879
@@ -1331,7 +1335,7 @@ func    reaction_by_height
     li      r3, 878
 .L_14974:
     lfs     f1, 0x98(r15)
-    getf    f2, D_110C60                    # 0.6
+    getf    f2, reaction_low_y_back         # 0.6
     fcmpu   cr0, f1, f2
     bgtlr
     li      r3, 880
@@ -1383,10 +1387,11 @@ func    transform_32_points
     mtctr   r0
     return
 
-# Returns the sound of a blow, out of four for each material (D_EDF34): r4 is 0 or 1 for a blocked
-# blow, 2 or 3 for another, weak or strong. The material comes from the type of the blow r5
-# (D_EDF00; the types 13, 5 and 6 can become 43, by bits 0 and 1 of 0x5FAC); for the fighters' own
-# weapons it is 5, 7 for CHARLIE, 6 for PICKY and 3 for all but RAXEL, and against KUHN always 8.
+# Returns the sound of a blow, out of four for each material (blow_sounds): r4 is 0 or 1 for a
+# blocked blow, 2 or 3 for another, weak or strong. The material comes from the type of the blow
+# r5 (blow_materials; the types 13, 5 and 6 can become 43, by bits 0 and 1 of 0x5FAC); for the
+# fighters' own weapons it is 5, 7 for CHARLIE, 6 for PICKY and 3 for all but RAXEL, and against
+# KUHN always 8.
 func    get_hit_sound
     enter
     stw     r4, 4(r1)
@@ -1408,8 +1413,8 @@ func    get_hit_sound
 .L_14A94:
     li      r5, 43
 .L_14A98:
-    addis   r2, r5, D_EDF00@ha
-    addi    r2, r2, D_EDF00@l
+    addis   r2, r5, blow_materials@ha
+    addi    r2, r2, blow_materials@l
     lbz     r3, 0(r2)
     cmpwi   r3, 5
     bne     .L_14ADC
@@ -1439,8 +1444,8 @@ func    get_hit_sound
     slwi    r3, r3, 2
     add     r4, r4, r3
     slwi    r2, r4, 2
-    addis   r2, r2, D_EDF34@ha
-    addi    r2, r2, D_EDF34@l
+    addis   r2, r2, blow_sounds@ha
+    addi    r2, r2, blow_sounds@l
     lwz     r3, 0(r2)
     lwz     r6, 0xC(r1)
     lwz     r5, 8(r1)
@@ -2383,16 +2388,16 @@ entry   D_110C4C
 entry   D_110C50
     .float  30.0
 
-entry   D_110C54
+entry   blow_push_weight
     .float  0.2
 
-entry   D_110C58
+entry   blow_push_weight_base
     .float  17.5
 
-entry   D_110C5C
+entry   reaction_low_y
     .float  0.4
 
-entry   D_110C60
+entry   reaction_low_y_back
     .float  0.6
 
 entry   D_110C64

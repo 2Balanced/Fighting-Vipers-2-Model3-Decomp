@@ -1,8 +1,8 @@
 /* FUNC 0x5D918 0x24C */
 #include "text.h"
 
-extern unsigned char D_279641;
-extern SlidingTexts D_279642;
+extern unsigned char slide_lines_state;
+extern SlidingTexts slide_lines_columns;
 extern unsigned short slide_lines_timer;
 extern int vblank_count;
 extern void erase_tiles(short w, short h, short x, short y, short f);
@@ -13,52 +13,52 @@ extern void draw_slide_line(unsigned short n, short x);
 int slide_lines(unsigned short a, unsigned short b)
 {
     erase_tiles(0x3E, 2, 0, 1, 0);
-    switch (D_279641) {
+    switch (slide_lines_state) {
     case 0:
         if (a)
-            draw_slide_line(a, D_279642.left);
+            draw_slide_line(a, slide_lines_columns.left);
         if (b)
-            draw_slide_line(b, D_279642.right);
-        D_279642.left++;
-        D_279642.right--;
-        if (D_279642.left > 6) {
-            D_279642.left = 6;
-            D_279642.right = 0x24;
+            draw_slide_line(b, slide_lines_columns.right);
+        slide_lines_columns.left++;
+        slide_lines_columns.right--;
+        if (slide_lines_columns.left > 6) {
+            slide_lines_columns.left = 6;
+            slide_lines_columns.right = 0x24;
             slide_lines_timer = 0;
-            D_279641++;
+            slide_lines_state++;
         }
         break;
     case 1:
         if ((vblank_count & 0x1F) <= 0x18) {
             if (a)
-                draw_slide_line(a, D_279642.left);
+                draw_slide_line(a, slide_lines_columns.left);
             if (b)
-                draw_slide_line(b, D_279642.right);
+                draw_slide_line(b, slide_lines_columns.right);
         } else {
             erase_picture(0x97, 6, 1, 0);
             erase_picture(0x97, 0x24, 1, 0);
         }
         if (++slide_lines_timer > 0x80) {
             slide_lines_timer = 0;
-            D_279641++;
+            slide_lines_state++;
         }
         break;
     case 2:
         if (a)
-            draw_slide_line(a, D_279642.left);
+            draw_slide_line(a, slide_lines_columns.left);
         if (b)
-            draw_slide_line(b, D_279642.right);
-        D_279642.left--;
-        D_279642.right++;
-        if (D_279642.right > 0x42) {
-            D_279642.left = -0x18;
-            D_279642.right = 0x42;
-            D_279641++;
+            draw_slide_line(b, slide_lines_columns.right);
+        slide_lines_columns.left--;
+        slide_lines_columns.right++;
+        if (slide_lines_columns.right > 0x42) {
+            slide_lines_columns.left = -0x18;
+            slide_lines_columns.right = 0x42;
+            slide_lines_state++;
         }
         break;
     }
-    if (D_279641 == 3) {
-        D_279641 = 0;
+    if (slide_lines_state == 3) {
+        slide_lines_state = 0;
         return 1;
     }
     return 0;

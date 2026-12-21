@@ -13,7 +13,7 @@ register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern unsigned char board_switches;
 
 extern void mtx_push(void), mtx_pop(void);
@@ -24,9 +24,9 @@ extern void coli_test_bodies(Vec3 *, Vec3 *, unsigned int *);
 extern void coli_turn_table(int);
 extern void player_struck_parts(Player *, Player *);
 
-float D_27493C = 1.5;
-float D_274940 = 1.5;
-float D_274944 = 1.3;
+float coli_cb_kao_sya = 1.5;
+float coli_cb_def_multi = 1.5;
+float coli_cb_down = 1.3;
 
 /* Tests the fighters' bodies against each other, where they were half a frame ago and where they
    are, and pushes them apart. */
@@ -55,9 +55,9 @@ void coli_bodies_replay(void)
     Player *og, *oh;
 
     og = g;
-    g = D_7511C;
+    g = player0_ptr;
     oh = g2;
-    g2 = D_75120;
+    g2 = player1_ptr;
     g->old_touch = g->coli_touch;
     g2->old_touch = g2->coli_touch;
     cur->coli_count_r = 0;
@@ -219,9 +219,9 @@ void player_part_factors(Player *p)
     q = p->ball_scale;
     bit = 0x80000000;
     if (w & 0x18000)
-        a = D_274944;
+        a = coli_cb_down;
     if (v == 0.0)
-        v = D_274940;
+        v = coli_cb_def_multi;
     for (i = 0; i <= 31; i++, q++, bit >>= 1) {
         if ((w & 0x800000) && (bit & m) && p->mot_coma >= p->motd_main)
             *q = v;
@@ -235,5 +235,5 @@ void player_part_factors(Player *p)
             *q++ = v;
     }
     if (p->mot_kind & 0x10000000)
-        p->ball_scale[2] = D_27493C;
+        p->ball_scale[2] = coli_cb_kao_sya;
 }

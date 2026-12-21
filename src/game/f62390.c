@@ -2,8 +2,8 @@
 #include "player.h"
 #include "task.h"
 
-extern Entry *D_75108;
-extern Player *D_7511C, *D_75120;
+extern Entry *entry1_ptr;
+extern Player *player0_ptr, *player1_ptr;
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 extern void cpu_step(void);
@@ -13,11 +13,11 @@ void cpu0_step(void)
 {
     Player *save14, *save15;
 
-    if ((D_75108->flag & 2) == 0) {
+    if ((entry1_ptr->flag & 2) == 0) {
         save14 = g;
         save15 = g2;
-        g = D_7511C;
-        g2 = D_75120;
+        g = player0_ptr;
+        g2 = player1_ptr;
         cpu_step();
         g = save14;
         g2 = save15;

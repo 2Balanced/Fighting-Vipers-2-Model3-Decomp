@@ -8,11 +8,11 @@ register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Coli *D_75124;
+extern Coli *coli_ptr;
 extern Vec3 scratch_vec;
 extern float stage_gravity;
 extern unsigned char board_switches;
-extern const WallJump D_A1970[16];
+extern const WallJump wall_jumps[16];
 extern int set_motion(unsigned short);
 extern void F_4B35C(void), wall_jump_climb(void), wall_jump_aim(void);
 extern void wall_jump_leave(short, float);
@@ -30,7 +30,7 @@ void jump_off_wall(void)
 
     switch (g->sankaku_step) {
     case 0:
-        if (g->touch == 0 || (g->touch & D_75124->wall_break))
+        if (g->touch == 0 || (g->touch & coli_ptr->wall_break))
             break;
         if (g->motd_kind & 0x82B000)
             break;
@@ -146,8 +146,8 @@ void jump_off_wall(void)
             g->sankaku_step = 5;
             g->mot_kind2 &= ~0x10;
             g->sankaku_stat &= ~0x100000;
-            s = D_A1970[f & 0xF].speed;
-            no = D_A1970[f & 0xF].frame;
+            s = wall_jumps[f & 0xF].speed;
+            no = wall_jumps[f & 0xF].frame;
             if (!(f & 0x1000)) {
                 wall_jump_leave(no, s);
             } else if (no < 0) {

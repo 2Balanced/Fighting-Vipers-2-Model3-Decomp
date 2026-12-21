@@ -1,6 +1,6 @@
 /* FUNC 0x61070 0x1F4 */
 extern unsigned char ranking_kind;
-extern unsigned short D_252C34[];
+extern unsigned short tiles_survival_title[];
 extern void clear_text_layer(void), ranking_next_page(void);
 extern void draw_picture(int, int, int, int);
 extern void draw_tiles();
@@ -48,15 +48,15 @@ void draw_rankings(void)
         draw_victory_streaks(2);
         break;
     case 6:
-        draw_tiles(D_252C34, 0x13, 0xC, 0);
+        draw_tiles(tiles_survival_title, 0x13, 0xC, 0);
         draw_survival_records(0);
         break;
     case 7:
-        draw_tiles(D_252C34, 0x13, 0xC, 0);
+        draw_tiles(tiles_survival_title, 0x13, 0xC, 0);
         draw_survival_records(1);
         break;
     case 8:
-        draw_tiles(D_252C34, 0x13, 0xC, 0);
+        draw_tiles(tiles_survival_title, 0x13, 0xC, 0);
         draw_survival_records(2);
         break;
     }

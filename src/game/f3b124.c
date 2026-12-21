@@ -3,10 +3,10 @@
 #include "task.h"
 #include "window.h"
 
-extern int D_75164;
-extern Task *D_8CEFC[][6];
-extern TaskSetup D_8CEF0[];
-extern char *D_27436C[2];
+extern int task_count;
+extern Task *task_works[][6];
+extern TaskSetup task_setups[];
+extern char *task_enable_names[2];
 extern unsigned char text_layer[];
 extern char D_A1190[];
 extern int sprintf(char *, const char *, ...);
@@ -22,14 +22,14 @@ void window_draw_task_list(Window *p, int a, char *s)
     Task *o;
     char *t;
 
-    for (i = 0; i < D_75164; i++) {
-        o = D_8CEFC[i][0];
+    for (i = 0; i < task_count; i++) {
+        o = task_works[i][0];
         if (o->flag & 1)
-            t = D_27436C[1];
+            t = task_enable_names[1];
         else
-            t = D_27436C[0];
-        sprintf(s + 2, D_A1190, D_8CEF0[i].name);
-        sprintf(buf, " %s %6X %4X %6X %6X", t, (int)D_8CEF0[i].work, D_8CEF0[i].size, o->stack,
+            t = task_enable_names[0];
+        sprintf(s + 2, D_A1190, task_setups[i].name);
+        sprintf(buf, " %s %6X %4X %6X %6X", t, (int)task_setups[i].work, task_setups[i].size, o->stack,
                 o->matrix_stack);
         str_pad(s, p->w);
         str_ncopy(s + 0xA, buf, p->w);

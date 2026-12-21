@@ -1,7 +1,7 @@
 /* FUNC 0x396F4 0xA8 */
 #include "window.h"
 
-extern Window *D_79F58[];
+extern Window *windows[];
 extern int window_open(int, int);
 
 /* Opens the window behind the chosen line, or calls the line's routine. */
@@ -13,9 +13,9 @@ void window_pick_line(int idx)
 
     if (idx == -1)
         return;
-    a = D_79F58[idx];
+    a = windows[idx];
     if (a->lines_of != 0)
-        b = D_79F58[a->lines_of];
+        b = windows[a->lines_of];
     else
         b = a;
     n = b->count;

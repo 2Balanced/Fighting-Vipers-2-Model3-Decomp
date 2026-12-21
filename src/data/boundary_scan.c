@@ -8,7 +8,7 @@
    tables of their own. */
 
 /* Which of the bits that come back count. */
-const unsigned int D_92D8C[] = {
+const unsigned int jtag_answer_mask[] = {
     0xFFF00600, 0xFFFFFFFF, 0xFFFFFF, 0xFFFFF006, 0xFFFFFFFF, 0x600FFFF, 0xFFFFFFF0,
     0xFFFFFFFF, 255, 0xFFFFFFC0, 0xFFFFFFFF, 63, 0, 0xFFFFFFF8, 0xFFFFFFFF, 7, 0xFFFFFFFE,
     0xFFFFFFFF, 1, 0xC0000000, 0xFFFFFFFF, 0x3FFFFFFF, 0xFFFC0180, 0xFFFFFFFF, 0xFBBFFFFF, 0,
@@ -21,7 +21,7 @@ const unsigned int D_92D8C[] = {
 };
 
 /* The 28 patterns that go in. */
-const unsigned int D_92ED4[] = {
+const unsigned int jtag_patterns[] = {
     2304, 0, 0, 9, 0, 0x9000000, 0, 0, 0xFFFFFF00, 0xFFFFFFFF, 0xFFFFFFFF, 0xCFFFE1FF,
     0xFFFFFFFC, 3, 0, 0xFFFFFFF8, 0xFFFFFFFF, 0xFFFFFFFF, 0xE67FFF0F, 0x1FFFFFFF, 0,
     0xC0000000, 0x3FEFF, 0, 0x400000, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFF0FFF, 0xFFFEFFFF, 6143,
@@ -240,7 +240,7 @@ const unsigned int D_92ED4[] = {
 };
 
 /* The answers: entry i belongs to pattern i - 1. */
-const unsigned int D_9516C[] = {
+const unsigned int jtag_answers[] = {
     0xFF9FF, 0, 0xFF000000, 4089, 0, 0xF9FF0000, 15, 0, 0xFB9FF800, 65535, 0, 0xCFFFE000,
     0xFFC00000, 0, 0, 0xFF9CFFC0, 2047, 0, 0x67FFF00, 0x7FE0000, 0, 0xC0000000, 0x3FC83, 0, 0,
     0x80E07FF8, 0xDFFE0201, 0xFC000FFF, 0x102FFFF, 7680, 0x3FFF8000, 0x3D00000, 0, 16304, 0,
@@ -473,7 +473,7 @@ const unsigned int D_9516C[] = {
 };
 
 /* The other kind of board, first chain: which bits count. */
-const unsigned int D_97694[] = {
+const unsigned int jtag_answer_mask_a[] = {
     0xFFF00600, 0xFFFFFFFF, 0xFFFFFF, 0xFFFFF006, 0xFFFFFFFF, 0x600FFFF, 0xFFFFFFF0,
     0xFFFFFFFF, 255, 0xFFFFFFC0, 0xFFFFFFFF, 63, 0, 0xFFFFFFFC, 0xFFFFFFFF, 7, 0xFFFFFFFE,
     0xFFFFFFFF, 1, 0xE0000000, 0xFFFFFFFF, 0x3FFFFFFF, 0xFFFC0180, 0xFFFFFFFF, 0xFFBFFFFF, 0,
@@ -486,7 +486,7 @@ const unsigned int D_97694[] = {
 };
 
 /* Second chain: which bits count. */
-const unsigned int D_977DC[] = {
+const unsigned int jtag_answer_mask_b[] = {
     0x80000000, 49, 0x200C0, 0x31800000, 0xC0000000, 512, 0x318000, 0xC00000, 2, 0xFFFFFFC0,
     0xFFFFFFFF, 63, 0, 0x18000184, 0, 0, 0xFFFFFFFE, 0xFFFFFFFF, 1, 0x20000000, 0xC0000C, 0,
     0x60000180, 15, 0xFF0080F0, 0, 0, 0, 0, 0, 0, 0, 0, 0x18000000, 3, 8204, 0x3180000,
@@ -497,7 +497,7 @@ const unsigned int D_977DC[] = {
 };
 
 /* First chain: the 28 patterns. */
-const unsigned int D_97924[] = {
+const unsigned int jtag_patterns_a[] = {
     2304, 0, 0, 9, 0, 0x9000000, 0, 0, 0xFFFFFF00, 0xFFFFFFFF, 0xFFFFFFFF, 0xCFFFE1FF,
     0xFFFFFFFC, 3, 0, 0xFFFFFFF8, 0xFFFFFFFF, 0xFFFFFFFF, 0xE67FFF0F, 0x1FFFFFFF, 0,
     0xC0000000, 0x3FEFF, 0, 0x400000, 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFF0FFF, 0xFFFEFFFF, 6143,
@@ -723,7 +723,7 @@ const unsigned int D_97924[] = {
 };
 
 /* Second chain: the 24 patterns. */
-const unsigned int D_99D04[2214] = {
+const unsigned int jtag_patterns_b[2214] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFC0, 0xFFFFFFFF, 0xCFFDE03F, 0, 0, 0, 0, 0xFFFFFFFE,
     0xFFFFFFFF, 0x67FEF01, 0, 0, 0, 0, 0, 0, 1, 0x10000000, 0, 0x1010000, 1024, 0, 0x4100000,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFC, 0xFFFFFFFF, 0xCFFDE03, 0, 0, 0, 0xE0000000,
@@ -853,7 +853,7 @@ const unsigned int D_99D04[2214] = {
 };
 
 /* First chain: the answers. */
-const unsigned int D_9BF9C[] = {
+const unsigned int jtag_answers_a[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFFF00600, 0xFFFFFFCF,
@@ -1074,7 +1074,7 @@ const unsigned int D_9BF9C[] = {
 };
 
 /* Second chain: the answers. */
-const unsigned int D_9E37C[2378] = {
+const unsigned int jtag_answers_b[2378] = {
     0xFFE00000, 0xFF0FFF0F, 0xFFEF0F, 0xCFFFE000, 0x380C380, 65519, 0x200FFFE0, 0xEF002000,
     255, 65472, 0, 0, 0, 0xDAFFCE78, 0xC00000FF, 7, 2046, 0, 0, 0xC0000000, 0xFE57FF73,
     0x3E000007, 0x60080000, 0x3FFFFF3, 0x810084C0, 0, 0, 0, 0, 0x7FF80000, 2046, 0, 0xFFFFFE0,

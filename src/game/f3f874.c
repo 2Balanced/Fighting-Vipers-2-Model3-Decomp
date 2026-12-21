@@ -10,18 +10,18 @@ register Player *g2 asm("r15");
 extern unsigned char round_no, survival_mode;
 extern signed char match_no;
 extern float coma_step, stage_gravity;
-extern int D_11F04C, game_flags;
+extern int config_flags, game_flags;
 extern char joint_memory_1[], joint_memory_2[], check_timer1[];
-extern int D_75140, D_75144;
+extern int cloth0_ptr, cloth1_ptr;
 extern void stopwatch1_start(void), player_clear_give_way(void), player_load_chara(void), player_step(void);
 extern void joint_load(char *);
 extern void task_start(), cloth0(void), cloth1(void);
 extern int stopwatch1_read();
 
-extern unsigned short D_120544[];
-extern unsigned short D_120546[];
+extern unsigned short energy1[];
+extern unsigned short energy2[];
 
-unsigned short *D_2748C0[] = {D_120544, D_120546};
+unsigned short *config_energies[] = {energy1, energy2};
 
 /* First call of the tasks "player0" and "player1": sets a fighter up for a round. */
 void player(void)
@@ -241,8 +241,8 @@ void player(void)
     player_clear_give_way();
     for (i = 0; i < 15; i++)
         g->taken_moves[i] = 0;
-    if (D_11F04C & 0x100)
-        n = g->energy_max = *D_2748C0[g->no];
+    if (config_flags & 0x100)
+        n = g->energy_max = *config_energies[g->no];
     else
         n = g->energy_max;
     if (game_flags & 0x8000000)
@@ -277,10 +277,10 @@ void player(void)
     }
     if (g->no == 0) {
         joint_load(joint_memory_1);
-        task_start(D_75140, cloth0);
+        task_start(cloth0_ptr, cloth0);
     } else {
         joint_load(joint_memory_2);
-        task_start(D_75144, cloth1);
+        task_start(cloth1_ptr, cloth1);
     }
     stopwatch1_read(check_timer1);
     stopwatch1_start();

@@ -1,6 +1,6 @@
 # The language the fighters' commands are written in: what the player does with stick and
 # buttons becomes a move. run_command_script (16BF8) carries it out, one routine for each
-# operation (table D_110D1C). src/data/commands.s is written in it.
+# operation (table script_commands). src/data/commands.s is written in it.
 #
 # The steps of a command are checked from the newest frame backwards: the record of a fighter
 # keeps stick and buttons of the last 64 frames, and every step that fits goes on with the frame

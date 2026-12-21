@@ -14,7 +14,7 @@ extern void mtx_pop(void);
 
 /* GRACE's chest without the upper armour in 17 shapes, by chest_shape, which chest_step moves up and
    down. */
-const unsigned short D_B257A[] = {
+const unsigned short grace_chest_models[] = {
     1453, 1457, 1455, 1461, 1459, 1465, 1463, 1468, 1467, 1469, 1464, 1466, 1460, 1462, 1456,
     1458, 1454,
 };
@@ -27,7 +27,7 @@ void draw_grace_chest(void)
         mtx_load(g->mtx[0][1]);
         if (!(debug_switches & 0x4000000))
             chest_step();
-        g->chest_model = D_B257A[g->chest_shape];
+        g->chest_model = grace_chest_models[g->chest_shape];
         model_set_texture_offset(0, g->no * 8, -1);
         pmg_draw_model(g->chest_model);
         mtx_pop();

@@ -8,11 +8,11 @@
    10.0f. */
 
 extern int vblank_count;
-extern char D_82C00[];
-extern Camera *D_7515C;
+extern char models_to_send[];
+extern Camera *camera_ptr;
 extern unsigned char who_plays, drawing_view_2;
 extern float scratch_mtx[12];
-extern Vec3 D_27988C[9][8];
+extern Vec3 tower_view_boxes[9][8];
 extern unsigned int view_angle;
 extern float view_window_left, view_window_top, view_window_right, view_window_bottom;
 
@@ -54,37 +54,39 @@ void demo_draw_far_lights(void)
     }
 }
 
-/* Sends the models of the list D_82C00 to the memory of the graphics board. */
+/* Sends the models of the list models_to_send to the memory of the graphics
+   board. */
 int send_listed_models(void)
 {
     int r;
 
-    r = send_models(D_82C00);
+    r = send_models(models_to_send);
     return r;
 }
 
-/* Draws nine models of the stage, each if its box (eight corners in D_27988C) is in view. */
+/* Draws nine models of the stage, each if its box (eight corners in tower_view_boxes) is
+   in view. */
 void tower_draw_parts(void)
 {
     Camera *o;
 
     mtx_store(scratch_mtx);
-    o = D_7515C;
+    o = camera_ptr;
     mtx_push();
     if (who_plays == 3 && o->cam_mode == 3 && drawing_view_2 != 0)
         mtx_load(o->view2);
     else
         mtx_load(o->view);
     mtx_mul(scratch_mtx);
-    draw_model_if_visible(0x65A, D_27988C[0]);
-    draw_model_if_visible(0x654, D_27988C[1]);
-    draw_model_if_visible(0x657, D_27988C[2]);
-    draw_model_if_visible(0x64F, D_27988C[3]);
-    draw_model_if_visible(0x651, D_27988C[4]);
-    draw_model_if_visible(0x659, D_27988C[5]);
-    draw_model_if_visible(0x653, D_27988C[6]);
-    draw_model_if_visible(0x656, D_27988C[7]);
-    draw_model_if_visible(0x64E, D_27988C[8]);
+    draw_model_if_visible(0x65A, tower_view_boxes[0]);
+    draw_model_if_visible(0x654, tower_view_boxes[1]);
+    draw_model_if_visible(0x657, tower_view_boxes[2]);
+    draw_model_if_visible(0x64F, tower_view_boxes[3]);
+    draw_model_if_visible(0x651, tower_view_boxes[4]);
+    draw_model_if_visible(0x659, tower_view_boxes[5]);
+    draw_model_if_visible(0x653, tower_view_boxes[6]);
+    draw_model_if_visible(0x656, tower_view_boxes[7]);
+    draw_model_if_visible(0x64E, tower_view_boxes[8]);
     mtx_pop();
 }
 

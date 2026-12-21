@@ -2,12 +2,12 @@
 /* DATA 0x2774C4 */
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern void copy_tile_colors(void *, int, int, int);
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 
-Colour D_2774C4[] = {
+Colour energy_colors_yellow[] = {
     0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
     0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
@@ -18,7 +18,7 @@ Colour D_2774C4[] = {
     0x0000, 0x0000, 0x0000,
 };
 
-Colour D_277564[] = {
+Colour energy_colors_red[] = {
     0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
     0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
@@ -34,14 +34,14 @@ void load_lost_armor_colors(void)
 {
     int v;
 
-    v = D_7511C->armor_flag & 0xC;
+    v = player0_ptr->armor_flag & 0xC;
     if (v)
-        copy_tile_colors(D_2774C4, 5, 0, 0x50);
+        copy_tile_colors(energy_colors_yellow, 5, 0, 0x50);
     if (v == 0xC)
-        copy_tile_colors(D_277564, 5, 0, 0x50);
-    v = D_75120->armor_flag & 0xC;
+        copy_tile_colors(energy_colors_red, 5, 0, 0x50);
+    v = player1_ptr->armor_flag & 0xC;
     if (v)
-        copy_tile_colors(D_2774C4, 6, 0, 0x50);
+        copy_tile_colors(energy_colors_yellow, 6, 0, 0x50);
     if (v == 0xC)
-        copy_tile_colors(D_277564, 6, 0, 0x50);
+        copy_tile_colors(energy_colors_red, 6, 0, 0x50);
 }

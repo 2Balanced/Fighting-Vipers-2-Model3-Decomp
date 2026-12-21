@@ -1,23 +1,23 @@
 /* FUNC 0x3B748 0x114 */
 /* DATA 0x274680 */
-extern short D_274670, D_274674, D_274678, D_27467C;
-extern unsigned short D_274672, D_274676, D_27467A, D_27467E;
-extern int D_274660, D_274664, D_274668, D_27466C;
+extern short layer_0_y, layer_1_y, layer_2_y, layer_3_y;
+extern unsigned short layer_0_x, layer_1_x, layer_2_x, layer_3_x;
+extern int layer_0_place, layer_1_place, layer_2_place, layer_3_place;
 
-unsigned char D_274680 = 1;
-unsigned char D_274681 = 1;
-unsigned char D_274682 = 1;
-unsigned char D_274683 = 1;
-unsigned char D_274684 = 0;
-unsigned char D_274685 = 0;
-unsigned char D_274686 = 0;
-unsigned char D_274687 = 0;
+unsigned char layer_0_on = 1;
+unsigned char layer_1_on = 1;
+unsigned char layer_2_on = 1;
+unsigned char layer_3_on = 1;
+unsigned char layer_0_line_scroll = 0;
+unsigned char layer_1_line_scroll = 0;
+unsigned char layer_2_line_scroll = 0;
+unsigned char layer_3_line_scroll = 0;
 
 /* Packs the scroll and the switches of the four layers into the words for their registers. */
 void tilemap_pack_scroll(void)
 {
-    D_274660 = (D_274670 << 16) | (D_274672 & 0x1FF) | (D_274680 << 31) | (D_274684 << 15);
-    D_274664 = (D_274674 << 16) | (D_274676 & 0x1FF) | (D_274681 << 31) | (D_274685 << 15);
-    D_274668 = (D_274678 << 16) | (D_27467A & 0x1FF) | (D_274682 << 31) | (D_274686 << 15);
-    D_27466C = (D_27467C << 16) | (D_27467E & 0x1FF) | (D_274683 << 31) | (D_274687 << 15);
+    layer_0_place = (layer_0_y << 16) | (layer_0_x & 0x1FF) | (layer_0_on << 31) | (layer_0_line_scroll << 15);
+    layer_1_place = (layer_1_y << 16) | (layer_1_x & 0x1FF) | (layer_1_on << 31) | (layer_1_line_scroll << 15);
+    layer_2_place = (layer_2_y << 16) | (layer_2_x & 0x1FF) | (layer_2_on << 31) | (layer_2_line_scroll << 15);
+    layer_3_place = (layer_3_y << 16) | (layer_3_x & 0x1FF) | (layer_3_on << 31) | (layer_3_line_scroll << 15);
 }

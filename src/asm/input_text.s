@@ -10,7 +10,7 @@
     .text
 
 # Switched off: a branch at the start jumps over all of it. It would write the 32 latest commands
-# of the player, eight letters each from D_110EE4, into input_history_text. Nothing calls it.
+# of the player, eight letters each from history_chars, into input_history_text. Nothing calls it.
 func    input_history_to_text
     enter
     b       .L_17ED0
@@ -25,7 +25,7 @@ func    input_history_to_text
     mulli   r22, r22, 30
     addi    r22, r22, 3
     li      r23, 10
-    addr    r24, D_110EE4
+    addr    r24, history_chars
 .L_17E74:
     andi.   r18, r18, 0x1F
     slwi    r19, r18, 1
@@ -60,8 +60,8 @@ func    input_history_rest
     stw     r14, 4(r1)
     stw     r15, 8(r1)
     getb    r3, last_player
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     cmplwi  r3, 1
     beq     .L_17F28
     mr      r0, r14
@@ -94,16 +94,16 @@ func    input_history_rest
     lbzx    r20, r16, r18
     lhzx    r21, r17, r19
     rlwinm  r3, r20, 28, 0xF
-    addis   r3, r3, D_110EED@ha
-    addi    r3, r3, D_110EED@l
+    addis   r3, r3, history_stick_chars@ha
+    addi    r3, r3, history_stick_chars@l
     lbz     r24, 0(r3)
     slwi.   r24, r24, 24
     addi    r24, r24, 514
     beq     .L_17F9C
 .L_17F9C:
     rlwinm  r4, r20, 3, 0x78
-    addis   r26, r4, D_110EFD-2@ha
-    addi    r26, r26, D_110EFD-2@l
+    addis   r26, r4, history_button_chars-2@ha
+    addi    r26, r26, history_button_chars-2@l
     li      r0, 4
     mtctr   r0
 .L_17FB0:
@@ -122,15 +122,15 @@ func    input_history_rest
     .data
 
 # Used by input_history_to_text.
-entry   D_110EE4
+entry   history_chars
     .byte   0, 80, 75, 71, 69, 31, 30, 28
     .byte   29
 
 # Used by input_history_rest.
-entry   D_110EED
+entry   history_stick_chars
     .byte   0, 13, 15, 0, 11, 23, 19, 0, 9, 21, 17, 0, 0, 0, 0, 0
 
-entry   D_110EFD
+entry   history_button_chars
     .byte   0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0
     .byte   5, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0
     .byte   3, 2, 0, 0, 0, 0, 0, 0, 3, 0, 3, 2, 0, 0, 0, 0

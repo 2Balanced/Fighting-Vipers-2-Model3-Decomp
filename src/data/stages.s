@@ -16,13 +16,13 @@ entry   D_7516C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155CE, D_761B0                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 0.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   255, 255, 255                                   # texture sets to load (255: none)
     .byte   170, 0, 0                                       # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -33,14 +33,14 @@ entry   D_751DC
     .4byte  D_75D3E, D_79D78                                # models drawn as parts, sounds
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  western_draw, western_light                                # called after and before its parts are drawn
-    .4byte  D_1154B0, D_763A8                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  western_effects, D_763A8                        # effects, what effect 8 (the fence) needs
+    .4byte  wind_settings, wind_settings
     .float  5.0, 0.2, 2.8                                   # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10240, 0, 0                                     # where the light comes from, line on which the fighters start
+    .2byte  10240, 0, 0                                     # which way the light shines, line on which the fighters start
     .byte   58, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -52,13 +52,13 @@ entry   D_7524C
     .4byte  0, ac_carrier_start                                      # called for a new match or a replay, for a round
     .4byte  ac_carrier_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_11552A, D_765A0                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 0.0, 2.86                                  # half the width of the ring, drop outside, height of the fence
     .float  2.99, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.002, 0.0, -0.092                              # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  11547, -6370, -16384                            # where the light comes from, line on which the fighters start
+    .2byte  11547, -6370, -16384                            # which way the light shines, line on which the fighters start
     .byte   54, 255, 255                                    # texture sets to load (255: none)
     .byte   188, 201, 209                                   # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -70,13 +70,13 @@ entry   D_752BC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  room_00_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1154C9, D_76798                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 0.25, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  2.79, 0.03                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.2                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  16384, 0, 0                                     # where the light comes from, line on which the fighters start
+    .2byte  16384, 0, 0                                     # which way the light shines, line on which the fighters start
     .byte   55, 255, 255                                    # texture sets to load (255: none)
     .byte   128, 128, 128                                   # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -88,13 +88,13 @@ entry   D_7532C
     .4byte  0, great_bm_start                                      # called for a new match or a replay, for a round
     .4byte  great_bm_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_115542, D_76990                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.9, 0.05                                       # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   48, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -106,13 +106,13 @@ entry   D_7539C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  furnace_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1154E1, D_76B88                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  3.01, 0.07                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.000002, 0.0, 0.0                              # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  -16384, 0, 0                                    # where the light comes from, line on which the fighters start
+    .2byte  -16384, 0, 0                                    # which way the light shines, line on which the fighters start
     .byte   43, 255, 255                                    # texture sets to load (255: none)
     .byte   32, 32, 32                                      # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -124,13 +124,13 @@ entry   D_7540C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  store_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1154F9, D_76D80                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.03, 0.09                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.71, 1.0                                  # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  22359, -9767, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  22359, -9767, 0                                 # which way the light shines, line on which the fighters start
     .byte   41, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -142,13 +142,13 @@ entry   D_7547C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  hangar_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_115573, D_76F78                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 0.2, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.02, 0.05                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.2                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  20480, 16384, 16384                             # where the light comes from, line on which the fighters start
+    .2byte  20480, 16384, 16384                             # which way the light shines, line on which the fighters start
     .byte   40, 255, 255                                    # texture sets to load (255: none)
     .byte   40, 80, 50                                      # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -160,13 +160,13 @@ entry   D_754EC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  capsule_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_11558B, D_77170                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.1                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   45, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -178,13 +178,13 @@ entry   D_7555C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  dam_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_115512, D_77368                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.08                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.6, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0005, 0.0, 0.0                                # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10794, -27757, 0                                # where the light comes from, line on which the fighters start
+    .2byte  10794, -27757, 0                                # which way the light shines, line on which the fighters start
     .byte   56, 255, 60                                     # texture sets to load (255: none)
     .byte   30, 91, 193                                     # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -196,13 +196,13 @@ entry   D_755CC
     .4byte  tower_start, 0                                      # called for a new match or a replay, for a round
     .4byte  tower_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155A2, D_77560                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0001, 0.0, 0.0                                # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   42, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -214,13 +214,13 @@ entry   D_7563C
     .4byte  building_start, 0                                      # called for a new match or a replay, for a round
     .4byte  building_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155A2, D_77758                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.06                                      # where a fighter hangs on a wall: height, how far outside the ring
     .float  0.47, 0.9, 1.0                                  # light: strength, ambient, ambient of the fog
     .float  0.0003, 0.0, -0.4                               # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  25957, 30840, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  25957, 30840, 0                                 # which way the light shines, line on which the fighters start
     .byte   39, 255, 255                                    # texture sets to load (255: none)
     .byte   162, 77, 56                                     # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -232,13 +232,13 @@ entry   D_756AC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  museum_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_11555B, D_77950                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 1.0, 2.7                                   # half the width of the ring, drop outside, height of the fence
     .float  2.98, 0.1                                       # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 1.0, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.012, 0.0, 0.0                                 # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   57, 255, 255                                    # texture sets to load (255: none)
     .byte   96, 96, 64                                      # colour of the fog
     .byte   0, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -250,13 +250,13 @@ entry   D_7571C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155B8, D_77D40                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   47, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -268,13 +268,13 @@ entry   D_7578C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155BA, D_77F38                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   49, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -286,13 +286,13 @@ entry   D_757FC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155BC, D_78130                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.5, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  257, -19276, 0                                  # where the light comes from, line on which the fighters start
+    .2byte  257, -19276, 0                                  # which way the light shines, line on which the fighters start
     .byte   50, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -304,13 +304,13 @@ entry   D_7586C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155BE, D_78328                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   51, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -322,13 +322,13 @@ entry   D_758DC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155C0, D_78520                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.0, 2.7                                  # half the width of the ring, drop outside, height of the fence
     .float  3.0, 0.3                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   52, 255, 255                                    # texture sets to load (255: none)
     .byte   255, 80, 0                                      # colour of the fog
     .byte   0, 1, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -340,13 +340,13 @@ entry   D_7594C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  finish05_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155C2, D_77B48                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  5.0, 99.99, 2.7                                 # half the width of the ring, drop outside, height of the fence
     .float  2.9, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   48, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 1, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -358,13 +358,13 @@ entry   D_759BC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155C4, D_78718                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -376,13 +376,13 @@ entry   D_75A2C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155CC, D_78EF8                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -394,13 +394,13 @@ entry   D_75A9C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_tower_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155C6, D_78910                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -412,13 +412,13 @@ entry   D_75B0C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155CE, D_790F0                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -430,13 +430,13 @@ entry   D_75B7C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155C8, D_78B08                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -448,13 +448,13 @@ entry   D_75BEC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155CE, D_792E8                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -466,13 +466,13 @@ entry   D_75C5C
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  adv_draw, 0                                      # called after and before its parts are drawn
     .4byte  D_1155CA, D_78D00                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 99.99, 0.0                                 # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 0.8, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  10537, 28728, 0                                 # where the light comes from, line on which the fighters start
+    .2byte  10537, 28728, 0                                 # which way the light shines, line on which the fighters start
     .byte   44, 255, 255                                    # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   1, 0, 1, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -484,13 +484,13 @@ entry   D_75CCC
     .4byte  0, 0                                            # called for a new match or a replay, for a round
     .4byte  0, 0                                            # called after and before its parts are drawn
     .4byte  D_1155CE, D_794E0                               # effects, what effect 8 (the fence) needs
-    .4byte  D_110FB8, D_110FB8
+    .4byte  wind_settings, wind_settings
     .float  0.0, 0.0, 0.0                                   # half the width of the ring, drop outside, height of the fence
     .float  0.0, 0.0                                        # where a fighter hangs on a wall: height, how far outside the ring
     .float  1.0, 1.0, 1.0                                   # light: strength, ambient, ambient of the fog
     .float  0.0, 0.0, 0.0                                   # fog: density, attenuation, offset
     .float  0.0040833335                                    # gravity
-    .2byte  0, 0, 0                                         # where the light comes from, line on which the fighters start
+    .2byte  0, 0, 0                                         # which way the light shines, line on which the fighters start
     .byte   8, 255, 255                                     # texture sets to load (255: none)
     .byte   0, 0, 0                                         # colour of the fog
     .byte   0, 0, 0, 255                                    # 1: no ground around the ring; 1: a picture after a super K.O.; 1: the fighters cast shadows
@@ -584,15 +584,11 @@ entry   D_75E1A
 
 # What lies around the ring by stage, in 6 by 6 squares: models, width of all six together, how far
 # beyond the picture a corner still counts as in view (Ground in include/stage.h).
-# Used by draw_ground, ground_draw_one.
-entry   D_75E5C
+# Used by draw_ground, ground_draw_one, room_00_draw.
+entry   ground_layer_1
     .4byte  D_8D184; .float  0.0, 1.0                       # 0 TEST
     .4byte  D_8D1CC; .float  100.0, 1.0                     # 1 WESTERN
     .4byte  D_8D214; .float  310.0, 1.0                     # 2 AC_CARRIER
-
-# The same from stage 3 on.
-# Used by room_00_draw.
-entry   D_75E80
     .4byte  D_8D25C; .float  0.0, 10.0                      # 3 ROOM_00
     .4byte  D_8D2A4; .float  7778.0, 1.0                    # 4 GREAT_BM
     .4byte  D_8D2EC; .float  2715.0, 1.0                    # 5 FURNACE
@@ -619,15 +615,11 @@ entry   D_75E80
     .4byte  D_8D7B4; .float  0.0, 1.0                       # 26 SELECT
 
 # The second layer of squares by stage.
-# Used by draw_ground, ground_draw_one.
-entry   D_75FA0
+# Used by draw_ground, ground_draw_one, room_00_draw.
+entry   ground_layer_2
     .4byte  D_8D7FC; .float  0.0, 1.0                       # 0 TEST
     .4byte  D_8D844; .float  48.0, 1.0                      # 1 WESTERN
     .4byte  D_8D88C; .float  100.0, 1.0                     # 2 AC_CARRIER
-
-# The same from stage 3 on.
-# Used by room_00_draw.
-entry   D_75FC4
     .4byte  D_8D8D4; .float  0.0, 10.0                      # 3 ROOM_00
     .4byte  D_8D91C; .float  44.0, 1.0                      # 4 GREAT_BM
     .4byte  D_8D964; .float  62.0, 1.0                      # 5 FURNACE
@@ -655,7 +647,7 @@ entry   D_75FC4
 
 # More models by stage.
 # Used by draw_stage_extras.
-entry   D_760E4
+entry   stage_extra_models
     .4byte  D_76150                                         # 0 TEST
     .4byte  D_76152                                         # 1 WESTERN
     .4byte  D_76156                                         # 2 AC_CARRIER

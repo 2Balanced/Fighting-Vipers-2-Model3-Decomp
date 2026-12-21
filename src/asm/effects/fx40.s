@@ -88,8 +88,8 @@ func    fx40_draw_still_part
 .L_31760:
     return
 
-# Draws the first film, if it runs: the next model of D_12ED4C. It ends at the -1 of the list and
-# stands still while the game is stopped.
+# Draws the first film, if it runs: the next model of fx40_film_1. It ends at the -1 of the list
+# and stands still while the game is stopped.
 func    fx40_draw_first_film
     enter
     bl      mtx_push
@@ -100,7 +100,7 @@ func    fx40_draw_first_film
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
     lhz     r4, 2(r12)
-    addr    r5, D_12ED4C
+    addr    r5, fx40_film_1
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_317C0
@@ -121,8 +121,8 @@ func    fx40_draw_first_film
     bl      mtx_pop
     return
 
-# Draws the second film, if it runs: the next model of D_12EDD4, 1100 high and twice as large. It
-# ends at the -1 of the list and stands still while the game is stopped.
+# Draws the second film, if it runs: the next model of fx40_film_2, 1100 high and twice as large.
+# It ends at the -1 of the list and stands still while the game is stopped.
 func    fx40_draw_second_film
     enter
     bl      mtx_push
@@ -130,10 +130,10 @@ func    fx40_draw_second_film
     cmpwi   r3, 0
     beq     .L_3187C
     lfs     f29, FLT_0(0)
-    getf    f30, D_12ED44                   # 1100.0
+    getf    f30, fx40_film_2_y              # 1100.0
     lfs     f31, FLT_0(0)
     lhz     r4, 6(r12)
-    addr    r5, D_12EDD4
+    addr    r5, fx40_film_2
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_31848
@@ -162,7 +162,7 @@ func    fx40_draw_second_film
 
     .data
 
-entry   D_12ED44
+entry   fx40_film_2_y
     .float  1100.0
 
 entry   D_12ED48
@@ -170,7 +170,7 @@ entry   D_12ED48
 
 # The first film: one model a frame, ended by -1.
 # Used by fx40_draw_first_film.
-entry   D_12ED4C
+entry   fx40_film_1
     .4byte  1884, 1879, 1881, 1890, 1891, 1886, 1888, 1893
     .4byte  1894, 1882, 1880, 1885, 1883, 1889, 1887, 1892
     .4byte  1892, 1892, 1892, 1892, 1892, 1892, 1892, 1892
@@ -179,7 +179,7 @@ entry   D_12ED4C
 
 # The second one.
 # Used by fx40_draw_second_film.
-entry   D_12EDD4
+entry   fx40_film_2
     .4byte  1822, 1822, 1820, 1820, 1818, 1818, 1817, 1817
     .4byte  1817, 1816, 1816, 1816, 1817, 1817, 1817, 1818
     .4byte  1818, 1817, 1817, 1816, 1816, 1816, 1817, 1817

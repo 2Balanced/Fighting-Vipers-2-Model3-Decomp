@@ -11,28 +11,29 @@
 
     .text
 
-# Notes the time of the frame interrupt and how long after the last one it came (D_2742F8).
+# Notes the time of the frame interrupt and how long after the last one it came
+# (irq_interval_ticks).
 func    irq_time_start
-    addr    r3, D_274308
-    addr    r4, D_27430C
+    addr    r3, irq_last_start
+    addr    r4, irq_start
     lwz     r5, 0(r4)
     mftb    r6
     stw     r5, 0(r3)
     stw     r6, 0(r4)
     subf    r6, r5, r6
-    putw    r6, D_2742F8
+    putw    r6, irq_interval_ticks
     blr
 
 # Ends the timing of the frame interrupt, after sending the tile maps, their registers and the
-# colours that have changed (tilemap_send). D_2742FC gets the time it took.
+# colours that have changed (tilemap_send). irq_length_ticks gets the time it took.
 func    irq_time_end
     enter
     bl      tilemap_send
     mftb    r3
-    putw    r3, D_274310
-    getw    r4, D_27430C
+    putw    r3, irq_end
+    getw    r4, irq_start
     subf    r3, r4, r3
-    putw    r3, D_2742FC
+    putw    r3, irq_length_ticks
     return
 
 # Waits for the next frame interrupt.
@@ -95,14 +96,14 @@ func    end_frame
     bl      F_3B444
     bl      bookkeep_save_record
     mftb    r30
-    getf    f12, D_110AEC                   # 0.059999
-    putw    r30, D_274318
-    getw    r4, D_274314
+    getf    f12, tick_us_end_frame          # 0.059999
+    putw    r30, frame_end
+    getw    r4, frame_start
     subf    r5, r4, r30
-    putw    r5, D_274304
-    getw    r3, D_27430C
+    putw    r5, frame_length_ticks
+    getw    r3, irq_start
     subf    r3, r3, r4
-    putw    r3, D_274300
+    putw    r3, frame_delay_ticks
     getw    r3, debug_switches
     btst    r3, 22                          # debug displays
     beq     .L_A2E0
@@ -258,7 +259,7 @@ func    stopwatch3_read
 entry   lbl_A44C
     mftb    r4
     subf    r4, r2, r4
-    getf    f2, D_110AF0                    # 0.059999
+    getf    f2, tick_us_stopwatch           # 0.059999
     utof    f1, r4
     fmuls   f1, f1, f2
     ftoi    r4, f1
@@ -267,11 +268,11 @@ entry   lbl_A44C
 
 # Returns the microseconds since the frame began.
 func    frame_time_us
-    getw    r3, D_274314
+    getw    r3, frame_start
     mftb    r0
     subf    r3, r3, r0
     utof    f1, r3
-    getf    f0, D_110AF4                    # 0.059999
+    getf    f0, tick_us_frame_time          # 0.059999
     fmuls   f1, f1, f0
     ftoi    r3, f1
     blr
@@ -280,11 +281,11 @@ func    frame_time_us
 
     .data
 
-entry   D_110AEC
+entry   tick_us_end_frame
     .float  0.059999
 
-entry   D_110AF0
+entry   tick_us_stopwatch
     .float  0.059999
 
-entry   D_110AF4
+entry   tick_us_frame_time
     .float  0.059999

@@ -3,7 +3,7 @@
 
 register Player *g asm("r14");
 
-extern Chara *D_7F9CC[];
+extern Chara *chara_records[];
 extern int rounds_to_win;
 extern unsigned char survival_mode;
 extern void armor_settle_pieces(void);
@@ -11,7 +11,7 @@ extern void armor_settle_pieces(void);
 /* The strength and the weight of the armour, by fighter and number of rounds. */
 void player_set_armor_values(void)
 {
-    Chara *p = D_7F9CC[g->chara];
+    Chara *p = chara_records[g->chara];
     int n;
 
     if (rounds_to_win == 0)

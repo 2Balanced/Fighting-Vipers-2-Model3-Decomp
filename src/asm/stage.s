@@ -2,9 +2,9 @@
 /* DATA 0x110F80 */
 # The stage
 #
-# Sets up the stage and draws it. D_8D118 lists the records of the 27 stages: twelve arenas, the
-# test stage, six pictures for the end of a match, the scenes of the attract mode and the place
-# where the fighter is chosen. A record holds measures, light, fog and lists, and up to four
+# Sets up the stage and draws it. stage_records lists the records of the 27 stages: twelve arenas,
+# the test stage, six pictures for the end of a match, the scenes of the attract mode and the
+# place where the fighter is chosen. A record holds measures, light, fog and lists, and up to four
 # routines of the stage's own: for a new match or a replay, for a round, and for what is drawn
 # before and after its parts. Those routines are here, named after their stages: western_light,
 # tower_draw and so on.
@@ -77,7 +77,7 @@ func    load_stage_record
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     getb    r6, stage_no
-    addr    r4, D_8D118
+    addr    r4, stage_records
     slwi    r3, r6, 2
     lwzx    r16, r4, r3
     putw    r16, cur_stage
@@ -94,15 +94,15 @@ func    load_stage_record
     beq     .L_18214
 .L_18108:
     li      r3, 0
-    putw    r3, D_2750E0
-    putw    r3, D_2750C4
-    putw    r3, D_2750C8
-    putw    r3, D_2750CC
-    putw    r3, D_2750D4
-    putw    r3, D_2750E0
-    putw    r3, D_2750DC
+    putw    r3, tex_exec_count
+    putw    r3, lzss_miss
+    putw    r3, dma_miss
+    putw    r3, dma_vwait
+    putw    r3, lzss_max_comp
+    putw    r3, tex_exec_count
+    putw    r3, dma_time
     putb    r6, loaded_stage_no
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lwz     r3, 0xC(r16)
     putw    r3, stage_sounds
     lwz     r3, 0(r16)
@@ -119,8 +119,8 @@ func    load_stage_record
     putf    f2, stage_x
     putf    f3, cage_height
     putf    f4, stage_gravity
-    putf    f5, D_274950
-    putf    f6, D_274954
+    putf    f5, hang_height
+    putf    f6, hang_width
     bl      load_stage_textures
     mr      r3, r16
     mr      r4, r17
@@ -279,7 +279,7 @@ func    western_draw
 # another for all others.
 func    ac_carrier_start
     enter
-    addr    r5, D_293270
+    addr    r5, ac_carrier_groups
     getb    r3, round_no
     cmpwi   r3, 2
     li      r4, 0
@@ -325,9 +325,9 @@ func    room_00_draw
     beq     .L_18558
 .L_1853C:
     bl      room_00_draw_shadows
-    getw    r3, D_75E80
+    getw    r3, ground_layer_1+36
     bl      ground_draw_all
-    getw    r3, D_75FC4
+    getw    r3, ground_layer_2+36
     bl      ground_draw_all
 .L_18558:
     return
@@ -336,7 +336,7 @@ func    room_00_draw
 # in effect by chance.
 func    great_bm_start
     enter
-    addr    r5, D_293260
+    addr    r5, great_bm_groups
     getw    r4, frame_count
     andi.   r4, r4, 0x1
     slwi    r4, r4, 2
@@ -394,7 +394,7 @@ func    note_knocked_pieces
     putw    r4, knocked_piece
     putw    r3, knocked_pieces
 .L_1868C:
-    getw    r3, D_75124
+    getw    r3, coli_ptr
     lwz     r4, 0xC0(r3)
     cmpwi   r4, 0
     beq     .L_186D0
@@ -432,7 +432,7 @@ func    capsule_draw
 
 # TOWER: puts the flight of the ring back to its first frame.
 func    tower_start
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 0
     sth     r4, 0x424(r3)
     sth     r4, 0x428(r3)
@@ -442,7 +442,7 @@ func    tower_start
 # TOWER: the ring hangs from a helicopter that flies over a city. Draws the swinging lights at the
 # corners and, except in the scene before the fight, the helicopter 22.5 above the ring. The ring
 # itself stays in place: it is the city that is moved and turned against the flight, along track
-# D_113384.
+# tower_flight_track.
 func    tower_draw
     enter
     stw     r16, 4(r1)
@@ -451,12 +451,12 @@ func    tower_draw
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
     bl      tower_draw_searchlights
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     lbz     r4, 0xE2(r3)
     cmpwi   r4, 3                           # SET
     beq     .L_187CC
     lfs     f1, FLT_0(0)
-    getf    f2, D_110F8C                    # 22.5
+    getf    f2, tower_helicopter_y          # 22.5
     lfs     f3, FLT_0(0)
     li      r3, 0
     li      r4, 0
@@ -465,16 +465,16 @@ func    tower_draw
 .L_187CC:
     bl      mtx_push
     bl      mtx_identity
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
-    addr    r3, D_113384
+    addr    r3, tower_flight_track
     bl      camera_track_sample
     push    r4, r5
     pushf   f12, f13, f14
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
     addi    r4, r4, 180
-    addr    r3, D_113384
+    addr    r3, tower_flight_track
     bl      camera_track_sample
     fmr     f16, f12
     fmr     f17, f13
@@ -544,13 +544,13 @@ func    tower_draw
 
 # BUILDING: puts the flight of the ring back to its first frame.
 func    building_start
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 0
     sth     r4, 0x424(r3)
     blr
 
-# BUILDING: draws the same as tower_draw, with other lights and the track D_113340. Two more
-# models 0x69E fly along tracks of their own, once in 600 frames.
+# BUILDING: draws the same as tower_draw, with other lights and the track building_flight_track.
+# Two more models 0x69E fly along tracks of their own, once in 600 frames.
 func    building_draw
     enter
     stw     r16, 4(r1)
@@ -560,19 +560,19 @@ func    building_draw
     pushf   f16, f17, f18, f19
     bl      building_draw_searchlights
     bl      mtx_push
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     lbz     r4, 0xE2(r3)
     cmpwi   r4, 3                           # SET
     beq     .L_18AAC
     lfs     f1, FLT_0(0)
-    getf    f2, D_110F9C                    # 22.5
+    getf    f2, building_helicopter_y       # 22.5
     lfs     f3, FLT_0(0)
     li      r3, 0
     li      r4, 0
     li      r5, 0
     bl      draw_helicopter
     bl      mtx_identity
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
     li      r6, 600
     cmpw    r4, r6
@@ -581,7 +581,7 @@ func    building_draw
     mullw   r7, r7, r6
     subf    r4, r7, r4
 .L_18A2C:
-    addr    r3, D_1133C8
+    addr    r3, building_harrier_track_1
     bl      camera_track_sample
     fmr     f1, f12
     fmr     f2, f13
@@ -592,7 +592,7 @@ func    building_draw
     li      r3, 0x69E
     bl      pmg_draw_model
     bl      mtx_identity
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
     li      r6, 600
     cmpw    r4, r6
@@ -601,7 +601,7 @@ func    building_draw
     mullw   r7, r7, r6
     subf    r4, r7, r4
 .L_18A80:
-    addr    r3, D_11340C
+    addr    r3, building_harrier_track_2
     bl      camera_track_sample
     fmr     f1, f12
     fmr     f2, f13
@@ -613,16 +613,16 @@ func    building_draw
     bl      pmg_draw_model
 .L_18AAC:
     bl      mtx_identity
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
-    addr    r3, D_113340
+    addr    r3, building_flight_track
     bl      camera_track_sample
     push    r4, r5
     pushf   f12, f13, f14
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x424(r5)
     addi    r4, r4, 180
-    addr    r3, D_113340
+    addr    r3, building_flight_track
     bl      camera_track_sample
     fmr     f16, f12
     fmr     f17, f13
@@ -749,11 +749,11 @@ func    adv_draw
     bl      demo_draw_things
     return
 
-# Draws the further models of the stage: its list in D_760E4, which ends with 0.
+# Draws the further models of the stage: its list in stage_extra_models, which ends with 0.
 func    draw_stage_extras
     enter
     stw     r16, 4(r1)
-    addr    r3, D_760E4
+    addr    r3, stage_extra_models
     getb    r4, stage_no
     slwi    r4, r4, 2
     lwzx    r16, r3, r4
@@ -811,7 +811,7 @@ entry   D_110F84
 entry   D_110F88
     .float  2.0
 
-entry   D_110F8C
+entry   tower_helicopter_y
     .float  22.5
 
 entry   D_110F90
@@ -823,7 +823,7 @@ entry   D_110F94
 entry   D_110F98
     .float  2.1
 
-entry   D_110F9C
+entry   building_helicopter_y
     .float  22.5
 
 entry   D_110FA0
@@ -845,7 +845,7 @@ entry   D_110FB4
     .float  2.0
 
 # Used by set_wind.
-entry   D_110FB8
+entry   wind_settings
     .float  1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0; .2byte  0, 0
     .float  1.0, 2.0, 0.015, 0.005, 0.08, 0.8, 0.4; .2byte  53248, 0
     .float  1.0, 2.0, 0.02, 0.005, 4.0, 1.0, 0.5; .2byte  53248, 0
@@ -877,7 +877,7 @@ entry   D_110FB8
 # The colour of the shadows by stage: blue, green, red. It goes to place 16 of the polygons' colour
 # table; the debug window SHADOW_COLOR shows it.
 # Used by load_colors.
-entry   D_111318
+entry   shadow_colors
     .byte   0, 0, 0, 0, 16, 32, 48, 0, 75, 68, 59, 0, 26, 10, 10, 0
     .byte   41, 21, 31, 0, 11, 23, 55, 0, 20, 27, 27, 0, 73, 64, 53, 0
     .byte   104, 75, 33, 0, 38, 26, 5, 0, 27, 6, 0, 0, 19, 11, 0, 0

@@ -2,7 +2,7 @@
 #include "book.h"
 
 extern unsigned char who_plays, survival_mode, match_no, stage_no;
-extern Bookkeeping D_11F024;
+extern Bookkeeping bookkeep;
 
 /* Bookkeeping: a stage is played against the computer. */
 void count_stage(void)
@@ -17,5 +17,5 @@ void count_stage(void)
         idx = 0x1F;
     else
         idx = stage_no;
-    D_11F024.stages[idx]++;
+    bookkeep.stages[idx]++;
 }

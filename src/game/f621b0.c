@@ -6,7 +6,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Player *D_75120, *D_7511C;
+extern Player *player1_ptr, *player0_ptr;
 extern void cpu_init(void);
 extern void cpu1_step(void);
 
@@ -16,9 +16,9 @@ void cpu1(void)
     Player *og, *oh;
 
     og = g;
-    g = D_75120;
+    g = player1_ptr;
     oh = g2;
-    g2 = D_7511C;
+    g2 = player0_ptr;
     cpu_init();
     g = og;
     g2 = oh;

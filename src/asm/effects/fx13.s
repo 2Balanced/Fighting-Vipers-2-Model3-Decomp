@@ -40,15 +40,15 @@ func    fx13_move
     getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_290DC
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx13_start_burst
     mr      r29, r12
     addi    r29, r29, 56
     bl      fx13_move_sparks
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 28
     bl      fx13_start_burst
     addi    r29, r12, 28
@@ -152,7 +152,7 @@ func    fx13_move_sparks
     addi    r4, r3, 1
     sth     r4, 2(r29)
     itof    f8, r3
-    getf    f7, D_127118                    # -0.0005
+    getf    f7, fx13_spark_gravity          # -0.0005
     fmadds  f9, f7, f8, f5
     stfs    f9, 0x14(r29)
     fadds   f2, f2, f9
@@ -164,13 +164,13 @@ func    fx13_move_sparks
     blr
 
 # Returns in r6 the matrix of the part of the body in 0x5DD1 of the fighter r14, or of the part on
-# the other side (D_127158) if the fighter is mirrored.
+# the other side (fx13_mirrored_parts) if the fighter is mirrored.
 func    fx13_body_part_matrix
     lbz     r4, 0x5DD1(r14)
     lwz     r3, 0(r14)
     btst    r3, 25                          # mirror
     beq     .L_29374
-    addr    r5, D_127158
+    addr    r5, fx13_mirrored_parts
     lbzx    r4, r5, r4
 .L_29374:
     mulli   r5, r4, 48
@@ -194,14 +194,14 @@ func    fx13_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_29410
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx13_draw_flash
     addi    r29, r29, 56
     bl      fx13_draw_sparks
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 28
     bl      fx13_draw_flash
     addi    r29, r29, 56
@@ -211,7 +211,7 @@ func    fx13_draw
     bl      restore_regs
     return
 
-# Draws the flash: the next model of D_127120 at the part of the body that was struck, twice as
+# Draws the flash: the next model of fx13_film at the part of the body that was struck, twice as
 # large and turned towards the camera. It ends at the -1 of the list and stands still while the
 # game is stopped.
 func    fx13_draw_flash
@@ -220,7 +220,7 @@ func    fx13_draw_flash
     btst    r3, 0
     beq     .L_294C4
     lhz     r3, 2(r29)
-    addr    r4, D_127120
+    addr    r4, fx13_film
     lwzx    r16, r3, r4
     cmpwi   r16, -1
     beq     .L_294D4
@@ -235,7 +235,7 @@ func    fx13_draw_flash
     lfs     f29, 0x24(r6)
     lfs     f30, 0x28(r6)
     lfs     f31, 0x2C(r6)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -259,7 +259,7 @@ func    fx13_draw_flash
     return
 
 # Draws the 16 sparks, half as large and turned towards the camera. Every three frames they go on
-# to the next of the eight models in D_127134; they keep the last one.
+# to the next of the eight models in fx13_spark_film; they keep the last one.
 func    fx13_draw_sparks
     enter
     li      r30, 16
@@ -269,7 +269,7 @@ func    fx13_draw_sparks
     beq     .L_2958C
     btst    r3, 1
     beq     .L_2958C
-    addr    r3, D_127134
+    addr    r3, fx13_spark_film
     lhz     r4, 2(r29)
     li      r5, 3
     divw    r4, r4, r5
@@ -283,7 +283,7 @@ func    fx13_draw_sparks
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -311,7 +311,7 @@ entry   D_127110
 entry   D_127114
     .float  0.006
 
-entry   D_127118
+entry   fx13_spark_gravity
     .float  -0.0005
 
 entry   D_12711C
@@ -319,18 +319,18 @@ entry   D_12711C
 
 # The flash: one model a frame, ended by -1.
 # Used by fx13_draw_flash.
-entry   D_127120
+entry   fx13_film
     .4byte  2905, 2904, 2907, 2906, -1
 
 # The sparks: eight models, three frames each; they keep the last one.
 # Used by fx13_draw_sparks.
-entry   D_127134
+entry   fx13_spark_film
     .4byte  3706, 3707, 3708, 3709, 3702, 3703, 3704, 3705
     .4byte  -1
 
 # The part of the body on the other side, for a fighter who is mirrored.
 # Used by fx13_body_part_matrix.
-entry   D_127158
+entry   fx13_mirrored_parts
     .byte   0, 1, 2, 3, 8, 9, 10, 11, 4, 5, 6, 7, 12, 13, 19, 20
     .byte   21, 22, 23, 14, 15, 16, 17, 18, 26, 27, 24, 25, 0, 0, 0, 0
     .byte   0, 0, 0, 0, 0, 0, 0, 0

@@ -3,8 +3,8 @@
 
 register Cpu *cur asm("r12");
 
-extern unsigned char *D_83188[];
-extern unsigned char *D_83C38[];
+extern unsigned char *sequence_buttons[];
+extern unsigned char *sequence_frames[];
 
 /* Reads a step of the sequence; at its end goes on to the next of the list. */
 void cpu_read_step(signed char i, unsigned char *out)
@@ -19,8 +19,8 @@ void cpu_read_step(signed char i, unsigned char *out)
         return;
     }
     n = cur->waza_no;
-    a = D_83188[n][i];
-    b = D_83C38[n][i];
+    a = sequence_buttons[n][i];
+    b = sequence_frames[n][i];
     if (a == 0xFF || b == 0) {
         if (!(cur->csw_flag & 0x10)) {
             cur->csw_flag |= 8;

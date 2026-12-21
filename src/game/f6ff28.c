@@ -1,6 +1,6 @@
 /* FUNC 0x6FF28 0x54 */
 extern unsigned char who_plays, match_no, stage_no;
-extern int D_11F024[];
+extern int bookkeep[];
 
 /* Bookkeeping: somebody goes on after a defeat. */
 void count_continue(void)
@@ -14,6 +14,6 @@ void count_continue(void)
         idx = 0x1F;
     else
         idx = stage_no;
-    p = D_11F024;
+    p = bookkeep;
     p[idx + 0xF0]++;
 }

@@ -12,7 +12,7 @@ extern void draw_shape_cylinder_z(void *);
 
 /* Debugging: the shapes drawn on the fighter's chest, a ball (kind 0) and cylinders along Z, X and
    Y (1 to 3); kind 4 ends the list. */
-Solid D_2765D4[] = {
+Solid cloth_test_shapes[] = {
     {0, 1, {0, 0, 0, 0, -1.0, 1.0}},
     {0, 1, {0, 0, 0, 0, -1.0, 1.0}},
     {1, 1, {0, 0, 0, 0, -1.0, 1.0}},
@@ -28,7 +28,7 @@ void draw_cloth_shapes(char *arg)
     Solid *r;
 
     mtx_push();
-    for (r = D_2765D4; r->kind != 4; r++) {
+    for (r = cloth_test_shapes; r->kind != 4; r++) {
         mtx_load(base + r->bone * 0x30);
         switch (r->kind) {
         case 0: draw_shape_ball(&r->shape); break;

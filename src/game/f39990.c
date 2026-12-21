@@ -1,7 +1,7 @@
 /* FUNC 0x39990 0x50 */
 #include "window.h"
 
-extern Window *D_79F58[];
+extern Window *windows[];
 
 /* Chooses the line above. */
 void window_line_up(int idx)
@@ -10,7 +10,7 @@ void window_line_up(int idx)
 
     if (idx == -1)
         return;
-    p = D_79F58[idx];
+    p = windows[idx];
     if (p->top + p->chosen <= 0)
         return;
     if (p->chosen)

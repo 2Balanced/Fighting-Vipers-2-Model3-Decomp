@@ -53,7 +53,7 @@ DATA_AREAS = [(0x4EAC, 0x4EDC), (0x9EB0, 0x9FC0), (0x10B10, 0x10B20), (0x10E58, 
 # What they hold: (kind, count, comment, items to a line).
 DATA_LAYOUT = {
     0x4EAC: [("float", 12, "", 3)],
-    0x9EB0: [("word", 1, "bytes of the right answer, D_9EB4"), ("text", 1), ("zero", 3), ("word", 1, "bytes that go to the board, D_9F3C"),
+    0x9EB0: [("word", 1, "bytes of the right answer, security_text"), ("text", 1), ("zero", 3), ("word", 1, "bytes that go to the board, security_data"),
              ("hex", 130), ("zero", 2)],
     0x10B10: [("byte", 16)],
     0x10E58: [("word", 24), ("byte", 24), ("byte", 24), ("ptr", 4), ("ptr", 4), ("ptr", 12), ("hex", 20)],

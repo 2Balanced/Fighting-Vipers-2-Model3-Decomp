@@ -1,9 +1,9 @@
 /* FUNC 0x389A0 0x218 */
 #include "player.h"
 
-extern int D_11F04C, game_para_disp;
+extern int config_flags, game_para_disp;
 extern unsigned char survival_mode, who_plays, sub_mode;
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern void draw_fighter_names(void), draw_round_timer(void), draw_energy_bars(void), draw_total_time(void),
     draw_round_marks(void);
 extern void draw_stage_number(void), draw_survival_round(void), draw_survival_line(void),
@@ -16,7 +16,7 @@ extern void draw_shake_stick(unsigned char), erase_shake_stick(unsigned char);
    for. */
 void draw_fight_status(void)
 {
-    if ((D_11F04C & 0x80) || (game_para_disp & 0x2000))
+    if ((config_flags & 0x80) || (game_para_disp & 0x2000))
         return;
     if (game_para_disp & 1)
         draw_fighter_names();
@@ -60,11 +60,13 @@ void draw_fight_status(void)
     if (game_para_disp & 0x400)
         draw_round_number();
     if (sub_mode == 0xC) {
-        if ((D_7511C->mot_kind & 0x80) || D_7511C->mash_presses > 0 || (D_7511C->mot_kind & 0x18000) == 0x8000)
+        if ((player0_ptr->mot_kind & 0x80) || player0_ptr->mash_presses > 0 ||
+            (player0_ptr->mot_kind & 0x18000) == 0x8000)
             draw_shake_stick(0);
         else
             erase_shake_stick(0);
-        if ((D_75120->mot_kind & 0x80) || D_75120->mash_presses > 0 || (D_75120->mot_kind & 0x18000) == 0x8000)
+        if ((player1_ptr->mot_kind & 0x80) || player1_ptr->mash_presses > 0 ||
+            (player1_ptr->mot_kind & 0x18000) == 0x8000)
             draw_shake_stick(1);
         else
             erase_shake_stick(1);

@@ -42,8 +42,8 @@ func    fx15_move
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_296A0
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     lwz     r5, 0x6C(r14)
     btst    r5, 23                          # attack
@@ -59,8 +59,8 @@ func    fx15_move
     bl      fx15_take_entries
     bl      fx15_place_flashes
 .L_2965C:
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 16
     lwz     r5, 0x6C(r14)
     btst    r5, 23                          # attack
@@ -228,19 +228,19 @@ func    fx15_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_298DC
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx15_draw_flashes
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 16
     bl      fx15_draw_flashes
 .L_298DC:
     bl      restore_regs
     return
 
-# Draws up to 30 flashes: each shows the next model of the film D_127180, turned towards the
+# Draws up to 30 flashes: each shows the next model of the film fx15_film, turned towards the
 # camera, and ends at the -1 of the list. The films stand still while the game is stopped.
 func    fx15_draw_flashes
     enter
@@ -250,7 +250,7 @@ func    fx15_draw_flashes
     lbz     r6, 0(r29)
     btst    r6, 0
     beq     .L_29978
-    addr    r3, D_127180
+    addr    r3, fx15_film
     lbz     r4, 1(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -268,7 +268,7 @@ func    fx15_draw_flashes
     addi    r4, r4, 4
     stb     r4, 1(r29)
 .L_29958:
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -288,6 +288,6 @@ func    fx15_draw_flashes
 
 # A flash: one model a frame, ended by -1.
 # Used by fx15_draw_flashes.
-entry   D_127180
+entry   fx15_film
     .4byte  2596, 2596, 2597, 2597, 2594, 2594, 2595, 2595
     .4byte  -1, 0, 0, 0

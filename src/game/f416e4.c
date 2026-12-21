@@ -62,7 +62,7 @@ extern void event_voice_if();
 
 /* The commands in a motion's list, such as sounds and trails, by their number. run_events carries
    out those whose frame has come. */
-void (*D_2747C4[])(int, int, Event **) = {
+void (*event_routines[])(int, int, Event **) = {
     event_end, event_flip_mirror, event_lie_down, event_push, event_sound, event_status, event_no_status,
     event_flip_status, event_hurt, event_voice,
     event_unused_10, event_next_on_buttons, event_unused_12, event_no_status_foe, event_turning, event_shake,
@@ -82,6 +82,6 @@ void run_events(short k)
     Event *p = g->next_event;
 
     while (p != 0 && k >= p->at)
-        D_2747C4[p->kind](k, p->at, &p);
+        event_routines[p->kind](k, p->at, &p);
     g->next_event = p;
 }

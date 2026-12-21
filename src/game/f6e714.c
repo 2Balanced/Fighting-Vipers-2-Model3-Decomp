@@ -3,7 +3,7 @@ typedef struct {
     char to_start, to_continue;
 } Credits;
 
-extern Credits D_B2F07[];              /* in draw_coin_settings's rodata */
+extern Credits credit_pairs[];         /* in draw_coin_settings's rodata */
 extern char credit_to_start, credit_to_continue;
 
 /* CREDIT TO START and CREDIT TO CONTINUE go together: one of eleven pairs. The second byte of a
@@ -16,6 +16,6 @@ void change_credits_to_start(signed char a, signed char *p)
         *p = 10;
     else if (*p > 10)
         *p = 0;
-    credit_to_start = D_B2F07[*p].to_start;
-    credit_to_continue = D_B2F07[*p].to_continue;
+    credit_to_start = credit_pairs[*p].to_start;
+    credit_to_continue = credit_pairs[*p].to_continue;
 }

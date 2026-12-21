@@ -36,10 +36,10 @@ func    fx27_move
     bl      save_regs
     push    r14, r15
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx27_set_state
     addi    r29, r12, 4
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx27_set_state
     pop     r14, r15
     bl      restore_regs
@@ -89,16 +89,16 @@ func    fx27_draw
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2CD00
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx27_draw_light
     addi    r29, r12, 4
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx27_draw_light
 .L_2CD00:
     bl      restore_regs
     return
 
-# Draws the light, if there is one: the next model of D_12814C on the floor below the middle of
+# Draws the light, if there is one: the next model of fx27_film on the floor below the middle of
 # the body. The film ends at the -1 of the list and stands still while the game is stopped.
 func    fx27_draw_light
     enter
@@ -107,7 +107,7 @@ func    fx27_draw_light
     beq     .L_2CDA0
     btst    r6, 1
     beq     .L_2CDA0
-    addr    r3, D_12814C
+    addr    r3, fx27_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -143,7 +143,7 @@ func    fx27_draw_light
 
 # The light: one model a frame, ended by -1.
 # Used by fx27_draw_light.
-entry   D_12814C
+entry   fx27_film
     .4byte  3922, 3924, 3926, 3928, 3916, 3918, 3920, 3921
     .4byte  3914, 3915, 3923, 3925, 3927, 3929, 3917, 3919
     .4byte  3932, 3933, 3930, 3931, 3934, -1

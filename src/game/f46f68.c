@@ -6,7 +6,7 @@
 register Coli *cur asm("r12");
 
 extern float cage_height;
-extern const Vec3 D_A1780[4];
+extern const Vec3 wall_directions[4];
 extern float rsqrt_step2(float, float, float);
 extern float cos_angle(int), sin_angle(int);
 
@@ -45,7 +45,7 @@ void player_touch_wall(Player *p, Player *q)
         z = p->spd.z;
         d = x * x + z * z;
         out = cur->naiseki_wall;
-        n = D_A1780;
+        n = wall_directions;
         if (d > 0.0) {
             t = rsqrt_step2(d, 0.5f, 1.5f);
             x = x * t;

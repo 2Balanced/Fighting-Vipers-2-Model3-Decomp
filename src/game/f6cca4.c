@@ -4,17 +4,17 @@
 #include "book.h"
 #include "text.h"
 
-extern Settings D_120520;
+extern Settings bookkeep_assignment;
 extern unsigned char game_menu_cursor;
 extern unsigned char text_layer[];
 extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
 
-char D_2924AC[4] = "\034";
+char game_cursor_text[4] = "\034";
 
 /* The page GAME ASSIGNMENTS: place and text of its lines. */
-const TextLine D_B2740[] = {
+const TextLine game_menu_lines[] = {
     {25, 3, "GAME ASSIGNMENTS"},
     {22, 8, "MATCH COUNT(1P)"},
     {22, 9, "MATCH COUNT(VS)"},
@@ -33,13 +33,13 @@ const TextLine D_B2740[] = {
     {22, 36, "EXIT"},
 };
 
-char *D_2924B0[] = {"OFF", "ON "};
+char *off_on_texts[] = {"OFF", "ON "};
 
 /* The steps of the option DIFFICULTY. */
-char *D_2924B8[] = {"VERY EASY", "EASY     ", "NORMAL   ", "HARD     ", "VERY HARD"};
+char *difficulty_texts[] = {"VERY EASY", "EASY     ", "NORMAL   ", "HARD     ", "VERY HARD"};
 
 /* The countries of the option COUNTRY. */
-char *D_2924CC[] = {"JAPAN ", "U.S.A.", "EXPORT", "ASIA  "};
+char *country_texts[] = {"JAPAN ", "U.S.A.", "EXPORT", "ASIA  "};
 
 char *D_2924DC[] = {"JAPANESE", "AMERICAN"};
 
@@ -50,54 +50,54 @@ void draw_game_assignments(void)
     unsigned char i;
 
     clear_text_layer();
-    draw_text(D_2924AC, text_layer, 0x14, D_B2740[game_menu_cursor + 1].y, 0, 0);
+    draw_text(game_cursor_text, text_layer, 0x14, game_menu_lines[game_menu_cursor + 1].y, 0, 0);
     draw_text("SELECT WITH SERVICE BUTTON", text_layer, 0x12, 0x2D, 0, 0);
     draw_text("AND PRESS TEST BUTTON", text_layer, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 16; i++) {
-        draw_text(D_B2740[i].text, text_layer, D_B2740[i].x, D_B2740[i].y, 0, 0);
+        draw_text(game_menu_lines[i].text, text_layer, game_menu_lines[i].x, game_menu_lines[i].y, 0, 0);
         switch (i) {
         case 1:
-            sprintf(buf, "%d", D_120520.matches_1p);
+            sprintf(buf, "%d", bookkeep_assignment.matches_1p);
             break;
         case 2:
-            sprintf(buf, "%d", D_120520.matches_vs);
+            sprintf(buf, "%d", bookkeep_assignment.matches_vs);
             break;
         case 3:
-            sprintf(buf, "%d", D_120520.round_time_1p);
+            sprintf(buf, "%d", bookkeep_assignment.round_time_1p);
             break;
         case 4:
-            sprintf(buf, "%d", D_120520.round_time_vs);
+            sprintf(buf, "%d", bookkeep_assignment.round_time_vs);
             break;
         case 5:
-            sprintf(buf, "%s", D_2924B8[D_120520.difficulty]);
+            sprintf(buf, "%s", difficulty_texts[bookkeep_assignment.difficulty]);
             break;
         case 6:
-            sprintf(buf, "%d", D_120520.energy_1p);
+            sprintf(buf, "%d", bookkeep_assignment.energy_1p);
             break;
         case 7:
-            sprintf(buf, "%d", D_120520.energy_vs);
+            sprintf(buf, "%d", bookkeep_assignment.energy_vs);
             break;
         case 8:
-            sprintf(buf, "%s", D_2924B0[D_120520.advertise_sound]);
+            sprintf(buf, "%s", off_on_texts[bookkeep_assignment.advertise_sound]);
             break;
         case 9:
-            sprintf(buf, "%s", D_2924B0[D_120520.survival]);
+            sprintf(buf, "%s", off_on_texts[bookkeep_assignment.survival]);
             break;
         case 10:
-            sprintf(buf, "%s", D_2924CC[D_120520.country]);
+            sprintf(buf, "%s", country_texts[bookkeep_assignment.country]);
             break;
         case 11:
-            sprintf(buf, "%s", D_2924B0[D_120520.vs_finish]);
+            sprintf(buf, "%s", off_on_texts[bookkeep_assignment.vs_finish]);
             break;
         case 12:
-            if (D_120520.matches_vs > 2)
-                sprintf(buf, "%s", D_2924B0[D_120520.super_ko]);
+            if (bookkeep_assignment.matches_vs > 2)
+                sprintf(buf, "%s", off_on_texts[bookkeep_assignment.super_ko]);
             else
                 sprintf(buf, "-- ");
             break;
         case 13:
-            if (D_120520.country == 0)
-                sprintf(buf, "%s", D_2924B0[D_120520.bike_logo]);
+            if (bookkeep_assignment.country == 0)
+                sprintf(buf, "%s", off_on_texts[bookkeep_assignment.bike_logo]);
             else
                 sprintf(buf, "-- ");
             break;
@@ -105,6 +105,6 @@ void draw_game_assignments(void)
             sprintf(buf, "");
             break;
         }
-        draw_text(buf, text_layer, 0x28, D_B2740[i].y, 0, 0);
+        draw_text(buf, text_layer, 0x28, game_menu_lines[i].y, 0, 0);
     }
 }

@@ -8,111 +8,102 @@
 
     .section .rodata
 
-entry   D_11F020
+entry   window_count
     .4byte  97
 
 # Used by draw_fighter_if_shown, draw_fighter, fighter_flash, effects_draw, bookkeep_load_record, bookkeep_save_record and 39 more.
-entry   D_11F024
+entry   bookkeep
     .space  40
 
-entry   D_11F04C
+entry   config_flags
+    .space  328
+
+entry   coin_cnt1
     .space  4
 
-entry   D_11F050
-    .space  324
-
-entry   D_11F194
+entry   coin_cnt2
     .space  4
 
-entry   D_11F198
+entry   coin_credits
     .space  4
 
-entry   D_11F19C
+entry   service_credits
     .space  4
 
-entry   D_11F1A0
-    .space  4
-
-entry   D_11F1A4
+entry   credit1
     .space  1
 
-entry   D_11F1A5
-    .space  3
-
-entry   D_11F1A8
-    .space  1216
+entry   credit2
+    .space  1219
 
 # Used by bookkeep_load_rankings, bookkeep_save_rankings, init_bookkeep, draw_time_ranking,
 # name_cube_save, ranking_make_place and 1 more.
-entry   D_11F668
+entry   time_ranking
     .space  108
 
-entry   D_11F6D4
-    .space  4
-
-entry   D_11F6D8
-    .space  8
+entry   time_ranking_last
+    .space  12
 
 # Used by draw_best_times, name_entry_check, name_cube_save, name_entry_save.
-entry   D_11F6E0
+entry   best_times
     .space  128
 
 # Used by draw_survival_result, draw_survival_records, name_entry_check, name_cube_save,
 # name_entry_save.
-entry   D_11F760
+entry   survival_records
     .space  128
 
 # Used by bookkeep_load_vs_diagram, bookkeep_save_vs_diagram, init_bookkeep, count_vs_result,
 # draw_vs_diagram.
-entry   D_11F7E0
+entry   vs_diagram
     .space  3392
 
 # Used by apply_attack_hit, load_bookkeep_assignment, save_bookkeep_assignment, init_bookkeep_assignment, sound_test_step, win_cv_test and 21 more.
-entry   D_120520
+entry   bookkeep_assignment
     .space  32
 
-entry   D_120540
+entry   energy_1p
     .space  2
 
-entry   D_120542
+entry   energy_vs
     .space  2
 
-entry   D_120544
+entry   energy1
     .space  2
 
-entry   D_120546
+entry   energy2
     .space  2
 
-entry   D_120548
+entry   adv_time
     .space  2
-entry   D_12054A
+entry   svv_time
     .space  2
 
-entry   D_12054C
+entry   match_point_1p
     .space  1
 
-entry   D_12054D
+entry   match_point_vs
     .space  1
 
-entry   D_12054E
+entry   difficulty
     .space  2
 
-entry   D_120550
+entry   survival_kanou
     .space  4
 
-entry   D_120554
+entry   super_ko_option
     .space  1
 
-entry   D_120555
+entry   game_time_1p
     .space  1
 
-entry   D_120556
+entry   game_time_vs
     .space  1
 
-entry   D_120557
+entry   country
     .space  1
 
-entry   D_120558
+entry   vs_finish
     .space  4
 
 entry   D_12055C
@@ -122,7 +113,7 @@ entry   D_12055C
 # What the book-keeping record holds at the first start. "SEGA", 0x8221 and 0x312 are checked at every
 # start.
 # Used by init_bookkeep.
-entry   D_120568
+entry   default_bookkeep
     .ascii  "SEGA"; .2byte  33313, 786
     .4byte  0, 0, 0, 0, 0, 0, 0, 0
     .4byte  0, 0, 15, 0, 0, 0
@@ -174,7 +165,7 @@ entry   D_120568
 # The rankings at the first start: ten rows with time, fighter, 99 and initials, then the best time
 # and the longest row of wins with each fighter.
 # Used by init_bookkeep.
-entry   D_120BAC
+entry   default_rankings
     .4byte  0x5DC00; .byte   0, 11, 99, 0; .ascii  "H.K "
     .4byte  0x5DC00; .byte   0, 1, 99, 0; .ascii  "D.K "
     .4byte  0x5DC00; .byte   0, 7, 99, 0; .ascii  "SIN "
@@ -204,7 +195,7 @@ entry   D_120BAC
 
 # The game settings at the first start.
 # Used by init_bookkeep_assignment.
-entry   D_120D24
+entry   default_assignment
     .ascii  "SEGA"; .byte   0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0
         .byte   0, 0, 0, 0; .2byte  210, 210, 120, 120, 69, 180; .byte   2, 3, 2, 1, 0, 1, 0, 0, 1, 30
         .byte   45, 0, 0, 0, 1, 0
@@ -212,6 +203,6 @@ entry   D_120D24
 # What is added to the number of a cry for player 2: the fighter's second voice. KUHN and KUMA have
 # only one.
 # Used by event_voice, event_voice_if.
-entry   D_120D60
+entry   voice_offset_2p
     .4byte  256, 256, 256, 256, 256, 256, 256, 256
     .4byte  256, 256, 256, 256, 0, 0, 256, 0

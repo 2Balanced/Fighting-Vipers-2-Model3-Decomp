@@ -6,16 +6,16 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Settings D_120520;
-extern Bookkeeping D_11F024;
-extern Player *D_7511C, *D_75120, *winner_player, *loser_player;
+extern Settings bookkeep_assignment;
+extern Bookkeeping bookkeep;
+extern Player *player0_ptr, *player1_ptr, *winner_player, *loser_player;
 extern unsigned char irq_mask, board_switches, survival_stage_no, cpu_match_over, D_581694, D_581695,
     D_581696, D_581697, D_5816BC, main_mode, mode_request, stage_no, loaded_stage_no, entry_players;
 extern short sound_test_no;
 extern int model_count, D_580C80, frame_count, game_flags, game_frame_1p, game_frame_vs, adv_frame, svv_frame,
     cpu_difficulty, rounds_to_win, spare_damage, stage_draw_flags, main_mode_mask, debug_switches;
 extern float fog_scroll_atten, fog_scroll_density, stage_gravity, stage_x, stage_h, cage_height, coma_step;
-extern int mtx_stack_end[], pmg_stack_end[], D_8D11C[], CROM_MODEL_POLYGONS[], CROM_MODEL_FILES[];
+extern int mtx_stack_end[], pmg_stack_end[], stage_records[], CROM_MODEL_POLYGONS[], CROM_MODEL_FILES[];
 extern char CROM_REAL3D_DATA[];
 extern int check_timer0[], check_timer1[], check_timer2[];
 extern int *cur_stage, *mtx_stack_top, *pmg_stack_top, *model_poly_counts;
@@ -77,23 +77,23 @@ void game_main(void)
     loser_player = g2;
     g->chara = 1;
     g2->chara = 3;
-    g->energy_max = D_120520.energy_vs;
-    g2->energy_max = D_120520.energy_vs;
-    rounds_to_win = D_120520.matches_1p;
-    cpu_difficulty = D_120520.difficulty;
-    spare_damage = D_11F024.spare_damage;
-    frame_count = D_11F024.first_frame;
-    game_frame_1p = D_120520.round_time_1p << 6;
-    game_frame_vs = D_120520.round_time_vs << 6;
-    adv_frame = D_120520.adv_time << 6;
-    svv_frame = D_120520.svv_time << 6;
+    g->energy_max = bookkeep_assignment.energy_vs;
+    g2->energy_max = bookkeep_assignment.energy_vs;
+    rounds_to_win = bookkeep_assignment.matches_1p;
+    cpu_difficulty = bookkeep_assignment.difficulty;
+    spare_damage = bookkeep.spare_damage;
+    frame_count = bookkeep.first_frame;
+    game_frame_1p = bookkeep_assignment.round_time_1p << 6;
+    game_frame_vs = bookkeep_assignment.round_time_vs << 6;
+    adv_frame = bookkeep_assignment.adv_time << 6;
+    svv_frame = bookkeep_assignment.svv_time << 6;
     g->armor_flag = 0;
     g2->armor_flag = 0;
     player_set_armor_values();
     g = g2;
     player_set_armor_values();
-    g = D_7511C;
-    g2 = D_75120;
+    g = player0_ptr;
+    g2 = player1_ptr;
     keys_set_fighters();
     keys_set_objects();
     skeletons_set_tables();
@@ -112,13 +112,13 @@ void game_main(void)
     coin_init();
     loaded_stage_no = 0xFF;
     stage_no = 1;
-    cur_stage = D_8D11C;
+    cur_stage = &stage_records[1];
     stage_h = 0;
     stage_draw_flags = 0;
     survival_stage_no = 6;
     stage_x = 5.0f;
     cage_height = 2.7f;
-    if (D_120520.survival != 0)
+    if (bookkeep_assignment.survival != 0)
         game_flags |= 4;
     ramobj_reset();
     crom_bank(3);
@@ -131,8 +131,8 @@ void game_main(void)
     fill_word_block(check_timer0, 0x10, 0);
     fill_word_block(check_timer1, 0x10, 0);
     fill_word_block(check_timer2, 0x10, 0);
-    g = D_7511C;
-    g2 = D_75120;
+    g = player0_ptr;
+    g2 = player1_ptr;
     if (board_switches & 4)
         check_move_frames();
     for (;;) {

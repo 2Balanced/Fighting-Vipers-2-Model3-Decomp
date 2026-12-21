@@ -3,13 +3,13 @@
 
 register Task *cur asm("r12");
 
-extern int D_7511C;
+extern int player0_ptr;
 extern void player_load_cloth(int);
 extern void cloth0_step(void);
 
 /* The task "cloth0", first call: the cloth of the first fighter. */
 void cloth0(void)
 {
-    player_load_cloth(D_7511C);
+    player_load_cloth(player0_ptr);
     cur->routine = cloth0_step;
 }

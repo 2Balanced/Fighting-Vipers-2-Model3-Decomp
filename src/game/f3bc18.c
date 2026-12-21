@@ -1,6 +1,6 @@
 /* FUNC 0x3BC18 0xF0 */
 extern short text_layer[], layer_2[], layer_3[], layer_1[];
-extern int D_274640;
+extern int layer_2_requested;
 
 /* Puts a block of tiles (width, height, tiles) at (x, y) of a layer. */
 void draw_tiles(unsigned short *s, short color, short x, short y, short mode)
@@ -34,5 +34,5 @@ void draw_tiles(unsigned short *s, short color, short x, short y, short mode)
         p += 64;
     }
     if (mode == 2)
-        D_274640 = 1;
+        layer_2_requested = 1;
 }

@@ -71,19 +71,19 @@ table   D_10E58
     .byte   11, 11, 13, 13, 15, 15, 17, 17, 20, 20, 22, 22, 24, 24, 26, 26
     .byte   29, 29, 32, 34, 36, 38, 40, 42
 
-entry   D_10EE8
+entry   cpu_test_steps
     .4byte  cpu_rom_test_step
     .4byte  cpu_ram_test_title
     .4byte  cpu_ram_test_step
     .4byte  cpu_test_end
 
-entry   D_10EF8
+entry   video_test_steps
     .4byte  video_rom_test_step
     .4byte  video_ram_test_title
     .4byte  video_ram_test_step
     .4byte  video_test_end
 
-entry   D_10F08
+entry   clock_max
     .4byte  D_10F38
     .4byte  D_10F39
     .4byte  D_10F3A
@@ -91,7 +91,7 @@ entry   D_10F08
     .4byte  D_10F4A
     .4byte  D_10F4A
 
-entry   D_10F20
+entry   clock_min
     .4byte  D_10F49
     .4byte  D_10F47
     .4byte  D_10F47

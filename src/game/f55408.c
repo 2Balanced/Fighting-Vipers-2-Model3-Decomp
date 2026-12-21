@@ -3,7 +3,8 @@
 
 extern short half_angle(short);
 
-/* Moves half of the turn of each thigh about z to the hip above it (k_hip and momo in D_274AD0). */
+/* Moves half of the turn of each thigh about z to the hip above it (k_hip and momo in
+   bone_names). */
 void skeleton_split_hips(Node *n)
 {
     short t;

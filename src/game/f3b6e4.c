@@ -1,6 +1,6 @@
 /* FUNC 0x3B6E4 0x64 */
-extern short D_274670, D_274672, D_274674, D_274676;
-extern short D_274678, D_27467A, D_27467C, D_27467E;
+extern short layer_0_y, layer_0_x, layer_1_y, layer_1_x;
+extern short layer_2_y, layer_2_x, layer_3_y, layer_3_x;
 extern void tilemap_pack_scroll(void);
 
 /* Sets the scroll of all four layers to 0. */
@@ -8,13 +8,13 @@ void tilemap_reset_scroll(void)
 {
     short zero = 0;
 
-    D_274670 = zero;
-    D_274672 = zero;
-    D_274674 = zero;
-    D_274676 = zero;
-    D_274678 = zero;
-    D_27467A = zero;
-    D_27467C = zero;
-    D_27467E = zero;
+    layer_0_y = zero;
+    layer_0_x = zero;
+    layer_1_y = zero;
+    layer_1_x = zero;
+    layer_2_y = zero;
+    layer_2_x = zero;
+    layer_3_y = zero;
+    layer_3_x = zero;
     tilemap_pack_scroll();
 }

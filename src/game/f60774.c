@@ -4,10 +4,10 @@
 register Entry *cur asm("r12");
 
 extern int entry_timer;
-extern int D_279688[];
+extern int entry_decide_times[];
 
 /* Notes when the player has decided. */
 void entry_note_time(void)
 {
-    D_279688[cur->no] = entry_timer;
+    entry_decide_times[cur->no] = entry_timer;
 }

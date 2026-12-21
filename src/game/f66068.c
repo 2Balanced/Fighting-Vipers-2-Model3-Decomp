@@ -2,8 +2,8 @@
 /* RODATA 0xB1E38 */
 #include "camera.h"
 
-extern Camera *D_7515C;
-extern unsigned char D_2797A8;
+extern Camera *camera_ptr;
+extern unsigned char all_walls_shown;
 extern int arena_view_bits, knocked_pieces;
 extern void mtx_push(void), mtx_pop(void), pmg_push_state(void), pmg_pop_state(void);
 extern void mtx_translate(float, float, float), mtx_set_translate(float, float, float);
@@ -23,7 +23,7 @@ void hangar_draw_pieces(void)
     lx = 0.4697f;
     ly = -0.4839f;
     lz = 0.7205f;
-    if (D_2797A8 | (arena_view_bits & 0x20000000)) {
+    if (all_walls_shown | (arena_view_bits & 0x20000000)) {
         if (knocked_pieces & 1) {
             mtx_push();
             mtx_set_translate(-12.0f, 2.5f, 9.0f);
@@ -43,7 +43,7 @@ void hangar_draw_pieces(void)
             mtx_translate(0, 0, -6.4f);
             pmg_draw_model(0x701);
             mtx_pop();
-        } else if (D_7515C->cam_mode != 3) {
+        } else if (camera_ptr->cam_mode != 3) {
             pmg_draw_model(0x6BF);
         }
         if (knocked_pieces & 4) {
@@ -54,7 +54,7 @@ void hangar_draw_pieces(void)
             mtx_translate(0, 0, -6.4f);
             pmg_draw_model(0x701);
             mtx_pop();
-        } else if (D_7515C->cam_mode != 3) {
+        } else if (camera_ptr->cam_mode != 3) {
             pmg_draw_model(0x6BC);
         }
     }
@@ -69,7 +69,7 @@ void hangar_draw_pieces(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->cam_mode != 3) {
+    } else if (camera_ptr->cam_mode != 3) {
         pmg_draw_model(0x6BD);
     }
     if (knocked_pieces & 0x10) {
@@ -80,7 +80,7 @@ void hangar_draw_pieces(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->cam_mode != 3) {
+    } else if (camera_ptr->cam_mode != 3) {
         pmg_draw_model(0x6C0);
     }
     if (knocked_pieces & 0x20) {
@@ -91,7 +91,7 @@ void hangar_draw_pieces(void)
         mtx_translate(0, 0, -6.4f);
         pmg_draw_model(0x701);
         mtx_pop();
-    } else if (D_7515C->cam_mode != 3) {
+    } else if (camera_ptr->cam_mode != 3) {
         pmg_draw_model(0x6C1);
     }
     pmg_pop_state();

@@ -6,8 +6,8 @@ extern unsigned char board_switches, demo_show_light_axes;
 extern short demo_frame;
 extern Scene *demo_scene;
 extern Player *demo_fighter;
-extern float D_2928F0, D_2928F4, D_2928F8, D_2928FC;
-extern unsigned short D_292904, D_292906, D_292908;
+extern float demo_obj_scale, demo_obj_xpos, demo_obj_ypos, demo_obj_zpos;
+extern unsigned short demo_obj_xang, demo_obj_yang, demo_obj_zang;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_translate(float, float, float);
 extern void mtx_scale(float, float, float);
@@ -29,12 +29,13 @@ void demo_draw_things(void)
         mtx_push();
         mtx_identity();
         if (board_switches & 1) {
-            mtx_translate((*p)->pos.x + D_2928F4, (*p)->pos.y + D_2928F8, (*p)->pos.z + D_2928FC);
-            mtx_turn_z((*p)->zang + D_292904);
-            mtx_turn_y((*p)->yang + D_292906);
-            mtx_turn_x((*p)->xang + D_292908);
+            mtx_translate((*p)->pos.x + demo_obj_xpos, (*p)->pos.y + demo_obj_ypos,
+                          (*p)->pos.z + demo_obj_zpos);
+            mtx_turn_z((*p)->zang + demo_obj_xang);
+            mtx_turn_y((*p)->yang + demo_obj_yang);
+            mtx_turn_x((*p)->xang + demo_obj_zang);
             {
-                float s = (*p)->scale * D_2928F0;
+                float s = (*p)->scale * demo_obj_scale;
 
                 mtx_scale(s, s, s);
             }

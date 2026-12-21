@@ -1,17 +1,18 @@
 /* FUNC 0x390B0 0x78 */
 #include "task.h"
 
-extern int D_75164;
+extern int task_count;
 register Task *cur asm("r12");   /* current object, kept in r12 */
-extern Task *D_75108[];
-extern TaskSetup D_8CEF0[];
+extern Task *entry1_ptr[];
+extern TaskSetup task_setups[];
 
-/* Puts the routine, the flag and the number from the task list D_8CEF0 into every task's record. */
+/* Puts the routine, the flag and the number from the task list task_setups into every task's
+   record. */
 void tasks_init(void)
 {
-    Task **pp = D_75108;
-    TaskSetup *s = D_8CEF0;
-    int i, n = D_75164;
+    Task **pp = entry1_ptr;
+    TaskSetup *s = task_setups;
+    int i, n = task_count;
     int zero = 0;
 
     for (i = 0; i < n; i++, s++, pp++) {

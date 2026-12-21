@@ -5,10 +5,10 @@
 
 register Entry *cur asm("r12");
 
-extern Entry *D_75108;
-extern Entry *D_7510C;
-extern Player *D_7511C, *D_75120;
-extern Camera *D_7515C;
+extern Entry *entry1_ptr;
+extern Entry *entry2_ptr;
+extern Player *player0_ptr, *player1_ptr;
+extern Camera *camera_ptr;
 extern unsigned char match_winner, who_plays, match_no, survival_mode;
 extern unsigned char entry_players, smooth_paused;
 extern int mode_timer;
@@ -32,15 +32,15 @@ void shorten_lost_bonus(void)
 void entry_task(void)
 {
     entry_players = 0;
-    if (D_75108->flag & 7)
+    if (entry1_ptr->flag & 7)
         entry_players = 1;
-    if (D_7510C->flag & 7)
+    if (entry2_ptr->flag & 7)
         entry_players |= 2;
-    D_7515C->cam_mode = 0;
+    camera_ptr->cam_mode = 0;
     if (cur->no == 0)
-        D_7511C->pose_no = 0;
+        player0_ptr->pose_no = 0;
     else
-        D_75120->pose_no = 0;
+        player1_ptr->pose_no = 0;
     cur->routine = entry_step;
     smooth_paused = 1;
     entry_init();

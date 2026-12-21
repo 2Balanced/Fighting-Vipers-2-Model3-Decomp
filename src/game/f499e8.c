@@ -7,12 +7,12 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char D_A1A28[];
+extern unsigned char walls_behind[];
 extern float cos_angle(int), sin_angle(int);
 extern int set_motion(unsigned short);
 extern unsigned char player_hold_guard(void);
 
-float D_2749DC = 0.12;
+float wal_gu_mul = 0.12;
 
 /* Action 15 (GUARD): an attack has hit the guard; the fighter is pushed back and can't act for a
    while. With a wall close behind, the opponent slides back too. */
@@ -25,15 +25,15 @@ void act_guarded_hit(void)
     int f;
     double step;
 
-    if ((g->near & D_A1A28[(g->gyang >> 12) & 0xF]) && (*p & 0x20000)) {
+    if ((g->near & walls_behind[(g->gyang >> 12) & 0xF]) && (*p & 0x20000)) {
         float c, s;
 
         *p &= ~0x20000;
         c = sin_angle(g2->en_dir_yang);
         s = cos_angle(g2->en_dir_yang);
         g2->wgu_timer = 0xC;
-        g2->wgu_spdx = -c * D_2749DC;
-        g2->wgu_spdz = s * D_2749DC;
+        g2->wgu_spdx = -c * wal_gu_mul;
+        g2->wgu_spdz = s * wal_gu_mul;
     }
     n = g->down_counter;
     st = g->step;

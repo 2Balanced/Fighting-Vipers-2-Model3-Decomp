@@ -15,9 +15,11 @@ extern void mtx_load(float *);
 extern void transform_point_store(float *, float, float, float);
 
 /* The two parts of the body each weapon trail hangs between: twelve pairs. */
-unsigned char D_2750E8[] = {10, 11, 6, 7, 9, 10, 5, 6, 21, 23, 16, 18, 20, 21, 15, 16, 13, 3, 11, 26, 7, 24, 0, 0};
+unsigned char trail_parts[] = {10, 11, 6, 7, 9, 10, 5, 6, 21, 23, 16, 18, 20, 21, 15, 16, 13, 3, 11, 26, 7,
+    24, 0, 0};
 /* The same for a fighter who is mirrored. */
-unsigned char D_275100[] = {6, 7, 10, 11, 5, 6, 9, 10, 16, 18, 21, 23, 15, 16, 20, 21, 13, 3, 7, 24, 11, 26, 0, 0};
+unsigned char trail_parts_mirrored[] = {6, 7, 10, 11, 5, 6, 9, 10, 16, 18, 21, 23, 15, 16, 20, 21, 13, 3, 7,
+    24, 11, 26, 0, 0};
 
 /* Starts trail n of a fighter for a frames; p and q are the places of its two edges on their
    bones. */
@@ -39,9 +41,9 @@ void trail_start(int n, unsigned char a, float *p, float *q)
         r->edge2[i] = q[i];
     }
     if (!(g->flag & 0x2000000))
-        t = D_2750E8;
+        t = trail_parts;
     else
-        t = D_275100;
+        t = trail_parts_mirrored;
     ramobj_load(&trail_objects[k][n], 0xD6F, trail_memory[k][n]);
     mtx_push();
     m = g->mtx[0];

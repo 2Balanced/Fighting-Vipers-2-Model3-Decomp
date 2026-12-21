@@ -2,10 +2,10 @@
 /* Strength of the computer player
 
    The level by difficulty (VERY EASY to VERY HARD) and by the number of the match. What a level
-   means is in D_82F88 (cpu.s). */
+   means is in cpu_levels (cpu.s). */
 
 /* By difficulty and by the number of the match. */
-const signed char D_B1890[][10] = {
+const signed char cpu_levels_by_match[][10] = {
     {0, 1, 3, 4, 6, 7, 9, 27, 25, 30},
     {1, 3, 5, 7, 9, 11, 13, 28, 27, 30},
     {2, 6, 8, 10, 13, 15, 18, 30, 28, 30},

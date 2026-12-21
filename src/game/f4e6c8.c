@@ -6,7 +6,7 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_274A00, D_274A04;
+extern float reendir_gnd, facing_dist;
 extern float sqrt_fast(float);
 extern int atan2_angle(float, float);
 extern int facing_flags(int, short);
@@ -15,9 +15,9 @@ extern void set_foe_blow_kind(int, int, short, float);
 extern void set_answer_info(void), start_answer_throw(void);
 extern void set_throw_flags(int, int, int, short), set_air_throw_flags(int, int, int, short);
 
-float D_2749F4 = 1.4;
-float D_2749F8 = 0.01;
-float D_2749FC = 0.4;
+float foe_run_dist = 1.4;
+float recalc_dist = 0.01;
+float reendir_air = 0.4;
 
 /* Where the opponent is, seen from the fighter, and what can be done to the other one. */
 void player_set_foe_info(void)
@@ -35,17 +35,17 @@ void player_set_foe_info(void)
     short ang;
     float d = (x2 - x1) * (x2 - x1) + (z2 - z1) * (z2 - z1);
 
-    if (d > D_2749F8)
+    if (d > recalc_dist)
         g->en_dist = dist = sqrt_fast(d);
     ang = -atan2_angle(z1 - z2, x1 - x2);
     if ((f1 ^ f2) & 0x8000000) {
-        if (dist >= D_2749FC)
+        if (dist >= reendir_air)
             g->en_dir_yang = ang;
     } else {
-        if (dist >= D_274A00)
+        if (dist >= reendir_gnd)
             g->en_dir_yang = ang;
     }
-    if (dist >= D_274A04 || !((f1 | f2) & 0x8000000))
+    if (dist >= facing_dist || !((f1 | f2) & 0x8000000))
         r = facing_flags(r, ang);
     else
         r |= g->en_flag & 0xC0800000;
@@ -64,7 +64,7 @@ void player_set_foe_info(void)
         r |= 0x20000000;
     else if (r < 0)
         r |= 0x20000000;
-    else if (g->en_dist > D_2749F4) {
+    else if (g->en_dist > foe_run_dist) {
         if (g->coli_touch == 0)
             r |= 0x20000000;
     }

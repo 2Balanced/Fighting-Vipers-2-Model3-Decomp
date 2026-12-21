@@ -8,7 +8,7 @@ register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int jtag_other_chips;
-extern char *D_1104A8;
+extern char *video_chips_text;
 extern int jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
@@ -21,7 +21,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu for the video memory, ended by 0. */
-char *D_2742C0[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
+char *video_memory_items[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
 /* The test of the video memory. */
 void test_video_memory(int *m, int mode)
@@ -41,7 +41,7 @@ void test_video_memory(int *m, int mode)
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = next_test_value("Video Mem Test Menu", D_2742C0);
+            k = next_test_value("Video Mem Test Menu", video_memory_items);
         if (k != 0)
             break;
         title = "VM Quick Test";
@@ -204,6 +204,6 @@ void test_video_memory(int *m, int mode)
         } else {
             str_copy(msg[0], 0);
         }
-        show_error(r, D_1104A8, msg);
+        show_error(r, video_chips_text, msg);
     }
 }

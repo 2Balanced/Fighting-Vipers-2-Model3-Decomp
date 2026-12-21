@@ -2,10 +2,10 @@
 #include "scene.h"
 
 extern Scene *demo_scene;
-extern unsigned short heli_main_rotor, heli_tail_rotor, D_29290A, D_29290C;
+extern unsigned short heli_main_rotor, heli_tail_rotor, heli_main_speed, heli_tail_speed;
 extern unsigned char demo_cut_no;
 extern short demo_frame;
-extern Object *D_274DB4[8];
+extern Object *moving_objects[8];
 extern void object_make_pose(Object *p);
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_load(void *);
@@ -18,12 +18,12 @@ void demo_draw_objects(void)
     Scene *sc = demo_scene;
     int i;
 
-    heli_main_rotor += D_29290A;
-    heli_tail_rotor += D_29290C;
+    heli_main_rotor += heli_main_speed;
+    heli_tail_rotor += heli_tail_speed;
     if (sc->fighter == 5 && demo_cut_no == 2)
         return;
     for (i = 0; i < 8; i++) {
-        Object *p = D_274DB4[i];
+        Object *p = moving_objects[i];
         short *m;
         float s;
 

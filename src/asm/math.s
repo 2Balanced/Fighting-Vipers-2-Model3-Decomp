@@ -59,7 +59,7 @@ func    sincos_angle
 .L_2798:
     blr
 
-# Sine in f1 and cosine in f2 of the angle f1 in radians, by the polynomial D_110798.
+# Sine in f1 and cosine in f2 of the angle f1 in radians, by the polynomial sincos_coeffs.
 func    sincos_float
     enter
     addi    r1, r1, -32
@@ -74,7 +74,7 @@ func    sincos_float
     bl      mtx_push
     addi    r1, r1, -16
     mfcr    r9
-    addr    r10, D_110798
+    addr    r10, sincos_coeffs
     lfdu    f20, 8(r10)
     lfdu    f21, 8(r10)
     lfdu    f22, 8(r10)
@@ -216,7 +216,7 @@ func    asin_angle
 
 # Arctangent of f1 as an angle in r3.
 func    atan_angle
-    addr    r4, D_110760
+    addr    r4, atan_angle_consts
     lfs     f3, FLT_1(0)
     fabs    f2, f1
     frsp    f1, f1
@@ -378,8 +378,8 @@ func    atan2_float
     pushf   f12
     mfcr    r10
     mflr    r9
-    getf    f12, D_110814                   # 0.7853982
-    addr    r3, D_110828
+    getf    f12, quarter_pi_single          # 0.7853982
+    addr    r3, atan_coeffs
     lfd     f12, -8(r3)
     frsp    f3, f1
     mcrfs   cr2, cr3
@@ -456,7 +456,7 @@ func    atan2_float
 # The arctangent of f1, at most 1, for atan2_float: one polynomial divided by another.
 func    atan_poly
     fmul    f9, f1, f1
-    addr    r3, D_110820
+    addr    r3, quarter_pi
     lfdu    f2, 8(r3)
     lfdu    f3, 8(r3)
     lfdu    f4, 8(r3)
@@ -638,7 +638,7 @@ func    rotate_2d
 
 # Returns a counter of the book-keeping record and adds one to it.
 func    next_play_count
-    addr    r5, D_11F024
+    addr    r5, bookkeep
     lwz     r3, 0x38(r5)
     addi    r4, r3, 1
     stw     r4, 0x38(r5)
@@ -718,7 +718,7 @@ entry   lbl_3100
     .data
 
 # Used by atan_angle.
-entry   D_110760
+entry   atan_angle_consts
     .float  1.0; .byte   0, 0, 0, 0
     .float  1.9267766; .byte   102, 127, 59, 205
     .float  2.142699; .byte   84, 68, 45, 24
@@ -728,7 +728,7 @@ entry   D_110760
     .float  1.9303368; .byte   101, 43, 130, 254
 
 # Used by sincos_float.
-entry   D_110798
+entry   sincos_coeffs
     .2byte  32640, 0, 0, 0; .float  1.8213495; .2byte  21572, 11343; .float  1.5364909
         .2byte  -6619, 4639
     .2byte  16260, 26300, 26313, -31443; .float  0.699908; .2byte  15031, 8252; .float  0.41606927
@@ -744,15 +744,15 @@ entry   D_110810
     .float  16384.0
 
 # Used by atan2_float.
-entry   D_110814
+entry   quarter_pi_single
     .float  0.7853982, 0.0, 0.0
 
 # Used by atan_poly.
-entry   D_110820
+entry   quarter_pi
     .2byte  16361, 8699, 21572, 11544
 
 # Used by atan2_float.
-entry   D_110828
+entry   atan_coeffs
     .float  1.5494153; .2byte  13034, -30769
     .float  2.3581889; .2byte  2567, 29439
     .float  2.858433; .2byte  6999, 2419

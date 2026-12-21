@@ -4,7 +4,7 @@ typedef struct {
     unsigned short y;
 } Place;
 
-extern unsigned char D_279638[];
+extern unsigned char shake_stick_steps[];
 extern void erase_picture(int, int, int, int);
 
 /* Takes the stick of side idx away. */
@@ -13,5 +13,5 @@ void erase_shake_stick(unsigned char idx)
     Place tbl[2] = {{5, 9}, {53, 9}};
 
     erase_picture(0x5f, tbl[idx].x, tbl[idx].y, 0);
-    D_279638[idx] = 0;
+    shake_stick_steps[idx] = 0;
 }

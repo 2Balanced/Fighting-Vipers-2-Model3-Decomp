@@ -10,14 +10,14 @@ typedef struct {
 
 register Player *g asm("r14");
 
-extern Chara *D_7F9CC[];
+extern Chara *chara_records[];
 extern unsigned char board_switches;
 extern void player_set_hand(Chara *, HandPose *, short *, int *);
 
 /* Puts in the models of both hands. */
 void player_set_hands(void)
 {
-    Chara *e = D_7F9CC[g->chara];
+    Chara *e = chara_records[g->chara];
     unsigned int k = (g->armor_flag >> 2) & 1;
     HandPose *a = &g->hands[0];
     HandPose *b = &g->hands[1];

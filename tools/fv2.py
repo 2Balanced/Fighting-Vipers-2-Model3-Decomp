@@ -180,7 +180,7 @@ def read_names():
 
 def address(name, names):
     """Where a name lies: as the lists say, or as a name made from the address says itself
-    (D_29284C, F_67900). None when neither knows."""
+    (D_279632, F_67900). None when neither knows."""
     if name in names:
         return names[name]
     m = re.fullmatch(r"[DF]_([0-9A-Fa-f]+)", name)

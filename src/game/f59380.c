@@ -1,7 +1,7 @@
 /* FUNC 0x59380 0x64 */
 #include "cloth.h"
 
-/* One weather (D_110FB8 in src/asm/stage.s). */
+/* One weather (wind_settings in src/asm/stage.s). */
 typedef struct {
     float air_reg;                      /* 0x0 */
     float cycle, bias, ratio;           /* 0x4 */
@@ -9,15 +9,15 @@ typedef struct {
     unsigned short xang, yang;          /* 0x1C */
 } WindSettings;                         /* 0x20 */
 
-extern WindSettings D_110FB8[];
-extern Wind *D_75130;
+extern WindSettings wind_settings[];
+extern Wind *osage_ptr;
 
 /* Sets the wind block from entry i of a table. The entry is indexed again for each field: with a pointer to
    it the index would be computed first. */
 void set_wind(int i)
 {
-    WindSettings *t = D_110FB8;
-    Wind *d = D_75130;
+    WindSettings *t = wind_settings;
+    Wind *d = osage_ptr;
 
     d->air_reg = t[i & 0xFF].air_reg;
     d->cycle = t[i & 0xFF].cycle;

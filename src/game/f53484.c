@@ -9,7 +9,7 @@ register Player *g asm("r14");
 extern unsigned char board_switches, sko_state, half_frame_poses, smooth_off, before_coma, after_coma_default,
     smooth_wait;
 extern int main_mode_mask, sub_mode_mask, debug_switches;
-extern int D_AB414[];
+extern int tokio_joints[];
 extern Vec3 scratch_vec;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void), player_turn_pedals(void),
     player_turn_wheels(void), fade_to_step(void), fade_from_step(void), weapon_make_pose(void);
@@ -60,7 +60,7 @@ void player_make_pose(void)
     if (g->mot_kind2 & 0x8000000)
         q = (int)g->joints;
     else
-        q = (int)D_AB414;
+        q = (int)tokio_joints;
     m = g->mot_kind;
     if (!(board_switches & 1)) {
         if (((main_mode_mask & 0x3000000) && !(sub_mode_mask & 0x2000)) ||

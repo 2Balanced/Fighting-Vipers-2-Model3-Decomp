@@ -1,10 +1,10 @@
 /* FUNC 0x6D224 0x70 */
-extern signed char D_120556;
+extern signed char game_time_vs;
 
 /* ROUND TIME(VS): 20 to 60 seconds in steps of five. */
 void change_round_time_vs(signed char dir)
 {
-    signed char v = D_120556;
+    signed char v = game_time_vs;
 
     if (dir) {
         v += 5;
@@ -15,5 +15,5 @@ void change_round_time_vs(signed char dir)
         if (v <= 19)
             v = 60;
     }
-    D_120556 = v;
+    game_time_vs = v;
 }

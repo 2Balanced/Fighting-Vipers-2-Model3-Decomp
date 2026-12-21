@@ -1,12 +1,12 @@
 /* DATA 0x274414 */
 /* Colours of some 2D pictures
 
-   Colours have 15 bits, five each for red, green and blue. While D_274634 is 1, tilemap_send
-   loads the pictures and colours of the state the game is in. */
+   Colours have 15 bits, five each for red, green and blue. While tile_colors_requested is 1,
+   tilemap_send loads the pictures and colours of the state the game is in. */
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 
-Colour D_274414[] = {
+Colour adv_tile_colors[] = {
     0xFFFF, 0x0000, 0x0840, 0x1080, 0x18C0, 0x2100, 0x2940, 0x3180, 0x39C0, 0x4200, 0x4620,
     0x4E60, 0x56A0, 0x5EE0, 0x6720, 0x6F60, 0x77A0, 0x7FE0, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -34,6 +34,6 @@ Colour D_274414[] = {
     0x25EF, 0x3508, 0x4800, 0x03FF, 0x02FC, 0x01F8, 0x0114, 0x0010,
 };
 
-unsigned int D_274634 = 0;
+unsigned int tile_colors_requested = 0;
 
-int D_274638 = 0;
+int fight_tiles_requested = 0;

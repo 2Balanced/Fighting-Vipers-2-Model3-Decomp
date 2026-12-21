@@ -3,10 +3,10 @@
 #include "task.h"
 #include "window.h"
 
-extern int D_75164;
-extern Task *D_8CEFC[][6];
-extern TaskSetup D_8CEF0[];
-extern char *D_27436C[2];
+extern int task_count;
+extern Task *task_works[][6];
+extern TaskSetup task_setups[];
+extern char *task_enable_names[2];
 extern unsigned char text_layer[];
 extern int sprintf(char *, const char *, ...);
 extern void str_pad(char *, unsigned int);
@@ -21,13 +21,13 @@ void window_draw_task_times(Window *p, int a, char *s)
     Task *o;
     char *t;
 
-    for (i = 0; i < D_75164; i++) {
-        o = D_8CEFC[i][0];
+    for (i = 0; i < task_count; i++) {
+        o = task_works[i][0];
         if (o->flag & 1)
-            t = D_27436C[1];
+            t = task_enable_names[1];
         else
-            t = D_27436C[0];
-        sprintf(s + 2, "%s", D_8CEF0[i].name);
+            t = task_enable_names[0];
+        sprintf(s + 2, "%s", task_setups[i].name);
         sprintf(buf, " %s %5d%5d%5d", t, o->time, o->average, o->longest);
         str_pad(s, p->w);
         str_ncopy(s + 0xA, buf, p->w);

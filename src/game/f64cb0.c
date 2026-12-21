@@ -2,7 +2,7 @@
 /* RODATA 0xB1CF8 */
 #include "stage.h"
 
-extern Floor D_B1A38[];
+extern Floor arena_floors[];
 extern unsigned char stage_no;
 extern float arena_scale;
 
@@ -16,7 +16,7 @@ extern void mtx_pop(void);
 /* Draws the floor. */
 void arena_draw_floor(void)
 {
-    if (D_B1A38[stage_no].floor >= 0) {
+    if (arena_floors[stage_no].floor >= 0) {
         mtx_push();
         switch (stage_no) {
         case 1:
@@ -29,7 +29,7 @@ void arena_draw_floor(void)
         }
         mtx_scale_x(arena_scale);
         mtx_scale_z(arena_scale);
-        pmg_draw_model(D_B1A38[stage_no].floor);
+        pmg_draw_model(arena_floors[stage_no].floor);
         mtx_pop();
     }
 }

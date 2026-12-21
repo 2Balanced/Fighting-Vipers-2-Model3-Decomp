@@ -279,12 +279,12 @@ func    pmg_end_list
     stwbrx  r3, r2, r0
     blr
 
-# Fills all 800 nodes of the display list, from word 0x800B40 on, with the empty one at D_110A7C.
-# The first one is the next to be used again (pmg_next_node).
+# Fills all 800 nodes of the display list, from word 0x800B40 on, with the empty one at
+# empty_node. The first one is the next to be used again (pmg_next_node).
 func    pmg_clear_nodes
     addi    r1, r1, -48
     mr      r5, r1
-    addr    r3, D_110A7C
+    addr    r3, empty_node
     mr      r2, r3
     mr      r10, r5
     li      r9, 10
@@ -682,7 +682,7 @@ func    pmg_store_rot_jump
 
 # The empty node.
 # Used by pmg_clear_nodes.
-entry   D_110A7C
+entry   empty_node
     .4byte  6, 0, 0, 0, 0, 0, 0
     .2byte  1024, 0, 256, 0, 32767, 32767
     .float  1.0, 0.0, 0.0, 0.0, 1.0, 0.0

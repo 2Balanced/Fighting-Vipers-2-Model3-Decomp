@@ -4,13 +4,13 @@
 
 register Player *g asm("r14");
 
-extern Coli *D_75124;
+extern Coli *coli_ptr;
 extern void aim_speed_at_foe(void);
 
 /* Aims the jump off the wall at the opponent, unless the two touch. */
 void wall_jump_aim(void)
 {
-    Coli *p = D_75124;
+    Coli *p = coli_ptr;
 
     if (!(g->sankaku_stat & 0x10000)) {
         if (p->coli_count_r + p->old_coli_count != 0)

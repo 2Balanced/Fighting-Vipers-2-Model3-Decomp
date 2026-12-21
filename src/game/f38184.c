@@ -1,13 +1,13 @@
 /* FUNC 0x38184 0x168 */
 /* RODATA 0xA0FE0 */
-extern unsigned char D_120557;
+extern unsigned char country;
 extern unsigned char text_layer[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 
 /* Main mode WARNING_DSP: the warning that the game is for Japan only. */
 void game_disp_warning(void)
 {
-    if (D_120557 == 0) {
+    if (country == 0) {
         draw_text("          W  A  R  N  I  N  G", text_layer, 0xA, 0xA, 0, 0);
         draw_text("THIS GAME IS TO BE USED ONLY IN JAPAN.", text_layer, 0xA, 0xE, 0, 0);
         draw_text("EXPORT,SALES,DISTRIBUTION AND/OR", text_layer, 0xA, 0x11, 0, 0);

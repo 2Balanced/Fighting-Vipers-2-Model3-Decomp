@@ -5,7 +5,7 @@
    which of its values change their sign (1 for x, 2 for y, 4 for z). */
 
 /* Pairs that exchange their angles: the two bones and which angles change their sign. */
-int D_274ED8[] = {
+int mirror_angle_pairs[] = {
     26, 11, 3,
     27, 12, 3,
     28, 13, 3,
@@ -23,7 +23,7 @@ int D_274ED8[] = {
 };
 
 /* Pairs that exchange their places: the two bones and which values change their sign. */
-int D_274F80[] = {
+int mirror_place_pairs[] = {
     0, 0, 1,
     1, 1, 1,
     4, 4, 1,
@@ -33,6 +33,6 @@ int D_274F80[] = {
     58, 49, 1,
 };
 
-int D_274FD4 = 1;
+int mirror_weapon_signs = 1;
 
-float D_274FD8 = 0.625;
+float smooth_limit = 0.625;

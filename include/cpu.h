@@ -28,7 +28,7 @@ typedef struct {
     unsigned char ukemi;                /* 0x7 */
 } CpuRates;                             /* 0x8 */
 
-/* One of the 32 strengths (D_82F88). */
+/* One of the 32 strengths (cpu_levels). */
 typedef struct {
     CpuWaits wait;                      /* 0x0 */
     char pad6[0x8 - 0x6];

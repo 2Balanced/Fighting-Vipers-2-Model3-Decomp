@@ -91,12 +91,12 @@ What follows from that order:
   address; `Bookkeeping *b = &D; b->left[0]` gives base + offset kept across
   calls (draw_adv_credits).
 - Globals that are plain scalars stay known across stores through struct pointers:
-  `D_75130->x = …;` ten times loads D_75130 once (set_wind).
+  `osage_ptr->x = …;` ten times loads osage_ptr once (set_wind).
 - `lis/addi` of a table, `lis` of a global, then the index (`rlwinm`), then the
   global's `lwz`: the table sits in a local pointer and the whole index is written
   out for each field, `t[i & 0xFF].x` (set_wind). With `s = &T[i & 0xFF]` the index
   comes first.
-- `D_27967C[o->b8] = D_27967C[o->b8];` stays as load and store (entry_move_cursor).
+- `entry_kept_cursors[o->b8] = entry_kept_cursors[o->b8];` stays as load and store (entry_move_cursor).
 - A copy that survives and stands before the branch is a value that passed
   through a change of width or sign: `unsigned short u = x; short px = u;`
   (draw_slide_line, draw_slide_number, player_jump_frames), `unsigned char x = g->b &

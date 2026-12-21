@@ -35,12 +35,12 @@ func    fx34_init
     bdnz    .L_2F010
     li      r3, 0
     putb    r3, fx34_step
-    getf    f1, D_128930                    # -0.53713
-    getf    f2, D_128934                    # -0.42576
-    getf    f3, D_128938                    # 1.04963
-    getf    f4, D_12893C                    # -0.54835
-    getf    f5, D_128940                    # -0.39239
-    getf    f6, D_128944                    # 1.05106
+    getf    f1, fx34_object_1_x             # -0.53713
+    getf    f2, fx34_object_1_y             # -0.42576
+    getf    f3, fx34_object_1_z             # 1.04963
+    getf    f4, fx34_object_2_x             # -0.54835
+    getf    f5, fx34_object_2_y             # -0.39239
+    getf    f6, fx34_object_2_z             # 1.05106
     stfs    f1, 8(r12)
     stfs    f2, 0xC(r12)
     stfs    f3, 0x10(r12)
@@ -61,7 +61,7 @@ func    fx34_init
     sth     r8, 0x2A(r12)
     li      r3, 0
     putb    r3, fx34_fading
-    getf    f6, D_128948                    # 0.3
+    getf    f6, fx34_fade_default           # 0.3
     putf    f6, sko_picture_fade
     bl      restore_regs
     return
@@ -98,8 +98,8 @@ func    fx34_move_pieces
     bne-    .L_2F134
     return
 
-# If the piece r29 isn't under way: starts it at -25, 16, -115.7 with a random speed. D_128AB0 has
-# the number of frames each one lives.
+# If the piece r29 isn't under way: starts it at -25, 16, -115.7 with a random speed.
+# fx34_piece_times has the number of frames each one lives.
 func    fx34_start_piece
     enter
     lhz     r3, 0(r29)
@@ -107,14 +107,14 @@ func    fx34_start_piece
     bne     .L_2F1C4
     ori     r3, r3, 0x1
     sth     r3, 0(r29)
-    addr    r4, D_128AB0
+    addr    r4, fx34_piece_times
     lbzx    r5, r4, r16
     stb     r5, 2(r29)
     li      r3, 0
     stb     r3, 3(r29)
-    getf    f1, D_12894C                    # -25.0
-    getf    f2, D_128950                    # 16.0
-    getf    f3, D_128954                    # -115.7
+    getf    f1, fx34_piece_x                # -25.0
+    getf    f2, fx34_piece_y                # 16.0
+    getf    f3, fx34_piece_z                # -115.7
     stfs    f1, 4(r29)
     stfs    f2, 8(r29)
     stfs    f3, 0xC(r29)
@@ -165,7 +165,7 @@ func    fx34_move_piece
     addi    r4, r3, 1
     stb     r4, 3(r29)
     itof    f8, r3
-    getf    f7, D_128964                    # -0.0005
+    getf    f7, fx34_piece_gravity          # -0.0005
     fmadds  f9, f7, f8, f5
     stfs    f9, 0x14(r29)
     fadds   f2, f2, f9
@@ -207,11 +207,11 @@ func    fx34_run_film
     sth     r4, 0(r12)
     return
 
-# Runs the routine of the present step (D_12896C, by fx34_step) and counts the frames. In the
-# frames 10, 50 and 150 there is the sound MountainExplo.
+# Runs the routine of the present step (fx34_move_steps, by fx34_step) and counts the frames. In
+# the frames 10, 50 and 150 there is the sound MountainExplo.
 func    fx34_run_step
     enter
-    addr    r3, D_12896C
+    addr    r3, fx34_move_steps
     getb    r4, fx34_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
@@ -241,11 +241,12 @@ func    fx34_run_step
 .L_2F468:
     return
 
-# The first step, 70 frames: the two objects turn about Z, from their first angles in D_128A80 and
-# D_128A98 towards the second. At its end there is the sound TRex.
+# The first step, 70 frames: the two objects turn about Z, from their first angles in
+# fx34_object_1_angles and fx34_object_2_angles towards the second. At its end there is the sound
+# TRex.
 func    fx34_turn_step_1
     enter
-    addr    r3, D_128A80
+    addr    r3, fx34_object_1_angles
     lhz     r4, 0(r3)
     lhz     r5, 2(r3)
     lha     r6, 4(r3)
@@ -256,7 +257,7 @@ func    fx34_turn_step_1
     lhz     r21, 0x24(r12)
     bl      fx34_turn_by_part
     sth     r6, 0x24(r12)
-    addr    r3, D_128A98
+    addr    r3, fx34_object_2_angles
     lhz     r4, 0(r3)
     lhz     r5, 2(r3)
     lha     r6, 4(r3)
@@ -278,9 +279,11 @@ func    fx34_turn_step_1
     return
 
 # The second step, 50 frames: the two objects turn on, from the second angles towards the third.
+# The second of the three angles it loads from byte 7 instead of 8; fx34_turn_by_part only uses the
+# one about Z.
 func    fx34_turn_step_2
     enter
-    addr    r3, D_128A80
+    addr    r3, fx34_object_1_angles
     lhz     r4, 6(r3)
     lhz     r5, 7(r3)
     lha     r6, 0xA(r3)
@@ -291,7 +294,7 @@ func    fx34_turn_step_2
     lhz     r21, 0x24(r12)
     bl      fx34_turn_by_part
     sth     r6, 0x24(r12)
-    addr    r3, D_128A98
+    addr    r3, fx34_object_2_angles
     lhz     r4, 6(r3)
     lhz     r5, 7(r3)
     lha     r6, 0xA(r3)
@@ -314,7 +317,7 @@ func    fx34_turn_step_2
 # it the fading begins; fx34_fading becomes 1.
 func    fx34_turn_step_3
     enter
-    addr    r3, D_128A80
+    addr    r3, fx34_object_1_angles
     lhz     r4, 0xC(r3)
     lhz     r5, 0xE(r3)
     lha     r6, 0x10(r3)
@@ -325,7 +328,7 @@ func    fx34_turn_step_3
     lhz     r21, 0x24(r12)
     bl      fx34_turn_by_part
     sth     r6, 0x24(r12)
-    addr    r3, D_128A98
+    addr    r3, fx34_object_2_angles
     lhz     r4, 0xC(r3)
     lhz     r5, 0xE(r3)
     lha     r6, 0x10(r3)
@@ -351,7 +354,7 @@ func    fx34_turn_step_3
 func    fx34_fade_out
     enter
     getf    f1, sko_picture_fade
-    getf    f4, D_128968                    # 0.02
+    getf    f4, fx34_fade_step              # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
     fcmpu   cr0, f1, f5
@@ -412,7 +415,7 @@ func    fx34_draw_pieces
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r18, D_7515C
+    getw    r18, camera_ptr
     lhz     r3, 0x410(r18)
     bl      mtx_rot_x
     lhz     r3, 0x412(r18)
@@ -431,7 +434,7 @@ func    fx34_draw_pieces
     return
 
 # Draws two films that run over and over, one model a frame: the models 0x11AE to 0x11B1, and
-# those of the list D_12897C. They stand still while the game is stopped.
+# those of the list fx34_film_2. They stand still while the game is stopped.
 func    fx34_draw_films
     enter
     bl      mtx_push
@@ -458,7 +461,7 @@ func    fx34_draw_films
     lfs     f29, FLT_0(0)
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
-    addr    r3, D_12897C
+    addr    r3, fx34_film_2
     lhz     r4, 2(r12)
     mulli   r4, r4, 4
     lwzx    r5, r3, r4
@@ -519,34 +522,34 @@ func    fx34_draw_two_objects
 
     .data
 
-entry   D_128930
+entry   fx34_object_1_x
     .float  -0.53713
 
-entry   D_128934
+entry   fx34_object_1_y
     .float  -0.42576
 
-entry   D_128938
+entry   fx34_object_1_z
     .float  1.04963
 
-entry   D_12893C
+entry   fx34_object_2_x
     .float  -0.54835
 
-entry   D_128940
+entry   fx34_object_2_y
     .float  -0.39239
 
-entry   D_128944
+entry   fx34_object_2_z
     .float  1.05106
 
-entry   D_128948
+entry   fx34_fade_default
     .float  0.3
 
-entry   D_12894C
+entry   fx34_piece_x
     .float  -25.0
 
-entry   D_128950
+entry   fx34_piece_y
     .float  16.0
 
-entry   D_128954
+entry   fx34_piece_z
     .float  -115.7
 
 entry   D_128958
@@ -558,20 +561,20 @@ entry   D_12895C
 entry   D_128960
     .float  0.02
 
-entry   D_128964
+entry   fx34_piece_gravity
     .float  -0.0005
 
-entry   D_128968
+entry   fx34_fade_step
     .float  0.02
 
 # What is done in each of the four steps.
 # Used by fx34_run_step.
-entry   D_12896C
+entry   fx34_move_steps
     .4byte  fx34_turn_step_1, fx34_turn_step_2, fx34_turn_step_3, fx34_fade_out
 
 # The second film: one model a frame, over and over.
 # Used by fx34_draw_films.
-entry   D_12897C
+entry   fx34_film_2
     .4byte  4561, 4561, 4551, 4551, 4554, 4554, 4544, 4544
     .4byte  4547, 4547, 4538, 4538, 4541, 4541, 4532, 4532
     .4byte  4535, 4535, 4558, 4558, 4562, 4562, 4552, 4552
@@ -585,17 +588,17 @@ entry   D_12897C
 # The angles of the first object at the start and at the end of each step, three each. Only the one
 # about Z changes.
 # Used by fx34_turn_step_1, fx34_turn_step_2, fx34_turn_step_3.
-entry   D_128A80
+entry   fx34_object_1_angles
     .2byte  3276, 946, -1583, 3276, 946, -4914, 3276, 946, -6006, 3276, 946, -5241
 
 # And those of the second object.
 # Used by fx34_turn_step_1, fx34_turn_step_2, fx34_turn_step_3.
-entry   D_128A98
+entry   fx34_object_2_angles
     .2byte  3412, 232, 1255, 3412, 232, -1110, 3412, 232, 618, 3412, 232, -4595
 
 # How many frames each of the 300 pieces lives.
 # Used by fx34_start_piece.
-entry   D_128AB0
+entry   fx34_piece_times
     .byte   140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140
     .byte   140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140
     .byte   140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140

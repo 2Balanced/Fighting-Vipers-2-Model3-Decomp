@@ -21,7 +21,7 @@ func    pmg_init
     addr    r10, display_list
     putw    r10, pmg_ram
     bl      mtx_push
-    addr    r3, D_4EAC
+    addr    r3, pmg_axes_mtx
     bl      mtx_load
     li      r3, 0
     bl      pmg_store_matrix
@@ -122,7 +122,7 @@ func    pmg_set_defaults
     flag_on pmg_flags, 26
     putf    f1, light_direct
     lfs     f1, FLT_1(0)
-    getf    f2, D_11095C                    # -2.0
+    getf    f2, light_dir_y_default         # -2.0
     lfs     f3, FLT_1(0)
     flag_on pmg_flags, 25
     putf    f1, light_dir_x
@@ -147,10 +147,10 @@ func    pmg_set_defaults
     li      r4, 0
     li      r5, 16
     li      r6, 16
-    getf    f1, D_110960                    # 200.0
-    getf    f2, D_110964                    # 200.0
-    getf    f3, D_110968                    # 0.125
-    getf    f4, D_11096C                    # 0.125
+    getf    f1, spot_x_default              # 200.0
+    getf    f2, spot_y_default              # 200.0
+    getf    f3, spot_start_default          # 0.125
+    getf    f4, spot_extent_default         # 0.125
     flag_on pmg_flags, 24
     putw    r3, spot_color
     putw    r4, spot_fog_color
@@ -177,7 +177,7 @@ func    pmg_set_defaults
     putw    r3, pmg_color_table
     return
 
-table   D_4EAC
+table   pmg_axes_mtx
     .float  0.0, 1.0, 0.0
     .float  0.0, 0.0, -1.0
     .float  -1.0, 0.0, 0.0
@@ -237,8 +237,8 @@ func    pmg_begin_frame
 
 # Ends the frame: closes its last node, makes a list of what has to go to the Real3D board (nodes,
 # matrices, changed levels of detail and so on), has the DMA unit copy it and tells the board to
-# take it over. If one of the buffers has run over, it leaves the message at D_274A24 and stops
-# for ever.
+# take it over. If one of the buffers has run over, it leaves the message at pmg_error_text and
+# stops for ever.
 func    pmg_end_frame
     enter
     getw    r3, pmg_flags
@@ -354,7 +354,7 @@ func    pmg_end_frame
     cmpw    r3, r4
     ble     .L_5254
     addr    r3, D_74B90                     # "PMG ERROR:TOO MANY VIEWPORT"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_5250:
     b       .L_5250
 .L_5254:
@@ -363,7 +363,7 @@ func    pmg_end_frame
     cmpw    r3, r4
     ble     .L_5280
     addr    r3, D_74BAC                     # "PMG ERROR:TOO MANY CULLING NODE"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_527C:
     b       .L_527C
 .L_5280:
@@ -372,7 +372,7 @@ func    pmg_end_frame
     cmpw    r3, r4
     ble     .L_52A8
     addr    r3, D_74BCC                     # "PMG ERROR:TOO MANY MATRIX"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_52A4:
     b       .L_52A4
 .L_52A8:
@@ -383,7 +383,7 @@ func    pmg_end_frame
     cmpw    r4, r3
     ble     .L_52E0
     addr    r3, D_74BE6                     # "PMG ERROR:TOO MANY MEMCPY_SCRIPT"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_52DC:
     b       .L_52DC
 .L_52E0:
@@ -405,7 +405,7 @@ func    pmg_end_frame
     cmpw    r3, r4
     ble     .L_535C
     addr    r3, D_74C07                     # "PMG ERROR:TOO MANY SIBTBL_?"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_5358:
     b       .L_5358
 .L_535C:
@@ -416,7 +416,7 @@ func    pmg_end_frame
     cmpw    r3, r4
     ble     .L_5390
     addr    r3, D_74C23                     # "PMG ERROR:TOO MANY SIBTBL_15"
-    putw    r3, D_274A24
+    putw    r3, pmg_error_text
 .L_538C:
     b       .L_538C
 .L_5390:
@@ -513,7 +513,7 @@ func    pmg_send_lod_table
 # starts to show (f1, f3, f5, f7) and 1 / the range in which it fades in (up to f2, f4, f6, f8).
 # Nothing calls it.
 func    pmg_set_lod
-    getf    f10, D_110970                   # 1e-05
+    getf    f10, lod_least_range            # 1e-05
     lfs     f9, FLT_1(0)
     fsubs   f2, f2, f1
     fsubs   f0, f2, f10
@@ -604,7 +604,7 @@ func    pmg_push_state
     push    r3
     mfctr   r0
     stw     r0, 4(r1)
-    getw    r3, D_125520
+    getw    r3, pmg_push_size
     addr    r2, pmg_stack_top
     lwz     r0, 0(r2)
     subf    r0, r3, r0
@@ -641,7 +641,7 @@ func    pmg_pop_state
     addr    r2, pmg_stack_end
     cmpw    r0, r2
     bgt     .L_5778
-    getw    r3, D_125524
+    getw    r3, pmg_state_size
     mtctr   r3
     getw    r3, pmg_stack_top
     addi    r3, r3, -4
@@ -679,20 +679,20 @@ entry   D_110954
 entry   D_110958
     .float  384.0
 
-entry   D_11095C
+entry   light_dir_y_default
     .float  -2.0
 
-entry   D_110960
+entry   spot_x_default
     .float  200.0
 
-entry   D_110964
+entry   spot_y_default
     .float  200.0
 
-entry   D_110968
+entry   spot_start_default
     .float  0.125
 
-entry   D_11096C
+entry   spot_extent_default
     .float  0.125
 
-entry   D_110970
+entry   lod_least_range
     .float  0.00001

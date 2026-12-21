@@ -41,11 +41,11 @@ func    fx29_move
     btst    r3, 26                          # game stopped
     bne     .L_2D1DC
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx29_set_state_from_action
     bl      fx29_start_flash
     addi    r29, r12, 12
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx29_set_state_from_action
     bl      fx29_start_flash
 .L_2D1DC:
@@ -120,11 +120,11 @@ func    fx29_draw
     li32    r2, 0x303000
     and.    r0, r2, r3                      # INTRUDE_INT, INTRUDE_DSP, OVER_INT, OVER_DSP
     bne     .L_2D328
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
     bl      fx29_draw_film
     bl      fx29_draw_flash
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     addi    r29, r12, 12
     bl      fx29_draw_film
     bl      fx29_draw_flash
@@ -133,15 +133,15 @@ func    fx29_draw
     bl      restore_regs
     return
 
-# Draws the flash, if there is one: the next model of D_1282C8 at the middle of the body, turned
-# towards the camera and 0.7 times as large. It ends at the -1 of the list and stands still while
-# the game is stopped.
+# Draws the flash, if there is one: the next model of fx29_flash_film at the middle of the body,
+# turned towards the camera and 0.7 times as large. It ends at the -1 of the list and stands still
+# while the game is stopped.
 func    fx29_draw_flash
     enter
     lhz     r3, 8(r29)
     cmpwi   r3, 0
     beq     .L_2D3F0
-    addr    r3, D_1282C8
+    addr    r3, fx29_flash_film
     lhz     r4, 0xA(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -163,7 +163,7 @@ func    fx29_draw_flash
     lfs     f29, 0x94(r14)
     lfs     f30, 0x98(r14)
     lfs     f31, 0x9C(r14)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -178,19 +178,19 @@ func    fx29_draw_flash
 .L_2D3F0:
     return
 
-# Draws the film, if it runs. Version 1, standing, takes D_128250 and lies at the matrix of part 6
-# of the body, or 10 if the fighter is mirrored; version 2, crouching, takes D_12828C and lies at
-# part 1, with a place and a size for each fighter (D_12830C). It ends at the -1 of the list and
-# stands still while the game is stopped.
+# Draws the film, if it runs. Version 1, standing, takes fx29_film_stand and lies at the matrix of
+# part 6 of the body, or 10 if the fighter is mirrored; version 2, crouching, takes
+# fx29_film_crouch and lies at part 1, with a place and a size for each fighter
+# (fx29_crouch_places). It ends at the -1 of the list and stands still while the game is stopped.
 func    fx29_draw_film
     enter
     lhz     r4, 0(r29)
     cmpwi   r4, 0
     beq     .L_2D554
-    addr    r3, D_12828C
+    addr    r3, fx29_film_crouch
     btst    r4, 0
     beq     .L_2D430
-    addr    r3, D_128250
+    addr    r3, fx29_film_stand
 .L_2D430:
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
@@ -215,7 +215,7 @@ func    fx29_draw_film
     addi    r3, r14, 0x6458
     bl      mtx_load
     lfs     f1, FLT_0(0)
-    getf    f2, D_12823C                    # -0.04
+    getf    f2, fx29_film_stand_y           # -0.04
     lfs     f3, FLT_0(0)
     lwz     r3, 0(r14)
     btst    r3, 25                          # mirror
@@ -223,9 +223,9 @@ func    fx29_draw_film
     addi    r3, r14, 0x6518
     bl      mtx_load
     li      r17, 0
-    getf    f1, D_128240                    # 0.3
-    getf    f2, D_128244                    # -0.03
-    getf    f3, D_128248                    # -0.02
+    getf    f1, fx29_film_mirror_x          # 0.3
+    getf    f2, fx29_film_mirror_y          # -0.03
+    getf    f3, fx29_film_mirror_z          # -0.02
 .L_2D4C8:
     bl      mtx_translate
     addi    r3, r17, 0
@@ -239,7 +239,7 @@ func    fx29_draw_film
     addi    r3, r14, 0x6368
     bl      mtx_load
     lbz     r3, 0xB8(r14)
-    addr    r4, D_12830C
+    addr    r4, fx29_crouch_places
     mulli   r3, r3, 16
     add     r5, r3, r4
     lfs     f1, 0(r5)
@@ -271,16 +271,16 @@ func    fx29_draw_film
 entry   D_128238
     .float  0.7
 
-entry   D_12823C
+entry   fx29_film_stand_y
     .float  -0.04
 
-entry   D_128240
+entry   fx29_film_mirror_x
     .float  0.3
 
-entry   D_128244
+entry   fx29_film_mirror_y
     .float  -0.03
 
-entry   D_128248
+entry   fx29_film_mirror_z
     .float  -0.02
 
 entry   D_12824C
@@ -288,26 +288,26 @@ entry   D_12824C
 
 # The film for a fighter who stands: one model a frame, ended by -1.
 # Used by fx29_draw_film.
-entry   D_128250
+entry   fx29_film_stand
     .4byte  5181, 5179, 5177, 5175, 5186, 5185, 5184, 5183
     .4byte  5174, 5173, 5182, 5180, 5178, 5176, -1
 
 # The same for a fighter who crouches.
 # Used by fx29_draw_film.
-entry   D_12828C
+entry   fx29_film_crouch
     .4byte  5059, 5057, 5055, 5053, 5064, 5063, 5062, 5061
     .4byte  5052, 5051, 5060, 5058, 5056, 5054, -1
 
 # The flash.
 # Used by fx29_draw_flash.
-entry   D_1282C8
+entry   fx29_flash_film
     .4byte  2679, 3398, 2682, 3399, 2675, 3400, 2677, 3401
     .4byte  2671, 3402, 2673, 3403, 2667, 3404, 2669, 3405
     .4byte  -1
 
 # The crouching fighter: for each of the 16 the place beside part 1 of the body, and the size.
 # Used by fx29_draw_film.
-entry   D_12830C
+entry   fx29_crouch_places
     .float  0.2, -0.02, 0.0, 1.1, 0.23, 0.0
     .float  0.0, 1.2, 0.2, -0.02, 0.0, 1.2
     .float  0.2, -0.02, 0.0, 1.2, 0.2, -0.02

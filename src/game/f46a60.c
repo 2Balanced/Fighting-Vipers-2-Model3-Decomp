@@ -3,13 +3,13 @@
 /* DATA 0x274930 */
 #include "player.h"
 
-extern float D_274960, stage_x;
+extern float max_distance_2, stage_x;
 extern void vec_clear(Vec3 *);
 extern float wall_distance(float, float, float), wall_overlap(float, float);
 
-float D_274930 = 0.005;
-float D_274934 = 0.15;
-float D_274938 = 0.7;
+float coli_remain_limit = 0.005;
+float coli_near_limit = 0.15;
+float coli_near_2_limit = 0.7;
 
 /* How far the body is from each of the four walls: which it touches, which are near, and how far it
    has to go back. */
@@ -61,10 +61,10 @@ void player_test_walls(Player *p)
         if (t < d3)
             d3 = t;
     }
-    if (mx > D_274960 - stage_x)
-        D_274960 = mx + stage_x;
-    if (mz > D_274960 - stage_x)
-        D_274960 = mz + stage_x;
+    if (mx > max_distance_2 - stage_x)
+        max_distance_2 = mx + stage_x;
+    if (mz > max_distance_2 - stage_x)
+        max_distance_2 = mz + stage_x;
     if (!(p->mot_kind2 & 0x400000)) {
         p->coli_wall.x = px;
         p->coli_wall.z = pz;
@@ -91,33 +91,33 @@ void player_test_walls(Player *p)
     p->remain[2] = d2;
     p->remain[3] = d3;
     m0 = 0;
-    if (d0 < D_274930)
+    if (d0 < coli_remain_limit)
         m0 |= 1;
-    if (d1 < D_274930)
+    if (d1 < coli_remain_limit)
         m0 |= 2;
-    if (d2 < D_274930)
+    if (d2 < coli_remain_limit)
         m0 |= 4;
-    if (d3 < D_274930)
+    if (d3 < coli_remain_limit)
         m0 |= 8;
     p->touch_org = p->touch = m0;
     m1 = 0;
-    if (d0 < D_274934)
+    if (d0 < coli_near_limit)
         m1 |= 1;
-    if (d1 < D_274934)
+    if (d1 < coli_near_limit)
         m1 |= 2;
-    if (d2 < D_274934)
+    if (d2 < coli_near_limit)
         m1 |= 4;
-    if (d3 < D_274934)
+    if (d3 < coli_near_limit)
         m1 |= 8;
     p->near = m1;
     m2 = 0;
-    if (d0 < D_274938)
+    if (d0 < coli_near_2_limit)
         m2 |= 1;
-    if (d1 < D_274938)
+    if (d1 < coli_near_2_limit)
         m2 |= 2;
-    if (d2 < D_274938)
+    if (d2 < coli_near_2_limit)
         m2 |= 4;
-    if (d3 < D_274938)
+    if (d3 < coli_near_2_limit)
         m2 |= 8;
     p->near2 = m2;
     m = p->touch;

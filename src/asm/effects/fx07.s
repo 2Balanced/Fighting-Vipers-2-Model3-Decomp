@@ -65,8 +65,8 @@ func    fx07_move
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_26884
 .L_26804:
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx07_start_sparks
     bl      fx07_start_rays
@@ -79,8 +79,8 @@ func    fx07_move
     bl      fx07_place_rays
     bl      fx07_move_rays
 .L_26844:
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 36
     bl      fx07_start_sparks
     bl      fx07_start_rays
@@ -405,7 +405,7 @@ func    fx07_move_sparks
     itof    f8, r3
     lfs     f1, FLT_HALF(0)
     lfs     f2, 0x18(r28)
-    getf    f3, D_126A4C                    # -0.0001
+    getf    f3, fx07_spark_gravity          # -0.0001
     fmuls   f4, f2, f8
     fmuls   f5, f3, f1
     fmuls   f6, f8, f8
@@ -437,13 +437,13 @@ func    fx07_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_26F50
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx07_draw_sparks
     bl      fx07_draw_rays
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 36
     bl      fx07_draw_sparks
     bl      fx07_draw_rays
@@ -453,8 +453,8 @@ func    fx07_draw
     return
 
 # Draws the sparks and their trails, turned towards the camera. A spark always has the first of
-# the eight models in D_126A60; a piece of a trail shows one after the other and is gone after the
-# last. The film doesn't go on while the game is stopped.
+# the eight models in fx07_film; a piece of a trail shows one after the other and is gone after
+# the last. The film doesn't go on while the game is stopped.
 func    fx07_draw_sparks
     enter
     mr      r28, r29
@@ -469,7 +469,7 @@ func    fx07_draw_sparks
     lfs     f29, 8(r28)
     lfs     f30, 0xC(r28)
     lfs     f31, 0x10(r28)
-    addr    r3, D_126A60
+    addr    r3, fx07_film
     lhz     r4, 2(r28)
     li      r6, 8
     subf    r7, r4, r6
@@ -491,7 +491,7 @@ func    fx07_draw_sparks
     addi    r4, r4, -1
     sth     r4, 2(r28)
 .L_27000:
-    getw    r18, D_7515C
+    getw    r18, camera_ptr
     lhz     r4, 0xC(r18)
     addi    r3, r4, 0
     bl      mtx_rot_y
@@ -527,7 +527,7 @@ func    fx07_draw_rays
     bl      mtx_rot_y
     lhz     r3, 0x22(r28)
     bl      mtx_rot_z
-    getf    f1, D_126A50                    # 3.0
+    getf    f1, fx07_ray_scale              # 3.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -553,16 +553,16 @@ entry   D_126A44
 entry   D_126A48
     .float  0.01
 
-entry   D_126A4C
+entry   fx07_spark_gravity
     .float  -0.0001
 
 # The rays are drawn three times as large.
 # Used by fx07_draw_rays.
-entry   D_126A50
+entry   fx07_ray_scale
     .float  3.0, 0.0, 0.0, 0.0
 
 # Eight models, one a frame: a spark with the piece of the trail it leaves; -1 ends the list.
 # Used by fx07_draw_sparks.
-entry   D_126A60
+entry   fx07_film
     .4byte  2929, 2930, 2931, 2932, 2925, 2926, 2927, 2928
     .4byte  -1, 0, 0, 0

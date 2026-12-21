@@ -46,10 +46,10 @@ func    fx42_move
     bne     .L_31E44
 .L_31E24:
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx42_set_start_flag
     addi    r29, r12, 8
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx42_set_start_flag
 .L_31E44:
     pop     r14, r15
@@ -71,7 +71,7 @@ func    fx42_set_start_flag
     li      r6, 1
     putb    r6, tetsuzan_finish
     li      r7, 0
-    getf    f1, D_12F1B0                    # -7.0
+    getf    f1, fx42_film_z_start           # -7.0
     sth     r6, 0(r29)
     sth     r7, 2(r29)
     stfs    f1, 4(r29)
@@ -96,10 +96,10 @@ func    fx42_draw
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_31F24
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx42_draw_film
     addi    r29, r12, 8
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx42_draw_film
 .L_31F24:
     pop     r14, r15
@@ -107,7 +107,7 @@ func    fx42_draw
     return
 
 # Draws one frame of the film of the fighter r14, half as large and straight in front of the
-# camera: 7 units away at first (4 of the record) and 0.4 nearer each frame. D_12F1C0 lists the
+# camera: 7 units away at first (4 of the record) and 0.4 nearer each frame. fx42_film lists the
 # models; its -1 ends the film. It stands still while the game is stopped.
 func    fx42_draw_film
     enter
@@ -126,7 +126,7 @@ func    fx42_draw_film
     lfs     f3, 4(r29)
     fmr     f2, f1
     bl      mtx_translate
-    addr    r4, D_12F1C0
+    addr    r4, fx42_film
     lhz     r5, 2(r29)
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -154,7 +154,7 @@ func    fx42_draw_film
     btst    r5, 26                          # game stopped
     bne     .L_32068
     lfs     f1, 4(r29)
-    getf    f2, D_12F1B4                    # 0.4
+    getf    f2, fx42_film_speed             # 0.4
     fadds   f1, f1, f2
     stfs    f1, 4(r29)
     lhz     r5, 2(r29)
@@ -169,17 +169,17 @@ func    fx42_draw_film
 
     .data
 
-entry   D_12F1B0
+entry   fx42_film_z_start
     .float  -7.0
 
 # How much nearer the film comes each frame.
 # Used by fx42_draw_film.
-entry   D_12F1B4
+entry   fx42_film_speed
     .float  0.4, 0.0, 0.0
 
 # The film: one model a frame, ended by -1.
 # Used by fx42_draw_film.
-entry   D_12F1C0
+entry   fx42_film
     .4byte  4191, 4191, 4192, 4192, 4189, 4189, 4190, 4190
     .4byte  4187, 4187, 4188, 4188, 4185, 4185, 4186, 4186
     .4byte  -1, 0, 0, 0

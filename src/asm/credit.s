@@ -6,7 +6,7 @@
 # button and turn them into credits, by the settings of the test mode: how many coins make a
 # credit, what a coin in each chute is worth, and after how many there is one more. The two chutes
 # count together, or each for its own player. The game takes the credits with credit_take. All
-# counts are in the book-keeping record D_11F024.
+# counts are in the book-keeping record bookkeep.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -18,7 +18,7 @@
 func    clear_coins
     enter
     li      r16, 0
-    addr    r17, D_11F024
+    addr    r17, bookkeep
     stw     r16, 0x170(r17)
     stw     r16, 0x174(r17)
     stw     r16, 0x178(r17)
@@ -34,7 +34,7 @@ func    clear_credits
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
     li      r16, 0
-    addr    r17, D_11F024
+    addr    r17, bookkeep
     stb     r16, 0x180(r17)
     stb     r16, 0x181(r17)
     bl      clear_coin_rests
@@ -117,7 +117,7 @@ func    coin_init
     bl      clear_coin_bonus
     bl      clear_coin_pulses
     bl      coin_sound_off
-    addr    r3, D_120520
+    addr    r3, bookkeep_assignment
     lbz     r3, 0x37(r3)
     cmpwi   r3, 1
     beq     .L_3318
@@ -130,16 +130,16 @@ func    coin_init
 .L_3324:
     return
 
-# Sets what a coin is worth from table D_110870 and the coin setting: coins for a credit, the
+# Sets what a coin is worth from table coin_rates and the coin setting: coins for a credit, the
 # value of a coin in each chute, coins for a bonus coin. r4 = 1: chutes that count apart, the
-# setting goes through D_110860 first.
+# setting goes through individual_coin_settings first.
 func    coin_set_rates
     push    r16, r17, r18
-    addr    r16, D_110870
+    addr    r16, coin_rates
     getb    r17, coin_setting_no
     cmpwi   r4, 0
     beq     .L_3368
-    addr    r18, D_110860
+    addr    r18, individual_coin_settings
     lbzx    r17, r17, r18
 .L_3368:
     slwi    r17, r17, 2
@@ -209,8 +209,8 @@ func    coin_service
     geth    r0, chute_type, r2
     cmpwi   r0, 1
     bne     .L_34AC
-    addis   r3, r3, D_110860@ha
-    addi    r3, r3, D_110860@l
+    addis   r3, r3, individual_coin_settings@ha
+    addi    r3, r3, individual_coin_settings@l
     lbz     r3, 0(r3)
 .L_34AC:
     cmpwi   r3, 27
@@ -224,7 +224,7 @@ func    coin_service
     li      r3, 1
     putb    r3, coin_came
     li      r4, 0
-    addr    r7, D_11F024
+    addr    r7, bookkeep
     lbz     r5, 0x180(r7)
     getb    r6, max_credit
     cmpw    r5, r6
@@ -286,8 +286,8 @@ func    coin_insert
     getb    r23, coin_setting_no
     cmpwi   r19, 1
     bne     .L_3628
-    addis   r23, r23, D_110860@ha
-    addi    r23, r23, D_110860@l
+    addis   r23, r23, individual_coin_settings@ha
+    addi    r23, r23, individual_coin_settings@l
     lbz     r23, 0(r23)
 .L_3628:
     getw    r16, irq_buttons_released
@@ -297,7 +297,7 @@ func    coin_insert
     getb    r9, meter1_pool
     addi    r9, r9, 1
     putb    r9, meter1_pool
-    addr    r10, D_11F024
+    addr    r10, bookkeep
     lwz     r9, 0x170(r10)
     addi    r9, r9, 1
     stw     r9, 0x170(r10)
@@ -327,7 +327,7 @@ func    coin_insert
     putb    r9, bonus_remain2
     putb    r9, credit_remain2
 .L_36E4:
-    addr    r10, D_11F024
+    addr    r10, bookkeep
     putb    r4, bonus_remain1
     putb    r5, credit_remain1
     stb     r6, 0x180(r10)
@@ -340,7 +340,7 @@ func    coin_insert
     btst    r16, 1
     beq     .L_3860
     li      r24, 1
-    addr    r10, D_11F024
+    addr    r10, bookkeep
     lwz     r9, 0x174(r10)
     addi    r9, r9, 1
     stw     r9, 0x174(r10)
@@ -391,7 +391,7 @@ func    coin_insert
     putb    r9, bonus_remain2
     putb    r9, credit_remain2
 .L_3810:
-    addr    r10, D_11F024
+    addr    r10, bookkeep
     cmpwi   r19, 1
     beq     .L_3838
     putb    r4, bonus_remain1
@@ -501,13 +501,13 @@ func    coin_counter_pulse
 # enough: then it returns 1, else 0. Always 1 with free play (coin setting 27).
 func    credit_take
     enter
-    addr    r9, D_11F024
+    addr    r9, bookkeep
     getb    r6, coin_setting_no
     getb    r7, chute_type
     cmpwi   r7, 1
     bne     .L_3A24
-    addis   r6, r6, D_110860@ha
-    addi    r6, r6, D_110860@l
+    addis   r6, r6, individual_coin_settings@ha
+    addi    r6, r6, individual_coin_settings@l
     lbz     r6, 0(r6)
 .L_3A24:
     cmpwi   r6, 27
@@ -544,7 +544,7 @@ func    credit_take
 # those of the player r3, else from the common ones.
 func    credit_sub
     enter
-    addr    r9, D_11F024
+    addr    r9, bookkeep
     getb    r8, credit_to_start
     cmpwi   r5, 0
     beq     .L_3AC0
@@ -587,11 +587,11 @@ func    coin_sound_off
     .data
 
 # Used by coin_set_rates, coin_service, coin_insert, credit_take.
-entry   D_110860
+entry   individual_coin_settings
     .byte   1, 1, 2, 3, 4, 5, 11, 12, 15, 17, 18, 19, 21, 23, 25, 27
 
 # Used by coin_set_rates.
-entry   D_110870
+entry   coin_rates
     .byte   0, 0, 0, 0, 1, 1, 1, 0, 1, 2, 1, 0, 1, 3, 1, 0
     .byte   1, 4, 1, 0, 1, 5, 1, 0, 1, 2, 2, 0, 1, 5, 2, 0
     .byte   1, 3, 3, 0, 1, 4, 4, 0, 1, 5, 5, 0, 1, 6, 6, 0

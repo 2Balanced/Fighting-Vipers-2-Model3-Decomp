@@ -26,8 +26,8 @@ func    fx20_init
 .L_2B694:
     stwu    r3, 4(r29)
     bdnz    .L_2B694
-    getf    f1, D_1278E4                    # 1.5
-    getf    f2, D_1278E8                    # 1.3
+    getf    f1, sou_x_scale_default         # 1.5
+    getf    f2, sou_y_scale_default         # 1.3
     putf    f1, sou_x_scale
     putf    f2, sou_y_scale
     bl      restore_regs
@@ -49,12 +49,12 @@ func    fx20_move
     andi.   r0, r3, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2B74C
     mr      r29, r12
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx20_start_dust
     addi    r29, r12, 16
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     bl      fx20_start_dust
 .L_2B74C:
     pop     r14, r15
@@ -94,12 +94,12 @@ func    fx20_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2B834
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx20_draw_dust
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 16
     bl      fx20_draw_dust
 .L_2B834:
@@ -107,7 +107,7 @@ func    fx20_draw
     bl      restore_regs
     return
 
-# Draws the dust, if there is any: the next model of D_1278EC, turned towards the camera,
+# Draws the dust, if there is any: the next model of fx20_film, turned towards the camera,
 # sou_x_scale times as wide and sou_y_scale times as high. It ends at the -1 of the list and
 # stands still while the game is stopped.
 func    fx20_draw_dust
@@ -115,7 +115,7 @@ func    fx20_draw_dust
     lhz     r3, 0(r29)
     btst    r3, 0
     beq     .L_2B8F8
-    addr    r3, D_1278EC
+    addr    r3, fx20_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -135,7 +135,7 @@ func    fx20_draw_dust
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -154,15 +154,15 @@ func    fx20_draw_dust
 
     .data
 
-entry   D_1278E4
+entry   sou_x_scale_default
     .float  1.5
 
-entry   D_1278E8
+entry   sou_y_scale_default
     .float  1.3
 
 # The dust: one model a frame, ended by -1.
 # Used by fx20_draw_dust.
-entry   D_1278EC
+entry   fx20_film
     .4byte  3807, 3724, 3722, 3720, 3718, 3716, 3714, 3712
     .4byte  3711, 3710, 3725, 3723, 3721, 3719, 3717, 3715
     .4byte  3713, 3794, 3789, 3784, 3806, 3805, 3804, 3803

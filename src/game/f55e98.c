@@ -1,7 +1,7 @@
 /* FUNC 0x55E98 0x140 */
 #include "texture.h"
 
-extern int D_2750E4, texture_queue_no, D_2750BC, D_2750D8;
+extern int tex_trans, texture_queue_no, lzss_retry, texture_retry_queue;
 extern TextureQueue texture_queues[];
 extern int texture_loader_step_first(void);
 extern void texture_load_piece(TextureJob *, int *);
@@ -16,7 +16,7 @@ void texture_loader_step(void)
     int n;
 
     if (texture_loader_step_first() == 1) {
-        D_2750E4 = 0;
+        tex_trans = 0;
         texture_queue_no = -1;
     } else {
         texture_queue_no++;
@@ -26,13 +26,13 @@ void texture_loader_step(void)
         e = &texture_queues[texture_queue_no].jobs[n];
         q = e->data;
         if (n != texture_queues[texture_queue_no].head) {
-            D_2750E4 = 0;
+            tex_trans = 0;
             texture_load_piece(e, q);
-            if (D_2750BC != 0) {
-                D_2750D8 = texture_queue_no;
+            if (lzss_retry != 0) {
+                texture_retry_queue = texture_queue_no;
                 texture_queue_no--;
             } else {
-                D_2750D8 = 0x63;
+                texture_retry_queue = 0x63;
                 n++;
                 if (n >= 0x80)
                     n = 0;
@@ -40,7 +40,7 @@ void texture_loader_step(void)
             }
         } else {
             texture_queue_clear(texture_queue_no);
-            D_2750E4 = 1;
+            tex_trans = 1;
         }
     }
     texture_note_queues();

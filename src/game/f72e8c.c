@@ -9,14 +9,15 @@ register Player *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern unsigned char demo_scene_no, demo_show_light_axes, demo_state, stage_no, D_292916;
+extern unsigned char demo_scene_no, demo_show_light_axes, demo_state, stage_no, demo_eight_bears;
 extern int demo_text_next, demo_text_clock, demo_text_moving, demo_text_frames, demo_text_no, demo_text_step;
 extern short demo_frame;
-extern int D_274654, game_flags, stage_draw_flags, demo_track, demo_text_count, D_274640, D_274634;
+extern int layer_priority, game_flags, stage_draw_flags, demo_track, demo_text_count, layer_2_requested,
+    tile_colors_requested;
 extern float demo_height, stage_h;
-extern Scene D_293754;
-extern Player *D_7511C, *D_75120, *demo_fighter, *demo_next_fighter;
-extern Camera *D_7515C;
+extern Scene demo_scenes;
+extern Player *player0_ptr, *player1_ptr, *demo_fighter, *demo_next_fighter;
+extern Camera *camera_ptr;
 extern Pad player_pads[2];
 extern char layer_2[];
 extern int TILE_COLORS[];
@@ -30,7 +31,7 @@ extern void fill_word_block(void *, int, int);
 /* Film: the first scene. */
 void demo_start(void)
 {
-    Scene *s = &D_293754;
+    Scene *s = &demo_scenes;
     int n = 0;
 
     demo_scene_no = 0;
@@ -43,17 +44,17 @@ void demo_start(void)
     demo_show_light_axes = 0;
     demo_frame = 1;
     demo_state = 2;
-    D_274654 = 0x300;
+    layer_priority = 0x300;
     game_flags |= 0x20;
     stage_draw_flags = 1;
-    demo_fighter = D_7511C;
-    demo_next_fighter = D_75120;
+    demo_fighter = player0_ptr;
+    demo_next_fighter = player1_ptr;
     g = demo_fighter;
     g->flag = 0;
     g2 = demo_next_fighter;
     g2->flag = 0;
-    D_7515C->track_frame = 0;
-    D_7515C->cam_mode = 0x1C;
+    camera_ptr->track_frame = 0;
+    camera_ptr->cam_mode = 0x1C;
     demo_track = (int)s->track;
     demo_height = s->height;
     demo_text_count = s->nSlides;
@@ -67,14 +68,14 @@ void demo_start(void)
     demo_set_motion(s, demo_fighter);
     demo_start_objects(s);
     if (player_pads[0].held == 0x20 && player_pads[1].held == 0x20)
-        D_292916 = 1;
+        demo_eight_bears = 1;
     else
-        D_292916 = 0;
+        demo_eight_bears = 0;
     clear_text_layer();
     load_demo_tiles();
     fill_word_block(layer_2, 0x800, 0);
     fill_word_block(TILE_RAM, 0x10, 0xF0F0F0F);
     TILE_COLORS[15] = 0;
-    D_274640 = 1;
-    D_274634 = 1;
+    layer_2_requested = 1;
+    tile_colors_requested = 1;
 }

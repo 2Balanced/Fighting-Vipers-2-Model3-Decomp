@@ -8,7 +8,7 @@ register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int jtag_other_chips;
-extern char *D_11049C;
+extern char *polygon_chips_text;
 extern int chip_polygon[], jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
@@ -22,7 +22,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu for the polygon memory, ended by 0. */
-char *D_274294[] = {"Quick Test (walk 1's/0's)", "Full Test", "Refresh Test", 0};
+char *polygon_memory_items[] = {"Quick Test (walk 1's/0's)", "Full Test", "Refresh Test", 0};
 
 /* The test of the polygon memory. */
 void test_polygon_memory(int mode)
@@ -42,7 +42,7 @@ void test_polygon_memory(int mode)
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = next_test_value("Polygon RAM Test Menu", D_274294);
+            k = next_test_value("Polygon RAM Test Menu", polygon_memory_items);
         if (k != 0)
             break;
         title = "Poly RAM Quick Test";
@@ -105,6 +105,6 @@ void test_polygon_memory(int mode)
         } else {
             str_copy(msg[0], 0);
         }
-        show_error(r, D_11049C, msg);
+        show_error(r, polygon_chips_text, msg);
     }
 }

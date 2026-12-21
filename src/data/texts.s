@@ -247,8 +247,8 @@ entry   D_87DEC
 # Used by fatal_error.
 string  D_87E28, "ERROR : (%02x)  "
 
-# What fatal_error shows, by the number of the error (D_1108E0): the exceptions of the processor, then
-# the wrong numbers of the board's chips.
+# What fatal_error shows, by the number of the error (fatal_error_texts): the exceptions of the
+# processor, then the wrong numbers of the board's chips.
 message D_87E39, 1, "UNKNOWN ERROR CODE"
 message D_87E50, 0, "RESET EXCEPTION"
 message D_87E64, 0, "MACHINE CHECK EXCEPTION"
@@ -2444,240 +2444,240 @@ string  D_8CA7C, " behind "
 string  D_8CA85, " tender "
 string  D_8CA8E, " point  "
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CA97, "WARNING_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAA3, "WARNING_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAAF, "ADV_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAB7, "ADV_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CABF, "SEL_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAC7, "SEL_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CACF, "GAME_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAD8, "GAME_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAE1, "CONTINUE_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAEE, "CONTINUE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CAFB, "INTRUDE_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB07, "INTRUDE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB13, "ENDING_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB1E, "ENDING_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB29, "NAME_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB32, "NAME_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB3B, "RANKING_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB47, "RANKING_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB53, "OVER_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB5C, "OVER_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB65, "TEST_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB6E, "TEST_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB77, "RESULT_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB82, "RESULT_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB8D, "ROUND_MASK_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CB9C, "ROUND_MASK_IN"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBAA, "ROUND_MASK_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBB9, "ROUND_MASK_OUT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBC8, "ROUND_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBD2, "ROUND_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBDC, "SET_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBE4, "SET_INT_POSE"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBF1, "SET_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CBF9, "READY_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC03, "READY_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC0D, "FIGHT_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC17, "FIGHT_DSP"
 
 string  D_8CC21, "JUDGE"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC27, "JUDGE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC31, "REPLAY_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC3C, "REPLAY_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC47, "VIC_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC4F, "VIC_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC57, "NEXT_PROG_SEL"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC65, "SEL_START"
 
 string  D_8CC6F, "SELECT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC76, "STAGE_SEL_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC84, "STAGE_SEL_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC92, "DECIDE_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CC9D, "DECIDE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCA8, "DONT_RECYCLE_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCB9, "DONT_RECYCLE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCCA, "ADV_SEGA_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCD7, "ADV_SEGA_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCE4, "FV2_TITLE_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CCF2, "FV2_TITLE_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD00, "ADV_RATING_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD0F, "ADV_RATING_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD1E, "ADV_REPLAY_WAIT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD2E, "ADV_REPLAY_INT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD3D, "ADV_REPLAY_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD4C, "ADV_DEMO_DSP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD59, "ending_trans_init"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD6B, "ending_trans_wait"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD7D, "ending_replay_init"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CD90, "ending_replay_ctrl"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDA3, "ending_replay_next"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDB6, "ending_final_mask1"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDC9, "ending_final_mask2"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDDC, "NAME_ENTRY_INIT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDEC, "NAME_ENTRY_CTRL"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CDFC, "NAME_ENTRY_DISP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE0C, "SKO_REPLAY_WAIT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE1C, "SKO_SET_IMAGE_STAGE"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE30, "SKO_WAZA_WAIT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE3E, "SKO_TRANS_WAIT"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE4D, "SKO_IMAGE_DISP"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE5C, "SKO_RESET_STAGE"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE6C, "SKO_TRANS_WAIT2"
 
-# Used by D_24354.
+# Used by main_mode_jumps.
 string  D_8CE7C, "SKO_IMAGE_STAGE_END"

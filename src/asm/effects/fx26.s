@@ -19,7 +19,7 @@ func    fx26_setup
 
 # Sets how fast the pieces fall, -0.0001 (fx26_gravity).
 func    fx26_init
-    getf    f1, D_127EAC                    # -0.0001
+    getf    f1, fx26_gravity_default        # -0.0001
     putf    f1, fx26_gravity
 
 # Clears the effect's state. The 30 pieces and the three explosions belong to nothing yet (-1).
@@ -75,10 +75,10 @@ func    fx26_move
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_2C438
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
     bl      fx26_spawn_player_tick
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     mr      r29, r12
     bl      fx26_spawn_player_tick
     bl      fx26_move_pieces
@@ -101,10 +101,11 @@ func    fx26_spawn_player_tick
 
 # When a side of the fence is broken (0xC0 in the record of the hit test) and the fighter r14 was
 # thrown into something behind it (0x5DFC isn't -1): starts the pieces and the explosion of that
-# thing. D_127FB0 tells for each arena and thing which of the two lists of places the pieces take.
+# thing. fx26_rows_by_stage tells for each arena and thing which of the two lists of places the
+# pieces take.
 func    fx26_start
     enter
-    getw    r3, D_75124
+    getw    r3, coli_ptr
     lwz     r4, 0xC0(r3)
     cmpwi   r4, 0
     beq     .L_2C4D8
@@ -112,7 +113,7 @@ func    fx26_start
     cmpwi   r17, -1
     beq     .L_2C4D8
     getb    r3, stage_no
-    addr    r4, D_127FB0
+    addr    r4, fx26_rows_by_stage
     mulli   r5, r3, 4
     lwzx    r6, r5, r4
     lbzx    r16, r6, r17
@@ -237,9 +238,9 @@ func    fx26_update_moving_fx
     bne-    .L_2C608
     return
 
-# Starts ten pieces of the thing r17, unless it has ten: around the middle of the body (D_127F38,
-# or D_127EC0 if r16 isn't 0), with a random speed and half of the fighter's own added to it.
-# D_128044 has their models for each arena.
+# Starts ten pieces of the thing r17, unless it has ten: around the middle of the body
+# (fx26_starts_z, or fx26_starts_x if r16 isn't 0), with a random speed and half of the fighter's
+# own added to it. fx26_models_by_stage has their models for each arena.
 func    fx26_start_pieces
     enter
     mr      r28, r29
@@ -273,10 +274,10 @@ func    fx26_start_pieces
     lfs     f1, 0x94(r14)
     lfs     f2, 0x98(r14)
     lfs     f3, 0x9C(r14)
-    addr    r3, D_127F38
+    addr    r3, fx26_starts_z
     cmpwi   r16, 0
     beq     .L_2C720
-    addr    r3, D_127EC0
+    addr    r3, fx26_starts_x
 .L_2C720:
     mulli   r4, r25, 12
     add     r5, r3, r4
@@ -289,7 +290,7 @@ func    fx26_start_pieces
     stfs    f1, 8(r28)
     stfs    f2, 0xC(r28)
     stfs    f3, 0x10(r28)
-    addr    r3, D_12801C
+    addr    r3, fx26_piece_angles
     mulli   r4, r25, 4
     add     r5, r3, r4
     lhz     r6, 0(r5)
@@ -307,7 +308,7 @@ func    fx26_start_pieces
     stfs    f1, 0x14(r28)
     stfs    f2, 0x18(r28)
     stfs    f3, 0x1C(r28)
-    addr    r3, D_128044
+    addr    r3, fx26_models_by_stage
     getb    r4, stage_no
     mulli   r4, r4, 4
     lwzx    r5, r3, r4
@@ -413,7 +414,7 @@ func    fx26_draw_explosions
     lfs     f29, 0xC(r29)
     lfs     f30, 0x10(r29)
     lfs     f31, 0x14(r29)
-    getw    r28, D_7515C
+    getw    r28, camera_ptr
     lhz     r3, 0xC(r28)
     bl      mtx_rot_y
     lhz     r3, 0xA(r28)
@@ -505,7 +506,7 @@ func    fx26_draw_pieces
     ble     .L_2CB80
     itof    f1, r4
     lfs     f2, FLT_1(0)
-    getf    f3, D_127EBC                    # 0.01
+    getf    f3, fx26_shrink_step            # 0.01
     fmuls   f4, f1, f3
     fsubs   f5, f2, f4
     fmr     f1, f5
@@ -526,7 +527,7 @@ func    fx26_draw_pieces
 
     .data
 
-entry   D_127EAC
+entry   fx26_gravity_default
     .float  -0.0001
 
 entry   D_127EB0
@@ -538,12 +539,12 @@ entry   D_127EB4
 entry   D_127EB8
     .float  2.0
 
-entry   D_127EBC
+entry   fx26_shrink_step
     .float  0.01
 
 # Where the ten pieces start, seen from the middle of the body: in a row along X.
 # Used by fx26_start_pieces.
-entry   D_127EC0
+entry   fx26_starts_x
     .float  -4.0, 0.0, 0.0, -2.0, 0.0, 0.0
     .float  0.0, 0.0, 0.0, 2.0, 0.0, 0.0
     .float  4.0, 0.0, 0.0, -4.0, -1.0, 0.0
@@ -552,7 +553,7 @@ entry   D_127EC0
 
 # The same along Z.
 # Used by fx26_start_pieces.
-entry   D_127F38
+entry   fx26_starts_z
     .float  0.0, 0.0, -4.0, 0.0, 0.0, -2.0
     .float  0.0, 0.0, 0.0, 0.0, 0.0, 2.0
     .float  0.0, 0.0, 4.0, 0.0, -1.0, -4.0
@@ -560,9 +561,9 @@ entry   D_127F38
     .float  0.0, -1.0, 2.0, 0.0, -1.0, 4.0
 
 # For each arena a list with one byte for each thing around its ring: 1 if the pieces start along X
-# (D_127EC0), 0 if along Z (D_127F38).
+# (fx26_starts_x), 0 if along Z (fx26_starts_z).
 # Used by fx26_start.
-entry   D_127FB0
+entry   fx26_rows_by_stage
     .4byte  D_128018, D_127FF8, D_128008, D_128018, D_128018, D_128018
     .4byte  D_12800C, D_128010, D_128018, D_128018, D_128018, D_128018
     .4byte  D_128018, D_128018, D_128018, D_128018, D_128018, D_128018
@@ -588,13 +589,13 @@ entry   D_128018
 
 # Two angles for each piece. They are loaded, but 0 is stored instead.
 # Used by fx26_start_pieces.
-entry   D_12801C
+entry   fx26_piece_angles
     .2byte  0, 4096, 4096, 8192, 8192, 12288, 12288, 16384, 16384, 20480, 20480, 24576
     .2byte  24576, 28672, 28672, -32768, -32768, -28672, -28672, -24576
 
 # The models of the ten pieces, for each arena.
 # Used by fx26_start_pieces.
-entry   D_128044
+entry   fx26_models_by_stage
     .4byte  D_128124, D_128084, D_1280AC, D_128124, D_128124, D_128124
     .4byte  D_1280D4, D_1280FC, D_128124, D_128124, D_128124, D_128124
     .4byte  D_128124, D_128124, D_128124, D_128124

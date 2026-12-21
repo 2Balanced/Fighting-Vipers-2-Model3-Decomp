@@ -10,10 +10,10 @@
 
     .section .rodata
 
-# The strength of the computer player in 32 levels: three limits and eight chances. D_B1890 gives the
-# level by difficulty and by the number of the match.
+# The strength of the computer player in 32 levels: three limits and eight chances.
+# cpu_levels_by_match gives the level by difficulty and by the number of the match.
 # Used by cpu_init, cpu_set_level.
-entry   D_82F88
+entry   cpu_levels
     .2byte  64, 80, 24, 0; .byte   64, 0, 0, 0, 0, 0, 48, 16
     .2byte  60, 72, 23, 0; .byte   72, 0, 0, 0, 0, 0, 48, 16
     .2byte  58, 64, 22, 0; .byte   72, 0, 0, 0, 0, 0, 48, 16
@@ -49,7 +49,7 @@ entry   D_82F88
 
 # The buttons of each of the 684 sequences, step by step, ended by 255.
 # Used by cpu_read_step.
-entry   D_83188
+entry   sequence_buttons
     .4byte  D_8E000, D_8E002, D_8E004, D_8E008, D_8E00C, D_8E012
     .4byte  D_8E01A, D_8E01E, D_8E024, D_8E02C, D_8E030, D_8E036
     .4byte  D_8E03C, D_8E042, D_8E04A, D_8E050, D_8E056, D_8E05A
@@ -167,7 +167,7 @@ entry   D_83188
 
 # How many frames each step of the sequence lasts, ended by 0.
 # Used by cpu_read_step.
-entry   D_83C38
+entry   sequence_frames
     .4byte  D_8F10B, D_8F10D, D_8F10F, D_8F113, D_8F117, D_8F11D
     .4byte  D_8F125, D_8F129, D_8F12F, D_8F137, D_8F13B, D_8F141
     .4byte  D_8F147, D_8F14D, D_8F155, D_8F15B, D_8F161, D_8F165
@@ -285,13 +285,13 @@ entry   D_83C38
 
 # The ways to get up: six sequences, two of them listed twice. One is picked at random.
 # Used by cpu_mode_rise.
-entry   D_846E8
+entry   cpu_rise_sequences
     .2byte  678, 679, 680, 681, 682, 683, 678, 683
 
 # The computer player's attacks, by fighter: a list and how many are in it. cpu_mode_attack takes one
 # of these if none of the cases below applies.
 # Used by cpu_step, cpu_mode_attack.
-entry   D_846F8
+entry   cpu_attacks
     .4byte  D_84DB0, 110                                    # 0 GRACE
     .4byte  D_85078, 55                                     # 1 BAHN
     .4byte  D_851BC, 56                                     # 2 RAXEL
@@ -311,7 +311,7 @@ entry   D_846F8
 
 # The same while the opponent attacks (bit emy_attack of cpu_flag).
 # Used by cpu_mode_attack.
-entry   D_84778
+entry   cpu_attacks_foe_attacks
     .4byte  D_84F68; .2byte  0, 28                          # 0 GRACE
     .4byte  D_85154; .2byte  0, 7                           # 1 BAHN
     .4byte  D_8529C; .2byte  0, 7                           # 2 RAXEL
@@ -331,7 +331,7 @@ entry   D_84778
 
 # The same while the opponent attacks and the fighter itself crouches.
 # Used by cpu_mode_attack.
-entry   D_847F8
+entry   cpu_attacks_crouching
     .4byte  D_84FD8; .2byte  0, 23                          # 0 GRACE
     .4byte  D_85170; .2byte  0, 4                           # 1 BAHN
     .4byte  D_852B8; .2byte  0, 3                           # 2 RAXEL
@@ -351,7 +351,7 @@ entry   D_847F8
 
 # Its attacks while it is in the air: one list for all.
 # Used by cpu_mode_attack.
-entry   D_84878
+entry   cpu_attacks_air
     .4byte  D_84D98; .2byte  0, 6                           # 0 GRACE
     .4byte  D_84D98; .2byte  0, 6                           # 1 BAHN
     .4byte  D_84D98; .2byte  0, 6                           # 2 RAXEL
@@ -371,7 +371,7 @@ entry   D_84878
 
 # Its attacks at an opponent who lies on the ground (bit down_attack_ok of cpu_flag).
 # Used by cpu_mode_attack.
-entry   D_848F8
+entry   cpu_attacks_foe_down
     .4byte  D_8505C; .2byte  0, 1                           # 0 GRACE
     .4byte  D_85180; .2byte  0, 2                           # 1 BAHN
     .4byte  D_852C4; .2byte  0, 1                           # 2 RAXEL
@@ -391,7 +391,7 @@ entry   D_848F8
 
 # Its attacks at an opponent close behind it (nearer than 2.0), by fighter.
 # Used by cpu_mode_turn.
-entry   D_84978
+entry   cpu_attacks_foe_behind
     .4byte  D_85034; .byte   0, 0; .2byte  10               # 0 GRACE
     .4byte  D_85188; .byte   0, 0; .2byte  5                # 1 BAHN
     .4byte  D_852C8; .byte   0, 0; .2byte  6                # 2 RAXEL
@@ -411,7 +411,7 @@ entry   D_84978
 
 # Its throws, by fighter.
 # Used by cpu_mode_throw.
-entry   D_849F8
+entry   cpu_throws
     .4byte  D_85060; .2byte  0, 3                           # 0 GRACE
     .4byte  D_8519C; .2byte  0, 5                           # 1 BAHN
     .4byte  D_852E0; .2byte  0, 7                           # 2 RAXEL
@@ -431,7 +431,7 @@ entry   D_849F8
 
 # Its throws at an opponent who crouches.
 # Used by cpu_mode_throw.
-entry   D_84A78
+entry   cpu_throws_foe_crouches
     .4byte  D_8506C; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B0; .2byte  0, 1                           # 1 BAHN
     .4byte  D_852FC; .2byte  0, 1                           # 2 RAXEL
@@ -451,7 +451,7 @@ entry   D_84A78
 
 # Its throws from behind the opponent (bit from_behind of the opponent's en_flag).
 # Used by cpu_mode_throw.
-entry   D_84AF8
+entry   cpu_back_throws
     .4byte  D_85070; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B4; .2byte  0, 1                           # 1 BAHN
     .4byte  D_85300; .2byte  0, 1                           # 2 RAXEL
@@ -471,7 +471,7 @@ entry   D_84AF8
 
 # The same at one who crouches.
 # Used by cpu_mode_throw.
-entry   D_84B78
+entry   cpu_back_throws_crouches
     .4byte  D_85074; .2byte  0, 1                           # 0 GRACE
     .4byte  D_851B8; .2byte  0, 1                           # 1 BAHN
     .4byte  D_85304; .2byte  0, 1                           # 2 RAXEL
@@ -492,7 +492,7 @@ entry   D_84B78
 # Its attacks in a special stance (bit sp_kamae of mot_kind): CHARLIE on the bike, EMI in the stance
 # of the motion NE_POSE.
 # Used by cpu_mode_attack.
-entry   D_84BF8
+entry   cpu_attacks_stance
     .4byte  0; .2byte  0, 0                                 # 0 GRACE
     .4byte  0; .2byte  0, 0                                 # 1 BAHN
     .4byte  0; .2byte  0, 0                                 # 2 RAXEL
@@ -512,7 +512,7 @@ entry   D_84BF8
 
 # The same when the opponent is behind it.
 # Used by cpu_mode_attack.
-entry   D_84C78
+entry   cpu_stance_foe_behind
     .4byte  0; .2byte  0, 0                                 # 0 GRACE
     .4byte  0; .2byte  0, 0                                 # 1 BAHN
     .4byte  0; .2byte  0, 0                                 # 2 RAXEL
@@ -532,13 +532,13 @@ entry   D_84C78
 
 # The guard attack against low blows (attk_point 2, 5 and 6), by fighter.
 # Used by cpu_mode_guard_attack.
-entry   D_84CF8
+entry   cpu_low_guard_attacks
     .2byte  327, 130, 327, 327, 130, 130, 130, 327, 327, 327, 327, 327
     .2byte  327, 327, 327, 327
 
 # Four guard attacks against all other blows, by fighter; one is picked at random.
 # Used by cpu_mode_guard_attack.
-entry   D_84D18
+entry   cpu_guard_attacks
     .2byte  279, 87, 279, 87                                # 0 GRACE
     .2byte  87, 87, 87, 87                                  # 1 BAHN
     .2byte  279, 87, 279, 87                                # 2 RAXEL

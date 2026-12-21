@@ -2,12 +2,12 @@
 extern unsigned char random_stage(void);
 extern void adv_choose_fighter(void *, int);
 extern unsigned char stage_no;
-extern void *D_7511C, *D_75120;
+extern void *player0_ptr, *player1_ptr;
 
 /* A stage and two fighters for the fight of the attract mode. */
 void adv_choose_match(void)
 {
     stage_no = random_stage();
-    adv_choose_fighter(D_7511C, 0);
-    adv_choose_fighter(D_75120, 1);
+    adv_choose_fighter(player0_ptr, 0);
+    adv_choose_fighter(player1_ptr, 1);
 }

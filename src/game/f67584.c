@@ -2,7 +2,7 @@
 /* RODATA 0xB2060 */
 extern int vblank_count, arena_view_bits;
 extern float arena_scale;
-extern int D_B1C34[];
+extern int corner_seen_bits[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
 extern void mtx_translate(float, float, float);
@@ -25,7 +25,7 @@ void tower_draw_searchlights(void)
     mtx_scale_z(arena_scale);
     for (i = 0; i < 4; i++) {
         mtx_push();
-        if (arena_view_bits & D_B1C34[i]) {
+        if (arena_view_bits & corner_seen_bits[i]) {
             int b = 0x4000 - t * 16;
 
             mtx_push();

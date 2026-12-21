@@ -45,12 +45,12 @@ func    fx25_move
     bl      fx25_init
 .L_2C0E8:
     mr      r29, r12
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx25_start_splash
     addi    r29, r12, 16
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     bl      fx25_start_splash
     pop     r14, r15
     bl      restore_regs
@@ -61,7 +61,7 @@ func    fx25_move
 func    fx25_start_splash
     enter
     lfs     f1, 0x98(r14)
-    getf    f2, D_127D20                    # -31.0
+    getf    f2, fx25_splash_y               # -31.0
     fcmpu   cr0, f1, f2
     bgt     .L_2C19C
     lhz     r4, 0(r29)
@@ -89,12 +89,12 @@ func    fx25_draw
     enter
     bl      save_regs
     mr      r29, r12
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx25_draw_splash
     addi    r29, r12, 16
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     bl      fx25_draw_splash
     getb    r3, round_no
     cmpwi   r3, 1
@@ -104,11 +104,11 @@ func    fx25_draw
     bl      restore_regs
     return
 
-# Draws the surface of the water: the next model of D_127DA8, over and over. It stands still while
-# the game is stopped.
+# Draws the surface of the water: the next model of fx25_surface_film_models, over and over. It
+# stands still while the game is stopped.
 func    fx25_draw_surface
     enter
-    addr    r3, D_127DA8
+    addr    r3, fx25_surface_film_models
     geth    r4, fx25_surface_film
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -130,8 +130,8 @@ func    fx25_draw_surface
     bl      pmg_draw_model
     return
 
-# Draws a splash, if there is one: the next model of D_127D24 at the place where the fighter went
-# in. It ends at the -1 of the list and stands still while the game is stopped.
+# Draws a splash, if there is one: the next model of fx25_splash_film at the place where the
+# fighter went in. It ends at the -1 of the list and stands still while the game is stopped.
 func    fx25_draw_splash
     enter
     lhz     r3, 0(r29)
@@ -139,7 +139,7 @@ func    fx25_draw_splash
     beq     .L_2C30C
     btst    r3, 1
     beq     .L_2C30C
-    addr    r3, D_127D24
+    addr    r3, fx25_splash_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -170,12 +170,12 @@ func    fx25_draw_splash
 
     .data
 
-entry   D_127D20
+entry   fx25_splash_y
     .float  -31.0
 
 # A splash: one model a frame, ended by -1.
 # Used by fx25_draw_splash.
-entry   D_127D24
+entry   fx25_splash_film
     .4byte  3860, 3856, 3866, 3863, 3872, 3869, 3878, 3875
     .4byte  3884, 3881, 3861, 3857, 3867, 3864, 3873, 3870
     .4byte  3879, 3876, 3885, 3882, 3858, 3854, 3865, 3862
@@ -184,7 +184,7 @@ entry   D_127D24
 
 # The surface of the water: one model a frame, over and over.
 # Used by fx25_draw_surface.
-entry   D_127DA8
+entry   fx25_surface_film_models
     .4byte  3838, 3838, 3842, 3842, 3846, 3846, 3823, 3823
     .4byte  3826, 3826, 3829, 3829, 3832, 3832, 3849, 3849
     .4byte  3852, 3852, 3834, 3834, 3837, 3837, 3841, 3841

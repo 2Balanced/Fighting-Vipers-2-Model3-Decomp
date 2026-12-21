@@ -3,14 +3,14 @@
 
 /* The letters for entering a name
 
-   There are two versions of that screen: D_B2230 has the letters as models that turn, D_B22B0
-   as pictures, large for the letter that is being chosen and small for the ones before it. "<"
-   goes back one letter, "@" ends the entry. */
+   There are two versions of that screen: letter_models has the letters as models that turn,
+   letter_pictures as pictures, large for the letter that is being chosen and small for the
+   ones before it. "<" goes back one letter, "@" ends the entry. */
 
 typedef unsigned short Glyph;
 
-/* The models of the letters that turn, in the order of D_B22B0. */
-const TurningLetter D_B2230[] = {
+/* The models of the letters that turn, in the order of letter_pictures. */
+const TurningLetter letter_models[] = {
     {-1, ' '},
     {4632, 'A'},
     {4817, 'B'},
@@ -46,7 +46,7 @@ const TurningLetter D_B2230[] = {
 };
 
 /* The pictures of each letter, large and small, and its character. */
-const Letter D_B22B0[] = {
+const Letter letter_pictures[] = {
     {0x19B7B8, 0x216620, 'A'},
     {0x19B97C, 0x2167E4, 'B'},
     {0x19BB40, 0x2169A8, 'C'},

@@ -4,12 +4,12 @@
 #
 # The camera, and with it the whole picture: once a frame the task "camera" moves the camera and
 # then draws effects, fighters and stage in their order, with their light. What the camera does is
-# its mode, a number from 0 to 40 at 0xE2 of its record; D_1AD2C has the routine for each. The
-# game has names for the modes, for its debug window CAMERA_INFO (D_7A47C), and the routines are
-# named after them: cam_game follows the fight, cam_set shows the scene before it, cam_s_replay
-# and cam_replay the replays, cam_nage a throw, cam_victory the winner. Most modes come in two
-# halves: _init sets up and goes on to the other. PROTO1 and PROTO2 are trials; PROTO2 is still
-# used for the replay.
+# its mode, a number from 0 to 40 at 0xE2 of its record; cam_mode_routines has the routine for
+# each. The game has names for the modes, for its debug window CAMERA_INFO (D_7A47C), and the
+# routines are named after them: cam_game follows the fight, cam_set shows the scene before it,
+# cam_s_replay and cam_replay the replays, cam_nage a throw, cam_victory the winner. Most modes
+# come in two halves: _init sets up and goes on to the other. PROTO1 and PROTO2 are trials; PROTO2
+# is still used for the replay.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -20,7 +20,7 @@
 # its height 1.2 and that of the point it looks at 1.05, and both rise when it is farther away
 # than 4.5. The numbers can be changed in the debug window CAMERA_INFO.
 func    camera_load_defaults
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     getf    f1, D_111390                    # 0.45
     getf    f2, D_111394                    # 2.2
     getf    f3, D_111398                    # 1.9
@@ -33,15 +33,15 @@ func    camera_load_defaults
     sth     r3, 0xC(r5)
     sth     r3, 0xE(r5)
     sth     r4, 0x298(r5)
-    getf    f1, D_11139C                    # 0.9
+    getf    f1, cam_ypos_bias_default       # 0.9
     lfs     f2, FLT_TENTH(0)
-    getf    f3, D_1113A0                    # 1.15
-    getf    f4, D_1113A4                    # 1.4
-    getf    f5, D_1113A8                    # 1.55
-    getf    f6, D_1113AC                    # 1.2
-    getf    f7, D_1113B0                    # 0.24
-    getf    f8, D_1113B4                    # 1.05
-    getf    f9, D_1113B8                    # 0.21
+    getf    f3, cam_dist_bias_default       # 1.15
+    getf    f4, cam_dist_ratio_default      # 1.4
+    getf    f5, cam_jump_ratio_default      # 1.55
+    getf    f6, cam_height_default          # 1.2
+    getf    f7, cam_height_rise_default     # 0.24
+    getf    f8, cam_aim_height_default      # 1.05
+    getf    f9, cam_aim_rise_default        # 0.21
     stfs    f1, 0x74(r5)
     stfs    f2, 0x78(r5)
     stfs    f3, 0x7C(r5)
@@ -62,9 +62,9 @@ func    camera
     li      r4, 16
     li      r5, 16
     lfs     f1, FLT_1(0)
-    getf    f2, D_1113BC                    # 10000.0
-    getf    f3, D_1113C0                    # 248.0
-    getf    f4, D_1113C4                    # 192.0
+    getf    f2, fighter_spot_extent_default  # 10000.0
+    getf    f3, fighter_spot_xpos_default    # 248.0
+    getf    f4, fighter_spot_ypos_default    # 192.0
     putb    r3, fighter_spot_col_now
     putb    r3, fighter_spot_col
     putb    r4, fighter_spot_xsize
@@ -74,20 +74,20 @@ func    camera
     putf    f3, fighter_spot_xpos
     putf    f4, fighter_spot_ypos
     lfs     f1, FLT_1(0)
-    getf    f2, D_1113C8                    # 0.6
+    getf    f2, fighter_ambient_default     # 0.6
     putf    f2, fighter_light_ambient
     putf    f1, fighter_ambient_fog
     putf    f1, fighter_light_intensity
-    getf    f1, D_1113CC                    # 30.0
+    getf    f1, fighter_light_dist_default  # 30.0
     putf    f1, fighter_light_distance
     li32    r3, 0x9A00
     puth    r3, fighter_light_xang
     puth    r3, fighter_light_yang
-    getf    f1, D_1113D0                    # 0.3
-    getf    f2, D_1113D4                    # -0.4
-    getf    f3, D_1113D8                    # -0.5
+    getf    f1, swing_light_x_default       # 0.3
+    getf    f2, swing_light_y_default       # -0.4
+    getf    f3, swing_light_z_default       # -0.5
     lfs     f4, FLT_0(0)
-    getf    f5, D_1113DC                    # 0.64
+    getf    f5, swing_light_direct_default  # 0.64
     getf    f6, D_1113E0                    # 0.01
     putf    f1, swing_light_x_vec
     putf    f2, swing_light_y_vec
@@ -98,8 +98,8 @@ func    camera
     putf    f6, D_581818
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_1(0)
-    getf    f3, D_1113E4                    # 2.0
-    getf    f6, D_1113E8                    # -5.0
+    getf    f3, cam_test_aim_z_start        # 2.0
+    getf    f6, cam_z_start                 # -5.0
     stfs    f1, 0xC0(r12)
     stfs    f2, 0xC4(r12)
     stfs    f6, 0xC8(r12)
@@ -155,7 +155,7 @@ func    camera_draw_view
     mr      r3, r5
     stb     r5, 0xE2(r12)
 .L_190E0:
-    calltab_lr r3, D_1AD2C
+    calltab_lr r3, cam_mode_routines
 .L_190F8:
     getw    r10, main_mode_mask
     andi.   r0, r10, 0xC00                  # TEST_INT, TEST_DSP
@@ -189,8 +189,8 @@ func    camera_draw_view
     fneg    f2, f2
     fneg    f3, f3
     bl      mtx_translate
-    getf    f12, D_1113F0                   # -0.5
-    getf    f13, D_1113F4                   # 0.00625
+    getf    f12, cam_shake_decay            # -0.5
+    getf    f13, cam_shake_least            # 0.00625
     getw    r16, frame_count
     li      r17, 0
     lwz     r3, 0xA0(r12)
@@ -266,7 +266,7 @@ func    camera_draw_view
     getb    r3, sko_state
     cmpwi   r3, 4
     beq     .L_195A4
-    getw    r4, D_7515C
+    getw    r4, camera_ptr
     lbz     r3, 0xE2(r4)
     cmpwi   r3, 3                           # SET
     bne     .L_19854
@@ -285,9 +285,9 @@ func    camera_draw_view
     b       .L_19714
 .L_19384:
     lfs     f1, FLT_0(0)
-    getf    f2, D_1113F8                    # 70.0
-    getf    f3, D_1113FC                    # 247.0
-    getf    f4, D_111400                    # 384.0
+    getf    f2, split_1_top                 # 70.0
+    getf    f3, split_1_right               # 247.0
+    getf    f4, split_1_bottom              # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -327,10 +327,10 @@ func    camera_draw_view
     addr    r3, view_mtx
     bl      mtx_store
     pmg_node
-    getf    f1, D_111404                    # 249.0
+    getf    f1, split_2_left                # 249.0
     lfs     f2, FLT_0(0)
-    getf    f3, D_111408                    # 500.0
-    getf    f4, D_11140C                    # 314.0
+    getf    f3, split_2_right               # 500.0
+    getf    f4, split_2_bottom              # 314.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -406,7 +406,7 @@ func    camera_draw_view
     b       .L_197F8
 .L_197A8:
     lfs     f1, FLT_0(0)
-    getf    f2, D_111420                    # 62.0
+    getf    f2, vs_view_top                 # 62.0
     getf    f3, D_111424                    # 496.0
     getf    f4, D_111428                    # 384.0
     flag_on pmg_flags, 28
@@ -461,7 +461,7 @@ func    camera_draw_effects
     putw    r3, view_priority
 .L_19950:
     pmg_node
-    getw    r4, D_7514C
+    getw    r4, effect_ptr
     lwz     r3, 0(r4)
     btst    r3, 0
     beq     .L_1999C
@@ -475,8 +475,8 @@ func    camera_draw_effects
 # byte, so the bit tested here is one of sankaku_stat, the field behind it.
 func    camera_draw_player_1
     enter
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     li      r3, 1
     flag_on pmg_flags, 29
     putw    r3, view_priority
@@ -507,8 +507,8 @@ func    camera_draw_player_1
 # Draws player 2, with priority 1 or 2 like player 1.
 func    camera_draw_player_2
     enter
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     li      r3, 1
     flag_on pmg_flags, 29
     putw    r3, view_priority
@@ -544,7 +544,7 @@ func    camera_draw_stage
     lbz     r3, 0xE2(r12)
     cmpwi   r3, 1                           # TEST
     beql    cam_test_marker
-    getw    r4, D_7514C
+    getw    r4, effect_ptr
     lwz     r3, 0(r4)
     btst    r3, 0
     beq     .L_19C10
@@ -601,8 +601,8 @@ func    camera_draw_stage
     return
 
 # In the survival mode: covers the change from one match to the next with a row of models
-# (D_111470), one a frame, 0.3 in front of the camera. Once the row is through, model 0x1002
-# stays. READY_INT puts it back to the beginning.
+# (survival_wipe_models), one a frame, 0.3 in front of the camera. Once the row is through, model
+# 0x1002 stays. READY_INT puts it back to the beginning.
 func    camera_draw_wipe
     enter
     stw     r16, 4(r1)
@@ -630,7 +630,7 @@ func    camera_draw_wipe
     and.    r0, r2, r3
     beq     .L_19E2C
 .L_19D68:
-    addr    r5, D_111470
+    addr    r5, survival_wipe_models
     getb    r4, survival_wipe_place
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -653,7 +653,7 @@ func    camera_draw_wipe
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
-    getf    f3, D_111434                    # -0.3
+    getf    f3, survival_wipe_distance      # -0.3
     fmr     f2, f1
     bl      mtx_translate
     addi    r3, r16, 0
@@ -663,12 +663,12 @@ func    camera_draw_wipe
     lwz     r16, 4(r1)
     return
 
-# In the demo: starts the change of picture that D_111438 has for this scene and frame, by setting
-# its kind wipe_kind and first step wipe_place for effect 37.
+# In the demo: starts the change of picture that demo_wipe_cues has for this scene and frame, by
+# setting its kind wipe_kind and first step wipe_place for effect 37.
 func    camera_start_wipe
     li      r8, 0
 .L_19E44:
-    addr    r3, D_111438
+    addr    r3, demo_wipe_cues
     add     r4, r3, r8
     getb    r5, demo_scene_no
     lbz     r6, 2(r4)
@@ -719,7 +719,7 @@ func    fighter_flash
     addi    r3, r3, 1
     putw    r3, fighter_flash_frame
 .L_19F0C:
-    addr    r5, D_11F024
+    addr    r5, bookkeep
     lwz     r4, 0x28(r5)
     btst    r4, 4                           # EFFECT OFF
     bne     .L_1A110
@@ -757,7 +757,7 @@ func    fighter_flash
     lfs     f13, 0x94(r14)
     lfs     f14, 0x98(r14)
     lfs     f15, 0x9C(r14)
-    getw    r16, D_7515C
+    getw    r16, camera_ptr
     lfs     f1, 0x10(r16)
     lfs     f2, 0x14(r16)
     lfs     f3, 0x18(r16)
@@ -765,7 +765,7 @@ func    fighter_flash
     fsubs   f14, f14, f2
     fsubs   f15, f15, f3
     getw    r3, fighter_flash_frame
-    getf    f12, D_1114B4                   # 0.02
+    getf    f12, fighter_flash_dim          # 0.02
     btst    r3, 1
     beq     .L_19FE8
     lfs     f12, FLT_1(0)
@@ -851,7 +851,7 @@ func    fighter_light
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_1(0)
     li      r3, 0x7038
-    getw    r4, D_7515C
+    getw    r4, camera_ptr
     lhz     r5, 0xC(r4)
     getb    r8, who_plays
     cmpwi   r8, 3
@@ -859,7 +859,7 @@ func    fighter_light
     lbz     r6, 8(r14)
     cmpwi   r6, 0
     beq     .L_1A284
-    getw    r7, D_7515C
+    getw    r7, camera_ptr
     lbz     r8, 0xE2(r7)
     cmpwi   r8, 3                           # SET
     bne     .L_1A284
@@ -875,7 +875,7 @@ func    fighter_light
     andis.  r0, r4, 0x8000
     beq     .L_1A2D4
     li32    r3, 0xC000
-    getf    f1, D_1114B8                    # 2.0
+    getf    f1, select_light_distance       # 2.0
     puth    r3, fighter_light_xang
     putf    f1, fighter_light_distance
 .L_1A2D4:
@@ -886,7 +886,7 @@ func    fighter_light
     andis.  r0, r4, 0x50                    # READY_INT, FIGHT_INT
     beq     .L_1A314
     li32    r3, 0x9A00
-    getf    f1, D_1114BC                    # 30.0
+    getf    f1, fight_light_distance        # 30.0
     puth    r3, fighter_light_xang
     putf    f1, fighter_light_distance
 .L_1A314:
@@ -1032,7 +1032,7 @@ func    fighter_spotlight
     fmuls   f1, f1, f7
     fmuls   f2, f2, f7
     fmuls   f3, f3, f7
-    getw    r16, D_7515C
+    getw    r16, camera_ptr
     lfs     f4, 0x10(r16)
     lfs     f5, 0x14(r16)
     lfs     f6, 0x18(r16)
@@ -1120,7 +1120,7 @@ func    fade_to_white
     bne     .L_1A948
     lfs     f5, FLT_1(0)
     getf    f3, white_fade
-    getf    f4, D_1114C0                    # 0.0625
+    getf    f4, fade_to_white_step          # 0.0625
     fadds   f3, f3, f4
     fcmpu   cr0, f3, f5
     blt     .L_1A8B8
@@ -1182,7 +1182,7 @@ func    fade_from_white
     lfs     f2, 0x54(r6)
     lfs     f5, 0x58(r6)
     getf    f3, white_fade
-    getf    f4, D_1114C4                    # 0.05
+    getf    f4, fade_from_white_step        # 0.05
     fsubs   f3, f3, f4
     fcmpu   cr0, f3, f5
     bgt     .L_1AA04
@@ -1247,10 +1247,10 @@ func    find_on_screen
     bl      mtx_load
     bl      mtx_mul_point
     bl      mtx_pop
-    getf    f4, D_1114C8                    # -4096.0
-    getf    f5, D_1114CC                    # 4096.0
-    getf    f6, D_1114D0                    # -3072.0
-    getf    f7, D_1114D4                    # 3072.0
+    getf    f4, screen_angle_left           # -4096.0
+    getf    f5, screen_angle_right          # 4096.0
+    getf    f6, screen_angle_y_0            # -3072.0
+    getf    f7, screen_angle_y_384          # 3072.0
     lfs     f8, FLT_0(0)
     lfs     f9, FLT_0(0)
     getf    f10, D_1114D8                   # 496.0
@@ -1339,7 +1339,7 @@ func    project_point
     pop     r31, r30
     blr
 
-table   D_1AD2C
+table   cam_mode_routines
     .4byte  cam_fix
     .4byte  cam_test
     .4byte  cam_set_init
@@ -1412,8 +1412,8 @@ func    cam_test
     beq     .L_1AE54
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_1(0)
-    getf    f3, D_1114E0                    # -5.0
-    getf    f4, D_1114E4                    # 2.0
+    getf    f3, cam_test_z_reset            # -5.0
+    getf    f4, cam_test_aim_z_reset        # 2.0
     stfs    f1, 0xC0(r12)
     stfs    f2, 0xC4(r12)
     stfs    f3, 0xC8(r12)
@@ -1480,7 +1480,7 @@ func    cam_test
 .L_1AF3C:
     getb    r3, test_step_no
     mulli   r3, r3, 4
-    addr    r4, D_1114F0
+    addr    r4, cam_test_steps
     lfsx    f1, r4, r3
     putf    f1, test_step_size
     btst    r18, 8
@@ -1612,8 +1612,8 @@ func    cam_test
     sth     r16, 0xA(r12)
     sth     r17, 0xC(r12)
     bl      save_regs
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lfs     f15, FLT_HALF(0)
     lfs     f16, 0x10(r14)
     lfs     f17, 0x14(r14)
@@ -1746,7 +1746,7 @@ func    look_angles
     fmadds  f1, f0, f0, f1
     bl      sqrt_fast
     fmr     f15, f1
-    getf    f2, D_1114E8                    # 0.01
+    getf    f2, look_angles_least_dist      # 0.01
     fcmpu   cr0, f15, f2
     bgt     .L_1B574
     fmr     f15, f2
@@ -1768,12 +1768,12 @@ func    look_angles
 func    cam_sel_init
     enter
     bl      camera_reset
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lfs     f1, FLT_0(0)
     stfs    f1, 0x10(r5)
-    getf    f1, D_111500                    # 1.3
+    getf    f1, cam_select_y                # 1.3
     stfs    f1, 0x14(r5)
-    getf    f1, D_111504                    # -1.2
+    getf    f1, cam_select_z                # -1.2
     stfs    f1, 0x18(r5)
     li      r3, 0
     li      r4, 1
@@ -1864,7 +1864,7 @@ func    cam_test_marker
     bl      save_regs
     bl      mtx_push
     lfs     f18, FLT_1(0)
-    getf    f17, D_111508                   # 0.05
+    getf    f17, cam_test_ball_size         # 0.05
     fsubs   f19, f18, f18
     lfs     f12, 0xCC(r12)
     lfs     f13, 0xD0(r12)
@@ -1885,7 +1885,7 @@ func    cam_test_marker
     bl      pmg_draw_model
     lfs     f15, 0x10(r12)
     lfs     f16, 0x18(r12)
-    getf    f1, D_11150C                    # 0.04
+    getf    f1, cam_test_marker_step        # 0.04
     fsubs   f15, f15, f12
     fsubs   f16, f16, f14
     fmuls   f15, f15, f1
@@ -1899,7 +1899,7 @@ func    cam_test_marker
     bl      return_zero_cb
     andi.   r3, r3, 0x7C
     srwi    r3, r3, 1
-    addr    r4, D_74CD8
+    addr    r4, cam_test_marker_models
     lhzx    r16, r3, r4
     fmuls   f29, f1, f18
     fmuls   f30, f2, f18
@@ -2026,23 +2026,23 @@ func    cam_game
     fsubs   f2, f17, f6
     fsubs   f3, f18, f7
     getf    f4, D_111514                    # 0.12
-    getf    f8, D_111518                    # 2.0
+    getf    f8, cam_lost_near               # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1BA04
-    getf    f4, D_11151C                    # 0.07
+    getf    f4, cam_lost_rate_near          # 0.07
     b       .L_1BA40
 .L_1BA04:
-    getf    f8, D_111520                    # 5.0
+    getf    f8, cam_lost_far                # 5.0
     fmr     f4, f19
     fcmpu   cr0, f19, f8
     ble     .L_1BA1C
     fmr     f4, f8
 .L_1BA1C:
-    getf    f8, D_111524                    # 2.0
+    getf    f8, cam_lost_near_again         # 2.0
     fsubs   f4, f4, f8
-    getf    f8, D_111528                    # 0.31
+    getf    f8, cam_lost_rate_slope         # 0.31
     fmuls   f4, f4, f8
-    getf    f8, D_11152C                    # 0.07
+    getf    f8, cam_lost_rate_least         # 0.07
     fadds   f4, f4, f8
 .L_1BA40:
     fmuls   f1, f1, f4
@@ -2091,8 +2091,8 @@ func    fight_camera_focus
     enter
     stw     r14, 4(r1)
     stw     r15, 8(r1)
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lwz     r2, 0x6C(r14)
     btst    r2, 26                          # move
     bne     .L_1BB40
@@ -2187,12 +2187,12 @@ func    fight_camera_focus
     bgt     .L_1BC64
     fmr     f19, f1
 .L_1BC64:
-    getf    f1, D_111530                    # 2.0
+    getf    f1, cam_room_least              # 2.0
     fcmpu   cr0, f19, f1
     bgt     .L_1BC78
     fmr     f19, f1
 .L_1BC78:
-    getf    f1, D_111534                    # 15.0
+    getf    f1, cam_room_most               # 15.0
     fcmpu   cr0, f19, f1
     ble     .L_1BC8C
     fmr     f19, f1
@@ -2225,27 +2225,27 @@ func    fight_camera_follow
     btst    r3, 13                          # nage
     bne     .L_1BD1C
     getf    f4, D_111538                    # 0.12
-    getf    f8, D_11153C                    # 2.0
+    getf    f8, cam_follow_near             # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1BD24
 .L_1BD10:
-    getf    f4, D_111540                    # 0.06
+    getf    f4, cam_follow_rate             # 0.06
     b       .L_1BD60
 .L_1BD1C:
     lfs     f4, FLT_TENTH(0)
     b       .L_1BD60
 .L_1BD24:
-    getf    f8, D_111544                    # 5.0
+    getf    f8, cam_follow_far              # 5.0
     fmr     f4, f19
     fcmpu   cr0, f19, f8
     ble     .L_1BD3C
     fmr     f4, f8
 .L_1BD3C:
-    getf    f8, D_111548                    # 2.0
+    getf    f8, cam_follow_near_again       # 2.0
     fsubs   f4, f4, f8
-    getf    f8, D_11154C                    # 0.31
+    getf    f8, cam_follow_rate_slope       # 0.31
     fmuls   f4, f4, f8
-    getf    f8, D_111550                    # 0.07
+    getf    f8, cam_follow_rate_least       # 0.07
     fadds   f4, f4, f8
 .L_1BD60:
     fmuls   f1, f1, f4
@@ -2267,7 +2267,7 @@ func    fight_camera_turn
     beq     .L_1BDAC
     xori    r17, r17, 0x8000
 .L_1BDAC:
-    getf    f1, D_111554                    # 0.95
+    getf    f1, cam_turn_near               # 0.95
     fcmpu   cr0, f19, f1
     bgt     .L_1BDC0
     lhz     r17, 0x2BA(r12)
@@ -2322,7 +2322,7 @@ func    fight_camera_move
     bne     .L_1BF14
     btst    r3, 27                          # air
     bne     .L_1BF14
-    getf    f2, D_111558                    # 0.3
+    getf    f2, cam_dist_grow_rate          # 0.3
     fsubs   f3, f9, f1
     fmuls   f3, f3, f2
     fadds   f9, f1, f3
@@ -2346,14 +2346,14 @@ func    fight_camera_move
     or      r3, r3, r4
     btst    r3, 26                          # move
     bne     .L_1BF00
-    getf    f2, D_11155C                    # 1.1
+    getf    f2, cam_dist_keep_limit         # 1.1
     fsubs   f3, f1, f9
     fcmpu   cr0, f3, f2
     bgt     .L_1BF00
     fmr     f9, f1
     b       .L_1BF14
 .L_1BF00:
-    getf    f2, D_111560                    # 0.05
+    getf    f2, cam_dist_shrink_rate        # 0.05
     fsubs   f3, f1, f9
     fmuls   f3, f3, f2
     fsubs   f9, f1, f3
@@ -2366,7 +2366,7 @@ func    fight_camera_move
     lfs     f9, 0x2CC(r12)
     lfs     f13, 0x44(r12)
     lfs     f17, 0x4C(r12)
-    getf    f4, D_111564                    # 4.5
+    getf    f4, cam_rise_dist               # 4.5
     fcmpu   cr0, f9, f4
     ble     .L_1BF64
     fsubs   f8, f9, f4
@@ -2390,7 +2390,7 @@ func    fight_camera_move
     or      r3, r3, r4
     btst    r3, 5                           # escape
     beq     .L_1BF9C
-    getf    f4, D_111568                    # 0.9
+    getf    f4, cam_escape_rate             # 0.9
 .L_1BF9C:
     fmuls   f12, f12, f4
     fmuls   f13, f13, f4
@@ -2413,8 +2413,8 @@ func    fight_camera_check_line
     li32    r2, 0x88083200
     and.    r3, r2, r3                      # change, air, jump, nage, nagerare, ride_on
     bne     .L_1C164
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lwz     r2, 0x6C(r14)
     btst    r2, 26                          # move
     bne     .L_1C024
@@ -2547,7 +2547,7 @@ func    fight_camera_jump
     lfs     f9, 0x2CC(r12)
     lfs     f13, 0x44(r12)
     lfs     f17, 0x4C(r12)
-    getf    f4, D_11156C                    # 4.5
+    getf    f4, cam_rise_dist_jump          # 4.5
     fcmpu   cr0, f9, f4
     ble     .L_1C214
     fsubs   f8, f9, f4
@@ -2584,8 +2584,8 @@ func    cam_s_rep_init
     enter
     bl      save_regs
     bl      camera_reset
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lfs     f12, 0x190(r14)
     lfs     f13, 0x194(r14)
     lfs     f14, 0x198(r14)
@@ -2605,18 +2605,18 @@ func    cam_s_rep_init
     fcmpu   cr0, f18, f19
     bgt     .L_1C2F0
     ori     r5, r5, 0x4
-    addr    r3, D_111678
+    addr    r3, s_rep_views_above+24
     btst    r5, 1
     bne     .L_1C2EC
-    addr    r3, D_111660
+    addr    r3, s_rep_views_above
 .L_1C2EC:
     b       .L_1C30C
 .L_1C2F0:
     ori     r5, r5, 0x8
-    addr    r3, D_111750
+    addr    r3, s_rep_views_beside+24
     btst    r5, 1
     bne     .L_1C30C
-    addr    r3, D_111738
+    addr    r3, s_rep_views_beside
 .L_1C30C:
     cmpwi   r4, 9
     blt     .L_1C318
@@ -2670,15 +2670,15 @@ func    cam_s_rep_init
     fmr     f17, f2
     fmr     f18, f3
     bl      mtx_pop
-    getf    f1, D_111570                    # 0.56
+    getf    f1, s_rep_y_least_out           # 0.56
     fabs    f2, f16
     fabs    f3, f18
-    getf    f4, D_111574                    # 4.9
+    getf    f4, s_rep_ring_edge             # 4.9
     fcmpu   cr0, f2, f4
     bgt     .L_1C408
     fcmpu   cr0, f3, f4
     bgt     .L_1C408
-    getf    f1, D_111578                    # 0.05
+    getf    f1, s_rep_y_least               # 0.05
 .L_1C408:
     fcmpu   cr0, f17, f1
     bgt     .L_1C414
@@ -2748,7 +2748,7 @@ func    cam_vic_init
     return
 
 # Camera mode VICTORY: goes along the track for the winner's pose, by fighter and pose in
-# D_114264, or along D_114220 when tetsuzan_finish is 2.
+# victory_camera_tracks, or along tetsuzan_camera_track when tetsuzan_finish is 2.
 func    cam_victory
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
@@ -2762,7 +2762,7 @@ func    cam_victory
     getw    r5, winner_player
     lbz     r3, 0xB8(r5)
     mulli   r3, r3, 204
-    addr    r4, D_114264
+    addr    r4, victory_camera_tracks
     add     r4, r4, r3
     lbz     r3, 0x5DD4(r5)
     mulli   r3, r3, 68
@@ -2770,7 +2770,7 @@ func    cam_victory
     getb    r4, tetsuzan_finish
     cmpwi   r4, 2
     bne     .L_1C5BC
-    addr    r3, D_114220
+    addr    r3, tetsuzan_camera_track
 .L_1C5BC:
     lhz     r4, 0x3EC(r12)
     bl      camera_track_at_fighter
@@ -2850,8 +2850,8 @@ func    cam_replay
     push    r14, r15
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lwz     r3, 0(r14)
     btst    r3, 26                          # lost
     bne     .L_1C7B8
@@ -3030,9 +3030,9 @@ func    cam_replay
     fmr     f16, f5
     fmr     f17, f6
     fmr     f18, f7
-    getf    f12, D_11157C                   # 4.72
-    getf    f13, D_111580                   # 3.5
-    getf    f14, D_111584                   # 4.72
+    getf    f12, cam_replay_x               # 4.72
+    getf    f13, cam_replay_y               # 3.5
+    getf    f14, cam_replay_z               # 4.72
     stfs    f12, 0x10(r12)
     stfs    f13, 0x14(r12)
     stfs    f14, 0x18(r12)
@@ -3051,7 +3051,7 @@ func    cam_replay
 # Puts the roll of both cameras back to 0 and their view angle to 45 degrees.
 func    camera_reset
     push    r3
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r0, 0
     sth     r0, 0xE(r3)
     sth     r0, 0x414(r3)
@@ -3076,9 +3076,9 @@ func    cam_set_init
     return
 
 # Camera mode SET, the scene before a fight: the first camera goes along a track around player 1,
-# the second one around player 2, chosen by fighter and pose (D_113450). When player 1 plays
-# alone, the second becomes the first, so that the opponent is seen. With one player and
-# opening_stage_view set, it is the stage's own track (D_112F44) instead.
+# the second one around player 2, chosen by fighter and pose (opening_camera_tracks). When player
+# 1 plays alone, the second becomes the first, so that the opponent is seen. With one player and
+# opening_stage_view set, it is the stage's own track (stage_camera_tracks) instead.
 func    cam_set
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
@@ -3099,12 +3099,12 @@ func    cam_set
     cmpwi   r3, 0
     beq     .L_1CBC8
     getb    r4, stage_no
-    addr    r5, D_112F44
+    addr    r5, stage_camera_tracks
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
     cmpwi   r3, 0
     bne     .L_1CB90
-    addr    r3, D_112FCC
+    addr    r3, default_stage_track
 .L_1CB90:
     lhz     r4, 0x3EC(r12)
     bl      camera_track_sample
@@ -3121,15 +3121,15 @@ func    cam_set
     sth     r10, 0xC(r12)
     b       .L_1CD84
 .L_1CBC8:
-    getw    r5, D_7511C
+    getw    r5, player0_ptr
     lbz     r3, 0xB8(r5)
     mulli   r3, r3, 204
-    addr    r4, D_113450
+    addr    r4, opening_camera_tracks
     add     r4, r4, r3
     lbz     r3, 0x5DD4(r5)
     cmpwi   r3, 3
     bne     .L_1CBFC
-    addr    r3, D_1141DC
+    addr    r3, opening_camera_track_3
     b       .L_1CC04
 .L_1CBFC:
     mulli   r3, r3, 68
@@ -3148,15 +3148,15 @@ func    cam_set
     bl      vec_to_yaw_pitch
     sth     r9, 0xA(r12)
     sth     r10, 0xC(r12)
-    getw    r5, D_75120
+    getw    r5, player1_ptr
     lbz     r3, 0xB8(r5)
     mulli   r3, r3, 204
-    addr    r4, D_113450
+    addr    r4, opening_camera_tracks
     add     r4, r4, r3
     lbz     r3, 0x5DD4(r5)
     cmpwi   r3, 3
     bne     .L_1CC6C
-    addr    r3, D_1141DC
+    addr    r3, opening_camera_track_3
     b       .L_1CC74
 .L_1CC6C:
     mulli   r3, r3, 68
@@ -3301,7 +3301,7 @@ func    cam_set_to_game
     stfs    f1, 0x58(r12)
     stfs    f2, 0x5C(r12)
     stfs    f3, 0x60(r12)
-    getf    f1, D_111590                    # 1.3
+    getf    f1, cam_set_to_game_dist        # 1.3
     stfs    f1, 0x2CC(r12)
     li      r3, 0
     stb     r3, 0x378(r12)
@@ -3449,8 +3449,8 @@ func    cam_sic_init
     bl      cam_sic
     return
 
-# Camera mode SIC: flies along track D_113384, the one of the stage TOWER, moved by 219.494,
-# -46.548, 375.332.
+# Camera mode SIC: flies along track tower_flight_track, the one of the stage TOWER, moved by
+# 219.494, -46.548, 375.332.
 func    cam_sic
     enter
     stw     r16, 4(r1)
@@ -3458,14 +3458,14 @@ func    cam_sic
     stw     r18, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    addr    r3, D_113384
+    addr    r3, tower_flight_track
     lhz     r4, 0x3EC(r12)
     bl      camera_track_sample
     addi    r4, r4, 1
     sth     r4, 0x3EC(r12)
-    getf    f1, D_111594                    # 219.494
-    getf    f2, D_111598                    # -46.54846
-    getf    f3, D_11159C                    # 375.332
+    getf    f1, cam_sic_shift_x             # 219.494
+    getf    f2, cam_sic_shift_y             # -46.54846
+    getf    f3, cam_sic_shift_z             # 375.332
     fadds   f12, f12, f1
     fadds   f13, f13, f2
     fadds   f14, f14, f3
@@ -3506,7 +3506,7 @@ func    camera_track_sample
 .L_1D2D0:
     bl      camera_track_linear
 .L_1D2D4:
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     lfs     f12, 0x3CC(r3)
     lfs     f13, 0x3D0(r3)
     lfs     f14, 0x3D4(r3)
@@ -3539,13 +3539,13 @@ func    cam_adv_rep_init
     bl      cam_adv_replay
     return
 
-# Camera mode ADV_REPLAY, the replay in the attract mode: takes its place from track D_111E4C and
-# looks at the middle between the fighters, which it follows smoothly.
+# Camera mode ADV_REPLAY, the replay in the attract mode: takes its place from track
+# adv_replay_track and looks at the middle between the fighters, which it follows smoothly.
 func    cam_adv_replay
     enter
     bl      save_regs
     lhz     r4, 0x3EC(r12)
-    addr    r3, D_111E4C
+    addr    r3, adv_replay_track
     lbz     r5, 0(r3)
     addi    r3, r3, 4
     cmpwi   r5, 0
@@ -3648,23 +3648,23 @@ func    cam_adv_replay
     fsubs   f2, f17, f6
     fsubs   f3, f18, f7
     getf    f4, D_1115A0                    # 0.12
-    getf    f8, D_1115A4                    # 2.0
+    getf    f8, cam_adv_near                # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1D508
-    getf    f4, D_1115A8                    # 0.07
+    getf    f4, cam_adv_rate_near           # 0.07
     b       .L_1D544
 .L_1D508:
-    getf    f8, D_1115AC                    # 5.0
+    getf    f8, cam_adv_far                 # 5.0
     fmr     f4, f19
     fcmpu   cr0, f19, f8
     ble     .L_1D520
     fmr     f4, f8
 .L_1D520:
-    getf    f8, D_1115B0                    # 2.0
+    getf    f8, cam_adv_near_again          # 2.0
     fsubs   f4, f4, f8
-    getf    f8, D_1115B4                    # 0.31
+    getf    f8, cam_adv_rate_slope          # 0.31
     fmuls   f4, f4, f8
-    getf    f8, D_1115B8                    # 0.07
+    getf    f8, cam_adv_rate_least          # 0.07
     fadds   f4, f4, f8
 .L_1D544:
     fmuls   f1, f1, f4
@@ -3711,7 +3711,7 @@ func    cam_super_ko_init
     return
 
 # Camera mode SUPER_KO: the first camera goes on as in the fight, for the fighters, and the second
-# one, for the picture behind them, follows its track in D_111858.
+# one, for the picture behind them, follows its track in sko_camera_tracks.
 func    cam_super_ko
     enter
     stw     r16, 4(r1)
@@ -3722,7 +3722,7 @@ func    cam_super_ko
     bl      cam_game
     getb    r4, sko_camera_track
     slwi    r4, r4, 2
-    addr    r5, D_111858
+    addr    r5, sko_camera_tracks
     lwzx    r3, r4, r5
     lhz     r4, 0x3EC(r12)
     bl      camera_track_sample
@@ -3797,8 +3797,8 @@ func    cam_demo
     lwz     r16, 4(r1)
     return
 
-# Camera mode NAGE_CAM_INIT: takes the track for a throw out of D_112EC4, the mirrored one if need
-# be, and goes to mode NAGE_CAMERA.
+# Camera mode NAGE_CAM_INIT: takes the track for a throw out of nage_camera_tracks, the mirrored
+# one if need be, and goes to mode NAGE_CAMERA.
 func    cam_nage_init
     enter
     bl      save_regs
@@ -3807,7 +3807,7 @@ func    cam_nage_init
     stb     r0, 0xE2(r12)                   # NAGE_CAMERA
     li      r10, 0
     lbz     r4, 0x378(r12)
-    addr    r5, D_112EC4
+    addr    r5, nage_camera_tracks
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
     lwz     r5, 0x380(r12)
@@ -3831,7 +3831,7 @@ func    cam_nage
     enter
     bl      save_regs
     lbz     r4, 0x378(r12)
-    addr    r5, D_112EC4
+    addr    r5, nage_camera_tracks
     slwi    r4, r4, 2
     lwzx    r3, r4, r5
     lhz     r4, 0x37A(r12)
@@ -3889,12 +3889,12 @@ func    cam_proto1
     lfs     f29, 0x24(r6)
     lfs     f30, 0x28(r6)
     lfs     f31, 0x2C(r6)
-    getf    f8, D_1115BC                    # -3.0
+    getf    f8, cam_proto1_behind           # -3.0
     fmadds  f12, f26, f8, f29
     fmadds  f13, f27, f8, f30
     fmadds  f14, f28, f8, f31
     bl      mtx_pop
-    getf    f8, D_1115C0                    # 1.65
+    getf    f8, cam_proto1_above            # 1.65
     fadds   f13, f13, f8
     bl      mtx_push
     bl      mtx_identity
@@ -3925,8 +3925,8 @@ func    cam_proto1
     return
 
 # Camera mode PROTO2_INIT: chooses by chance a place, an angle and whom to look at later, and goes
-# to mode PROTO2. Used for the replay and the winner's pose. The index into the angles D_111658 is
-# shifted by 16 bits instead of 1, a mistake of the original.
+# to mode PROTO2. Used for the replay and the winner's pose. The index into the angles
+# proto2_angles is shifted by 16 bits instead of 1, a mistake of the original.
 func    cam_proto2_init
     enter
     bl      save_regs
@@ -3934,7 +3934,7 @@ func    cam_proto2_init
     bl      rand_next
     andi.   r3, r3, 0x3
     stb     r3, 0x338(r12)
-    addr    r4, D_111628
+    addr    r4, proto2_starts
     mulli   r3, r3, 12
     add     r3, r3, r4
     lfs     f1, 0(r3)
@@ -3945,7 +3945,7 @@ func    cam_proto2_init
     stfs    f3, 0x18(r12)
     bl      rand_next
     andi.   r3, r3, 0x3
-    addr    r4, D_111658
+    addr    r4, proto2_angles
     slwi    r3, r3, 16
     add     r3, r3, r4
     lhz     r4, 0(r3)
@@ -3970,8 +3970,8 @@ func    proto2_focus
     enter
     stw     r14, 4(r1)
     stw     r15, 8(r1)
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lwz     r2, 0x6C(r14)
     btst    r2, 26                          # move
     bne     .L_1DB94
@@ -4066,12 +4066,12 @@ func    proto2_focus
     bgt     .L_1DCB8
     fmr     f19, f1
 .L_1DCB8:
-    getf    f1, D_1115C4                    # 2.0
+    getf    f1, proto2_room_least           # 2.0
     fcmpu   cr0, f19, f1
     bgt     .L_1DCCC
     fmr     f19, f1
 .L_1DCCC:
-    getf    f1, D_1115C8                    # 15.0
+    getf    f1, proto2_room_most            # 15.0
     fcmpu   cr0, f19, f1
     ble     .L_1DCE0
     fmr     f19, f1
@@ -4111,8 +4111,8 @@ func    proto2_turn
 func    cam_proto2
     enter
     bl      save_regs
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lwz     r3, 0(r14)
     btst    r3, 26                          # lost
     bne     .L_1DDA4
@@ -4174,12 +4174,12 @@ func    cam_proto2
     fadds   f17, f17, f2
     # At least -2.0 high. The point looked at goes 0.23 of the way there.
 .L_1DE44:
-    getf    f1, D_1115CC                    # -2.0
+    getf    f1, proto2_aim_y_least          # -2.0
     fcmpu   cr0, f17, f1
     bgt     .L_1DE58
     fmr     f17, f1
 .L_1DE58:
-    getf    f1, D_1115D0                    # 0.23
+    getf    f1, proto2_aim_rate             # 0.23
     lfs     f5, 0x58(r12)
     lfs     f6, 0x5C(r12)
     lfs     f7, 0x60(r12)
@@ -4246,7 +4246,7 @@ func    cam_proto2
     addi    r3, r17, 0
     bl      mtx_rot_y
     lbz     r3, 0x338(r12)
-    addr    r4, D_1115F8
+    addr    r4, proto2_aims
     mulli   r3, r3, 12
     add     r3, r3, r4
     lfs     f5, 0(r3)
@@ -4260,7 +4260,7 @@ func    cam_proto2
     fmr     f13, f2
     fmr     f14, f3
     bl      mtx_pop
-    getf    f4, D_1115D4                    # 0.05
+    getf    f4, proto2_lost_rate            # 0.05
     b       .L_1E0C0
     # Normal path: focus from both fighters, smooth follow, angle.
 .L_1DF90:
@@ -4283,7 +4283,7 @@ func    cam_proto2
     addi    r3, r17, 0
     bl      mtx_rot_y
     lfs     f10, FLT_1(0)
-    getf    f9, D_1115D8                    # 1.3
+    getf    f9, proto2_dist_ratio           # 1.3
     fmadd   f9, f19, f9, f10
     lfs     f1, 0x2CC(r12)
     fcmpu   cr0, f9, f1
@@ -4296,7 +4296,7 @@ func    cam_proto2
     bne     .L_1E0A8
     btst    r3, 27                          # air
     bne     .L_1E0A8
-    getf    f2, D_1115DC                    # 0.3
+    getf    f2, proto2_dist_grow_rate       # 0.3
     fsubs   f3, f9, f1
     fmuls   f3, f3, f2
     fadds   f9, f1, f3
@@ -4321,14 +4321,14 @@ func    cam_proto2
     or      r3, r3, r4
     btst    r3, 26                          # move
     bne     .L_1E094
-    getf    f2, D_1115E0                    # 1.1
+    getf    f2, proto2_dist_keep_limit      # 1.1
     fsubs   f3, f1, f9
     fcmpu   cr0, f3, f2
     bgt     .L_1E094
     fmr     f9, f1
     b       .L_1E0A8
 .L_1E094:
-    getf    f2, D_1115E4                    # 0.05
+    getf    f2, proto2_dist_shrink_rate     # 0.05
     fsubs   f3, f1, f9
     fmuls   f3, f3, f2
     fsubs   f9, f1, f3
@@ -4354,7 +4354,7 @@ func    cam_proto2
     fadds   f12, f12, f1
     fadds   f13, f13, f2
     fadds   f14, f14, f3
-    getf    f1, D_1115E8                    # 0.05
+    getf    f1, proto2_y_least              # 0.05
     fcmpu   cr0, f13, f1
     bgt     .L_1E104
     fmr     f13, f1
@@ -4404,7 +4404,7 @@ func    vec_to_yaw_pitch
     fmadds  f1, f0, f0, f1
     bl      sqrt_fast
     fmr     f15, f1
-    getf    f1, D_1115EC                    # 0.01
+    getf    f1, vec_to_yaw_least_dist       # 0.01
     fcmpu   cr0, f15, f1
     bgt     .L_1E1F8
     fmr     f15, f1
@@ -4431,7 +4431,7 @@ func    camera_move
     stw     r12, 0xC(r1)
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getw    r12, D_7515C
+    getw    r12, camera_ptr
     lfs     f12, 0x10(r12)
     lfs     f13, 0x14(r12)
     lfs     f14, 0x18(r12)
@@ -4451,7 +4451,7 @@ func    camera_move
     bge     .L_1E2C0
     fmr     f19, f1
 .L_1E2C0:
-    getf    f1, D_1115F0                    # 0.012
+    getf    f1, camera_move_speed           # 0.012
     fmuls   f19, f1, f19
     bl      mtx_push
     bl      mtx_identity
@@ -4507,29 +4507,29 @@ func    camera_move
     fmr     f2, f17
     fmr     f3, f18
     bl      mtx_translate
-    addr    r4, D_111834
-    getw    r5, D_111854
+    addr    r4, cam_marker_sizes
+    getw    r5, cam_marker_size_time
     addi    r5, r5, 1
     andi.   r5, r5, 0xF
-    putw    r5, D_111854
+    putw    r5, cam_marker_size_time
     slwi    r5, r5, 1
     andi.   r5, r5, 0xFC
     lfsx    f1, r4, r5
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
-    addr    r4, D_111810
-    getw    r5, D_111830
+    addr    r4, cam_marker_models
+    getw    r5, cam_marker_model_no
     addi    r5, r5, 1
     andi.   r5, r5, 0x7
-    putw    r5, D_111830
+    putw    r5, cam_marker_model_no
     slwi    r5, r5, 2
     lwzx    r3, r4, r5
     bl      pmg_draw_model
     bl      mtx_pop
     bl      mtx_push
     lfs     f1, FLT_0(0)
-    getf    f2, D_1115F4                    # 0.001
+    getf    f2, camera_move_shadow_y        # 0.001
     fmr     f3, f1
     bl      mtx_translate
     lfs     f1, FLT_1(0)
@@ -4544,8 +4544,8 @@ func    camera_move
     lfs     f2, FLT_10(0)
     fmr     f3, f1
     bl      mtx_scale
-    addr    r4, D_111834
-    getw    r5, D_111854
+    addr    r4, cam_marker_sizes
+    getw    r5, cam_marker_size_time
     slwi    r5, r5, 1
     andi.   r5, r5, 0xFC
     lfsx    f1, r4, r5
@@ -4616,7 +4616,7 @@ func    camera_draw_markers
     pushf   f12, f13, f14
     bl      mtx_push
     bl      mtx_identity
-    getw    r12, D_7515C
+    getw    r12, camera_ptr
     lfs     f12, 0x58(r12)
     lfs     f13, 0x5C(r12)
     lfs     f14, 0x60(r12)
@@ -4633,7 +4633,7 @@ func    camera_draw_markers
     bl      mtx_pop
     bl      mtx_push
     bl      mtx_identity
-    getw    r12, D_7515C
+    getw    r12, camera_ptr
     lfs     f12, 0x2A4(r12)
     lfs     f13, 0x2A8(r12)
     lfs     f14, 0x2AC(r12)
@@ -4665,91 +4665,91 @@ entry   D_111394
 entry   D_111398
     .float  1.9
 
-entry   D_11139C
+entry   cam_ypos_bias_default
     .float  0.9
 
-entry   D_1113A0
+entry   cam_dist_bias_default
     .float  1.15
 
-entry   D_1113A4
+entry   cam_dist_ratio_default
     .float  1.4
 
-entry   D_1113A8
+entry   cam_jump_ratio_default
     .float  1.55
 
-entry   D_1113AC
+entry   cam_height_default
     .float  1.2
 
-entry   D_1113B0
+entry   cam_height_rise_default
     .float  0.24
 
-entry   D_1113B4
+entry   cam_aim_height_default
     .float  1.05
 
-entry   D_1113B8
+entry   cam_aim_rise_default
     .float  0.21
 
-entry   D_1113BC
+entry   fighter_spot_extent_default
     .float  10000.0
 
-entry   D_1113C0
+entry   fighter_spot_xpos_default
     .float  248.0
 
-entry   D_1113C4
+entry   fighter_spot_ypos_default
     .float  192.0
 
-entry   D_1113C8
+entry   fighter_ambient_default
     .float  0.6
 
-entry   D_1113CC
+entry   fighter_light_dist_default
     .float  30.0
 
-entry   D_1113D0
+entry   swing_light_x_default
     .float  0.3
 
-entry   D_1113D4
+entry   swing_light_y_default
     .float  -0.4
 
-entry   D_1113D8
+entry   swing_light_z_default
     .float  -0.5
 
-entry   D_1113DC
+entry   swing_light_direct_default
     .float  0.64
 
 entry   D_1113E0
     .float  0.01
 
-entry   D_1113E4
+entry   cam_test_aim_z_start
     .float  2.0
 
-entry   D_1113E8
+entry   cam_z_start
     .float  -5.0
 
 entry   D_1113EC
     .float  2.4142137
 
-entry   D_1113F0
+entry   cam_shake_decay
     .float  -0.5
 
-entry   D_1113F4
+entry   cam_shake_least
     .float  0.00625
 
-entry   D_1113F8
+entry   split_1_top
     .float  70.0
 
-entry   D_1113FC
+entry   split_1_right
     .float  247.0
 
-entry   D_111400
+entry   split_1_bottom
     .float  384.0
 
-entry   D_111404
+entry   split_2_left
     .float  249.0
 
-entry   D_111408
+entry   split_2_right
     .float  500.0
 
-entry   D_11140C
+entry   split_2_bottom
     .float  314.0
 
 entry   D_111410
@@ -4764,7 +4764,7 @@ entry   D_111418
 entry   D_11141C
     .float  384.0
 
-entry   D_111420
+entry   vs_view_top
     .float  62.0
 
 entry   D_111424
@@ -4779,13 +4779,13 @@ entry   D_11142C
 entry   D_111430
     .float  384.0
 
-entry   D_111434
+entry   survival_wipe_distance
     .float  -0.3
 
 # The changes of picture in the demo, one a line: the frame, the scene, and 0 for kind 1 of effect 37
 # or 1 for kind 3. A kind of -1 ends the list.
 # Used by camera_start_wipe.
-entry   D_111438
+entry   demo_wipe_cues
     .2byte  2; .byte   0, 0; .2byte  2; .byte   1, 0
     .2byte  79; .byte   1, 0; .2byte  2; .byte   2, 0
     .2byte  127; .byte   2, 1; .2byte  2; .byte   3, 0
@@ -4796,36 +4796,36 @@ entry   D_111438
 
 # The cover between two matches of the survival mode: 16 models, one a frame, ended by -1.
 # Used by camera_draw_wipe.
-entry   D_111470
+entry   survival_wipe_models
     .4byte  4107, 4105, 4111, 4109, 4101, 4099, 4103, 4102
     .4byte  4113, 4112, 4106, 4104, 4110, 4108, 4100, 4098
     .4byte  -1
 
-entry   D_1114B4
+entry   fighter_flash_dim
     .float  0.02
 
-entry   D_1114B8
+entry   select_light_distance
     .float  2.0
 
-entry   D_1114BC
+entry   fight_light_distance
     .float  30.0
 
-entry   D_1114C0
+entry   fade_to_white_step
     .float  0.0625
 
-entry   D_1114C4
+entry   fade_from_white_step
     .float  0.05
 
-entry   D_1114C8
+entry   screen_angle_left
     .float  -4096.0
 
-entry   D_1114CC
+entry   screen_angle_right
     .float  4096.0
 
-entry   D_1114D0
+entry   screen_angle_y_0
     .float  -3072.0
 
-entry   D_1114D4
+entry   screen_angle_y_384
     .float  3072.0
 
 entry   D_1114D8
@@ -4834,31 +4834,31 @@ entry   D_1114D8
 entry   D_1114DC
     .float  384.0
 
-entry   D_1114E0
+entry   cam_test_z_reset
     .float  -5.0
 
-entry   D_1114E4
+entry   cam_test_aim_z_reset
     .float  2.0
 
 # Used by look_angles.
-entry   D_1114E8
+entry   look_angles_least_dist
     .float  0.01, 0.0
 
 # How far one step of the camera test goes: guard twice chooses the next (test_step_no).
 # Used by cam_test.
-entry   D_1114F0
+entry   cam_test_steps
     .float  0.001, 0.01, 0.1, 1.0
 
-entry   D_111500
+entry   cam_select_y
     .float  1.3
 
-entry   D_111504
+entry   cam_select_z
     .float  -1.2
 
-entry   D_111508
+entry   cam_test_ball_size
     .float  0.05
 
-entry   D_11150C
+entry   cam_test_marker_step
     .float  0.04
 
 entry   D_111510
@@ -4867,88 +4867,88 @@ entry   D_111510
 entry   D_111514
     .float  0.12
 
-entry   D_111518
+entry   cam_lost_near
     .float  2.0
 
-entry   D_11151C
+entry   cam_lost_rate_near
     .float  0.07
 
-entry   D_111520
+entry   cam_lost_far
     .float  5.0
 
-entry   D_111524
+entry   cam_lost_near_again
     .float  2.0
 
-entry   D_111528
+entry   cam_lost_rate_slope
     .float  0.31
 
-entry   D_11152C
+entry   cam_lost_rate_least
     .float  0.07
 
-entry   D_111530
+entry   cam_room_least
     .float  2.0
 
-entry   D_111534
+entry   cam_room_most
     .float  15.0
 
 entry   D_111538
     .float  0.12
 
-entry   D_11153C
+entry   cam_follow_near
     .float  2.0
 
-entry   D_111540
+entry   cam_follow_rate
     .float  0.06
 
-entry   D_111544
+entry   cam_follow_far
     .float  5.0
 
-entry   D_111548
+entry   cam_follow_near_again
     .float  2.0
 
-entry   D_11154C
+entry   cam_follow_rate_slope
     .float  0.31
 
-entry   D_111550
+entry   cam_follow_rate_least
     .float  0.07
 
-entry   D_111554
+entry   cam_turn_near
     .float  0.95
 
-entry   D_111558
+entry   cam_dist_grow_rate
     .float  0.3
 
-entry   D_11155C
+entry   cam_dist_keep_limit
     .float  1.1
 
-entry   D_111560
+entry   cam_dist_shrink_rate
     .float  0.05
 
-entry   D_111564
+entry   cam_rise_dist
     .float  4.5
 
-entry   D_111568
+entry   cam_escape_rate
     .float  0.9
 
-entry   D_11156C
+entry   cam_rise_dist_jump
     .float  4.5
 
-entry   D_111570
+entry   s_rep_y_least_out
     .float  0.56
 
-entry   D_111574
+entry   s_rep_ring_edge
     .float  4.9
 
-entry   D_111578
+entry   s_rep_y_least
     .float  0.05
 
-entry   D_11157C
+entry   cam_replay_x
     .float  4.72
 
-entry   D_111580
+entry   cam_replay_y
     .float  3.5
 
-entry   D_111584
+entry   cam_replay_z
     .float  4.72
 
 entry   D_111588
@@ -4957,113 +4957,109 @@ entry   D_111588
 entry   D_11158C
     .float  0.7
 
-entry   D_111590
+entry   cam_set_to_game_dist
     .float  1.3
 
-entry   D_111594
+entry   cam_sic_shift_x
     .float  219.494
 
-entry   D_111598
+entry   cam_sic_shift_y
     .float  -46.54846
 
-entry   D_11159C
+entry   cam_sic_shift_z
     .float  375.332
 
 entry   D_1115A0
     .float  0.12
 
-entry   D_1115A4
+entry   cam_adv_near
     .float  2.0
 
-entry   D_1115A8
+entry   cam_adv_rate_near
     .float  0.07
 
-entry   D_1115AC
+entry   cam_adv_far
     .float  5.0
 
-entry   D_1115B0
+entry   cam_adv_near_again
     .float  2.0
 
-entry   D_1115B4
+entry   cam_adv_rate_slope
     .float  0.31
 
-entry   D_1115B8
+entry   cam_adv_rate_least
     .float  0.07
 
-entry   D_1115BC
+entry   cam_proto1_behind
     .float  -3.0
 
-entry   D_1115C0
+entry   cam_proto1_above
     .float  1.65
 
-entry   D_1115C4
+entry   proto2_room_least
     .float  2.0
 
-entry   D_1115C8
+entry   proto2_room_most
     .float  15.0
 
-entry   D_1115CC
+entry   proto2_aim_y_least
     .float  -2.0
 
-entry   D_1115D0
+entry   proto2_aim_rate
     .float  0.23
 
-entry   D_1115D4
+entry   proto2_lost_rate
     .float  0.05
 
-entry   D_1115D8
+entry   proto2_dist_ratio
     .float  1.3
 
-entry   D_1115DC
+entry   proto2_dist_grow_rate
     .float  0.3
 
-entry   D_1115E0
+entry   proto2_dist_keep_limit
     .float  1.1
 
-entry   D_1115E4
+entry   proto2_dist_shrink_rate
     .float  0.05
 
-entry   D_1115E8
+entry   proto2_y_least
     .float  0.05
 
-entry   D_1115EC
+entry   vec_to_yaw_least_dist
     .float  0.01
 
-entry   D_1115F0
+entry   camera_move_speed
     .float  0.012
 
-entry   D_1115F4
+entry   camera_move_shadow_y
     .float  0.001
 
-# Camera mode PROTO2: the place beside the fighter it turns to, by the number of its start (D_111628).
-# Used by cam_proto2.
-entry   D_1115F8
+# Camera mode PROTO2: the place beside the fighter it turns to, by the number of its start
+# (proto2_starts). Used by cam_proto2.
+entry   proto2_aims
     .float  1.01, 0.5, 2.16, -1.05, 0.8, 2.3
     .float  0.3, 1.2, 3.0, -1.05, 0.5, 3.0
 
 # Camera mode PROTO2: four places to start from. The number is drawn by lot and kept at 0x338 of the
 # camera's record.
 # Used by cam_proto2_init.
-entry   D_111628
+entry   proto2_starts
     .float  6.0, 1.0, 6.0, 5.5, 0.56, 2.5
     .float  -6.0, 4.0, -5.4, -4.7, 0.56, 4.7
 
 # Camera mode PROTO2: four angles, one to be drawn by lot. By a mistake only the first is ever read:
 # the others are looked for 64, 128 and 192 KB further on.
 # Used by cam_proto2_init.
-entry   D_111658
+entry   proto2_angles
     .2byte  4096, 6144, 8192, 10240
 
 # Views for the short replay in a fight, for fighters above one another: the camera's place beside one
 # of them, which one (956, 0x3BC, or 960, 0x3C0, in the camera's record), which one it looks at, and
 # the view angle. With bit 1 of 0x3B8 set the list begins one view later.
 # Used by cam_s_rep_init.
-entry   D_111660
+entry   s_rep_views_above
     .float  2.2, -2.0, 0.8; .4byte  0x000003BC, 0x000003C0; .2byte  14336, 0
-
-# It begins here then.
-# Used by cam_s_rep_init.
-entry   D_111678
     .float  0.35, 0.5, 0.5; .4byte  0x000003C0, 0x000003BC; .2byte  12288, 0
     .float  0.5, 0.3, 1.05; .4byte  0x000003BC, 0x000003BC; .2byte  13312, 0
     .float  -3.2, -2.0, 0.5; .4byte  0x000003C0, 0x000003C0; .2byte  8192, 0
@@ -5073,14 +5069,10 @@ entry   D_111678
     .float  -3.2, -2.0, 0.5; .4byte  0x000003C0, 0x000003C0; .2byte  8192, 0
     .float  0.35, 0.5, 0.5; .4byte  0x000003C0, 0x000003BC; .2byte  12288, 0
 
-# The same for fighters side by side.
+# The same for fighters side by side. With that bit set this list too begins one view later.
 # Used by cam_s_rep_init.
-entry   D_111738
+entry   s_rep_views_beside
     .float  -1.0, -1.0, 2.0; .4byte  0x000003BC, 0x000003C0; .2byte  8192, 0
-
-# It begins here with that bit set.
-# Used by cam_s_rep_init.
-entry   D_111750
     .float  -0.4, 0.8, 1.0; .4byte  0x000003C0, 0x000003BC; .2byte  14336, 0
     .float  0.8, -2.0, 1.0; .4byte  0x000003C0, 0x000003BC; .2byte  14336, 0
     .float  2.6, 2.0, 2.3; .4byte  0x000003BC, 0x000003C0; .2byte  10240, 0
@@ -5092,58 +5084,58 @@ entry   D_111750
 
 # The marker of the camera test: eight models, one a frame.
 # Used by camera_move.
-entry   D_111810
+entry   cam_marker_models
     .4byte  4618, 4810, 4810, 4683, 4683, 4714, 4714, 4682
 
-entry   D_111830
+entry   cam_marker_model_no
     .space  4
 
 # The sizes of the marker, each for two frames.
 # Used by camera_move.
-entry   D_111834
+entry   cam_marker_sizes
     .float  0.07, 0.077, 0.084, 0.091, 0.098, 0.1
     .float  0.08, 0.074
 
-entry   D_111854
+entry   cam_marker_size_time
     .space  4
 
 # The tracks of the camera for the pictures after a super K.O., by sko_camera_track.
 # Used by cam_super_ko.
-entry   D_111858
+entry   sko_camera_tracks
     .4byte  D_111874, D_1118B8, D_1118FC, D_111940, D_111984, D_1119C8
     .4byte  D_1119C8
 
-# Track 0 of D_111858.
+# Track 0 of sko_camera_tracks.
 entry   D_111874
     .4byte  0, D_291CF8, D_291D18, D_291D1C, D_291D3C, D_291D40
     .4byte  D_291D60, D_291D64, D_291D74, D_291D78, D_291D88, D_291D8C
     .4byte  D_291D9C, D_291DA0, D_291DB0, D_291DB4, D_291DC4
 
-# Track 1 of D_111858.
+# Track 1 of sko_camera_tracks.
 entry   D_1118B8
     .4byte  0, D_291DC8, D_291E08, D_291E0C, D_291E4C, D_291E50
     .4byte  D_291E90, D_291E94, D_291EC4, D_291EC8, D_291EF8, D_291EFC
     .4byte  D_291F2C, D_291F30, D_291F40, D_291F44, D_291F54
 
-# Track 2 of D_111858.
+# Track 2 of sko_camera_tracks.
 entry   D_1118FC
     .4byte  0, D_28B6AC, D_28B6CC, D_28B6D0, D_28B6F0, D_28B6F4
     .4byte  D_28B714, D_28B718, D_28B728, D_28B72C, D_28B73C, D_28B740
     .4byte  D_28B750, D_28B754, D_28B764, D_28B768, D_28B778
 
-# Track 3 of D_111858.
+# Track 3 of sko_camera_tracks.
 entry   D_111940
     .4byte  0, D_28A7B8, D_28A7F8, D_28A7FC, D_28A83C, D_28A840
     .4byte  D_28A880, D_28A884, D_28A8B4, D_28A8B8, D_28A8E8, D_28A8EC
     .4byte  D_28A91C, D_28A920, D_28A930, D_28A934, D_28A964
 
-# Track 4 of D_111858.
+# Track 4 of sko_camera_tracks.
 entry   D_111984
     .4byte  0, D_28B5AC, D_28B5CC, D_28B5D0, D_28B5F0, D_28B5F4
     .4byte  D_28B614, D_28B618, D_28B638, D_28B63C, D_28B65C, D_28B660
     .4byte  D_28B680, D_28B684, D_28B694, D_28B698, D_28B6A8
 
-# Track 5 of D_111858.
+# Track 5 of sko_camera_tracks.
 entry   D_1119C8
     .2byte  256, 0; .4byte  D_28B4BC, D_28B4DC, D_28B4E0, D_28B510, D_28B514, D_28B544, D_28B548
         .4byte  D_28B558, D_28B55C, D_28B56C, D_28B570, D_28B580, D_28B584, D_28B594, D_28B598, D_28B5A8
@@ -5197,7 +5189,7 @@ entry   D_111DC4
 
 # The track of the replay in the attract mode; a second one follows that nothing uses.
 # Used by cam_adv_replay.
-entry   D_111E4C
+entry   adv_replay_track
     .byte   0, 0, 0, 0; .4byte  D_287070, D_287180, D_287184, D_2871A4, D_2871A8, D_2872B8, D_2872BC
         .4byte  D_2872DC, D_2872E0, D_287300, D_287304, D_287324, D_287328, D_287348, D_28734C, D_28736C
     .byte   1, 0, 0, 0; .4byte  D_287370, D_287390, D_287394, D_2873B4, D_2873B8, D_2873D8, D_2873DC
@@ -5415,7 +5407,7 @@ entry   D_112E3C
 
 # The tracks for replays and throws by number, 32; each is followed by its mirror image.
 # Used by cam_nage_init, cam_nage.
-entry   D_112EC4
+entry   nage_camera_tracks
     .4byte  0, D_112974, D_111ED4, D_112424, D_1120F4, D_11217C
     .4byte  D_11206C, D_1124AC, D_112C1C, D_112204, D_1125BC, D_112314
     .4byte  D_112B0C, D_111F5C, D_1127DC, D_112534, D_11228C, D_1128EC
@@ -5423,9 +5415,9 @@ entry   D_112EC4
     .4byte  D_111FE4, D_112754, D_112644, D_112CA4, D_112D2C, D_112DB4
     .4byte  D_112E3C, 0
 
-# The track for each stage (0: D_112FCC), and seven more.
+# The track for each stage (0: default_stage_track), and seven more.
 # Used by cam_set.
-entry   D_112F44
+entry   stage_camera_tracks
     .4byte  0, D_1132B8, D_1131EC, D_113164, D_113120, D_1131A8
     .4byte  D_1132FC, D_113274, D_113230, D_113054, D_1130DC, D_113098
     .4byte  D_113010
@@ -5433,7 +5425,7 @@ entry   D_112F44
 
 # The track for stages without one of their own.
 # Used by cam_set.
-entry   D_112FCC
+entry   default_stage_track
     .byte   1, 0, 0, 0; .4byte  D_291F58, D_291F78, D_291F7C, D_291F9C, D_291FA0, D_291FC0, D_291FC4
         .4byte  D_291FE4, D_291FE8, D_292008, D_29200C, D_29202C, D_292030, D_292050, D_292054, D_292064
 
@@ -5499,31 +5491,31 @@ entry   D_1132FC
 
 # A track of the attract mode.
 # Used by building_draw.
-entry   D_113340
+entry   building_flight_track
     .byte   1, 0, 0, 0; .4byte  D_286AD4, D_286CC4, D_286CC8, D_286E38, D_286E3C, D_28706C, D_279C30
         .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
 
 # TOWER: the way of the helicopter. Camera mode SIC flies along it too.
 # Used by tower_draw, cam_sic.
-entry   D_113384
+entry   tower_flight_track
     .byte   1, 0, 0, 0; .4byte  D_2860C8, D_286488, D_28648C, D_2866DC, D_2866E0, D_286AD0, D_279C30
         .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
 
 # The way of a model in the attract mode's stages.
 # Used by building_draw.
-entry   D_1133C8
+entry   building_harrier_track_1
     .byte   1, 0, 0, 0; .4byte  D_28BA98, D_28BB18, D_28BB1C, D_28BB8C, D_28BB90, D_28BC00, D_279C30
         .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
 
 # The way of the second model.
 # Used by building_draw.
-entry   D_11340C
+entry   building_harrier_track_2
     .byte   1, 0, 0, 0; .4byte  D_28BC48, D_28BC98, D_28BC9C, D_28BCEC, D_28BCF0, D_28BD40, D_279C30
         .4byte  D_279C40, D_279C44, D_279C54, D_279C58, D_279C68, D_279C08, D_279C18, D_279C1C, D_279C2C
 
 # Three tracks for each fighter: 204 bytes.
 # Used by cam_set.
-entry   D_113450
+entry   opening_camera_tracks
     .byte   1, 0, 0, 0; .4byte  D_27A244, D_27A2A4, D_27A2A8, D_27A308, D_27A30C, D_27A36C, D_27A370
         .4byte  D_27A3D0, D_27A3D4, D_27A434, D_27A438, D_27A498, D_27A49C, D_27A4AC, D_27A4B0, D_27A4D0
     .byte   1, 0, 0, 0; .4byte  D_2809B8, D_280A18, D_280A1C, D_280A7C, D_280A80, D_280AE0, D_280AE4
@@ -5629,19 +5621,19 @@ entry   D_113450
 
 # The track for all fighters when the byte 0x5DD4 is 3.
 # Used by cam_set.
-entry   D_1141DC
+entry   opening_camera_track_3
     .byte   1, 0, 0, 0; .4byte  D_27B10C, D_27B16C, D_27B170, D_27B1D0, D_27B1D4, D_27B234, D_27B238
         .4byte  D_27B278, D_27B27C, D_27B2BC, D_27B2C0, D_27B300, D_27B304, D_27B324, D_27B328, D_27B388
 
 # The same at the end of a match, when tetsuzan_finish is 2.
 # Used by cam_victory.
-entry   D_114220
+entry   tetsuzan_camera_track
     .byte   1, 0, 0, 0; .4byte  D_27F97C, D_27F9EC, D_27F9F0, D_27FA60, D_27FA64, D_27FAD4, D_27FAD8
         .4byte  D_27FB48, D_27FB4C, D_27FBBC, D_27FBC0, D_27FC30, D_27FC34, D_27FCA4, D_27FCA8, D_27FD18
 
 # GRACE: three camera tracks for the end of a match, by the byte 0x5DD4.
 # Used by cam_victory.
-entry   D_114264
+entry   victory_camera_tracks
     .byte   1, 0, 0, 0; .4byte  D_28C778, D_28C7B8, D_28C7BC, D_28C7FC, D_28C800, D_28C840, D_28C844
         .4byte  D_28C884, D_28C888, D_28C8C8, D_28C8CC, D_28C90C, D_28C910, D_28C950, D_28C954, D_28C994
     .byte   1, 0, 0, 0; .4byte  D_28C998, D_28C9C8, D_28C9CC, D_28CA0C, D_28CA10, D_28CA50, D_28CA54

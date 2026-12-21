@@ -20,7 +20,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu of the test, ended by 0. */
-char *D_274278[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
+char *memory_walk_items[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
 /* Tests a memory through the chip's test port: a single 1 and then a single 0 in every address and
    data bit. */
@@ -51,7 +51,7 @@ int test_memory_walk(int size, int a1, int b1, int c1, int d1, int a2, int b2, i
     for (;;) {
         jtag_mode_word(0x77, save[0], m);
         if (mode == 0)
-            k = next_test_value(title, D_274278);
+            k = next_test_value(title, memory_walk_items);
         jtag_mode_word(0x77, size, m);
         if (k == 0) {
             name = "Quick Test";

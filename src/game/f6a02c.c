@@ -4,10 +4,10 @@
 
 extern signed char name_letter_no, name_letters[];
 extern unsigned char ranking_chara, ranking_place;
-extern const TurningLetter D_B2230[];
+extern const TurningLetter letter_models[];
 extern int ranking_entries, ranking_time, ranking_wins;
-extern Best D_11F760[], D_11F6E0[];
-extern Rank D_11F668[];
+extern Best survival_records[], best_times[];
+extern Rank time_ranking[];
 
 /* The older name entry: puts the name into the rankings. */
 void name_cube_save(void)
@@ -16,32 +16,32 @@ void name_cube_save(void)
     unsigned char i;
 
     if (ranking_entries & 8) {
-        D_11F760[ranking_chara].value = ranking_wins;
+        survival_records[ranking_chara].value = ranking_wins;
         for (i = 0; i < 4; i++) {
             if (i <= name_letter_no)
-                D_11F760[ranking_chara].name[i] = D_B2230[name_letters[i]].letter;
+                survival_records[ranking_chara].name[i] = letter_models[name_letters[i]].letter;
             else
-                D_11F760[ranking_chara].name[i] = ' ';
+                survival_records[ranking_chara].name[i] = ' ';
         }
     } else {
         if (ranking_entries & 2) {
-            D_11F668[ranking_place].time = ranking_time;
-            D_11F668[ranking_place].chara = ranking_chara;
+            time_ranking[ranking_place].time = ranking_time;
+            time_ranking[ranking_place].chara = ranking_chara;
             for (i = 0; i < 4; i++) {
                 if (i <= name_letter_no)
-                    D_11F668[ranking_place].name[i] = D_B2230[name_letters[i]].letter;
+                    time_ranking[ranking_place].name[i] = letter_models[name_letters[i]].letter;
                 else
-                    D_11F668[ranking_place].name[i] = ' ';
+                    time_ranking[ranking_place].name[i] = ' ';
             }
         }
         if (!(ranking_entries & 4))
             return;
-        D_11F6E0[ranking_chara].value = ranking_time;
+        best_times[ranking_chara].value = ranking_time;
         for (i = 0; i < 4; i++) {
             if (i <= name_letter_no)
-                D_11F6E0[ranking_chara].name[i] = D_B2230[name_letters[i]].letter;
+                best_times[ranking_chara].name[i] = letter_models[name_letters[i]].letter;
             else
-                D_11F6E0[ranking_chara].name[i] = ' ';
+                best_times[ranking_chara].name[i] = ' ';
         }
     }
     ranking_place = 0;

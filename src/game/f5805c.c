@@ -10,7 +10,7 @@ register Player *g asm("r14"), *g2 asm("r15");
 
 extern int debug_switches;
 extern float stage_gravity;
-extern Wind *D_75130;
+extern Wind *osage_ptr;
 extern float cloth_speeds[2][0x1000], cloth_forces[2][0x1000];
 extern void ramobj_add();
 extern void cloth_reset(Player *, RamObject *, Swing *);
@@ -23,10 +23,10 @@ extern float rsqrt_fast(float);
 extern float keep_within(Vec3 *, float, float, float, float, float, float, float);
 extern int cloth_out_of_body(Player *, float, float, float, Solid *, Vec3 *);
 
-float D_276B00 = 0;
-float D_276B04 = 0;
-float D_276B08 = 0;
-float D_276B0C = 0;
+float cloth_more_stiffness = 0;
+float cloth_more_damping = 0;
+float cloth_more_weight = 0;
+float cloth_more_reach = 0;
 
 /* Moves one piece: the top row hangs on a bone, the other points fall, pull at each other and stay
    out of the body. */
@@ -58,10 +58,10 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
     damp = c->damping;
     grav = c->weight;
     lim = c->reach;
-    stiff += D_276B00;
-    damp += D_276B04;
-    grav += D_276B08;
-    lim += D_276B0C;
+    stiff += cloth_more_stiffness;
+    damp += cloth_more_damping;
+    grav += cloth_more_weight;
+    lim += cloth_more_reach;
     mtx_push();
     mt = p->mtx[0];
     mtx_load(mt[c->bone]);
@@ -88,9 +88,9 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
             z = d[2] - prev[2];
             t = (float)__builtin_fabs(y) * rsqrt_fast(x * x + y * y + z * z);
             rest = *len++;
-            wx = D_75130->wind.x * t;
-            wy = D_75130->wind.y * t;
-            wz = D_75130->wind.z * t;
+            wx = osage_ptr->wind.x * t;
+            wy = osage_ptr->wind.y * t;
+            wz = osage_ptr->wind.z * t;
             *force++ = stage_gravity * x * t / rest;
             *force++ = stage_gravity * y * t / rest;
             *force++ = stage_gravity * z * t / rest;

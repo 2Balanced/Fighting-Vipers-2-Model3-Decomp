@@ -1,6 +1,6 @@
 /* FUNC 0x3DBEC 0xA0 */
 extern void load_tileset_tiles(int, int);
-extern unsigned char D_120557;
+extern unsigned char country;
 
 /* Loads the tiles of the rankings and of the pages that explain. */
 void load_adv_page_tiles(void)
@@ -10,7 +10,7 @@ void load_adv_page_tiles(void)
     load_tileset_tiles(0x52, 0x13);
     load_tileset_tiles(0x53, 0x14);
     load_tileset_tiles(0x3F, 0x15);
-    if (D_120557 == 0) {
+    if (country == 0) {
         load_tileset_tiles(0x51, 0x1D);
         load_tileset_tiles(0x42, 0x20);
     } else {

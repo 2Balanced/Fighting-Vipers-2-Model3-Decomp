@@ -33,9 +33,9 @@ func    fx14_init
     stwu    r3, 4(r29)
     bdnz    .L_2A0DC
     lfs     f1, FLT_0(0)
-    getf    f4, D_127250                    # 0.0014
+    getf    f4, fx14_fog_density_default    # 0.0014
     getf    f2, D_127254                    # 2.6e-05
-    getf    f3, D_127258                    # 0.025
+    getf    f3, fx14_fade_step              # 0.025
     putf    f4, fx14_fog_density
     putf    f2, D_581834
     putf    f1, sko_picture_fade
@@ -43,16 +43,16 @@ func    fx14_init
     li      r3, 0
     putw    r3, sko_picture_step
     putw    r3, sko_picture_frame
-    getf    f1, D_12725C                    # -200.0
-    getf    f2, D_127260                    # -100.0
-    getf    f3, D_127264                    # 1100.0
+    getf    f1, meteo_x_default             # -200.0
+    getf    f2, meteo_y_default             # -100.0
+    getf    f3, meteo_z_default             # 1100.0
     putf    f1, meteo_x
     putf    f2, meteo_y
     putf    f3, meteo_z
-    getf    f4, D_127268                    # 500.0
+    getf    f4, meteo_size_default          # 500.0
     stfs    f4, 0x20(r12)
-    getf    f1, D_12726C                    # 45.0
-    getf    f2, D_127270                    # 3.0
+    getf    f1, meteo_spd_default           # 45.0
+    getf    f2, meteo_scale_default         # 3.0
     putf    f1, meteo_spd
     putf    f2, meteo_scale
     li      r3, 0x3200
@@ -73,8 +73,8 @@ func    fx14_init
     return
 
 # While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
-# routine for the present step, sko_picture_step, from D_1272A0, unless the game is stopped. The
-# branch at the start jumps over a set-up like that of fx14_init.
+# routine for the present step, sko_picture_step, from fx14_move_steps, unless the game is
+# stopped. The branch at the start jumps over a set-up like that of fx14_init.
 func    fx14_move
     enter
     bl      save_regs
@@ -117,7 +117,7 @@ func    fx14_move
     bne     .L_2A38C
     mr      r29, r12
     getw    r3, sko_picture_step
-    addr    r4, D_1272A0
+    addr    r4, fx14_move_steps
     lwzx    r5, r3, r4
     mtlr    r5
     blrl
@@ -178,7 +178,8 @@ func    fx14_move_step_4
     bl      fx14_fade_to_white
     return
 
-# Does nothing. The last of the four routines that draw the steps of the picture (D_1272B0).
+# Does nothing. The last of the four routines that draw the steps of the picture
+# (fx14_draw_steps).
 func    fx14_empty
     blr
 
@@ -187,7 +188,7 @@ func    fx14_thin_fog
     enter
     getf    f1, sko_picture_fade
     getf    f3, fx14_fog_density
-    getf    f2, D_12728C                    # 3e-05
+    getf    f2, fx14_fog_thin_step          # 3e-05
     lfs     f4, FLT_0(0)
     fsubs   f3, f3, f2
     fcmpu   cr0, f3, f4
@@ -211,7 +212,7 @@ func    fx14_thin_fog
 func    fx14_fade_to_white
     enter
     getf    f1, sko_picture_fade
-    getf    f4, D_127290                    # 0.02
+    getf    f4, fx14_white_step             # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
     fcmpu   cr0, f1, f5
@@ -233,7 +234,7 @@ func    fx14_fade_to_white
     return
 
 # While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
-# drawing routine for the present step, sko_picture_step, from D_1272B0.
+# drawing routine for the present step, sko_picture_step, from fx14_draw_steps.
 func    fx14_draw
     enter
     bl      save_regs
@@ -246,7 +247,7 @@ func    fx14_draw
 .L_2A65C:
     mr      r29, r12
     getw    r3, sko_picture_step
-    addr    r4, D_1272B0
+    addr    r4, fx14_draw_steps
     lwzx    r5, r3, r4
     mtlr    r5
     blrl
@@ -255,7 +256,7 @@ func    fx14_draw
     return
 
 # The first step, 60 frames: draws the thing that comes down, the next model of a list that runs
-# over and over (D_1272C0), and plays the sound BigFall at the beginning.
+# over and over (fx14_meteo_film), and plays the sound BigFall at the beginning.
 func    fx14_draw_step_1
     enter
     getw    r3, sko_picture_frame
@@ -268,7 +269,7 @@ func    fx14_draw_step_1
     lfs     f29, 8(r12)
     lfs     f30, 0xC(r12)
     lfs     f31, 0x10(r12)
-    addr    r3, D_1272C0
+    addr    r3, fx14_meteo_film
     lhz     r4, 2(r12)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -308,7 +309,7 @@ func    fx14_draw_step_1
     putw    r3, sko_picture_frame
     li      r4, 4
     putw    r4, sko_picture_step
-    getf    f4, D_127294                    # 0.0014
+    getf    f4, fx14_step_1_density         # 0.0014
     putf    f4, fog_density
 .L_2A790:
     return
@@ -341,15 +342,15 @@ func    fx14_draw_step_2
 .L_2A820:
     return
 
-# The third step: draws one model of the list D_127344 a frame. At the -1 of the list the last
-# step begins.
+# The third step: draws one model of the list fx14_step_3_film a frame. At the -1 of the list the
+# last step begins.
 func    fx14_draw_step_3
     enter
     bl      mtx_push
     lfs     f29, FLT_0(0)
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
-    addr    r4, D_127344
+    addr    r4, fx14_step_3_film
     getw    r5, sko_picture_frame
     mulli   r6, r5, 4
     lwzx    r3, r4, r6
@@ -375,31 +376,31 @@ func    fx14_draw_step_3
 
     .data
 
-entry   D_127250
+entry   fx14_fog_density_default
     .float  0.0014
 
 entry   D_127254
     .float  0.000026
 
-entry   D_127258
+entry   fx14_fade_step
     .float  0.025
 
-entry   D_12725C
+entry   meteo_x_default
     .float  -200.0
 
-entry   D_127260
+entry   meteo_y_default
     .float  -100.0
 
-entry   D_127264
+entry   meteo_z_default
     .float  1100.0
 
-entry   D_127268
+entry   meteo_size_default
     .float  500.0
 
-entry   D_12726C
+entry   meteo_spd_default
     .float  45.0
 
-entry   D_127270
+entry   meteo_scale_default
     .float  3.0
 
 entry   D_127274
@@ -420,30 +421,30 @@ entry   D_127284
 entry   D_127288
     .float  500.0
 
-entry   D_12728C
+entry   fx14_fog_thin_step
     .float  0.00003
 
-entry   D_127290
+entry   fx14_white_step
     .float  0.02
 
 # The density of the haze in the first step.
 # Used by fx14_draw_step_1.
-entry   D_127294
+entry   fx14_step_1_density
     .float  0.0014, 0.0, 0.0
 
 # What is done in each of the four steps.
 # Used by fx14_move.
-entry   D_1272A0
+entry   fx14_move_steps
     .4byte  fx14_move_step_1, fx14_move_step_2, fx14_move_step_3, fx14_move_step_4
 
 # What is drawn in each of them.
 # Used by fx14_draw.
-entry   D_1272B0
+entry   fx14_draw_steps
     .4byte  fx14_draw_step_1, fx14_draw_step_2, fx14_draw_step_3, fx14_empty
 
 # The thing that comes down: one model a frame, over and over.
 # Used by fx14_draw_step_1.
-entry   D_1272C0
+entry   fx14_meteo_film
     .4byte  4442, 4421, 4401, 4386, 4510, 4496, 4481, 4462
     .4byte  4311, 4289, 4441, 4420, 4400, 4385, 4509, 4495
     .4byte  4480, 4461, 4310, 4288, 4444, 4423, 4402, 4387
@@ -452,7 +453,7 @@ entry   D_1272C0
 
 # The third step: one model a frame; with the -1 the last step begins.
 # Used by fx14_draw_step_3.
-entry   D_127344
+entry   fx14_step_3_film
     .4byte  4417, 4417, 4438, 4438, 4381, 4381, 4396, 4396
     .4byte  4492, 4492, 4506, 4506, 4452, 4452, 4471, 4471
     .4byte  4279, 4279, 4301, 4301, 4416, 4416, 4437, 4437

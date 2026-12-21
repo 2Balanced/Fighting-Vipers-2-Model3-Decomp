@@ -75,9 +75,9 @@ func    fx36_move
     bl      restore_regs
     return
 
-# Draws the film in front of the camera, if it runs: the next model of D_12E934, 0.3 away and with
-# priority 3. At the -1 of the list it ends with model 0x12D9. It stands still while the game is
-# stopped.
+# Draws the film in front of the camera, if it runs: the next model of fx36_front_film, 0.3 away
+# and with priority 3. At the -1 of the list it ends with model 0x12D9. It stands still while the
+# game is stopped.
 func    fx36_draw_front_film
     enter
     getb    r3, fx36_film_on
@@ -92,10 +92,10 @@ func    fx36_draw_front_film
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
-    getf    f3, D_12E820                    # -0.3
+    getf    f3, fx36_front_distance         # -0.3
     fmr     f2, f1
     bl      mtx_translate
-    addr    r4, D_12E934
+    addr    r4, fx36_front_film
     getb    r5, fx36_film_place
     lwzx    r3, r4, r5
     cmpwi   r3, -1
@@ -116,11 +116,11 @@ func    fx36_draw_front_film
 .L_309A4:
     return
 
-# Starts a flash of lightning at each of the frames in D_12E828, with the sound Thunder1, at the
-# second and the fifth with Thunder2.
+# Starts a flash of lightning at each of the frames in fx36_lightning_frames, with the sound
+# Thunder1, at the second and the fifth with Thunder2.
 func    fx36_start_lightning
     enter
-    addr    r3, D_12E828
+    addr    r3, fx36_lightning_frames
     lhz     r4, 4(r12)
     cmpwi   r4, -1
     bne     .L_309D8
@@ -150,9 +150,9 @@ func    fx36_start_lightning
 .L_30A34:
     return
 
-# Starts the second film, D_12E8B0, at each of the frames in D_12E836.
+# Starts the second film, fx36_film_2, at each of the frames in fx36_film_2_frames.
 func    fx36_start_second_film
-    addr    r3, D_12E836
+    addr    r3, fx36_film_2_frames
     lhz     r4, 0xE(r12)
     cmpwi   r4, -1
     bne     .L_30A5C
@@ -239,8 +239,8 @@ func    fx36_draw_still_part
     bl      mtx_pop
     return
 
-# Draws the second film, if it runs: the next model of D_12E8B0. It ends at the -1 of the list and
-# stands still while the game is stopped.
+# Draws the second film, if it runs: the next model of fx36_film_2. It ends at the -1 of the list
+# and stands still while the game is stopped.
 func    fx36_draw_second_film
     enter
     bl      mtx_push
@@ -252,7 +252,7 @@ func    fx36_draw_second_film
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
     lhz     r4, 0xC(r12)
-    addr    r5, D_12E8B0
+    addr    r5, fx36_film_2
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_30C00
@@ -273,8 +273,8 @@ func    fx36_draw_second_film
     bl      mtx_pop
     return
 
-# Draws the lightning, if there is any: the next model of D_12E840, twice as large. It ends at the
-# -1 of the list and stands still while the game is stopped.
+# Draws the lightning, if there is any: the next model of fx36_lightning_film, twice as large. It
+# ends at the -1 of the list and stands still while the game is stopped.
 func    fx36_draw_lightning
     enter
     bl      mtx_push
@@ -285,7 +285,7 @@ func    fx36_draw_lightning
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
     lhz     r4, 2(r12)
-    addr    r5, D_12E840
+    addr    r5, fx36_lightning_film
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_30C84
@@ -344,7 +344,7 @@ func    fx36_draw_texture_film
 
     .data
 
-entry   D_12E820
+entry   fx36_front_distance
     .float  -0.3
 
 entry   D_12E824
@@ -352,17 +352,17 @@ entry   D_12E824
 
 # The frames in which lightning strikes.
 # Used by fx36_start_lightning.
-entry   D_12E828
+entry   fx36_lightning_frames
     .2byte  53, 90, 100, 145, 170, 200, -1
 
 # The frames in which the second film starts.
 # Used by fx36_start_second_film.
-entry   D_12E836
+entry   fx36_film_2_frames
     .2byte  2, 26, 120, 180, -1
 
 # The lightning: one model a frame, ended by -1.
 # Used by fx36_draw_lightning.
-entry   D_12E840
+entry   fx36_lightning_film
     .4byte  4604, 4604, 4603, 4603, 4605, 4605, 4602, 4602
     .4byte  4602, 4601, 4601, 4601, 4602, 4602, 4602, 4601
     .4byte  4601, 4601, 4602, 4602, 4602, 4605, 4605, 4603
@@ -370,7 +370,7 @@ entry   D_12E840
 
 # The second film: one model a frame, ended by -1.
 # Used by fx36_draw_second_film.
-entry   D_12E8B0
+entry   fx36_film_2
     .4byte  1918, 1922, 1921, 1912, 1910, 1916, 1914, 1909
     .4byte  1908, 1913, 1911, 1917, 1915, 1920, 1919, 1923
     .4byte  1923, 1919, 1920, 1915, 1917, 1911, 1913, 1908
@@ -379,7 +379,7 @@ entry   D_12E8B0
 
 # The film in front of the camera: one model a frame, ended by -1.
 # Used by fx36_draw_front_film.
-entry   D_12E934
+entry   fx36_front_film
     .4byte  4107, 4107, 4107, 4107, 4105, 4105, 4105, 4105
     .4byte  4111, 4111, 4111, 4111, 4109, 4109, 4109, 4109
     .4byte  4101, 4101, 4101, 4101, 4099, 4099, 4099, 4099

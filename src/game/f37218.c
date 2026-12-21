@@ -20,7 +20,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu of the test, ended by 0. */
-char *D_2742CC[] = {"Quick Test (walk 1's/0's)", "Full Test", "Simple Test", 0};
+char *texture_memory_items[] = {"Quick Test (walk 1's/0's)", "Full Test", "Simple Test", 0};
 
 /* The test of one of the four texture memories. */
 int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2, int c2, int d2,
@@ -49,7 +49,7 @@ int test_texture_memory(int size, int a1, int b1, int c1, int d1, int a2, int b2
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = next_test_value(title, D_2742CC);
+            k = next_test_value(title, texture_memory_items);
         if (k == 0) {
             name = "Quick Test";
             jtag_mode_word(0x77, size, m);

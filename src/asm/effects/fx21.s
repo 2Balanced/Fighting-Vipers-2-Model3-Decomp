@@ -34,7 +34,7 @@ func    fx21_move
     enter
     return
 
-# Draws the part, the next of the eight models of D_127950, over and over, until it has been
+# Draws the part, the next of the eight models of fx21_film, over and over, until it has been
 # knocked down (bit 1 of knocked_pieces).
 func    fx21_draw
     enter
@@ -42,7 +42,7 @@ func    fx21_draw
     getw    r3, knocked_pieces
     btst    r3, 1
     bne     .L_2B9D0
-    addr    r4, D_127950
+    addr    r4, fx21_film
     lhz     r5, 0(r12)
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -71,7 +71,7 @@ func    fx21_draw
 # The moving part: eight models by turns, up to the first -1. The slower list behind it, with each
 # model twice, isn't reached.
 # Used by fx21_draw.
-entry   D_127950
+entry   fx21_film
     .4byte  1663, 1661, 1662, 1659, 1660, 1657, 1658, 1656
     .4byte  -1, -1, -1, -1, -1, -1, -1, -1
     .4byte  -1, 1663, 1663, 1661, 1661, 1662, 1662, 1659

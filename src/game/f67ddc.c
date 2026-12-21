@@ -5,7 +5,7 @@
 register Player *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
 extern int game_timer;
-extern const signed char D_B2080[][2];
+extern const signed char attk_point_armor[][2];
 
 void player_lose_all_armor(Player *p);
 
@@ -68,7 +68,7 @@ void armor_break_loose(void)
         player_lose_all_armor(g2);
         return;
     }
-    k = D_B2080[g->attk_point][0];
+    k = attk_point_armor[g->attk_point][0];
     a = g2->mot_kind;
     if (!(g->mot_kind2 & 0x20000000))
         return;
@@ -137,7 +137,7 @@ void armor_take_damage(void)
         if (g2->yara_mask == 0)
             return;
         n = g->motd_damage;
-        k = D_B2080[g->attk_point][1];
+        k = attk_point_armor[g->attk_point][1];
         f = g2->armor_flag;
         if (g2->mot_kind & 0x40000)
             n += n >> 1;
@@ -165,7 +165,7 @@ void armor_take_damage(void)
 /* Half as much damage again where the armour is gone. Nothing calls it. */
 signed char armor_raise_damage(signed char a)
 {
-    unsigned char k = D_B2080[g->attk_point][1];
+    unsigned char k = attk_point_armor[g->attk_point][1];
 
     switch (k) {
     case 0:

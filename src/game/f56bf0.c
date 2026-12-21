@@ -1,7 +1,7 @@
 /* FUNC 0x56BF0 0xDC */
 #include "model.h"
 
-extern int D_115754;
+extern int loc_or_pol_num;
 extern void pmg_push_state(void);
 extern void mtx_push(void);
 extern void mtx_identity(void);
@@ -28,9 +28,9 @@ void polygon_test_step(void)
        never touches: an unused local buffer, kept for the layout. */
     char buf[0x40A0];
     struct { short a; short b; } s;
-    short *p = (short *)&D_115754;
+    short *p = (short *)&loc_or_pol_num;
 
-    if (CROM_MODEL_DATA[D_115754].size != 0) {
+    if (CROM_MODEL_DATA[loc_or_pol_num].size != 0) {
         s.a = p[1];
         s.b = -1;
         send_test_models(&s);
@@ -45,7 +45,7 @@ void polygon_test_step(void)
     mtx_rot_z_back((unsigned short)vol2 << 8);
     mtx_rot_y_back((unsigned short)vol1 << 8);
     mtx_rot_x_back((unsigned short)vol0 << 8);
-    pmg_draw_model(D_115754);
+    pmg_draw_model(loc_or_pol_num);
     mtx_pop();
     pmg_pop_state();
 }

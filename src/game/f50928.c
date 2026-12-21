@@ -8,22 +8,22 @@
 register Player *g asm("r14");
 
 extern MotionData CROM_MOTIONS[];
-extern int D_274A14;
+extern int mot_test_sync;
 extern Pad player_pads[];
-extern float D_274A18;
+extern float mot_test_slow_step;
 extern void player_run_motion(void), player_make_pose(void);
 extern void mot_test_start(MotionTest *);
 
-unsigned int D_274A10 = 0;
+unsigned int mot_test_mode = 0;
 
 /* The window MOT_TEST for one fighter: the motion runs once, over and over, by hand or slowly, or
-   all motions follow each other (D_274A10). */
+   all motions follow each other (mot_test_mode). */
 void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
 {
     MotionData *m = &CROM_MOTIONS[a->motion];
 
     a->length = *m[-1].length;
-    switch (D_274A10) {
+    switch (mot_test_mode) {
     case 0:
         if (player_pads[0].pressed & 0x40) {
             fn();
@@ -46,7 +46,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
             g->mot_coma = a->frame;
             player_run_motion();
             player_make_pose();
-        } else if (D_274A14 == 0 || b->frame >= b->last || b->frame == 1.0) {
+        } else if (mot_test_sync == 0 || b->frame >= b->last || b->frame == 1.0) {
             fn();
             mot_test_start(a);
         }
@@ -60,7 +60,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
         if (a->frame <= a->last) {
             player_run_motion();
             player_make_pose();
-        } else if (D_274A14 == 0 || b->frame > b->last || b->frame == 1.0) {
+        } else if (mot_test_sync == 0 || b->frame > b->last || b->frame == 1.0) {
             fn();
             mot_test_start(a);
         }
@@ -70,12 +70,12 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
             fn();
             mot_test_start(a);
         } else if (a->frame <= a->last) {
-            a->frame += D_274A18;
+            a->frame += mot_test_slow_step;
             g->mot_comaf = a->frame;
             g->mot_coma = a->frame;
             player_run_motion();
             player_make_pose();
-        } else if (D_274A14 == 0 || b->frame > b->last || b->frame == 1.0) {
+        } else if (mot_test_sync == 0 || b->frame > b->last || b->frame == 1.0) {
             fn();
             mot_test_start(a);
         }
@@ -90,7 +90,7 @@ void mot_test_step_player(MotionTest *a, MotionTest *b, void (*fn)(void))
             g->mot_coma = a->frame;
             player_run_motion();
             player_make_pose();
-        } else if (D_274A14 == 0 || b->frame > b->length || b->frame == 1.0) {
+        } else if (mot_test_sync == 0 || b->frame > b->length || b->frame == 1.0) {
             fn();
             if (a->motion > 1)
                 a->motion--;

@@ -23,20 +23,20 @@ func    bookkeep_empty
 func    bookkeep_empty2
     blr
 
-# Loads the book-keeping record (D_11F024) from the battery RAM, offset 0x1000.
+# Loads the book-keeping record (bookkeep) from the battery RAM, offset 0x1000.
 func    bookkeep_load_record
     enter
-    addr    r3, D_11F024
+    addr    r3, bookkeep
     addr    r4, BATTERY_RAM+0x1000
     li      r5, 0x644
     srwi    r5, r5, 1
     bl      copy_words_to_halves
     return
 
-# Loads the rankings (D_11F668) from the battery RAM, offset 0x2000.
+# Loads the rankings (time_ranking) from the battery RAM, offset 0x2000.
 func    bookkeep_load_rankings
     enter
-    addr    r3, D_11F668
+    addr    r3, time_ranking
     addr    r4, BATTERY_RAM+0x2000
     li      r5, 376
     srwi    r5, r5, 1
@@ -44,20 +44,20 @@ func    bookkeep_load_rankings
     return
 
 # Loads the numbers of the page VS DIAGRAM, how often each fighter has met each other one and with
-# what result (D_11F7E0), from the battery RAM, offset 0x3000.
+# what result (vs_diagram), from the battery RAM, offset 0x3000.
 func    bookkeep_load_vs_diagram
     enter
-    addr    r3, D_11F7E0
+    addr    r3, vs_diagram
     addr    r4, BATTERY_RAM+0x3000
     li      r5, 0xD40
     srwi    r5, r5, 1
     bl      copy_words_to_halves
     return
 
-# Loads the settings of the game (D_120520) from the start of the battery RAM.
+# Loads the settings of the game (bookkeep_assignment) from the start of the battery RAM.
 func    load_bookkeep_assignment
     enter
-    addr    r3, D_120520
+    addr    r3, bookkeep_assignment
     lis     r4, 0xFE0C
     li      r5, 60
     srwi    r5, r5, 1
@@ -71,7 +71,7 @@ func    bookkeep_save_record
     stw     r4, 8(r1)
     stw     r5, 0xC(r1)
     addr    r3, BATTERY_RAM+0x1000
-    addr    r4, D_11F024
+    addr    r4, bookkeep
     li      r5, 0x644
     srwi    r5, r5, 1
     bl      copy_halves_to_words
@@ -87,7 +87,7 @@ func    bookkeep_save_rankings
     stw     r4, 8(r1)
     stw     r5, 0xC(r1)
     addr    r3, BATTERY_RAM+0x2000
-    addr    r4, D_11F668
+    addr    r4, time_ranking
     li      r5, 376
     srwi    r5, r5, 1
     bl      copy_halves_to_words
@@ -100,7 +100,7 @@ func    bookkeep_save_rankings
 func    bookkeep_save_vs_diagram
     enter
     addr    r3, BATTERY_RAM+0x3000
-    addr    r4, D_11F7E0
+    addr    r4, vs_diagram
     li      r5, 0xD40
     srwi    r5, r5, 1
     bl      copy_halves_to_words
@@ -110,27 +110,28 @@ func    bookkeep_save_vs_diagram
 func    save_bookkeep_assignment
     enter
     lis     r3, 0xFE0C
-    addr    r4, D_120520
+    addr    r4, bookkeep_assignment
     li      r5, 60
     srwi    r5, r5, 1
     bl      copy_halves_to_words
     return
 
-# Sets the book-keeping record and the rankings to what they hold at the first start (D_120568,
-# D_120BAC), clears the numbers of the page VS DIAGRAM, and saves all three.
+# Sets the book-keeping record and the rankings to what they hold at the first start
+# (default_bookkeep, default_rankings), clears the numbers of the page VS DIAGRAM, and saves all
+# three.
 func    init_bookkeep
     enter
-    addr    r3, D_11F024
-    addr    r4, D_120568
+    addr    r3, bookkeep
+    addr    r4, default_bookkeep
     li      r5, 0x644
     srwi    r5, r5, 2
     bl      copy_word_block
-    addr    r3, D_11F668
-    addr    r4, D_120BAC
+    addr    r3, time_ranking
+    addr    r4, default_rankings
     li      r5, 376
     srwi    r5, r5, 2
     bl      copy_word_block
-    addr    r3, D_11F7E0
+    addr    r3, vs_diagram
     li      r4, 0xD40
     srwi    r4, r4, 2
     li      r5, 0
@@ -140,12 +141,12 @@ func    init_bookkeep
     bl      bookkeep_save_vs_diagram
     return
 
-# Sets the settings of the game to what they are at the first start (D_120D24) and hands those for
-# the coins to the variables that use them (coin_settings_load).
+# Sets the settings of the game to what they are at the first start (default_assignment) and hands
+# those for the coins to the variables that use them (coin_settings_load).
 func    init_bookkeep_assignment
     enter
-    addr    r3, D_120520
-    addr    r4, D_120D24                    # "SEGA"
+    addr    r3, bookkeep_assignment
+    addr    r4, default_assignment          # "SEGA"
     li      r5, 60
     srwi    r5, r5, 2
     bl      copy_word_block
@@ -167,7 +168,7 @@ func    bookkeep_load_all
     bl      bookkeep_load_rankings
     bl      bookkeep_load_vs_diagram
     bl      load_bookkeep_assignment
-    addr    r3, D_11F024
+    addr    r3, bookkeep
     lwz     r4, 0(r3)
     li32    r7, 0x53454741
     cmpw    r4, r7
@@ -232,7 +233,7 @@ func    draw_texture_sheet
     lwz     r16, 4(r1)
     return
 
-# Draws an arrow, model 0x1288, which shows where the light comes from, at (0, 1, 0), turned by the two
+# Draws an arrow, model 0x1288, which shows which way the light shines, at (0, 1, 0), turned by the two
 # angles vol1 and vol0. The test of the lights calls it.
 func    draw_light_arrow
     enter
@@ -324,7 +325,7 @@ func    check_test_button
     getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_21360
-    addr    r4, D_11F024
+    addr    r4, bookkeep
     lbz     r3, 0x4A(r4)
     cmplwi  r3, 0
     bne     .L_21378
@@ -336,13 +337,13 @@ func    check_test_button
 .L_21378:
     return
 
-# Plays the sound r3 of D_ED460 and notes it for the replay. KUHN has sounds of another kind
+# Plays the sound r3 of char_sounds and notes it for the replay. KUHN has sounds of another kind
 # there.
 func    play_char_sound_noted
     enter
     slwi    r3, r3, 3
-    addis   r3, r3, D_ED460@ha
-    addi    r3, r3, D_ED460@l
+    addis   r3, r3, char_sounds@ha
+    addi    r3, r3, char_sounds@l
     lbz     r5, 0xB8(r14)
     cmpwi   r5, 12                          # KUHN
     beq     .L_213B4
@@ -356,13 +357,13 @@ func    play_char_sound_noted
     bl      sound_play_game
     return
 
-# Plays the sound r3 of D_ED460: a fall, a kick or a punch that hits. KUHN has other ones than the
-# rest.
+# Plays the sound r3 of char_sounds: a fall, a kick or a punch that hits. KUHN has other ones than
+# the rest.
 func    play_char_sound
     enter
     slwi    r3, r3, 3
-    addis   r3, r3, D_ED460@ha
-    addi    r3, r3, D_ED460@l
+    addis   r3, r3, char_sounds@ha
+    addi    r3, r3, char_sounds@l
     lbz     r5, 0xB8(r14)
     cmpwi   r5, 12                          # KUHN
     beq     .L_21400
@@ -448,7 +449,7 @@ func    sound_test_step
     beq     .L_21544
     addi    r3, r3, 10
 .L_21544:
-    addr    r10, D_120520
+    addr    r10, bookkeep_assignment
     lbz     r9, 0x37(r10)
     cmpwi   r9, 3
     bne     .L_21578
@@ -474,7 +475,7 @@ func    sound_test_step
 .L_21594:
     puth    r3, sound_test_no
     slwi    r3, r3, 2
-    addr    r4, D_EC020
+    addr    r4, test_sounds
     lwzx    r3, r3, r4
     b       .L_215B0
 .L_215B0:

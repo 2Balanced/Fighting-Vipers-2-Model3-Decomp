@@ -8,21 +8,21 @@ register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-float D_2748E0 = 0.65;
-float D_2748E4 = 0.5;
-float D_2748E8 = 0.4;
-float D_2748EC = 0.3;
-float D_2748F0 = 0.5;
-float D_2748F4 = 0.6;
-float D_2748F8 = 0.7;
-float D_2748FC = 0.75;
-float D_274900 = 0;
-float D_274904 = 1.8;
-float D_274908 = 0.5;
-float D_27490C = 0.3;
-float D_274910 = 0.7;
-float D_274914 = 0.6;
-float D_274918 = 0.3;
+float coli_base_max = 0.65;
+float coli_base_l = 0.5;
+float coli_base_m = 0.4;
+float coli_base_s = 0.3;
+float coli_attk_attack = 0.5;
+float coli_attk_normal = 0.6;
+float coli_attk_both = 0.7;
+float coli_air_combo = 0.75;
+float coli_down_down = 0;
+float coli_down_stand = 1.8;
+float coli_ride_on = 0.5;
+float coli_ride_on_y = 0.3;
+float coli_nosink = 0.7;
+float coli_dist = 0.6;
+float coli_abs_dist = 0.3;
 
 /* Shares out the push between two bodies that overlap, by what both are doing. */
 void coli_share_push(void)
@@ -54,23 +54,23 @@ void coli_share_push(void)
             v = 0.05f;
         }
     } else if (n > 15) {
-        v = D_2748E0;
+        v = coli_base_max;
     } else if (n > 10) {
-        v = D_2748E4;
+        v = coli_base_l;
     } else if (n > 5) {
-        v = D_2748E8;
+        v = coli_base_m;
     } else {
-        v = D_2748EC;
+        v = coli_base_s;
     }
     q = v;
     p = q;
     if ((any & 0x8200) == 0x8200) {
         if (any & 0x880000) {
             if ((a & 0x200) && (b & 0x8000)) {
-                p = D_27490C;
+                p = coli_ride_on_y;
                 q = zero;
             } else {
-                q = D_27490C;
+                q = coli_ride_on_y;
                 p = zero;
             }
             cur->ref_ratio[0] = zero;
@@ -85,39 +85,39 @@ void coli_share_push(void)
         }
         if ((a & 0x200) && (b & 0x8000)) {
             q = zero;
-            p *= D_274908;
+            p *= coli_ride_on;
         } else {
             p = zero;
-            q *= D_274908;
+            q *= coli_ride_on;
         }
     } else if (any & 0x8000) {
         if (both & 0x8000) {
             p = q;
         } else if (a & 0x8000) {
-            p = q * D_274900;
-            q = q * D_274904;
+            p = q * coli_down_down;
+            q = q * coli_down_stand;
         } else {
-            q *= D_274900;
-            p *= D_274904;
+            q *= coli_down_down;
+            p *= coli_down_stand;
         }
     } else if (any & 0x800000) {
-        if (g->en_dist < D_274914 && !((a ^ b) & 0x8080000)) {
+        if (g->en_dist < coli_dist && !((a ^ b) & 0x8080000)) {
             cur->nosink++;
-            q = D_274910;
+            q = coli_nosink;
             p = q;
         } else if (both & 0x800000) {
-            q *= D_2748F8;
-            p *= D_2748F8;
+            q *= coli_attk_both;
+            p *= coli_attk_both;
         } else if (a & 0x800000) {
-            p *= D_2748F0;
-            q *= D_2748F4;
+            p *= coli_attk_attack;
+            q *= coli_attk_normal;
         } else {
-            q *= D_2748F0;
-            p *= D_2748F4;
+            q *= coli_attk_attack;
+            p *= coli_attk_normal;
         }
     }
-    if (g->en_dist < D_274918 && !(any & 0x8080000)) {
-        d = D_274918 * 0.5;
+    if (g->en_dist < coli_abs_dist && !(any & 0x8080000)) {
+        d = coli_abs_dist * 0.5;
         cur->ref_ratio[0] = 0.9999f;
         cur->ref_ratio[1] = -0.9999f;
         g->coli_move.x = cur->dir_gx * d;

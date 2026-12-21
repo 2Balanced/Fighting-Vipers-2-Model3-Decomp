@@ -19,7 +19,8 @@ typedef struct {
     unsigned int runs;                  /* 0x40 */
 } Task;                                 /* 0x44 */
 
-/* The tasks "entry1" (0x700000, D_75108) and "entry2" (0x700100, D_7510C): the choice of a fighter. */
+/* The tasks "entry1" (0x700000, entry1_ptr) and "entry2" (0x700100, entry2_ptr): the choice of a
+   fighter. */
 typedef struct {
     int flag;                           /* 0x0 1 the task runs, 2 a person plays, 8 done, 0x20 chosen */
     void (*routine)(void);              /* 0x4 */
@@ -29,8 +30,8 @@ typedef struct {
     char pad56[0x100 - 0x56];
 } Entry;                                /* 0x100 */
 
-/* The tasks "replay" (0x70E600, D_75128) and "record" (D_75158), src/asm/replay.s. Frames are counted in a
-   ring of 320. */
+/* The tasks "replay" (0x70E600, replay_ptr) and "record" (record_ptr), src/asm/replay.s. Frames are
+   counted in a ring of 320. */
 typedef struct {
     int flag;                           /* 0x0 */
     void (*routine)(void);              /* 0x4 */
@@ -46,7 +47,7 @@ typedef struct {
     char pad60[0x100 - 0x60];
 } Replay;                               /* 0x100 */
 
-/* A task as it stands in the list of tasks (D_8CEF0). */
+/* A task as it stands in the list of tasks (task_setups). */
 typedef struct {
     int flag;                           /* 0x0 1 runs from the start */
     void (*routine)(void);              /* 0x4 */

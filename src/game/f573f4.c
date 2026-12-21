@@ -16,7 +16,7 @@ extern Area D_27552C[];
 extern Area D_275F4C[];
 
 /* What stops a fighter who flies out of the arena, by stage: the areas and how many there are. */
-AreaList D_276414[27] = {
+AreaList obstacle_lists[27] = {
     {0},
     {D_275118, 10},
     {D_27540C, 3},
@@ -37,8 +37,8 @@ AreaList D_276414[27] = {
 int find_obstacle(float x, float y)
 {
     int i = stage_no;
-    int n = D_276414[i].count;
-    Area *p = D_276414[i].areas;
+    int n = obstacle_lists[i].count;
+    Area *p = obstacle_lists[i].areas;
 
     if (n <= 0)
         return -1;

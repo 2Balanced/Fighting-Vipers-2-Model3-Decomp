@@ -7,12 +7,12 @@
    chest and at both feet. Each table has the two axes of that part of the body that are asked,
    the second when the first one points up or down. */
 
-const Vec3 D_A1DC8[] = {
+const Vec3 chest_axes[] = {
     {0, -1.0},
     {1.0},
 };
 
-const Vec3 D_A1DE0[] = {
+const Vec3 foot_axes[] = {
     {0, 0, 1.0},
     {0, 1.0},
 };

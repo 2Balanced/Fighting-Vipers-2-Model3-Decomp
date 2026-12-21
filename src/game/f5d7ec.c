@@ -1,8 +1,8 @@
 /* FUNC 0x5D7EC 0x12C */
-extern int *D_7511C, *D_75120;
+extern int *player0_ptr, *player1_ptr;
 extern int frame_count;
 extern unsigned char who_plays;
-extern unsigned short D_15330C[];
+extern unsigned short tiles_super_ko[];
 extern void draw_tiles(unsigned short *, short, short, short, short);
 extern void erase_tiles(short, short, short, short, short);
 
@@ -11,20 +11,20 @@ void draw_super_ko_signs_survival(void)
 {
     int *p;
 
-    p = D_7511C;
+    p = player0_ptr;
     if ((*p & 0x4000800) == 0x800) {
         erase_tiles(0x1e, 2, 0, 1, 0);
         if ((frame_count & 0x1f) <= 0x18)
-            draw_tiles(D_15330C, 0x2e, 6, 1, 0);
+            draw_tiles(tiles_super_ko, 0x2e, 6, 1, 0);
         else
             erase_tiles(0x18, 2, 5, 1, 0);
     } else if (who_plays == 2) {
         erase_tiles(0x18, 2, 5, 1, 0);
     }
-    p = D_75120;
+    p = player1_ptr;
     if ((*p & 0x4000800) == 0x800) {
         if ((frame_count & 0x1f) <= 0x18)
-            draw_tiles(D_15330C, 0x2e, 0x23, 1, 0);
+            draw_tiles(tiles_super_ko, 0x2e, 0x23, 1, 0);
         else
             erase_tiles(0x18, 2, 0x23, 1, 0);
     } else if (who_plays == 1) {

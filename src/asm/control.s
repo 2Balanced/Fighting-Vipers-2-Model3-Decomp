@@ -16,8 +16,8 @@
 
 # Task "control": turns the buttons of both players into what their fighters do, once a frame.
 func    control
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lis     r3, 0x1000
     stw     r3, 0x2324(r14)
     stw     r3, 0x2324(r15)
@@ -28,12 +28,12 @@ entry   lbl_15A74
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_15B28
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_15AC4
-    getw    r3, D_75108
+    getw    r3, entry1_ptr
     lwz     r4, 0(r3)
     btst    r4, 1
     beq     .L_15AD8
@@ -44,12 +44,12 @@ entry   lbl_15A74
     stb     r10, 0x2318(r14)
 .L_15AD8:
     bl      control_step_player
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     getw    r3, main_mode_mask
     andi.   r0, r3, 0xC00                   # TEST_INT, TEST_DSP
     bne     .L_15B10
-    getw    r3, D_7510C
+    getw    r3, entry2_ptr
     lwz     r4, 0(r3)
     btst    r4, 1
     beq     .L_15B24
@@ -173,8 +173,8 @@ func    control_step_player
 .L_15CC0:
     lbz     r3, 0xB8(r14)
     slwi    r2, r3, 2
-    addis   r2, r2, D_110CA8@ha
-    addi    r2, r2, D_110CA8@l
+    addis   r2, r2, command_scripts@ha
+    addi    r2, r2, command_scripts@l
     lwz     r20, 0(r2)
     li      r3, 0
     stw     r3, 0x2338(r14)
@@ -351,23 +351,23 @@ func    control_step_player
     beq     .L_15FD0
 .L_15F44:
     srwi    r9, r9, 3
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     lha     r3, 0xC(r3)
     lha     r4, 0x1AE(r14)
     neg     r3, r3
     subf    r3, r4, r3
-    addr    r8, D_110C88
+    addr    r8, stick_angles
     lhax    r9, r8, r9
     add     r3, r3, r9
     addi    r3, r3, 0x2000
     andi.   r3, r3, 0xFFFF
     srwi    r3, r3, 14
     slwi    r3, r3, 2
-    addr    r4, D_110C68
+    addr    r4, stick_to_command
     lwz     r5, 0x6C(r14)
     btst    r5, 8                           # back
     beq     .L_15F9C
-    addr    r4, D_110C78
+    addr    r4, stick_to_command_back
 .L_15F9C:
     lwzx    r3, r3, r4
     mtctr   r3
@@ -1250,11 +1250,11 @@ func    run_commands_of_stick
     stb     r3, 0x236B(r14)
     b       lbl_16C00
 
-# Runs a short command script of its own, D_110CE8. Nothing calls it.
+# Runs a short command script of its own, fixed_command. Nothing calls it.
 func    run_fixed_command
     enter
     stw     r20, 4(r1)
-    addr    r20, D_110CE8
+    addr    r20, fixed_command
     bl      run_command_script
     lwz     r20, 4(r1)
     return
@@ -1319,15 +1319,15 @@ entry   lbl_16C00
     li      r8, 0
 .L_16C68:
     lbz     r3, 0(r20)
-    putb    r3, D_110EE0
+    putb    r3, last_script_command
     stw     r20, 0x50(r12)
     li      r0, 113
     cmpw    r3, r0
     bge     .L_17B34
     stw     r3, 0x58(r12)
     slwi    r3, r3, 2
-    addis   r3, r3, D_110D1C@ha
-    addi    r3, r3, D_110D1C@l
+    addis   r3, r3, script_commands@ha
+    addi    r3, r3, script_commands@l
     lwz     r3, 0(r3)
     mtctr   r3
     bctr
@@ -2545,8 +2545,8 @@ func    control_hold_state
 func    clear_input_history
     push    r14, r15
     getb    r3, last_player
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     cmplwi  r3, 1
     beq     .L_17D54
     mr      r0, r14
@@ -2572,8 +2572,8 @@ func    clear_input_history
 func    record_input_history
     push    r14, r15
     getb    r3, last_player
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     cmplwi  r3, 1
     beq     .L_17DC4
     mr      r0, r14
@@ -2610,34 +2610,34 @@ func    record_input_history
     .data
 
 # Used by control_step_player.
-entry   D_110C68
+entry   stick_to_command
     .4byte  .L_15FC8, .L_15FB4, .L_15FC0, .L_15FA8
 
 # Used by control_step_player.
-entry   D_110C78
+entry   stick_to_command_back
     .4byte  .L_15FC8, .L_15FA8, .L_15FC0, .L_15FB4
 
 # Used by control_step_player.
-entry   D_110C88
+entry   stick_angles
     .2byte  0, -32768, 0, 0, 16384, 24576, 8192, 0, -16384, -24576, -8192, 0
     .2byte  0, 0, 0, 0
 
 # Used by control_step_player.
-entry   D_110CA8
+entry   command_scripts
     .4byte  D_F2460, D_EE0C4, D_FC3E4, D_FFA1C, D_FDE54, D_F5AE8
     .4byte  D_F3EC0, D_FA89C, D_F9070, D_EF5DC, D_101558, D_F74B0
     .4byte  D_F0C44, D_104980, D_102F3C, D_EE0C4
 
 # A short command script of its own, used only by run_fixed_command.
 # Used by run_fixed_command.
-entry   D_110CE8
+entry   fixed_command
     .2byte  2816, 0, 17, 3352, 5376, 0, 0, 3, 9502, 0, 2580, 0
     .2byte  1024, 512, 1535, 256, 1024, 256, 1024, 0, 512, 0, 0, 338
     .2byte  0, 0
 
 # The commands of the scripts, 113 of them, by number.
 # Used by run_command_script.
-entry   D_110D1C
+entry   script_commands
     .4byte  .L_17B34, .L_16CA0, .L_16CB0, .L_16CC4, .L_16CD0, .L_16D10
     .4byte  .L_16D4C, .L_16D90, .L_16DD4, .L_16E18, .L_16E54, .L_16E60
     .4byte  .L_16E90, .L_16EB4, .L_16ED0, .L_16EE0, .L_16F1C, .L_16F5C
@@ -2658,5 +2658,5 @@ entry   D_110D1C
     .4byte  .L_178A4, .L_178B0, .L_17874, .L_17890, .L_17204, .L_1721C
     .4byte  .L_17934, .L_17960, .L_17978, .L_17990, .L_179C8
 
-entry   D_110EE0
+entry   last_script_command
     .space  4

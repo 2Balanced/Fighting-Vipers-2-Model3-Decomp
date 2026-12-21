@@ -3,7 +3,7 @@
 /* DATA 0x2743A4 */
 #include "window.h"
 
-extern Window *D_79F58[];
+extern Window *windows[];
 extern char D_B4350[];
 extern unsigned char text_layer[];
 extern int sprintf(char *, const char *, ...);
@@ -16,7 +16,7 @@ extern void window_draw_task_times(Window *, WindowLine *, char *),
     window_draw_task_list(Window *, WindowLine *, char *), window_draw_bits(Window *, WindowLine *, char *);
 extern void window_draw_line(WindowLine *, int, char *, int, int, int);
 
-unsigned int D_2743A4 = 0;
+unsigned int window_line_no = 0;
 
 /* Draws the title and the lines of a window. */
 void window_draw(Window *p, int attr)
@@ -27,7 +27,7 @@ void window_draw(Window *p, int attr)
     unsigned int i, k, n;
 
     if (p->lines_of != 0)
-        q = D_79F58[p->lines_of];
+        q = windows[p->lines_of];
     else
         q = p;
     str_fill_spaces(s, 0x43);
@@ -62,7 +62,7 @@ void window_draw(Window *p, int attr)
         str_fill_spaces(s, 0x43);
         if (k < n) {
             items = q->lines;
-            D_2743A4 = k;
+            window_line_no = k;
             it = &items[k];
             window_draw_line(it, i, s, p->w, (int)p->base, p->column);
         }

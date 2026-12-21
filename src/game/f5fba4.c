@@ -5,10 +5,10 @@
 register Entry *cur asm("r12");
 register Player *g asm("r14");
 
-extern Player *D_7511C;
-extern Player *D_75120;
-extern signed char D_279668[];
-extern signed char D_279670[];
+extern Player *player0_ptr;
+extern Player *player1_ptr;
+extern signed char entry_cursors[];
+extern signed char entry_costumes[];
 extern void sound_play_game(int);
 extern signed char fighter_at_cursor(signed char i);
 extern void player_reset_armor(void);
@@ -21,14 +21,14 @@ void entry_show_fighter(void)
     Entry *o;
     Player *p;
 
-    tbl[0] = D_7511C;
-    tbl[1] = D_75120;
+    tbl[0] = player0_ptr;
+    tbl[1] = player1_ptr;
     o = cur;
     sound_play_game(0xA02C0D);
     g = tbl[o->no];
     p = g;
-    p->chara = fighter_at_cursor(D_279668[o->no]);
-    p->color = D_279670[o->no];
+    p->chara = fighter_at_cursor(entry_cursors[o->no]);
+    p->color = entry_costumes[o->no];
     player_reset_armor();
     p->flag &= ~1;
     player_load_textures(o->no);

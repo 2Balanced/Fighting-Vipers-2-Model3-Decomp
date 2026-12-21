@@ -7,12 +7,12 @@ register Coli *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Coli *D_75124;
-extern Player *D_7511C, *D_75120;
-extern int debug_switches, D_274964;
-extern char *D_274990;
+extern Coli *coli_ptr;
+extern Player *player0_ptr, *player1_ptr;
+extern int debug_switches, remain_ctr;
+extern char *dir_none;
 extern int check_timer0[];
-extern const unsigned int D_7AB14[];
+extern const unsigned int attk_unit_balls[];
 extern void stopwatch0_start(void), coli_set_direction(void), coli_step(void);
 extern void vec_clear(float *), player_part_factors(Player *), player_part_radii(Player *),
     player_meet_obstacles(Player *);
@@ -26,9 +26,9 @@ extern int stopwatch0_read();
 void coli(void)
 {
     if (!(debug_switches & 0x4000000)) {
-        cur = D_75124;
-        g = D_7511C;
-        g2 = D_75120;
+        cur = coli_ptr;
+        g = player0_ptr;
+        g2 = player1_ptr;
         stopwatch0_start();
         cur->nosink = 0;
         cur->ra_calc = 0;
@@ -36,7 +36,7 @@ void coli(void)
         cur->touch_timer = 0;
         cur->nage_timer = 0;
         cur->attack_timer = 0;
-        cur->dir_calc = D_274990;
+        cur->dir_calc = dir_none;
         cur->wall_x = 0;
         cur->wall_z = 0;
         g->wall_stop = 0;
@@ -55,7 +55,7 @@ void coli(void)
         g2->behind_w = 0;
         g->y_max = g->y_min = 0;
         g2->y_max = g2->y_min = 0;
-        D_274964 = 0;
+        remain_ctr = 0;
         coli_set_direction();
         cur->dir_ox = cur->dir_gx;
         cur->dir_oz = cur->dir_gz;
@@ -75,9 +75,9 @@ void coli_step(void)
     stopwatch0_start();
     if (debug_switches & 0x4000000)
         return;
-    g = D_7511C;
-    g2 = D_75120;
-    cur = D_75124;
+    g = player0_ptr;
+    g2 = player1_ptr;
+    cur = coli_ptr;
     g->flag &= ~0x20000;
     g2->flag &= ~0x20000;
     g->old_touch = g->coli_touch;
@@ -121,11 +121,11 @@ void coli_step(void)
     cur->rob1_x = zero;
     cur->rob1_z = zero;
     if ((g->mot_kind & 0x800000) && g->mot_coma >= g->motd_main)
-        g->attk_mask = D_7AB14[g->attk_unit];
+        g->attk_mask = attk_unit_balls[g->attk_unit];
     else
         g->attk_mask = 0;
     if ((g2->mot_kind & 0x800000) && g2->mot_coma >= g2->motd_main)
-        g2->attk_mask = D_7AB14[g2->attk_unit];
+        g2->attk_mask = attk_unit_balls[g2->attk_unit];
     else
         g2->attk_mask = 0;
     player_part_factors(g);
@@ -167,10 +167,10 @@ void coli_step(void)
     coli_hits();
     stopwatch0_read(&check_timer0[12]);
     stopwatch0_start();
-    player_meet_obstacles(D_7511C);
+    player_meet_obstacles(player0_ptr);
     stopwatch0_read(&check_timer0[13]);
     stopwatch0_start();
-    player_meet_obstacles(D_75120);
+    player_meet_obstacles(player1_ptr);
     stopwatch0_read(&check_timer0[14]);
     stopwatch0_start();
 }

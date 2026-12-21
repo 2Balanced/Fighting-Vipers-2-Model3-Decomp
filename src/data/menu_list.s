@@ -11,7 +11,7 @@
 # The windows by number.
 # Used by windows_init, windows_draw, windows_call_front, windows_keys, window_pick_line,
 # window_open and 15 more.
-entry   D_79F58
+entry   windows
     .4byte  D_115A6C, D_115EC0, D_115F54, D_116188, D_1161BC, D_1161F0
     .4byte  D_116384, D_1167F8, D_11690C, D_116A80, D_117334, D_1179C8
     .4byte  D_117B9C, D_117BD0, D_118064, D_118098, D_11838C, D_1183E0

@@ -3,7 +3,7 @@
 # Effect 9, moving pictures around the arena, in FURNACE
 #
 # Only in the arena FURNACE. Flat moving pictures that stand around the arena, like those of
-# effect 6: D_126F38 lists the place, direction and size of each and which of two films runs.
+# effect 6: fx09_pictures lists the place, direction and size of each and which of two films runs.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -42,15 +42,15 @@ func    fx09_init
     bl      restore_regs
     return
 
-# Fills the records of the pictures, 24 bytes each, from the table D_126F38, 20 bytes each: place,
-# size, angle, and which of the two films runs. The last one has -1 at 0x12. fx09_count counts
-# them.
+# Fills the records of the pictures, 24 bytes each, from the table fx09_pictures, 20 bytes each:
+# place, size, angle, and which of the two films runs. The last one has -1 at 0x12. fx09_count
+# counts them.
 func    fx09_move
     enter
     bl      save_regs
     li      r3, 0
     putb    r3, fx09_count
-    addr    r28, D_126F38
+    addr    r28, fx09_pictures
     mr      r29, r12
 .L_286AC:
     getb    r3, fx09_count
@@ -91,17 +91,17 @@ func    fx09_draw
     bl      restore_regs
     return
 
-# Draws one picture: the next model of its film (D_126BB0, or D_126D34 if the byte at 4 isn't 0),
-# at its place, turned about Y and as large as its record says. At the -1 of the list the film
-# begins again. It stands still while the game is stopped.
+# Draws one picture: the next model of its film (fx09_film_1, or fx09_film_2 if the byte at 4
+# isn't 0), at its place, turned about Y and as large as its record says. At the -1 of the list
+# the film begins again. It stands still while the game is stopped.
 func    fx09_draw_picture
     enter
-    addr    r3, D_126BB0
+    addr    r3, fx09_film_1
     lhz     r4, 0(r29)
     lbz     r5, 4(r29)
     cmpwi   r5, 0
     beq     .L_287C4
-    addr    r3, D_126D34
+    addr    r3, fx09_film_2
     lhz     r4, 6(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -173,7 +173,7 @@ func    fx09_draw_at_variables
 
 # The first of the two films: one model a frame; at the -1 it begins again.
 # Used by fx09_draw_picture.
-entry   D_126BB0
+entry   fx09_film_1
     .4byte  2981, 2981, 2976, 2976, 2971, 2971, 2966, 2966
     .4byte  2961, 2961, 2956, 2956, 2951, 2951, 2946, 2946
     .4byte  2942, 2942, 2985, 2985, 2980, 2980, 2975, 2975
@@ -190,7 +190,7 @@ entry   D_126BB0
 
 # The second one.
 # Used by fx09_draw_picture.
-entry   D_126D34
+entry   fx09_film_2
     .4byte  3202, 3202, 3195, 3195, 3216, 3216, 3209, 3209
     .4byte  3228, 3228, 3222, 3222, 3240, 3240, 3234, 3234
     .4byte  3252, 3252, 3246, 3246, 3203, 3203, 3196, 3196
@@ -211,7 +211,7 @@ entry   D_126D34
 
 # The pictures, 20 bytes each: place, size, direction, -1 in the last one, number of the film.
 # Used by fx09_move.
-entry   D_126F38
+entry   fx09_pictures
     .float  12.8, 1.8, 14.8, 1.0; .2byte  -32768; .byte   0, 0
     .float  9.0, 1.8, 16.9, 1.0; .2byte  -32768; .byte   0, 0
     .float  5.2, 1.7, 19.4, 1.0; .2byte  -32768; .byte   0, 0

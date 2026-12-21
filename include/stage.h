@@ -1,4 +1,5 @@
-/* The stages (D_8D118, src/data/stages.s) and what lies around the ring. */
+/* The stages (stage_records, src/data/stages.s) and what lies around the
+   ring. */
 #ifndef STAGE_H
 #define STAGE_H
 
@@ -14,7 +15,7 @@ typedef struct {
     void (*draw_before)(void);          /* 0x1C */
     int *effects;                       /* 0x20 */
     int *fence;                         /* 0x24 what effect 8 needs */
-    float *wind;                        /* 0x28 the same for all (D_110FB8), nothing reads these two */
+    float *wind;                        /* 0x28 the same for all (wind_settings), nothing reads these two */
     float *wind2;                       /* 0x2C */
     float half_width;                   /* 0x30 of the ring */
     float drop;                         /* 0x34 how much lower the ground outside is */
@@ -28,7 +29,7 @@ typedef struct {
     float fog_attenuation;              /* 0x54 */
     float fog_offset;                   /* 0x58 */
     float gravity;                      /* 0x5C */
-    short light_xang;                   /* 0x60 where the light comes from */
+    short light_xang;                   /* 0x60 which way the light shines */
     short light_yang;                   /* 0x62 */
     short start_yang;                   /* 0x64 the line on which the fighters start */
     unsigned char textures[3];          /* 0x66 sets to load, 255: none */
@@ -40,7 +41,8 @@ typedef struct {
     unsigned char shadows;              /* 0x6E 1: the fighters cast shadows */
 } Stage;                                /* 0x70 */
 
-/* What lies around the ring, ground and buildings, cut into 6 by 6 squares (D_75E5C, D_75FA0). */
+/* What lies around the ring, ground and buildings, cut into 6 by 6 squares (ground_layer_1,
+   ground_layer_2). */
 typedef struct {
     short *models;                      /* 0x0 -1 none */
     float size;                         /* 0x4 width of all six together */
@@ -48,7 +50,7 @@ typedef struct {
                                            corner counts as in view */
 } Ground;                               /* 0xC */
 
-/* Models of the ring (D_B1A38, src/data/arena.c), -1 none. */
+/* Models of the ring (arena_floors, src/data/arena.c), -1 none. */
 typedef struct {
     short floor;                        /* 0x0 */
     short post;                         /* 0x2 */

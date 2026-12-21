@@ -36,25 +36,25 @@ func    fx01_init
     putw    r3, fx01_max_2
     li      r3, 24
     puth    r3, fx01_time
-    getf    f1, D_1255E0                    # 0.7
+    getf    f1, fx01_scale_default          # 0.7
     putf    f1, fx01_scale
-    getf    f1, D_1255E4                    # 0.006
+    getf    f1, fx01_xz_spd_default         # 0.006
     putf    f1, fx01_xz_spd
-    getf    f1, D_1255E8                    # 0.001
+    getf    f1, fx01_y_spd_default          # 0.001
     putf    f1, fx01_y_spd
-    getf    f1, D_1255EC                    # 0.04
+    getf    f1, hit_spd_default             # 0.04
     putf    f1, hit_spd
-    getf    f1, D_1255F0                    # 0.8
+    getf    f1, hit_scale_default           # 0.8
     putf    f1, hit_scale
-    getf    f1, D_1255F4                    # 0.94
+    getf    f1, fx01_slow_down_default      # 0.94
     putf    f1, fx01_slow_down
     bl      restore_regs
     return
 
 # Moves the pieces that fly off at a hit, for both fighters, unless the game is stopped. Bit 1 of
-# the request 0x5DC0 chooses between two lists of models, bit 3 gives 34 pieces instead of 20. New
-# ones start while 0x5DC2 isn't 0; in the ending and in a replay while the halfword at 0x10 of the
-# fighter's entry in fx00_state is 4.
+# the request 0x5DC0, a blow that is blocked, chooses the other list of models; bit 3, a counter,
+# gives 34 pieces instead of 20. New ones start while 0x5DC2 isn't 0; in the ending and in a
+# replay while the halfword at 0x10 of the fighter's entry in fx00_state is 4.
 func    fx01_move
     enter
     getw    r3, debug_switches
@@ -62,14 +62,14 @@ func    fx01_move
     bne     .L_24D78
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     lhz     r3, 0x5DC0(r14)
-    addr    r10, D_125650
+    addr    r10, fx01_spark_models_guard
     btst    r3, 1
     bne     .L_24C10
-    addr    r10, D_125630
+    addr    r10, fx01_spark_models
 .L_24C10:
     stw     r10, 0x5DBC(r14)
     getw    r3, main_mode_mask
@@ -105,15 +105,15 @@ func    fx01_move
 .L_24C98:
     getw    r26, fx01_max_1
     bl      fx01_update_effects
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     mr      r29, r12
     addi    r29, r29, 36
     lhz     r3, 0x5DC0(r14)
-    addr    r10, D_125650
+    addr    r10, fx01_spark_models_guard
     btst    r3, 1
     bne     .L_24CD8
-    addr    r10, D_125630
+    addr    r10, fx01_spark_models
 .L_24CD8:
     stw     r10, 0x5DBC(r14)
     getw    r3, main_mode_mask
@@ -179,7 +179,7 @@ func    fx01_update_effects
     bl      fx01_move_effects
     getf    f2, fx01_spark_scale
     lfs     f1, FLT_0(0)
-    getf    f3, D_1255F8                    # 0.02
+    getf    f3, fx01_spark_shrink           # 0.02
     fsubs   f2, f2, f3
     fcmpu   cr0, f2, f1
     bgt     .L_24DF0
@@ -212,20 +212,20 @@ func    fx01_start_sparks
     btst    r3, 3
     beq     .L_24E68
     ori     r4, r4, 0x10
-    getf    f12, D_1255FC                   # 0.08
-    getf    f1, D_125600                    # 1.3
+    getf    f12, fx01_counter_spd           # 0.08
+    getf    f1, fx01_counter_scale          # 1.3
 .L_24E68:
     btst    r3, 1
     beq     .L_24E84
     ori     r4, r4, 0x8
-    getf    f12, D_125604                   # 0.04
-    getf    f1, D_125608                    # 0.8
+    getf    f12, fx01_guard_spd             # 0.04
+    getf    f1, fx01_guard_scale            # 0.8
 .L_24E84:
     btst    r3, 2
     beq     .L_24EA0
     ori     r4, r4, 0x8
-    getf    f12, D_12560C                   # 0.04
-    getf    f1, D_125610                    # 0.8
+    getf    f12, fx01_break_spd             # 0.04
+    getf    f1, fx01_break_scale            # 0.8
 .L_24EA0:
     sth     r4, 0x1C(r30)
     putf    f1, fx01_spark_scale
@@ -433,7 +433,7 @@ func    fx01_add_scaled_dir
     lfs     f4, 0xF8(r15)
     lfs     f5, 0xFC(r15)
     lfs     f6, 0x100(r15)
-    getf    f7, D_125624                    # 0.06
+    getf    f7, fx01_blow_spd               # 0.06
     lfs     f8, FLT_0(0)
     fabs    f9, f4
     fabs    f10, f5
@@ -455,7 +455,7 @@ func    fx01_add_scaled_dir
     fcmpu   cr0, f12, f8
     beq     .L_25384
     fdivs   f13, f7, f12
-    getf    f9, D_125628                    # 0.65
+    getf    f9, fx01_blow_y_part            # 0.65
     fmuls   f5, f5, f9
     fadds   f2, f2, f2
     fmadds  f1, f4, f13, f1
@@ -513,8 +513,8 @@ func    fx01_move_effects
     return
 
 # Draws the sparks of both players, unless hit_tobi_off is set: r27 = how many (fx01_max_1,
-# fx01_max_2; 4 fewer of the kind with bit 3), r28 = how long they last (fx01_time), f15 = their
-# size (fx01_scale).
+# fx01_max_2; 4 fewer for a blow that is blocked or breaks the guard), r28 = how long they last
+# (fx01_time), f15 = their size (fx01_scale).
 func    fx01_draw
     enter
     bl      save_regs
@@ -522,8 +522,8 @@ func    fx01_draw
     getb    r3, hit_tobi_off
     cmpwi   r3, 0
     bne     .L_254EC
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     getf    f15, fx01_scale
     getw    r27, fx01_max_1
@@ -534,8 +534,8 @@ func    fx01_draw
 .L_2549C:
     geth    r28, fx01_time
     bl      fx01_draw_sparks
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     mr      r29, r12
     addi    r29, r29, 36
     getf    f15, fx01_scale
@@ -555,8 +555,8 @@ func    fx01_draw
 # Draws the r27 sparks of one player, from r29 on, 72 bytes apart. The fighter who struck has the
 # list of eight models (0x5DBC; nothing is drawn without one): the first is shown for half of the
 # time r28, then the others by turns, by what is left at 0x18. A spark is turned towards the
-# camera and f15 times as large. With the list D_125630 the last 14, or 28, are model 0xD69
-# instead, turned along their flight.
+# camera and f15 times as large. With the list fx01_spark_models the last 14, or 28, are model
+# 0xD69 instead, turned along their flight.
 func    fx01_draw_sparks
     enter
     lhz     r3, 0x18(r29)
@@ -606,7 +606,7 @@ func    fx01_draw_sparks
     lfs     f30, 4(r29)
     lfs     f31, 8(r29)
     lwz     r3, 0x5DBC(r14)
-    addr    r4, D_125630
+    addr    r4, fx01_spark_models
     cmpw    r3, r4
     bne     .L_25628
     li      r4, 14
@@ -629,7 +629,7 @@ func    fx01_draw_sparks
     bl      mtx_scale
     b       .L_25674
 .L_25628:
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -640,7 +640,7 @@ func    fx01_draw_sparks
     lhz     r3, 0x1C(r29)
     btst    r3, 3
     beq     .L_25664
-    getf    f15, D_12562C                   # 2.0
+    getf    f15, fx01_laser_spark_size      # 2.0
 .L_25664:
     fmr     f1, f15
     fmr     f2, f15
@@ -661,43 +661,43 @@ func    fx01_draw_sparks
 
     .data
 
-entry   D_1255E0
+entry   fx01_scale_default
     .float  0.7
 
-entry   D_1255E4
+entry   fx01_xz_spd_default
     .float  0.006
 
-entry   D_1255E8
+entry   fx01_y_spd_default
     .float  0.001
 
-entry   D_1255EC
+entry   hit_spd_default
     .float  0.04
 
-entry   D_1255F0
+entry   hit_scale_default
     .float  0.8
 
-entry   D_1255F4
+entry   fx01_slow_down_default
     .float  0.94
 
-entry   D_1255F8
+entry   fx01_spark_shrink
     .float  0.02
 
-entry   D_1255FC
+entry   fx01_counter_spd
     .float  0.08
 
-entry   D_125600
+entry   fx01_counter_scale
     .float  1.3
 
-entry   D_125604
+entry   fx01_guard_spd
     .float  0.04
 
-entry   D_125608
+entry   fx01_guard_scale
     .float  0.8
 
-entry   D_12560C
+entry   fx01_break_spd
     .float  0.04
 
-entry   D_125610
+entry   fx01_break_scale
     .float  0.8
 
 entry   D_125614
@@ -712,22 +712,22 @@ entry   D_12561C
 entry   D_125620
     .float  3.0
 
-entry   D_125624
+entry   fx01_blow_spd
     .float  0.06
 
-entry   D_125628
+entry   fx01_blow_y_part
     .float  0.65
 
-entry   D_12562C
+entry   fx01_laser_spark_size
     .float  2.0
 
 # The sparks of a hit: eight models, the first for half of their time, then the others by turns. With
 # this list some of the sparks are streaks instead, model 0xD69.
 # Used by fx01_move, fx01_draw_sparks.
-entry   D_125630
+entry   fx01_spark_models
     .4byte  2648, 2652, 2656, 2660, 2766, 2767, 2768, 2769
 
 # The same with bit 1 of the request 0x5DC0: no streaks.
 # Used by fx01_move.
-entry   D_125650
+entry   fx01_spark_models_guard
     .4byte  2636, 2637, 2634, 2635, 2764, 2765, 2762, 2763

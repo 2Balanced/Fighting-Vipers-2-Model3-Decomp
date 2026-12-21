@@ -5,8 +5,8 @@
 
 register Coli *cur asm("r12");
 
-extern const Vec3 D_A1780[];
-extern int D_274964;
+extern const Vec3 wall_directions[];
+extern int remain_ctr;
 extern void player_move_by(Player *, float, float, float);
 
 /* Moves a fighter by the share of the push; what the wall leaves no room for goes to the
@@ -73,28 +73,28 @@ void player_slide_on_wall(Player *p, float *px, float *pz)
     float v;
 
     if (p->remain[0] == zero) {
-        v = (float)__builtin_fabs(D_A1780[0].x * dx + D_A1780[0].z * dz);
+        v = (float)__builtin_fabs(wall_directions[0].x * dx + wall_directions[0].z * dz);
         if (v > 0.5) {
             if (dz > 0.3 || dz < -0.3)
                 x += z * dx / dz;
         }
     }
     if (p->remain[2] == zero) {
-        v = (float)__builtin_fabs(D_A1780[2].x * dx + D_A1780[2].z * dz);
+        v = (float)__builtin_fabs(wall_directions[2].x * dx + wall_directions[2].z * dz);
         if (v > 0.5) {
             if (dz > 0.3 || dz < -0.3)
                 x += z * dx / dz;
         }
     }
     if (p->remain[1] == zero) {
-        v = (float)__builtin_fabs(D_A1780[1].x * dx + D_A1780[1].z * dz);
+        v = (float)__builtin_fabs(wall_directions[1].x * dx + wall_directions[1].z * dz);
         if (v > 0.5) {
             if (dx > 0.3 || dx < -0.3)
                 z += x * dz / dx;
         }
     }
     if (p->remain[3] == zero) {
-        v = (float)__builtin_fabs(D_A1780[3].x * dx + D_A1780[3].z * dz);
+        v = (float)__builtin_fabs(wall_directions[3].x * dx + wall_directions[3].z * dz);
         if (v > 0.5) {
             if (dx > 0.3 || dx < -0.3)
                 z += x * dz / dx;
@@ -124,5 +124,5 @@ void player_slide_on_wall(Player *p, float *px, float *pz)
     }
     *px = x;
     *pz = z;
-    D_274964 += hit;
+    remain_ctr += hit;
 }

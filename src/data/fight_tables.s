@@ -33,29 +33,30 @@ string  D_74C23, "PMG ERROR:TOO MANY SIBTBL_15"
 # The places of 28 points in a fighter's record, three numbers each: copy_player_vectors copies from
 # here.
 # Used by copy_player_vectors.
-entry   D_74C40
+entry   vector_sources
     .2byte  25436, 25484, 25580, 25628, 25676, 25724, 25772, 25820, 25868, 25916, 25964, 26060
     .2byte  26156, 26204, 26252, 26396, 26444, 26492, 25532, 26012, 26108, 26300, 26348, 26540
     .2byte  26588, 26684
 
 # And here are the places it copies them to.
 # Used by copy_player_vectors.
-entry   D_74C74
+entry   vector_targets
     .2byte  25064, 25076, 25100, 25112, 25124, 25136, 25148, 25160, 25172, 25184, 25196, 25220
     .2byte  25244, 25256, 25268, 25304, 25316, 25328, 25088, 25208, 25232, 25280, 25292, 25340
     .2byte  25352, 25376
 
 # Used by calc_lying_direction.
-entry   D_74CA8
+entry   chest_axes_old
     .float  0.0, -1.0, 0.0, 1.0, 0.0, 0.0
 
 # Used by calc_lying_direction.
-entry   D_74CC0
+entry   foot_axes_old
     .float  0.0, 0.0, 1.0, 0.0, 1.0, 0.0
 
-# Models cam_test_marker draws by turns, 32 of them, then 32 numbers that belong to them.
+# 32 models for the mark cam_test_marker draws, then 32 numbers that belong to them. Only the first
+# is ever drawn.
 # Used by cam_test_marker.
-entry   D_74CD8
+entry   cam_test_marker_models
     .2byte  4756, 4682, 4683, 4756, 4756, 4697, 4756, 4756, 4618, 4714, 4756, 4756
     .2byte  4810, 4619, 4756, 4756, 4756, 4619, 4756, 4756, 4756, 4756, 4756, 4756
     .2byte  4756, 4756, 4756, 4756, 4756, 4756, 4756, 4756
@@ -68,7 +69,7 @@ entry   D_74CD8
 
 # The models of the 32 balls of the hit test, drawn for debugging only.
 # Used by draw_body_balls.
-entry   D_74D98
+entry   body_ball_models
     .2byte  4682, 4618, 4683, 4697, 4714, 4619, 4810, 4683, 4697, 4714, 4619, 4810
     .2byte  4683, 4697, 4714, 4619, 4810, 4682, 4618, 4683, 4697, 4714, 4619, 4810
     .2byte  4682, 4618, 4683, 4697, 4682, 4618, 4682, 4618
@@ -76,24 +77,24 @@ entry   D_74D98
 # Which armour protects the place a blow of this kind hits: the upper part (lbl_147EC), the lower part
 # (lbl_147F8), or both (lbl_14804).
 # Used by adjust_for_armor.
-entry   D_74DD8
+entry   armor_hit_jumps
     .4byte  lbl_147EC, lbl_14804, lbl_147F8, lbl_14804, lbl_14804, lbl_147F8
     .4byte  lbl_147F8, lbl_147EC, lbl_147EC, lbl_147F8, 0
 
-# How many frames the fighter who is hit is free again before the one who struck, by the kind of the
-# blow; less than 0 means after.
-# Used by calc_hit_frame_counts.
-entry   D_74E04
+# How many frames the fighter who blocks a blow is free again before the one who struck, by 0x1A75 of
+# the attacker; less than 0 means after.
+# Used by calc_stun_guarded.
+entry   guard_frame_gaps
     .2byte  -4, -1, 8, 0, 14, 8, 12, -3, 0, 0, 0
 
 # The same when bit 13 of 0x1A5E is set.
-# Used by calc_hit_frame_counts.
-entry   D_74E1A
+# Used by calc_stun_guarded.
+entry   guard_frame_gaps_2
     .2byte  -5, -3, 6, -2, 14, 6, 10, -4, 0, 0, 0
 
 # What a hit does by the strength of the blow, 13 kinds: eleven factors and four angles.
 # Used by apply_attack_hit.
-entry   D_74E30
+entry   strength_effects
     .float  1.0, 1.0, 1.1, 1.5, 2.0, 2.2, 2.0, 1.0, 1.0, 1.0, 1.0; .2byte  10240, 11520, 8448, 11520
     .float  1.0, 1.0, 1.1, 4.0, 5.0, 2.0, 3.0, 1.0, 1.0, 1.1, 1.0; .2byte  15616, 15616, 15616
         .2byte  15616
@@ -119,17 +120,17 @@ entry   D_74E30
     .float  1.0, 1.0, 1.1, 10.0, 10.0, 14.0, 14.0, 1.0, 1.0, 1.0, 1.0; .2byte  16368, 16368, 16128
         .2byte  16128
 
-entry   D_750D4
+entry   blow_push_scale
     .float  0.0025
 
 # The steepest angle a blow can throw someone up at: 0x4000, straight up. The other numbers are not
 # used.
 # Used by apply_attack_hit.
-entry   D_750D8
+entry   max_throw_up_angle
     .2byte  16384, 0, 0, 255, 0, -256, -256, 0, 0, 0, -256, -1
     .2byte  -256, 0, 0, 0
 
 # 1 where the strength of the blow (the attacker's field strength) is of the hard kind.
 # Used by apply_attack_hit.
-entry   D_750F8
+entry   strength_is_hard
     .byte   0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0

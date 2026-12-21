@@ -1,9 +1,10 @@
-/* The record of the task "coli" (collision), 0x100 bytes at 0x70E500 (D_75124); r12 holds its address
-   while the task runs. It tests the two fighters against each other, pushes them apart and keeps them
-   inside the cage.
+/* The record of the task "coli" (collision), 0x100 bytes at 0x70E500 (coli_ptr); r12 holds its
+   address while the task runs. It tests the two fighters against each other, pushes them apart and
+   keeps them inside the cage.
 
-   Names in small letters are the game's own, from its debug windows COLI_MAIN, COLI_SUB, COLI_MOVE and
-   COLI_WALL: sink is how deep two bodies are in each other, naiseki a scalar product, nage a throw. */
+   Names in small letters are the game's own, from its debug windows COLI_MAIN, COLI_SUB, COLI_MOVE
+   and COLI_WALL: sink is how deep two bodies are in each other, naiseki a scalar product, nage a
+   throw. */
 #ifndef COLI_H
 #define COLI_H
 

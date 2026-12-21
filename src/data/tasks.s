@@ -15,9 +15,9 @@
     .4byte  \on, \routine, \number, \work, \size, \name
     .endm
 
-entry   D_8CEF0
-    .global D_8CEFC
-    .set    D_8CEFC, D_8CEF0 + 12
+entry   task_setups
+    .global task_works
+    .set    task_works, task_setups + 12
     task    0, entry_task, 0, entry1_work, 256, D_8872A       # entry1
     task    0, entry_task, 1, entry2_work, 256, D_88731       # entry2
     task    0, cpu0, 0, cpu0_work, 256, D_88738               # cpu0

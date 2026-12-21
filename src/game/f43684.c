@@ -3,7 +3,7 @@
 #include "player.h"
 
 register Player *g asm("r14");
-extern unsigned char D_7ABD4[];
+extern unsigned char attk_unit_mirrored[];
 
 /* Command 4: an attack. */
 AttackCmd *move_attack(AttackCmd *p)
@@ -24,9 +24,9 @@ AttackCmd *move_attack(AttackCmd *p)
     if (g->flag & 0x2000000) {
         if (g->weapon_flag & 0x20) {
             if ((unsigned int)(g->attk_unit - 0x2b) > 1)
-                g->attk_unit = D_7ABD4[g->attk_unit];
+                g->attk_unit = attk_unit_mirrored[g->attk_unit];
         } else {
-            g->attk_unit = D_7ABD4[g->attk_unit];
+            g->attk_unit = attk_unit_mirrored[g->attk_unit];
         }
     }
     return p + 1;

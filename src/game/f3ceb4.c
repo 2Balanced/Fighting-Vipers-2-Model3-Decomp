@@ -1,6 +1,6 @@
 /* FUNC 0x3CEB4 0x10C */
 extern void load_tileset_tiles(int, int);
-extern unsigned char D_120557;
+extern unsigned char country;
 
 /* Loads the tiles of the attract mode. */
 void load_adv_tiles(void)
@@ -17,7 +17,7 @@ void load_adv_tiles(void)
     load_tileset_tiles(0x53, 0x14);
     load_tileset_tiles(0x3f, 0x15);
     load_tileset_tiles(0x41, 8);
-    if (D_120557 == 0) {
+    if (country == 0) {
         load_tileset_tiles(0x51, 0x1d);
         v = 0x42;
     } else {

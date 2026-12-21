@@ -3,7 +3,7 @@
 #include "camera.h"
 #include "scene.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern float curve_value_linear(Key *p, int n, float x);
 
 /* Place, aim, angle of view and roll of the camera at one frame of a track, with straight lines
@@ -25,7 +25,7 @@ void camera_track_linear(Track *t, short frame)
     at[2] = curve_value_linear(t[5].keys, *t[5].count, x);
     a = curve_value_linear(t[6].keys, *t[6].count, x) * 65536.0f / 360.0;
     b = curve_value_linear(t[7].keys, *t[7].count, x) * 65536.0f / 360.0;
-    c = D_7515C;
+    c = camera_ptr;
     c->track_pos.x = pos[0] * k;
     c->track_pos.y = pos[1] * k;
     c->track_pos.z = pos[2] * k;

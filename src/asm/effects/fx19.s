@@ -28,8 +28,8 @@ func    fx19_init
 .L_2B390:
     stwu    r3, 4(r29)
     bdnz    .L_2B390
-    getw    r6, D_7511C
-    getw    r7, D_75120
+    getw    r6, player0_ptr
+    getw    r7, player1_ptr
     lwz     r3, 0(r6)
     rlwinm  r3, r3, 0, ~0x8                 # stage_coli
     stw     r3, 0(r6)
@@ -54,12 +54,12 @@ func    fx19_move
     beq     .L_2B41C
     bl      fx19_init
 .L_2B41C:
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx19_start_and_run
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx19_start_and_run
     pop     r14, r15
@@ -162,7 +162,7 @@ func    fx19_draw_explosion
     lfs     f29, 8(r29)
     lfs     f30, 0xC(r29)
     lfs     f31, 0x10(r29)
-    getw    r28, D_7515C
+    getw    r28, camera_ptr
     lhz     r3, 0xC(r28)
     bl      mtx_rot_y
     lhz     r3, 0xA(r28)

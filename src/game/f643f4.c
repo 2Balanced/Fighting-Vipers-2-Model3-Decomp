@@ -4,8 +4,8 @@
 register Player *g15 asm("r15");
 register Player *g14 asm("r14");
 
-extern unsigned short D_84CF8[];
-extern unsigned short D_84D18[][4];
+extern unsigned short cpu_low_guard_attacks[];
+extern unsigned short cpu_guard_attacks[][4];
 extern int cpu_random(void);
 extern void cpu_start_sequence(int, int);
 extern void cpu_end_mode(void);
@@ -21,10 +21,10 @@ void cpu_mode_guard_attack(void)
     case 2:
     case 5:
     case 6:
-        v = D_84CF8[g14->chara];
+        v = cpu_low_guard_attacks[g14->chara];
         break;
     default:
-        v = D_84D18[g14->chara][cpu_random() & 3];
+        v = cpu_guard_attacks[g14->chara][cpu_random() & 3];
         break;
     }
     cpu_start_sequence(v, 0);

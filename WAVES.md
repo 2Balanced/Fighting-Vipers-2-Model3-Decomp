@@ -1,8 +1,8 @@
 # How the work went
 
 Most of this file is about the C, which came first. The assembly, the tables and the text
-followed, and then names, first for the C functions, then for the variables in memory. The last
-three sections are about them.
+followed, and then names, first for the C functions, then for the variables in memory and for the
+tables and variables in the program. The last four sections are about them.
 
 Small functions were drafted by a language model running on a local PC, in four waves of
 growing size. Everything the model missed was then worked out one function at a time by
@@ -556,3 +556,118 @@ took 33).
 It chose exactly the same name 44 times. Where it was sure and wrong, it had mostly described the
 variable next to the right one. Every difference was looked up in the code. In one name and five notes
 it was the list that was wrong or inexact.
+
+## Names for the tables and variables in the program (2026-12-20)
+
+Then came the program itself: the tables, numbers and variables in the image that code reads, and
+the places in the 2D graphics that it draws. At the last commit 1,544 names that code reads were
+still made of an address, and 92 places in the graphics. Of the 1,544, 1,198 have a name now, 6
+turned out to be places inside a named table and are written so (`&stage_records[1]`), and 340 keep
+their address. All 92 places in the graphics have a name.
+
+| What code reads | Have a name | Keep their address |
+|---|---|---|
+| Tables, records, variables and lists of routines | 869 | 13, and 16 that only other tables point to |
+| Single numbers | 328 | 145 |
+| Texts | 1 | 166 |
+| Places in the 2D graphics | 92 | |
+
+Beside them 44 got a name that code didn't read: variables and lists of names that the debug windows
+show (`coin_credits`, `bone_names`, `demo_state_names`), their neighbours, and a few that only a
+table points to, such as a film of effect 3 (`fx03_film_cloud`).
+
+Of the 340, 13 tables and variables keep their address because nothing shows what they hold: they
+are only written, or only their address is taken, or what they hold depends on a field that nothing
+sets. They are on the list with what is known about them. 166 are texts and 16 are tables that only
+other tables point to: they wait for the rule of stage 3. The other 145 are single numbers.
+
+**Single numbers.** 473 of the names that code reads are single numbers, nearly all loaded by one
+routine of the assembly. 328 have a name, because it says what the number is for: a limit, a step, a
+place, a speed, a start value (`fx01_break_spd`, `cam_set_to_game_dist`, `friction_lying`). The
+others keep their address. For most of them the comment beside each load already gives the value,
+and a name would only repeat it; 22 do nothing at all:
+
+| Why a number has no name | How many |
+|---|---|
+| The size of a model, followed by the matrix | 42 |
+| A factor that makes a random number small | 31 |
+| A conversion, or a step inside a formula | 30 |
+| The size of the screen | 14 |
+| Loaded and not used, or in code that is never reached | 13 |
+| Goes into a field or variable that nothing reads | 9 |
+| The numbers of the errors 0x15 to 0x1A, which the chip test hands to `fatal_error` | 6 |
+
+**Texts.** The 167 texts that code reads directly belong to the rule for all 1,947 texts. Only one
+got its name now, because it is a sign and not words (`coin_cursor_text`, the sign beside the chosen
+line); the rest waits for stage 3. The lists that lead to texts are tables and have their names
+(`ranking_chara_names`, `task_enable_names`).
+
+**Where the names come from.** The debug windows show 153 of them; those that look like names were
+taken as they stand (`recalc_dist`, `dma_miss`, `reendir_air`), the others are quoted in the note.
+The names of tasks, of states (`adv_sub_mode_names`) and of motions said what a list is for. The 92
+places in the graphics were drawn before they got a name, and so were the models behind names that
+say what a film or a piece shows: a teddy bear (`demo_eight_bears`), a jump jet, the sign SUPER K.O.
+
+### How the names were checked
+
+| What | How much | What changed |
+|---|---|---|
+| Every name read a second time beside all its uses, and the routines that use it | 1,334 | 8 names, 10 types or sizes, 42 notes; 1 name withdrawn |
+| Names drawn at random and read in full beside their uses | 445, in 17 rounds | no name wrong, 9 notes inexact; the last two rounds clean |
+| Clashes with functions, macros, fields, register variables and the names in memory | all | none |
+| Second opinion of the local model | 1,187 | no name wrong; 10 notes, and one more slip of the original |
+
+The random samples drew no name that was wrong, but following up their inexact notes changed 15
+names close to them. Two of those were wrong: `hit_frame_gaps` and `hit_frame_gaps_2` hold how soon
+one who *blocks* a blow is free again, and are now `guard_frame_gaps`. Eleven of effect 30 suggested
+four films, where one film is shown at four places (`fx30_place_1_y` ...); its three films are now
+called small, large and long, and the long one is never shown (`fx30_film_long`). Two start values
+of effect 24 now match the variables they fill.
+
+The names also showed what was wrong elsewhere. `calc_hit_frame_counts` works out for how long one
+who blocks a blow can't act, and is now `calc_stun_guarded`; its tables are `guard_frame_gaps`.
+Stage 1 had the direction of the light the wrong way round: `light_dir_x` to `light_dir_z` say where
+the light shines, not where it comes from. Six more slips of the original are in RESEARCH.md: an
+attack that goes by its strength holds one who blocks it in an ordinary guard for 8 frames however
+hard it is, because the damage isn't handed over; the motion test turns the fighter by half an
+instruction instead of a number; two camera paths go by a register that nothing set for them; a
+debug window has the labels of two angles crossed; `cur_stage` is set in a way that does no harm,
+and an angle of effect 34 is read from an odd byte, which does no harm either. The attract mode's
+two codes are there too, one that unlocks the switches of the board and one that finds KUHN and
+DELSOL.
+
+### The local model: a second opinion
+
+As in stage 1, the names were made without it, and then it was asked about 1,187 of them: for each
+it got every use with the routine's name and comment, the words of the debug windows and the
+neighbours in the image, and gave a name, a description and how sure it was. 180 requests, 2.1
+million tokens (0.5 million in, 1.6 million out), 88 minutes, four at a time; no answer was cut off.
+
+| Its answers | Sure | Less sure | Unsure | All |
+|---|---|---|---|---|
+| say the same as the list | 443 | 258 | 24 | 725 |
+| half right, or vague | 54 | 173 | 50 | 277 |
+| wrong | 6 | 47 | 12 | 65 |
+| no idea | 0 | 7 | 45 | 52 |
+| no answer | | | | 68 |
+
+It chose exactly the same name 18 times (44 of 720 in stage 1). Fewer answers were wrong than in
+stage 1, 65 of 1,187 against 106 of 720, but more were vague: for the colour tables of the body
+figures it said "a glow colour ramp" without the half of the body and the step, and for the cloth of
+each fighter "cloth settings" without the fighter. 68 it passed over, in runs of neighbours: numbers
+of the cameras and the effects, the scroll and the flags of the tile layers, eight colour tables.
+
+Where it was wrong, it had mostly read a number as something else: the two halves of the tile
+generator's scroll registers crossed (by the emulator's reading), the places where effect 30 shows
+its film as offsets and its three films as versions of one, the step of a glow as the number of a
+player, a count of the frames the cursor stands still as a count of its moves, the columns of the
+ranking pages as rows. Once it gave the right meaning to the wrong fighter: who slides along the
+wall after a guard.
+
+Every difference was looked up in the code. No name of the list was wrong, but ten notes were wrong
+or inexact: how the input history picks the signs of its buttons, that `stick_to_command_back`
+serves a fighter who lies face down (the program's bit "back" also chooses `lie_face_down`), where a
+fighter hangs on the wall (`hang_height`, `hang_width`), what the two mirror tables of the weapon
+hold, that the fifth angle of the chains isn't used, and that nothing writes the scroll of the tile
+layers but 0. Its answer on effect 34 led to one more slip of the original, the angle read from an
+odd byte.

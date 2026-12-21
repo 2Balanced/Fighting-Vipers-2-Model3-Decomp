@@ -5,36 +5,36 @@ extern void copy_word_block_bswap(char *, char *, int);
 extern void send_mode_colors(void);
 extern void send_fight_tiles(void);
 
-extern int D_274640, D_274634, D_274638;
+extern int layer_2_requested, tile_colors_requested, fight_tiles_requested;
 extern char TILE_LAYER_0[], text_layer[], TILE_LAYER_2[], layer_2[];
 extern char TILE_SCROLL_0[], layer_0_scroll[], TILE_SCROLL_1[], layer_1_scroll[];
 extern char TILE_SCROLL_2[], layer_2_scroll[], TILE_SCROLL_3[], layer_3_scroll[];
 
-int D_27463C = 0;
+int line_scroll_layers = 0;
 
 /* Sends the text and the layers that have changed to the tile chip, in the gap between two
    frames. */
 void tilemap_send(void)
 {
     init_tile_map_regs();
-    if (D_274640 == 0)
+    if (layer_2_requested == 0)
         copy_word_block_bswap(TILE_LAYER_0, text_layer, 0x800);
     else {
         copy_word_block_bswap(TILE_LAYER_2, layer_2, 0x800);
-        D_274640 = 0;
+        layer_2_requested = 0;
     }
-    if (D_27463C & 1)
+    if (line_scroll_layers & 1)
         copy_word_block_bswap(TILE_SCROLL_0, layer_0_scroll, 0x100);
-    if (D_27463C & 2)
+    if (line_scroll_layers & 2)
         copy_word_block_bswap(TILE_SCROLL_1, layer_1_scroll, 0x100);
-    if (D_27463C & 4)
+    if (line_scroll_layers & 4)
         copy_word_block_bswap(TILE_SCROLL_2, layer_2_scroll, 0x100);
-    if (D_27463C & 8)
+    if (line_scroll_layers & 8)
         copy_word_block_bswap(TILE_SCROLL_3, layer_3_scroll, 0x100);
-    if (D_274634 != 0)
+    if (tile_colors_requested != 0)
         send_mode_colors();
-    if (D_274638 != 0) {
+    if (fight_tiles_requested != 0) {
         send_fight_tiles();
-        D_274638 = 0;
+        fight_tiles_requested = 0;
     }
 }

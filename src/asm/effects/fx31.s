@@ -28,9 +28,9 @@ func    fx31_init
 .L_2E48C:
     stwu    r3, 4(r29)
     bdnz    .L_2E48C
-    getf    f1, D_128648                    # 0.45
-    getf    f2, D_12864C                    # 0.16
-    getf    f3, D_128650                    # 0.05
+    getf    f1, fx31_beam_x_default         # 0.45
+    getf    f2, fx31_beam_y_default         # 0.16
+    getf    f3, fx31_beam_z_default         # 0.05
     putf    f1, fx31_beam_x
     putf    f2, fx31_beam_y
     putf    f3, fx31_beam_z
@@ -51,10 +51,10 @@ func    fx31_move
     btst    r3, 26                          # game stopped
     bne     .L_2E540
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx31_start
     addi    r29, r12, 8
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx31_start
 .L_2E540:
     pop     r14, r15
@@ -95,11 +95,11 @@ func    fx31_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2E624
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
     bl      fx31_draw_beam
     bl      fx31_draw_flash
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     addi    r29, r12, 8
     bl      fx31_draw_beam
     bl      fx31_draw_flash
@@ -108,15 +108,15 @@ func    fx31_draw
     bl      restore_regs
     return
 
-# Draws the beam, if it is fired: the next model of D_1286B4 at part 1 of the body, 1.6 times as
-# long and 0.22 times as thick. It ends at the -1 of the list and stands still while the game is
-# stopped.
+# Draws the beam, if it is fired: the next model of fx31_beam_film at part 1 of the body, 1.6
+# times as long and 0.22 times as thick. It ends at the -1 of the list and stands still while the
+# game is stopped.
 func    fx31_draw_beam
     enter
     lhz     r3, 4(r29)
     btst    r3, 0
     beq     .L_2E704
-    addr    r3, D_1286B4
+    addr    r3, fx31_beam_film
     lhz     r4, 6(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -155,15 +155,15 @@ func    fx31_draw_beam
     return
 
 # Draws the flash where the beam leaves the armour, if it is under way: the next model of
-# D_128670, turned towards the camera, with the textures of the player's side (0x8 of the record).
-# Its end, at the -1 of the list, is the end of the laser (laser_on). It stands still while the
-# game is stopped.
+# fx31_flash_film, turned towards the camera, with the textures of the player's side (0x8 of the
+# record). Its end, at the -1 of the list, is the end of the laser (laser_on). It stands still
+# while the game is stopped.
 func    fx31_draw_flash
     enter
     lhz     r3, 0(r29)
     btst    r3, 0
     beq     .L_2E808
-    addr    r3, D_128670
+    addr    r3, fx31_flash_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -183,14 +183,14 @@ func    fx31_draw_flash
     bl      mtx_push
     addi    r3, r14, 0x6368
     bl      mtx_load
-    getf    f1, D_128660                    # 0.3
-    getf    f2, D_128664                    # -0.1
+    getf    f1, fx31_flash_x                # 0.3
+    getf    f2, fx31_flash_y                # -0.1
     lfs     f3, FLT_0(0)
     bl      mtx_translate
     bl      mtx_mul_point
     bl      mtx_identity
     bl      mtx_translate
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -217,13 +217,13 @@ func    fx31_draw_flash
 
     .data
 
-entry   D_128648
+entry   fx31_beam_x_default
     .float  0.45
 
-entry   D_12864C
+entry   fx31_beam_y_default
     .float  0.16
 
-entry   D_128650
+entry   fx31_beam_z_default
     .float  0.05
 
 entry   D_128654
@@ -235,10 +235,10 @@ entry   D_128658
 entry   D_12865C
     .float  0.22
 
-entry   D_128660
+entry   fx31_flash_x
     .float  0.3
 
-entry   D_128664
+entry   fx31_flash_y
     .float  -0.1
 
 entry   D_128668
@@ -249,14 +249,14 @@ entry   D_12866C
 
 # The flash where the beam leaves the armour: one model a frame, ended by -1.
 # Used by fx31_draw_flash.
-entry   D_128670
+entry   fx31_flash_film
     .4byte  4153, 4152, 4155, 4154, 4157, 4156, 4159, 4158
     .4byte  4159, 4158, 4159, 4158, 4159, 4158, 4159, 4158
     .4byte  -1
 
 # The beam: one model a frame, ended by -1.
 # Used by fx31_draw_beam.
-entry   D_1286B4
+entry   fx31_beam_film
     .4byte  2913, 2912, 2915, 2914, 2917, 2916, 2919, 2918
     .4byte  2913, 2912, 2915, 2914, 2917, 2916, 2919, 2918
     .4byte  -1

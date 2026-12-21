@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-float D_2749E0 = 0.7;
+float wal_gu_gen = 0.7;
 
 /* Lets the fighter slide on for wgu_timer frames, slower and slower. */
 void player_slide(void)
@@ -14,6 +14,6 @@ void player_slide(void)
     g->pos.x += g->wgu_spdx;
     g->pos.z += g->wgu_spdz;
     g->wgu_timer--;
-    g->wgu_spdx *= D_2749E0;
-    g->wgu_spdz *= D_2749E0;
+    g->wgu_spdx *= wal_gu_gen;
+    g->wgu_spdz *= wal_gu_gen;
 }

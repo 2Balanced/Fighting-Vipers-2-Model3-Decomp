@@ -27,14 +27,14 @@ func    video_test_end
 .L_EF48:
     return
 
-# The test mode's states 6 to 51 (sub_mode_request; the jumps are in D_245D4). 6 and 7 test the
-# chips of the board and wait for the test button. The others go in pairs: one prepares a screen
-# and steps on, the next runs it in every frame. 8 is the input test, 10 the output test, 12 the
-# sound test, 14 the C.R.T. test, 16 the clock, 18 the game and 20 the coin assignments, 22 the
-# bookkeeping, 24 the VS diagram, 26 clears the backup data, 28 initializes everything. The menu
-# leads no further. 30 clears the bookkeeping on the test button, 32 lets the fighters move, 34
-# plays the motion test_motion_no, 36 shows the model test_model_no, 38 chooses the stage, and 48
-# changes bits of a register in the graphics chips. 40 to 45 only place the fighters.
+# The test mode's states 6 to 51 (sub_mode_request; the jumps are in test_sub_mode_jumps). 6 and 7
+# test the chips of the board and wait for the test button. The others go in pairs: one prepares a
+# screen and steps on, the next runs it in every frame. 8 is the input test, 10 the output test,
+# 12 the sound test, 14 the C.R.T. test, 16 the clock, 18 the game and 20 the coin assignments, 22
+# the bookkeeping, 24 the VS diagram, 26 clears the backup data, 28 initializes everything. The
+# menu leads no further. 30 clears the bookkeeping on the test button, 32 lets the fighters move,
+# 34 plays the motion test_motion_no, 36 shows the model test_model_no, 38 chooses the stage, and
+# 48 changes bits of a register in the graphics chips. 40 to 45 only place the fighters.
 func    test_mode_screens
     bl      save_regs
     bl      show_board_test
@@ -275,7 +275,7 @@ entry   lbl_F2A4                            # test state 17
 .L_F3B4:
     addr    r9, clock_edit
     lbzx    r3, r6, r9
-    addr    r7, D_10F08
+    addr    r7, clock_max
     slwi    r5, r6, 2
     lwzx    r4, r5, r7
     cmplwi  r6, 2
@@ -292,7 +292,7 @@ entry   lbl_F2A4                            # test state 17
 .L_F404:
     lbz     r4, 0(r4)
 .L_F408:
-    addr    r7, D_10F20
+    addr    r7, clock_min
     lwzx    r5, r5, r7
     lbz     r5, 0(r5)
     add     r3, r3, r8
@@ -321,7 +321,7 @@ entry   lbl_F2A4                            # test state 17
     addi    r6, r6, 1
     bge     .L_F4A4
     putb    r6, clock_cursor
-    addr    r3, D_10F20
+    addr    r3, clock_min
     slwi    r4, r6, 2
     lwzx    r3, r3, r4
     lbz     r3, 0(r3)
@@ -417,35 +417,35 @@ entry   lbl_F64C                            # test state 31
     b       lbl_E6F4
     # state 32: places the fighters, starts control and collision
 entry   lbl_F678                            # test state 32
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     li      r3, 0
-    getf    f1, D_110BCC                    # -1.0
+    getf    f1, test_32_player_1_x          # -1.0
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
     bl      player_place
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
     bl      player_place
-    getw    r3, D_75108
+    getw    r3, entry1_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    getw    r3, D_7510C
+    getw    r3, entry2_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
     putb    r4, who_plays
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 5
     stb     r4, 0xE2(r3)
     setb    D_58FD9C, 50
-    obj_start D_75118, control
-    obj_start D_75124, coli
+    obj_start control_ptr, control
+    obj_start coli_ptr, coli
     bl      effects_restart
     addb    sub_mode_request, 1
 entry   lbl_F764                            # test state 33
@@ -456,22 +456,22 @@ entry   lbl_F764                            # test state 33
     b       lbl_E6F4
     # state 34: places the fighters, stops control
 entry   lbl_F780                            # test state 34
-    obj_off D_75118
-    getw    r14, D_7511C
+    obj_off control_ptr
+    getw    r14, player0_ptr
     li      r3, 0
-    getf    f1, D_110BD0                    # -1.0
+    getf    f1, motion_test_x               # -1.0
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
     bl      player_place
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
     bl      player_place
-    getw    r3, D_75108
+    getw    r3, entry1_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
@@ -480,7 +480,7 @@ entry   lbl_F780                            # test state 34
     addb    sub_mode_request, 1
     # state 35: chooses the motion test_motion_no and plays it
 entry   lbl_F818                            # test state 35
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     getw    r16, test_motion_no
     getw    r17, buttons_pressed
     getw    r18, buttons_held
@@ -536,7 +536,7 @@ entry   lbl_F818                            # test state 35
 .L_F8E8:
     btst    r17, 9
     beq     .L_F914
-    getf    f12, D_110BD4                   # -1.0
+    getf    f12, motion_test_x_reset        # -1.0
     lfs     f13, FLT_0(0)
     stfs    f12, 0x10(r14)
     stfs    f13, 0x14(r14)
@@ -556,12 +556,12 @@ entry   lbl_F818                            # test state 35
     lis     r0, 0x100
     stw     r0, 0x48(r14)
 .L_F944:
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     li      r3, 0
     li      r4, 15
     btst    r18, 10
     beq     .L_F96C
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 16
     li      r4, 31
 .L_F96C:
@@ -586,16 +586,16 @@ entry   lbl_F818                            # test state 35
 .L_F9BC:
     b       lbl_E6F4
 entry   lbl_F9C0                            # test state 36
-    obj_off D_75118
-    obj_off D_75124
-    obj_off D_7511C
-    obj_off D_75120
+    obj_off control_ptr
+    obj_off coli_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
     lfs     f12, FLT_0(0)
     putf    f12, test_model_x
     putf    f12, test_model_y
     lfs     f12, FLT_TENTH(0)
     putf    f12, test_step_size
-    getf    f12, D_110BD8                   # 2.0
+    getf    f12, test_model_z_default       # 2.0
     putf    f12, test_model_z
     li      r16, 0
     puth    r16, test_model_xang
@@ -645,7 +645,7 @@ entry   lbl_FA94                            # test state 37
 .L_FB44:
     getb    r3, test_step_no
     mulli   r3, r3, 4
-    addr    r4, D_8CECC
+    addr    r4, model_view_steps
     lfsx    f1, r4, r3
     putf    f1, test_step_size
     btst    r18, 8
@@ -655,7 +655,7 @@ entry   lbl_FA94                            # test state 37
     btst    r18, 4
     beq     .L_FB9C
     lfs     f12, FLT_0(0)
-    getf    f14, D_110BDC                   # 2.0
+    getf    f14, test_model_z_reset         # 2.0
     li      r20, 0
     fmr     f13, f12
     mr      r21, r20
@@ -910,10 +910,10 @@ entry   lbl_FA94                            # test state 37
     print   D_883E0, 35, 11                 # "pos ang clr (1p: PK+S    )"
     b       lbl_E6F4
 entry   lbl_10168                           # test state 38
-    obj_off D_75118
-    obj_off D_75124
-    obj_off D_7511C
-    obj_off D_75120
+    obj_off control_ptr
+    obj_off coli_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
     getb    r3, stage_no
     putb    r3, test_stage_no
     setb    D_58FD9C, 56
@@ -961,27 +961,27 @@ entry   lbl_101E8                           # test state 39
     leave
     b       lbl_E6F4
 entry   lbl_1028C                           # test state 40
-    obj_off D_75118
-    obj_off D_75124
-    getw    r14, D_7511C
+    obj_off control_ptr
+    obj_off coli_ptr
+    getw    r14, player0_ptr
     li      r3, 0
-    getf    f1, D_110BE0                    # -1.0
+    getf    f1, test_40_player_1_x          # -1.0
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
     bl      player_place
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
     bl      player_place
-    getw    r3, D_75108
+    getw    r3, entry1_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    getw    r3, D_7510C
+    getw    r3, entry2_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
@@ -991,24 +991,24 @@ entry   lbl_1028C                           # test state 40
 entry   lbl_1034C                           # test state 41
     b       lbl_E6F4
 entry   lbl_10350                           # test state 42
-    obj_off D_75118
-    obj_off D_75124
-    getw    r14, D_7511C
+    obj_off control_ptr
+    obj_off coli_ptr
+    getw    r14, player0_ptr
     li      r3, 0
-    getf    f1, D_110BE4                    # -1.0
+    getf    f1, test_42_player_1_x          # -1.0
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
     bl      player_place
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
     bl      player_place
-    getw    r3, D_75108
-    getw    r4, D_75108
+    getw    r3, entry1_ptr
+    getw    r4, entry1_ptr
     li      r5, 0
     stw     r5, 0(r3)
     stw     r5, 0(r4)
@@ -1020,27 +1020,27 @@ entry   lbl_10350                           # test state 42
 entry   lbl_1040C                           # test state 43
     b       lbl_E6F4
 entry   lbl_10410                           # test state 44
-    obj_off D_75118
-    obj_off D_75124
-    getw    r14, D_7511C
+    obj_off control_ptr
+    obj_off coli_ptr
+    getw    r14, player0_ptr
     li      r3, 0
-    getf    f1, D_110BE8                    # -1.0
+    getf    f1, test_44_player_1_x          # -1.0
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li      r4, 0x4000
     bl      player_place
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     li      r3, 1
     lfs     f1, FLT_1(0)
     lfs     f2, FLT_0(0)
     lfs     f3, FLT_0(0)
     li32    r4, 0xC000
     bl      player_place
-    getw    r3, D_75108
+    getw    r3, entry1_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
-    getw    r3, D_7510C
+    getw    r3, entry2_ptr
     li      r4, 0
     stw     r4, 0(r3)
     stb     r4, 0x56(r3)
@@ -1137,10 +1137,10 @@ entry   lbl_1063C                           # test state 51
     popm    16
     b       lbl_E6F4
 
-# Copies 256 levels from r3 into the brightness curve D_92C34, beginning with entry 1 on both
-# sides, and sets the level that build_grey_palette adds (grey_lift) to 0. Nothing calls it.
+# Copies 256 levels from r3 into the brightness curve brightness_curve, beginning with entry 1 on
+# both sides, and sets the level that build_grey_palette adds (grey_lift) to 0. Nothing calls it.
 func    copy_brightness_curve
-    addr    r4, D_92C34
+    addr    r4, brightness_curve
     li      r6, 256
 .L_10674:
     lbzu    r5, 1(r3)
@@ -1151,12 +1151,12 @@ func    copy_brightness_curve
     putb    r3, grey_lift
     blr
 
-# Fills in the curve D_92C34, 256 bytes, between its 17 corners (D_8CEDC) and builds the colours
-# of the test screen from it. Nothing calls it.
+# Fills in the curve brightness_curve, 256 bytes, between its 17 corners (brightness_corners) and
+# builds the colours of the test screen from it. Nothing calls it.
 func    build_brightness_curve
     pushm   16
     enter
-    addr    r31, D_8CEDC
+    addr    r31, brightness_corners
     li      r30, 0
     li      r29, 16
 .L_106B8:
@@ -1171,8 +1171,9 @@ func    build_brightness_curve
     popm    16
     blr
 
-# Builds 256 greys from the brightness curve D_92C34 and hands them to gamma_load. grey_lift lifts
-# the dark ones: a level becomes level * (256 - grey_lift) / 256 + grey_lift, at most 255.
+# Builds 256 greys from the brightness curve brightness_curve and hands them to gamma_load.
+# grey_lift lifts the dark ones: a level becomes level * (256 - grey_lift) / 256 + grey_lift, at
+# most 255.
 func    build_grey_palette
     pushm   16
     enter
@@ -1180,7 +1181,7 @@ func    build_grey_palette
     mr      r28, r1
     addi    r31, r1, -4
     li      r30, 256
-    addr    r29, D_92C34-1
+    addr    r29, brightness_curve-1
     getb    r27, grey_lift
     subfic  r26, r27, 256
 .L_10724:
@@ -1209,13 +1210,13 @@ func    build_grey_palette
     popm    16
     blr
 
-# Fills in the brightness curve D_92C34 evenly between the entries r3 and r4, which stay as they
-# are. The levels stay within 0 to 255.
+# Fills in the brightness curve brightness_curve evenly between the entries r3 and r4, which stay
+# as they are. The levels stay within 0 to 255.
 func    fill_curve_between
     pushm   16
     mr      r30, r3
     mr      r29, r4
-    addr    r31, D_92C34
+    addr    r31, brightness_curve
     lbzx    r24, r30, r31
     lbzx    r23, r29, r31
     subf    r27, r24, r23
@@ -1246,26 +1247,26 @@ func    fill_curve_between
 
     .data
 
-entry   D_110BCC
+entry   test_32_player_1_x
     .float  -1.0
 
-entry   D_110BD0
+entry   motion_test_x
     .float  -1.0
 
-entry   D_110BD4
+entry   motion_test_x_reset
     .float  -1.0
 
-entry   D_110BD8
+entry   test_model_z_default
     .float  2.0
 
-entry   D_110BDC
+entry   test_model_z_reset
     .float  2.0
 
-entry   D_110BE0
+entry   test_40_player_1_x
     .float  -1.0
 
-entry   D_110BE4
+entry   test_42_player_1_x
     .float  -1.0
 
-entry   D_110BE8
+entry   test_44_player_1_x
     .float  -1.0

@@ -11,7 +11,7 @@ extern void cpu_run_mode(void), cpu_run_sequence(void);
 extern unsigned char cpu_mirror_buttons(unsigned char);
 extern void cpu_start_sequence(unsigned short, void *);
 
-extern CpuList D_846F8[];
+extern CpuList cpu_attacks[];
 
 /* One frame of a computer player: look, choose, press buttons; or the sequence under test. */
 void cpu_step(void)
@@ -23,7 +23,7 @@ void cpu_step(void)
     if (cur->waza_chk_flag != 0) {
         cpu_look();
         if ((cur->csw_flag & 1) && cur->waza_chk_no && !(cur->cpu_flag & 1)) {
-            unsigned short **t = D_846F8[g->chara].list;
+            unsigned short **t = cpu_attacks[g->chara].list;
             e = t[cur->waza_chk_no];
             cpu_start_sequence(*e, e);
         }

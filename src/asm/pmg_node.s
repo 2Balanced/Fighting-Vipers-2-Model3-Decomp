@@ -11,11 +11,11 @@
 
     .text
 
-# Puts the start values D_110994 and three addresses into the library's viewport record, for the
-# Real3D board with the bytes of every word turned round.
+# Puts the start values default_viewport and three addresses into the library's viewport record,
+# for the Real3D board with the bytes of every word turned round.
 func    pmg_init_viewport
     addr    r5, pmg_viewport
-    addr    r3, D_110994
+    addr    r3, default_viewport
     mr      r2, r3
     mr      r10, r5
     li      r9, 48
@@ -398,7 +398,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0xFF
     stwbrx  r0, 0, r2
-    getf    f13, D_110988                   # 1e-09
+    getf    f13, spot_start_least           # 1e-09
     getf    f12, spot_start
     fsubs   f0, f12, f13
     fsel    f12, f0, f12, f13
@@ -637,7 +637,7 @@ func    pmg_open_node
     bne     .L_64BC
     addi    r1, r1, -48
     mr      r5, r1
-    addr    r3, D_110A54
+    addr    r3, default_node
     mr      r2, r3
     mr      r10, r5
     li      r9, 10
@@ -728,7 +728,7 @@ entry   D_110980
 entry   D_110984
     .float  256.0
 
-entry   D_110988
+entry   spot_start_least
     .byte   48, 137, 112, 95
 
 entry   D_11098C
@@ -738,7 +738,7 @@ entry   D_110990
     .float  256.0
 
 # Used by pmg_init_viewport.
-entry   D_110994
+entry   default_viewport
     .float  0.0, 0.0, 0.0, 174.56111, -1.0, 0.0
     .float  0.0, 1.0, 0.5, 0.63997084, 0.5, 0.5
     .float  0.70710677, 0.70710677, 0.6156615, 0.7880108, 0.70710677, -0.70710677
@@ -750,6 +750,6 @@ entry   D_110994
     .2byte  0, 0, 0, 0, 0, 0, 0, 0
 
 # Used by pmg_open_node.
-entry   D_110A54
+entry   default_node
     .4byte  5, 0, 32768, 0, 0, 0, 0
     .2byte  1024, 0, 256, 0, 32767, 32767

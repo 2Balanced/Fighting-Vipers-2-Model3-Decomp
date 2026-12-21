@@ -9,9 +9,9 @@ register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern int main_mode_mask, sub_mode_mask;
-extern const Vec3 D_A1DC8[2], D_A1DE0[2];
+extern const Vec3 chest_axes[2], foot_axes[2];
 extern void player_find_ground(void), mtx_push(void), mtx_pos_clear(void), mtx_pop(void),
     player_landing_check(void);
 extern void mtx_load(float *);
@@ -58,13 +58,13 @@ void player_set_state(void)
         mtx_push();
         mtx_load(g->mtx[0][1]);
         mtx_pos_clear();
-        a = facing_of_axes(D_A1DC8, &g->chest_front);
+        a = facing_of_axes(chest_axes, &g->chest_front);
         mtx_load(g->mtx[0][22]);
         mtx_pos_clear();
-        b = facing_of_axes(D_A1DE0, 0);
+        b = facing_of_axes(foot_axes, 0);
         mtx_load(g->mtx[0][17]);
         mtx_pos_clear();
-        t = facing_of_axes(D_A1DE0, 0);
+        t = facing_of_axes(foot_axes, 0);
         g->chest_yang = a;
         g->foot_l_yang = b;
         a = t;
@@ -130,7 +130,7 @@ void player_set_state(void)
     player_landing_check();
     s = g->flag;
     f = g->mot_kind;
-    d = D_7515C->yang;
+    d = camera_ptr->yang;
     if ((f & 0x20001000) == 0x1000)
         d += g->gyang;
     else

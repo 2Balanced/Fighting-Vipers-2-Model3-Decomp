@@ -2,11 +2,11 @@
 /* DATA 0x274A58 */
 extern char weapon_nodes_2[];
 
-char *D_274A58 = weapon_nodes_2;
-int D_274A5C = 0;
+char *recalc_info_b1_node = weapon_nodes_2;
+int recalc_info_b1_unit = 0;
 
 /* The window RECALC_INFO_B1 shows a bone of player 1's weapon. */
 void recalc_info_b1_step(void)
 {
-    D_274A58 = weapon_nodes_2 + D_274A5C * 0xA4;
+    recalc_info_b1_node = weapon_nodes_2 + recalc_info_b1_unit * 0xA4;
 }

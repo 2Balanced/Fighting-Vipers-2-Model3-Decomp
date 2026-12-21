@@ -24,9 +24,10 @@ extern struct Node moving_nodes_6[];
 extern struct Node moving_nodes_7[];
 
 /* The eight objects. */
-Object *D_274DB4[] = {moving_object_0, moving_object_1, moving_object_2, moving_object_3, moving_object_4,
+Object *moving_objects[] = {moving_object_0, moving_object_1, moving_object_2, moving_object_3,
+    moving_object_4,
     moving_object_5, moving_object_6, moving_object_7};
 
 /* The first bone of each. */
-Node *D_274DD4[] = {moving_nodes_0, moving_nodes_1, moving_nodes_2, moving_nodes_3, moving_nodes_4,
+Node *moving_object_nodes[] = {moving_nodes_0, moving_nodes_1, moving_nodes_2, moving_nodes_3, moving_nodes_4,
     moving_nodes_5, moving_nodes_6, moving_nodes_7};

@@ -3,14 +3,14 @@
 
 register Player *g asm("r14");
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern void player_clear_give_way(void);
 
 /* Sets head, chest, hands and feet of both fighters back. */
 void players_clear_give_way(void)
 {
-    g = D_7511C;
+    g = player0_ptr;
     player_clear_give_way();
-    g = D_75120;
+    g = player1_ptr;
     player_clear_give_way();
 }

@@ -21,7 +21,7 @@ func    draw_fighter_if_shown
     bl      fighter_is_shown
     cmpwi   r3, 0
     beq     .L_125B8
-    addr    r3, D_11F024
+    addr    r3, bookkeep
     lwz     r4, 0x28(r3)
     btst    r4, 5                           # CB DISP
     bne     .L_1255C
@@ -77,11 +77,11 @@ func    draw_fighter
     lwz     r3, 0x88(r14)
     bl      player_set_models
     bl      mtx_push
-    addr    r3, D_11F024
+    addr    r3, bookkeep
     lwz     r3, 0x28(r3)
     btst    r3, 2                           # DISP ANGLE
     beq     .L_12634
-    getw    r4, D_115764
+    getw    r4, pos_unit
     mulli   r4, r4, 48
     addi    r3, r14, 0x6338
     add     r3, r3, r4
@@ -138,7 +138,7 @@ func    draw_fighter
     beq     .L_126E8
     addi    r4, r4, 2
 .L_126E8:
-    addr    r3, D_82BC0
+    addr    r3, one_skin_heads
     add     r3, r3, r4
     lhz     r3, 0(r3)
     li      r4, 0
@@ -154,7 +154,7 @@ func    draw_fighter
     beq     .L_12730
     mr      r4, r0
 .L_12730:
-    addr    r5, D_829C0
+    addr    r5, face_skins
     slwi    r4, r4, 2
     add     r4, r4, r5
     lbz     r5, 0xB8(r14)
@@ -253,8 +253,8 @@ func    draw_hit_balls
     or      r18, r18, r3
     lbz     r19, 0x1A74(r14)
     slwi    r19, r19, 2
-    addis   r19, r19, D_7AB14@ha
-    addi    r19, r19, D_7AB14@l
+    addis   r19, r19, attk_unit_balls@ha
+    addi    r19, r19, attk_unit_balls@l
     lwz     r19, 0(r19)
     li      r20, 32
     mtctr   r20
@@ -312,7 +312,7 @@ func    draw_empty2
     blr
 
 # For debugging: draws the 32 balls of the hit test in another way, each on the body part it
-# belongs to, with the models of D_74D98. Nothing calls it.
+# belongs to, with the models of body_ball_models. Nothing calls it.
 func    draw_body_balls
     enter
     stw     r16, 4(r1)
@@ -321,7 +321,7 @@ func    draw_body_balls
     bl      mtx_push
     lwz     r16, 0xDD4(r14)
     li      r17, 32
-    addr    r18, D_74D98-2
+    addr    r18, body_ball_models-2
 .L_129F8:
     lhz     r3, 0x10(r16)
     addi    r3, r3, 0x6338
@@ -514,10 +514,10 @@ func    make_shadow_matrices
     stw     r17, 8(r1)
     pushf   f12
     bl      player_shadow_angles
-    getf    f1, D_110C2C                    # 0.002
+    getf    f1, shadow_ring_height          # 0.002
     addi    r3, r14, 0x6DB8
     bl      make_shadow_matrix
-    getf    f1, D_110C30                    # 0.002
+    getf    f1, shadow_ground_height        # 0.002
     getf    f2, stage_h
     fsubs   f1, f1, f2
     addi    r3, r14, 0x6DE8
@@ -559,7 +559,7 @@ func    make_shadow_matrix
     bl      sin_angle
     fmr     f13, f1
     addi    r16, r16, -0x4000
-    getf    f1, D_110C34                    # 0.0001
+    getf    f1, shadow_light_least          # 0.0001
     fcmpu   cr0, f13, f1
     bge     .L_12E04
     fmr     f13, f1
@@ -589,11 +589,11 @@ func    make_shadow_matrix
 
     .data
 
-entry   D_110C2C
+entry   shadow_ring_height
     .float  0.002
 
-entry   D_110C30
+entry   shadow_ground_height
     .float  0.002
 
-entry   D_110C34
+entry   shadow_light_least
     .float  0.0001

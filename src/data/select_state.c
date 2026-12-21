@@ -3,31 +3,31 @@
 
 /* State of the selection screen
 
-   By player: the choice of the last frame, the costume and that of the last frame, and how far
-   the fighter is still from the place it comes to. */
+   By player: the choice of the last frame, the costume and that of the last frame, a copy of the
+   choice, a place nothing reads, and when the player decided. */
 
-BytePair D_27966C[] = {
+BytePair entry_last_cursors[] = {
     {0, 10},
     {0},
 };
 
-BytePair D_279670[] = {
+BytePair entry_costumes[] = {
     {0},
     {0},
 };
 
-BytePair D_279674[] = {
+BytePair entry_last_costumes[] = {
     {0},
     {0},
 };
 
 int D_279678 = 0;
 
-BytePair D_27967C[] = {
+BytePair entry_kept_cursors[] = {
     {0, 10},
     {0},
 };
 
-float D_279680[] = {-4.0, 4.0};
+float entry_start_x[] = {-4.0, 4.0};
 
-int D_279688[] = {0};
+int entry_decide_times[] = {0};

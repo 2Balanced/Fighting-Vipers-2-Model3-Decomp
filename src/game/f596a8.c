@@ -2,9 +2,9 @@
 /* DATA 0x276B24 */
 extern void load_tile_colors(char *, int);
 extern unsigned char D_279634, D_279633, D_279636, D_279635;
-extern short D_27962A, D_279628, D_27962E, D_27962C, D_279630;
+extern short D_27962A, armor_glow_step, D_27962E, D_27962C, super_ko_glow_step;
 
-short D_276B24[384] = {
+short body_figure_colors[384] = {
     -1, 672, 704, 736, 768, 800, 832, 864, 896, 928, 960, 992, 2017, 3042, 4067, 8167, 10217,
     16367, 32767, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 1057, 0, 0, 0, 3171, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11528, 10537, 0, 0,
@@ -24,17 +24,17 @@ short D_276B24[384] = {
 /* Colours of the two body figures as at the start, and all counters of the status display at 0. */
 void fight_status_reset(void)
 {
-    load_tile_colors(D_276B24, 1);
-    load_tile_colors(D_276B24, 2);
-    load_tile_colors(D_276B24, 3);
-    load_tile_colors(D_276B24, 4);
+    load_tile_colors(body_figure_colors, 1);
+    load_tile_colors(body_figure_colors, 2);
+    load_tile_colors(body_figure_colors, 3);
+    load_tile_colors(body_figure_colors, 4);
     D_279634 = 0;
     D_279633 = 0;
     D_27962A = 0;
-    D_279628 = 0;
+    armor_glow_step = 0;
     D_279636 = 0;
     D_279635 = 0;
     D_27962E = 0;
     D_27962C = 0;
-    D_279630 = 0;
+    super_ko_glow_step = 0;
 }

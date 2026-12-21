@@ -7,16 +7,17 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern const TurnRule D_A1408[];
-extern const signed char D_A14C4[16];
-extern const short D_A14D4[4];
+extern const TurnRule turn_rules[];
+extern const signed char nearest_quarter[16];
+extern const short quarter_yangs[4];
 extern float coma_step;
 extern float scratch_vec[2];
 extern void rotate_2d_to_scratch(int, float, float);
 
-short D_27489C = 364;
+short revise_limit = 364;
 
-/* Turns the fighter by rule n of the table D_A1408: the angle of a frame and how far it goes. */
+/* Turns the fighter by rule n of the table turn_rules: the angle of a frame and how far it
+   goes. */
 void player_turn_by_rule(signed char n)
 {
     const TurnRule *t;
@@ -37,14 +38,14 @@ void player_turn_by_rule(signed char n)
         d = g->en_dir_yang - g->gyang;
         break;
     case 9:
-        d = D_A14D4[g->wall_no] - g->act_yang;
+        d = quarter_yangs[g->wall_no] - g->act_yang;
         break;
     default:
         d = g->en_dir_yang - g->act_yang;
         break;
     }
-    if (d > D_27489C || d < -D_27489C) {
-        t = &D_A1408[n];
+    if (d > revise_limit || d < -revise_limit) {
+        t = &turn_rules[n];
         a = t->most;
         lim = t->limit;
         if (t->beyond != 2 && (d < -lim || d >= lim)) {
@@ -99,7 +100,7 @@ void player_turn_in_throw(void)
         return;
     }
     a = g->yang;
-    t = D_A14D4[D_A14C4[(next(a) >> 12) & 0xF]];
+    t = quarter_yangs[nearest_quarter[(next(a) >> 12) & 0xF]];
     a = t - a;
     a /= g->motd_main;
     g->yang += a;

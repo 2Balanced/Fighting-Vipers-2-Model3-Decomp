@@ -13,7 +13,7 @@
     .section .rodata
 
 # Every move by its number, from 1 on: at the end of each line the number of its first move.
-entry   D_B4368
+entry   moves
     .4byte  move_AB_021, move_AFP_381_01, move_AFP_381_02                                           # 1
     .4byte  move_AIFT_022_NA, move_AIFT_022_YA, move_AIRZ_NAGE_MISS                                 # 4
     .4byte  move_AIRZ_NAGE_MISS_2, move_AI_KOBI_WPU, move_AI_PU_01_VF3                              # 7
@@ -30673,7 +30673,7 @@ entry   D_E9FDE
     .space  18
 
 # Used by attack_hit_table_lookup.
-entry   D_EA0D0
+entry   attack_hit_tables
     .4byte  D_EA180, D_EA260, D_EA340, D_EA420, D_EA500, D_EA5E0
     .4byte  D_EA6C0, D_EA7A0, D_EA880, D_EA960, D_EAA40, D_EAB20
     .4byte  D_EAC00, D_EACE0, D_EADC0, D_EAEA0, D_EAF80, D_EB060

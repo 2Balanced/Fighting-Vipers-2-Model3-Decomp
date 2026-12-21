@@ -2,7 +2,7 @@
 #include "camera.h"
 #include "move.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 
 /* Event 15: shakes the camera up and down. */
 void event_shake(short a, short b, ShakeEvent **pp)
@@ -11,7 +11,7 @@ void event_shake(short a, short b, ShakeEvent **pp)
 
     if (a == b) {
         float v = p->value;
-        D_7515C->shake_y = v;
+        camera_ptr->shake_y = v;
     }
     p++;
     *pp = p;

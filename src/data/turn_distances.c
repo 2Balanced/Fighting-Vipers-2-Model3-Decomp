@@ -1,13 +1,14 @@
 /* DATA 0x274A00 */
 /* Distances for turning to the opponent
 
-   player_set_foe_info turns a fighter only when the two are at least this far apart: D_274A00,
-   or D_274A04 while one of them is down. D_274A0C is the number of motions. */
+   player_set_foe_info turns a fighter only when the two are at least reendir_gnd apart. While
+   one of them is in the air, the signs of who faces whom stay as they are nearer than
+   facing_dist. mot_test_count is the number of motions. */
 
-float D_274A00 = 0.6;
+float reendir_gnd = 0.6;
 
-float D_274A04 = 0.5;
+float facing_dist = 0.5;
 
-int D_274A08 = 0;
+int mot_test_first = 0;
 
-int D_274A0C = 0;
+int mot_test_count = 0;

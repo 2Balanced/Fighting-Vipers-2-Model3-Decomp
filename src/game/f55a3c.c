@@ -1,7 +1,7 @@
 /* FUNC 0x55A3C 0x1C4 */
 #include "texture.h"
 
-extern int D_2750D8, D_2750BC;
+extern int texture_retry_queue, lzss_retry;
 extern TextureQueue texture_queues[];
 extern int CROM_TEXTURE_SETS[];
 extern int CROM_TEXTURES[];
@@ -16,8 +16,8 @@ void texture_load(int n, int m, int *p, int f)
     int a, b, c, i, k;
     TextureJob *e;
 
-    if (D_2750D8 == f)
-        D_2750BC = 0;
+    if (texture_retry_queue == f)
+        lzss_retry = 0;
     if (f == -1) {
         texture_load_first(n, m, p, -1);
         return;

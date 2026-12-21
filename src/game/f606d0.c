@@ -4,7 +4,7 @@
 #include "task.h"
 
 register Entry *cur asm("r12");
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 
 /* The player is done when the fighter chosen stands on the ground. */
 void entry_check_done(void)
@@ -14,8 +14,8 @@ void entry_check_done(void)
     Player *sel;
     int flags;
 
-    tbl[0] = D_7511C;
-    tbl[1] = D_75120;
+    tbl[0] = player0_ptr;
+    tbl[1] = player1_ptr;
     sel = tbl[o->no];
     if (!(sel->flag & 1))
         return;

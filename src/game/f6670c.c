@@ -2,7 +2,7 @@
 /* RODATA 0xB1E98 */
 #include "camera.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern float museum_light;
 extern unsigned char round_no, who_plays, main_mode;
 extern unsigned short exhibit_yang;
@@ -42,7 +42,7 @@ void museum_draw_exhibits(void)
         mtx_push();
         mtx_translate(0, -0.75f, -17.0f);
         mtx_turn_y(exhibit_yang - 0x2000);
-        if (!(knocked_pieces & 1) && D_7515C->cam_mode != 3)
+        if (!(knocked_pieces & 1) && camera_ptr->cam_mode != 3)
             pmg_draw_model(0x826);
         pmg_pop_state();
         pmg_draw_model(0x82C);
@@ -50,7 +50,7 @@ void museum_draw_exhibits(void)
     }
     if (ground_clip_1[3][1] == 0) {
         pmg_push_state();
-        if (D_7515C->cam_mode != 3) {
+        if (camera_ptr->cam_mode != 3) {
             light_set_direction(-0.854f, -0.3863f, -0.3484f);
             light_set_direct(1.0f);
             light_set_ambient(0.6f, 1.0f);
@@ -59,7 +59,7 @@ void museum_draw_exhibits(void)
         mtx_push();
         mtx_translate(-17.0f, -0.75f, 0);
         mtx_turn_y(exhibit_yang + 0x6000);
-        if (!(knocked_pieces & 8) && D_7515C->cam_mode != 3)
+        if (!(knocked_pieces & 8) && camera_ptr->cam_mode != 3)
             pmg_draw_model(0x828);
         pmg_pop_state();
         mtx_turn_y(0x4000);
@@ -68,7 +68,7 @@ void museum_draw_exhibits(void)
     }
     if (ground_clip_1[5][3] == 0) {
         pmg_push_state();
-        if (D_7515C->cam_mode != 3) {
+        if (camera_ptr->cam_mode != 3) {
             light_set_direction(0.3471f, -0.3863f, 0.8546f);
             light_set_direct(1.0f);
             light_set_ambient(0, 1.0f);
@@ -77,7 +77,7 @@ void museum_draw_exhibits(void)
         mtx_push();
         mtx_translate(0, -0.75f, 17.0f);
         mtx_turn_y(exhibit_yang - 0x6000);
-        if (!(knocked_pieces & 4) && D_7515C->cam_mode != 3)
+        if (!(knocked_pieces & 4) && camera_ptr->cam_mode != 3)
             pmg_draw_model(0x82A);
         pmg_pop_state();
         mtx_turn_y(0x4000);
@@ -86,7 +86,7 @@ void museum_draw_exhibits(void)
     }
     if (ground_clip_1[3][5] == 0) {
         pmg_push_state();
-        if (D_7515C->cam_mode != 3) {
+        if (camera_ptr->cam_mode != 3) {
             light_set_direction(0.836f, -0.4311f, -0.3395f);
             light_set_direct(1.0f);
             light_set_ambient(0, 1.0f);
@@ -95,7 +95,7 @@ void museum_draw_exhibits(void)
         mtx_push();
         mtx_translate(17.0f, -0.75f, 0);
         mtx_turn_y(exhibit_yang - 0x6000);
-        if (!(knocked_pieces & 2) && D_7515C->cam_mode != 3)
+        if (!(knocked_pieces & 2) && camera_ptr->cam_mode != 3)
             pmg_draw_model(0x82B);
         pmg_pop_state();
         pmg_draw_model(0x82C);

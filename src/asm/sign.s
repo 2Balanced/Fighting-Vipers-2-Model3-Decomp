@@ -39,8 +39,8 @@ func    sign_build_message_queue
     btst    r3, 26                          # game stopped
     bnelr
     enter
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lbz     r16, 0x7A(r12)
     lbz     r17, 0x7B(r12)
     lwz     r18, 0x50(r12)
@@ -57,12 +57,12 @@ func    sign_build_message_queue
     addi    r3, r29, -1
     beq     .L_12F08
     stb     r3, 0x7D(r12)
-    # Flag 31: the codes of D_110C38.
+    # Flag 31: the codes of sign_codes_all.
 .L_12F08:
     btst    r18, 31
     beq     .L_12F34
     rlwinm  r18, r18, 0, 0x7FFFFFFF
-    addr    r4, D_110C38
+    addr    r4, sign_codes_all
 .L_12F1C:
     lbz     r21, 0(r4)
     cmplwi  r21, 255
@@ -70,12 +70,12 @@ func    sign_build_message_queue
     addi    r4, r4, 1
     bl      sign_queue_add
     b       .L_12F1C
-    # Flag 29: the codes of D_110C44.
+    # Flag 29: the codes of sign_codes_fight.
 .L_12F34:
     btst    r18, 29
     beq     .L_12F60
     rlwinm  r18, r18, 0, ~0x20000000
-    addr    r4, D_110C44
+    addr    r4, sign_codes_fight
 .L_12F48:
     lbz     r21, 0(r4)
     cmplwi  r21, 255
@@ -83,12 +83,12 @@ func    sign_build_message_queue
     addi    r4, r4, 1
     bl      sign_queue_add
     b       .L_12F48
-    # Flag 28: the codes of D_110C40.
+    # Flag 28: the codes of sign_codes_end.
 .L_12F60:
     btst    r18, 28
     beq     .L_12F8C
     rlwinm  r18, r18, 0, ~0x10000000
-    addr    r4, D_110C40
+    addr    r4, sign_codes_end
 .L_12F74:
     lbz     r21, 0(r4)
     cmplwi  r21, 255
@@ -181,8 +181,8 @@ func    sign_build_message_queue
 .L_130BC:
     btst    r18, 17
     beq     .L_13104
-    getw    r23, D_75108
-    getw    r24, D_7510C
+    getw    r23, entry1_ptr
+    getw    r24, entry2_ptr
     lwz     r23, 0(r23)
     lwz     r24, 0(r24)
     or      r25, r23, r24
@@ -201,8 +201,8 @@ func    sign_build_message_queue
 .L_13104:
     btst    r18, 30
     beq     .L_13184
-    getw    r23, D_75108
-    getw    r24, D_7510C
+    getw    r23, entry1_ptr
+    getw    r24, entry2_ptr
     lwz     r23, 0(r23)
     lwz     r24, 0(r24)
     or      r25, r23, r24
@@ -254,7 +254,7 @@ func    sign_build_message_queue
 .L_131D4:
     btst    r18, 27
     beq     .L_13200
-    getw    r23, D_75108
+    getw    r23, entry1_ptr
     rlwinm  r18, r18, 0, ~0x8000000
     lwz     r23, 0(r23)
     li      r21, 147
@@ -331,8 +331,8 @@ func    sign_build_message_queue
     getw    r3, sub_mode_mask
     andis.  r0, r3, 0x18                    # FIGHT_INT, FIGHT_DSP
     beq     .L_13584
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     lhz     r23, 0x6046(r14)
     li      r3, 0
     getb    r8, who_plays
@@ -520,7 +520,7 @@ func    sign_build_message_queue
 func    sign_queue_240_147
     enter
     stw     r12, 4(r1)
-    getw    r12, D_7512C
+    getw    r12, game_disp_ptr
     lbz     r16, 0x7A(r12)
     li      r21, 240
     bl      sign_queue_add
@@ -534,7 +534,7 @@ func    sign_queue_240_147
 func    sign_queue_249_155
     enter
     stw     r12, 4(r1)
-    getw    r12, D_7512C
+    getw    r12, game_disp_ptr
     lbz     r16, 0x7A(r12)
     li      r21, 249
     bl      sign_queue_add
@@ -544,14 +544,14 @@ func    sign_queue_249_155
     lwz     r12, 4(r1)
     return
 
-# Puts the codes of the list D_110C38 into the sign's queue, up to its end mark 255. Nothing calls
-# it.
+# Puts the codes of the list sign_codes_all into the sign's queue, up to its end mark 255. Nothing
+# calls it.
 func    sign_queue_list
     enter
     stw     r12, 4(r1)
-    getw    r12, D_7512C
+    getw    r12, game_disp_ptr
     lbz     r16, 0x7A(r12)
-    addr    r3, D_110C38
+    addr    r3, sign_codes_all
 .L_1366C:
     lbz     r21, 0(r3)
     cmplwi  r21, 255
@@ -578,12 +578,12 @@ func    sign_queue_add
     .data
 
 # Used by sign_build_message_queue, sign_queue_list.
-entry   D_110C38
+entry   sign_codes_all
     .byte   31, 63, 95, 127, 151, 159, 143, 255
 
-entry   D_110C40
+entry   sign_codes_end
     .byte   151, 159, 143, 255
 
 # Used by sign_build_message_queue.
-entry   D_110C44
+entry   sign_codes_fight
     .byte   31, 63, 95, 127, 255, 0, 0, 0

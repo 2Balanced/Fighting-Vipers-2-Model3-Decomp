@@ -5,7 +5,7 @@
 extern signed char name_letter_no;
 extern signed char name_letters[];
 extern unsigned short name_cube_xang[], name_cube_yang[];
-extern const TurningLetter D_B2230[];
+extern const TurningLetter letter_models[];
 extern int mode_timer;
 extern void pmg_push_state(void), pmg_pop_state(void), mtx_push(void), mtx_pop(void), mtx_identity(void),
     pmg_new_node(void);
@@ -50,7 +50,7 @@ void name_cube_draw(void)
         }
         mtx_turn_x(name_cube_xang[i]);
         mtx_turn_y(name_cube_yang[i] - 0x8000);
-        pmg_draw_model(D_B2230[name_letters[i]].model);
+        pmg_draw_model(letter_models[name_letters[i]].model);
     }
     mtx_pop();
     pmg_pop_state();

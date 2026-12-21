@@ -17,7 +17,7 @@ extern void jtag_scan();
 extern void wait_vblank(void);
 extern void draw_text(char *, char *, int, int, int, int);
 
-char *D_2742DC[] = {"All Words", 0};
+char *rom_checksum_items[] = {"All Words", 0};
 
 /* Has the polygon chip add up the video ROMs and compares the sums. */
 void test_rom_checksums(unsigned short *sums, char **names)
@@ -28,7 +28,7 @@ void test_rom_checksums(unsigned short *sums, char **names)
     unsigned int i, j, k, top;
     int m;
 
-    while (next_test_value("Checksum ROM", D_2742DC) == 0) {
+    while (next_test_value("Checksum ROM", rom_checksum_items) == 0) {
         top = 0x800000;
         m = jtag_mode_word(0x77, 0x86000, chip_polygon);
         p = buf;

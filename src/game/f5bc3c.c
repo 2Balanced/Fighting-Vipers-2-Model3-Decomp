@@ -2,7 +2,7 @@
 /* RODATA 0xB108C */
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern unsigned char course_ways[];
 extern unsigned char who_plays, match_no, stage_no;
 extern void clear_text_layer(void);
@@ -34,9 +34,9 @@ void draw_match_title(void)
         draw_picture(a[stage_no], 0, 4, 0);
         draw_picture(0x8B, 0, 0x28, 0);
         if (who_plays == 1)
-            p = D_75120;
+            p = player1_ptr;
         else
-            p = D_7511C;
+            p = player0_ptr;
         draw_picture(b[p->chara], 0x20, 0x28, 0);
         switch (match_no) {
         case 0:
@@ -112,9 +112,9 @@ void draw_match_title(void)
         erase_tiles_zero(0x40, 4, 0, 0, 0);
         erase_tiles_zero(0x40, 5, 0, 0x2C, 0);
     } else {
-        p = D_7511C;
+        p = player0_ptr;
         draw_picture(c[p->color][p->chara], 1, 1, 0);
-        p = D_75120;
+        p = player1_ptr;
         draw_picture(c[p->color][p->chara], 0x21, 0x27, 0);
     }
 }

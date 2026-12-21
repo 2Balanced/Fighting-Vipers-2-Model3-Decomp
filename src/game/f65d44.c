@@ -6,7 +6,7 @@ extern void pmg_draw_model(int);
 extern void mtx_pop(void);
 extern float arena_scale;
 extern int arena_view_bits;
-extern unsigned char D_2797A8;
+extern unsigned char all_walls_shown;
 
 /* The shadows of the walls and corners of the stage HANGAR, as long as these stand, and two pillars
    behind wall 0 when the camera sees it. */
@@ -15,7 +15,7 @@ void hangar_draw_shadows(void)
     mtx_push();
     mtx_scale_x(arena_scale);
     mtx_scale_z(arena_scale);
-    if (D_2797A8 | (arena_view_bits & 0x80000000)) {
+    if (all_walls_shown | (arena_view_bits & 0x80000000)) {
         pmg_draw_model(0x8c8);
         pmg_draw_model(0x8c9);
     }

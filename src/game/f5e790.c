@@ -1,7 +1,7 @@
 /* FUNC 0x5E790 0x190 */
 /* RODATA 0xB1498 */
-extern unsigned short D_212670[], D_2127C4[], D_212AF8[], D_21301C[], D_2135A0[];
-extern unsigned short D_213A94[], D_214068[], D_21455C[], D_214940[], D_215284[];
+extern unsigned short tiles_staff_0[], tiles_staff_1[], tiles_staff_2[], tiles_staff_3[], tiles_staff_4[];
+extern unsigned short tiles_staff_5[], tiles_staff_6[], tiles_staff_7[], tiles_staff_8[], tiles_staff_9[];
 extern void draw_picture_clipped(int, short, short);
 extern void draw_tiles_clipped();
 
@@ -16,8 +16,8 @@ void draw_ending_text(unsigned char n, short x, short y)
     short b[10] = { 17, 16, 16, 14, 14, 12, 15, 14, 13, 10 };
     short c[10] = { 21, 16, 12, 13, 14, 14, 14, 17, 7, 21 };
     unsigned short *d[10] = {
-        D_212670, D_2127C4, D_212AF8, D_21301C, D_2135A0,
-        D_213A94, D_214068, D_21455C, D_214940, D_215284
+        tiles_staff_0, tiles_staff_1, tiles_staff_2, tiles_staff_3, tiles_staff_4,
+        tiles_staff_5, tiles_staff_6, tiles_staff_7, tiles_staff_8, tiles_staff_9
     };
 
     if (n <= 0xF)

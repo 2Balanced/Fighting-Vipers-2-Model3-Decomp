@@ -6,10 +6,10 @@ register Entry *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 extern int debug_switches, entry_timer, player_pads[];
-extern unsigned char random_chara, D_120557;
-extern int D_EE000[], D_EE040[], D_EE080[];
+extern unsigned char random_chara, country;
+extern int choose_sounds[], choose_sounds_2[], choose_sounds_asia[];
 extern void entry_move_cursor(void), entry_note_time(void), entry_land_fighters(void), entry_check_done(void);
 extern void random_fighters_reset(unsigned char);
 extern void sound_play_game(int);
@@ -24,12 +24,12 @@ void entry_step(void)
     if (!(debug_switches & 0x4000000) && !(cur->flag & 0xA)) {
         b = cur->buttons;
         if (cur->no == 0) {
-            g = D_7511C;
-            g2 = D_75120;
+            g = player0_ptr;
+            g2 = player1_ptr;
             p = &player_pads[0];
         } else {
-            g = D_75120;
-            g2 = D_7511C;
+            g = player1_ptr;
+            g2 = player0_ptr;
             p = &player_pads[4];
         }
         if (!(cur->flag & 0x20)) {
@@ -47,12 +47,12 @@ void entry_step(void)
             }
             if ((b & 0xF) || entry_timer <= 0x3E) {
                 entry_note_time();
-                if (D_120557 == 3)
-                    sound_play_game(D_EE080[g->chara]);
+                if (country == 3)
+                    sound_play_game(choose_sounds_asia[g->chara]);
                 else if (g->color == 0)
-                    sound_play_game(D_EE000[g->chara]);
+                    sound_play_game(choose_sounds[g->chara]);
                 else
-                    sound_play_game(D_EE040[g->chara]);
+                    sound_play_game(choose_sounds_2[g->chara]);
                 cur->flag |= 0x20;
             }
         }

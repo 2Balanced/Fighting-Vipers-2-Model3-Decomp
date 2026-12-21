@@ -28,7 +28,7 @@ func    fx11_init
 .L_28BF8:
     stwu    r3, 4(r29)
     bdnz    .L_28BF8
-    addr    r28, D_126FD4
+    addr    r28, fx11_film
     mr      r29, r12
     li      r16, 4
 .L_28C10:
@@ -49,7 +49,7 @@ func    fx11_move
     bl      save_regs
     mr      r29, r12
     getf    f1, stage_x
-    getf    f2, D_126FD0                    # 4.3
+    getf    f2, fx11_picture_y              # 4.3
     fneg    f3, f1
     stfs    f1, 4(r29)
     stfs    f2, 8(r29)
@@ -87,12 +87,12 @@ func    fx11_draw
     bl      restore_regs
     return
 
-# Draws one picture: the next model of the film D_126FD4 on its corner, turned towards the camera,
-# but only about Y. At the -1 of the list the film begins again. It stands still while the game is
-# stopped.
+# Draws one picture: the next model of the film fx11_film on its corner, turned towards the
+# camera, but only about Y. At the -1 of the list the film begins again. It stands still while the
+# game is stopped.
 func    fx11_draw_picture
     enter
-    addr    r3, D_126FD4
+    addr    r3, fx11_film
     lhz     r4, 0(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -113,7 +113,7 @@ func    fx11_draw_picture
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     addi    r3, r16, 0
@@ -125,7 +125,7 @@ func    fx11_draw_picture
 # fx06_draw_at_variables. Nothing calls it.
 func    fx11_draw_at_variables
     enter
-    addr    r3, D_126FD4
+    addr    r3, fx11_film
     lhz     r4, 0(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -162,12 +162,12 @@ func    fx11_draw_at_variables
 
     .data
 
-entry   D_126FD0
+entry   fx11_picture_y
     .float  4.3
 
 # The film: one model a frame; at the -1 it begins again.
 # Used by fx11_init, fx11_draw_picture, fx11_draw_at_variables.
-entry   D_126FD4
+entry   fx11_film
     .4byte  3389, 3359, 3369, 3339, 3349, 3321, 3330, 3303
     .4byte  3312, 3378, 3388, 3358, 3368, 3338, 3348, 3320
     .4byte  3329, 3302, 3311, 3381, 3391, 3361, 3371, 3341

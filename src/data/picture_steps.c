@@ -3,8 +3,8 @@
 
 unsigned char D_279652 = 15;
 
-unsigned char D_279653 = 0;
+unsigned char sko_glow_step = 0;
 
-unsigned char D_279654 = 0;
+unsigned char rank_glow_step = 0;
 
-unsigned char D_279655 = 0;
+unsigned char over_colors_loaded = 0;

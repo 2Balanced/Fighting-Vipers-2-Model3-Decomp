@@ -10,12 +10,12 @@ extern void windows_keys(Pad *);
 extern int window_get_front(void);
 extern int windows_count_open(void);
 extern int window_get_top(void);
-extern int D_274378;
+extern int windows_active;
 extern Pad player_pads[];
 
-int D_2743A8 = 0;
-int D_2743AC = 0;
-int D_2743B0 = -1;
+int windows_open = 0;
+int window_front_no = 0;
+int window_top_no = -1;
 
 /* The debug windows of a frame: the keys of both players and the front window's routine. */
 void windows_step(void)
@@ -23,12 +23,12 @@ void windows_step(void)
     read_pads();
     pads_step();
     windows_check_switches();
-    if (D_274378 != 0) {
+    if (windows_active != 0) {
         windows_call_front();
         windows_keys(&player_pads[0]);
         windows_keys(&player_pads[1]);
-        D_2743AC = window_get_front();
-        D_2743A8 = windows_count_open();
-        D_2743B0 = window_get_top();
+        window_front_no = window_get_front();
+        windows_open = windows_count_open();
+        window_top_no = window_get_top();
     }
 }

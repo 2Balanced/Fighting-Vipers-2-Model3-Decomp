@@ -4,7 +4,7 @@ extern void copy_tile_colors(void *, int, int, int);
 
 typedef unsigned short Colour;     /* 15 bits, five each for red, green and blue */
 
-Colour D_277424[] = {
+Colour energy_colors_green[] = {
     0xFFFF, 0x3C00, 0x0421, 0x0000, 0x0000, 0x0000, 0x0C63, 0x1063, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x20C6, 0x20E7, 0x24E7, 0x2508, 0x0000, 0x2D08, 0x2929, 0x2D29,
     0x3129, 0x314A, 0x354A, 0x356B, 0x396B, 0x398C, 0x3D8C, 0x3DAD, 0x41AD, 0x0000, 0x41CE,
@@ -18,6 +18,6 @@ Colour D_277424[] = {
 /* The usual colours of the energy bars: the energy is green. */
 void load_energy_bar_colors(void)
 {
-    copy_tile_colors(D_277424, 5, 0, 0x50);
-    copy_tile_colors(D_277424, 6, 0, 0x50);
+    copy_tile_colors(energy_colors_green, 5, 0, 0x50);
+    copy_tile_colors(energy_colors_green, 6, 0, 0x50);
 }

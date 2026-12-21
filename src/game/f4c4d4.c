@@ -8,7 +8,7 @@ register int *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern float coma_step;
 extern Vec3 scratch_vec;
 extern int set_motion_hurt(unsigned short);
@@ -200,7 +200,7 @@ void act_thrown_kind(unsigned char no)
                 }
             } else {
                 player_take_damage(n);
-                D_7515C->shake_y = 0.15f;
+                camera_ptr->shake_y = 0.15f;
                 if (!(f & 0x20000)) {
                     if (g->energy > 0) {
                         g->action.w = 0;

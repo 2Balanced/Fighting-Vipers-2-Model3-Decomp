@@ -42,12 +42,12 @@ func    fx10_move
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_2895C
 .L_2892C:
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx10_start_flashes
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 96
     bl      fx10_start_flashes
 .L_2895C:
@@ -136,12 +136,12 @@ func    fx10_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_28AE8
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx10_draw_flashes
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 96
     bl      fx10_draw_flashes
 .L_28AE8:
@@ -149,9 +149,9 @@ func    fx10_draw
     bl      restore_regs
     return
 
-# Draws five flashes: each shows the next model of the film D_126F90, the one on the body of
-# D_126FAC, turned towards the camera, and ends at the -1 of the list. The films stand still while
-# the game is stopped.
+# Draws five flashes: each shows the next model of the film fx10_film, the one on the body of
+# fx10_film_body, turned towards the camera, and ends at the -1 of the list. The films stand still
+# while the game is stopped.
 func    fx10_draw_flashes
     enter
     mr      r28, r29
@@ -160,10 +160,10 @@ func    fx10_draw_flashes
     lhz     r5, 0(r28)
     btst    r5, 0
     beq     .L_28BAC
-    addr    r3, D_126F90
+    addr    r3, fx10_film
     btst    r5, 1
     beq     .L_28B40
-    addr    r3, D_126FAC
+    addr    r3, fx10_film_body
 .L_28B40:
     lhz     r4, 2(r28)
     lwzx    r16, r3, r4
@@ -184,7 +184,7 @@ func    fx10_draw_flashes
     lfs     f29, 4(r28)
     lfs     f30, 8(r28)
     lfs     f31, 0xC(r28)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -205,11 +205,11 @@ func    fx10_draw_flashes
 
 # A flash: one model a frame, ended by -1.
 # Used by fx10_draw_flashes.
-entry   D_126F90
+entry   fx10_film
     .4byte  2619, 2616, 2625, 2625, 2622, 2622, -1
 
 # The flash on the body.
 # Used by fx10_draw_flashes.
-entry   D_126FAC
+entry   fx10_film_body
     .4byte  2607, 2606, 2609, 2608, 2653, 2649, 2661, 2657
     .4byte  -1

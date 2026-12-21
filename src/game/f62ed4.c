@@ -33,7 +33,7 @@ extern void cpu_mode_face();
 extern void cpu_mode_guard_attack();
 
 /* The computer player's 16 modes: what chooses the next one, and what runs the mode. */
-Mode D_279724[] = {
+Mode cpu_modes[] = {
     {cpu_choose_mode, cpu_mode_none},
     {cpu_choose_mode, cpu_mode_turn},
     {cpu_choose_mode, cpu_mode_forward},
@@ -55,9 +55,9 @@ Mode D_279724[] = {
 /* Chooses the next mode or runs the present one, then presses the buttons of the sequence. */
 void cpu_run_mode(void)
 {
-    D_279724[cur->cpu_mode].choose(cur->cpu_flag);
+    cpu_modes[cur->cpu_mode].choose(cur->cpu_flag);
     if (cur->cpu_flag & 4)
-        D_279724[cur->cpu_mode].run(cur->cpu_flag);
+        cpu_modes[cur->cpu_mode].run(cur->cpu_flag);
     cpu_run_sequence();
     g->buttons = cpu_mirror_buttons(cur->csw_level);
 }

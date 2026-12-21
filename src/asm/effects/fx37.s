@@ -70,10 +70,10 @@ func    fx37_start_wipe
 .L_30E28:
     blr
 
-# Scene 9: puts up the fx_object_count objects of the list D_12EA60, each with its place,
+# Scene 9: puts up the fx_object_count objects of the list fx37_objects, each with its place,
 # direction, size and row of models.
 func    fx37_fill_objects
-    addr    r28, D_12EA60
+    addr    r28, fx37_objects
     mr      r29, r12
     li      r3, 0
     putb    r3, fx_object_count
@@ -88,7 +88,7 @@ func    fx37_fill_objects
     lfs     f5, 0x10(r28)
     lhz     r16, 0x14(r28)
     lbz     r18, 0x16(r28)
-    addr    r4, D_125A00
+    addr    r4, fx06_films
     mulli   r5, r18, 4
     lwzx    r3, r4, r5
     stw     r3, 0x20(r29)
@@ -132,9 +132,9 @@ func    fx37_draw
     bl      restore_regs
     return
 
-# Draws a change of picture of kind 1 or 3 (wipe_kind): the next model of its row, D_12EB38 or
-# D_12EB7C, 0.3 in front of the camera and with priority 3. At the end of the row the kind goes
-# back to 0. Called by the camera.
+# Draws a change of picture of kind 1 or 3 (wipe_kind): the next model of its row,
+# fx37_wipe_1_film or fx37_wipe_3_film, 0.3 in front of the camera and with priority 3. At the end
+# of the row the kind goes back to 0. Called by the camera.
 func    fx37_draw_wipe
     enter
     geth    r3, wipe_kind
@@ -142,10 +142,10 @@ func    fx37_draw_wipe
     beq     .L_31038
     cmpwi   r3, 2
     beq     .L_31038
-    addr    r4, D_12EB7C
+    addr    r4, fx37_wipe_3_film
     cmpwi   r3, 1
     bne     .L_30F64
-    addr    r4, D_12EB38
+    addr    r4, fx37_wipe_1_film
 .L_30F64:
     geth    r5, wipe_place
     lwzx    r16, r4, r5
@@ -165,7 +165,7 @@ func    fx37_draw_wipe
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
-    getf    f3, D_12EA50                    # -0.3
+    getf    f3, fx37_wipe_distance          # -0.3
     fmr     f2, f1
     bl      mtx_translate
     addi    r3, r16, 0
@@ -180,7 +180,7 @@ func    fx37_draw_wipe
 .L_31038:
     return
 
-# Draws a change of picture of kind 2 in the same way, with the row D_12EBC0.
+# Draws a change of picture of kind 2 in the same way, with the row fx37_wipe_2_film.
 func    fx37_draw_wipe_2
     enter
     geth    r3, wipe_kind
@@ -188,7 +188,7 @@ func    fx37_draw_wipe_2
     beq     .L_31148
     cmpwi   r3, 2
     bne     .L_31148
-    addr    r4, D_12EBC0
+    addr    r4, fx37_wipe_2_film
     geth    r5, wipe_place
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -207,7 +207,7 @@ func    fx37_draw_wipe_2
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
-    getf    f3, D_12EA54                    # -0.3
+    getf    f3, fx37_wipe_2_distance        # -0.3
     fmr     f2, f1
     bl      mtx_translate
     addi    r3, r16, 0
@@ -283,17 +283,17 @@ func    fx37_draw_at_variables
 
     .data
 
-entry   D_12EA50
+entry   fx37_wipe_distance
     .float  -0.3
 
 # Where the change of picture stands: 0.3 in front of the camera.
 # Used by fx37_draw_wipe_2.
-entry   D_12EA54
+entry   fx37_wipe_2_distance
     .float  -0.3, 0.0, 0.0
 
 # The objects of scene 9, one a line: place, two sizes, direction, row of models, -1 in the last one.
 # Used by fx37_fill_objects.
-entry   D_12EA60
+entry   fx37_objects
     .float  -2.935, -0.2, -0.825, 0.55, 0.6; .2byte  10920; .byte   0, 0
     .float  -2.42, -0.2, -1.61, 0.9, 1.35; .2byte  7280; .byte   1, 0
     .float  -1.355, -0.2, -1.945, 0.9, 1.0; .2byte  3640; .byte   2, 0
@@ -306,21 +306,21 @@ entry   D_12EA60
 
 # The change of picture of kind 1: models, one a frame, ended by -1.
 # Used by fx37_draw_wipe.
-entry   D_12EB38
+entry   fx37_wipe_1_film
     .4byte  4098, 4100, 4108, 4110, 4104, 4106, 4112, 4113
     .4byte  4102, 4103, 4099, 4101, 4109, 4111, 4105, 4107
     .4byte  -1
 
 # Kind 3: the same the other way round.
 # Used by fx37_draw_wipe.
-entry   D_12EB7C
+entry   fx37_wipe_3_film
     .4byte  4107, 4105, 4111, 4109, 4101, 4099, 4103, 4102
     .4byte  4113, 4112, 4106, 4104, 4110, 4108, 4100, 4098
     .4byte  -1
 
 # Kind 2: begins like kind 1 and goes on with models of its own.
 # Used by fx37_draw_wipe_2.
-entry   D_12EBC0
+entry   fx37_wipe_2_film
     .4byte  4098, 4100, 4108, 4110, 4104, 4106, 4112, 4113
     .4byte  4102, 4103, 4099, 4101, 4109, 5044, 5042, 5040
     .4byte  5038, 5037, 5036, 5035, 5049, 5047, 5045, 5043

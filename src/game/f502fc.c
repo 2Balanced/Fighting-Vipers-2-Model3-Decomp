@@ -4,11 +4,12 @@
 
 extern Node player_nodes_1[];
 
-void *D_274A40 = player_nodes_1;
-int D_274A44 = 0;
+void *recalc_info_0_node = player_nodes_1;
+int recalc_info_0_unit = 0;
 
-/* The window RECALC_INFO_0 shows bone D_274A44 of player 0's skeleton. */
+/* The window RECALC_INFO_0 shows bone recalc_info_0_unit of player 0's
+   skeleton. */
 void recalc_info_0_step(void)
 {
-    D_274A40 = player_nodes_1 + D_274A44;
+    recalc_info_0_node = player_nodes_1 + recalc_info_0_unit;
 }

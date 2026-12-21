@@ -107,7 +107,7 @@ func    fx39_draw
     return
 
 # Draws the four models that carry the film, 0x74C, 0x747, 0x743 and 0x73E, and the next model of
-# the row D_12EC40, which starts again at its -1.
+# the row fx39_film, which starts again at its -1.
 func    fx39_draw_water
     enter
     bl      mtx_push
@@ -132,7 +132,7 @@ func    fx39_draw_water
     li      r3, 0x73E
     bl      pmg_draw_model
     lhz     r3, 6(r12)
-    addr    r4, D_12EC40
+    addr    r4, fx39_film
     mulli   r3, r3, 4
     lwzx    r5, r3, r4
     cmpwi   r5, -1
@@ -155,7 +155,7 @@ func    fx39_draw_water
 
 # The fifth part of the water: one model a frame, over and over.
 # Used by fx39_draw_water.
-entry   D_12EC40
+entry   fx39_film
     .4byte  1843, 1843, 1851, 1851, 1848, 1848, 1860, 1860
     .4byte  1855, 1855, 1869, 1869, 1864, 1864, 1874, 1874
     .4byte  1873, 1873, 1865, 1865, 1870, 1870, 1856, 1856

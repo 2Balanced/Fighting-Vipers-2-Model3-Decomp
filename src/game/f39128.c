@@ -3,8 +3,8 @@
 
 register Task *cur asm("r12");
 register char *sp asm("r1");
-extern int D_75164;
-extern Task *D_75108[];
+extern int task_count;
+extern Task *entry1_ptr[];
 extern int running_task_no;
 extern Task *running_task;
 extern int mtx_stack_top;
@@ -25,8 +25,8 @@ void tasks_run(void)
     Task **pp;
     int s;
 
-    n = D_75164;
-    pp = D_75108;
+    n = task_count;
+    pp = entry1_ptr;
     for (i = 0; i < n; i++, pp++) {
         stopwatch3_start();
         cur = *pp;

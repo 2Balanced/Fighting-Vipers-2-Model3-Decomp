@@ -11,8 +11,8 @@ typedef struct {
 
 register Player *cur asm("r12"), *g asm("r14"), *g2 asm("r15");
 
-extern const unsigned short D_B2094[];
-extern PieceStart **D_862A4[];
+extern const unsigned short armor_piece_turns[];
+extern PieceStart **armor_starts[];
 extern void armor_piece_start(ArmorPiece *);
 extern void armor_load_mirror_piece(void);
 
@@ -20,7 +20,7 @@ extern void armor_load_mirror_piece(void);
 void armor_throw_pieces(void)
 {
     ArmorPiece *p = g->pieces;
-    PieceStart **tab = D_862A4[g->chara];
+    PieceStart **tab = armor_starts[g->chara];
     signed char n;
     float x, y, z;
     int zero;
@@ -56,7 +56,7 @@ void armor_throw_pieces(void)
             p->model = s->model;
             p->shadow = s->shadow;
             p->bounces = 0;
-            p->turn = D_B2094[n & 0xF];
+            p->turn = armor_piece_turns[n & 0xF];
             p->radius = s->radius;
             p->weight = s->weight;
             p->xang = s->xang;

@@ -1,9 +1,11 @@
 /* FUNC 0x5DBA8 0x400 */
 /* RODATA 0xB13C0 */
-extern unsigned short D_273E88[], D_273EDC[], D_273F30[], D_273F84[], D_273FD8[], D_27402C[],
-    D_274080[], D_2740D4[], D_2740F8[], D_27414C[], D_2741A0[], D_2741F4[];
+extern unsigned short tiles_line_challenger[], tiles_line_champion[], tiles_line_credits[],
+    tiles_line_free_play[], tiles_line_insert_coin[], tiles_line_insert_more[],
+    tiles_line_press_start[], tiles_line_streak_jp[], tiles_line_survival[], tiles_line_waiting_jp[],
+    tiles_line_waiting[], tiles_line_streak[];
 extern const char D_B1050[];
-extern unsigned char D_11F1A4, D_11F1A5, D_120557, who_plays, chute_type;
+extern unsigned char credit1, credit2, country, who_plays, chute_type;
 extern signed char credit_to_start;
 extern int win_streak;
 extern void draw_tiles_clipped();
@@ -15,8 +17,10 @@ extern void draw_slide_number(short, short);
 void draw_slide_line(unsigned short no, short x)
 {
     unsigned short *t[12] = {
-        D_273E88, D_273EDC, D_273F30, D_273F84, D_273FD8, D_27402C,
-        D_274080, D_2740D4, D_2740F8, D_27414C, D_2741A0, D_2741F4
+        tiles_line_challenger, tiles_line_champion, tiles_line_credits, tiles_line_free_play,
+        tiles_line_insert_coin, tiles_line_insert_more,
+        tiles_line_press_start, tiles_line_streak_jp, tiles_line_survival, tiles_line_waiting_jp,
+        tiles_line_waiting, tiles_line_streak
     };
     char buf[16];
     short n, y;
@@ -64,9 +68,9 @@ void draw_slide_line(unsigned short no, short x)
         draw_tiles_clipped(t[2], 0x2F, x, 1);
         x += 0x10;
         if (chute_type != 0 && who_plays == 1)
-            n = D_11F1A5;
+            n = credit2;
         else
-            n = D_11F1A4;
+            n = credit1;
         draw_slide_number(n, x);
         if (credit_to_start > 1) {
             x++;
@@ -85,7 +89,7 @@ void draw_slide_line(unsigned short no, short x)
         }
         break;
     case 7:
-        if (D_120557 == 0) {
+        if (country == 0) {
             n = win_streak / 100;
             y = x + 5;
             if (n > 0)
@@ -111,7 +115,7 @@ void draw_slide_line(unsigned short no, short x)
         }
         break;
     case 9:
-        if (D_120557 != 0)
+        if (country != 0)
             no = 10;
         else
             no = 9;

@@ -1,6 +1,7 @@
 /* The debug windows. src/data/menus.s has the windows and their lines, with the same fields in
-   include/window.inc; D_79F58 lists the windows by number, D_11F020 is how many there are. Window 0 is
-   the main menu. The open ones lie on each other in a pile, and the front one gets the buttons. */
+   include/window.inc; windows lists the windows by number, window_count is how many there are.
+   Window 0 is the main menu. The open ones lie on each other in a pile, and the front one gets
+   the buttons. */
 #ifndef WINDOW_H
 #define WINDOW_H
 
@@ -22,7 +23,7 @@ typedef struct {
     unsigned char type;                 /* 0x1C type of the value: value_get_int() */
     unsigned char bound;                /* 0x1D 0 no bounds, 1 low and high, 2 where they point; or the number of a
                                            bit */
-    unsigned char shown;                /* 0x1E how it is shown: D_27431C */
+    unsigned char shown;                /* 0x1E how it is shown: window_value_formats */
     unsigned char mode;                 /* 0x1F 1, 2, 9, 10 as a name; 3 bits, 4 the tasks, 0x10 a routine */
 } WindowLine;                           /* 0x20 */
 

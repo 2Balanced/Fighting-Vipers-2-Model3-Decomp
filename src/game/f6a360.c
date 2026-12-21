@@ -3,7 +3,7 @@
 #include "letter.h"
 #include "pad.h"
 
-extern const Letter D_B22B0[];
+extern const Letter letter_pictures[];
 extern signed char name_letter_no, name_letter_step, name_letters[];
 extern unsigned char who_plays, lightning_flags;
 extern Pad player_pads[];
@@ -11,10 +11,10 @@ extern int ranking_entries, mode_timer;
 extern void clear_layers_0_1(void), name_entry_draw(void), name_entry_done(void);
 extern void draw_tiles();
 
-extern unsigned short D_19E218[];
-extern unsigned short D_19E26C[];
+extern unsigned short tiles_name_end[];
+extern unsigned short tiles_name_back[];
 
-unsigned short *D_279BFC[] = {D_19E218, D_19E26C};
+unsigned short *name_last_choice_tiles[] = {tiles_name_end, tiles_name_back};
 
 /* Chooses the letters with the stick and draws them. */
 void name_entry_input(void)
@@ -52,22 +52,22 @@ void name_entry_input(void)
     name_entry_draw();
     switch (name_letter_no) {
     case 0:
-        draw_tiles(D_B22B0[name_letters[0]].large, 0xA, 5, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[0]].large, 0xA, 5, 0x12, 0);
         break;
     case 1:
-        draw_tiles(D_B22B0[name_letters[0]].small, 0x15, 5, 0x12, 0);
-        draw_tiles(D_B22B0[name_letters[1]].large, 0xA, 0x15, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[0]].small, 0x15, 5, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[1]].large, 0xA, 0x15, 0x12, 0);
         break;
     case 2:
-        draw_tiles(D_B22B0[name_letters[0]].small, 0x15, 5, 0x12, 0);
-        draw_tiles(D_B22B0[name_letters[1]].small, 0x15, 0x15, 0x12, 0);
-        draw_tiles(D_B22B0[name_letters[2]].large, 0xA, 0x25, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[0]].small, 0x15, 5, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[1]].small, 0x15, 0x15, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[2]].large, 0xA, 0x25, 0x12, 0);
         break;
     case 3:
-        draw_tiles(D_B22B0[name_letters[0]].small, 0x15, 5, 0x12, 0);
-        draw_tiles(D_B22B0[name_letters[1]].small, 0x15, 0x15, 0x12, 0);
-        draw_tiles(D_B22B0[name_letters[2]].small, 0x15, 0x25, 0x12, 0);
-        draw_tiles(D_279BFC[name_letters[3]], 0xA, 0x35, 0x16, 0);
+        draw_tiles(letter_pictures[name_letters[0]].small, 0x15, 5, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[1]].small, 0x15, 0x15, 0x12, 0);
+        draw_tiles(letter_pictures[name_letters[2]].small, 0x15, 0x25, 0x12, 0);
+        draw_tiles(name_last_choice_tiles[name_letters[3]], 0xA, 0x35, 0x16, 0);
         break;
     }
     b = player_pads[pad].pressed;
@@ -79,7 +79,7 @@ void name_entry_input(void)
             }
             name_letter_no = 2;
         } else {
-            switch (D_B22B0[name_letters[name_letter_no]].letter) {
+            switch (letter_pictures[name_letters[name_letter_no]].letter) {
             case 0x40:
                 name_entry_done();
                 return;

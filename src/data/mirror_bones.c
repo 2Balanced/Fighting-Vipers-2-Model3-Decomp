@@ -6,7 +6,7 @@
    negative, 2 half a turn minus the angle, 3 zero). */
 
 /* The bone, then how each of its three angles changes. A 0 ends the list. */
-int D_274E18[] = {
+int mirror_bones[] = {
     0, 0, 1, 1,
     1, 0, 1, 1,
     2, 1, 2, 1,

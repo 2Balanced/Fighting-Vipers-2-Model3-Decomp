@@ -17,7 +17,7 @@
 # 9 on. Nothing calls it.
 func    write_font_test
     enter
-    addr    r3, D_115674
+    addr    r3, font_test_text
     addr    r4, text_layer
     li      r5, 9
     li      r6, 10
@@ -26,39 +26,39 @@ func    write_font_test
     bl      draw_text_line
     return
 
-# Writes the first values of the tile generator's registers, taken from D_274644 to D_27466C, with
-# the bytes of each word turned round.
+# Writes the first values of the tile generator's registers, taken from tile_reg_08 to
+# layer_3_place, with the bytes of each word turned round.
 func    init_tile_map_regs
     addr    r3, TILE_REGS+0x8
-    addr    r4, D_274644
+    addr    r4, tile_reg_08
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     addr    r3, TILE_IRQ_ACK+0x10
-    addr    r4, D_274654
+    addr    r4, layer_priority
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     addr    r3, TILE_IRQ_ACK+0x30
-    addr    r4, D_274658
+    addr    r4, layer_brightness_0
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     addr    r3, TILE_IRQ_ACK+0x34
-    addr    r4, D_27465C
+    addr    r4, layer_brightness_1
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     li32    r3, 0xF1180060
-    addr    r4, D_274660
+    addr    r4, layer_0_place
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     li32    r3, 0xF1180064
-    addr    r4, D_274664
+    addr    r4, layer_1_place
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     li32    r3, 0xF1180068
-    addr    r4, D_274668
+    addr    r4, layer_2_place
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     li32    r3, 0xF118006C
-    addr    r4, D_27466C
+    addr    r4, layer_3_place
     lwz     r4, 0(r4)
     stwbrx  r4, 0, r3
     blr
@@ -321,10 +321,10 @@ func    put_picture_large_tiles
     pop     r16, r17, r18, r19
     blr
 
-# Fetches the address of the list of motion names from the data ROM into D_27439C, for the debug
-# windows.
+# Fetches the address of the list of motion names from the data ROM into motion_names, for the
+# debug windows.
 func    store_motion_names
-    addr    r3, D_27439C
+    addr    r3, motion_names
     li32    r4, CROM_MOTION_NAMES
     lwz     r0, 0(r4)
     stw     r0, 0(r3)
@@ -334,23 +334,23 @@ func    store_motion_names
 # for player 2.
 func    read_pads
     enter
-    addr    r3, D_11561C
+    addr    r3, pad_masks_1
     addr    r4, player_pads
     bl      fill_pad_record
-    addr    r3, D_115648
+    addr    r3, pad_masks_2
     addr    r4, player_pads+16
     bl      fill_pad_record
     return
 
 # Fills the pad record r4 with the buttons held, just pressed and just let go of one player. The
-# player's bits in those words, listed at r3, go to the same places for both players (D_1155F0).
+# player's bits in those words, listed at r3, go to the same places for both players (pad_bits).
 func    fill_pad_record
     push    r16, r17
     mr      r16, r3
     mr      r17, r4
-    addr    r8, D_1155D0
-    addr    r9, D_1155E0
-    addr    r10, D_1155F0
+    addr    r8, pad_words
+    addr    r9, pad_fields
+    addr    r10, pad_bits
 .L_2062C:
     lwz     r3, 0(r8)
     cmpwi   r3, 0
@@ -404,7 +404,7 @@ func    load_tileset_tiles
     li32    r5, 0xFF300004
     cmpwi   r16, 66
     blt     .L_20714
-    addr    r5, D_1A0824
+    addr    r5, own_tilesets
     addi    r5, r5, 4
     addi    r16, r16, -66
 .L_20714:
@@ -433,7 +433,7 @@ func    load_tileset_colors
     li32    r5, 0xFF300004
     cmpwi   r16, 66
     blt     .L_207A8
-    addr    r5, D_1A0824
+    addr    r5, own_tilesets
     addi    r5, r5, 4
     addi    r16, r16, -66
 .L_207A8:
@@ -449,7 +449,7 @@ func    load_tileset_colors
 
 # Loads tile set r3, tiles and colours; r4 is the place in the tile memory times 16, which is
 # noted in tileset_places. The list of the sets, with two addresses for each, is in CROM bank 0 at
-# 0xFF300004, from number 66 on at D_1A0824. Bank 3 is selected again at the end.
+# 0xFF300004, from number 66 on at own_tilesets. Bank 3 is selected again at the end.
 func    load_tileset
     enter
     push    r16, r17, r18
@@ -463,7 +463,7 @@ func    load_tileset
     li32    r5, 0xFF300004
     cmpwi   r16, 66
     blt     .L_2083C
-    addr    r5, D_1A0824
+    addr    r5, own_tilesets
     addi    r5, r5, 4
     addi    r16, r16, -66
 .L_2083C:
@@ -735,8 +735,8 @@ func    read_inputs
     bl      read_switches
     bl      read_buttons
     bl      read_adc
-    getw    r3, D_75108
-    getw    r4, D_7510C
+    getw    r3, entry1_ptr
+    getw    r4, entry2_ptr
     getw    r5, buttons_held
     getw    r6, buttons_pressed
     rlwinm  r0, r5, 24, 0xFF
@@ -772,7 +772,7 @@ func    read_inputs
 
 # WESTERN: effects of the stage, ended by 0; each number is the effect's plus 1.
 # Used by find_effect_list.
-entry   D_1154B0
+entry   western_effects
     .byte   9, 8, 6, 5, 4, 1, 2, 3, 7, 11, 13, 14, 16, 18, 19, 20
     .byte   21, 28, 29, 30, 31, 32, 42, 43, 0
 
@@ -877,35 +877,35 @@ entry   D_1155CE
 
 # The button words: held, just pressed, just let go.
 # Used by fill_pad_record.
-entry   D_1155D0
+entry   pad_words
     .4byte  buttons_held, buttons_pressed, buttons_released, 0
 
 # Where each of them goes in a pad record.
 # Used by fill_pad_record.
-entry   D_1155E0
+entry   pad_fields
     .4byte  0, 8, 12, 0
 
 # The bits of a pad record.
 # Used by fill_pad_record.
-entry   D_1155F0
+entry   pad_bits
     .4byte  0x00000001, 0x00000002, 0x00000010, 0x00000020, 0x00000040, 0x00000080, 0x00000100
         .4byte  0x00000200, 0x00000400, 0x00000800, 0x00000000
 
 # Where player 1 has these bits in the button words.
 # Used by read_pads.
-entry   D_11561C
+entry   pad_masks_1
     .4byte  0x00000001, 0x00000010, 0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000
         .4byte  0x00002000, 0x00004000, 0x00008000, 0x00000000
 
 # And for player 2.
 # Used by read_pads.
-entry   D_115648
+entry   pad_masks_2
     .4byte  0x00000002, 0x00000020, 0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000
         .4byte  0x00200000, 0x00400000, 0x00800000, 0x00000000
 
 # The letters of the narrow font, for a test.
 # Used by write_font_test.
-entry   D_115674
+entry   font_test_text
     .byte   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
         .byte   25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46
         .byte   47, 32, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68
@@ -923,38 +923,38 @@ entry   D_1156DC
     .2byte  85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96
     .2byte  0, 0, 0, 0, 0, 0, 0, 0
 
-entry   D_115734
+entry   int_step
     .4byte  32
 
-entry   D_115738
+entry   float_step
     .float  20.0
 
 entry   D_11573C
     .space  8
 
-entry   D_115744
+entry   win_config_font
     .space  4
 
-entry   D_115748
+entry   win_config_color_0
     .4byte  7
 
-entry   D_11574C
+entry   win_config_color_1
     .space  4
 
-entry   D_115750
+entry   sound_window_name
     .space  4
 
-entry   D_115754
+entry   loc_or_pol_num
     .space  4
 
-entry   D_115758
+entry   tex_num
     .space  4
 
-entry   D_11575C
+entry   buf_or_map_num
     .space  4
 
-entry   D_115760
+entry   light_changed_flags
     .4byte  0x7000000
 
-entry   D_115764
+entry   pos_unit
     .space  4

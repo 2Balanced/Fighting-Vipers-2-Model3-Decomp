@@ -2,7 +2,7 @@
 /* RODATA 0xB1EE8 */
 #include "camera.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern unsigned char who_plays, drawing_view_2;
 extern float scratch_mtx[];
 extern int vblank_count;
@@ -21,7 +21,7 @@ void draw_helicopter(float x, float y, float z, short a, short b)
         { -19.0f, 4.1f, -14.6f }, { 14.9f, 4.1f, -14.6f }, { 14.9f, 4.1f, 14.6f }, { -19.0f, 4.1f, 14.6f }
     };
     unsigned char out[8];
-    Camera *p = D_7515C;
+    Camera *p = camera_ptr;
     unsigned char all;
     int i;
 

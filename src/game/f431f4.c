@@ -11,10 +11,10 @@ typedef struct {
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern MoveHead *D_B4368[];
+extern MoveHead *moves[];
 extern unsigned short *CROM_MOTIONS[];
-extern unsigned char D_7AC38[], D_7AC04[];
-extern Range D_7ACB4[];
+extern unsigned char D_7AC38[], attk_unit_limbs[];
+extern Range attk_factor_limits[];
 extern void player_clear_trails(void);
 
 extern unsigned char *move_stop();
@@ -49,7 +49,7 @@ extern unsigned char *move_weapon_motion();
 
 /* The commands in the data of a move, by their first byte. Each sets something in the fighter's
    record and returns the address of the next one. */
-unsigned char *(*D_274750[])(unsigned char *) = {
+unsigned char *(*motion_commands[])(unsigned char *) = {
     move_stop, move_next, move_frames, move_jump, move_attack, move_throw, move_lands_at, move_turned,
     move_events, move_leap,
     move_choice, move_blow_kind, move_cancel, move_reversal, move_damage_by_distance, move_unused_15,
@@ -93,7 +93,7 @@ void start_move(short n)
     if (n == 0)
         return;
     n--;
-    p = (unsigned char *)D_B4368[n];
+    p = (unsigned char *)moves[n];
     g->prev_mot_kind = g->mot_kind;
     g->prev_motd_kind = g->motd_kind;
     g->prev_motd_follow2 = g->motd_follow2;
@@ -111,7 +111,7 @@ void start_move(short n)
     g->stance_to = ((MoveHead *)p)->to;
     p += sizeof(MoveHead);
     do
-        p = D_274750[*p](p);
+        p = motion_commands[*p](p);
     while (p != 0);
     if (!(g->mot_kind2 & 0x800))
         player_clear_trails();
@@ -128,7 +128,7 @@ void start_move(short n)
             g->prev_attk_limbs = g->attk_limbs;
             g->prev_frames_left = g->prev_motd_follow2 - g->old_mot_coma;
             g->f1A14 = g->f1A10;
-            if ((g->attk_limbs = D_7AC04[g->attk_unit]) != 0) {
+            if ((g->attk_limbs = attk_unit_limbs[g->attk_unit]) != 0) {
                 float len = 0;
                 float fa, fb, x;
                 short sa, sb;
@@ -142,8 +142,8 @@ void start_move(short n)
                 fa = sa;
                 fb = sb - sa;
                 k = g->attk_point;
-                lo = D_7ACB4[k].lo;
-                hi = D_7ACB4[k].hi;
+                lo = attk_factor_limits[k].lo;
+                hi = attk_factor_limits[k].hi;
                 x = x > hi ? hi : x < lo ? lo : x;
                 g->f1A0C = x / fa;
                 g->f1A10 = x / fb;

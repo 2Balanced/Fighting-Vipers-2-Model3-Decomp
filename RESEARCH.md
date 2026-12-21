@@ -233,7 +233,7 @@ A matching build keeps these too. The routines' comments say more.
 - The window SCROLL_TEST takes the number of pictures in the CROM for a pointer to it, so its list
   has no end (`scroll_test_step`).
 - ADV_INT puts back the word that keeps the fighters visible for the window DEBUG_REPLAY
-  (D_114F30), but clears only the first byte, where the 1 isn't.
+  (`debug_replay_on`), but clears only the first byte, where the 1 isn't.
 - `fog_set`, `fog_set_scroll` and `view_set_window` are to note in `pmg_flags` that the fog or the
   window has changed, bits 24 and 28. They take the number of the bit, counted from the top as in
   the manuals of the PowerPC, for the mask: 7 and 3. It does no harm. `light_set_ambient`, which is
@@ -241,6 +241,44 @@ A matching build keeps these too. The routines' comments say more.
 - `picture_fade_end`, which sets the light and the fog of the stage before each replay of the
   ending, gives the density of the fog as its offset too. The records of four stages have an offset
   of their own, so the fog of the replays there isn't what the record says.
+- How long one who blocks a blow can't act comes from the attack (`calc_stun_guarded`): its own
+  number (`stun_guarded`), or the rest of the attack less a number from a table by where it
+  strikes, or, with bit 15 of `stun`, two thirds of the damage and 4. `apply_attack_hit` doesn't
+  hand it the damage, as it does `calc_profit_hit` when a blow hits: the register still holds the 0
+  that `attack_hit_table_lookup` has left. So such a blow holds the one who blocks it for 4 frames,
+  which `reduce_if_repeated` raises to its least, 8, outside the test mode, however hard the blow
+  is. Only when the one who blocks is in GUARD_SHIFT or slides along the wall (`kabe_shift`) is
+  the lookup skipped, and the register still holds a quarter of the damage, from
+  `adjust_for_armor`. 273 attacks in the motion data go by their strength. `player_attack_hits`
+  makes the same call with the damage in every frame of a hit, but only for the numbers "profit"
+  of the debug windows.
+- In the motion test (test state 35) player 1's kick puts the fighter back at its place and is to
+  turn it to 0xC000. The routine loads that number with `geth`, which reads the half word at the
+  address 0xC000, the first half of an instruction: the fighter is turned to 0x7DEE.
+- `cam_game`, for a fighter who has lost (0x5DD2 is 5 or 11), and `cam_adv_replay`, the camera of
+  the replays in the attract mode, choose how fast the point looked at follows by f19, the room the
+  fighters need, which `fight_camera_focus` works out. Neither path calls it, so they go by
+  whatever the routines before them left in the register.
+- The window of the film's scenes (switch 1 of the board) shows OBJ XANG and OBJ ZANG, but
+  `demo_draw_things` and `demo_draw_fighter_things` add the first to the models' angle about z and
+  the second to their angle about x. For the light (ADJ XANG) the first is the angle about x.
+- `game_main`, `course_choose_match` and `survival_choose_match` store the address of the stage's
+  entry in `stage_records` in `cur_stage`, not the record it points to. It does no harm:
+  `load_stage_record` follows at once after the last two and stores the record, and after the start
+  it does so for the first stage.
+- `fx34_turn_step_2` loads the second angle of each object from byte 7 of its table instead of 8,
+  half of one number and half of the next. It does no harm: `fx34_turn_by_part` only turns about z,
+  and the other two angles stay as `fx34_init` set them.
+
+### Two codes in the attract mode
+The attract mode (ADV_DSP, `src/asm/game.s`) watches player 1's buttons for two codes. A wrong
+button starts a code afresh; each list has a 17th word that is never reached.
+- `unlock_code`, while the SERVICE button is held: left, right, punch, kick, left, right, punch,
+  kick, guard, up, down, kick, left, right, punch, guard. It sets `switches_unlocked`; until then
+  `game_frame` clears the switches of the board and the debug switches in every frame.
+- `secret_chara_code`, while player 2 holds the guard: up, down, up, down, guard four times, up,
+  down, up, down, kick, punch, guard, guard. It notes in the book-keeping that KUHN and DELSOL have
+  been found (`kuhn_found`, `delsol_found`), so that they can be chosen.
 
 ### Names the program brings along
 The program still has its debug windows, 97 of them (`src/data/menus.s`), and the words they
@@ -308,7 +346,7 @@ are in `include/player.h`.
 | `main_mode`, `sub_mode` | The main state and the state within it. `main_mode_mask` and `sub_mode_mask` hold the same as masks, `mode_request` and `sub_mode_request` the states to go to next, `mode_timer` the timer |
 | `vblank_count`, `frame_count` | Count the frames, the first one in the interrupt |
 | `buttons_held`, `buttons_pressed` | Buttons held, and just pressed: player 1 from bit 8 on, player 2 from bit 16 on (punch, kick, guard, the unused ESCAPE, down, up, right, left), start in bits 4 and 5 |
-| `board_switches`, `debug_switches` | Switches of the board; those for debugging (bit 22 the debug displays, 26 the game is stopped, 29 the debug mode is on) |
+| `board_switches`, `debug_switches` | Switches of the board; those for debugging (bit 22 the debug displays, 26 the game is stopped, 29 the debug mode is on). Until the code `unlock_code` has been entered, `game_frame` sets both to 0 at the start of every frame |
 | `game_flags` | Flags of the game: 0 the copyright text is wrong, 1 the test button was pressed, 2 the survival mode can be chosen, 3 the ending follows, 5 the film runs, 22 there is a new champion, 23 and 24 the loser came back, 25 a single player went on and 26 start was pressed in the attract mode (both without effect), 27 the deciding round after a draw, 28 and 29 player 2 and player 1 have paid, 30 the match is over, 31 the time is up |
 | `who_plays`, `champion` | Who plays (1, 2, or 3 for both), and who won the last match of two players |
 | `last_player`, `last_player_before` | The player who began, went on or won last, and what stood there before |
@@ -330,8 +368,8 @@ are in `include/player.h`.
 | `fog_r` to `fog_ambient` | Fog: red, green, blue, how fast it grows with the distance, what it takes from the spotlight, how thick it is at the eye, how bright without the direct light |
 | `texture_offset` | Where the textures of the next model lie: bits 0-6 and 7-13 in steps of 32 down and across, 14 the half of the memory, 15 says that it counts |
 | `replay_frames` | What the replay shows: the last 320 frames, 180 bytes for each fighter |
-| D_7511C, D_75120 | The records of player 1's and player 2's fighter. D_7515C is the camera's, D_75124 that of the task coli |
-| D_120520, D_11F024 | The settings and the book-keeping. D_11F668 holds the best times, D_11F7E0 the numbers of the VS DIAGRAM (`include/book.h`) |
+| `player0_ptr`, `player1_ptr` | The records of player 1's and player 2's fighter. `camera_ptr` is the camera's, `coli_ptr` that of the task coli |
+| `bookkeep_assignment`, `bookkeep` | The settings and the book-keeping. `time_ranking` holds the best times, `vs_diagram` the numbers of the VS DIAGRAM (`include/book.h`) |
 
 ## 3. Dreamcast (SH-4)
 
@@ -515,7 +553,7 @@ Wave 1 added more (each one is a rule in `tools/wave.py`'s prompt now):
 Wave 2 added (0x44-0x80):
 - A field through a pointer and a plain global are assumed never to overlap
   (GCC 2.7's `MEM_IN_STRUCT_P` rule), so the scheduler moves one past the
-  other: `D_75130->flags &= ~2` next to `game_flags &= ~0x20` (0x73720). As
+  other: `osage_ptr->flags &= ~2` next to `game_flags &= ~0x20` (0x73720). As
   `*(int *)p` the order stays as written.
 - A table named through a local pointer keeps the index arithmetic apart from
   its address: `E *e = CROM_MOTIONS; f(&e[i - 1]);` (0x53A8C). Named directly,
@@ -767,13 +805,20 @@ Done 2026-12-20: names for the variables in memory and for the addresses of the 
 their types and what they hold. 49 variables keep their address: nearly all are only written,
 or only a debug window shows them.
 
+Done 2026-12-20: names for the tables, numbers and variables in the program that code reads,
+and for the places in the 2D graphics that it draws (WAVES.md, "Names for the tables and
+variables in the program"). 1,334 more have a name in `variables.txt` and in the sources, 92
+of them places in the graphics. 13 tables and variables keep their address, because nothing
+shows what they hold, and so do 145 single numbers: factors, sizes and steps whose value the
+comment beside them gives, 22 that do nothing, and the numbers of six errors.
+
 Next, in no fixed order:
 1. Source files as in the original, by their constant pools and by the order of the
    functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
    that functions of one such file shared.
-2. Names for the tables and variables in the image: 1,544 that code reads, 92 places in the 2D
-   graphics, and 9,536 that only other tables point to. The comments in `src/data/` and of the
-   functions say what most of them are.
+2. Names for the rest of the image, by rule and from a script: the 9,492 tables, texts and
+   places that only other tables point to, and the 166 texts that code reads, from the table
+   that points to them and the index, or from the text itself.
 3. The older revision (`fvipers2o`) against this one: which functions changed.
 4. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

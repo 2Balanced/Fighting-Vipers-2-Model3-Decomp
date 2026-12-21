@@ -32,7 +32,7 @@ func    fx16_init
     bdnz    .L_2A8E0
     bl      fx16_place_objects
     lfs     f1, FLT_0(0)
-    getf    f2, D_127550                    # 0.01
+    getf    f2, fx16_fade_step              # 0.01
     putf    f1, sko_picture_fade
     putf    f2, sko_picture_fade_step
     li      r3, 0
@@ -52,8 +52,8 @@ func    fx16_init
     return
 
 # While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
-# routine for the present step, sko_picture_step, from D_127560, unless the game is stopped. The
-# branch at the start jumps over a set-up like that of fx16_init.
+# routine for the present step, sko_picture_step, from fx16_move_steps, unless the game is
+# stopped. The branch at the start jumps over a set-up like that of fx16_init.
 func    fx16_move
     enter
     bl      save_regs
@@ -95,7 +95,7 @@ func    fx16_move
     bne     .L_2AAB4
     mr      r29, r12
     getw    r3, sko_picture_step
-    addr    r4, D_127560
+    addr    r4, fx16_move_steps
     lwzx    r5, r3, r4
     mtlr    r5
     blrl
@@ -103,9 +103,9 @@ func    fx16_move
     bl      restore_regs
     return
 
-# The first step: the ten objects fly along straight lines to their targets (D_12774C), with the
-# sound Sonic00 in the frames 5, 15 and 25 and explosion01 in 30, 45 and 60. Where one falls below
-# y = -200 a film starts, at y = -50; its record is 360 bytes further on.
+# The first step: the ten objects fly along straight lines to their targets (fx16_object_ways),
+# with the sound Sonic00 in the frames 5, 15 and 25 and explosion01 in 30, 45 and 60. Where one
+# falls below y = -200 a film starts, at y = -50; its record is 360 bytes further on.
 func    fx16_move_step_1
     enter
     getw    r3, sko_picture_frame
@@ -147,7 +147,7 @@ func    fx16_move_step_1
     ori     r3, r3, 0x1
     ori     r3, r3, 0x2
     sth     r3, 0(r29)
-    addr    r4, D_12774C
+    addr    r4, fx16_object_ways
     mulli   r5, r19, 32
     add     r6, r5, r4
     lfs     f4, 0xC(r6)
@@ -175,7 +175,7 @@ func    fx16_move_step_1
     sth     r3, 4(r29)
     popf    f1, f2, f3
 .L_2ABF8:
-    getf    f4, D_127558                    # -200.0
+    getf    f4, fx16_impact_y               # -200.0
     fcmpu   cr0, f2, f4
     bge     .L_2AC44
     addi    r28, r29, 360
@@ -187,7 +187,7 @@ func    fx16_move_step_1
     bne     .L_2AC44
     ori     r3, r3, 0x4
     sth     r3, 0(r28)
-    getf    f4, D_12755C                    # -50.0
+    getf    f4, fx16_impact_film_y          # -50.0
     stfs    f1, 8(r28)
     stfs    f4, 0xC(r28)
     stfs    f3, 0x10(r28)
@@ -233,8 +233,8 @@ func    fx16_move_step_2
 .L_2ACE4:
     return
 
-# Does nothing. Stands in the lists of the effect's steps (D_127560, D_127570) where there is
-# nothing to do.
+# Does nothing. Stands in the lists of the effect's steps (fx16_move_steps, fx16_draw_steps) where
+# there is nothing to do.
 func    fx16_empty
     blr
 
@@ -263,9 +263,9 @@ func    fx16_fade_to_white
     pmg_node
     return
 
-# Puts the ten objects at their starts. D_12774C has for each of them start and target, the number
-# of frames between them, and the size; speed and angle follow from that. Clears the ten records
-# of the films behind them.
+# Puts the ten objects at their starts. fx16_object_ways has for each of them start and target,
+# the number of frames between them, and the size; speed and angle follow from that. Clears the
+# ten records of the films behind them.
 func    fx16_place_objects
     enter
     mr      r29, r12
@@ -273,7 +273,7 @@ func    fx16_place_objects
     li      r6, 0
     li      r7, 0
 .L_2ADD8:
-    addr    r4, D_12774C
+    addr    r4, fx16_object_ways
     mulli   r5, r7, 32
     add     r5, r5, r4
     lfs     f1, 0(r5)
@@ -322,7 +322,7 @@ func    fx16_place_objects
     return
 
 # While the picture is on the screen (sko_state is 4, IMAGE_DISP) or in the test mode: calls the
-# drawing routine for the present step, sko_picture_step, from D_127570.
+# drawing routine for the present step, sko_picture_step, from fx16_draw_steps.
 func    fx16_draw
     enter
     bl      save_regs
@@ -335,7 +335,7 @@ func    fx16_draw
 .L_2AEE0:
     mr      r29, r12
     getw    r3, sko_picture_step
-    addr    r4, D_127570
+    addr    r4, fx16_draw_steps
     lwzx    r5, r3, r4
     mtlr    r5
     blrl
@@ -344,14 +344,14 @@ func    fx16_draw
     return
 
 # The first step: draws the ten objects, each with the next model of a list that runs over and
-# over (D_127580) and turned along its flight, the films where one came down (D_127604), and model
-# 0xD5D at the origin. After 75 frames the second step begins, with the sounds explosion01 and
-# MountainExplo.
+# over (fx16_object_film) and turned along its flight, the films where one came down
+# (fx16_impact_film), and model 0xD5D at the origin. After 75 frames the second step begins, with
+# the sounds explosion01 and MountainExplo.
 func    fx16_draw_step_1
     enter
     li      r18, 10
 .L_2AF24:
-    addr    r4, D_127580
+    addr    r4, fx16_object_film
     lhz     r3, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -396,7 +396,7 @@ func    fx16_draw_step_1
     beq     .L_2B038
     btst    r5, 3
     bne     .L_2B038
-    addr    r3, D_127604
+    addr    r3, fx16_impact_film
     lhz     r4, 2(r28)
     lwzx    r16, r3, r4
     getw    r6, debug_switches
@@ -446,8 +446,8 @@ func    fx16_draw_step_1
 .L_2B0A0:
     return
 
-# The second step: draws model 0x10AC, and in the first 17 frames the models of D_127708. After
-# 110 frames the last step begins.
+# The second step: draws model 0x10AC, and in the first 17 frames the models of fx16_step_2_film.
+# After 110 frames the last step begins.
 func    fx16_draw_step_2
     enter
     bl      mtx_push
@@ -457,7 +457,7 @@ func    fx16_draw_step_2
     li      r3, 0x10AC
     bl      pmg_draw_model
     bl      mtx_pop
-    addr    r3, D_127708
+    addr    r3, fx16_step_2_film
     getw    r4, sko_picture_frame
     cmpwi   r4, 16
     bgt     .L_2B11C
@@ -487,31 +487,31 @@ func    fx16_draw_step_2
 
     .data
 
-entry   D_127550
+entry   fx16_fade_step
     .float  0.01
 
 entry   D_127554
     .float  0.01
 
-entry   D_127558
+entry   fx16_impact_y
     .float  -200.0
 
-entry   D_12755C
+entry   fx16_impact_film_y
     .float  -50.0
 
 # What is done in each of the four steps.
 # Used by fx16_move.
-entry   D_127560
+entry   fx16_move_steps
     .4byte  fx16_move_step_1, fx16_move_step_2, fx16_empty, fx16_empty
 
 # What is drawn in each of them.
 # Used by fx16_draw.
-entry   D_127570
+entry   fx16_draw_steps
     .4byte  fx16_draw_step_1, fx16_draw_step_2, fx16_empty, fx16_empty
 
 # The ten objects: one model a frame, over and over.
 # Used by fx16_draw_step_1.
-entry   D_127580
+entry   fx16_object_film
     .4byte  4485, 4500, 4446, 4465, 4404, 4425, 4374, 4389
     .4byte  4340, 4357, 4486, 4501, 4447, 4466, 4405, 4426
     .4byte  4375, 4390, 4341, 4358, 4483, 4498, 4445, 4464
@@ -520,7 +520,7 @@ entry   D_127580
 
 # The film where one of them came down, ended by -1.
 # Used by fx16_draw_step_1.
-entry   D_127604
+entry   fx16_impact_film
     .4byte  4335, 4352, 4369, 4251, 4264, 4284, 4306, 4457
     .4byte  4476, 4323, 4336, 4353, 4370, 4252, 4265, 4285
     .4byte  4307, 4458, 4477, 4324, 4337, 4354, 4371, 4253
@@ -533,14 +533,14 @@ entry   D_127604
 
 # The second step: 16 models, one a frame.
 # Used by fx16_draw_step_2.
-entry   D_127708
+entry   fx16_step_2_film
     .4byte  3421, 3421, 4487, 4487, 4467, 4467, 4448, 4448
     .4byte  4433, 4433, 4412, 4412, 4391, 4391, 4376, 4376
     .4byte  -1
 
 # The ten objects, 32 bytes each: start, target, the number of frames between them, and the size.
 # Used by fx16_move_step_1, fx16_place_objects.
-entry   D_12774C
+entry   fx16_object_ways
     .float  1000.0, 2000.0, -2700.0, 0.0, 0.0, -2100.0
     .float  50.0, 1.5, 0.0, 1200.0, -2000.0, -1000.0
     .float  0.0, -2100.0, 20.0, 1.5, 400.0, 1600.0

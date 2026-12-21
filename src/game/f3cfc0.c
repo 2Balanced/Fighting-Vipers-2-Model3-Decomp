@@ -1,8 +1,8 @@
 /* FUNC 0x3CFC0 0x11C */
 extern void load_tileset_colors(int, int);
 extern void load_tile_colors(char *, int);
-extern unsigned char D_120557;
-extern char D_274414[];
+extern unsigned char country;
+extern char adv_tile_colors[];
 
 /* Loads the colours of the attract mode. */
 void load_adv_colors(void)
@@ -19,7 +19,7 @@ void load_adv_colors(void)
     load_tileset_colors(0x53, 0x14);
     load_tileset_colors(0x3F, 0x15);
     load_tileset_colors(0x41, 8);
-    if (D_120557 == 0) {
+    if (country == 0) {
         load_tileset_colors(0x51, 0x1D);
         v = 0x42;
     } else {
@@ -32,5 +32,5 @@ void load_adv_colors(void)
     load_tileset_colors(0xD, 0x2E);
     load_tileset_colors(0x59, 0x2F);
     load_tileset_colors(0x9, 0x30);
-    load_tile_colors(D_274414, 0x2F);
+    load_tile_colors(adv_tile_colors, 0x2F);
 }

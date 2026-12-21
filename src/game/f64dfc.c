@@ -1,8 +1,8 @@
 /* FUNC 0x64DFC 0xDC */
 #include "stage.h"
 
-extern Floor D_B1A38[];
-extern int D_B1C34[];
+extern Floor arena_floors[];
+extern int corner_seen_bits[];
 extern unsigned char stage_no;
 extern float arena_scale;
 extern int arena_view_bits;
@@ -19,13 +19,13 @@ void arena_draw_posts(void)
 {
     unsigned char i = 0;
 
-    if (D_B1A38[stage_no].post >= 0) {
+    if (arena_floors[stage_no].post >= 0) {
         mtx_push();
         mtx_scale_x(arena_scale);
         mtx_scale_z(arena_scale);
         for (; i <= 3; i++) {
-            if (arena_view_bits & D_B1C34[i])
-                pmg_draw_model(D_B1A38[stage_no].post);
+            if (arena_view_bits & corner_seen_bits[i])
+                pmg_draw_model(arena_floors[stage_no].post);
             mtx_turn_y(0x4000);
         }
         mtx_pop();

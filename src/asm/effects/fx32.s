@@ -34,8 +34,8 @@ func    fx32_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx32_start
     pop     r14, r15
     bl      restore_regs
@@ -78,8 +78,8 @@ func    fx32_draw_arena_part
     bl      mtx_pop
     return
 
-# Draws the film, if it runs: the next model of D_1286F8. It ends at the -1 of the list and stands
-# still while the game is stopped.
+# Draws the film, if it runs: the next model of fx32_film. It ends at the -1 of the list and
+# stands still while the game is stopped.
 func    fx32_draw_film
     enter
     bl      mtx_push
@@ -91,7 +91,7 @@ func    fx32_draw_film
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
     lhz     r4, 2(r12)
-    addr    r5, D_1286F8
+    addr    r5, fx32_film
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_2E990
@@ -118,7 +118,7 @@ func    fx32_draw_film
 
 # The film: one model a frame, ended by -1.
 # Used by fx32_draw_film.
-entry   D_1286F8
+entry   fx32_film
     .4byte  1913, 1913, 1911, 1911, 1917, 1917, 1915, 1915
     .4byte  1920, 1920, 1919, 1919, 1923, 1923, 1923, 1923
     .4byte  1923, 1919, 1919, 1920, 1920, 1915, 1915, 1917

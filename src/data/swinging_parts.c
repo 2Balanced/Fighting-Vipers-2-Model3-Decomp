@@ -8,7 +8,7 @@
    other can be apart. Then the parts of the body it cannot go through: 0 a ball (bone, middle,
    radius), 1 to 3 a cylinder along z, x or y (bone, middle, radius, from, to); 4 ends the list. */
 
-extern Solid D_2765D4[];
+extern Solid cloth_test_shapes[];
 
 /* What BAHN's cloth cannot go through. */
 Solid D_27667C[] = {
@@ -18,7 +18,7 @@ Solid D_27667C[] = {
 };
 
 /* BAHN. */
-Swing D_2766D0[] = {
+Swing bahn_cloth[] = {
     {1275, 13, 0, 0.023, 0.8, 0.008, 0.24, D_27667C},
 };
 
@@ -29,15 +29,15 @@ Solid D_2766E8[] = {
 };
 
 /* RAXEL, three pieces. */
-Swing D_276720[] = {
+Swing raxel_cloth_0[] = {
     {1282, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
 };
 
-Swing D_276738[] = {
+Swing raxel_cloth_1[] = {
     {1283, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
 };
 
-Swing D_276750[] = {
+Swing raxel_cloth_2[] = {
     {1284, 3, 0, 0.015, 0.7, 0, 0.24, D_2766E8},
 };
 
@@ -51,7 +51,7 @@ Solid D_276768[] = {
 };
 
 /* TOKIO, with the upper armour or without. */
-Swing D_2767F4[] = {
+Swing tokio_cloth_0[] = {
     {1388, 12, 0, 0.021, 0.75, 0.011, 0.1, D_276768},
 };
 
@@ -61,8 +61,8 @@ Solid D_27680C[] = {
     {4},
 };
 
-Swing D_276844[] = {
-    {1452, 3, 0, 0.02, 1.0, 0, 0.1, D_2765D4},
+Swing tokio_cloth_1[] = {
+    {1452, 3, 0, 0.02, 1.0, 0, 0.1, cloth_test_shapes},
 };
 
 /* What EMI's first piece cannot go through. */
@@ -74,7 +74,7 @@ Solid D_27685C[] = {
 };
 
 /* EMI, three pieces. */
-Swing D_2768CC[] = {
+Swing emi_cloth_0[] = {
     {1293, 13, 0, 0.004, 1.0, 0, 0.1, D_27685C},
 };
 
@@ -90,11 +90,11 @@ Solid D_27691C[] = {
     {4},
 };
 
-Swing D_276954[] = {
+Swing emi_cloth_1[] = {
     {1296, 13, 0, 0.005, 1.0, 0, 0.045, D_2768E4},
 };
 
-Swing D_27696C[] = {
+Swing emi_cloth_2[] = {
     {1297, 13, 0, 0.005, 1.0, 0, 0.045, D_27691C},
 };
 
@@ -105,7 +105,7 @@ Solid D_276984[] = {
 };
 
 /* GRACE, once the upper armour is lost. */
-Swing D_2769BC[] = {
+Swing grace_cloth[] = {
     {1298, 3, 0, 0.04, 0.7, 0, 0.24, D_276984},
 };
 
@@ -119,7 +119,7 @@ Solid D_2769D4[] = {
 };
 
 /* HONEY, two pieces. */
-Swing D_276A60[] = {
+Swing honey_cloth_0[] = {
     {1317, 13, 1, 0.06, 0.7, 0, 0.3, D_2769D4},
 };
 
@@ -131,6 +131,6 @@ Solid D_276A78[] = {
     {4},
 };
 
-Swing D_276AE8[] = {
+Swing honey_cloth_1[] = {
     {5293, 13, 0, 0.02, 0.7, 0, 0.14, D_276A78},
 };

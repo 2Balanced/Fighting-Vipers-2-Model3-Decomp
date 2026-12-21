@@ -12,20 +12,20 @@ static const TextLine vsOne[2] = {
     { 0x12, 3, "VS DIAGRAM" },
     { 2, 8, "CHARACTER  FIGHT   WIN  LOSE  DRAW  RATIO" },
 };
-extern NumberName D_2927E4[];
-extern Fights D_11F7E0[];
-extern Bookkeeping D_11F024;
+extern NumberName chara_numbers[];
+extern Fights vs_diagram[];
+extern Bookkeeping bookkeep;
 extern unsigned char text_layer[];
 extern int irq_buttons_pressed;
 extern signed char vs_diagram_cursor, vs_diagram_chara, test_page_no, test_page_cursor;
 extern unsigned char sub_mode_request;
-extern int mode_timer, D_2750B8;
+extern int mode_timer, tex_send_flag;
 extern void clear_text_layer(void);
 void draw_vs_diagram_of(NumberName *);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
 
-char D_2928B8[4] = "\034";
+char vs_cursor_text[4] = "\034";
 
 /* A text in line n of a table that begins at y. */
 static inline void put(char *s, int x, int y, int n)
@@ -46,7 +46,7 @@ void draw_vs_diagram(void)
     vs_diagram_cursor = test_page_cursor;
     if (vs_diagram_chara != 0) {
         clear_text_layer();
-        draw_vs_diagram_of(&D_2927E4[vs_diagram_chara - 1]);
+        draw_vs_diagram_of(&chara_numbers[vs_diagram_chara - 1]);
     } else {
         clear_text_layer();
         draw_text("SELECT WITH SERVICE BUTTON", text_layer, 0x12, 0x2D, 0, 0);
@@ -55,18 +55,18 @@ void draw_vs_diagram(void)
             draw_text(vsTotal[i].text, text_layer, vsTotal[i].x, vsTotal[i].y, 0, 0);
         tn = ta = tb = t10 = t0 = t4 = t8 = tc = 0;
         for (i = 0; i < 13; i++) {
-            no = D_2927E4[i].no;
+            no = chara_numbers[i].no;
             n = a = b = 0;
             for (j = 0; j < 13; j++) {
-                n += D_11F7E0[no].fights[D_2927E4[j].no];
-                a += D_11F7E0[no].won[D_2927E4[j].no];
-                b += D_11F7E0[no].lost[D_2927E4[j].no];
+                n += vs_diagram[no].fights[chara_numbers[j].no];
+                a += vs_diagram[no].won[chara_numbers[j].no];
+                b += vs_diagram[no].lost[chara_numbers[j].no];
             }
-            w10 = D_11F7E0[no].draws;
-            w0 = D_11F7E0[no].wins_ko;
-            w4 = D_11F7E0[no].wins_sko1;
-            w8 = D_11F7E0[no].wins_sko2;
-            wc = D_11F7E0[no].wins_time;
+            w10 = vs_diagram[no].draws;
+            w0 = vs_diagram[no].wins_ko;
+            w4 = vs_diagram[no].wins_sko1;
+            w8 = vs_diagram[no].wins_sko2;
+            wc = vs_diagram[no].wins_time;
             tn += n;
             ta += a;
             tb += b;
@@ -77,21 +77,24 @@ void draw_vs_diagram(void)
             tc += wc;
             switch (no) {
             case 0xD:
-                if (D_11F024.kuhn_found != 0)
-                    sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", D_2927E4[i].name, n, a, b, w10, w0,
+                if (bookkeep.kuhn_found != 0)
+                    sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", chara_numbers[i].name, n, a, b, w10,
+                            w0,
                             w4, w8, wc);
                 else
                     sprintf(buf, "");
                 break;
             case 0xE:
-                if (D_11F024.delsol_found != 0)
-                    sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", D_2927E4[i].name, n, a, b, w10, w0,
+                if (bookkeep.delsol_found != 0)
+                    sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", chara_numbers[i].name, n, a, b, w10,
+                            w0,
                             w4, w8, wc);
                 else
                     sprintf(buf, "");
                 break;
             default:
-                sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", D_2927E4[i].name, n, a, b, w10, w0, w4,
+                sprintf(buf, "%s  %5d %5d %5d %5d %5d %5d %5d %5d", chara_numbers[i].name, n, a, b, w10, w0,
+                        w4,
                         w8, wc);
                 break;
             }
@@ -102,17 +105,17 @@ void draw_vs_diagram(void)
         put("EXIT", vsTotal[1].x + 2, vsTotal[1].y, 0x20);
         if (irq_buttons_pressed & 0x40525208) {
             vs_diagram_cursor++;
-            if ((D_2927E4[vs_diagram_cursor].no == 0xD) & (D_11F024.kuhn_found == 0))
+            if ((chara_numbers[vs_diagram_cursor].no == 0xD) & (bookkeep.kuhn_found == 0))
                 vs_diagram_cursor++;
-            if ((D_2927E4[vs_diagram_cursor].no == 0xE) & (D_11F024.delsol_found == 0))
+            if ((chara_numbers[vs_diagram_cursor].no == 0xE) & (bookkeep.delsol_found == 0))
                 vs_diagram_cursor++;
             if (vs_diagram_cursor > 0xD)
                 vs_diagram_cursor = 0;
         } else if (irq_buttons_pressed & 0xA4A400) {
             vs_diagram_cursor--;
-            if ((D_2927E4[vs_diagram_cursor].no == 0xE) & (D_11F024.delsol_found == 0))
+            if ((chara_numbers[vs_diagram_cursor].no == 0xE) & (bookkeep.delsol_found == 0))
                 vs_diagram_cursor--;
-            if ((D_2927E4[vs_diagram_cursor].no == 0xD) & (D_11F024.kuhn_found == 0))
+            if ((chara_numbers[vs_diagram_cursor].no == 0xD) & (bookkeep.kuhn_found == 0))
                 vs_diagram_cursor--;
             if (vs_diagram_cursor < 0)
                 vs_diagram_cursor = 0xD;
@@ -127,7 +130,7 @@ void draw_vs_diagram(void)
             y = vsTotal[1].y + 0x20;
         else
             y = vsTotal[1].y + (vs_diagram_cursor * 2 + 3);
-        draw_text(D_2928B8, text_layer, vsTotal[1].x, y, 0, 0);
+        draw_text(vs_cursor_text, text_layer, vsTotal[1].x, y, 0, 0);
     }
     test_page_no = vs_diagram_chara;
     test_page_cursor = vs_diagram_cursor;
@@ -148,10 +151,10 @@ void draw_vs_diagram_of(NumberName *c)
         draw_text(vsOne[i].text, text_layer, vsOne[i].x, vsOne[i].y, 0, 0);
     draw_text(c->name, text_layer, vsOne[0].x + 0xB, vsOne[0].y, 0, 0);
     tn = tw = tl = tr = 0;
-    for (i = 0, p = D_2927E4; i < 13; i++, p++) {
-        n = D_11F7E0[c->no].fights[p->no];
-        a = D_11F7E0[c->no].won[p->no];
-        b = D_11F7E0[c->no].lost[p->no];
+    for (i = 0, p = chara_numbers; i < 13; i++, p++) {
+        n = vs_diagram[c->no].fights[p->no];
+        a = vs_diagram[c->no].won[p->no];
+        b = vs_diagram[c->no].lost[p->no];
         d = n - a - b;
         tn += n;
         tw += a;
@@ -163,13 +166,13 @@ void draw_vs_diagram_of(NumberName *c)
             x = 0;
         switch (p->no) {
         case 0xD:
-            if (D_11F024.kuhn_found != 0) {
+            if (bookkeep.kuhn_found != 0) {
                 sprintf(buf, "%s  %5d %5d %5d %5d   %6.2f%%", p->name, n, a, b, d, x);
                 put(buf, vsOne[1].x + 2, vsOne[1].y, i * 2 + 3);
             }
             break;
         case 0xE:
-            if (D_11F024.delsol_found != 0) {
+            if (bookkeep.delsol_found != 0) {
                 sprintf(buf, "%s  %5d %5d %5d %5d   %6.2f%%", p->name, n, a, b, d, x);
                 put(buf, vsOne[1].x + 2, vsOne[1].y, i * 2 + 3);
             }
@@ -188,9 +191,9 @@ void draw_vs_diagram_of(NumberName *c)
     draw_text(buf, text_layer, vsOne[1].x + 2, vsOne[1].y + 0x1E, 0, 0);
     if (irq_buttons_pressed & 0x40525208) {
         vs_diagram_chara++;
-        if ((D_2927E4[vs_diagram_chara - 1].no == 0xD) & (D_11F024.kuhn_found == 0))
+        if ((chara_numbers[vs_diagram_chara - 1].no == 0xD) & (bookkeep.kuhn_found == 0))
             vs_diagram_chara++;
-        if ((D_2927E4[vs_diagram_chara - 1].no == 0xE) & (D_11F024.delsol_found == 0))
+        if ((chara_numbers[vs_diagram_chara - 1].no == 0xE) & (bookkeep.delsol_found == 0))
             vs_diagram_chara++;
         if (vs_diagram_chara > 0xD)
             vs_diagram_chara = 1;
@@ -198,9 +201,9 @@ void draw_vs_diagram_of(NumberName *c)
         vs_diagram_chara--;
         if (vs_diagram_chara <= 0)
             vs_diagram_chara = 0xD;
-        if ((D_2927E4[vs_diagram_chara - 1].no == 0xE) & (D_11F024.delsol_found == 0))
+        if ((chara_numbers[vs_diagram_chara - 1].no == 0xE) & (bookkeep.delsol_found == 0))
             vs_diagram_chara--;
-        if ((D_2927E4[vs_diagram_chara - 1].no == 0xD) & (D_11F024.kuhn_found == 0))
+        if ((chara_numbers[vs_diagram_chara - 1].no == 0xD) & (bookkeep.kuhn_found == 0))
             vs_diagram_chara--;
     } else if (irq_buttons_pressed & 0x80010104) {
         vs_diagram_cursor = vs_diagram_chara - 1;
@@ -212,6 +215,6 @@ void draw_vs_diagram_of(NumberName *c)
 void wait_for_textures_64(void)
 {
     mode_timer = 0x40;
-    if (D_2750B8 == 0)
+    if (tex_send_flag == 0)
         mode_timer = 0;
 }

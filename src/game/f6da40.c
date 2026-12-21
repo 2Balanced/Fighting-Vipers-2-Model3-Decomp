@@ -2,10 +2,10 @@
 /* RODATA 0xB2D68 */
 #include "text.h"
 
-extern const TextLine D_B2C9C[];
+extern const TextLine output_test_lines[];
 extern char D_B2A84[];             /* "OUTPUT TEST" */
 extern char D_B2D10[];             /* "AND PRESS TEST BUTTON" */
-extern char D_292500[];
+extern char test_cursor_text[];
 extern unsigned char text_layer[];
 extern unsigned char test_page_cursor, sub_mode_request;
 extern int irq_buttons_pressed;
@@ -23,11 +23,13 @@ void billboard_test(void)
 
     clear_text_layer();
     draw_text(D_B2A84, text_layer, 0x19, 3, 0, 0);
-    draw_text(D_292500, text_layer, D_B2C9C[0].x - 2, D_B2C9C[test_page_cursor].y, 0, 0);
+    draw_text(test_cursor_text, text_layer, output_test_lines[0].x - 2, output_test_lines[test_page_cursor].y,
+              0, 0);
     draw_text("PRESS SERVICE BUTTON TO SELECT", text_layer, 0x10, 0x2D, 0, 0);
     draw_text(D_B2D10, text_layer, 0x14, 0x2E, 0, 0);
     for (i = 0; i < 4; i++)
-        draw_text(D_B2C9C[i].text, text_layer, D_B2C9C[i].x, D_B2C9C[i].y, 0, 0);
+        draw_text(output_test_lines[i].text, text_layer, output_test_lines[i].x, output_test_lines[i].y, 0,
+                  0);
     if (irq_buttons_pressed & 0x40525208) {
         if (test_page_cursor == 3)
             test_page_cursor = 0;

@@ -6,7 +6,7 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern MoveHead *D_B4368[];
+extern MoveHead *moves[];
 extern unsigned short attack_hit_table_lookup(int);
 extern FramesCmd *find_move_command(unsigned short, unsigned char);
 extern int set_motion(unsigned short);
@@ -41,7 +41,7 @@ int player_hold_guard(void)
         id = attack_hit_table_lookup(0);
         g2 = g;
         g = t;
-        if (id != 0 && (D_B4368[id - 1]->status & 0x40000)) {
+        if (id != 0 && (moves[id - 1]->status & 0x40000)) {
             e = find_move_command(id, 2);
             if (e != 0) {
                 short k = g2->last_motd_main - g2->last_mot_coma;

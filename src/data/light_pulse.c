@@ -3,6 +3,6 @@
 
    What light_pulse adds to its strength each frame, between 0.2 and 0.5. */
 
-float D_2928C0 = 0.01;
+float light_pulse_step = 0.01;
 
-char D_2928C4[4] = "\034";
+char light_cursor_text[4] = "\034";

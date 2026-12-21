@@ -28,8 +28,8 @@ func    fx02_init
 .L_256C4:
     stwu    r3, 4(r29)
     bdnz    .L_256C4
-    getw    r16, D_7511C
-    getw    r17, D_75120
+    getw    r16, player0_ptr
+    getw    r17, player1_ptr
     li      r3, 0
     stb     r3, 0x5DC5(r16)
     stb     r3, 0x5DC5(r17)
@@ -41,12 +41,12 @@ func    fx02_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx02_switch_films
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx02_switch_films
     pop     r14, r15
@@ -111,12 +111,12 @@ func    fx02_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_25880
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx02_draw_films
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx02_draw_films
 .L_25880:
@@ -126,8 +126,8 @@ func    fx02_draw
 
 # Draws the two films at the middle of the fighter's body, turned towards the camera: one model a
 # frame up to the -1 of the list, which ends the film. They stand still while the game is stopped.
-# The first one's list is D_125670, or D_125694 if 0x1A75 of the fighter is 2, 5, 6 or 9, the
-# second one's D_1256B8.
+# The first one's list is fx02_film_1, or fx02_film_1_low if 0x1A75 of the fighter is 2, 5, 6 or
+# 9, the second one's fx02_film_2.
 func    fx02_draw_films
     enter
     bl      save_regs
@@ -137,7 +137,7 @@ func    fx02_draw_films
     btst    r3, 1
     beq     .L_2596C
     lhz     r4, 2(r29)
-    addr    r5, D_125670
+    addr    r5, fx02_film_1
     lbz     r6, 0x1A75(r14)
     cmpwi   r6, 2
     cmpwi   cr1, r6, 5
@@ -149,7 +149,7 @@ func    fx02_draw_films
     beq     cr3, .L_258F8
     b       .L_25900
 .L_258F8:
-    addr    r5, D_125694
+    addr    r5, fx02_film_1_low
 .L_25900:
     lwzx    r16, r4, r5
     cmpwi   r16, -1
@@ -168,7 +168,7 @@ func    fx02_draw_films
     lfs     f29, 0x94(r14)
     lfs     f30, 0x98(r14)
     lfs     f31, 0x9C(r14)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r18, 0xC(r17)
     addi    r3, r18, 0
     bl      mtx_rot_y
@@ -185,7 +185,7 @@ func    fx02_draw_films
     btst    r3, 1
     beq     .L_259F8
     lhz     r4, 6(r29)
-    addr    r5, D_1256B8
+    addr    r5, fx02_film_2
     lwzx    r16, r4, r5
     cmpwi   r16, -1
     bne     .L_259A4
@@ -203,7 +203,7 @@ func    fx02_draw_films
     lfs     f29, 0x94(r14)
     lfs     f30, 0x98(r14)
     lfs     f31, 0x9C(r14)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r18, 0xC(r17)
     addi    r3, r18, 0
     bl      mtx_rot_y
@@ -223,18 +223,18 @@ func    fx02_draw_films
 
 # The first film: one model a frame, ended by -1.
 # Used by fx02_draw_films.
-entry   D_125670
+entry   fx02_film_1
     .4byte  2679, 2682, 2675, 2677, 2671, 2673, 2667, 2669
     .4byte  -1
 
 # The same for a blow with 2, 5, 6 or 9 at 0x1A75 of the fighter.
 # Used by fx02_draw_films.
-entry   D_125694
+entry   fx02_film_1_low
     .4byte  3398, 3399, 3400, 3401, 3402, 3403, 3404, 3405
     .4byte  -1
 
 # The second film.
 # Used by fx02_draw_films.
-entry   D_1256B8
+entry   fx02_film_2
     .4byte  2645, 2644, 2643, 2641, 2659, 2655, 2651, 2647
     .4byte  -1, 0

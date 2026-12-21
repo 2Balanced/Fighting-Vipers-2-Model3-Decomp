@@ -2,19 +2,29 @@
 /* RODATA 0xB11E0 */
 #include "player.h"
 
-extern char D_276E24[], D_276E54[], D_276E84[], D_276EB4[], D_276EE4[], D_276F14[];
-extern char D_276F44[], D_276F74[], D_276FA4[], D_276FD4[], D_277004[], D_277034[];
-extern char D_277064[], D_277094[], D_2770C4[], D_2770F4[], D_277124[], D_277154[];
-extern char D_277184[], D_2771B4[], D_2771E4[], D_277214[], D_277244[], D_277274[];
-extern char D_2772A4[], D_2772D4[], D_277304[], D_277334[], D_277364[], D_277394[];
-extern char D_2773C4[], D_2773F4[], D_277604[], D_277634[], D_277664[], D_277694[];
-extern char D_2776C4[], D_2776F4[], D_277724[], D_277754[], D_277784[], D_2777B4[];
-extern char D_2777E4[], D_277814[], D_277844[], D_277874[], D_2778A4[], D_2778D4[];
-extern char D_277904[], D_277934[], D_277964[], D_277994[], D_2779C4[], D_2779F4[];
-extern char D_277A24[], D_277A54[], D_277A84[], D_277AB4[], D_277AE4[], D_277B14[];
-extern char D_277B44[], D_277B74[], D_277BA4[], D_277BD4[];
-extern Player *D_7511C, *D_75120;
-extern short D_279628;
+extern char loose_armor_upper_0[], loose_armor_lower_0[], loose_armor_upper_1[], loose_armor_lower_1[],
+    loose_armor_upper_2[], loose_armor_lower_2[];
+extern char loose_armor_upper_3[], loose_armor_lower_3[], loose_armor_upper_4[], loose_armor_lower_4[],
+    loose_armor_upper_5[], loose_armor_lower_5[];
+extern char loose_armor_upper_6[], loose_armor_lower_6[], loose_armor_upper_7[], loose_armor_lower_7[],
+    loose_armor_upper_8[], loose_armor_lower_8[];
+extern char loose_armor_upper_9[], loose_armor_lower_9[], loose_armor_upper_10[], loose_armor_lower_10[],
+    loose_armor_upper_11[], loose_armor_lower_11[];
+extern char loose_armor_upper_12[], loose_armor_lower_12[], loose_armor_upper_13[], loose_armor_lower_13[],
+    loose_armor_upper_14[], loose_armor_lower_14[];
+extern char loose_armor_upper_15[], loose_armor_lower_15[], lost_armor_upper_0[], lost_armor_lower_0[],
+    lost_armor_upper_1[], lost_armor_lower_1[];
+extern char lost_armor_upper_2[], lost_armor_lower_2[], lost_armor_upper_3[], lost_armor_lower_3[],
+    lost_armor_upper_4[], lost_armor_lower_4[];
+extern char lost_armor_upper_5[], lost_armor_lower_5[], lost_armor_upper_6[], lost_armor_lower_6[],
+    lost_armor_upper_7[], lost_armor_lower_7[];
+extern char lost_armor_upper_8[], lost_armor_lower_8[], lost_armor_upper_9[], lost_armor_lower_9[],
+    lost_armor_upper_10[], lost_armor_lower_10[];
+extern char lost_armor_upper_11[], lost_armor_lower_11[], lost_armor_upper_12[], lost_armor_lower_12[],
+    lost_armor_upper_13[], lost_armor_lower_13[];
+extern char lost_armor_upper_14[], lost_armor_lower_14[], lost_armor_upper_15[], lost_armor_lower_15[];
+extern Player *player0_ptr, *player1_ptr;
+extern short armor_glow_step;
 
 extern void copy_tile_colors(char *, int, int, int);
 
@@ -22,49 +32,69 @@ extern void copy_tile_colors(char *, int, int, int);
 void glow_armor_colors(void)
 {
     char *a[30] = {
-        D_276E24, D_276E84, D_276EE4, D_276F44, D_276FA4, D_277004,
-        D_277064, D_2770C4, D_277124, D_277184, D_2771E4, D_277244,
-        D_2772A4, D_277304, D_277364, D_2773C4, D_277364, D_277304,
-        D_2772A4, D_277244, D_2771E4, D_277184, D_277124, D_2770C4,
-        D_277064, D_277004, D_276FA4, D_276F44, D_276EE4, D_276E84,
+        loose_armor_upper_0, loose_armor_upper_1, loose_armor_upper_2, loose_armor_upper_3,
+        loose_armor_upper_4, loose_armor_upper_5,
+        loose_armor_upper_6, loose_armor_upper_7, loose_armor_upper_8, loose_armor_upper_9,
+        loose_armor_upper_10, loose_armor_upper_11,
+        loose_armor_upper_12, loose_armor_upper_13, loose_armor_upper_14, loose_armor_upper_15,
+        loose_armor_upper_14, loose_armor_upper_13,
+        loose_armor_upper_12, loose_armor_upper_11, loose_armor_upper_10, loose_armor_upper_9,
+        loose_armor_upper_8, loose_armor_upper_7,
+        loose_armor_upper_6, loose_armor_upper_5, loose_armor_upper_4, loose_armor_upper_3,
+        loose_armor_upper_2, loose_armor_upper_1,
     };
     char *b[30] = {
-        D_276E54, D_276EB4, D_276F14, D_276F74, D_276FD4, D_277034,
-        D_277094, D_2770F4, D_277154, D_2771B4, D_277214, D_277274,
-        D_2772D4, D_277334, D_277394, D_2773F4, D_277394, D_277334,
-        D_2772D4, D_277274, D_277214, D_2771B4, D_277154, D_2770F4,
-        D_277094, D_277034, D_276FD4, D_276F74, D_276F14, D_276EB4,
+        loose_armor_lower_0, loose_armor_lower_1, loose_armor_lower_2, loose_armor_lower_3,
+        loose_armor_lower_4, loose_armor_lower_5,
+        loose_armor_lower_6, loose_armor_lower_7, loose_armor_lower_8, loose_armor_lower_9,
+        loose_armor_lower_10, loose_armor_lower_11,
+        loose_armor_lower_12, loose_armor_lower_13, loose_armor_lower_14, loose_armor_lower_15,
+        loose_armor_lower_14, loose_armor_lower_13,
+        loose_armor_lower_12, loose_armor_lower_11, loose_armor_lower_10, loose_armor_lower_9,
+        loose_armor_lower_8, loose_armor_lower_7,
+        loose_armor_lower_6, loose_armor_lower_5, loose_armor_lower_4, loose_armor_lower_3,
+        loose_armor_lower_2, loose_armor_lower_1,
     };
     char *c[30] = {
-        D_277604, D_277664, D_2776C4, D_277724, D_277784, D_2777E4,
-        D_277844, D_2778A4, D_277904, D_277964, D_2779C4, D_277A24,
-        D_277A84, D_277AE4, D_277B44, D_277BA4, D_277B44, D_277AE4,
-        D_277A84, D_277A24, D_2779C4, D_277964, D_277904, D_2778A4,
-        D_277844, D_2777E4, D_277784, D_277724, D_2776C4, D_277664,
+        lost_armor_upper_0, lost_armor_upper_1, lost_armor_upper_2, lost_armor_upper_3, lost_armor_upper_4,
+        lost_armor_upper_5,
+        lost_armor_upper_6, lost_armor_upper_7, lost_armor_upper_8, lost_armor_upper_9, lost_armor_upper_10,
+        lost_armor_upper_11,
+        lost_armor_upper_12, lost_armor_upper_13, lost_armor_upper_14, lost_armor_upper_15,
+        lost_armor_upper_14, lost_armor_upper_13,
+        lost_armor_upper_12, lost_armor_upper_11, lost_armor_upper_10, lost_armor_upper_9, lost_armor_upper_8,
+        lost_armor_upper_7,
+        lost_armor_upper_6, lost_armor_upper_5, lost_armor_upper_4, lost_armor_upper_3, lost_armor_upper_2,
+        lost_armor_upper_1,
     };
     char *e[30] = {
-        D_277634, D_277694, D_2776F4, D_277754, D_2777B4, D_277814,
-        D_277874, D_2778D4, D_277934, D_277994, D_2779F4, D_277A54,
-        D_277AB4, D_277B14, D_277B74, D_277BD4, D_277B74, D_277B14,
-        D_277AB4, D_277A54, D_2779F4, D_277994, D_277934, D_2778D4,
-        D_277874, D_277814, D_2777B4, D_277754, D_2776F4, D_277694,
+        lost_armor_lower_0, lost_armor_lower_1, lost_armor_lower_2, lost_armor_lower_3, lost_armor_lower_4,
+        lost_armor_lower_5,
+        lost_armor_lower_6, lost_armor_lower_7, lost_armor_lower_8, lost_armor_lower_9, lost_armor_lower_10,
+        lost_armor_lower_11,
+        lost_armor_lower_12, lost_armor_lower_13, lost_armor_lower_14, lost_armor_lower_15,
+        lost_armor_lower_14, lost_armor_lower_13,
+        lost_armor_lower_12, lost_armor_lower_11, lost_armor_lower_10, lost_armor_lower_9, lost_armor_lower_8,
+        lost_armor_lower_7,
+        lost_armor_lower_6, lost_armor_lower_5, lost_armor_lower_4, lost_armor_lower_3, lost_armor_lower_2,
+        lost_armor_lower_1,
     };
     Player *p;
     int n;
 
-    p = D_7511C;
+    p = player0_ptr;
     if (p->armor_flag & 4)
         n = 2;
     else
         n = p->armor_flag & 1;
     switch (n) {
     case 1:
-        copy_tile_colors(a[D_279628], 1, 0, 0x14);
-        copy_tile_colors(a[D_279628], 2, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 1, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 2, 0, 0x14);
         break;
     case 2:
-        copy_tile_colors(c[D_279628], 1, 0, 0x14);
-        copy_tile_colors(c[D_279628], 2, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 1, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 2, 0, 0x14);
         break;
     }
     if (p->armor_flag & 8)
@@ -73,27 +103,27 @@ void glow_armor_colors(void)
         n = (p->armor_flag >> 1) & 1;
     switch (n) {
     case 1:
-        copy_tile_colors(b[D_279628], 1, 1, 0x14);
-        copy_tile_colors(b[D_279628], 2, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 1, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 2, 1, 0x14);
         break;
     case 2:
-        copy_tile_colors(e[D_279628], 1, 1, 0x14);
-        copy_tile_colors(e[D_279628], 2, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 1, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 2, 1, 0x14);
         break;
     }
-    p = D_75120;
+    p = player1_ptr;
     if (p->armor_flag & 4)
         n = 2;
     else
         n = p->armor_flag & 1;
     switch (n) {
     case 1:
-        copy_tile_colors(a[D_279628], 3, 0, 0x14);
-        copy_tile_colors(a[D_279628], 4, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 3, 0, 0x14);
+        copy_tile_colors(a[armor_glow_step], 4, 0, 0x14);
         break;
     case 2:
-        copy_tile_colors(c[D_279628], 3, 0, 0x14);
-        copy_tile_colors(c[D_279628], 4, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 3, 0, 0x14);
+        copy_tile_colors(c[armor_glow_step], 4, 0, 0x14);
         break;
     }
     if (p->armor_flag & 8)
@@ -102,17 +132,17 @@ void glow_armor_colors(void)
         n = (p->armor_flag >> 1) & 1;
     switch (n) {
     case 1:
-        copy_tile_colors(b[D_279628], 3, 1, 0x14);
-        copy_tile_colors(b[D_279628], 4, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 3, 1, 0x14);
+        copy_tile_colors(b[armor_glow_step], 4, 1, 0x14);
         break;
     case 2:
-        copy_tile_colors(e[D_279628], 3, 1, 0x14);
-        copy_tile_colors(e[D_279628], 4, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 3, 1, 0x14);
+        copy_tile_colors(e[armor_glow_step], 4, 1, 0x14);
         break;
     }
-    D_279628++;
-    if (D_279628 > 0x1D)
-        D_279628 = 0;
+    armor_glow_step++;
+    if (armor_glow_step > 0x1D)
+        armor_glow_step = 0;
 }
 
 /* The step after n of the thirty in which the body figure glows. Nothing calls it. */

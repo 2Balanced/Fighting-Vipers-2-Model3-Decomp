@@ -8,7 +8,7 @@ typedef struct {
     char *text;                         /* 0x4 */
 } TextLine;                             /* 0x8 */
 
-/* A line of the menu of the test mode (D_B2960). */
+/* A line of the menu of the test mode (test_menu_lines). */
 typedef struct {
     signed char x;                      /* 0x0 */
     signed char y;                      /* 0x1 */
@@ -16,7 +16,7 @@ typedef struct {
     short next;                         /* 0x8 the page it leads to, -1 ends the test mode */
 } MenuLine;                             /* 0xC */
 
-/* Where a page shows whether a button is pressed (D_B2BFC). */
+/* Where a page shows whether a button is pressed (input_test_switches). */
 typedef struct {
     signed char x;                      /* 0x0 */
     signed char y;                      /* 0x1 */

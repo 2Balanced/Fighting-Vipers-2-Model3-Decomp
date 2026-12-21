@@ -1,10 +1,10 @@
 /* FUNC 0x6D2F8 0x6C */
-extern short D_120540;
+extern short energy_1p;
 
 /* The energy of the fighters in play against the computer: 160 to 360. */
 void change_energy_1p(signed char d)
 {
-    short v = D_120540;
+    short v = energy_1p;
 
     if (d) {
         v += 10;
@@ -15,5 +15,5 @@ void change_energy_1p(signed char d)
         if (v <= 0x9F)
             v = 0x168;
     }
-    D_120540 = v;
+    energy_1p = v;
 }

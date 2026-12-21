@@ -8,11 +8,8 @@
     .section .rodata
 
 # The stages by number.
-entry   D_8D118
+entry   stage_records
     .4byte  D_7516C                                         # 0 TEST
-
-# Used by game_main.
-entry   D_8D11C
     .4byte  D_751DC, D_7524C, D_752BC, D_7532C, D_7539C, D_7540C
     .4byte  D_7547C, D_754EC, D_7555C, D_755CC, D_7563C, D_756AC
     .4byte  D_7571C, D_7578C, D_757FC, D_7586C, D_758DC, D_7594C

@@ -2,21 +2,21 @@
 /* The bones that hang on each bone
 
    skeletons.c points here; each list ends where the bone's count says. Before the lists how
-   fast and how far the head, the chest, hands and feet give way when something touches them
-   (foot_give_way); behind them numbers of the loader of textures, which the debug window TEX
-   shows. */
+   far hands and feet give way at most when something touches them, and how fast they come back
+   (foot_give_way); the limits for the head and the chest are only shown in a debug window.
+   Behind the lists numbers of the loader of textures, which the debug window TEX shows. */
 
-float D_274FF0 = 0.9;
+float sink_speed_back = 0.9;
 
 float D_274FF4 = 0.8;
 
-float D_274FF8 = 0.2;
+float sink_kao_max = 0.2;
 
-float D_274FFC = 0.2;
+float sink_mune_max = 0.2;
 
-float D_275000 = 0.15;
+float sink_te_max = 0.15;
 
-float D_275004 = 0.25;
+float sink_asi_max = 0.25;
 
 unsigned char D_275008[] = {1, 0, 0, 0};
 
@@ -106,14 +106,14 @@ unsigned char D_2750B0[] = {59, 0, 0, 0};
 
 unsigned char D_2750B4[] = {60, 0, 0, 0};
 
-int D_2750B8 = 0;
+int tex_send_flag = 0;
 
-int D_2750BC = 0;
+int lzss_retry = 0;
 
-int D_2750C0 = 0;
+int lzss_running = 0;
 
-int D_2750C4 = 0;
+int lzss_miss = 0;
 
-int D_2750C8 = 0;
+int dma_miss = 0;
 
-int D_2750CC = 0;
+int dma_vwait = 0;

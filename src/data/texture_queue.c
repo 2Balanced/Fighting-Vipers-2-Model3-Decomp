@@ -4,12 +4,12 @@
    The debug window TEX shows them: the most pieces unpacked in one frame, the queue being
    worked on (99 for none), time, runs, and whether a piece is on its way to the board. */
 
-int D_2750D4 = 0;
+int lzss_max_comp = 0;
 
-int D_2750D8 = 99;
+int texture_retry_queue = 99;
 
-int D_2750DC = 0;
+int dma_time = 0;
 
-int D_2750E0 = 0;
+int tex_exec_count = 0;
 
-int D_2750E4 = 0;
+int tex_trans = 0;

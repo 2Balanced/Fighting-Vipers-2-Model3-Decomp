@@ -1,7 +1,7 @@
 /* FUNC 0x5655C 0x250 */
 /* The decoder of Okumura's LZSS.C, made to stop after a time slice and go on
    in the next call; after it a small function for the RAM objects. */
-extern int D_2750BC, D_2750C0, D_2750C4;
+extern int lzss_retry, lzss_running, lzss_miss;
 extern unsigned char lzss_window[];
 extern unsigned char *lzss_src, *lzss_dst, *ramobj_dma_end, ramobj_dma_list[];
 extern int lzss_left, lzss_ring_pos;
@@ -17,8 +17,8 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
     unsigned int i, flags;
     int r;
 
-    D_2750C0 = 1;
-    if (D_2750BC == 0) {
+    lzss_running = 1;
+    if (lzss_retry == 0) {
         n++;
         src++;
         dst++;
@@ -65,13 +65,13 @@ void lzss_unpack(unsigned char *src, int n, unsigned char *dst)
         lzss_dst = dst;
         lzss_flags = flags;
         lzss_ring_pos = r;
-        D_2750C0 = 0;
-        D_2750BC = 1;
-        D_2750C4++;
+        lzss_running = 0;
+        lzss_retry = 1;
+        lzss_miss++;
         return;
     }
-    D_2750C0 = 0;
-    D_2750BC = 0;
+    lzss_running = 0;
+    lzss_retry = 0;
 }
 
 /* Empties the list of RAM objects for the DMA. Nothing calls it: ramobj and ramobj_step (src/asm/parts.s)

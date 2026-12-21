@@ -10,7 +10,7 @@ register Player *g asm("r14");
 
 extern unsigned char round_end, sko_state;
 extern int debug_switches;
-extern Burst *D_872C8[];
+extern Burst *armor_bursts[];
 extern void mtx_push(void), mtx_pop(void);
 extern void mtx_translate(float, float, float);
 extern void mtx_rot_y_back(int), pmg_draw_model(int);
@@ -28,8 +28,8 @@ void armor_draw_burst(void)
     if (g->burst == 0)
         return;
     i = g->burst_frame;
-    a = D_872C8[g->no]->models1[i];
-    b = D_872C8[g->no]->models2[i];
+    a = armor_bursts[g->no]->models1[i];
+    b = armor_bursts[g->no]->models2[i];
     x = g->burst_pos.x;
     y = g->burst_pos.y;
     z = g->burst_pos.z;

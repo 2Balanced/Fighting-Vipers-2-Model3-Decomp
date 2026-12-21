@@ -78,7 +78,7 @@ extern void act_hurt_51();
 
 /* For each number the routine that starts it and the one that runs every frame, with the program's own
    name for it (act_name in its debug window). */
-const Action D_A17D0[] = {
+const Action actions[] = {
     {start_action, act_motion},                     /* 0 MOTION */
     {start_stand, act_stand},                       /* 1 KAMAE */
     {start_walk, act_crouch},                       /* 2 SYAGAMI */
@@ -135,7 +135,7 @@ const Action D_A17D0[] = {
 
 /* How a fighter comes off a wall, by kind: the share of the speed that is left, how many frames
    longer it stays in the air (-1: it drops at once), and a motion that nothing reads. */
-const WallJump D_A1970[] = {
+const WallJump wall_jumps[] = {
     {1.0, 0, 1226 /* TA_JUMP_SAN */},
     {1.3, 0, 1226 /* TA_JUMP_SAN */},
     {0.2, 0, 1226 /* TA_JUMP_SAN */},
@@ -160,7 +160,7 @@ const unsigned short D_A19F0[] = {
     16384, 16384,
 };
 
-/* Not used: like D_A14C4 (turns.c) with other limits. */
+/* Not used: like nearest_quarter (turns.c) with other limits. */
 const unsigned char D_A1A10[] = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0};
 
 /* Not used: the four directions as angles. */
@@ -168,7 +168,7 @@ const unsigned short D_A1A20[] = {0, 16384, 32768, 49152};
 
 /* The walls a fighter has behind it, by the upper four bits of its direction: 1, 2, 4 and 8 are
    walls 0 to 3. */
-const unsigned char D_A1A28[] = {4, 4, 12, 8, 8, 8, 9, 1, 1, 1, 3, 2, 2, 2, 6, 4};
+const unsigned char walls_behind[] = {4, 4, 12, 8, 8, 8, 9, 1, 1, 1, 3, 2, 2, 2, 6, 4};
 
 /* The walls a fighter is near to, by their four bits, for the debug windows. */
 char *D_27499C[] = {

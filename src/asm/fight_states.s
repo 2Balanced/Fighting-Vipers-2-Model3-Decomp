@@ -27,8 +27,8 @@ func    fight_states_after_round
     getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_D7A4
-    getw    r3, D_75128
-    getw    r4, D_75158
+    getw    r3, replay_ptr
+    getw    r4, record_ptr
     li      r0, 68
     li      r5, 52
     add     r3, r3, r0
@@ -56,27 +56,27 @@ func    fight_states_after_round
     cmplwi  r5, 2
     bne     .L_D7FC
 .L_D7A4:
-    obj_off D_75118
-    obj_off D_75110
-    obj_off D_75114
+    obj_off control_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
     li      r3, 1
     putb    r3, D_581505
     setb    sub_mode_request, 16            # REPLAY_DSP
     b       .L_D974
 .L_D7FC:
-    obj_off D_75118
-    obj_off D_7511C
-    obj_off D_75120
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_75124
-    obj_start D_75128, replay
+    obj_off control_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off coli_ptr
+    obj_start replay_ptr, replay
     li      r3, 0
     putb    r3, replay_done
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     li      r4, 38
     stb     r4, 0xE2(r5)                    # PROTO2_INIT
-    getw    r3, D_7512C
+    getw    r3, game_disp_ptr
     lis     r0, 0x200
     stw     r0, 0x50(r3)
     li      r6, 640
@@ -94,7 +94,7 @@ entry   lbl_D8E4                            # fight state 16: REPLAY_DSP
     getw    r3, debug_switches
     btst    r3, 29
     bne     .L_D94C
-    getw    r5, D_75128
+    getw    r5, replay_ptr
     lwz     r3, 4(r5)
     addr    r4, replay_play_frame
     cmpw    r3, r4
@@ -111,7 +111,7 @@ entry   lbl_D8E4                            # fight state 16: REPLAY_DSP
 .L_D950:
     li      r3, 1
     putb    r3, fx_clear_asked
-    getw    r4, D_75128
+    getw    r4, replay_ptr
     lwz     r3, 0(r4)
     ori     r3, r3, 0x2
     stw     r3, 0(r4)
@@ -141,12 +141,12 @@ entry   lbl_D98C                            # fight state 17: VIC_INT
     getb    r3, match_winner
     cmpwi   r3, 0
     beq     .L_DA0C
-    obj_off D_7511C
+    obj_off player0_ptr
     b       .L_DA20
 .L_DA0C:
-    obj_off D_75120
+    obj_off player1_ptr
 .L_DA20:
-    obj_off D_75124
+    obj_off coli_ptr
     getb    r3, round_end
     cmpwi   r3, 3
     beq     .L_DA48
@@ -184,7 +184,7 @@ entry   lbl_D98C                            # fight state 17: VIC_INT
     bl      start_defeat_scene
     li      r4, 16
 .L_DAD8:
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     stb     r4, 0xE2(r3)
     li32    r3, sd_BGM_OFF
     bl      sound_play_game
@@ -232,14 +232,14 @@ entry   lbl_DB48                            # fight state 19: NEXT_PROG_SEL
 .L_DBD0:
     getb    r3, who_came_back
     putb    r3, who_came_back_before
-    addr    r3, D_120520
+    addr    r3, bookkeep_assignment
     lbz     r4, 0x38(r3)
     cmplwi  r4, 0
     bne     .L_DD60
     getb    r4, last_player
     cmplwi  r4, 1
     beq     .L_DC2C
-    getw    r4, D_75108
+    getw    r4, entry1_ptr
     lwz     r5, 0(r4)
     rlwinm  r5, r5, 0, ~0x2
     stw     r5, 0(r4)
@@ -249,7 +249,7 @@ entry   lbl_DB48                            # fight state 19: NEXT_PROG_SEL
     addi    r3, r3, -1
     b       .L_DC50
 .L_DC2C:
-    getw    r4, D_7510C
+    getw    r4, entry2_ptr
     lwz     r5, 0(r4)
     rlwinm  r5, r5, 0, ~0x2
     stw     r5, 0(r4)
@@ -324,7 +324,8 @@ func    add_match_time
 # the fight then begins again, else it is OVER; between two players the loser may come back into
 # SEL, or the winner goes on alone. Punch, kick or guard shorten the wait. INTRUDE stops
 # everything for 96 frames, then comes SEL. ENDING and NAME are run in C. OVER lasts 192 frames,
-# then comes ADV; RESULT 320, then comes NAME. TEST runs the screen sub_mode_request by D_245D4.
+# then comes ADV; RESULT 320, then comes NAME. TEST runs the screen sub_mode_request by
+# test_sub_mode_jumps.
 func    post_match_main_states
     li32    r3, sd_Continue
     bl      sound_play_game
@@ -349,7 +350,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     putw    r3, vipers_point
     putw    r3, vipers_rank
     rlwinm  r10, r10, 0, ~0x20000000
-    getw    r8, D_75108
+    getw    r8, entry1_ptr
     b       .L_DE70
 .L_DE40:
     bne     cr1, .L_DF14
@@ -359,7 +360,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     putw    r3, vipers_point
     putw    r3, vipers_rank
     rlwinm  r10, r10, 0, ~0x10000000
-    getw    r8, D_7510C
+    getw    r8, entry2_ptr
     b       .L_DE70
 .L_DE70:
     li32    r3, sd_ALL_SOUND_OFF
@@ -402,7 +403,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     oris    r10, r10, 0x100
     getb    r3, who_came_back
     addi    r3, r3, 1
-    getw    r8, D_75108
+    getw    r8, entry1_ptr
     b       .L_DF68
 .L_DF48:
     btst    r10, 28
@@ -410,7 +411,7 @@ entry   lbl_DDF8                            # state 9: CONTINUE_DSP
     oris    r10, r10, 0x80
     getb    r3, who_came_back
     addi    r3, r3, 2
-    getw    r8, D_7510C
+    getw    r8, entry2_ptr
 .L_DF68:
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
@@ -441,27 +442,27 @@ entry   lbl_DFF0                            # state 10: INTRUDE_INT
     bl      sound_play_game
     li32    r3, sd_Glass1e_22
     bl      sound_play_game
-    getw    r12, D_7511C
+    getw    r12, player0_ptr
     bl      player
-    getw    r12, D_75120
+    getw    r12, player1_ptr
     bl      player
     li      r3, 0
     putb    r3, sko_state
     putb    r3, sko_image_on
     putb    r3, fade_from_white_on
-    obj_off D_75118
-    obj_off D_75124
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_7511C
-    obj_off D_75120
-    obj_off D_75128
-    obj_off D_75158
-    getw    r3, D_7512C
+    obj_off control_ptr
+    obj_off coli_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
+    obj_off replay_ptr
+    obj_off record_ptr
+    getw    r3, game_disp_ptr
     lis     r0, 0x800
     stw     r0, 0x50(r3)
     bl      camera_reset
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 0
     stb     r4, 0xE2(r3)
     setw    mode_timer, 96
@@ -473,21 +474,21 @@ entry   lbl_E120                            # state 11: INTRUDE_DSP
     bc      13, 1, lbl_AC64
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
-    getw    r3, D_7512C
+    getw    r3, game_disp_ptr
     lis     r0, 0x1000
     stw     r0, 0x50(r3)
     setb    mode_request, 4
     b       lbl_AC64
     # State 12: stops everything, starts the ending
 entry   lbl_E15C                            # state 12: ENDING_INT
-    obj_off D_75118
-    obj_off D_7511C
-    obj_off D_75120
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_75124
+    obj_off control_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off coli_ptr
     bl      clear_text_layer
-    obj_off D_7515C
+    obj_off camera_ptr
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
     li      r3, 0
@@ -495,7 +496,7 @@ entry   lbl_E15C                            # state 12: ENDING_INT
     putw    r3, fog_g
     putw    r3, fog_b
     setw    mode_timer, 320
-    getw    r3, D_7512C
+    getw    r3, game_disp_ptr
     lis     r0, 0x2400
     stw     r0, 0x50(r3)
     bl      wait_ending_colors
@@ -519,9 +520,9 @@ entry   lbl_E278                            # state 14: NAME_INT
     li32    r3, sd_NonstopBass
     bl      sound_play_game
     bl      name_entry_check
-    getw    r12, D_7511C
+    getw    r12, player0_ptr
     bl      player
-    getw    r12, D_75120
+    getw    r12, player1_ptr
     bl      player
     li      r3, 0
     stw     r3, 0x5DC0(r14)
@@ -542,8 +543,8 @@ entry   lbl_E2CC                            # state 15: NAME_DSP
     # State 18: game over, 192 frames
 entry   lbl_E2F0                            # state 18: OVER_INT
     bl      count_game_over
-    obj_off D_75110
-    obj_off D_75114
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
     bl      add_rank_points_end
     getb    r3, continue_count
     cmpwi   r3, 0
@@ -579,7 +580,7 @@ entry   lbl_E3B0                            # state 19: OVER_DSP
     cmpwi   r3, 0
     bc      13, 1, lbl_AC64
     setb    who_plays, 0
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 40
     stb     r4, 0xE2(r3)
     getw    r3, game_flags
@@ -590,12 +591,12 @@ entry   lbl_E3B0                            # state 19: OVER_DSP
     b       lbl_AC64
     # States 16, 17 and 22: stop the fighters, 320 frames for the result
 entry   lbl_E418                            # state 16: RANKING_INT, state 17: RANKING_DSP, state 22: RESULT_INT
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_7511C
-    obj_off D_75120
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
     setw    mode_timer, 320
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 32
     stb     r4, 0xE2(r3)
     addb    mode_request, 1
@@ -614,25 +615,25 @@ entry   lbl_E4BC                            # state 20: TEST_INT
     putb    r3, load_for_demo
     li      r3, 10
     putb    r3, smooth_wait
-    addr    r3, D_11F024
+    addr    r3, bookkeep
     li      r4, 255
     stb     r4, 0x4A(r3)
-    obj_off D_75118
-    obj_off D_75124
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_75108
-    obj_off D_7510C
-    obj_off D_75128
-    obj_off D_75158
-    obj_off D_75140
-    obj_off D_75144
-    getw    r3, D_7515C
+    obj_off control_ptr
+    obj_off coli_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off entry1_ptr
+    obj_off entry2_ptr
+    obj_off replay_ptr
+    obj_off record_ptr
+    obj_off cloth0_ptr
+    obj_off cloth1_ptr
+    getw    r3, camera_ptr
     li      r0, 5
     stb     r0, 0xE2(r3)
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r4, 0
     lwz     r5, 0(r3)
     li      r5, 1
@@ -677,7 +678,7 @@ entry   lbl_E6BC                            # state 21: TEST_DSP
     lis     r2, 0x8000
     srw     r9, r2, r10
     putw    r9, sub_mode_mask
-    jumptab r10, D_245D4
+    jumptab r10, test_sub_mode_jumps
 entry   lbl_E6F4
     getb    r10, sub_mode_request
     cmpwi   r10, 32
@@ -717,12 +718,12 @@ func    survival_next_match
     beq     .L_E848
     cmpwi   r3, 1
     beq     .L_E798
-    getw    r3, D_7511C
-    getw    r4, D_75120
+    getw    r3, player0_ptr
+    getw    r4, player1_ptr
     b       .L_E7A8
 .L_E798:
-    getw    r3, D_75120
-    getw    r4, D_7511C
+    getw    r3, player1_ptr
+    getw    r4, player0_ptr
 .L_E7A8:
     lwz     r0, 0(r3)
     rlwinm  r0, r0, 0, 0xFFFFFFFE           # event
@@ -731,11 +732,11 @@ func    survival_next_match
     stfs    f1, 0x10(r4)
     stfs    f1, 0x14(r4)
     stfs    f1, 0x18(r4)
-    obj_off D_75118
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_75124
-    getw    r5, D_7515C
+    obj_off control_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off coli_ptr
+    getw    r5, camera_ptr
     li      r4, 14
     stb     r4, 0xE2(r5)                    # VIC_INIT
     li      r3, 10

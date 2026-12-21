@@ -11,15 +11,15 @@
 
     .text
 
-# Checks the sum of every ROM in the list D_110050 against the right ones at 0xFFFFFF80 and keeps
-# the sums it found, halfwords, after D_110000.
+# Checks the sum of every ROM in the list rom_tests against the right ones at 0xFFFFFF80 and keeps
+# the sums it found, halfwords, after rom_sums_found.
 func    test_roms
     enter
     push    r16, r17, r18, r19
-    addr    r19, D_110000
+    addr    r19, rom_sums_found
     bl      map_crom_all
-    getw    r16, D_1101E0
-    addr    r17, D_110050
+    getw    r16, rom_test_count
+    addr    r17, rom_tests
     li32    r18, -130
 .L_1584:
     mr      r3, r17
@@ -72,10 +72,10 @@ func    test_rom
 .L_1654:
     cmpw    r17, r3
     beq     .L_1668
-    getw    r4, D_110480
+    getw    r4, bad_text
     b       .L_1670
 .L_1668:
-    getw    r4, D_11047C
+    getw    r4, good_text
 .L_1670:
     mr      r19, r3
     li      r5, 28
@@ -108,9 +108,9 @@ func    map_crom
     blr
 
 # CRC-16 over every fourth halfword, since four ROMs lie side by side. r3: the sum so far; r4:
-# start; r5: count. Table: D_110554.
+# start; r5: count. Table: crc_table.
 func    crc_rom
-    addr    r9, D_110554
+    addr    r9, crc_table
 .L_1700:
     lhz     r8, 0(r4)
     rlwinm  r7, r8, 0, 0xFF
@@ -133,7 +133,8 @@ func    crc_rom
     andi.   r3, r3, 0xFFFF
     blr
 
-# Tests every RAM area of the list D_1101E4, or of D_110238 on boards with the PCI bridge MPC106.
+# Tests every RAM area of the list ram_tests, or of ram_tests_mpc106 on boards with the PCI bridge
+# MPC106.
 func    test_rams
     push    r16, r17, r18, r19
     push    r20
@@ -146,11 +147,11 @@ func    test_rams
     lwz     r3, 0x84(0)
     srwi    r3, r3, 16
     cmplwi  r3, 2
-    getw    r17, D_110234
-    addr    r18, D_1101E4
+    getw    r17, ram_test_count
+    addr    r18, ram_tests
     bne     .L_17BC
-    getw    r17, D_110288
-    addr    r18, D_110238
+    getw    r17, ram_test_count_mpc106
+    addr    r18, ram_tests_mpc106
 .L_17BC:
     addi    r3, r18, 0
     bl      test_ram
@@ -235,10 +236,10 @@ func    test_ram
     bne-    .L_18B0
     b       .L_191C
 .L_1910:
-    getw    r5, D_110480
+    getw    r5, bad_text
     b       .L_1924
 .L_191C:
-    getw    r5, D_11047C
+    getw    r5, good_text
 .L_1924:
     li      r3, 50
     lbz     r4, 1(r16)
@@ -252,8 +253,8 @@ func    input_test_old
     push    r16, r17, r18, r19
     bl      read_adc
     bl      read_switches
-    getw    r16, D_1102F0
-    addr    r17, D_110290
+    getw    r16, volume_line_count_old
+    addr    r17, volume_lines_old
 .L_1980:
     lbz     r3, 0(r17)
     lbz     r4, 1(r17)
@@ -262,8 +263,8 @@ func    input_test_old
     addi    r17, r17, 12
     addic.  r16, r16, -1
     bne-    .L_1980
-    getw    r16, D_110404
-    addr    r17, D_1102F4
+    getw    r16, switch_line_count_old
+    addr    r17, switch_lines_old
     getw    r18, irq_buttons
     getb    r19, board_switches
 .L_19BC:
@@ -281,10 +282,10 @@ func    input_test_old
     rlwnm.  r2, r19, r5, 0x80000000
     beq     .L_19F8
 .L_19EC:
-    getw    r8, D_110484
+    getw    r8, on_text_old
     b       .L_1A00
 .L_19F8:
-    getw    r8, D_110488
+    getw    r8, off_text_old
 .L_1A00:
     addi    r17, r17, 8
     addic.  r16, r16, -1
@@ -292,29 +293,29 @@ func    input_test_old
     getb    r3, dma_unit_flags
     btst    r3, 4
     beq     .L_1A28
-    getw    r7, D_110490
+    getw    r7, eeprom_bad_text_old
     b       .L_1A30
 .L_1A28:
-    getw    r7, D_11048C
+    getw    r7, eeprom_good_text_old
 .L_1A30:
     pop     r16, r17, r18, r19
     return
 
 # Checks the video ROMs (test_rom_checksums): their sums against the right ones at 0xFFFFFFC0,
-# with the names D_110434. Where the test once asked what to do it takes the answers from the
-# start of D_1104BC.
+# with the names vrom_names. Where the test once asked what to do it takes the answers from the
+# start of test_menu_answers.
 func    test_vroms
     enter
     li      r3, 0
     putw    r3, test_list_pos
     li32    r3, -64
-    addr    r4, D_110434
+    addr    r4, vrom_names
     ccall   test_rom_checksums
     return
 
 # Tests the memories of the graphics board one after another: the culling memory, polygons, depth
 # buffers, video memory, textures (memory_test_menu). What was a menu takes its answers from
-# D_1104BC now, from the third on.
+# test_menu_answers now, from the third on.
 func    test_memories
     enter
     li      r3, 2
@@ -390,8 +391,8 @@ func    sound_rom_test_old
     enter
     push    r16, r17, r18, r19
     bl      sound_rom_sums
-    getw    r16, D_110430
-    addr    r17, D_110408
+    getw    r16, sound_rom_count
+    addr    r17, sound_rom_lines_old
     li32    r18, -34
     addr    r19, sound_queue_data-2
 .L_1C48:
@@ -402,10 +403,10 @@ func    sound_rom_test_old
     lhzu    r4, 2(r19)
     cmpw    r4, r3
     beq     .L_1C70
-    getw    r5, D_110478
+    getw    r5, sound_rom_bad_text
     b       .L_1C78
 .L_1C70:
-    getw    r5, D_110474
+    getw    r5, sound_rom_good_text
 .L_1C78:
     addi    r17, r17, 8
     addic.  r16, r16, -1
@@ -491,11 +492,11 @@ func    old_number_text
     .data
 
 # Used by test_roms.
-entry   D_110000
+entry   rom_sums_found
     .space  80
 
 # Used by test_roms.
-entry   D_110050
+entry   rom_tests
     .2byte  2569, 6; .4byte  D_874FE, 0xFF000000, 0x00100000, 0x00000000
     .2byte  2570, 4; .4byte  D_87514, 0xFF000000, 0x00100000, 0x00000000
     .2byte  2571, 2; .4byte  D_8752C, 0xFF000000, 0x00100000, 0x00000000
@@ -517,32 +518,32 @@ entry   D_110050
     .2byte  2587, -254; .4byte  D_876AC, 0xFF800000, 0x0007FFF0, 0x00000000
     .2byte  2588, -256; .4byte  D_876C4, 0xFF800000, 0x0007FFF0, 0x00000000
 
-entry   D_1101E0
+entry   rom_test_count
     .4byte  20
 
 # Used by test_rams.
-entry   D_1101E4
+entry   ram_tests
     .2byte  2569, 0; .4byte  D_876DC; .2byte  0, 0, 7, -16384, -1, -1
     .2byte  2570, 0; .4byte  D_876F8; .2byte  -500, 0, 0, -32768, -1, 0
     .2byte  2571, 0; .4byte  D_87714; .2byte  -3840, 0, 4, 0, -1, -1
     .2byte  2572, 0; .4byte  D_87738; .2byte  -3824, 0, 0, -32768, -1, 0
 
-entry   D_110234
+entry   ram_test_count
     .4byte  4
 
 # Used by test_rams.
-entry   D_110238
+entry   ram_tests_mpc106
     .2byte  2569, 0; .4byte  D_87754; .2byte  0, 0, 29, 0, -1, -1
     .2byte  2570, 0; .4byte  D_8777C; .2byte  -500, 0, 0, -32768, -1, 0
     .2byte  2571, 0; .4byte  D_87798; .2byte  -3840, 0, 4, 0, -1, -1
     .2byte  2572, 0; .4byte  D_877BC; .2byte  -3824, 0, 0, -32768, -1, 0
 
 # Used by test_rams.
-entry   D_110288
+entry   ram_test_count_mpc106
     .4byte  4, 0x1234567
 
 # Used by input_test_old.
-entry   D_110290
+entry   volume_lines_old
     .byte   44, 3, 0, 0; .4byte  D_877D8, vol0
     .byte   44, 5, 0, 0; .4byte  D_877E4, vol1
     .byte   44, 7, 0, 0; .4byte  D_877F0, vol2
@@ -552,11 +553,11 @@ entry   D_110290
     .byte   44, 15, 0, 0; .4byte  D_87820, vol6
     .byte   44, 17, 0, 0; .4byte  D_8782C, vol7
 
-entry   D_1102F0
+entry   volume_line_count_old
     .4byte  8
 
 # Used by input_test_old.
-entry   D_1102F4
+entry   switch_lines_old
     .byte   4, 3, 31, 0; .4byte  D_87838; .byte   4, 5, 30, 0; .4byte  D_87848
     .byte   4, 7, 29, 0; .4byte  D_87858; .byte   4, 9, 28, 0; .4byte  D_87868
     .byte   4, 11, 27, 0; .4byte  D_87878; .byte   4, 13, 26, 0; .4byte  D_87888
@@ -575,80 +576,80 @@ entry   D_1102F4
     .byte   24, 11, 28, 1; .4byte  D_87A18; .byte   24, 13, 29, 1; .4byte  D_87A28
     .byte   24, 15, 30, 1; .4byte  D_87A38; .byte   24, 17, 31, 1; .4byte  D_87A48
 
-entry   D_110404
+entry   switch_line_count_old
     .4byte  34
 
 # Used by sound_rom_test_old.
-entry   D_110408
+entry   sound_rom_lines_old
     .byte   20, 3, 0, 0; .4byte  D_87A58
     .byte   20, 5, 0, 0; .4byte  D_87A70
     .byte   20, 7, 0, 0; .4byte  D_87A88
     .byte   20, 9, 0, 0; .4byte  D_87AA0
     .byte   20, 11, 0, 0; .4byte  D_87AB8
 
-entry   D_110430
+entry   sound_rom_count
     .4byte  5
 
 # Used by test_vroms.
-entry   D_110434
+entry   vrom_names
     .4byte  D_87AD0, D_87AE8, D_87B00, D_87B18, D_87B30, D_87B48
     .4byte  D_87B60, D_87B78, D_87B90, D_87BA8, D_87BC0, D_87BD8
     .4byte  D_87BF0, D_87C08, D_87C20, D_87C38
 
-entry   D_110474
+entry   sound_rom_good_text
     .4byte  D_87C50
 
-entry   D_110478
+entry   sound_rom_bad_text
     .4byte  D_87C58
 
-entry   D_11047C
+entry   good_text
     .4byte  D_87C60
 
-entry   D_110480
+entry   bad_text
     .4byte  D_87C68
 
-entry   D_110484
+entry   on_text_old
     .4byte  D_87C70
 
-entry   D_110488
+entry   off_text_old
     .4byte  D_87C74
 
-entry   D_11048C
+entry   eeprom_good_text_old
     .4byte  D_87C78
 
 # Used by input_test_old.
-entry   D_110490
+entry   eeprom_bad_text_old
     .4byte  D_87C84, D_87C90
 
-entry   D_110498
+entry   culling_chips_text
     .4byte  D_87C9C
 
-entry   D_11049C
+entry   polygon_chips_text
     .4byte  D_87CC0
 
-entry   D_1104A0
+entry   polygon_fifo_chips_text
     .4byte  D_87CDC
 
-entry   D_1104A4
+entry   depth_chips_text
     .4byte  D_87CF4
 
-entry   D_1104A8
+entry   video_chips_text
     .4byte  D_87D14
 
-entry   D_1104AC
+entry   texture_00_chips_text
     .4byte  D_87D30
 
-entry   D_1104B0
+entry   texture_01_chips_text
     .4byte  D_87D70
 
-entry   D_1104B4
+entry   texture_10_chips_text
     .4byte  D_87DAC
 
-entry   D_1104B8
+entry   texture_11_chips_text
     .4byte  D_87DEC
 
 # Used by next_test_value.
-entry   D_1104BC
+entry   test_menu_answers
     .4byte  0, 17, 0, 0, 0, 3, 3, 1
     .4byte  0, 3, 2, 0, 3, 3, 0, 3
     .4byte  4, 0, 3, 5, 0, 3, 6, 0
@@ -656,7 +657,7 @@ entry   D_1104BC
     .4byte  0, 3, 10, 0, 3, 11
 
 # Used by crc_rom.
-entry   D_110554
+entry   crc_table
     .2byte  0, 4129, 8258, 12387, 16516, 20645, 24774, 28903, -32504, -28375, -24246, -20117
     .2byte  -15988, -11859, -7730, -3601, 4657, 528, 12915, 8786, 21173, 17044, 29431, 25302
     .2byte  -27847, -31976, -19589, -23718, -11331, -15460, -3073, -7202, 9314, 13379, 1056, 5121

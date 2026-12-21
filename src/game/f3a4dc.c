@@ -11,11 +11,11 @@ extern int value_get_int(char *, int *, unsigned int),
 extern float value_get_float(char *, int *, unsigned int);
 
 /* The formats of numbers, by the way a line shows its value (shown). */
-char *D_27431C[] = {
+char *window_value_formats[] = {
     "%13.4f", "%13.8f", "%8d", "%8d", "%8x", "%08x", "%8X", "%08X", "", "", "", "", "",
 };
 
-char *D_274350[] = {"OFF", "ON "};
+char *window_bit_names[] = {"OFF", "ON "};
 
 /* Puts a line's name and value into the text p. */
 void window_draw_line(WindowLine *it, int no, char *p, int w, int q, int len)
@@ -27,7 +27,7 @@ void window_draw_line(WindowLine *it, int no, char *p, int w, int q, int len)
 
     d = p + len + 3;
     str_ncopy(p + 2, it->name, len);
-    fmt = D_27431C[it->shown];
+    fmt = window_value_formats[it->shown];
     switch (it->shown) {
     case 0:
     case 1:
@@ -88,7 +88,7 @@ void window_draw_line(WindowLine *it, int no, char *p, int w, int q, int len)
         str_ncopy(d, s, n);
         break;
     case 14:
-        str_ncopy(d, D_274350[value_get_bit(it->data, (int *)q, it->type, it->bound)], 3);
+        str_ncopy(d, window_bit_names[value_get_bit(it->data, (int *)q, it->type, it->bound)], 3);
         break;
     case 15:
         switch (it->mode) {

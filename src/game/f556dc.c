@@ -5,7 +5,7 @@
 
 register Player *g asm("r14");
 
-extern Coli *D_75124;
+extern Coli *coli_ptr;
 extern int vec_clear();
 
 /* Sets head, chest, hands and feet of one fighter back. */
@@ -25,6 +25,6 @@ void player_clear_give_way(void)
     g->te_l_wait = zero;
     g->asi_r_wait = zero;
     g->asi_l_wait = zero;
-    D_75124->coli_sink_r = 0.0f;
-    D_75124->coli_sink_e = 0.0f;
+    coli_ptr->coli_sink_r = 0.0f;
+    coli_ptr->coli_sink_e = 0.0f;
 }

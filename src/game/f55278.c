@@ -4,7 +4,7 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern float D_274FF0;
+extern float sink_speed_back;
 extern float rsqrt_fast(float);
 extern void mtx_push(void), mtx_identity(void), mtx_pop(void);
 extern void mtx_turn_y(short);
@@ -42,7 +42,7 @@ void player_look_at_foe_2(void)
 /* Lets the head go back. Nothing calls it. */
 void player_look_back(void)
 {
-    g->kao.x *= D_274FF0;
-    g->kao.y *= D_274FF0;
-    g->kao.z *= D_274FF0;
+    g->kao.x *= sink_speed_back;
+    g->kao.y *= sink_speed_back;
+    g->kao.z *= sink_speed_back;
 }

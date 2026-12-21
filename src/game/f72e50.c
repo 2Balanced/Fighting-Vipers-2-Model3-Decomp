@@ -9,10 +9,10 @@ extern void demo_title();
 extern void demo_end();
 
 /* The routines of the demo's five states. */
-void (*D_2928C8[])(void) = {demo_start, demo_wait, demo_play, demo_title, demo_end};
+void (*demo_states[])(void) = {demo_start, demo_wait, demo_play, demo_title, demo_end};
 
 /* Runs the film of the attract mode. */
 void demo_step(void)
 {
-    D_2928C8[demo_state]();
+    demo_states[demo_state]();
 }

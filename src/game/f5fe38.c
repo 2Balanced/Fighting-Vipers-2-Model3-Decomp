@@ -1,9 +1,9 @@
 /* FUNC 0x5FE38 0x34C */
 /* RODATA 0xB1644 */
-extern int *D_75108, *D_7510C;
+extern int *entry1_ptr, *entry2_ptr;
 extern int entry_timer;
 extern unsigned char entry_players;
-extern signed char D_279668[];
+extern signed char entry_cursors[];
 extern void view_set_priority(int), pmg_new_node(void), mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_translate(float, float, float);
 extern void pmg_draw_model(int);
@@ -19,7 +19,7 @@ void draw_select(void)
     unsigned int t;
     unsigned short hi, lo;
 
-    if ((*D_75108 | *D_7510C) & 1) {
+    if ((*entry1_ptr | *entry2_ptr) & 1) {
         view_set_priority(3);
         pmg_new_node();
         mtx_push();
@@ -34,23 +34,24 @@ void draw_select(void)
         mtx_identity();
         mtx_translate(0, -1.0f, -4.0f);
         pmg_draw_model(0x127D);
-        if ((entry_players & 1) && D_279668[0] <= 10) {
+        if ((entry_players & 1) && entry_cursors[0] <= 10) {
             mtx_identity();
-            mtx_translate(x[D_279668[0]], -1.0f, -4.0f);
-            pmg_draw_model(model[fighter_at_cursor(D_279668[0])]);
+            mtx_translate(x[entry_cursors[0]], -1.0f, -4.0f);
+            pmg_draw_model(model[fighter_at_cursor(entry_cursors[0])]);
             pmg_draw_model(0x12C7);
             pmg_draw_model(0x127F);
         }
-        if ((entry_players & 2) && D_279668[1] <= 10) {
+        if ((entry_players & 2) && entry_cursors[1] <= 10) {
             mtx_identity();
-            mtx_translate(x[D_279668[1]], -1.0f, -4.0f);
-            pmg_draw_model(model[fighter_at_cursor(D_279668[1])]);
+            mtx_translate(x[entry_cursors[1]], -1.0f, -4.0f);
+            pmg_draw_model(model[fighter_at_cursor(entry_cursors[1])]);
             pmg_draw_model(0x12C8);
             pmg_draw_model(0x1280);
         }
-        if ((entry_players & 1) && (entry_players & 2) && D_279668[0] == D_279668[1] && D_279668[0] <= 10) {
+        if ((entry_players & 1) && (entry_players & 2) && entry_cursors[0] == entry_cursors[1] &&
+            entry_cursors[0] <= 10) {
             mtx_identity();
-            mtx_translate(x[D_279668[0]], -1.0f, -4.0f);
+            mtx_translate(x[entry_cursors[0]], -1.0f, -4.0f);
             pmg_draw_model(0x1281);
         }
         mtx_pop();

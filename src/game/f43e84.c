@@ -4,7 +4,7 @@
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern int D_11F04C, main_mode_mask, game_timer;
+extern int config_flags, main_mode_mask, game_timer;
 
 /* Takes d from the energy, and with it what the opponent has saved up in guard attacks (ga_damage);
    counts it for the combo and gives the opponent points for it. */
@@ -15,7 +15,7 @@ void player_take_damage(short d)
     g->taken_strength = g2->strength;
     if (g->flag & 0x4000000)
         return;
-    if (D_11F04C & 2)
+    if (config_flags & 2)
         return;
     n = g->energy;
     g->taken_damage = d;

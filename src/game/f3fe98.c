@@ -7,14 +7,14 @@
 
 register Player *g asm("r14");
 
-extern Chara *D_7F9CC[];
-extern PartModel D_7FC7C[], D_7FB64[];
+extern Chara *chara_records[];
+extern PartModel charlie_no_logo[], raxel_other_guitar[];
 extern float stage_gravity;
 extern char *key_pool_used;
 extern int key_pool;
 extern unsigned char load_for_demo, smooth_wait;
 extern unsigned char raxel_guitar_2[];
-extern Settings D_120520;
+extern Settings bookkeep_assignment;
 
 extern void skeleton_build(int, int, Node *, int);
 extern void skeleton_set_parents(Node *, Node *);
@@ -32,7 +32,7 @@ void player_load_chara(void)
     PartModel *d, *s;
     int a, b;
 
-    p = D_7F9CC[g->chara];
+    p = chara_records[g->chara];
     g->chara_data = p;
     g->moves = p->moves;
     g->jump_reach = p->jump_reach;
@@ -68,10 +68,10 @@ void player_load_chara(void)
     g->in_film = 0;
     d = g->worn;
     s = p->parts;
-    if (g->chara == 0xA && (D_120520.bike_logo == 0 || D_120520.country != 0))
-        s = D_7FC7C;
+    if (g->chara == 0xA && (bookkeep_assignment.bike_logo == 0 || bookkeep_assignment.country != 0))
+        s = charlie_no_logo;
     else if (g->chara == 2 && raxel_guitar_2[g->no] != 0)
-        s = D_7FB64;
+        s = raxel_other_guitar;
     fill_word_block(d, 0x58, -1);
     if (s != (PartModel *)-1) {
         while (s->worn >= 0) {

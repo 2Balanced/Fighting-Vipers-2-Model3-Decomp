@@ -4,7 +4,7 @@
 extern void clear_text_layer(void);
 extern void draw_text(char *, short *, int, int, int, int);
 extern short text_layer[];
-extern TextLine D_B2ADC[];
+extern TextLine input_test_lines[];
 
 /* The page INPUT TEST. */
 void draw_input_test(void)
@@ -13,5 +13,5 @@ void draw_input_test(void)
 
     clear_text_layer();
     for (i = 0; i < 15; i++)
-        draw_text(D_B2ADC[i].text, text_layer, D_B2ADC[i].x, D_B2ADC[i].y, 0, 0);
+        draw_text(input_test_lines[i].text, text_layer, input_test_lines[i].x, input_test_lines[i].y, 0, 0);
 }

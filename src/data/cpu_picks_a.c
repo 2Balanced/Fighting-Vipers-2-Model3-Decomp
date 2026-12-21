@@ -5,4 +5,4 @@
    themselves are in cpu_lists.s. */
 
 /* The sequence by the lowest three bits of the frame's number. */
-const short D_B1962[] = {624, 632, 637, 641, 642, 644, 646, 645};
+const short cpu_recover_sequences[] = {624, 632, 637, 641, 642, 644, 646, 645};

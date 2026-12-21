@@ -1,7 +1,7 @@
-# The 3,003 motions by number. The list with their names is in the game's data ROM (0xFF980000: the
-# number of motions, the address of the names, then what is needed to play each), where the debug
-# windows look the names up to show them; store_motion_names puts the address into D_27439C. A move
-# has the number of the motion it plays.
+# The 3,003 motions by number. The list with their names is in the game's data ROM (0xFF980000:
+# the number of motions, the address of the names, then what is needed to play each), where the
+# debug windows look the names up to show them; store_motion_names puts the address into
+# motion_names. A move has the number of the motion it plays.
 #
 # The names are in Japanese shorthand: TA standing, SY crouching, GU guard, DW lying, KAMAE stance,
 # PU punch, KI kick, NAGE throw, RISE getting up, UKEMI breaking a fall, KABE wall; at the end NA is

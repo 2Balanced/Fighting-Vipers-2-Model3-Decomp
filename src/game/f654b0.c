@@ -11,14 +11,14 @@ typedef struct {
     int v[4];
 } Keys;
 
-extern const Sides D_B1CD8;
+extern const Sides box_side_corners;
 extern float arena_scale;
-extern unsigned char D_2797A8, who_plays, drawing_view_2;
+extern unsigned char all_walls_shown, who_plays, drawing_view_2;
 extern int arena_view_bits, vblank_count;
-extern Camera *D_7515C;
-extern Player *D_7511C, *D_75120;
-extern unsigned char D_2797B8[], D_2797B4[];
-extern short D_2797AA[];
+extern Camera *camera_ptr;
+extern Player *player0_ptr, *player1_ptr;
+extern unsigned char chain_swings[], chain_directions[];
+extern short chain_angles[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void), pmg_push_state(void), pmg_pop_state(void),
     pmg_new_node(void);
 extern void mtx_scale_x(float), mtx_scale_z(float);
@@ -35,7 +35,7 @@ void furnace_draw_surroundings(void)
     mtx_push();
     mtx_scale_x(arena_scale);
     mtx_scale_z(arena_scale);
-    if (D_2797A8 == 0) {
+    if (all_walls_shown == 0) {
         if ((arena_view_bits & 0x44400000) == 0x40000000) {
             pmg_draw_model(0x63F);
             pmg_draw_model(0x672);
@@ -45,7 +45,7 @@ void furnace_draw_surroundings(void)
             pmg_draw_model(0x671);
         }
         if (arena_view_bits & 0x20000000) {
-            if (D_7515C->cam_mode != 3) {
+            if (camera_ptr->cam_mode != 3) {
                 mtx_identity();
                 pmg_draw_model(0x62F);
             }
@@ -59,7 +59,7 @@ void furnace_draw_surroundings(void)
             pmg_draw_model(0x63E);
             pmg_draw_model(0x671);
         }
-        if (D_7515C->cam_mode != 3) {
+        if (camera_ptr->cam_mode != 3) {
             mtx_identity();
             pmg_draw_model(0x62F);
         }
@@ -78,34 +78,34 @@ void wall_chains_swing(unsigned char i)
 {
     Keys key;
     unsigned short lim[4] = { 0, 0, 0, 0 };
-    Player *p = D_7511C;
+    Player *p = player0_ptr;
 
     key = start_keys;
     if (p->walls_hit & key.v[i]) {
-        D_2797B8[i] = 1;
+        chain_swings[i] = 1;
         lim[i] = 0x2000;
     }
-    p = D_75120;
+    p = player1_ptr;
     if (p->walls_hit & key.v[i]) {
-        D_2797B8[i] = 1;
+        chain_swings[i] = 1;
         lim[i] = 0x2000;
     }
-    if (D_2797B8[i] != 0) {
-        mtx_turn_x(D_2797AA[i]);
-        if (D_2797B4[i] == 0)
-            D_2797AA[i] += 0x400;
+    if (chain_swings[i] != 0) {
+        mtx_turn_x(chain_angles[i]);
+        if (chain_directions[i] == 0)
+            chain_angles[i] += 0x400;
         else
-            D_2797AA[i] -= 0x400;
-        if (D_2797AA[i] > lim[i])
-            D_2797B4[i] = 1;
-        if (D_2797AA[i] < -lim[i]) {
-            D_2797B4[i] = 0;
-            D_2797B8[i]++;
+            chain_angles[i] -= 0x400;
+        if (chain_angles[i] > lim[i])
+            chain_directions[i] = 1;
+        if (chain_angles[i] < -lim[i]) {
+            chain_directions[i] = 0;
+            chain_swings[i]++;
         }
     }
-    lim[i] -= D_2797B8[i] * 0x400;
+    lim[i] -= chain_swings[i] * 0x400;
     if (lim[i] == 0)
-        D_2797B8[i] = 0;
+        chain_swings[i] = 0;
 }
 
 /* Two small blocks, model 0x5D4, at the ends of each side of the stage CAPSULE. Where the camera
@@ -115,7 +115,7 @@ void capsule_draw_sides(void)
     mtx_push();
     mtx_scale_x(arena_scale);
     mtx_scale_z(arena_scale);
-    if ((D_2797A8 | (arena_view_bits & 0x80000000)) == 0) {
+    if ((all_walls_shown | (arena_view_bits & 0x80000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -124,7 +124,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (arena_view_bits & 0x40000000)) == 0) {
+    if ((all_walls_shown | (arena_view_bits & 0x40000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -133,7 +133,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (arena_view_bits & 0x20000000)) == 0) {
+    if ((all_walls_shown | (arena_view_bits & 0x20000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -142,7 +142,7 @@ void capsule_draw_sides(void)
     } else
         pmg_draw_model(0x5D4);
     mtx_turn_y(0x4000);
-    if ((D_2797A8 | (arena_view_bits & 0x10000000)) == 0) {
+    if ((all_walls_shown | (arena_view_bits & 0x10000000)) == 0) {
         pmg_push_state();
         view_set_priority(2);
         pmg_new_node();
@@ -163,10 +163,10 @@ void capsule_draw_surroundings(void)
         -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f
     };
     float n[8] = { 0.0f, -1.0f, -1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f };
-    Sides s = D_B1CD8;
+    Sides s = box_side_corners;
     unsigned char out[8];
     short no[4] = { 0x5D0, 0x5D3, 0x5D2, 0x5D1 };
-    Camera *c = D_7515C;
+    Camera *c = camera_ptr;
     float x = c->pos.x;
     float z = c->pos.z;
     float dx, dz;

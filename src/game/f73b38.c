@@ -1,8 +1,8 @@
 /* FUNC 0x73B38 0x148 */
 #include "scene.h"
 
-extern Object *D_274DB4[];
-extern Node *D_274DD4[];
+extern Object *moving_objects[];
+extern Node *moving_object_nodes[];
 extern void skeleton_build(int, int, Node *, int);
 extern void skeleton_set_parents(Node *, Node *);
 extern void object_unpack_motion(Object *, unsigned short);
@@ -20,7 +20,7 @@ void demo_start_objects(Scene *p)
     int i;
 
     for (i = 0; i < 8; i++, c++, b++, a++, mask <<= 1) {
-        Object *o = D_274DB4[i];
+        Object *o = moving_objects[i];
 
         if (flags & mask) {
             o->on = 1;
@@ -30,8 +30,8 @@ void demo_start_objects(Scene *p)
             o->scale = *f;
             o->motion = *c;
             o->length = p->frames;
-            skeleton_build(0, 4, D_274DD4[i], (int)o->joints);
-            skeleton_set_parents(D_274DD4[i], 0);
+            skeleton_build(0, 4, moving_object_nodes[i], (int)o->joints);
+            skeleton_set_parents(moving_object_nodes[i], 0);
             object_unpack_motion(o, *c);
         } else
             o->on = 0;

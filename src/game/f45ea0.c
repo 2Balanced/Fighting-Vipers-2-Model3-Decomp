@@ -4,7 +4,7 @@
 
 register Coli *cur asm("r12");
 
-extern void calc_hit_frame_counts(Player *, Player *, unsigned char, unsigned char);
+extern void calc_stun_guarded(Player *, Player *, unsigned char, unsigned char);
 extern void calc_profit_hit(Player *, Player *, unsigned char, unsigned char);
 
 /* 1 if p's attack touches q for the first time. */
@@ -40,7 +40,7 @@ int player_attack_hits(Player *p, Player *q)
     if ((k == 5 || k == 9) && d > 0x6000 && p->attk_angle == 0)
         return 0;
     if (p->mot_coma >= p->motd_main) {
-        calc_hit_frame_counts(p, q, p->attk_point, p->motd_damage);
+        calc_stun_guarded(p, q, p->attk_point, p->motd_damage);
         calc_profit_hit(p, q, 0, p->motd_damage);
         if (p->mot_coma == p->motd_main)
             m = q->coli_touch;

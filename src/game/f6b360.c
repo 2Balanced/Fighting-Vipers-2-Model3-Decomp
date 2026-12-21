@@ -18,7 +18,7 @@ extern void mtx_pop(void);
 
 /* Seven pairs of models, with the upper armour and without it, and the frame of motion 0x942 from
    which on each is shown. The first one that fits is taken. Nothing calls the function. */
-const Shape D_B2520[] = {
+const Shape emi_bear_shapes[] = {
     {4842, 4843, 56},
     {4840, 4841, 48},
     {4846, 4847, 40},
@@ -37,13 +37,13 @@ void draw_emi_bear_old(void)
     if (g->in_film == 0) {
         if (g->mot_num == 0x942) {
             for (i = 0; i < 7; i++) {
-                if (D_B2520[i].frame <= g->mot_coma) {
+                if (emi_bear_shapes[i].frame <= g->mot_coma) {
                     idx = i;
                     i = 7;
                 }
             }
         }
-        g->chest_model = (g->armor_flag & 4) ? D_B2520[idx].bare : D_B2520[idx].model;
+        g->chest_model = (g->armor_flag & 4) ? emi_bear_shapes[idx].bare : emi_bear_shapes[idx].model;
         mtx_push();
         mtx_load(g->mtx[0][1]);
         model_set_texture_offset(0, g->no << 3, -1);

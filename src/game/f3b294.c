@@ -6,14 +6,14 @@ extern void clear_screen(void);
 extern void tilemap_fill_masks(void);
 extern void tilemap_set_normal(void);
 extern void tilemap_send(void);
-extern int D_274644, D_274654, TILE_REGS[];
+extern int tile_reg_08, layer_priority, TILE_REGS[];
 
 /* Sets up the two-dimensional layers and clears them. */
 void tilemap_init(void)
 {
-    D_274644 = 0xEF;
+    tile_reg_08 = 0xEF;
     TILE_REGS[2] = 0xEF;
-    D_274654 = 0x300;
+    layer_priority = 0x300;
     tilemap_reset_scroll();
     layer_reset_line_scroll(0);
     layer_reset_line_scroll(1);

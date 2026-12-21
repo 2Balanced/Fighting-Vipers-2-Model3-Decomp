@@ -4,8 +4,8 @@
 /* Things that stand in the way outside the arenas
 
    Areas of the ground by stage, each with a number and its four corners. A fighter who flies
-   into one is stopped (D_276414) or knocks something down, and the number says which piece
-   (D_2764EC). */
+   into one is stopped (obstacle_lists) or knocks something down, and the number says which
+   piece (breakable_lists). */
 
 /* WESTERN: what stops a fighter. */
 Area D_275118[] = {
@@ -143,7 +143,7 @@ Area D_275DC0[] = {
     {3, -7.88, 23.97, -7.88, 25.58, -1.46, 25.58, -1.46, 23.97},
 };
 
-/* GREAT_BM: not used, D_276414 says there are none. */
+/* GREAT_BM: not used, obstacle_lists says there are none. */
 Area D_275E98[] = {
     {1, -4.62, 19.47, -6.05, 21.38, -1.06, 21.49, -2.55, 19.46},
     {2, 10.15, 13.41, 10.75, 15.88, 13.86, 12.35, 11.94, 11.61},

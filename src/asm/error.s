@@ -31,9 +31,9 @@ func    blink_error
     b       .L_3B5C
 
 # Shows a fatal error: writes ERROR and its number r4 (0 from 27 on) at column 4, row 30. Its
-# text, from D_1108E0, should follow at column 18, but by a slip the routine gives draw_text the
-# number 16 and not the register r16. Returns if the first byte of the entry is 1; otherwise the
-# LED blinks the code r3 for ever.
+# text, from fatal_error_texts, should follow at column 18, but by a slip the routine gives
+# draw_text the number 16 and not the register r16. Returns if the first byte of the entry is 1;
+# otherwise the LED blinks the code r3 for ever.
 func    fatal_error
     mfmsr   r17
     ori     r17, r17, 0x30
@@ -47,7 +47,7 @@ func    fatal_error
     blt     .L_3BC8
     li      r4, 0
 .L_3BC8:
-    addr    r16, D_1108E0
+    addr    r16, fatal_error_texts
     slwi    r17, r4, 2
     lwzx    r16, r16, r17
     lbz     r30, 0(r16)
@@ -80,7 +80,7 @@ func    fatal_error
     .data
 
 # Used by fatal_error.
-entry   D_1108E0
+entry   fatal_error_texts
     .4byte  D_87E39, D_87E50, D_87E64, D_87E80, D_87E98, D_87EB8
     .4byte  D_87ECC, D_87EE4, D_87EF8, D_87F20, D_87F38, D_87F44
     .4byte  D_87F50, D_87F68, D_87F7C, D_87F88, D_87F94, D_87FBC

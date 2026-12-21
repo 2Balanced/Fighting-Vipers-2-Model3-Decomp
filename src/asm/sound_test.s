@@ -55,11 +55,11 @@ func    snd_test_select_entry
     addr    r4, sound_test_no
     lhz     r3, 0(r4)
     slwi    r3, r3, 2
-    addr    r4, D_EC9FC
+    addr    r4, test_sound_names
     lwzx    r5, r3, r4
     addr    r4, snd_name_adr
     stw     r5, 0(r4)
-    addr    r4, D_EC020
+    addr    r4, test_sounds
     lwzx    r5, r3, r4
     addr    r4, snd_code
     stw     r5, 0(r4)
@@ -77,7 +77,7 @@ func    win_snd_test
     enter
     geth    r3, sound_test_no
     slwi    r3, r3, 2
-    addr    r4, D_EC020
+    addr    r4, test_sounds
     lwzx    r3, r3, r4
     bl      sound_play_game
     return
@@ -137,24 +137,24 @@ func    win_snd_engine
     return
 
 # Window CV_TEST: plays the voice chosen, number cv_test_no times 16 plus cv_test_chara of
-# D_ED480, or of D_ED9C0 when the region is ASIA.
+# cry_sounds, or of cry_sounds_asia when the region is ASIA.
 func    win_cv_test
     enter
     getb    r4, cv_test_no
     mulli   r4, r4, 16
     getb    r5, cv_test_chara
     add     r4, r4, r5
-    addr    r10, D_120520
+    addr    r10, bookkeep_assignment
     lbz     r9, 0x37(r10)
     slwi    r2, r4, 2
-    addis   r2, r2, D_ED480@ha
-    addi    r2, r2, D_ED480@l
+    addis   r2, r2, cry_sounds@ha
+    addi    r2, r2, cry_sounds@l
     lwz     r3, 0(r2)
     cmpwi   r9, 3
     bne     .L_218FC
     slwi    r2, r4, 2
-    addis   r2, r2, D_ED9C0@ha
-    addi    r2, r2, D_ED9C0@l
+    addis   r2, r2, cry_sounds_asia@ha
+    addi    r2, r2, cry_sounds_asia@l
     lwz     r3, 0(r2)
 .L_218FC:
     bl      sound_play_game

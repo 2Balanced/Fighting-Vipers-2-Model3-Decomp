@@ -39,10 +39,10 @@ func    fx28_move
     btst    r3, 26                          # game stopped
     bne     .L_2CE40
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx28_start
     addi    r29, r12, 52
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx28_start
 .L_2CE40:
     pop     r14, r15
@@ -110,10 +110,10 @@ func    fx28_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2CF7C
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
     bl      fx28_draw_films
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     addi    r29, r12, 52
     bl      fx28_draw_films
 .L_2CF7C:
@@ -121,7 +121,7 @@ func    fx28_draw
     bl      restore_regs
     return
 
-# Draws SANMAN's two films while they run: the next model of D_1281B4 at two places of the kept
+# Draws SANMAN's two films while they run: the next model of fx28_film at two places of the kept
 # matrix, 0.18 to either side, with a quarter turn about Z and the camera's X angle, in the
 # colours of the player. At the -1 of the list they end.
 func    fx28_draw_films
@@ -129,7 +129,7 @@ func    fx28_draw_films
     lbz     r3, 0xB8(r14)
     cmpwi   r3, 4                           # SANMAN
     bne     .L_2D134
-    addr    r5, D_1281B4
+    addr    r5, fx28_film
     lhz     r3, 0(r29)
     btst    r3, 0
     beq     .L_2D134
@@ -164,13 +164,13 @@ func    fx28_draw_films
     lfs     f29, 0x28(r29)
     lfs     f30, 0x2C(r29)
     lfs     f31, 0x30(r29)
-    getf    f1, D_1281A4                    # 0.447
+    getf    f1, fx28_film_1_x               # 0.447
     lfs     f2, FLT_HALF(0)
-    getf    f3, D_1281A8                    # 0.18
+    getf    f3, fx28_film_1_z               # 0.18
     bl      mtx_translate
     li      r3, 0x5400
     bl      mtx_rot_z
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
     li      r3, 0
@@ -195,13 +195,13 @@ func    fx28_draw_films
     lfs     f29, 0x28(r29)
     lfs     f30, 0x2C(r29)
     lfs     f31, 0x30(r29)
-    getf    f1, D_1281AC                    # 0.447
+    getf    f1, fx28_film_2_x               # 0.447
     lfs     f2, FLT_HALF(0)
-    getf    f3, D_1281B0                    # -0.18
+    getf    f3, fx28_film_2_z               # -0.18
     bl      mtx_translate
     li      r3, 0x5400
     bl      mtx_rot_z
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
     li      r3, 0
@@ -222,21 +222,21 @@ func    fx28_draw_films
 
     .data
 
-entry   D_1281A4
+entry   fx28_film_1_x
     .float  0.447
 
-entry   D_1281A8
+entry   fx28_film_1_z
     .float  0.18
 
-entry   D_1281AC
+entry   fx28_film_2_x
     .float  0.447
 
-entry   D_1281B0
+entry   fx28_film_2_z
     .float  -0.18
 
 # The two films: one model a frame, ended by -1.
 # Used by fx28_draw_films.
-entry   D_1281B4
+entry   fx28_film
     .4byte  3996, 3992, 3989, 3986, 3983, 3980, 3977, 3971
     .4byte  3965, 3959, 3995, 3991, 3988, 3985, 3982, 3979
     .4byte  3976, 3970, 3964, 3958, 3998, 3994, 3990, 3987

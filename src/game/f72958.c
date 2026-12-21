@@ -2,8 +2,8 @@
 #include "coli.h"
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
-extern Coli *D_75124;
+extern Player *player0_ptr, *player1_ptr;
+extern Coli *coli_ptr;
 extern unsigned char stage_no, sko_state, sko_image_on, hide_stage, smooth_paused, ending_state, ending_page,
     round_end, sko_cover_frames;
 extern int vblank_count, ending_part_start;
@@ -20,8 +20,8 @@ void ending_next_match(void)
     hide_stage = 0;
     stop_stage_ambience();
     if (ending_page > 9) {
-        task_stop(D_7511C);
-        task_stop(D_75120);
+        task_stop(player0_ptr);
+        task_stop(player1_ptr);
         set_stage_fog();
         smooth_paused = 0;
         sko_state = 0;
@@ -29,7 +29,7 @@ void ending_next_match(void)
         ending_state++;
         ending_part_start = vblank_count;
         load_stage_record();
-        D_75124->wall_break = 0;
+        coli_ptr->wall_break = 0;
         draw_staff_page(0xA);
         if (round_end == 3) {
             sko_cover_frames = 4;

@@ -3,7 +3,7 @@
 /* DATA 0x279632 */
 #include "camera.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern short light_yang, light_xang;
 extern float light_ambient, light_direct, fog_ambient;
 extern int pmg_flags;
@@ -16,7 +16,7 @@ unsigned char D_279633 = 0, D_279634 = 0, D_279635 = 0, D_279636 = 0;
 /* Camera and light for looking at a model at the origin. Nothing calls it. */
 void set_view_for_model(void)
 {
-    Camera *o = D_7515C;
+    Camera *o = camera_ptr;
     float c, d, e, f1, f2, f3;
 
     c = 0.0f;

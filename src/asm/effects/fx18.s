@@ -36,10 +36,10 @@ func    fx18_move
     bl      save_regs
     push    r14, r15
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx18_start_or_end
     addi    r29, r12, 16
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx18_start_or_end
     pop     r14, r15
     bl      restore_regs
@@ -95,7 +95,7 @@ func    fx18_draw
     bl      restore_regs
     return
 
-# Draws one flash: the next model of D_1278B0, half as large and turned towards the camera, where
+# Draws one flash: the next model of fx18_film, half as large and turned towards the camera, where
 # the fighter was when it started. After the -1 of the list nothing more is shown until the next
 # time. It stands still while the game is stopped.
 func    fx18_draw_flash
@@ -105,7 +105,7 @@ func    fx18_draw_flash
     beq     .L_2B358
     btst    r6, 1
     beq     .L_2B358
-    addr    r3, D_1278B0
+    addr    r3, fx18_film
     lhz     r4, 2(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -126,7 +126,7 @@ func    fx18_draw_flash
     lfs     f29, 4(r29)
     lfs     f30, 8(r29)
     lfs     f31, 0xC(r29)
-    getw    r17, D_7515C
+    getw    r17, camera_ptr
     lhz     r3, 0xC(r17)
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
@@ -147,6 +147,6 @@ func    fx18_draw_flash
 
 # The flash: one model a frame, ended by -1.
 # Used by fx18_draw_flash.
-entry   D_1278B0
+entry   fx18_film
     .4byte  3741, 3739, 3737, 3735, 3733, 3731, 3729, 3728
     .4byte  3743, 3742, 3740, 3738, -1

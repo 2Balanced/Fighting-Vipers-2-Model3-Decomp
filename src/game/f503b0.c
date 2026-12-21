@@ -1,13 +1,13 @@
 /* FUNC 0x503B0 0x24 */
 /* DATA 0x274A68 */
 
-extern int D_274ED8[][3];
+extern int mirror_angle_pairs[][3];
 
-unsigned int D_274A68 = 0;
-int (*D_274A6C)[3] = D_274ED8;
+unsigned int mirror_info2_unit = 0;
+int (*mirror_info2_line)[3] = mirror_angle_pairs;
 
 /* The window MIRROR_INFO2 shows a pair of bones that exchange their angles. */
 void mirror_info2_step(void)
 {
-    D_274A6C = D_274ED8 + D_274A68;
+    mirror_info2_line = mirror_angle_pairs + mirror_info2_unit;
 }

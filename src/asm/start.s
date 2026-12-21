@@ -366,7 +366,7 @@ func    crom_bank_off
 
 # Selects bank r3 of the CROM and waits until it is there: every bank has its number at its end.
 func    crom_bank
-    addr    r4, D_8CE90
+    addr    r4, crom_bank_values
     lbzx    r5, r4, r3
     putb    r5, SYS_CROM_BANK
     putb    r3, crom_bank_no

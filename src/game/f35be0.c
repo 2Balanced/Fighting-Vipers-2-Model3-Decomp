@@ -8,7 +8,7 @@ register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int jtag_other_chips;
-extern char *D_1104A0;
+extern char *polygon_fifo_chips_text;
 extern int chip_polygon[], jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
@@ -22,7 +22,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu for the polygon FIFO, ended by 0. */
-char *D_2742A4[] = {"Quick Test (walk 1's/0's)", "Full Test", "Refresh Test", 0};
+char *polygon_fifo_items[] = {"Quick Test (walk 1's/0's)", "Full Test", "Refresh Test", 0};
 
 /* The test of the polygon FIFO. */
 void test_polygon_fifo(int mode)
@@ -41,7 +41,7 @@ void test_polygon_fifo(int mode)
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = next_test_value("Polygon FIFO Test Menu", D_2742A4);
+            k = next_test_value("Polygon FIFO Test Menu", polygon_fifo_items);
         if (k != 0)
             break;
         title = "Poly FIFO Quick Test";
@@ -103,6 +103,6 @@ void test_polygon_fifo(int mode)
         } else {
             str_copy(msg[0], 0);
         }
-        show_error(r, D_1104A0, msg);
+        show_error(r, polygon_fifo_chips_text, msg);
     }
 }

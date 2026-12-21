@@ -1,5 +1,6 @@
-/* The film of the attract mode (D_293754, src/data/demo.c): a list of scenes. Each has a fighter with a
-   motion, a track of the camera, things and objects around the fighter, light and sliding texts. */
+/* The film of the attract mode (demo_scenes, src/data/demo.c): a list of scenes. Each has a fighter
+   with a motion, a track of the camera, things and objects around the fighter, light and sliding
+   texts. */
 #ifndef SCENE_H
 #define SCENE_H
 

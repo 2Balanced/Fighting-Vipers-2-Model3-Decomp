@@ -4,10 +4,11 @@
 
 /* Scenes of the attract mode
 
-   Each scene of D_293754 shows one fighter with a motion of its own. With it come the objects
-   that move (a helicopter with its rotors, or eight of them), more models, the light of each
-   cut, the frames of the cuts, the pictures that slide in and the track of the camera. D_293260
-   and D_293270 are the moving objects of the stages GREAT_BM and AC_CARRIER. */
+   Each scene of demo_scenes shows one fighter with a motion of its own. With it come the
+   objects that move (a helicopter with its rotors, or eight of them), more models, the light of
+   each cut, the frames of the cuts, the pictures that slide in and the track of the camera.
+   great_bm_groups and ac_carrier_groups are the moving objects of the stages GREAT_BM and
+   AC_CARRIER. */
 
 typedef unsigned short Motion;     /* number of a motion, include/motions.inc */
 
@@ -28,44 +29,45 @@ extern Track D_111BA4[];
 extern Track D_111A50[];
 
 /* The names of the demo's states, for the debug windows. */
-char *D_2928DC[] = {"adv_demo_init", "adv_demo_wait", "adv_demo_main", "adv_demo_title", "adv_demo_exit"};
+char *demo_state_names[] = {"adv_demo_init", "adv_demo_wait", "adv_demo_main", "adv_demo_title",
+    "adv_demo_exit"};
 
 /* While switch 1 of the board is on, the models of a scene can be moved with the debug window:
    size, place and angles, and the ambient light. */
-float D_2928F0 = 1.0;
+float demo_obj_scale = 1.0;
 
-float D_2928F4 = 0;
+float demo_obj_xpos = 0;
 
-float D_2928F8 = 0;
+float demo_obj_ypos = 0;
 
-float D_2928FC = 0;
+float demo_obj_zpos = 0;
 
-float D_292900 = 0.5;
+float demo_adj_amb = 0.5;
 
-unsigned short D_292904 = 0;
+unsigned short demo_obj_xang = 0;
 
-unsigned short D_292906 = 59072;
+unsigned short demo_obj_yang = 59072;
 
-unsigned short D_292908 = 0;
+unsigned short demo_obj_zang = 0;
 
 /* How fast the two rotors of a helicopter turn. */
-unsigned short D_29290A = 4096;
+unsigned short heli_main_speed = 4096;
 
-unsigned short D_29290C = 3072;
+unsigned short heli_tail_speed = 3072;
 
-unsigned short D_29290E[] = {0, 0, 0};
+unsigned short heli_yang[] = {0, 0, 0};
 
-unsigned char D_292914 = 0;
+unsigned char adv_no_clear = 0;
 
-char D_292915 = 0;
+char adv_demo_next = 0;
 
-/* Hidden: 1 when both players hold KICK while the attract mode starts. Then D_293494 is shown with
-   EMI instead of D_293404: eight of these models instead of one. */
-unsigned char D_292916 = 0;
+/* Hidden: 1 when both players hold KICK while the attract mode starts. Then emi_eight_bears is
+   shown with EMI instead of D_293404: eight of these models instead of one. */
+unsigned char demo_eight_bears = 0;
 
-unsigned short D_292918 = 180;
+unsigned short harrier_sound_0_frame = 180;
 
-short D_29291A = 1300;
+short harrier_sound_1_frame = 1300;
 
 unsigned char D_29291C[] = {1, 2, 3, 0};
 
@@ -134,10 +136,10 @@ Group D_293178 = {1, {D_292BF0 + 9}, {D_292B00}, {1.0}, {3003 /* ST_ACC_HAR_POSI
 Group D_2931EC = {1, {D_292BF0 + 9}, {D_292B00}, {1.0}, {3002 /* ST_ACC_HAR_POSI */}};
 
 /* By the lowest bit of the frame's number when a set starts. */
-Group *D_293260[] = {&D_293090, &D_293104, &D_293104, &D_293104};
+Group *great_bm_groups[] = {&D_293090, &D_293104, &D_293104, &D_293104};
 
 /* The first when round_no is 2, otherwise the second. */
-Group *D_293270[] = {&D_293178, &D_2931EC, &D_2931EC, &D_2931EC};
+Group *ac_carrier_groups[] = {&D_293178, &D_2931EC, &D_2931EC, &D_2931EC};
 
 /* Models that belong to a scene: the place, the size, 1 for the colours of the player, the model
    and its angles. */
@@ -185,13 +187,13 @@ Thing *D_293460[] = {&D_2932B8, &D_2932D4, &D_2932F0, &D_29330C, &D_293328, &D_2
 
 Thing *D_293478[] = {&D_2932B8, &D_2932D4, &D_2932F0, &D_29330C, &D_293328, &D_293344, &D_293360};
 
-/* All eight, for D_292916. */
-Thing *D_293494[] = {
+/* All eight, for demo_eight_bears. */
+Thing *emi_eight_bears[] = {
     &D_2932B8, &D_2932D4, &D_2932F0, &D_29330C, &D_293328, &D_293344, &D_293360, &D_29337C, 0,
 };
 
 /* One more of them each time; nothing uses these lists. */
-Thing **D_2934B8[] = {D_293404, D_293428, D_293430, D_29343C, D_29344C, D_293460, D_293478, D_293494};
+Thing **D_2934B8[] = {D_293404, D_293428, D_293430, D_29343C, D_29344C, D_293460, D_293478, emi_eight_bears};
 
 /* Nothing slides in. */
 Slide D_2934D8 = {15};
@@ -338,7 +340,7 @@ short D_293748[] = {81, 158, 999};
 short D_29374E[] = {102, 307, 999};
 
 /* The scenes, in the order they are shown. */
-Scene D_293754[] = {
+Scene demo_scenes[] = {
     {0, D_293398, D_293398, &D_292F34, D_2935D0, D_29370A, &D_2934E4, 1, 204, 3, 10, 2594 /* DEMO_TOKIO */, 21, 999.99, 0, D_111DC4},
     {0, D_293398, D_293398, &D_292C7C, D_2935E8, D_293710, &D_2934F0, 1, 204, 10, 5, 2825 /* DEMO_CHARY */, 23, 999.99, 0, D_111A94},
     {0, D_293398, D_293398, &D_292CF0, D_293600, D_29371C, &D_2934FC, 1, 204, 5, 7, 2827 /* DEMO_JANE */, 21, 999.99, -4.1, D_111BE8},
@@ -359,4 +361,4 @@ Scene D_293754[] = {
 
 unsigned int D_293A94[] = {0x10000000, 0x1C000000};
 
-unsigned char D_293A9C = 0;
+unsigned char billboard_request = 0;

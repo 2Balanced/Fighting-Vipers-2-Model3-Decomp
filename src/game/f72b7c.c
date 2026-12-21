@@ -5,8 +5,8 @@
 
 extern unsigned char cpu_match_over, survival_mode, match_no, match_winner;
 extern unsigned char stage_no, round_end;
-extern Player *D_7511C, *D_75120;
-extern Replay *D_75128;
+extern Player *player0_ptr, *player1_ptr;
+extern Replay *replay_ptr;
 extern MatchRecord ending_matches[];
 extern void ending_copy_replay(int, int);
 
@@ -21,9 +21,9 @@ void ending_keep_match(void)
         return;
     if (survival_mode != 0)
         return;
-    a = D_7511C;
-    b = D_75120;
-    c = D_75128;
+    a = player0_ptr;
+    b = player1_ptr;
+    c = replay_ptr;
     p = &ending_matches[match_no - 1];
     p->chara1 = a->chara;
     p->chara2 = b->chara;

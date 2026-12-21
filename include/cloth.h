@@ -68,7 +68,8 @@ typedef struct {
     short tex_y;                        /* 0x9E */
 } RamObject;                            /* 0xA0 */
 
-/* The work area of the task "osage" (0x70E800, D_75130), with the names of the debug window OSAGE. */
+/* The work area of the task "osage" (0x70E800, osage_ptr), with the names of the debug window
+   OSAGE. */
 typedef struct {
     int flag;                           /* 0x0 1 stop_sw, 2 emipatch, 4 init1, 8 init0, 0x40000000 disp_coli */
     char pad4[0x44 - 0x4];

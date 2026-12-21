@@ -18,7 +18,7 @@ extern float test_model_x, test_model_y, test_model_z;
 extern int vol0, vol1, vol2;
 extern unsigned char stage_no;
 extern int ground_piece_no;
-extern Ground D_75E5C[], D_75FA0[];
+extern Ground ground_layer_1[], ground_layer_2[];
 
 /* Draws one piece of the ground, chosen in a debug window. Nothing calls it. */
 void ground_draw_one(void)
@@ -35,8 +35,8 @@ void ground_draw_one(void)
     mtx_rot_z_back((unsigned short)vol2 << 8);
     mtx_rot_y_back((unsigned short)vol1 << 8);
     mtx_rot_x_back(((unsigned short)vol0 << 8) - 0x4000);
-    p = D_75E5C[stage_no].models;
-    q = D_75FA0[stage_no].models;
+    p = ground_layer_1[stage_no].models;
+    q = ground_layer_2[stage_no].models;
     if (p[ground_piece_no] != -1)
         pmg_draw_model(p[ground_piece_no]);
     if (q[ground_piece_no] != -1)

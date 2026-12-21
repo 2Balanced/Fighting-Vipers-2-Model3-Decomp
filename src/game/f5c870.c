@@ -2,32 +2,38 @@
 /* RODATA 0xB1148 */
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
-extern short D_279630;
-extern char D_277C04[], D_277C64[], D_277CC4[], D_277D24[], D_277D84[], D_277DE4[], D_277E44[];
-extern char D_277C34[], D_277C94[], D_277CF4[], D_277D54[], D_277DB4[], D_277E14[], D_277E74[];
+extern Player *player0_ptr, *player1_ptr;
+extern short super_ko_glow_step;
+extern char super_ko_upper_0[], super_ko_upper_1[], super_ko_upper_2[], super_ko_upper_3[],
+    super_ko_upper_4[], super_ko_upper_5[], super_ko_upper_6[];
+extern char super_ko_lower_0[], super_ko_lower_1[], super_ko_lower_2[], super_ko_lower_3[],
+    super_ko_lower_4[], super_ko_lower_5[], super_ko_lower_6[];
 extern void copy_tile_colors(char *, int, int, int);
 
 /* The body figure glows while a fighter can do the super K.O. */
 void glow_super_ko_colors(void)
 {
-    char *a[12] = { D_277C04, D_277C64, D_277CC4, D_277D24, D_277D84, D_277DE4,
-                    D_277E44, D_277DE4, D_277D84, D_277D24, D_277CC4, D_277C64 };
-    char *b[12] = { D_277C34, D_277C94, D_277CF4, D_277D54, D_277DB4, D_277E14,
-                    D_277E74, D_277E14, D_277DB4, D_277D54, D_277CF4, D_277C94 };
+    char *a[12] = { super_ko_upper_0, super_ko_upper_1, super_ko_upper_2, super_ko_upper_3, super_ko_upper_4,
+        super_ko_upper_5,
+                    super_ko_upper_6, super_ko_upper_5, super_ko_upper_4, super_ko_upper_3, super_ko_upper_2,
+                    super_ko_upper_1 };
+    char *b[12] = { super_ko_lower_0, super_ko_lower_1, super_ko_lower_2, super_ko_lower_3, super_ko_lower_4,
+        super_ko_lower_5,
+                    super_ko_lower_6, super_ko_lower_5, super_ko_lower_4, super_ko_lower_3, super_ko_lower_2,
+                    super_ko_lower_1 };
 
-    if (D_7511C->flag & 0x800) {
-        copy_tile_colors(a[D_279630], 1, 0, 0x14);
-        copy_tile_colors(b[D_279630], 1, 1, 0x14);
-        copy_tile_colors(a[D_279630], 2, 0, 0x14);
-        copy_tile_colors(b[D_279630], 2, 1, 0x14);
+    if (player0_ptr->flag & 0x800) {
+        copy_tile_colors(a[super_ko_glow_step], 1, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 1, 1, 0x14);
+        copy_tile_colors(a[super_ko_glow_step], 2, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 2, 1, 0x14);
     }
-    if (D_75120->flag & 0x800) {
-        copy_tile_colors(a[D_279630], 3, 0, 0x14);
-        copy_tile_colors(b[D_279630], 3, 1, 0x14);
-        copy_tile_colors(a[D_279630], 4, 0, 0x14);
-        copy_tile_colors(b[D_279630], 4, 1, 0x14);
+    if (player1_ptr->flag & 0x800) {
+        copy_tile_colors(a[super_ko_glow_step], 3, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 3, 1, 0x14);
+        copy_tile_colors(a[super_ko_glow_step], 4, 0, 0x14);
+        copy_tile_colors(b[super_ko_glow_step], 4, 1, 0x14);
     }
-    if (++D_279630 > 11)
-        D_279630 = 0;
+    if (++super_ko_glow_step > 11)
+        super_ko_glow_step = 0;
 }

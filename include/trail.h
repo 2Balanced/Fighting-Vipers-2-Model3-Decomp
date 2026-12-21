@@ -14,7 +14,7 @@ typedef struct {
     float points[2][34][3];             /* 0x20 */
 } Trail;                                /* 0x350 */
 
-/* The task "zanzou" (afterimage, 0x70EB00, D_7513C). */
+/* The task "zanzou" (afterimage, 0x70EB00, zanzou_ptr). */
 typedef struct {
     int flag;                           /* 0x0 */
     void (*routine)(void);              /* 0x4 */

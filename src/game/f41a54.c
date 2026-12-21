@@ -4,8 +4,8 @@
 
 register Player *g asm("r14");
 
-extern int D_ED480[][16], D_ED9C0[][16], D_120D60[];
-extern unsigned char D_120557;
+extern int cry_sounds[][16], cry_sounds_asia[][16], voice_offset_2p[];
+extern unsigned char country;
 extern int main_mode_mask;
 extern void sound_play_game(int);
 
@@ -22,13 +22,13 @@ void event_voice(short a, short b, Event **pp)
                 n = 0xBC5000;
             sound_play_game(n);
         } else {
-            if (D_120557 == 3)
-                n = D_ED9C0[p->n][g->chara];
+            if (country == 3)
+                n = cry_sounds_asia[p->n][g->chara];
             else
-                n = D_ED480[p->n][g->chara];
+                n = cry_sounds[p->n][g->chara];
             if (n != 0) {
                 if (g->no != 0)
-                    n += D_120D60[g->chara];
+                    n += voice_offset_2p[g->chara];
                 sound_play_game(n);
             }
         }

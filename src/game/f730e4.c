@@ -13,11 +13,11 @@ extern int demo_text_next, demo_text_clock, demo_text_moving, demo_text_frames, 
 extern short demo_frame, demo_scene_frames;
 extern int demo_track, demo_text_count, mode_timer;
 extern float demo_height, stage_h;
-extern Scene D_293754[];
+extern Scene demo_scenes[];
 extern Scene *demo_scene;
 extern Player *demo_fighter, *demo_next_fighter;
-extern Camera *D_7515C;
-extern int *D_75130;
+extern Camera *camera_ptr;
+extern int *osage_ptr;
 extern void player_place(signed char type, float x, float y, float z, short f_c);
 extern void player(void), load_stage_record(void), draw_logo(void), demo_swap_fighters(void);
 extern void demo_load_fighter(Scene *, Player *), demo_set_motion(Scene *, Player *),
@@ -28,7 +28,7 @@ void demo_play(void)
 {
     Scene *s, *q;
 
-    s = demo_scene = &D_293754[demo_scene_no];
+    s = demo_scene = &demo_scenes[demo_scene_no];
     demo_scene_frames = s->frames;
     if (demo_frame < demo_scene_frames && demo_frame > 0) {
         demo_show_frame(s);
@@ -45,7 +45,7 @@ void demo_play(void)
         demo_scene_no--;
         demo_frame = q->frames;
     } else {
-        q = D_293754;
+        q = demo_scenes;
         demo_scene_no = 0;
         demo_frame = q->frames;
     }
@@ -65,7 +65,7 @@ void demo_play(void)
             player();
             if (q->fighter == 0xB) {
                 demo_fighter->in_film = 1;
-                *D_75130 |= 2;
+                *osage_ptr |= 2;
             }
         }
         demo_set_motion(q, demo_fighter);
@@ -76,7 +76,7 @@ void demo_play(void)
     demo_text_moving = 0;
     demo_text_frames = 0;
     demo_text_no = 0;
-    D_7515C->track_frame = 0;
+    camera_ptr->track_frame = 0;
     demo_text_count = q->nSlides;
     demo_track = (int)q->track;
     stage_no = q->stage;

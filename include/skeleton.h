@@ -61,8 +61,8 @@ typedef struct {
     float *values;                      /* 0x14 */
 } MotionData;                           /* 0x18 */
 
-/* Something that moves by a motion of its own (D_274DB4, src/data/moving_objects.c): four bones with a model
-   each. */
+/* Something that moves by a motion of its own (moving_objects, src/data/moving_objects.c): four
+   bones with a model each. */
 typedef struct Object {
     int on;                             /* 0x0 */
     float scale;                        /* 0x4 */

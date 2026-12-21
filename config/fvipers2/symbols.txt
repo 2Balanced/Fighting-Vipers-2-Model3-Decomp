@@ -455,7 +455,7 @@
 0x013648  func   sign_queue_list
 0x01369C  func   sign_queue_add
 0x0136B0  func   apply_attack_hit
-0x0144AC  func   calc_hit_frame_counts
+0x0144AC  func   calc_stun_guarded
 0x0145A8  func   calc_profit_guard
 0x0145F4  func   reduce_if_repeated
 0x014664  func   calc_profit_hit

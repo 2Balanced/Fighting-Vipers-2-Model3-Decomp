@@ -1,8 +1,9 @@
 /* FUNC 0x33E68 0x384 */
 typedef int Rec[82];               /* 0x148 */
 
-extern const Rec D_92D8C, D_92ED4[], D_9516C[];
-extern const Rec D_97694, D_977DC, D_97924[], D_99D04[], D_9BF9C[], D_9E37C[];
+extern const Rec jtag_answer_mask, jtag_patterns[], jtag_answers[];
+extern const Rec jtag_answer_mask_a, jtag_answer_mask_b, jtag_patterns_a[], jtag_patterns_b[],
+    jtag_answers_a[], jtag_answers_b[];
 extern int jtag_mask_all[];
 extern int chip_revisions, scan_error_count, scan_pattern_no;
 extern void jtag_scan();
@@ -21,24 +22,30 @@ void jtag_self_test(void)
     scan_error_count = 0;
     scan_pattern_no = 1;
     if ((chip_revisions & 0xF00) != 0x500) {
-        jtag_scan(buf, D_92ED4[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
+        jtag_scan(buf, jtag_patterns[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
         for (i = 1; i < 28; i++)
-            jtag_test_pattern(buf, D_92ED4[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9516C[i], D_92D8C,
+            jtag_test_pattern(buf, jtag_patterns[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                              jtag_answers[i], jtag_answer_mask,
                               0);
-        jtag_test_pattern(buf, D_92ED4[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9516C[i], D_92D8C,
+        jtag_test_pattern(buf, jtag_patterns[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                          jtag_answers[i], jtag_answer_mask,
                           0);
     } else {
-        jtag_scan(buf, D_97924[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
+        jtag_scan(buf, jtag_patterns_a[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
         for (i = 1; i < 28; i++)
-            jtag_test_pattern(buf, D_97924[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9BF9C[i], D_97694,
+            jtag_test_pattern(buf, jtag_patterns_a[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                              jtag_answers_a[i], jtag_answer_mask_a,
                               0);
-        jtag_test_pattern(buf, D_97924[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9BF9C[i], D_97694,
+        jtag_test_pattern(buf, jtag_patterns_a[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                          jtag_answers_a[i], jtag_answer_mask_a,
                           0);
-        jtag_scan(buf, D_99D04[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
+        jtag_scan(buf, jtag_patterns_b[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444, 0x4D, res);
         for (i = 1; i < 24; i++)
-            jtag_test_pattern(buf, D_99D04[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9E37C[i], D_977DC,
+            jtag_test_pattern(buf, jtag_patterns_b[i], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                              jtag_answers_b[i], jtag_answer_mask_b,
                               0);
-        jtag_test_pattern(buf, D_99D04[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res, D_9E37C[i], D_977DC,
+        jtag_test_pattern(buf, jtag_patterns_b[i - 1], jtag_mask_all, 0xA2C, 0, 0, 0, 0x4D, res,
+                          jtag_answers_b[i], jtag_answer_mask_b,
                           0);
     }
     jtag_reset();

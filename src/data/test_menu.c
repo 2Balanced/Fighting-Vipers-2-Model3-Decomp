@@ -7,7 +7,7 @@
    Places are in characters, column first. */
 
 /* The menu of the test mode: place and text of its lines, and the state each one leads to. */
-const MenuLine D_B2960[] = {
+const MenuLine test_menu_lines[] = {
     {22, 37, "EXIT", -1},
     {22, 6, "CPU MEMORY TEST", 2},
     {22, 8, "VIDEO MEMORY TEST", 4},
@@ -25,7 +25,7 @@ const MenuLine D_B2960[] = {
 };
 
 /* The input test: place and text of its lines. */
-const TextLine D_B2ADC[] = {
+const TextLine input_test_lines[] = {
     {26, 3, "INPUT TEST"},
     {19, 8, "PLAYER       1P      2P"},
     {19, 11, "PUNCH"},
@@ -44,7 +44,7 @@ const TextLine D_B2ADC[] = {
 };
 
 /* The input test: where ON or OFF stands for each of the 20 inputs, and its bit. */
-const SwitchLine D_B2BFC[] = {
+const SwitchLine input_test_switches[] = {
     {32, 11, 256},
     {40, 11, 65536},
     {32, 13, 512},
@@ -68,7 +68,7 @@ const SwitchLine D_B2BFC[] = {
 };
 
 /* The output test: place and text of its lines. */
-const TextLine D_B2C9C[] = {
+const TextLine output_test_lines[] = {
     {25, 24, "EXIT"},
     {25, 16, "1P SIDE CHECK"},
     {25, 18, "2P SIDE CHECK"},

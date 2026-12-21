@@ -2,9 +2,9 @@
 extern unsigned char coin_manual_page, chute_type;
 extern signed char coin_menu_cursor;
 extern int buttons_pressed;
-extern void (*D_292570[])(int, int);
-extern void (*D_292598[])(int, int);
-extern int D_292584[], D_2925AC[];
+extern void (*coin_page_routines[])(int, int);
+extern void (*manual_page_routines[])(int, int);
+extern int coin_page_values[], manual_page_values[];
 extern void draw_coin_settings(void);
 
 /* The page COIN ASSIGNMENTS: the cursor, and what the buttons change. */
@@ -39,9 +39,9 @@ void coin_settings_input(void)
     }
     if (r != 0) {
         if (coin_manual_page == 0)
-            D_292570[coin_menu_cursor](r, D_292584[coin_menu_cursor]);
+            coin_page_routines[coin_menu_cursor](r, coin_page_values[coin_menu_cursor]);
         else
-            D_292598[coin_menu_cursor](r, D_2925AC[coin_menu_cursor]);
+            manual_page_routines[coin_menu_cursor](r, manual_page_values[coin_menu_cursor]);
     }
     draw_coin_settings();
 }

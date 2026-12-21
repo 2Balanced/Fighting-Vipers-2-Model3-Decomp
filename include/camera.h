@@ -1,5 +1,5 @@
-/* The record of the task "camera" (src/asm/camera.s), 0x500 bytes at 0x71B200 (D_7515C). Names in small
-   letters are the game's own, from its debug window CAMERA_INFO. */
+/* The record of the task "camera" (src/asm/camera.s), 0x500 bytes at 0x71B200 (camera_ptr). Names
+   in small letters are the game's own, from its debug window CAMERA_INFO. */
 #ifndef CAMERA_H
 #define CAMERA_H
 

@@ -4,7 +4,7 @@
 #
 # Only in the arena WESTERN. What flies off when a fighter is thrown through the fence into one of
 # the things behind it: the pieces spin, fall and shrink away after 40 frames. 0x5DFC of the
-# fighter's record is the number of the thing, D_12EED0 has the pieces of each.
+# fighter's record is the number of the thing, fx41_piece_lists has the pieces of each.
 
     .include "asm.inc"
     .include "model3.inc"
@@ -50,10 +50,10 @@ func    fx41_move
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_31958
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
     bl      fx41_spawn_gate
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     mr      r29, r12
     bl      fx41_spawn_gate
     mr      r29, r12
@@ -77,7 +77,7 @@ func    fx41_spawn_gate
 # thrown into something behind it (0x5DFC isn't -1): starts the pieces of that thing.
 func    fx41_start
     enter
-    getw    r3, D_75124
+    getw    r3, coli_ptr
     lwz     r4, 0xC0(r3)
     cmpwi   r4, 0
     beq     .L_319D8
@@ -89,8 +89,8 @@ func    fx41_start
     return
 
 # Starts the pieces of the thing r17 at the middle of the body, unless there are some already: one
-# for each model in its list (D_12EED0), with a random speed and random angles. fx41_piece_count
-# gets their number.
+# for each model in its list (fx41_piece_lists), with a random speed and random angles.
+# fx41_piece_count gets their number.
 func    fx41_start_pieces
     enter
     lbz     r3, 4(r29)
@@ -100,7 +100,7 @@ func    fx41_start_pieces
     li      r8, 0
     ori     r8, r8, 0x1
     ori     r8, r8, 0x2
-    addr    r3, D_12EED0
+    addr    r3, fx41_piece_lists
     mulli   r17, r17, 4
     lwzx    r18, r3, r17
 .L_31A20:
@@ -182,7 +182,7 @@ func    fx41_move_pieces
     stfs    f3, 0x10(r29)
     lhz     r3, 6(r29)
     itof    f8, r3
-    getf    f7, D_12EEC8                    # -0.0002
+    getf    f7, fx41_piece_gravity          # -0.0002
     fmadds  f9, f7, f8, f5
     stfs    f9, 0x18(r29)
     fadds   f2, f2, f9
@@ -241,7 +241,7 @@ func    fx41_draw_pieces
     ble     .L_31D74
     itof    f1, r4
     lfs     f2, FLT_1(0)
-    getf    f3, D_12EECC                    # 0.01
+    getf    f3, fx41_shrink_step            # 0.01
     lfs     f6, FLT_0(0)
     fmuls   f4, f1, f3
     fsubs   f5, f2, f4
@@ -277,15 +277,15 @@ entry   D_12EEC0
 entry   D_12EEC4
     .float  0.01
 
-entry   D_12EEC8
+entry   fx41_piece_gravity
     .float  -0.0002
 
-entry   D_12EECC
+entry   fx41_shrink_step
     .float  0.01
 
 # The pieces of each thing a fighter can be thrown into, by its number (0x5DFC of the fighter).
 # Used by fx41_start_pieces.
-entry   D_12EED0
+entry   fx41_piece_lists
     .4byte  D_12EF10, D_12EF64, D_12EFB8, D_12F00C, D_12F034, D_12F034
     .4byte  D_12F034, D_12F088, D_12F088, D_12F0CC, D_12F120, D_12F144
     .4byte  D_12F158, D_12F170, D_12F1A0, D_12F1A8

@@ -37,8 +37,8 @@ func    fx43_move
     enter
     bl      save_regs
     push    r14, r15
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx43_restart_film
     pop     r14, r15
     bl      restore_regs
@@ -57,7 +57,7 @@ func    fx43_restart_film
 .L_3213C:
     blr
 
-# Draws the lightning, if there is any (lightning_flags): the next model of D_12F214, twice as
+# Draws the lightning, if there is any (lightning_flags): the next model of fx43_film, twice as
 # large, and at the beginning the sound Thunder1. It ends at the -1 of the list and stands still
 # while the game is stopped.
 func    fx43_draw
@@ -73,7 +73,7 @@ func    fx43_draw
     li32    r3, sd_Thunder1_22
     bl      sound_play_game
 .L_32180:
-    addr    r3, D_12F214
+    addr    r3, fx43_film
     lhz     r4, 2(r12)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -113,7 +113,7 @@ entry   D_12F210
 
 # The lightning: one model a frame, ended by -1.
 # Used by fx43_draw.
-entry   D_12F214
+entry   fx43_film
     .4byte  4604, 4604, 4603, 4603, 4605, 4605, 4602, 4602
     .4byte  4602, 4601, 4601, 4601, 4602, 4602, 4602, 4601
     .4byte  4601, 4601, 4602, 4602, 4602, 4605, 4605, 4603

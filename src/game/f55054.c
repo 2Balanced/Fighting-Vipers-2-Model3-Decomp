@@ -9,8 +9,8 @@ extern void blend_matrix(void *, void *, void *, float, float, float);
 extern void mtx_pop(void);
 extern char blend_test_a[], blend_test_b[], blend_test_out[];
 
-float D_274FDC = 0.5;
-short D_274FE0 = 0;                /* only a debug window shows it: ADJ  YANG */
+float blend_test_ratio = 0.5;
+short adj_yang = 0;                /* only a debug window shows it: ADJ  YANG */
 
 /* A test of blend_matrix that a debug window shows. Nothing calls it. */
 void blend_test(void)
@@ -20,6 +20,6 @@ void blend_test(void)
     mtx_store(blend_test_a);
     mtx_turn_x(0x1555);
     mtx_store(blend_test_b);
-    blend_matrix(blend_test_out, blend_test_a, blend_test_b, D_274FDC, 0.0f, 0.0f);
+    blend_matrix(blend_test_out, blend_test_a, blend_test_b, blend_test_ratio, 0.0f, 0.0f);
     mtx_pop();
 }

@@ -2,7 +2,7 @@
 #include "texture.h"
 
 extern unsigned char load_in_spare_time;
-extern int D_2750BC, D_2750C8, D_2750CC;
+extern int lzss_retry, dma_miss, dma_vwait;
 extern unsigned char texture_buffer[];
 extern void crom_bank(int);
 extern void lzss_unpack(unsigned char *, int, unsigned char *);
@@ -18,7 +18,7 @@ void texture_load_piece(TextureJob *p, PackedTexture *q)
     unsigned int n;
 
     if (load_in_spare_time != 0) {
-        if (D_2750BC != 2) {
+        if (lzss_retry != 2) {
             crom_bank(p->bank);
             if (q->kind == 2)
                 lzss_unpack(q->data, q->length, texture_buffer + 7);
@@ -26,17 +26,17 @@ void texture_load_piece(TextureJob *p, PackedTexture *q)
                 copy_word_block(texture_buffer + 8, &q->length, ((p->size >> 1) + 2) >> 2);
             crom_bank(3);
         }
-        if (D_2750BC == 1)
+        if (lzss_retry == 1)
             return;
         n = frame_time_us();
         if (n <= 0x3DA7) {
             if (n <= 0x100E) {
-                D_2750CC++;
+                dma_vwait++;
                 wait_frame_part();
             }
         } else {
-            D_2750BC = 2;
-            D_2750C8++;
+            lzss_retry = 2;
+            dma_miss++;
             return;
         }
     } else {

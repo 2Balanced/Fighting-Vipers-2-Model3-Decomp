@@ -1,10 +1,10 @@
 /* FUNC 0x6D0C0 0x70 */
-extern signed char D_12054C;
+extern signed char match_point_1p;
 
 /* MATCH COUNT(1P): 2 to 5 rounds. */
 signed char change_match_count_1p(signed char d)
 {
-    signed char v = D_12054C;
+    signed char v = match_point_1p;
 
     if (d) {
         v++;
@@ -15,6 +15,6 @@ signed char change_match_count_1p(signed char d)
         if (v <= 1)
             v = 5;
     }
-    D_12054C = v;
+    match_point_1p = v;
     return d;
 }

@@ -1,10 +1,10 @@
 /* FUNC 0x6D294 0x64 */
-extern signed char D_12054E;
+extern signed char difficulty;
 
 /* DIFFICULTY: one of five, the next one or the one before. */
 void change_difficulty(signed char a)
 {
-    signed char v = D_12054E;
+    signed char v = difficulty;
 
     if (a != 0) {
         v++;
@@ -15,5 +15,5 @@ void change_difficulty(signed char a)
         if (v < 0)
             v = 4;
     }
-    D_12054E = v;
+    difficulty = v;
 }

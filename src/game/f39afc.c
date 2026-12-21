@@ -2,9 +2,9 @@
 /* RODATA 0xA1178 */
 #include "window.h"
 
-extern Window *D_79F58[];
-extern int D_115734;
-extern float D_115738;
+extern Window *windows[];
+extern int int_step;
+extern float float_step;
 extern float value_get_float(char *p, int *q, unsigned int type);
 extern int value_get_int(char *p, int *q, unsigned int type);
 extern void value_set_float(char *p, int *q, unsigned int type, float f);
@@ -19,9 +19,9 @@ void window_change_value(int id, int fast, int d)
 
     if (id == -1)
         return;
-    p = D_79F58[id];
+    p = windows[id];
     if (p->lines_of != 0)
-        q = D_79F58[p->lines_of];
+        q = windows[p->lines_of];
     else
         q = p;
     it = &q->lines[p->top + p->chosen];
@@ -34,7 +34,7 @@ void window_change_value(int id, int fast, int d)
         float v;
 
         if (fast == 1)
-            s *= D_115738;
+            s *= float_step;
         s *= d;
         v = value_get_float(it->data, p->base, it->type) + s;
         if (it->bound != 0) {
@@ -54,7 +54,7 @@ void window_change_value(int id, int fast, int d)
         int v, hi, lo;
 
         if (fast == 1)
-            s *= D_115734;
+            s *= int_step;
         s *= d;
         v = value_get_int(it->data, p->base, it->type) + s;
         if (it->bound != 0) {

@@ -20,7 +20,7 @@ func    fx08_setup
 # zeroes its global counters and flags, sets one of them to -1, and copies tuning values taken
 # from the current stage record (a pointer at +0x24 plus a float at +0x38) into the effect's
 # parameter variables. It then fills two arrays of 32 records, at the start of the state and at
-# offset 528, with the data held in D_126B84.
+# offset 528, with the data held in fx08_sound_touches.
 func    fx08_init
     enter
     bl      save_regs
@@ -46,7 +46,7 @@ func    fx08_init
     lwz     r3, 0x24(r5)
     lfs     f1, 0x38(r5)
     putf    f1, D_581770
-    getf    f1, D_126A9C                    # -0.0045
+    getf    f1, kabe_grv_default            # -0.0045
     putf    f1, kabe_grv
     lfs     f1, 4(r3)
     putf    f1, kabe_hanekaeri
@@ -54,7 +54,7 @@ func    fx08_init
     lfs     f2, 0xC(r3)
     lfs     f3, 0x10(r3)
     lfs     f4, FLT_TENTH(0)
-    getf    f5, D_126AA0                    # 0.03
+    getf    f5, kabe_omega_y_default        # 0.03
     lfs     f6, FLT_TENTH(0)
     lfs     f7, 0x14(r3)
     lfs     f8, FLT_HALF(0)
@@ -73,13 +73,13 @@ func    fx08_init
     bl      restore_regs
     return
 
-# Gives each of the 32 pieces at r29, 16 bytes each, a number from D_126B84 at 0xD: at which touch
-# of the ground it makes a sound, 0 for never.
+# Gives each of the 32 pieces at r29, 16 bytes each, a number from fx08_sound_touches at 0xD: at
+# which touch of the ground it makes a sound, 0 for never.
 func    fx08_set_sound_counts
     li      r16, 32
     li      r5, 0
 .L_27A3C:
-    addr    r3, D_126B84
+    addr    r3, fx08_sound_touches
     lbzx    r4, r3, r5
     stb     r4, 0xD(r29)
     addi    r5, r5, 1
@@ -147,7 +147,7 @@ func    fx08_move
 # way the side faces: 0, 0xC000, 0x8000 or 0x4000.
 func    fx08_start_broken_sides
     enter
-    getw    r5, D_75124
+    getw    r5, coli_ptr
     lwz     r3, 0xC0(r5)
     getw    r4, fx08_broken_before
     xor     r20, r3, r4
@@ -202,7 +202,7 @@ func    fx08_place_pieces
     li      r3, 32
     itof    f2, r3
     fdivs   f3, f6, f2
-    getf    f4, D_126AA4                    # 1.8
+    getf    f4, fx08_piece_y                # 1.8
     fneg    f5, f1
     getf    f7, D_126AA8                    # 2.0
     fdivs   f8, f3, f7
@@ -288,7 +288,7 @@ func    fx08_build_pieces
     bl      fx08_random_speed
     fmr     f4, f1
     getf    f5, kabe_omega_y
-    addr    r3, D_126AE0
+    addr    r3, fx08_piece_spins
     mulli   r4, r17, 4
     lfsx    f6, r3, r4
     lfs     f7, FLT_0(0)
@@ -528,7 +528,7 @@ func    fx08_stop_slow_piece
     lfs     f3, 0x48(r31)
     fabs    f1, f1
     fabs    f3, f3
-    getf    f4, D_126ABC                    # 0.0004
+    getf    f4, fx08_rest_turn              # 0.0004
     lfs     f5, FLT_0(0)
     fcmpu   cr0, f1, f4
     fcmpu   cr1, f3, f4
@@ -559,30 +559,30 @@ func    fx08_ground_height
     getb    r3, stage_no
     cmpwi   r3, 2                           # AC_CARRIER
     bne     .L_28318
-    getf    f4, D_126AC0                    # -15.7
-    getf    f6, D_126AC4                    # 26.0
+    getf    f4, carrier_ground_z_least      # -15.7
+    getf    f6, carrier_ground_z_most       # 26.0
     fmr     f5, f31
     fcmpu   cr0, f5, f4
     bgt     .L_282FC
-    getf    f2, D_126AC8                    # -90.0
+    getf    f2, fx08_no_ground_1            # -90.0
     li      r4, 1
     stb     r4, 0xC(r17)
     b       .L_28360
 .L_282FC:
     fcmpu   cr0, f5, f6
     blt     .L_28318
-    getf    f2, D_126ACC                    # -90.0
+    getf    f2, fx08_no_ground_2            # -90.0
     li      r4, 1
     stb     r4, 0xC(r17)
     b       .L_28360
 .L_28318:
     cmpwi   r3, 6                           # STORE
     bne     .L_28348
-    getf    f4, D_126AD0                    # -19.0
+    getf    f4, store_ground_x_least        # -19.0
     fmr     f5, f29
     fcmpu   cr0, f5, f4
     bgt     .L_28348
-    getf    f2, D_126AD4                    # -90.0
+    getf    f2, fx08_no_ground_3            # -90.0
     li      r4, 1
     stb     r4, 0xC(r17)
     b       .L_28360
@@ -622,7 +622,7 @@ func    fx08_piece_lands
     stb     r3, 0xD(r17)
     getw    r3, cur_stage
     lfs     f5, 0x34(r3)
-    getf    f4, D_126AD8                    # 90.0
+    getf    f4, fx08_silent_drop            # 90.0
     fcmpu   cr0, f5, f4
     bge     .L_28410
     getb    r3, fx08_landed
@@ -709,7 +709,7 @@ func    fx08_draw_pieces
     bne-    .L_28504
     return
 
-# Draws the film in the middle of a side that broke: each frame the next model of D_126B60, at
+# Draws the film in the middle of a side that broke: each frame the next model of fx08_film, at
 # twice its size and turned by the side's angle r21, up to the -1 of the list. It stands still
 # while the game is stopped.
 func    fx08_draw_film
@@ -717,7 +717,7 @@ func    fx08_draw_film
     lbz     r3, 0xC(r29)
     cmpwi   r3, 0
     beq     .L_285F4
-    addr    r3, D_126B60
+    addr    r3, fx08_film
     lbz     r4, 0xD(r29)
     lwzx    r16, r3, r4
     cmpwi   r16, -1
@@ -756,13 +756,13 @@ func    fx08_draw_film
 
     .data
 
-entry   D_126A9C
+entry   kabe_grv_default
     .float  -0.0045
 
-entry   D_126AA0
+entry   kabe_omega_y_default
     .float  0.03
 
-entry   D_126AA4
+entry   fx08_piece_y
     .float  1.8
 
 entry   D_126AA8
@@ -780,28 +780,28 @@ entry   D_126AB4
 entry   D_126AB8
     .float  0.01
 
-entry   D_126ABC
+entry   fx08_rest_turn
     .float  0.0004
 
-entry   D_126AC0
+entry   carrier_ground_z_least
     .float  -15.7
 
-entry   D_126AC4
+entry   carrier_ground_z_most
     .float  26.0
 
-entry   D_126AC8
+entry   fx08_no_ground_1
     .float  -90.0
 
-entry   D_126ACC
+entry   fx08_no_ground_2
     .float  -90.0
 
-entry   D_126AD0
+entry   store_ground_x_least
     .float  -19.0
 
-entry   D_126AD4
+entry   fx08_no_ground_3
     .float  -90.0
 
-entry   D_126AD8
+entry   fx08_silent_drop
     .float  90.0
 
 entry   D_126ADC
@@ -810,7 +810,7 @@ entry   D_126ADC
 # How fast each piece turns about Z. The pieces count from 32 down to 1, so the first number isn't
 # used, and one piece takes what stands behind the table, next to nothing.
 # Used by fx08_build_pieces.
-entry   D_126AE0
+entry   fx08_piece_spins
     .float  0.01, 0.05, 0.09, 0.13, 0.085, 0.15
     .float  0.015, 0.135, 0.025, 0.125, 0.095, 0.045
     .float  0.03, 0.08, 0.11, 0.16, 0.14, 0.0855
@@ -820,13 +820,13 @@ entry   D_126AE0
 
 # The film of a side that breaks: one model a frame, ended by -1.
 # Used by fx08_draw_film.
-entry   D_126B60
+entry   fx08_film
     .4byte  3750, 3751, 3748, 3749, 3746, 3747, 3744, 3745
     .4byte  -1
 
 # At which touch of the ground each of the 32 pieces makes a sound.
 # Used by fx08_set_sound_counts.
-entry   D_126B84
+entry   fx08_sound_touches
     .byte   1, 5, 3, 4, 1, 5, 3, 4, 1, 5, 3, 4, 1, 5, 3, 4
     .byte   1, 5, 3, 4, 1, 5, 3, 4, 1, 5, 3, 4, 1, 5, 3, 4
     .byte   1, 5, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0

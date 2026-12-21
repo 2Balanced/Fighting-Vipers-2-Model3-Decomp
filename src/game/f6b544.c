@@ -14,7 +14,7 @@ extern void mtx_pop(void);
 
 /* JANE's chest without the upper armour in 17 shapes, by chest_shape, which chest_step moves up and
    down. */
-const unsigned short D_B259C[] = {
+const unsigned short jane_chest_models[] = {
     1471, 1475, 1473, 1479, 1477, 1483, 1481, 1486, 1484, 1485, 1480, 1482, 1476, 1478, 1472,
     1474, 1470, 0,
 };
@@ -27,7 +27,7 @@ void draw_jane_chest(void)
         mtx_load(g->mtx[0][1]);
         if (!(debug_switches & 0x4000000))
             chest_step();
-        g->chest_model = D_B259C[g->chest_shape];
+        g->chest_model = jane_chest_models[g->chest_shape];
         model_set_texture_offset(0, (signed char)g->no << 3, -1);
         pmg_draw_model(g->chest_model);
         mtx_pop();

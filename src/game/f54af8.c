@@ -4,7 +4,7 @@
 
 register Player *g asm("r14");
 
-extern char D_AB414[];
+extern char tokio_joints[];
 extern void motion_unpack(int);
 extern void skeleton_animate(int, char *, float);
 extern void skeleton_mirror(int);
@@ -15,7 +15,7 @@ extern void copy_pose(float (*)[12], int);
 void make_stance_mirrored(int a, int b)
 {
     motion_unpack((short)a);
-    skeleton_animate((int)g->nodes, D_AB414, 0.033333335f);
+    skeleton_animate((int)g->nodes, tokio_joints, 0.033333335f);
     skeleton_mirror((int)g->nodes);
     skeleton_matrices((int)g->nodes, (int)g->joints);
     copy_pose(g->mtx[0], b);

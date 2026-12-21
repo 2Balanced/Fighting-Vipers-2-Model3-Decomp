@@ -231,8 +231,8 @@ func    ramobj
     return
 
 # Each frame: writes every RAM object on the list anew, with the routine for its kind (halfword
-# 0x2E, D_120DA0), and puts it on the list for the DMA. Then empties the list of objects and
-# starts the DMA.
+# 0x2E, ramobj_put_routines), and puts it on the list for the DMA. Then empties the list of
+# objects and starts the DMA.
 func    ramobj_step
     enter
     mfctr   r0
@@ -251,7 +251,7 @@ func    ramobj_step
     mr      r3, r16
     lhz     r2, 0x2E(r16)
     slwi    r2, r2, 2
-    addr    r10, D_120DA0
+    addr    r10, ramobj_put_routines
     lwzx    r10, r10, r2
     mtctr   r10
     bctrl
@@ -657,13 +657,13 @@ func    load_colors
     btst    r3, 26                          # game stopped
     bne     .L_22570
     addr    r18, polygon_colors
-    getw    r3, D_7511C
+    getw    r3, player0_ptr
     bl      get_costume_colors
     lwz     r4, 0(r3)
     lwz     r5, 4(r3)
     stw     r4, 0(r18)
     stw     r5, 4(r18)
-    getw    r3, D_75120
+    getw    r3, player1_ptr
     bl      get_costume_colors
     lwz     r4, 0(r3)
     lwz     r5, 4(r3)
@@ -671,7 +671,7 @@ func    load_colors
     stw     r5, 0xC(r18)
     getb    r3, stage_no
     slwi    r3, r3, 2
-    addr    r4, D_111318
+    addr    r4, shadow_colors
     lwzx    r3, r3, r4
     stw     r3, 0x40(r18)
 .L_22570:
@@ -694,7 +694,7 @@ func    get_costume_colors
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
     mr      r18, r3
-    addr    r3, D_7F9CC
+    addr    r3, chara_records
     lbz     r4, 0xB8(r18)
     slwi    r4, r4, 2
     lwzx    r3, r3, r4
@@ -713,7 +713,7 @@ func    get_costume_colors
 func    joint_pol0
     addr    r3, joint_step_p1
     stw     r3, 4(r12)
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     addr    r3, joint_memory_1
     b       joint_load
 
@@ -721,14 +721,14 @@ func    joint_pol0
 func    joint_pol1
     addr    r3, joint_step_p2
     stw     r3, 4(r12)
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     addr    r3, joint_memory_2
     b       joint_load
 
 # Loads the joints of the fighter r14 into the memory from r3 on: 11 for the upper and 10 for the
 # lower body, first those with the armour, then those without. The numbers of the models are in
-# the fighter's two lists of models (D_7F9CC), with armour and without: from 0x60 on for the upper
-# body, from 0x8C on for the lower.
+# the fighter's two lists of models (chara_records), with armour and without: from 0x60 on for the
+# upper body, from 0x8C on for the lower.
 func    joint_load
     enter
     stw     r16, 4(r1)
@@ -739,13 +739,13 @@ func    joint_load
     mr      r23, r3
     lbz     r3, 0xB8(r14)
     slwi    r3, r3, 2
-    addr    r2, D_7F9CC
+    addr    r2, chara_records
     lwzx    r17, r3, r2
     lwz     r18, 0(r17)
     addi    r18, r18, 96
     lbz     r4, 8(r14)
     slwi    r4, r4, 5
-    addr    r16, D_7AAD4
+    addr    r16, joint_lists
     add     r16, r16, r4
     lwz     r19, 0(r16)
     lwz     r20, 4(r16)
@@ -852,8 +852,8 @@ func    joint_step_p1
     stw     r16, 4(r1)
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
-    getw    r14, D_7511C
-    getw    r4, D_75128
+    getw    r14, player0_ptr
+    getw    r4, replay_ptr
     lwz     r3, 0(r14)
     lwz     r4, 0(r4)
     or      r3, r3, r4
@@ -879,8 +879,8 @@ func    joint_step_p2
     stw     r16, 4(r1)
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
-    getw    r14, D_75120
-    getw    r4, D_75128
+    getw    r14, player1_ptr
+    getw    r4, replay_ptr
     lwz     r3, 0(r14)
     lwz     r4, 0(r4)
     or      r3, r3, r4
@@ -1048,7 +1048,7 @@ func    joint_draw_list
     bl      save_regs
     mr      r16, r3
     mr      r17, r4
-    getw    r3, D_75154
+    getw    r3, ramobj_ptr
     lwz     r3, 0(r3)
     btst    r3, 1
     bne     .L_22C38
@@ -1098,7 +1098,7 @@ func    joint_get_lists
     slwi    r17, r17, 5
     lwz     r16, 0xF44(r14)
     rlwinm  r16, r16, 1, 0x18
-    addr    r2, D_7AAD4
+    addr    r2, joint_lists
     add     r2, r2, r16
     add     r2, r2, r17
     lwz     r16, 0(r2)
@@ -1263,7 +1263,7 @@ func    ramobj_put_point
 func    osage
     mflr    r2
     bl      save_regs
-    getf    f1, D_120DD8                    # 0.03
+    getf    f1, osage_gravity_default       # 0.03
     stfs    f1, 0x78(r12)
     lfs     f1, FLT_1(0)
     stfs    f1, 0x74(r12)
@@ -1272,11 +1272,11 @@ func    osage
     stfs    f1, 0x48(r12)
     stfs    f1, 0x4C(r12)
     stfs    f1, 0x50(r12)
-    getw    r14, D_7511C
-    addr    r4, D_122480
+    getw    r14, player0_ptr
+    addr    r4, osage_pieces_1
     bl      osage_init_fighter
-    getw    r14, D_75120
-    addr    r4, D_123980
+    getw    r14, player1_ptr
+    addr    r4, osage_pieces_2
     bl      osage_init_fighter
     lwz     r3, 0(r12)
     oris    r3, r3, 0x8000
@@ -1292,8 +1292,8 @@ func    osage
     blr
 
 # Starts the chains of the fighter r14: goes through its list (osage_get_list) and calls for each
-# entry the routine for its kind, 1 to 3, in D_120DDC; 0 ends the list. r4 = the state of the
-# pieces, 84 bytes each.
+# entry the routine for its kind, 1 to 3, in osage_init_routines; 0 ends the list. r4 = the state
+# of the pieces, 84 bytes each.
 func    osage_init_fighter
     enter
     mfctr   r0
@@ -1301,7 +1301,7 @@ func    osage_init_fighter
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     mr      r29, r4
-    addr    r26, D_120DDC
+    addr    r26, osage_init_routines
     bl      osage_get_list
     or.     r28, r3, r3
     beq     .L_22FA8
@@ -1443,7 +1443,7 @@ func    osage_init_piece
     fsubs   f12, f15, f12
     fsubs   f13, f16, f13
     fsubs   f14, f17, f14
-    addr    r3, D_120DF4
+    addr    r3, osage_turn_routines
     lhz     r4, 0xA(r27)
     slwi    r4, r4, 2
     lwzx    r3, r3, r4
@@ -1490,7 +1490,7 @@ func    osage_step
     bne     .L_232DC
 .L_23230:
     bl      osage_wind
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     lwz     r3, 0(r12)
     btst    r3, 3
     bne     .L_23260
@@ -1501,16 +1501,16 @@ func    osage_step
     btst    r3, 24                          # init_end
     beq     .L_23278
 .L_23260:
-    addr    r4, D_122480
+    addr    r4, osage_pieces_1
     bl      osage_init_fighter
     lwz     r3, 0(r12)
     rlwinm  r3, r3, 0, ~0x8
     stw     r3, 0(r12)
 .L_23278:
     li      r3, 0
-    addr    r4, D_122480
+    addr    r4, osage_pieces_1
     bl      osage_move_fighter
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     lwz     r3, 0(r12)
     btst    r3, 2
     bne     .L_232B4
@@ -1521,14 +1521,14 @@ func    osage_step
     btst    r3, 24                          # init_end
     beq     .L_232CC
 .L_232B4:
-    addr    r4, D_123980
+    addr    r4, osage_pieces_2
     bl      osage_init_fighter
     lwz     r3, 0(r12)
     rlwinm  r3, r3, 0, ~0x4
     stw     r3, 0(r12)
 .L_232CC:
     li      r3, 0
-    addr    r4, D_123980
+    addr    r4, osage_pieces_2
     bl      osage_move_fighter
 .L_232DC:
     bl      restore_regs
@@ -1536,7 +1536,7 @@ func    osage_step
     blr
 
 # Moves the chains of the fighter r14: calls for each entry of its list the routine for its kind
-# in D_120DE8. r4 = the state of the pieces; r3 not 0 takes their speed away.
+# in osage_move_routines. r4 = the state of the pieces; r3 not 0 takes their speed away.
 func    osage_move_fighter
     enter
     mfctr   r0
@@ -1545,7 +1545,7 @@ func    osage_move_fighter
     stw     r17, 0xC(r1)
     mr      r29, r4
     mr      r31, r3
-    addr    r26, D_120DE8
+    addr    r26, osage_move_routines
     bl      mtx_push
     bl      osage_get_list
     or.     r28, r3, r3
@@ -1715,7 +1715,7 @@ func    osage_move_piece
     fsubs   f12, f15, f12
     fsubs   f13, f16, f13
     fsubs   f14, f17, f14
-    addr    r3, D_120DF4
+    addr    r3, osage_turn_routines
     lhz     r4, 0xA(r27)
     slwi    r4, r4, 2
     lwzx    r3, r3, r4
@@ -1762,8 +1762,8 @@ func    osage_move_piece
     mtctr   r0
     return
 
-# Way 0 of turning a piece towards the direction f12 to f14 (D_120DF4): about Y by minus the angle
-# of x to z, then about Z by minus the angle of y to the length of both.
+# Way 0 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about Y by
+# minus the angle of x to z, then about Z by minus the angle of y to the length of both.
 func    osage_turn_yz
     enter
     stw     r17, 4(r1)
@@ -1790,8 +1790,8 @@ func    osage_turn_yz
     lwz     r17, 4(r1)
     return
 
-# Way 1 of turning a piece towards the direction f12 to f14 (D_120DF4): about X by the angle of y
-# to z, then about Z by minus the angle of the length of both to x.
+# Way 1 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about X by the
+# angle of y to z, then about Z by minus the angle of the length of both to x.
 func    osage_turn_xz
     enter
     stw     r17, 4(r1)
@@ -1818,8 +1818,8 @@ func    osage_turn_xz
     lwz     r17, 4(r1)
     return
 
-# Way 2 of turning a piece towards the direction f12 to f14 (D_120DF4): about Z by minus the angle
-# of y to x, then about X by the angle of the length of both to z.
+# Way 2 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about Z by
+# minus the angle of y to x, then about X by the angle of the length of both to z.
 func    osage_turn_zx
     enter
     stw     r17, 4(r1)
@@ -1846,8 +1846,8 @@ func    osage_turn_zx
     lwz     r17, 4(r1)
     return
 
-# Way 3 of turning a piece towards the direction f12 to f14 (D_120DF4): about Y by a quarter turn
-# less the angle of x to z, then about X by the angle of y to the length of both.
+# Way 3 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about Y by a
+# quarter turn less the angle of x to z, then about X by the angle of y to the length of both.
 func    osage_turn_yx
     enter
     stw     r17, 4(r1)
@@ -1875,8 +1875,8 @@ func    osage_turn_yx
     lwz     r17, 4(r1)
     return
 
-# Way 4 of turning a piece towards the direction f12 to f14 (D_120DF4): only about X, by the angle
-# of y to z.
+# Way 4 of turning a piece towards the direction f12 to f14 (osage_turn_routines): only about X,
+# by the angle of y to z.
 func    osage_turn_x
     enter
     stw     r17, 4(r1)
@@ -1893,8 +1893,8 @@ func    osage_turn_x
     lwz     r17, 4(r1)
     return
 
-# Way 5 of turning a piece towards the direction f12 to f14 (D_120DF4): about Y by minus the angle
-# of x to z, then about Z by a quarter turn back.
+# Way 5 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about Y by
+# minus the angle of x to z, then about Z by a quarter turn back.
 func    osage_turn_y_z90
     enter
     stw     r17, 4(r1)
@@ -1914,8 +1914,8 @@ func    osage_turn_y_z90
     lwz     r17, 4(r1)
     return
 
-# Way 6 of turning a piece towards the direction f12 to f14 (D_120DF4): about Y by a quarter turn
-# less the angle of x to z, then about X by a quarter turn.
+# Way 6 of turning a piece towards the direction f12 to f14 (osage_turn_routines): about Y by a
+# quarter turn less the angle of x to z, then about X by a quarter turn.
 func    osage_turn_y_x90
     enter
     stw     r17, 4(r1)
@@ -1935,8 +1935,8 @@ func    osage_turn_y_x90
     lwz     r17, 4(r1)
     return
 
-# Way 7 of turning a piece towards the direction f12 to f14 (D_120DF4): only about Z, by minus the
-# angle of y to x.
+# Way 7 of turning a piece towards the direction f12 to f14 (osage_turn_routines): only about Z,
+# by minus the angle of y to x.
 func    osage_turn_z
     enter
     stw     r17, 4(r1)
@@ -1955,8 +1955,8 @@ func    osage_turn_z
 
 # Keeps the point f1 to f3 out of the solids of a chain, the entries of kind 3 behind the one at
 # r27. For each it goes into the coordinates of the body part (offset at 6) and of the solid's
-# middle (0x8 to 0x10), calls the routine for the shape (halfword 4, D_120E14) with the radius in
-# f15, and comes back.
+# middle (0x8 to 0x10), calls the routine for the shape (halfword 4, osage_keep_out_routines) with
+# the radius in f15, and comes back.
 func    osage_keep_out
     enter
     mfctr   r0
@@ -1968,7 +1968,7 @@ func    osage_keep_out
     bl      mtx_push
     addr    r21, D_124E9C
     addi    r17, r27, 24
-    addr    r16, D_120E14
+    addr    r16, osage_keep_out_routines
 .L_239D8:
     lwz     r4, 0(r17)
     cmpwi   r4, 3
@@ -2077,7 +2077,7 @@ func    osage_keep_out_cyl_y
     return
 
 # Draws the chains of the fighter r14: calls for each entry of its list the routine for its kind
-# in D_120E24.
+# in osage_draw_routines.
 func    osage_draw_fighter
     mflr    r2
     bl      save_regs
@@ -2085,12 +2085,12 @@ func    osage_draw_fighter
     lbz     r3, 8(r14)
     or.     r3, r3, r3
     beq     .L_23BD4
-    addr    r29, D_123980
+    addr    r29, osage_pieces_2
     b       .L_23BDC
 .L_23BD4:
-    addr    r29, D_122480
+    addr    r29, osage_pieces_1
 .L_23BDC:
-    addr    r26, D_120E24
+    addr    r26, osage_draw_routines
     bl      osage_get_list
     or.     r28, r3, r3
     beq     .L_23C18
@@ -2151,7 +2151,7 @@ func    osage_draw_piece
     return
 
 # Kind 3, when the chains are drawn: goes past the solids. The routines that would show them are
-# in D_120E30, whose address is loaded but not used.
+# in osage_draw_solid_routines, whose address is loaded but not used.
 func    osage_draw_solids
     enter
     mfctr   r0
@@ -2160,7 +2160,7 @@ func    osage_draw_solids
     stw     r17, 0xC(r1)
     push    r18, r19, r20, r21
     addr    r21, D_124E9C
-    addr    r16, D_120E30
+    addr    r16, osage_draw_solid_routines
 .L_23CFC:
     lwz     r4, 0(r28)
     cmpwi   r4, 3
@@ -2232,21 +2232,21 @@ func    osage_draw_cyl_y
     bl      pmg_draw_model
     return
 
-# Returns the list of what swings on the fighter r14, 0 if there is nothing: D_120E90 has four for
-# each fighter, by what is left of the armour (bits 2 and 3 of 0xF44). EMI has none while bit 1 of
-# the task's flags is set.
+# Returns the list of what swings on the fighter r14, 0 if there is nothing: osage_lists has four
+# for each fighter, by what is left of the armour (bits 2 and 3 of 0xF44). EMI has none while bit
+# 1 of the task's flags is set.
 func    osage_get_list
-    getw    r4, D_75130
+    getw    r4, osage_ptr
     lbz     r3, 0xB8(r14)
     cmpwi   r3, 11                          # EMI
     bne     .L_23E70
     lwz     r3, 0(r4)
     btst    r3, 1
     beq     .L_23E70
-    addr    r3, D_120F90
+    addr    r3, osage_no_list
     b       .L_23E84
 .L_23E70:
-    addr    r3, D_120E90
+    addr    r3, osage_lists
     lbz     r2, 0xB8(r14)
     slwi    r2, r2, 4
     add     r3, r2, r3
@@ -2326,8 +2326,8 @@ func    osage_wind
     return
 
 # After ten wins in a row (win_streak), PICKY's motions PKY_BOAD_HADOU and PKY_BOAD_HADOU2 blow
-# everything upwards: in their frames 24 to 39 a value of D_120E4C is added to the wind's y in
-# f13.
+# everything upwards: in their frames 24 to 39 a value of osage_picky_gust is added to the wind's
+# y in f13.
 func    osage_wind_picky
     enter
     mfctr   r0
@@ -2337,11 +2337,11 @@ func    osage_wind_picky
     getw    r3, win_streak
     cmpwi   r3, 10
     blt     .L_24078
-    getw    r3, D_7511C
+    getw    r3, player0_ptr
     lbz     r4, 0xB8(r3)
     cmpwi   r4, 7                           # PICKY
     beq     .L_24028
-    getw    r3, D_75120
+    getw    r3, player1_ptr
     lbz     r4, 0xB8(r3)
     cmpwi   r4, 7                           # PICKY
     bne     .L_24078
@@ -2359,7 +2359,7 @@ func    osage_wind_picky
     bge     .L_24078
     addi    r4, r4, -24
     slwi    r4, r4, 2
-    addr    r5, D_120E4C
+    addr    r5, osage_picky_gust
     lfsx    f2, r4, r5
     lfs     f1, FLT_0(0)
     lfs     f3, FLT_0(0)
@@ -2386,7 +2386,7 @@ func    ramobj_put_reflection
     lwz     r3, 0x38(r16)
     addi    r3, r16, 88
     bl      mtx_load
-    getw    r10, D_7515C
+    getw    r10, camera_ptr
     lfs     f12, 0x10(r10)
     lfs     f13, 0x14(r10)
     lfs     f14, 0x18(r10)
@@ -2395,7 +2395,7 @@ func    ramobj_put_reflection
     lhz     r5, 0x2A(r16)
     addr    r6, reflection_coords
     bl      reflection_tex_coords
-    getw    r10, D_7515C
+    getw    r10, camera_ptr
     lfs     f12, 0x10(r10)
     lfs     f13, 0x14(r10)
     lfs     f14, 0x18(r10)
@@ -2436,7 +2436,7 @@ func    ramobj_put_reflection
 # What is written anew for the four kinds of RAM objects: points with their normals, points alone, a
 # reflection, a texture that moves.
 # Used by ramobj_step.
-entry   D_120DA0
+entry   ramobj_put_routines
     .4byte  ramobj_put_points_normals, ramobj_put_points, ramobj_put_reflection, ramobj_put_moved_texture
 
 entry   D_120DB0
@@ -2469,40 +2469,40 @@ entry   D_120DD0
 entry   D_120DD4
     .byte   78, 128, 0, 0
 
-entry   D_120DD8
+entry   osage_gravity_default
     .float  0.03
 
 # What happens with the three kinds of entries in a fighter's list when the chains start: a point
 # where a chain hangs, a piece, a solid.
 # Used by osage_init_fighter.
-entry   D_120DDC
+entry   osage_init_routines
     .4byte  osage_init_anchor, osage_init_piece, osage_init_solid
 
 # The same when the chains move.
 # Used by osage_move_fighter.
-entry   D_120DE8
+entry   osage_move_routines
     .4byte  osage_move_anchor, osage_move_piece, osage_move_solid
 
 # Eight ways of turning a piece towards the direction in which it hangs (halfword 0xA of the first
 # entry of a chain).
 # Used by osage_init_piece, osage_move_piece.
-entry   D_120DF4
+entry   osage_turn_routines
     .4byte  osage_turn_yz, osage_turn_xz, osage_turn_zx, osage_turn_yx, osage_turn_x, osage_turn_y_z90
     .4byte  osage_turn_y_x90, osage_turn_z
 
 # Keeping a point out of the four shapes of solids: a ball and cylinders along z, x and y.
 # Used by osage_keep_out.
-entry   D_120E14
+entry   osage_keep_out_routines
     .4byte  osage_keep_out_ball, osage_keep_out_cyl_z, osage_keep_out_cyl_x, osage_keep_out_cyl_y
 
 # The same three kinds when the chains are drawn.
 # Used by osage_draw_fighter.
-entry   D_120E24
+entry   osage_draw_routines
     .4byte  osage_draw_anchor, osage_draw_piece, osage_draw_solids
 
 # Would show the four shapes of solids. Never called.
 # Used by osage_draw_solids.
-entry   D_120E30
+entry   osage_draw_solid_routines
     .4byte  osage_draw_ball, osage_draw_cyl_z, osage_draw_cyl_x, osage_draw_cyl_y
 
 entry   D_120E40
@@ -2516,7 +2516,7 @@ entry   D_120E48
 
 # The gust of PICKY's motions after ten wins in a row, frame by frame from 24 to 39.
 # Used by osage_wind_picky.
-entry   D_120E4C
+entry   osage_picky_gust
     .float  0.04, 0.06, 0.08, 0.1, 0.12, 0.14
     .float  0.14, 0.14, 0.14, 0.14, 0.14, 0.12
     .float  0.1, 0.08, 0.06, 0.04, 0.02
@@ -2528,7 +2528,7 @@ entry   D_120E4C
 # it is pulled, its own direction as two angles), 3 = a solid (shape, body part, middle, radius), 0 =
 # the end.
 # Used by osage_get_list.
-entry   D_120E90
+entry   osage_lists
     .4byte  D_121710, D_12194C, D_121AB8, D_121C5C, D_121DDC, D_121DDC
     .4byte  D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC
     .4byte  D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC, D_121DDC
@@ -2541,7 +2541,7 @@ entry   D_120E90
 
 # No list: for EMI while bit 1 of the task's flags is set.
 # Used by osage_get_list.
-entry   D_120F90
+entry   osage_no_list
     .space  16
 
 entry   D_120FA0
@@ -2804,12 +2804,12 @@ entry   D_122390
 # The state of the pieces of player 1, 64 of them, 84 bytes each: place, speed (0xC) and matrix
 # (0x24).
 # Used by osage, osage_step, osage_draw_fighter, fx30_draw.
-entry   D_122480
+entry   osage_pieces_1
     .space  5376
 
 # The same for player 2.
 # Used by osage, osage_step, osage_draw_fighter, fx30_draw.
-entry   D_123980
+entry   osage_pieces_2
     .space  5404
 
 # Used by osage_keep_out, osage_draw_solids.

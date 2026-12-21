@@ -277,12 +277,15 @@ def todays_rows(history, report, rows):
 
 def update_history(report, rows):
     """The committed snapshots, plus one for what changed since: builds between two commits
-    replace it instead of piling up."""
+    replace it instead of piling up. Two steps of work before one commit: a second line in
+    history.jsonl, with a label of its own, keeps the first as it is, and builds go on with the
+    second."""
     path = os.path.join(OUT, "history.jsonl")
     here = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     committed = _git("show", "HEAD:docs/progress/history.jsonl")
     history = parse_history(here if committed is None else committed)
     pending = [e for e in parse_history(here) if e not in history]
+    history += pending[:-1]
     done = set()
     for e in history:
         done = (done | addresses(e, "new")) - addresses(e, "gone")
@@ -295,7 +298,7 @@ def update_history(report, rows):
             if value:
                 e[key] = " ".join(f"{a:X}" for a in sorted(value))
         # an uncommitted snapshot keeps its date while the numbers stay, and what was added to it by hand
-        for p in pending:
+        for p in pending[-1:]:
             extra = {k: p[k] for k in ("label", "model") if k in p}
             e.update(extra)
             if {k: v for k, v in p.items() if k != "date"} == {k: v for k, v in e.items() if k != "date"}:

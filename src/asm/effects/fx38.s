@@ -95,7 +95,7 @@ func    fx38_draw
     bl      restore_regs
     return
 
-# Draws the model with the film, 0x7D0, at its place (D_12EC30) and five times as large, if the
+# Draws the model with the film, 0x7D0, at its place (fx38_film_x) and five times as large, if the
 # film has started.
 func    fx38_draw_film
     enter
@@ -103,9 +103,9 @@ func    fx38_draw_film
     cmpwi   r3, 0
     beq     .L_31404
     bl      mtx_push
-    getf    f29, D_12EC30                   # 34.41
-    getf    f30, D_12EC34                   # 56.58
-    getf    f31, D_12EC38                   # 15.36
+    getf    f29, fx38_film_x                # 34.41
+    getf    f30, fx38_film_y                # 56.58
+    getf    f31, fx38_film_z                # 15.36
     getf    f1, D_12EC3C                    # 5.0
     fmr     f2, f1
     fmr     f3, f1
@@ -120,13 +120,13 @@ func    fx38_draw_film
 
     .data
 
-entry   D_12EC30
+entry   fx38_film_x
     .float  34.41
 
-entry   D_12EC34
+entry   fx38_film_y
     .float  56.58
 
-entry   D_12EC38
+entry   fx38_film_z
     .float  15.36
 
 entry   D_12EC3C

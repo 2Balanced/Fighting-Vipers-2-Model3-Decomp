@@ -3,9 +3,9 @@
 #include "camera.h"
 
 extern unsigned int view_angle;
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern unsigned char who_plays, drawing_view_2, stage_no;
-extern float D_292440[];
+extern float ground_depths[];
 extern float ground_corners[];
 extern float tan_angle(int);
 extern void mtx_push(void), mtx_pop(void);
@@ -24,14 +24,14 @@ void ground_find_visible(float a, float b, int n, int (*out)[7])
     int i, j, f;
 
     mtx_push();
-    mtx_load(D_7515C->view);
-    if (who_plays == 3 && D_7515C->cam_mode == 3 && drawing_view_2 != 0)
-        mtx_load(D_7515C->view2);
+    mtx_load(camera_ptr->view);
+    if (who_plays == 3 && camera_ptr->cam_mode == 3 && drawing_view_2 != 0)
+        mtx_load(camera_ptr->view2);
     z = -a / 2.0f;
     for (i = 0; i < 7; i++) {
         x = -a / 2.0f;
         for (j = 0; j < 7; j++) {
-            mtx_point_to(&v, x, -D_292440[stage_no], z);
+            mtx_point_to(&v, x, -ground_depths[stage_no], z);
             d = v.z;
             sx = -v.x / (d * scale);
             sy = -v.y / (d * scale);

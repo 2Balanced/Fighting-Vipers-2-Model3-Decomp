@@ -4,7 +4,7 @@
 
 extern void draw_picture(int, int, int, int);
 
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 
 /* Puts the small names of both fighters under the energy bars. */
 void draw_fighter_names(void)
@@ -14,6 +14,6 @@ void draw_fighter_names(void)
         {0xE9, 0xE6, 0xE1, 0xF0, 0xEF, 0xEB, 0xEA, 0xED, 0xEC, 0xF1, 0xE7, 0xE8, 0xF3, 0xF3, 0xF2, 0xD9},
     };
 
-    draw_picture(tbl[D_7511C->color][D_7511C->chara], 5, 7, 0);
-    draw_picture(tbl[D_75120->color][D_75120->chara], 0x2f, 7, 0);
+    draw_picture(tbl[player0_ptr->color][player0_ptr->chara], 5, 7, 0);
+    draw_picture(tbl[player1_ptr->color][player1_ptr->chara], 0x2f, 7, 0);
 }

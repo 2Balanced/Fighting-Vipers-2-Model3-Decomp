@@ -2,9 +2,9 @@
 # position to the next: a step, an attack, a throw, being hit, getting up.
 #
 #   move      the head: status words, and the stance the move starts from and ends in
-#   commands  carried out when the move starts (one routine for each kind, table D_274750);
+#   commands  carried out when the move starts (one routine for each kind, table motion_commands);
 #             they fill fields of the fighter's record
-#   events    things that happen at a frame of the move (table D_2747C4), in order of the frame
+#   events    things that happen at a frame of the move (table event_routines), in order of the frame
 #
 # start_move (431F4) reads the first two parts, run_events (416E4) the third. src/data/moves.s
 # is written in it. The names say what the routines do with the numbers; where that is not
@@ -54,13 +54,14 @@
     .float  \height, \weight, \factor
     .endm
 
-# An attack: \unit is what strikes and picks the reaction (attk_unit), \point how it is guarded and
-# where it hits (attk_point): 0 high punch, 7 high kick, 1 middle, 3 from a jump, 2 low, 5 low slide
-# or sweep, 6 low jab, 4 at one who lies, 8 grip of a throw, 9 the same at one who crouches or lies.
-# Then damage, \how bits for the time it holds the other one (stun), angle of the push, \mask for
-# attk_bits, strength (a line of D_74E30). \sound is a list of sounds of its own (D_ED3D8). The last
-# three are frames the other one is held, if not worked out from the rest: by a blow that is guarded,
-# one that hits, and one that hits a fighter who is attacking.
+# An attack: \unit is what strikes and picks the reaction (attk_unit), \point how it is guarded
+# and where it hits (attk_point): 0 high punch, 7 high kick, 1 middle, 3 from a jump, 2 low, 5 low
+# slide or sweep, 6 low jab, 4 at one who lies, 8 grip of a throw, 9 the same at one who crouches
+# or lies. Then damage, \how bits for the time it holds the other one (stun), angle of the push,
+# \mask for attk_bits, strength (a line of strength_effects). \sound is a list of sounds of its
+# own (hit_sound_lists). The last three are frames the other one is held, if not worked out from
+# the rest: by a blow that is guarded, one that hits, and one that hits a fighter who is
+# attacking.
     .macro  attack unit, point, damage, how, angle, mask, strength=0, sound=0, guarded=0, hit=0, counter=0
     .byte   4, \unit, \point, \damage
     .2byte  \how, \angle

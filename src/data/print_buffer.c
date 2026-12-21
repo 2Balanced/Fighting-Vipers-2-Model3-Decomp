@@ -3,4 +3,4 @@
 
    print_int and print_float put a text together here before they draw it. */
 
-char D_2746A8[128] = "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ";
+char print_buffer[128] = "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ";

@@ -5,7 +5,7 @@
 # What moves in a stage apart from the fighters, and much of what flies off them, is one of 44
 # effects, each in a file of its own in src/asm/effects. An effect has five routines: one for the
 # start of the program, one for when a stage is set up, one to start afresh, one for each frame
-# and one that draws. D_114FE0 lists them, with the size of the effect's state and a mask that
+# and one that draws. effect_list lists them, with the size of the effect's state and a mask that
 # says in which pass it is drawn. The record of a stage holds the list of its effects. The task
 # "effect" goes through that list and calls the routine that is due; the states lie one after
 # another in its object, from 0x114 on.
@@ -26,7 +26,7 @@ func    effect
     li      r6, 255
     stb     r6, 0x44(r12)
     li      r4, 44
-    addr    r5, D_114FE0
+    addr    r5, effect_list
 .L_1FDDC:
     lwz     r6, 0(r5)
     mtctr   r6
@@ -46,7 +46,7 @@ func    effects_init
     enter
     bl      save_regs
     push    r12
-    getw    r12, D_7514C
+    getw    r12, effect_ptr
     addi    r16, r12, 68
     li      r3, 0
     li      r4, 50
@@ -59,7 +59,7 @@ func    effects_init
     stb     r6, 0x44(r12)
     li      r7, 4
     bl      effects_call
-    getw    r3, D_7514C
+    getw    r3, effect_ptr
     stw     r12, 0x110(r3)
     pop     r12
     bl      restore_regs
@@ -70,7 +70,7 @@ func    effects_restart
     enter
     bl      save_regs
     push    r12
-    getw    r12, D_7514C
+    getw    r12, effect_ptr
     lbz     r6, 0x44(r12)
     cmpwi   r6, 255
     beq     .L_1FED4
@@ -109,7 +109,7 @@ func    effects_draw
     push    r12
     bl      effects_may_run
     bne     .L_1FFE4
-    addr    r5, D_11F024
+    addr    r5, bookkeep
     lwz     r4, 0x28(r5)
     btst    r4, 4                           # EFFECT OFF
     bne     .L_1FFE4
@@ -126,7 +126,7 @@ func    effects_draw
     getb    r4, sko_state
     andis.  r0, r4, 0x1600
     bne     .L_1FFE4
-    getw    r12, D_7514C
+    getw    r12, effect_ptr
     mr      r19, r3
     lbz     r6, 0x44(r12)
     cmpwi   r6, 255
@@ -152,10 +152,10 @@ func    effects_may_run
     crorc   4*cr0+eq, 4*cr1+eq, 4*cr0+eq
     blr
 
-# Steps over the first r6 lists of effects from D_1154B0 on and leaves the address of the next one
-# in r9. Nothing calls it: each stage's record has a pointer to its list.
+# Steps over the first r6 lists of effects from western_effects on and leaves the address of the
+# next one in r9. Nothing calls it: each stage's record has a pointer to its list.
 func    find_effect_list
-    addr    r9, D_1154B0
+    addr    r9, western_effects
     mr      r4, r6
 entry   lbl_2003C
     cmpwi   r4, 0
@@ -176,7 +176,7 @@ entry   lbl_20064
 
 # Goes through the stage's list of effects (bytes at 0x20 of its record: number of the effect + 1,
 # 0 at the end), keeps a pointer to each one's state in the list at 0x48 and calls the routine at
-# r7 of the effect's row in D_114FE0, with r12 at its state. For drawing (r7 = 16) only those
+# r7 of the effect's row in effect_list, with r12 at its state. For drawing (r7 = 16) only those
 # whose mask has a bit of r19.
 func    effects_call
     enter
@@ -191,7 +191,7 @@ func    effects_call
     addi    r4, r4, -1
     slwi    r3, r4, 2
     stwx    r12, r3, r8
-    addr    r5, D_114FE0
+    addr    r5, effect_list
     li      r3, 28
     mullw   r17, r4, r3
     add     r5, r5, r17
@@ -225,7 +225,7 @@ func    effects_call
 # afresh, for each frame and for drawing; the bytes its state takes; and the pass it is drawn in: 1
 # before the fighters, 4 and then 2 after them.
 # Used by effect, effects_call.
-entry   D_114FE0
+entry   effect_list
     .4byte  fx00_setup, fx00_init, fx00_init, fx00_move, fx00_draw, 40, 1
     .4byte  fx01_setup, fx01_init, fx01_init, fx01_move, fx01_draw, 5888, 1
     .4byte  fx02_setup, fx02_init, fx02_init, fx02_move, fx02_draw, 48, 1

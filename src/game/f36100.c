@@ -8,7 +8,7 @@ register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern int jtag_other_chips;
-extern char *D_1104A4;
+extern char *depth_chips_text;
 extern int jtag_mask_none[], jtag_mask_all[];
 extern int next_test_value(char *, char *);
 extern int jtag_mode_word(unsigned char, int, int *);
@@ -21,7 +21,7 @@ extern void show_error(int, char *, char **);
 extern char *strcpy(char *, const char *);
 
 /* The menu for the depth buffer, ended by 0. */
-char *D_2742B4[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
+char *depth_buffer_items[] = {"Quick Test (walk 1's/0's)", "Full Test", 0};
 
 /* The test of the depth buffer. */
 void test_depth_buffer(int *m, int mode)
@@ -40,7 +40,7 @@ void test_depth_buffer(int *m, int mode)
     k = 0;
     for (;;) {
         if (mode == 0)
-            k = next_test_value("Depth Buffer Test Menu", D_2742B4);
+            k = next_test_value("Depth Buffer Test Menu", depth_buffer_items);
         if (k != 0)
             break;
         title = "DBM Quick Test";
@@ -133,6 +133,6 @@ void test_depth_buffer(int *m, int mode)
         } else {
             str_copy(msg[0], 0);
         }
-        show_error(r, D_1104A4, msg);
+        show_error(r, depth_chips_text, msg);
     }
 }

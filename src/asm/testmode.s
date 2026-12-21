@@ -24,27 +24,27 @@ func    load_texture_set_46
 # up the display. The second is the menu (draw_test_menu), which names the test to run or leaves
 # the test mode: then the program starts afresh. A test has two states, one that writes its title
 # and one that runs its steps by test_step; here are those of the CPU's memory, with the steps
-# D_10EE8.
+# cpu_test_steps.
 func    test_mode_states
-    obj_off D_75108
-    obj_off D_7510C
-    obj_off D_75110
-    obj_off D_75114
-    obj_off D_75118
-    obj_off D_7511C
-    obj_off D_75120
-    obj_off D_75124
-    obj_off D_75128
-    obj_off D_75130
-    obj_off D_75134
-    obj_off D_75138
-    obj_off D_7513C
-    obj_off D_75148
-    obj_off D_7514C
-    obj_off D_75150
-    obj_off D_7512C
-    obj_off D_75154
-    obj_off D_7515C
+    obj_off entry1_ptr
+    obj_off entry2_ptr
+    obj_off cpu0_ptr
+    obj_off cpu1_ptr
+    obj_off control_ptr
+    obj_off player0_ptr
+    obj_off player1_ptr
+    obj_off coli_ptr
+    obj_off replay_ptr
+    obj_off osage_ptr
+    obj_off joint_pol0_ptr
+    obj_off joint_pol1_ptr
+    obj_off zanzou_ptr
+    obj_off get_game_info_ptr
+    obj_off effect_ptr
+    obj_off efc_snd_ptr
+    obj_off game_disp_ptr
+    obj_off ramobj_ptr
+    obj_off camera_ptr
     bl      pmg_init
     bl      load_tiles_test_mode
     addb    sub_mode_request, 1
@@ -73,7 +73,7 @@ entry   lbl_EAC8                            # test state 3
     stw     r0, 4(r1)
     bl      save_regs
     getb    r3, test_step
-    calltab r3, D_10EE8
+    calltab r3, cpu_test_steps
     bl      restore_regs
     lwz     r0, 4(r1)
     mtctr   r0
@@ -131,7 +131,7 @@ func    cpu_test_end
     return
 
 # The two states for the test of the video memory: one writes VIDEO ROM TEST and TESTING NOW, the
-# other runs the steps of D_10EF8 by test_step.
+# other runs the steps of video_test_steps by test_step.
 func    test_mode_video_states
     addb    sub_mode_request, 1
     li      r3, 0
@@ -146,7 +146,7 @@ entry   lbl_ED4C                            # test state 5
     stw     r0, 4(r1)
     bl      save_regs
     getb    r3, test_step
-    calltab r3, D_10EF8
+    calltab r3, video_test_steps
     bl      restore_regs
     lwz     r0, 4(r1)
     mtctr   r0

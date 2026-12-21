@@ -2,8 +2,8 @@
 #include "task.h"
 
 extern unsigned int debug_switches;
-extern int D_75164;
-extern Task *D_8CEFC[][6];
+extern int task_count;
+extern Task *task_works[][6];
 
 /* Works out the longest and the average time of every task that runs. */
 void tasks_update_times(void)
@@ -13,8 +13,8 @@ void tasks_update_times(void)
 
     if (debug_switches & 0x4000000)
         return;
-    for (i = 0; i < D_75164; i++) {
-        s = D_8CEFC[i][0];
+    for (i = 0; i < task_count; i++) {
+        s = task_works[i][0];
         if (s->flag & 1) {
             s->runs++;
             if (s->time > s->longest)

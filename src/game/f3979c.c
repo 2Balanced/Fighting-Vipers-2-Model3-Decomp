@@ -3,7 +3,7 @@
 
 extern int windows_count_open(void);
 extern int window_get_top(void);
-extern Window *D_79F58[];
+extern Window *windows[];
 
 /* Opens window idx in front of window a (-1: the uppermost), which gives up the keys. */
 void window_open(int a, int idx)
@@ -11,14 +11,14 @@ void window_open(int a, int idx)
     Window *p, *q;
 
     if (windows_count_open() == 0) {
-        p = D_79F58[idx];
+        p = windows[idx];
         p->state = 2;
         p->order = 1;
     } else {
         if (a == -1)
             a = window_get_top();
-        p = D_79F58[idx];
-        q = D_79F58[a];
+        p = windows[idx];
+        q = windows[a];
         if (p->state != 0)
             q->order = p->order;
         q->state = 1;

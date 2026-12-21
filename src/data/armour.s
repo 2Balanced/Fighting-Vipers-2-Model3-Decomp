@@ -10,7 +10,7 @@
 
 # The armour by fighter.
 # Used by player_reset_armor, armor_throw_pieces, armor_hide_pieces, armor_reset_pieces.
-entry   D_862A4
+entry   armor_starts
     .4byte  D_862E4                                         # 0 GRACE
     .4byte  D_86344                                         # 1 BAHN
     .4byte  D_86524                                         # 2 RAXEL
@@ -422,7 +422,7 @@ entry   D_872A4
 # The flash where the armour comes off, by player: the models of both its sides, one for each of 64
 # frames.
 # Used by armor_draw_burst.
-entry   D_872C8
+entry   armor_bursts
     .4byte  D_872D0, D_872D8
 
 entry   D_872D0

@@ -1,6 +1,6 @@
 /* FUNC 0x5BA8C 0x64 */
 extern unsigned char main_mode;
-extern void *D_7511C, *D_75120;
+extern void *player0_ptr, *player1_ptr;
 extern void load_fight_tiles(void);
 extern void load_fighter_name_tiles(void *, void *);
 
@@ -9,8 +9,8 @@ extern void load_fighter_name_tiles(void *, void *);
    check. */
 void send_fight_tiles(void)
 {
-    void *a = D_7511C;
-    void *b = D_75120;
+    void *a = player0_ptr;
+    void *b = player1_ptr;
 
     switch (main_mode) {
     case 6:

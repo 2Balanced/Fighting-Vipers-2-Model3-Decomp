@@ -29,7 +29,7 @@ func    fx03_init
 .L_25A34:
     stwu    r3, 4(r29)
     bdnz    .L_25A34
-    getf    f1, D_1256E0                    # 0.6
+    getf    f1, smk_scale_default           # 0.6
     putf    f1, smk_scale
     li      r3, 0
     stw     r3, 0x5E3C(r14)
@@ -47,12 +47,12 @@ func    fx03_move
     btst    r3, 26                          # game stopped
     bne     .L_25AC8
     mr      r29, r12
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     bl      fx03_update_pool
     addi    r29, r12, 20
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     bl      fx03_update_pool
 .L_25AC8:
     pop     r14, r15
@@ -61,8 +61,9 @@ func    fx03_move
 
 # Starts the clouds of dust of the fighter r15, at most ten at a time, on the floor under the
 # fighter. Bit 2 of 0x5E3C (a hard fall) asks for one; bits 3 and 4 (a slide) ask for a row of
-# them, and D_1256E4 or D_125724 tell after how many frames a new one comes and which film it
-# shows. All of them are cleared when nothing is asked for or while fx_clear_asked is set.
+# them, and fx03_slide_clouds or fx03_slide_clouds_back tell after how many frames a new one comes
+# and which film it shows. All of them are cleared when nothing is asked for or while
+# fx_clear_asked is set.
 func    fx03_update_pool
     getb    r3, fx_clear_asked
     cmpwi   r3, 0
@@ -78,17 +79,17 @@ func    fx03_update_pool
     bne     .L_25B3C
     b       .L_25C40
 .L_25B20:
-    addr    r17, D_125714
+    addr    r17, fx03_fall_cloud
     btst    r5, 0
     beq     .L_25C40
     rlwinm  r5, r5, 0, 0xFFFFFFFE
     stw     r5, 0x5E3C(r15)
     b       .L_25B70
 .L_25B3C:
-    addr    r17, D_1256E4
+    addr    r17, fx03_slide_clouds
     btst    r5, 3
     bne     .L_25B54
-    addr    r17, D_125724
+    addr    r17, fx03_slide_clouds_back
 .L_25B54:
     btst    r5, 0
     beq     .L_25B6C
@@ -187,12 +188,12 @@ func    fx03_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_25CF0
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx03_draw_clouds
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx03_draw_clouds
 .L_25CF0:
@@ -203,7 +204,7 @@ func    fx03_draw
 # Draws the clouds of the fighter r15, ten at most: each shows the next model of its film, up to
 # the -1 at its end. They are turned the way the body of the other one, r14, lies (from its part 3
 # to its part 0), half a turn further if bit 4 of 0x5E3C is set. A hard fall has the film
-# D_125818. The film D_1257F4 is drawn at smk_scale times its size.
+# fx03_film_fall. The film fx03_film_small_cloud is drawn at smk_scale times its size.
 func    fx03_draw_clouds
     enter
     bl      mtx_push
@@ -246,11 +247,11 @@ func    fx03_draw_clouds
     lbz     r16, 0(r29)
     btst    r16, 1
     beq     .L_25DC0
-    addr    r20, D_125818
+    addr    r20, fx03_film_fall
     b       .L_25DEC
 .L_25DC0:
     lwz     r20, 4(r29)
-    addr    r3, D_1257F4
+    addr    r3, fx03_film_small_cloud
     cmpw    r20, r3
     bne     .L_25DEC
     getf    f12, smk_scale
@@ -292,36 +293,36 @@ func    fx03_draw_clouds
 
     .data
 
-entry   D_1256E0
+entry   smk_scale_default
     .float  0.6
 
 # A slide, bit 3 of 0x5E3C: in which frame a cloud starts and with which film; -1 ends the list.
 # Used by fx03_update_pool.
-entry   D_1256E4
-    .4byte  1, D_125774
-    .4byte  10, D_1257F4
-    .4byte  13, D_1257F4
-    .4byte  16, D_1257F4
-    .4byte  19, D_1257F4
+entry   fx03_slide_clouds
+    .4byte  1, fx03_film_cloud
+    .4byte  10, fx03_film_small_cloud
+    .4byte  13, fx03_film_small_cloud
+    .4byte  16, fx03_film_small_cloud
+    .4byte  19, fx03_film_small_cloud
     .4byte  -1, -1
 
-# The hard fall, bit 2. It is loaded, but nothing reads it: the film is always D_125818.
+# The hard fall, bit 2. It is loaded, but nothing reads it: the film is always fx03_film_fall.
 # Used by fx03_update_pool.
-entry   D_125714
+entry   fx03_fall_cloud
     .4byte  1
-    .4byte  D_125818
+    .4byte  fx03_film_fall
     .4byte  -1, -1
 
 # The same for bit 4, a slide the other way round.
 # Used by fx03_update_pool.
-entry   D_125724
-    .4byte  1, D_1257F4, 3, D_1257F4, 5, D_1257F4
-    .4byte  7, D_1257F4, 9, D_1257F4, 11, D_1257F4
-    .4byte  13, D_1257F4, 15, D_1257F4, 17, D_1257F4
+entry   fx03_slide_clouds_back
+    .4byte  1, fx03_film_small_cloud, 3, fx03_film_small_cloud, 5, fx03_film_small_cloud
+    .4byte  7, fx03_film_small_cloud, 9, fx03_film_small_cloud, 11, fx03_film_small_cloud
+    .4byte  13, fx03_film_small_cloud, 15, fx03_film_small_cloud, 17, fx03_film_small_cloud
     .4byte  -1, -1
 
 # The film of a cloud: one model a frame, ended by -1.
-entry   D_125774
+entry   fx03_film_cloud
     .4byte  2689, 2687, 2691, 2690, 2693, 2692, 2683, 2694
     .4byte  2685, 2684, 2688, 2686, 2711, 2710, 2713, 2712
     .4byte  2715, 2714, 2708, 2707, 2709, 2718, 2721, 2720
@@ -329,13 +330,13 @@ entry   D_125774
 
 # A shorter one, drawn at smk_scale times its size.
 # Used by fx03_draw_clouds.
-entry   D_1257F4
+entry   fx03_film_small_cloud
     .4byte  2697, 2695, 2701, 2699, 2705, 2703, 2727, 2725
     .4byte  -1
 
 # The film of a hard fall, 16 models. What stands behind the first -1 isn't reached.
 # Used by fx03_draw_clouds.
-entry   D_125818
+entry   fx03_film_fall
     .4byte  2698, 2696, 2702, 2700, 2706, 2704, 2921, 2920
     .4byte  2913, 2912, 2915, 2914, 2917, 2916, 2919, 2918
     .4byte  -1, 2590, 2592, 2586, 2588, 2596, 2597, 2594

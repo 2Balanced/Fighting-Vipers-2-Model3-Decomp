@@ -4,25 +4,25 @@
    The characters 8 to 11 of the font are "ST", "ND", "RD" and "TH". Before them how long each
    player's choice has stood. */
 
-unsigned int D_279694[] = {0, 0};
+unsigned int entry_still_times[] = {0, 0};
 
 /* "ST". */
-char D_27969C[][4] = {
+char rank_st[][4] = {
     "\010",
 };
 
 /* "ND". */
-char D_2796A0[][4] = {
+char rank_nd[][4] = {
     "\011",
 };
 
 /* "RD". */
-char D_2796A4[][4] = {
+char rank_rd[][4] = {
     "\012",
 };
 
 /* "TH". */
-char D_2796A8[][4] = {
+char rank_th[][4] = {
     "\013",
 };
 

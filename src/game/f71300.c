@@ -5,10 +5,11 @@
 
 register Player *g2 asm("r15");
 
-extern Player *D_7511C, *D_75120;
-extern Stage *D_8D118[], **cur_stage;
-extern const unsigned char D_B4100[][4][2];
-extern unsigned char D_12054C, D_12054D, course_ways[], fighter_used[], board_switches, round_end, who_plays,
+extern Player *player0_ptr, *player1_ptr;
+extern Stage *stage_records[], **cur_stage;
+extern const unsigned char course[][4][2];
+extern unsigned char match_point_1p, match_point_vs, course_ways[], fighter_used[], board_switches, round_end,
+    who_plays,
     course_way, random_chara, survival_mode, stage_no, continue_count;
 extern signed char match_no;
 extern int game_timer, rounds_to_win, vs_match_count, stage_sounds;
@@ -39,18 +40,18 @@ void course_choose_match(void)
     switch (who_plays) {
     case 3:
         vs_match_count++;
-        rounds_to_win = D_12054D;
+        rounds_to_win = match_point_vs;
         choose_random_stage();
         n = stage_no;
         break;
     case 1:
     case 2:
         if (who_plays == 1) {
-            max = D_7511C->energy_max;
-            d = (float)D_7511C->energy - (float)D_75120->energy;
+            max = player0_ptr->energy_max;
+            d = (float)player0_ptr->energy - (float)player1_ptr->energy;
         } else {
-            max = D_75120->energy_max;
-            d = (float)D_75120->energy - (float)D_7511C->energy;
+            max = player1_ptr->energy_max;
+            d = (float)player1_ptr->energy - (float)player0_ptr->energy;
         }
         switch (c) {
         case 3:
@@ -86,14 +87,14 @@ void course_choose_match(void)
             break;
         }
         course_ways[c] = course_way;
-        n = D_B4100[c - 1][course_way][0];
-        m = D_B4100[c - 1][course_way][1];
-        rounds_to_win = D_12054C;
+        n = course[c - 1][course_way][0];
+        m = course[c - 1][course_way][1];
+        rounds_to_win = match_point_1p;
         if (random_chara != 0 && c != 9 && c != 8)
             m = random_fighter(1);
         else
             fighter_used[m] = 1;
-        g2 = D_7511C;
+        g2 = player0_ptr;
         if (who_plays != 2)
             g2 = g2->enemy;
         g2->chara = m;
@@ -113,6 +114,6 @@ void course_choose_match(void)
         break;
     }
     stage_no = n;
-    cur_stage = &D_8D118[stage_no];
-    stage_sounds = (int)D_8D118[stage_no]->sounds;
+    cur_stage = &stage_records[stage_no];
+    stage_sounds = (int)stage_records[stage_no]->sounds;
 }

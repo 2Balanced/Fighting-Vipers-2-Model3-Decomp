@@ -2,17 +2,18 @@
 /* DATA 0x274A14 */
 /* Settings of the motion viewer
 
-   Window 87 of the debug menu plays any motion on both players: D_274A14 says whether they play
-   it together, D_274A18 the step of slow motion, D_274A1C how far apart the two stand. */
+   Window 87 of the debug menu plays any motion on both players: mot_test_sync says whether they
+   play it together, mot_test_slow_step the step of slow motion, mot_test_dist how far apart
+   the two stand. */
 
-int D_274A14 = 0;
+int mot_test_sync = 0;
 
-float D_274A18 = 0.1;
+float mot_test_slow_step = 0.1;
 
-float D_274A1C = 0.8;
+float mot_test_dist = 0.8;
 
 int D_274A20 = 1867;
 
-char *D_274A24 = "NON ERROR";
+char *pmg_error_text = "NON ERROR";
 
 const int D_A1ECC[] = {0};

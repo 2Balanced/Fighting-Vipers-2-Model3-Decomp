@@ -1,6 +1,6 @@
 /* FUNC 0x3BF60 0xCC */
 extern short text_layer[], layer_2[], layer_3[], layer_1[];
-extern int D_274640;
+extern int layer_2_requested;
 
 /* Fills a block of w by h tiles with zeros. */
 void erase_tiles_zero(short w, short h, short x, short y, short mode)
@@ -31,5 +31,5 @@ void erase_tiles_zero(short w, short h, short x, short y, short mode)
         p += 64;
     }
     if (mode == 2)
-        D_274640 = 1;
+        layer_2_requested = 1;
 }

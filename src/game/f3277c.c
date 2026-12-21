@@ -1,5 +1,5 @@
 /* FUNC 0x3277C 0x384 */
-extern int jtag_other_chips, video_mode_bits, D_11F04C;
+extern int jtag_other_chips, video_mode_bits, config_flags;
 extern int chip_texture_01[], chip_texture_10[], chip_polygon[], chip_pixel_0[], chip_video[],
     chip_texture_00[], chip_pixel_1[], chip_texture_11[], chip_culling[];
 extern int jtag_mask_all[];
@@ -29,7 +29,7 @@ void real3d_start(int x)
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_pixel_0);
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_pixel_1);
     src[0] = 1;
-    if (D_11F04C & 0x200)
+    if (config_flags & 0x200)
         src[0] = 0x40001;
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_00);
     jtag_scan(dst, src, jtag_mask_all, jtag_other_chips + 0x20, 0, 0, 8, 5, chip_texture_01);

@@ -3,9 +3,9 @@
 #include "book.h"
 #include "text.h"
 
-extern const TextLine D_B3CE8[];
-extern NumberName D_2927E4[];
-extern Bookkeeping D_11F024;
+extern const TextLine bookkeep_chara_lines[];
+extern NumberName chara_numbers[];
+extern Bookkeeping bookkeep;
 extern unsigned char text_layer[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
@@ -28,16 +28,17 @@ void draw_bookkeeping_choices(void)
     total2 = 0;
     total = 0;
     for (i = 0; i < 2; i++)
-        draw_text(D_B3CE8[i].text, text_layer, D_B3CE8[i].x, D_B3CE8[i].y, 0, 0);
-    for (p = D_2927E4, i = 0; i < 13; i++, p++) {
-        total += D_11F024.chosen_1p[p->no];
-        total2 += D_11F024.chosen_vs[p->no];
+        draw_text(bookkeep_chara_lines[i].text, text_layer, bookkeep_chara_lines[i].x,
+                  bookkeep_chara_lines[i].y, 0, 0);
+    for (p = chara_numbers, i = 0; i < 13; i++, p++) {
+        total += bookkeep.chosen_1p[p->no];
+        total2 += bookkeep.chosen_vs[p->no];
     }
     ft = total;
     ft2 = total2;
-    for (p = D_2927E4, i = 0; i < 13; i++, p++) {
-        n = D_11F024.chosen_1p[p->no];
-        n2 = D_11F024.chosen_vs[p->no];
+    for (p = chara_numbers, i = 0; i < 13; i++, p++) {
+        n = bookkeep.chosen_1p[p->no];
+        n2 = bookkeep.chosen_vs[p->no];
         if (total != 0)
             x = n * 100.0f / ft;
         else
@@ -48,20 +49,20 @@ void draw_bookkeeping_choices(void)
             y = 0;
         switch (p->no) {
         case 0xD:
-            if (D_11F024.kuhn_found != 0) {
+            if (bookkeep.kuhn_found != 0) {
                 sprintf(buf, "%s    %5d %6.2f%%  %5d %6.2f%%", p->name, n, x, n2, y);
-                put(buf, D_B3CE8[1].x, D_B3CE8[1].y, i * 2 + 2);
+                put(buf, bookkeep_chara_lines[1].x, bookkeep_chara_lines[1].y, i * 2 + 2);
             }
             break;
         case 0xE:
-            if (D_11F024.delsol_found != 0) {
+            if (bookkeep.delsol_found != 0) {
                 sprintf(buf, "%s    %5d %6.2f%%  %5d %6.2f%%", p->name, n, x, n2, y);
-                put(buf, D_B3CE8[1].x, D_B3CE8[1].y, i * 2 + 2);
+                put(buf, bookkeep_chara_lines[1].x, bookkeep_chara_lines[1].y, i * 2 + 2);
             }
             break;
         default:
             sprintf(buf, "%s    %5d %6.2f%%  %5d %6.2f%%", p->name, n, x, n2, y);
-            put(buf, D_B3CE8[1].x, D_B3CE8[1].y, i * 2 + 2);
+            put(buf, bookkeep_chara_lines[1].x, bookkeep_chara_lines[1].y, i * 2 + 2);
             break;
         }
     }

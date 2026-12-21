@@ -30,9 +30,9 @@ func    fx33_init
 .L_2E9EC:
     stwu    r3, 4(r29)
     bdnz    .L_2E9EC
-    getf    f1, D_128800                    # -411.7
-    getf    f2, D_128804                    # -3.0
-    getf    f3, D_128808                    # 1977.7
+    getf    f1, fx33_object_start_x         # -411.7
+    getf    f2, fx33_object_start_y         # -3.0
+    getf    f3, fx33_object_start_z         # 1977.7
     stfs    f1, 8(r12)
     stfs    f2, 0xC(r12)
     stfs    f3, 0x10(r12)
@@ -44,14 +44,14 @@ func    fx33_init
     sth     r5, 0x18(r12)
     lfs     f1, FLT_0(0)
     putf    f1, sko_picture_fade
-    getf    f2, D_12880C                    # 297.0
+    getf    f2, fx33_film_y_default         # 297.0
     putf    f2, fx33_film_y
     bl      restore_regs
     return
 
 # While the picture is on the screen (sko_state is 4, IMAGE_DISP) and the game isn't stopped:
-# calls the routine for the present step from D_128844 and counts the frames in 4(r12). At frame
-# 140 its film begins, with the sound Satellite; from frame 180 on the picture fades out.
+# calls the routine for the present step from fx33_move_steps and counts the frames in 4(r12). At
+# frame 140 its film begins, with the sound Satellite; from frame 180 on the picture fades out.
 func    fx33_move
     enter
     bl      save_regs
@@ -61,7 +61,7 @@ func    fx33_move
     getb    r3, sko_state
     cmpwi   r3, 4
     bne     .L_2EB14
-    addr    r3, D_128844
+    addr    r3, fx33_move_steps
     lhz     r4, 0x1A(r12)
     lwzx    r5, r3, r4
     addi    r1, r1, -16
@@ -96,21 +96,21 @@ func    fx33_move
     bl      restore_regs
     return
 
-# The first step, 60 frames: the object moves from the first point of D_128864 towards the second
-# and turns from the first angles of D_128894 to the second, in frame 2 with the sound WhiteOut.
-# In frame 60 it jumps to where the next step begins.
+# The first step, 60 frames: the object moves from the first point of fx33_object_places towards
+# the second and turns from the first angles of fx33_object_angles to the second, in frame 2 with
+# the sound WhiteOut. In frame 60 it jumps to where the next step begins.
 func    fx33_move_step_1
     enter
-    addr    r3, D_128864
+    addr    r3, fx33_object_places
     lfs     f1, 0(r3)
     lfs     f2, 4(r3)
     lfs     f3, 8(r3)
     lfs     f4, 0xC(r3)
     lfs     f5, 0x10(r3)
     lfs     f6, 0x14(r3)
-    getf    f7, D_128810                    # 60.0
+    getf    f7, fx33_step_1_time            # 60.0
     bl      fx33_move_by_part
-    addr    r9, D_128894
+    addr    r9, fx33_object_angles
     lhz     r3, 0(r9)
     lhz     r4, 2(r9)
     lhz     r5, 4(r9)
@@ -128,9 +128,9 @@ func    fx33_move_step_1
     lhz     r3, 4(r12)
     cmpwi   r3, 60
     blt     .L_2EBF0
-    getf    f1, D_128814                    # -164.7
-    getf    f2, D_128818                    # 316.1
-    getf    f3, D_12881C                    # 74.0
+    getf    f1, fx33_step_2_x               # -164.7
+    getf    f2, fx33_step_2_y               # 316.1
+    getf    f3, fx33_step_2_z               # 74.0
     stfs    f1, 8(r12)
     stfs    f2, 0xC(r12)
     stfs    f3, 0x10(r12)
@@ -149,16 +149,16 @@ func    fx33_move_step_1
 # the third angles to the fourth. From frame 180 on it stands still.
 func    fx33_move_step_2
     enter
-    addr    r3, D_128864
+    addr    r3, fx33_object_places
     lfs     f1, 0x18(r3)
     lfs     f2, 0x1C(r3)
     lfs     f3, 0x20(r3)
     lfs     f4, 0x24(r3)
     lfs     f5, 0x28(r3)
     lfs     f6, 0x2C(r3)
-    getf    f7, D_128820                    # 120.0
+    getf    f7, fx33_step_2_time            # 120.0
     bl      fx33_move_by_part
-    addr    r9, D_128894
+    addr    r9, fx33_object_angles
     lhz     r3, 0xC(r9)
     lhz     r4, 0xE(r9)
     lhz     r5, 0x10(r9)
@@ -250,12 +250,12 @@ func    fx33_turn_by_part
     pop     r16, r17, r18
     blr
 
-# Draws the object, with the routine D_128854 has for the step it is in, and the model of the
-# film.
+# Draws the object, with the routine fx33_draw_steps has for the step it is in, and the model of
+# the film.
 func    fx33_draw
     enter
     bl      save_regs
-    addr    r3, D_128854
+    addr    r3, fx33_draw_steps
     lhz     r4, 0x1A(r12)
     lwzx    r5, r3, r4
     addi    r1, r1, -16
@@ -278,11 +278,11 @@ func    fx33_draw_film
     cmpwi   r3, 0
     beq     .L_2EE80
     bl      mtx_push
-    getf    f29, D_128824                   # -222.2
-    getf    f31, D_128828                   # -238.0
+    getf    f29, fx33_film_x                # -222.2
+    getf    f31, fx33_film_z                # -238.0
     getf    f1, fx33_film_y
     lfs     f2, FLT_1(0)
-    getf    f3, D_12882C                    # 367.0
+    getf    f3, fx33_film_y_most            # 367.0
     fcmpu   cr0, f1, f3
     bge     .L_2EE5C
     fadds   f1, f1, f2
@@ -300,7 +300,7 @@ func    fx33_draw_film
     return
 
 # Draws the object, model 0x11EE, and 290 below it, along its own axis, the next model of the list
-# D_1288AC, which runs over and over.
+# fx33_film, which runs over and over.
 func    fx33_draw_object
     enter
     bl      mtx_push
@@ -316,7 +316,7 @@ func    fx33_draw_object
     bl      mtx_rot_x
     li      r3, 0x11EE
     bl      pmg_draw_model
-    addr    r3, D_1288AC
+    addr    r3, fx33_film
     lhz     r4, 6(r12)
     lwzx    r18, r3, r4
     cmpwi   r18, -1
@@ -338,7 +338,7 @@ func    fx33_draw_object
     lhz     r3, 0x14(r12)
     bl      mtx_rot_x
     lfs     f1, FLT_0(0)
-    getf    f2, D_128834                    # -290.0
+    getf    f2, fx33_object_film_y          # -290.0
     lfs     f3, FLT_0(0)
     bl      mtx_translate
     addi    r3, r18, 0
@@ -357,9 +357,9 @@ func    fx33_draw_step_2
     enter
     bl      fx33_draw_object
     bl      mtx_push
-    getf    f29, D_128838                   # -225.9
-    getf    f30, D_12883C                   # 196.8
-    getf    f31, D_128840                   # -332.7
+    getf    f29, fx33_step_2_model_x        # -225.9
+    getf    f30, fx33_step_2_model_y        # 196.8
+    getf    f31, fx33_step_2_model_z        # -332.7
     li      r3, 0x11F8
     bl      pmg_draw_model
     bl      mtx_pop
@@ -375,82 +375,82 @@ func    fx33_draw_step_3
 
     .data
 
-entry   D_128800
+entry   fx33_object_start_x
     .float  -411.7
 
-entry   D_128804
+entry   fx33_object_start_y
     .float  -3.0
 
-entry   D_128808
+entry   fx33_object_start_z
     .float  1977.7
 
-entry   D_12880C
+entry   fx33_film_y_default
     .float  297.0
 
-entry   D_128810
+entry   fx33_step_1_time
     .float  60.0
 
-entry   D_128814
+entry   fx33_step_2_x
     .float  -164.7
 
-entry   D_128818
+entry   fx33_step_2_y
     .float  316.1
 
-entry   D_12881C
+entry   fx33_step_2_z
     .float  74.0
 
-entry   D_128820
+entry   fx33_step_2_time
     .float  120.0
 
-entry   D_128824
+entry   fx33_film_x
     .float  -222.2
 
-entry   D_128828
+entry   fx33_film_z
     .float  -238.0
 
-entry   D_12882C
+entry   fx33_film_y_most
     .float  367.0
 
 entry   D_128830
     .float  6.0
 
-entry   D_128834
+entry   fx33_object_film_y
     .float  -290.0
 
-entry   D_128838
+entry   fx33_step_2_model_x
     .float  -225.9
 
-entry   D_12883C
+entry   fx33_step_2_model_y
     .float  196.8
 
-entry   D_128840
+entry   fx33_step_2_model_z
     .float  -332.7
 
 # What is done in each step.
 # Used by fx33_move.
-entry   D_128844
+entry   fx33_move_steps
     .4byte  fx33_move_step_1, fx33_move_step_2, fx33_empty, fx33_empty
 
 # What is drawn in each step.
 # Used by fx33_draw.
-entry   D_128854
+entry   fx33_draw_steps
     .4byte  fx33_draw_step_1, fx33_draw_step_2, fx33_draw_step_3, fx33_empty
 
 # Four points on the way of the object: in the first step from the first to the second in 60 frames,
 # in the second step from the third to the fourth in 120.
 # Used by fx33_move_step_1, fx33_move_step_2.
-entry   D_128864
+entry   fx33_object_places
     .float  -411.7, -3.0, 1977.7, -157.0, 32.1, 1718.9
     .float  -164.7, 316.1, 74.0, -252.6, 277.6, -581.5
 
 # The angles that go with the four points, three each.
 # Used by fx33_move_step_1, fx33_move_step_2.
-entry   D_128894
+entry   fx33_object_angles
     .2byte  -16016, -7280, 910, -16016, -7371, 910, -14742, 2002, 182, -14742, 2002, 1456
 
 # The film below the object: one model a frame, over and over.
 # Used by fx33_draw_object.
-entry   D_1288AC
+entry   fx33_film
     .4byte  4582, 4586, 4592, 4567, 4570, 4573, 4576, 4595
     .4byte  4598, 4578, 4581, 4585, 4591, 4566, 4569, 4572
     .4byte  4575, 4594, 4597, 4580, 4584, 4588, 4593, 4568

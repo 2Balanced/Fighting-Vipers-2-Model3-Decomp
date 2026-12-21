@@ -8,7 +8,7 @@ register Player *g asm("r14");
 register Player *g2 asm("r15");
 
 extern int cpu_difficulty, frame_count;
-extern const short D_B1962[];
+extern const short cpu_recover_sequences[];
 extern void cpu_end_mode(void), cpu_stop_sequence(void);
 extern void cpu_start_sequence(short, int);
 
@@ -35,13 +35,13 @@ void cpu_mode_recover(int f)
                 else
                     n = (frame_count & 1) ? 0x281 : 0x278;
             } else
-                n = D_B1962[frame_count & 7];
+                n = cpu_recover_sequences[frame_count & 7];
         } else {
             if (g->land_time < 0x14 && g->fall_least > g->land_time && (frame_count & 1)) {
                 cur->step = 2;
                 return;
             }
-            n = D_B1962[frame_count & 7];
+            n = cpu_recover_sequences[frame_count & 7];
         }
         if (n != 0)
             cpu_start_sequence(n, 0);
@@ -52,7 +52,7 @@ void cpu_mode_recover(int f)
             cpu_end_mode();
     case 2:
         if (g->land_time <= g->fall_least + 1) {
-            cpu_start_sequence(D_B1962[frame_count & 7], 0);
+            cpu_start_sequence(cpu_recover_sequences[frame_count & 7], 0);
             cur->step = 1;
         }
         break;

@@ -1,11 +1,11 @@
 /* FUNC 0x6D130 0x84 */
-extern signed char D_12054D;
-extern unsigned char D_120554;
+extern signed char match_point_vs;
+extern unsigned char super_ko_option;
 
 /* MATCH COUNT(VS): 2 to 5 rounds. No super K.O. with two. */
 void change_match_count_vs(signed char dir)
 {
-    signed char v = D_12054D;
+    signed char v = match_point_vs;
 
     if (dir != 0) {
         v++;
@@ -17,6 +17,6 @@ void change_match_count_vs(signed char dir)
             v = 5;
     }
     if (v == 2)
-        D_120554 = 0;
-    D_12054D = v;
+        super_ko_option = 0;
+    match_point_vs = v;
 }

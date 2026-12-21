@@ -3,7 +3,7 @@
 
 register Player *g asm("r14");
 
-extern Chara *D_7FA08;
+extern Chara *chara_records[];
 extern unsigned char board_switches;
 extern void player_blink(void *);
 
@@ -14,7 +14,7 @@ void player_set_head(Chara *p)
     short *s;
 
     if ((*(int *)&g->chara & ~0xFFFF) == 0x0E010000)
-        p = D_7FA08;
+        p = chara_records[15];
     b = *p->heads;
     if (g->armor_flag & 4)
         s = b[1];

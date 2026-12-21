@@ -1,7 +1,7 @@
 /* FUNC 0x399E0 0x7C */
 #include "window.h"
 
-extern Window *D_79F58[];
+extern Window *windows[];
 
 /* Chooses the line below; at the edge of the window the list scrolls. The end of the list is that
    of the window whose lines this one shows (lines_of, or itself). What follows the branch (bge) is
@@ -13,9 +13,9 @@ void window_line_down(int idx)
 
     if (idx == -1)
         return;
-    p = D_79F58[idx];
+    p = windows[idx];
     if (p->lines_of != 0)
-        q = D_79F58[p->lines_of];
+        q = windows[p->lines_of];
     else
         q = p;
     b2d = p->chosen;

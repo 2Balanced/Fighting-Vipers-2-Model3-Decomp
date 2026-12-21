@@ -7,10 +7,10 @@ register Cpu *cur asm("r12");
 extern int main_mode_mask, sub_mode_mask, cpu_difficulty;
 extern unsigned int match_time;
 extern unsigned char who_plays, match_no, survival_mode;
-extern const unsigned char D_B1890[][10];
-extern CpuLevel D_82F88[];
+extern const unsigned char cpu_levels_by_match[][10];
+extern CpuLevel cpu_levels[];
 
-const unsigned char D_B18C2[][32] = {
+const unsigned char cpu_levels_by_match_2[][32] = {
     {0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 19, 21, 23, 24, 25, 26, 27, 28, 29, 30, 30},
     {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 27, 29, 30, 30, 30, 30, 30, 30},
     {2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30,
@@ -35,12 +35,12 @@ void cpu_set_level(void)
         return;
     if (survival_mode == 0 && match_no > 2) {
         n = match_time / 960;
-        n += D_B1890[cpu_difficulty][match_no - 1];
+        n += cpu_levels_by_match[cpu_difficulty][match_no - 1];
     } else {
         k = match_no - 1;
         if (k > 31)
             k = 31;
-        n = D_B18C2[cpu_difficulty][k];
+        n = cpu_levels_by_match_2[cpu_difficulty][k];
     }
     if (n > 30)
         n = 30;
@@ -50,15 +50,15 @@ void cpu_set_level(void)
         cur->cpu_rank = cur->debug_rank;
         n = cur->debug_rank;
     }
-    cur->level_wait.attack = D_82F88[n].wait.attack;
-    cur->level_wait.nage = D_82F88[n].wait.nage;
-    cur->level_wait.guard = D_82F88[n].wait.guard;
-    cur->level_rate.attack = D_82F88[n].rate.attack;
-    cur->level_rate.nage = D_82F88[n].rate.nage;
-    cur->level_rate.guard = D_82F88[n].rate.guard;
-    cur->level_rate.yoke = D_82F88[n].rate.yoke;
-    cur->level_rate.kaeshi = D_82F88[n].rate.kaeshi;
-    cur->level_rate.cancel = D_82F88[n].rate.cancel;
-    cur->level_rate.gacha = D_82F88[n].rate.gacha;
-    cur->level_rate.ukemi = D_82F88[n].rate.ukemi;
+    cur->level_wait.attack = cpu_levels[n].wait.attack;
+    cur->level_wait.nage = cpu_levels[n].wait.nage;
+    cur->level_wait.guard = cpu_levels[n].wait.guard;
+    cur->level_rate.attack = cpu_levels[n].rate.attack;
+    cur->level_rate.nage = cpu_levels[n].rate.nage;
+    cur->level_rate.guard = cpu_levels[n].rate.guard;
+    cur->level_rate.yoke = cpu_levels[n].rate.yoke;
+    cur->level_rate.kaeshi = cpu_levels[n].rate.kaeshi;
+    cur->level_rate.cancel = cpu_levels[n].rate.cancel;
+    cur->level_rate.gacha = cpu_levels[n].rate.gacha;
+    cur->level_rate.ukemi = cpu_levels[n].rate.ukemi;
 }

@@ -3,7 +3,7 @@
 
 extern int window_get_front(void);
 extern int window_get_top(void);
-extern Window *D_79F58[];
+extern Window *windows[];
 
 /* Calls the front window's routine. */
 void windows_call_front(void)
@@ -13,7 +13,7 @@ void windows_call_front(void)
 
     if (i == -1)
         i = window_get_top();
-    o = D_79F58[i];
+    o = windows[i];
     if (o->front)
         o->front(o);
 }

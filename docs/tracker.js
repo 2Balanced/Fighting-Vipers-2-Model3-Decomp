@@ -388,8 +388,8 @@ function drawList() {
   if (!listed.length) $("table-body").replaceChildren(el("tr", { class: "spacer" }, el("td", { colspan: COLUMNS.length, class: "empty", style: "padding:24px 12px" }, "Nothing matches these filters.")));
 }
 function drawCount() {
-  const size = listed.reduce((n, u) => n + u.size, 0), part = PARTS.find(p => p.id === state.part).name, s = symbolIndex.get(state.query);
-  const what = s !== undefined ? `${plural(listed.length, "block")} using ${state.query}` : `${plural(listed.length, "block")}, ${bytes(size)}`;
+  const size = listed.reduce((n, u) => n + u.size, 0), part = PARTS.find(p => p.id === state.part).name, s = readQuery().symbol;
+  const what = s !== undefined ? `${plural(listed.length, "block")} using ${P.symbols[s]}` : `${plural(listed.length, "block")}, ${bytes(size)}`;
   $("count").replaceChildren(`${part}: ${what}. `, filtered() ? el("button", { type: "button", onclick: () => set({ query: "", show: "all" }) }, "Clear the filters") : "");
 }
 $("list").addEventListener("scroll", () => requestAnimationFrame(drawList));
@@ -658,11 +658,18 @@ function drawChart() {
   };
   drawChart.mark();
 }
+/** A head in two lines, broken at the space nearest its middle, so that the table fits a narrow screen. */
+const twoLines = t => {
+  const spaces = [...t.matchAll(/ /g)].map(m => m.index);
+  if (!spaces.length) return t;
+  const at = spaces.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
+  return t.slice(0, at) + "\n" + t.slice(at + 1);
+};
 function drawHistoryTable() {
   const head = ["Date", "Build", "Functions in C", "Routines in assembly", ...SERIES.map(s => s.name), "Named functions", "Named variables"];
-  $("history-table").replaceChildren(el("thead", {}, el("tr", {}, ...head.map((t, i) => el("th", { scope: "col", class: i > 1 ? "num" : "" }, t)))),
+  $("history-table").replaceChildren(el("thead", {}, el("tr", {}, ...head.map((t, i) => el("th", { scope: "col", class: i > 1 ? "num" : "" }, twoLines(t))))),
     el("tbody", {}, ...HISTORY.map(e => el("tr", {}, ...[moment.format(new Date(e.date)), nameOf(e), int(e.game[0] + e.libc[0]), int(e.asm[0] + e.boot[0]),
-      ...SERIES.map(s => share(s.value(e))), int(e.named), int(e.variables ?? 0)].map((t, i) => el("td", { class: i > 1 ? "num" : "" }, t))))));
+      ...SERIES.map(s => share(s.value(e))), int(e.named), int(e.variables ?? 0)].map((t, i) => el("td", { class: i > 1 ? "num" : i === 1 ? "build-name" : "" }, t))))));
 }
 
 // ---- replay ------------------------------------------------------------------------------
@@ -694,10 +701,14 @@ function drawTime() {
 }
 
 // ---- filters, address bar, theme -----------------------------------------------------------
+/** What the search asks for: the address, if it is one, and the variable or table it names, by its
+    name, by its address or by its old D_ name. */
+function readQuery() {
+  const q = state.query.trim(), digits = /^(?:0x|[DF]_)?([0-9a-f]{3,8})$/i.exec(q), address = digits ? parseInt(digits[1], 16) : -1;
+  return { q, address, symbol: symbolIndex.get(q) ?? symbolAt.get(address) };
+}
 function filter() {
-  const q = state.query.trim(), low = q.toLowerCase(), show = SHOW.find(s => s[0] === state.show)[2];
-  const digits = /^(?:0x|[DF]_)?([0-9a-f]{3,8})$/i.exec(q), address = digits ? parseInt(digits[1], 16) : -1;
-  const symbol = symbolIndex.get(q) ?? symbolAt.get(address);
+  const { q, address, symbol } = readQuery(), low = q.toLowerCase(), show = SHOW.find(s => s[0] === state.show)[2];
   const holder = address >= 0 ? holding(address)?.i : -1;
   const using = symbol !== undefined ? new Set(users[symbol]) : null;
   for (const u of units) {

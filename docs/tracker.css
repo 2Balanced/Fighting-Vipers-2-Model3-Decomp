@@ -184,7 +184,8 @@ summary { cursor: pointer; color: var(--link); font-size: 14px; }
 .scroll-x { overflow-x: auto; }
 .plain { margin-top: 8px; }
 .plain th, .plain td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-.plain th { color: var(--ink-2); font-size: 13px; }
+.plain th { color: var(--ink-2); font-size: 13px; vertical-align: bottom; white-space: pre; }
+.plain td.build-name { white-space: normal; min-width: 12em; }
 
 .notes { max-width: 78ch; }
 .notes p { margin-top: 10px; }

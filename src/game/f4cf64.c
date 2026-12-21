@@ -7,7 +7,7 @@
 register Player *g asm("r14");
 register Player *h asm("r15");
 
-extern Coli *D_75124;
+extern Coli *coli_ptr;
 extern MoveCmd *find_move_command(int, int);
 extern void play_char_sound_noted(int);
 
@@ -16,7 +16,7 @@ void act_air_touch_throw(void)
 {
     if ((g->mot_kind & 0x40800000) == 0x800000) {
         if (g->flag & 0x20000000) {
-            Coli *p = D_75124;
+            Coli *p = coli_ptr;
             if ((h->last_flag & 0x20000000) == 0 && (g->en_tnge_flag & 0x2000) != 0 && (p->coli_count_r + p->old_coli_count) != 0) {
                 MoveCmd *q = find_move_command(g->mot_num, 0x16);
                 if (q) {

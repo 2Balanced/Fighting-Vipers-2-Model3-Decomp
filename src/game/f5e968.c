@@ -1,6 +1,7 @@
 /* FUNC 0x5E968 0x130 */
 /* RODATA 0xB1508 */
-extern unsigned short D_266BC8[], D_266D0C[], D_2661A8[], D_2662EC[], D_266430[], D_266574[], D_2666B8[], D_2667FC[];
+extern unsigned short tiles_rank_master[], tiles_rank_super_a[], tiles_rank_a[], tiles_rank_b[],
+    tiles_rank_c[], tiles_rank_d[], tiles_rank_e[], tiles_rank_f[];
 extern unsigned char who_plays, survival_mode;
 extern int vipers_rank;
 extern void draw_tiles(unsigned short *, short, short, short, short);
@@ -9,14 +10,14 @@ extern void draw_tiles(unsigned short *, short, short, short, short);
 void draw_viper_rank(void)
 {
     unsigned short *a[8] = {
-        D_266BC8,
-        D_266D0C,
-        D_2661A8,
-        D_2662EC,
-        D_266430,
-        D_266574,
-        D_2666B8,
-        D_2667FC,
+        tiles_rank_master,
+        tiles_rank_super_a,
+        tiles_rank_a,
+        tiles_rank_b,
+        tiles_rank_c,
+        tiles_rank_d,
+        tiles_rank_e,
+        tiles_rank_f,
     };
     int n = 7;
 

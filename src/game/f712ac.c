@@ -2,18 +2,18 @@
 #include "player.h"
 
 extern unsigned char who_plays;
-extern Player *D_7511C, *D_75120;
+extern Player *player0_ptr, *player1_ptr;
 
 /* The computer's fighter gets the other costume if both sides have the same fighter. */
 void foe_choose_costume(void)
 {
     Player *p, *q;
 
-    p = D_7511C;
-    q = D_75120;
+    p = player0_ptr;
+    q = player1_ptr;
     if (who_plays == 2) {
         p = q;
-        q = D_7511C;
+        q = player0_ptr;
     }
     q->color = 0;
     if ((*(int *)&p->chara & 0xFFFF0000) == (*(int *)&q->chara & 0xFFFF0000))

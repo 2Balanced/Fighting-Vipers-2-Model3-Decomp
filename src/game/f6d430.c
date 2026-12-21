@@ -1,10 +1,10 @@
 /* FUNC 0x6D430 0x64 */
-extern signed char D_120557;
+extern signed char country;
 
 /* COUNTRY: one of four, the next one or the one before. */
 signed char change_country(signed char x)
 {
-    signed char v = D_120557;
+    signed char v = country;
 
     if (x != 0) {
         v++;
@@ -15,6 +15,6 @@ signed char change_country(signed char x)
         if (v < 0)
             v = 3;
     }
-    D_120557 = v;
+    country = v;
     return x;
 }

@@ -16,8 +16,8 @@
 func    start_winner_pose
     enter
     lfs     f1, FLT_0(0)
-    obj_off D_75118
-    obj_off D_75124
+    obj_off control_ptr
+    obj_off coli_ptr
     getw    r3, loser_player
     li      r0, 0
     stw     r0, 0x1C(r3)
@@ -34,7 +34,7 @@ func    start_winner_pose
     stfs    f1, 0x9C(r3)
     lbz     r5, 0xB8(r3)
     slwi    r5, r5, 2
-    addr    r6, D_7F9CC
+    addr    r6, chara_records
     lwzx    r6, r5, r6
     lfs     f2, 0x5C(r6)
     stfs    f2, 0x14(r3)
@@ -69,7 +69,7 @@ func    start_winner_pose
     stfs    f1, 0x9C(r3)
     lbz     r5, 0xB8(r3)
     slwi    r5, r5, 2
-    addr    r6, D_7F9CC
+    addr    r6, chara_records
     lwzx    r6, r5, r6
     lfs     f2, 0x5C(r6)
     stfs    f2, 0x14(r3)
@@ -141,7 +141,7 @@ func    start_winner_pose
 # ring both are put back into the middle.
 func    start_defeat_scene
     enter
-    obj_off D_75118
+    obj_off control_ptr
     getw    r3, loser_player
     lwz     r4, 0x6C(r3)
     btst    r4, 17                          # down
@@ -188,7 +188,7 @@ func    start_defeat_scene
     stfs    f1, 0x9C(r3)
     lbz     r5, 0xB8(r3)
     slwi    r5, r5, 2
-    addr    r6, D_7F9CC
+    addr    r6, chara_records
     lwzx    r6, r5, r6
     lfs     f2, 0x5C(r6)
     stfs    f2, 0x14(r3)
@@ -218,7 +218,7 @@ func    start_defeat_scene
     stfs    f2, 0x9C(r3)
     lbz     r5, 0xB8(r3)
     slwi    r5, r5, 2
-    addr    r6, D_7F9CC
+    addr    r6, chara_records
     lwzx    r6, r5, r6
     lfs     f2, 0x5C(r6)
     stfs    f2, 0x14(r3)
@@ -250,7 +250,7 @@ func    start_opening_poses
     bne     .L_27500
     ori     r4, r4, 0x4
 .L_27500:
-    getw    r3, D_7511C
+    getw    r3, player0_ptr
     bl      choose_opening_pose
     mr      r10, r5
     li      r4, 0
@@ -263,7 +263,7 @@ func    start_opening_poses
     bne     .L_2753C
     ori     r4, r4, 0x4
 .L_2753C:
-    getw    r3, D_75120
+    getw    r3, player1_ptr
     bl      choose_opening_pose
     li      r3, 1
     sth     r3, 0x5E(r14)
@@ -284,7 +284,7 @@ func    start_opening_poses
     li      r4, 256
 .L_27584:
     putw    r4, mode_timer
-    getw    r5, D_7515C
+    getw    r5, camera_ptr
     lhz     r4, 0x418(r5)
     return
 
@@ -328,8 +328,8 @@ func    choose_opening_pose
 .L_27630:
     stb     r6, 0x5DD4(r3)
     slwi    r2, r6, 2
-    addis   r2, r2, D_126A90@ha
-    addi    r2, r2, D_126A90@l
+    addis   r2, r2, opening_pose_places@ha
+    addi    r2, r2, opening_pose_places@l
     lwz     r7, 0(r2)
     lhzx    r4, r7, r5
     b       .L_27678
@@ -402,7 +402,7 @@ func    skip_opening_poses
     subf    r3, r5, r4
 .L_27758:
     putw    r3, mode_timer
-    getw    r4, D_7515C
+    getw    r4, camera_ptr
     li      r0, 5
     stb     r0, 0xE2(r4)                    # GAME_INIT
     li32    r3, sd_CV_OFF
@@ -419,23 +419,23 @@ func    skip_opening_poses
     lwz     r14, 4(r1)
     return
 
-# Switches three objects of the fight on: sets bits 2 and 3 in the flags of the one D_75130 points
-# to and bit 2 for D_75140 and D_75144. All registers are kept.
+# Switches three objects of the fight on: sets bits 2 and 3 in the flags of the one osage_ptr
+# points to and bit 2 for cloth0_ptr and cloth1_ptr. All registers are kept.
 func    show_fight_objects
     enter
     stw     r3, 4(r1)
     stw     r4, 8(r1)
     stw     r5, 0xC(r1)
-    getw    r5, D_75130
+    getw    r5, osage_ptr
     lwz     r3, 0(r5)
     li      r4, 12
     or      r3, r3, r4
     stw     r3, 0(r5)
-    getw    r5, D_75140
+    getw    r5, cloth0_ptr
     lwz     r3, 0(r5)
     ori     r3, r3, 0x4
     stw     r3, 0(r5)
-    getw    r5, D_75144
+    getw    r5, cloth1_ptr
     lwz     r3, 0(r5)
     ori     r3, r3, 0x4
     stw     r3, 0(r5)
@@ -504,5 +504,5 @@ func    start_pressed
 # Where the three poses before a fight stand in a fighter's list of motions: places 103 to 105, two
 # bytes each.
 # Used by choose_opening_pose.
-entry   D_126A90
+entry   opening_pose_places
     .4byte  206, 208, 210

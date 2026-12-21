@@ -6,7 +6,7 @@
 register Player *g asm("r14");
 
 extern RamObject cloth_objects[2][16];
-extern Task *D_75140;
+extern Task *cloth0_ptr;
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_load(float *);
 extern void draw_cloth_shapes(Player *);
@@ -105,7 +105,7 @@ void player_draw_cloth(void)
         }
         break;
     }
-    if (D_75140->flag & 0x40000000)
+    if (cloth0_ptr->flag & 0x40000000)
         draw_cloth_shapes(g);
     mtx_pop();
 }

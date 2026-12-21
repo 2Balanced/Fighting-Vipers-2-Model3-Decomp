@@ -11,7 +11,7 @@ typedef struct {
     unsigned short seconds;             /* 0x6 */
 } Clock;                                /* 0x8 */
 
-/* D_11F024. Times are counted in frames, 57 a second. */
+/* bookkeep. Times are counted in frames, 57 a second. */
 typedef struct {
     char pad0[0x28 - 0x0];
     unsigned int debug;                 /* 0x28 switches of the debug windows */
@@ -47,7 +47,7 @@ typedef struct {
     unsigned int round_times[32];       /* 0x5C0 rounds by length */
 } Bookkeeping;                          /* 0x640 */
 
-/* D_120520, the pages of the test mode. */
+/* bookkeep_assignment, the pages of the test mode. */
 typedef struct {
     char pad0[0x4 - 0x0];
     unsigned char chute_type;           /* 0x4 this and the next ones: the page COIN ASSIGNMENTS. 0 the
@@ -56,7 +56,7 @@ typedef struct {
     char pad6[0x7 - 0x6];
     unsigned char credit_to_continue;   /* 0x7 */
     char pad8[0x9 - 0x8];
-    unsigned char credit_pair;          /* 0x9 number of these two in the list of pairs (D_B2F07) */
+    unsigned char credit_pair;          /* 0x9 number of these two in the list of pairs (credit_pairs) */
     unsigned char manual_page;          /* 0xA 1: the second page, MANUAL SETTING, was open */
     unsigned char setting_no;           /* 0xB what a coin is worth, 0: by the four numbers of the second
                                            page */
@@ -71,7 +71,7 @@ typedef struct {
     char pad14[0x20 - 0x14];
     short energy_1p;                    /* 0x20 */
     short energy_vs;                    /* 0x22 */
-    short energy1;                      /* 0x24 of each player, while ENERGY CONFIG is on (D_2748C0) */
+    short energy1;                      /* 0x24 of each player, while ENERGY CONFIG is on (config_energies) */
     short energy2;                      /* 0x26 */
     short adv_time;                     /* 0x28 length of a round in the attract mode and in the survival
                                            mode, in steps of 64 frames */
@@ -93,7 +93,7 @@ typedef struct {
     unsigned char bike_logo;            /* 0x3A */
 } Settings;                             /* 0x3C */
 
-/* A place on the list of the best times (D_11F668). */
+/* A place on the list of the best times (time_ranking). */
 typedef struct {
     unsigned int time;                  /* 0x0 */
     unsigned char b4;                   /* 0x4 */
@@ -102,14 +102,15 @@ typedef struct {
     unsigned char name[4];              /* 0x8 */
 } Rank;                                 /* 0xC */
 
-/* The best of one fighter: the time (D_11F6E0), or the wins in survival mode (D_11F760). */
+/* The best of one fighter: the time (best_times), or the wins in survival mode
+   (survival_records). */
 typedef struct {
     unsigned int value;                 /* 0x0 */
     unsigned char name[4];              /* 0x4 */
 } Best;                                 /* 0x8 */
 
-/* What one fighter has done between two players (D_11F7E0): wins by the way they were won, and for each
-   opponent. */
+/* What one fighter has done between two players (vs_diagram): wins by the way they were won, and
+   for each opponent. */
 typedef struct {
     int wins_ko;                        /* 0x0 */
     int wins_sko1;                      /* 0x4 */
@@ -121,13 +122,13 @@ typedef struct {
     unsigned int lost[16];              /* 0x94 */
 } Fights;                               /* 0xD4 */
 
-/* A fighter on the pages of the bookkeeping (D_2927E4). */
+/* A fighter on the pages of the bookkeeping (chara_numbers). */
 typedef struct {
     unsigned char no;                   /* 0x0 */
     char *name;                         /* 0x4 */
 } NumberName;                           /* 0x8 */
 
-/* A stage there (D_29284C). */
+/* A stage there (stage_numbers). */
 typedef struct {
     char *name;                         /* 0x0 */
     unsigned char no;                   /* 0x4 */

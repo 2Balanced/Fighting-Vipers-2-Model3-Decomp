@@ -2,9 +2,9 @@
 /* RODATA 0xB3F74 */
 #include "text.h"
 
-extern const TextLine D_B3EA0[];
+extern const TextLine backup_clear_lines[];
 extern unsigned char text_layer[];
-extern char D_2928B4[];
+extern char clear_cursor_text[];
 extern unsigned char completed_timer, sub_mode_request;
 extern signed char clear_cursor;
 extern int irq_buttons_pressed;
@@ -25,10 +25,11 @@ void draw_bookkeeping_clear(void)
         return;
     }
     for (i = 0; i < 5; i++)
-        draw_text(D_B3EA0[i].text, text_layer, D_B3EA0[i].x, D_B3EA0[i].y, 0, 0);
+        draw_text(backup_clear_lines[i].text, text_layer, backup_clear_lines[i].x, backup_clear_lines[i].y, 0,
+                  0);
     if (irq_buttons_pressed & 0x40F6F608)
         clear_cursor ^= 1;
-    draw_text(D_2928B4, text_layer, 0x14, D_B3EA0[clear_cursor + 1].y, 0, 0);
+    draw_text(clear_cursor_text, text_layer, 0x14, backup_clear_lines[clear_cursor + 1].y, 0, 0);
     if (irq_buttons_pressed & 0x80010104) {
         if (clear_cursor != 0)
             sub_mode_request = 0;

@@ -43,12 +43,12 @@ func    fx22_move
     beq     .L_2BDEC
     bl      fx22_init
 .L_2BDEC:
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx22_start_and_run
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx22_start_and_run
     pop     r14, r15
@@ -63,11 +63,11 @@ func    fx22_start_and_run
     lfs     f1, 0x94(r14)
     lfs     f2, 0x9C(r14)
     bl      ground_height
-    getf    f2, D_127D10                    # -90.0
+    getf    f2, fx22_no_ground              # -90.0
     fcmpu   cr0, f1, f2
     bgt     .L_2BEBC
     lfs     f1, 0x98(r14)
-    getf    f2, D_127D14                    # -1.4
+    getf    f2, fx22_flames_y               # -1.4
     fcmpu   cr0, f1, f2
     bgt     .L_2BEBC
     lhz     r4, 0(r29)
@@ -154,7 +154,7 @@ func    fx22_draw_flames
     lfs     f29, 8(r29)
     lfs     f30, 0xC(r29)
     lfs     f31, 0x10(r29)
-    getw    r28, D_7515C
+    getw    r28, camera_ptr
     lhz     r3, 0xC(r28)
     bl      mtx_rot_y
     lhz     r3, 0xA(r28)
@@ -192,10 +192,10 @@ func    fx22_draw_flames
 
     .data
 
-entry   D_127D10
+entry   fx22_no_ground
     .float  -90.0
 
-entry   D_127D14
+entry   fx22_flames_y
     .float  -1.4
 
 entry   D_127D18

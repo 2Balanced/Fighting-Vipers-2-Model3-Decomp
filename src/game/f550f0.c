@@ -14,7 +14,7 @@ extern short atan2_angle(float, float);
 extern float sqrt_fast(float);
 extern short smooth_angle(unsigned short, unsigned short);
 
-short D_274FE2 = 0;
+short adj_zang = 0;
 
 /* Turns the head to the opponent's. Nothing calls it. */
 void player_look_at_foe(int flags, Out *out)
@@ -59,5 +59,5 @@ void player_look_at_foe(int flags, Out *out)
     }
     g->look_zang = a;
     g->look_yang = b;
-    out->s2 = g->kao_yang = b + (short)(D_274FE2 - 0x2000);
+    out->s2 = g->kao_yang = b + (short)(adj_zang - 0x2000);
 }

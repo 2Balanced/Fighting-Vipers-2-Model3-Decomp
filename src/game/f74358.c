@@ -5,17 +5,17 @@ typedef struct {
     float m[4][3];              /* rotation rows, then the translation row (0x24) */
 } Mtx;
 
-extern Object *D_274DB4;
+extern Object *moving_objects;
 extern Object *heli_info_object;
 extern short light_yang, light_xang;
 extern int atan2_angle(float, float);
 
-/* The light comes from the helicopter: light_yang is the angle of its place, light_xang is fixed
-   at 0x2000. The matrix is reached through a struct pointer: as a bare float[4][3] the offsets
-   fold differently. */
+/* The light comes from the helicopter: light_yang is the direction from it to the middle,
+   light_xang is fixed at 0x2000. The matrix is reached through a struct pointer: as a bare
+   float[4][3] the offsets fold differently. */
 void light_from_heli(void)
 {
-    Object *v = D_274DB4;
+    Object *v = moving_objects;
     Mtx *m = &v->mtx[0];
 
     heli_info_object = v;

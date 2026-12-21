@@ -2,8 +2,8 @@
 /* RODATA 0xB2638 */
 extern unsigned char text_layer[];
 extern short sound_test_no;
-extern char *D_EC9FC[];
-extern int D_EC020[];
+extern char *test_sound_names[];
+extern int test_sounds[];
 extern void clear_text_layer(void);
 extern int sprintf(char *, const char *, ...);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
@@ -19,10 +19,10 @@ void draw_sound_test(void)
     sprintf(buf, "%d", sound_test_no);
     draw_text(buf, text_layer, 0x1D, 0x10, 0, 0);
     draw_text("SOUND_NAME :", text_layer, 0x10, 0x12, 0, 0);
-    sprintf(buf, "%s", D_EC9FC[sound_test_no]);
+    sprintf(buf, "%s", test_sound_names[sound_test_no]);
     draw_text(buf, text_layer, 0x1D, 0x12, 0, 0);
     draw_text("SOUND_CODE :", text_layer, 0x10, 0x14, 0, 0);
-    sprintf(buf, "0x%08x", D_EC020[sound_test_no]);
+    sprintf(buf, "0x%08x", test_sounds[sound_test_no]);
     draw_text(buf, text_layer, 0x1D, 0x14, 0, 0);
     draw_text("PRESS SERVICE+TEST BUTTON TO SEND SOUND CODE", text_layer, 0xA, 0x29, 0, 0);
     draw_text("PRESS SERVISE BUTTON TO SELECT SOUND", text_layer, 0xE, 0x2B, 0, 0);

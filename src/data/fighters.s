@@ -12,7 +12,7 @@
 # The lists of joints of the two fighters, eight addresses each: for the four states of the armour
 # (armor_flag: 4 the upper half is off, 8 the lower) the list for the upper and for the lower body.
 # Used by joint_load, joint_get_lists.
-entry   D_7AAD4
+entry   joint_lists
     .4byte  joints_1_upper, joints_1_lower, joints_1_upper_bare, joints_1_lower, joints_1_upper, joints_1_lower_bare
     .4byte  joints_1_upper_bare, joints_1_lower_bare, joints_2_upper, joints_2_lower, joints_2_upper_bare, joints_2_lower
     .4byte  joints_2_upper, joints_2_lower_bare, joints_2_upper_bare, joints_2_lower_bare
@@ -20,7 +20,7 @@ entry   D_7AAD4
 # With what an attack strikes, by its unit (attk_unit): the balls of the fighter's own body, one bit
 # for each.
 # Used by draw_hit_balls, coli_step.
-entry   D_7AB14
+entry   attk_unit_balls
     .4byte  0, 0x18000000, 0xC00000, 0x7000000, 0x380000, 0x700000C, 0x380003, 57344
     .4byte  448, 63488, 496, 6144, 48, 0x108000F, 0x3F800, 2032
     .4byte  0xC0000000, 0x20000000, 0x40000, 0xE0000000, 0xC0040000, 6192, 0x1F000000, 0xF80000
@@ -30,7 +30,7 @@ entry   D_7AB14
 
 # The unit for the same attack with the other side of the body, for a mirrored fighter.
 # Used by move_attack.
-entry   D_7ABD4
+entry   attk_unit_mirrored
     .byte   0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11, 13, 15, 14
     .byte   16, 17, 18, 19, 20, 21, 23, 22, 25, 24, 27, 26, 28, 29, 31, 30
     .byte   33, 32, 34, 35, 37, 36, 38, 39, 40, 41, 42, 44, 43, 46, 45, 47
@@ -38,7 +38,7 @@ entry   D_7ABD4
 # By the unit of an attack, the limbs that strike: 1 and 2 the arms, 4 and 8 the legs. start_move notes
 # them in the fighter's record (attk_limbs), where nothing reads them.
 # Used by start_move.
-entry   D_7AC04
+entry   attk_unit_limbs
     .byte   0, 0, 0, 0, 0, 1, 2, 0, 0, 4, 8, 4, 8, 3, 4, 8
     .byte   0, 0, 0, 0, 0, 12, 1, 2, 0, 0, 1, 2, 12, 0, 0, 0
     .byte   0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0
@@ -54,7 +54,7 @@ entry   D_7AC38
 # By attk_point, the least and the most of a factor start_move works out for an attack: all 0, and
 # nothing reads the factor.
 # Used by start_move.
-entry   D_7ACB4
+entry   attk_factor_limits
     .space  64
 
 entry   D_7ACF4
@@ -1087,7 +1087,7 @@ entry   D_7F3B4
     .4byte  D_7BAF0, D_7BD18, D_7BC04, D_7BE2C
     .4byte  -1                                              # models on parts of the body (-1: none)
     .4byte  D_82170, D_826A8                                # hands, heads
-    .4byte  D_AB414                                         # bones
+    .4byte  tokio_joints                                    # bones
     .4byte  D_E975C, D_804E8                                # moves, places of the body
     .float  3.0
     .float  69.0, 11.0, 6.0                                 # weight of the body and of the armour, upper and lower
@@ -1330,7 +1330,7 @@ entry   D_7F954
 # The fighters by number.
 # Used by get_costume_colors, joint_load, start_winner_pose, start_defeat_scene,
 # player_load_chara, player_place and 4 more.
-entry   D_7F9CC
+entry   chara_records
     .4byte  D_7F24C                                         # 0 GRACE
     .4byte  D_7F2C4                                         # 1 BAHN
     .4byte  D_7F33C                                         # 2 RAXEL
@@ -1346,9 +1346,6 @@ entry   D_7F9CC
     .4byte  D_7F7EC                                         # 12 KUHN
     .4byte  D_7F864                                         # 13 KUHN
     .4byte  D_7F8DC                                         # 14 DELSOL
-
-# The last one, KUMA, by its own name.
-entry   D_7FA08
     .4byte  D_7F954                                         # 15 KUMA
 
 # GRACE: colours of the two costumes, two for each.
@@ -1477,7 +1474,7 @@ entry   D_7FB30
 # RAXEL with the other guitar: the player chose it by holding the stick up when the choice of the
 # fighters began (raxel_guitar_2).
 # Used by player_load_chara.
-entry   D_7FB64
+entry   raxel_other_guitar
     .2byte  0, 5034, 5034, 5129, 0, 4954, 4954, 5130
     .byte   0, 1, 1, 255
     .2byte  16384, -18432, 0, 0, 0, 0
@@ -1511,7 +1508,7 @@ entry   D_7FB98
 # CHARLIE without the logos of his bike, for the option BIKE LOGO set to OFF and for every country but
 # Japan.
 # Used by player_load_chara.
-entry   D_7FC7C
+entry   charlie_no_logo
     .2byte  0, 4751, 4751, 4751, 0, 4976, 4976, 4976
     .byte   0, 1, 1, 255
     .2byte  -728, 16384, 0, 0, 0, 0
@@ -2911,7 +2908,7 @@ entry   D_829B6
 
 # Textures and colours of the eight faces of each fighter, as numbers to add.
 # Used by draw_fighter.
-entry   D_829C0
+entry   face_skins
     .2byte  0, 0, 4, 0, 0, 4, 4, 4, 8, 0, 0, 0, 0, 0, 0, 0  # 0 GRACE
     .2byte  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0  # 1 BAHN
     .2byte  0, 0, 4, 0, 0, 4, 4, 4, 8, 0, 0, 0, 0, 0, 0, 0  # 2 RAXEL
@@ -2931,7 +2928,7 @@ entry   D_829C0
 
 # Heads for the models with one skin: with and without the upper armour.
 # Used by draw_fighter.
-entry   D_82BC0
+entry   one_skin_heads
     .2byte  5020, 5014                                      # 0 GRACE
     .2byte  0, 0                                            # 1 BAHN
     .2byte  5009, 5009                                      # 2 RAXEL

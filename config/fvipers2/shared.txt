@@ -10,9 +10,9 @@ D_A1190    src/game/f3afb8.c       .rodata  0x0     "%s"
 D_B104C    src/game/f5a3c4.c       .rodata  0x74    "%1d"
 D_B1050    src/game/f5a3c4.c       .rodata  0x78    "/"
 D_B106C    src/game/f5a3c4.c       .rodata  0x94    "%d"
-D_B1148    src/game/f5c870.c       .rodata  0x0     twelve pictures
-D_B1178    src/game/f5c870.c       .rodata  0x30    twelve pictures
-D_B1CD8    src/game/f647a0.c       .rodata  0x20    the corners of four sides
+super_ko_upper_glow    src/game/f5c870.c       .rodata  0x0     twelve pictures
+super_ko_lower_glow    src/game/f5c870.c       .rodata  0x30    twelve pictures
+box_side_corners    src/game/f647a0.c       .rodata  0x20    the corners of four sides
 D_B2A84    src/data/test_menu.c    .rodata  0x124   "OUTPUT TEST"
 D_B2D10    src/game/f6d604.c       .rodata  0x28    "AND PRESS TEST BUTTON"
 D_B3D20    src/data/bookkeeping.c  .rodata  0x968   ""

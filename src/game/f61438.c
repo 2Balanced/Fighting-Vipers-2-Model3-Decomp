@@ -2,10 +2,10 @@
 /* RODATA 0xB17E8 */
 #include "book.h"
 
-extern Rank D_11F668[];
-extern char D_27969C[], D_2796A0[], D_2796A4[], D_2796A8[];
-extern char *D_2796B0[];
-extern short D_2796F0[];
+extern Rank time_ranking[];
+extern char rank_st[], rank_nd[], rank_rd[], rank_th[];
+extern char *ranking_chara_names[];
+extern short time_ranking_columns[];
 extern unsigned int ranking_page_frame;
 extern char ranking_text[];
 extern void draw_picture_clipped();
@@ -16,7 +16,7 @@ extern int sprintf(char *, const char *, ...);
 void draw_time_ranking(unsigned char page)
 {
     int n = page ? 5 : 0;
-    Rank *r = &D_11F668[n];
+    Rank *r = &time_ranking[n];
     unsigned char rank = n + 1;
     unsigned char i, chr, min, sec, frac;
     unsigned short y;
@@ -26,16 +26,16 @@ void draw_time_ranking(unsigned char page)
     for (i = 0; i < 5; i++) {
         switch (rank) {
         case 1:
-            s = D_27969C;
+            s = rank_st;
             break;
         case 2:
-            s = D_2796A0;
+            s = rank_nd;
             break;
         case 3:
-            s = D_2796A4;
+            s = rank_rd;
             break;
         default:
-            s = D_2796A8;
+            s = rank_th;
             break;
         }
         t = r->time;
@@ -52,17 +52,18 @@ void draw_time_ranking(unsigned char page)
         }
         y = i * 5 + 10;
         if (ranking_page_frame < 150) {
-            D_2796F0[i] = 0x41 - (ranking_page_frame * 2 - i * 30);
-            if (D_2796F0[i] < 5)
-                D_2796F0[i] = 5;
+            time_ranking_columns[i] = 0x41 - (ranking_page_frame * 2 - i * 30);
+            if (time_ranking_columns[i] < 5)
+                time_ranking_columns[i] = 5;
         } else if (ranking_page_frame < 290) {
-            D_2796F0[i] = 5;
+            time_ranking_columns[i] = 5;
         } else if (ranking_page_frame < 320) {
-            D_2796F0[i] -= 2;
+            time_ranking_columns[i] -= 2;
         }
-        draw_picture_clipped(0xA6, D_2796F0[i], y, 0);
-        sprintf(ranking_text, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name, D_2796B0[chr]);
-        draw_big_text_clipped(ranking_text, D_2796F0[i] + 3, y + 1, 3);
+        draw_picture_clipped(0xA6, time_ranking_columns[i], y, 0);
+        sprintf(ranking_text, "%2d%s %02d'%02d\"%02d %s%s", rank, s, min, sec, frac, name,
+                ranking_chara_names[chr]);
+        draw_big_text_clipped(ranking_text, time_ranking_columns[i] + 3, y + 1, 3);
         r++;
         rank++;
     }

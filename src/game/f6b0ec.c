@@ -2,12 +2,12 @@
 /* RODATA 0xB2514 */
 #include "camera.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 
 /* Camera mode RESULT INIT. */
 void cam_result_init(void)
 {
-    Camera *p = D_7515C;
+    Camera *p = camera_ptr;
 
     p->xang = 0;
     p->yang = 0;

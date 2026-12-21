@@ -40,12 +40,12 @@ func    fx04_move
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_25F00
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx04_switch
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 16
     bl      fx04_switch
 .L_25F00:
@@ -115,12 +115,12 @@ func    fx04_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2604C
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx04_draw_body_part_effects
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 16
     bl      fx04_draw_body_part_effects
 .L_2604C:
@@ -157,7 +157,7 @@ func    fx04_draw_body_part_effects
     lfs     f29, 0x24(r6)
     lfs     f30, 0x28(r6)
     lfs     f31, 0x2C(r6)
-    getw    r10, D_7515C
+    getw    r10, camera_ptr
     lhz     r9, 0xC(r10)
     addi    r3, r9, 0
     bl      mtx_rot_y
@@ -165,18 +165,18 @@ func    fx04_draw_body_part_effects
     addi    r3, r9, 0
     bl      mtx_rot_x
     lbz     r17, 1(r29)
-    addr    r18, D_125880
+    addr    r18, fx04_film_jane_charlie
     lbz     r16, 0xB8(r14)
     cmpwi   r16, 5                          # JANE
     beq     .L_26130
     cmpwi   r16, 10                         # CHARLIE
     beq     .L_26130
-    addr    r18, D_1258E4
+    addr    r18, fx04_film
     cmpwi   r16, 8                          # MAHLER
     beq     .L_26130
     cmpwi   r16, 14                         # DELSOL
     bne     .L_26130
-    addr    r18, D_125948
+    addr    r18, fx04_film_delsol
 .L_26130:
     lwzx    r19, r17, r18
     cmpwi   r19, -1
@@ -231,15 +231,15 @@ func    fx04_draw_body_part_effects
 
 # The glow on a hand or foot of JANE and CHARLIE: one model a frame, ended by -1.
 # Used by fx04_draw_body_part_effects.
-entry   D_125880
+entry   fx04_film_jane_charlie
     .4byte  2748, 2746, 2752, 2750, 2756, 2754, 2758, 2757
     .4byte  2744, 2759, 2747, 2745, 2751, 2749, 2755, 2753
     .4byte  2996, 2995, 2990, 2989, 2992, 2991, 2994, 2993
     .4byte  -1
 
-# The same for all the others.
+# The same for all the others but DELSOL.
 # Used by fx04_draw_body_part_effects.
-entry   D_1258E4
+entry   fx04_film
     .4byte  4180, 4183, 4174, 4177, 4170, 4172, 4166, 4168
     .4byte  4162, 4164, 4179, 4182, 4173, 4176, 4169, 4171
     .4byte  4165, 4167, 4161, 4163, 4181, 4184, 4175, 4178
@@ -247,7 +247,7 @@ entry   D_1258E4
 
 # And for DELSOL.
 # Used by fx04_draw_body_part_effects.
-entry   D_125948
+entry   fx04_film_delsol
     .4byte  5124, 5127, 5118, 5121, 5113, 5115, 5109, 5111
     .4byte  5105, 5107, 5125, 5128, 5119, 5122, 5114, 5116
     .4byte  5110, 5112, 5106, 5108, 5123, 5126, 5117, 5120

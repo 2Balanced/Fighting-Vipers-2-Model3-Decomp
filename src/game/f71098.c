@@ -1,7 +1,7 @@
 /* FUNC 0x71098 0x84 */
 #include "book.h"
 
-extern Bookkeeping D_11F024;
+extern Bookkeeping bookkeep;
 extern unsigned char stage_used[];
 extern int frame_count;
 
@@ -20,7 +20,7 @@ void random_stages_reset(void)
             *p = 1;
             break;
         case 4:
-            if (D_11F024.kuhn_found != 0 && (frame_count & 7) == 0)
+            if (bookkeep.kuhn_found != 0 && (frame_count & 7) == 0)
                 *p = 0;
             else
                 *p = 1;

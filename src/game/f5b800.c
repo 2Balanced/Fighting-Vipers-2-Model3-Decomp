@@ -2,9 +2,9 @@
 /* DATA 0x279657 */
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
-extern unsigned char main_mode, sub_mode, adv_page, sko_state, D_279655;
-extern int game_para_disp, D_274634;
+extern Player *player0_ptr, *player1_ptr;
+extern unsigned char main_mode, sub_mode, adv_page, sko_state, over_colors_loaded;
+extern int game_para_disp, tile_colors_requested;
 extern void glow_super_ko_page_colors(void), load_demo_colors(void), load_adv_page_colors(void),
     load_adv_colors(void), load_select_colors(void), flicker_course_colors(void);
 extern void load_fight_colors(void), load_fighter_name_colors(Player *, Player *), fight_status_reset(void),
@@ -14,14 +14,14 @@ extern void load_after_super_ko_colors(void), glow_armor_colors(void), glow_supe
 extern void load_name_colors(void), glow_name_colors(void), load_continue_colors(void),
     load_over_colors(void), glow_rank_colors(void);
 
-unsigned char D_279657 = 0;
+unsigned char name_colors_loaded = 0;
 
 /* Loads the colours the main mode needs, and the next step of those that glow. Called between two
    frames. */
 void send_mode_colors(void)
 {
-    Player *a = D_7511C;
-    Player *b = D_75120;
+    Player *a = player0_ptr;
+    Player *b = player1_ptr;
 
     switch (main_mode) {
     case 3:
@@ -30,18 +30,18 @@ void send_mode_colors(void)
                 glow_super_ko_page_colors();
         } else if (sub_mode == 0xB) {
             load_demo_colors();
-            D_274634 = 0;
+            tile_colors_requested = 0;
         } else if (sub_mode == 9) {
             load_adv_page_colors();
-            D_274634 = 0;
+            tile_colors_requested = 0;
         } else {
             load_adv_colors();
-            D_274634 = 0;
+            tile_colors_requested = 0;
         }
         break;
     case 5:
         load_select_colors();
-        D_274634 = 0;
+        tile_colors_requested = 0;
         break;
     case 7:
         if (game_para_disp & 0x4000)
@@ -50,7 +50,7 @@ void send_mode_colors(void)
         case 2:
             load_fight_colors();
             load_fighter_name_colors(a, b);
-            D_274634 = 0;
+            tile_colors_requested = 0;
             break;
         case 4:
             fight_status_reset();
@@ -60,11 +60,11 @@ void send_mode_colors(void)
             switch (sko_state) {
             case 3:
                 load_super_ko_colors();
-                D_274634 = 0;
+                tile_colors_requested = 0;
                 break;
             case 6:
                 load_after_super_ko_colors();
-                D_274634 = 0;
+                tile_colors_requested = 0;
                 break;
             }
         case 9:
@@ -84,29 +84,29 @@ void send_mode_colors(void)
         flicker_ending_colors();
         break;
     case 15:
-        if (D_279657 == 0) {
+        if (name_colors_loaded == 0) {
             load_name_colors();
-            D_279657 = 1;
+            name_colors_loaded = 1;
         } else {
             glow_name_colors();
         }
         break;
     case 9:
-        if (D_279655 == 0) {
+        if (over_colors_loaded == 0) {
             load_continue_colors();
-            D_279655 = 1;
+            over_colors_loaded = 1;
         } else {
             glow_rank_colors();
         }
         break;
     case 23:
         load_over_colors();
-        D_274634 = 0;
+        tile_colors_requested = 0;
         break;
     case 19:
-        if (D_279655 == 0) {
+        if (over_colors_loaded == 0) {
             load_over_colors();
-            D_279655 = 1;
+            over_colors_loaded = 1;
         } else {
             glow_rank_colors();
         }

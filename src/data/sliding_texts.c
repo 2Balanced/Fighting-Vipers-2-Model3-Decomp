@@ -3,11 +3,11 @@
 
 /* Texts that slide in from both sides
 
-   D_279641 is 0 while they come in, 1 while they stand, 2 while they leave. D_279642 has the
-   columns of both; they start outside the screen. */
+   slide_lines_state is 0 while they come in, 1 while they stand, 2 while they leave.
+   slide_lines_columns has the columns of both; they start outside the screen. */
 
-unsigned char D_279640 = 0;
+unsigned char sudden_death_noted = 0;
 
-unsigned char D_279641 = 0;
+unsigned char slide_lines_state = 0;
 
-SlidingTexts D_279642 = {-24, 66};
+SlidingTexts slide_lines_columns = {-24, 66};

@@ -14,8 +14,8 @@
 
 # At the start of the program: clears both fighters' requests for a flash (0x5DC0).
 func    fx00_setup
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     li      r3, 0
     sth     r3, 0x5DC0(r14)
     sth     r3, 0x5DC0(r15)
@@ -35,8 +35,8 @@ func    fx00_init
 .L_246F0:
     stwu    r3, 4(r29)
     bdnz    .L_246F0
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     li      r3, 0
     sth     r3, 0x5DC0(r14)
     sth     r3, 0x5DC0(r15)
@@ -56,14 +56,14 @@ func    fx00_move
     andi.   r0, r4, 0x6000                  # VIC_INT, VIC_DSP
     bne     .L_247A0
 .L_24764:
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
-    getw    r3, D_75158
+    getw    r3, record_ptr
     stw     r29, 0x74(r3)
     bl      fx00_start_flash
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx00_start_flash
 .L_247A0:
@@ -83,7 +83,7 @@ func    fx00_start_flash
     lhz     r3, 0x5DC0(r14)
     cmpwi   r3, 0
     beq     .L_248D8
-    getw    r3, D_75158
+    getw    r3, record_ptr
     lbz     r4, 0x6D(r3)
     cmpwi   r4, 1
     bgt     .L_2486C
@@ -127,16 +127,16 @@ func    fx00_start_flash
     sth     r5, 0x5DC2(r14)
 .L_24898:
     lhz     r3, 0x5DC0(r14)
-    addr    r8, D_125540
+    addr    r8, fx00_film_hit
     btst    r3, 0
     bne     .L_248D4
-    addr    r8, D_125578
+    addr    r8, fx00_film_guard
     btst    r3, 1
     bne     .L_248D4
-    addr    r8, D_1255AC
+    addr    r8, fx00_film_guard_break
     btst    r3, 2
     bne     .L_248D4
-    addr    r8, D_125554
+    addr    r8, fx00_film_counter
 .L_248D4:
     stw     r8, 0xC(r29)
 .L_248D8:
@@ -175,12 +175,12 @@ func    fx00_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_24994
-    getw    r14, D_7511C
-    getw    r15, D_75120
+    getw    r14, player0_ptr
+    getw    r15, player1_ptr
     mr      r29, r12
     bl      fx00_draw_flash
-    getw    r14, D_75120
-    getw    r15, D_7511C
+    getw    r14, player1_ptr
+    getw    r15, player0_ptr
     addi    r29, r12, 20
     bl      fx00_draw_flash
 .L_24994:
@@ -212,7 +212,7 @@ func    fx00_draw_flash
     getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_24A50
-    getw    r5, D_75158
+    getw    r5, record_ptr
     lbz     r4, 0x6D(r5)
     cmpwi   r4, 1
     bgt     .L_24A50
@@ -228,23 +228,23 @@ func    fx00_draw_flash
     sth     r17, 0x10(r29)
 .L_24A50:
     lhz     r3, 0x5DC0(r14)
-    getf    f15, D_125530                   # 1.5
+    getf    f15, fx00_break_size            # 1.5
     btst    r3, 2
     bne     .L_24A8C
-    getf    f15, D_125534                   # 1.2
+    getf    f15, fx00_counter_size          # 1.2
     btst    r3, 3
     bne     .L_24A8C
-    getf    f15, D_125538                   # 0.9
+    getf    f15, fx00_hit_size              # 0.9
     btst    r3, 0
     bne     .L_24A8C
-    getf    f15, D_12553C                   # 1.2
+    getf    f15, fx00_guard_size            # 1.2
 .L_24A8C:
     bl      mtx_push
     lfs     f1, 0(r29)
     lfs     f2, 4(r29)
     lfs     f3, 8(r29)
     bl      mtx_translate
-    getw    r28, D_7515C
+    getw    r28, camera_ptr
     lhz     r30, 0xC(r28)
     addi    r3, r30, 0
     bl      mtx_rot_y
@@ -266,37 +266,37 @@ func    fx00_draw_flash
 
     .data
 
-entry   D_125530
+entry   fx00_break_size
     .float  1.5
 
-entry   D_125534
+entry   fx00_counter_size
     .float  1.2
 
-entry   D_125538
+entry   fx00_hit_size
     .float  0.9
 
-entry   D_12553C
+entry   fx00_guard_size
     .float  1.2
 
 # The flash of a hit: models, one a frame, ended by -1. This row for bit 0 of the request.
 # Used by fx00_start_flash.
-entry   D_125540
+entry   fx00_film_hit
     .4byte  2611, 2610, 2613, 2612, -1
 
-# This row for none of the three bits.
+# This row for none of the three bits: a counter.
 # Used by fx00_start_flash.
-entry   D_125554
+entry   fx00_film_counter
     .4byte  2607, 2606, 2609, 2608, 2653, 2649, 2661, 2657
     .4byte  -1
 
-# This row for bit 1.
+# This row for bit 1, a blow that is blocked.
 # Used by fx00_start_flash.
-entry   D_125578
+entry   fx00_film_guard
     .4byte  2589, 2587, 2593, 2591, 2590, 2592, 2586, 2588
     .4byte  2596, 2597, 2594, 2595, -1
 
-# This row for bit 2, the hardest hits.
+# This row for bit 2, a blow that breaks the guard.
 # Used by fx00_start_flash.
-entry   D_1255AC
+entry   fx00_film_guard_break
     .4byte  2619, 2616, 2625, 2622, 2590, 2592, 2586, 2588
     .4byte  2596, 2597, 2594, 2595, -1

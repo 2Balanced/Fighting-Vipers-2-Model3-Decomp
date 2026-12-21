@@ -97,15 +97,15 @@ func    fx23_draw
     return
 
 # Draws the four parts of the water, models 0x12F1 and 0x12F2 by turns. Two lists say where the
-# textures of each lie in this frame: D_127A08 how many times 32 across, D_127B8C how many times
-# 32 down. At the -1 of a list it begins again.
+# textures of each lie in this frame: fx23_water_u how many times 32 across, fx23_water_v how many
+# times 32 down. At the -1 of a list it begins again.
 func    fx23_draw_water
     enter
     bl      mtx_push
-    getf    f29, D_1279D8                   # -7.079
-    getf    f30, D_1279DC                   # 0.616
-    getf    f31, D_1279E0                   # -137.851
-    addr    r4, D_127A08
+    getf    f29, fx23_water_1_x             # -7.079
+    getf    f30, fx23_water_1_y             # 0.616
+    getf    f31, fx23_water_1_z             # -137.851
+    addr    r4, fx23_water_u
     lhz     r5, 0(r12)
     lwzx    r3, r4, r5
     cmpwi   r3, -1
@@ -114,7 +114,7 @@ func    fx23_draw_water
     sth     r5, 0(r12)
     lwzx    r3, r4, r5
 .L_2BB88:
-    addr    r6, D_127B8C
+    addr    r6, fx23_water_v
     lhz     r7, 2(r12)
     lwzx    r4, r6, r7
     cmpwi   r4, -1
@@ -130,10 +130,10 @@ func    fx23_draw_water
     putw    r0, texture_offset
     li      r3, 0x12F1
     bl      pmg_draw_model
-    getf    f29, D_1279E4                   # 7.78653
-    getf    f30, D_1279E8                   # 0.616
-    getf    f31, D_1279EC                   # -137.851
-    addr    r4, D_127A08
+    getf    f29, fx23_water_2_x             # 7.78653
+    getf    f30, fx23_water_2_y             # 0.616
+    getf    f31, fx23_water_2_z             # -137.851
+    addr    r4, fx23_water_u
     lhz     r5, 4(r12)
     lwzx    r3, r4, r5
     cmpwi   r3, -1
@@ -142,7 +142,7 @@ func    fx23_draw_water
     sth     r5, 4(r12)
     lwzx    r3, r4, r5
 .L_2BC0C:
-    addr    r6, D_127B8C
+    addr    r6, fx23_water_v
     lhz     r7, 6(r12)
     lwzx    r4, r6, r7
     cmpwi   r4, -1
@@ -158,10 +158,10 @@ func    fx23_draw_water
     putw    r0, texture_offset
     li      r3, 0x12F2
     bl      pmg_draw_model
-    getf    f29, D_1279F0                   # 22.61577
-    getf    f30, D_1279F4                   # 0.616
-    getf    f31, D_1279F8                   # -137.851
-    addr    r4, D_127A08
+    getf    f29, fx23_water_3_x             # 22.61577
+    getf    f30, fx23_water_3_y             # 0.616
+    getf    f31, fx23_water_3_z             # -137.851
+    addr    r4, fx23_water_u
     lhz     r5, 8(r12)
     lwzx    r3, r4, r5
     cmpwi   r3, -1
@@ -170,7 +170,7 @@ func    fx23_draw_water
     sth     r5, 8(r12)
     lwzx    r3, r4, r5
 .L_2BC90:
-    addr    r6, D_127B8C
+    addr    r6, fx23_water_v
     lhz     r7, 0xA(r12)
     lwzx    r4, r6, r7
     cmpwi   r4, -1
@@ -186,10 +186,10 @@ func    fx23_draw_water
     putw    r0, texture_offset
     li      r3, 0x12F1
     bl      pmg_draw_model
-    getf    f29, D_1279FC                   # 36.85168
-    getf    f30, D_127A00                   # 0.616
-    getf    f31, D_127A04                   # -137.851
-    addr    r4, D_127A08
+    getf    f29, fx23_water_4_x             # 36.85168
+    getf    f30, fx23_water_4_y             # 0.616
+    getf    f31, fx23_water_4_z             # -137.851
+    addr    r4, fx23_water_u
     lhz     r5, 0xC(r12)
     lwzx    r3, r4, r5
     cmpwi   r3, -1
@@ -198,7 +198,7 @@ func    fx23_draw_water
     sth     r5, 0xC(r12)
     lwzx    r3, r4, r5
 .L_2BD14:
-    addr    r6, D_127B8C
+    addr    r6, fx23_water_v
     lhz     r7, 0xE(r12)
     lwzx    r4, r6, r7
     cmpwi   r4, -1
@@ -221,45 +221,45 @@ func    fx23_draw_water
 
     .data
 
-entry   D_1279D8
+entry   fx23_water_1_x
     .float  -7.079
 
-entry   D_1279DC
+entry   fx23_water_1_y
     .float  0.616
 
-entry   D_1279E0
+entry   fx23_water_1_z
     .float  -137.851
 
-entry   D_1279E4
+entry   fx23_water_2_x
     .float  7.78653
 
-entry   D_1279E8
+entry   fx23_water_2_y
     .float  0.616
 
-entry   D_1279EC
+entry   fx23_water_2_z
     .float  -137.851
 
-entry   D_1279F0
+entry   fx23_water_3_x
     .float  22.61577
 
-entry   D_1279F4
+entry   fx23_water_3_y
     .float  0.616
 
-entry   D_1279F8
+entry   fx23_water_3_z
     .float  -137.851
 
-entry   D_1279FC
+entry   fx23_water_4_x
     .float  36.85168
 
-entry   D_127A00
+entry   fx23_water_4_y
     .float  0.616
 
-entry   D_127A04
+entry   fx23_water_4_z
     .float  -137.851
 
 # How many times 32 the textures of the water lie to the right, frame by frame; -1 ends the list.
 # Used by fx23_draw_water.
-entry   D_127A08
+entry   fx23_water_u
     .4byte  0, 0, 2, 2, 4, 4, 6, 6
     .4byte  0, 0, 2, 2, 4, 4, 6, 6
     .4byte  0, 0, 2, 2, 4, 4, 6, 6
@@ -276,7 +276,7 @@ entry   D_127A08
 
 # And how many times 32 down.
 # Used by fx23_draw_water.
-entry   D_127B8C
+entry   fx23_water_v
     .4byte  0, 0, 0, 0, 0, 0, 0, 0
     .4byte  2, 2, 2, 2, 2, 2, 2, 2
     .4byte  4, 4, 4, 4, 4, 4, 4, 4

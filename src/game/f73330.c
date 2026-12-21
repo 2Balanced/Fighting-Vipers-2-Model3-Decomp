@@ -11,12 +11,12 @@ register Player *g2 asm("r15");
 
 extern short demo_frame;
 extern Player *demo_fighter, *demo_next_fighter;
-extern unsigned char demo_cut_no, D_292914, board_switches, stage_no;
+extern unsigned char demo_cut_no, adv_no_clear, board_switches, stage_no;
 extern int demo_text_next, demo_text_count, demo_text_clock, demo_text_moving, demo_text_x, demo_text_step,
     demo_text_y;
 extern int demo_text_frames, demo_text_no, buttons_held;
-extern Wind *D_75130;
-extern Task *D_75140, *D_75144;
+extern Wind *osage_ptr;
+extern Task *cloth0_ptr, *cloth1_ptr;
 extern void player_run_motion(void), player_make_pose(void), clear_text_layer(void), load_stage_record(void);
 extern void draw_ending_text(unsigned char, short, short);
 extern void demo_move_text(int);
@@ -39,7 +39,7 @@ void demo_show_frame(Scene *s)
         hit = 1;
     }
     r = &s->slides[demo_text_next];
-    if (D_292914 == 0)
+    if (adv_no_clear == 0)
         clear_text_layer();
     if (demo_text_count != 0) {
         if (demo_text_clock == r->at) {
@@ -62,9 +62,9 @@ void demo_show_frame(Scene *s)
     }
     demo_text_clock++;
     if (demo_frame == 1 || hit) {
-        D_75130->flag |= 0xC;
-        D_75140->flag |= 4;
-        D_75144->flag |= 4;
+        osage_ptr->flag |= 0xC;
+        cloth0_ptr->flag |= 4;
+        cloth1_ptr->flag |= 4;
         if (s->fighter == 6 && demo_cut_no == 2) {
             stage_no = 0x16;
             load_stage_record();

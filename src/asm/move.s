@@ -15,7 +15,7 @@
 # Tells in the condition register (gt) whether a place lies more than 5.0 from the middle of the
 # ring, along x (f1) or along z (f2).
 func    check_abs_gt_5
-    getf    f3, D_110BEC                    # 5.0
+    getf    f3, roll_ring_edge              # 5.0
     fabs    f0, f1
     fcmpu   cr0, f0, f3
     bgtlr
@@ -51,7 +51,7 @@ func    store_three_floats
 # than 5.0 away along x or z.
 func    measure_room_to_roll
     enter
-    getf    f1, D_110BF0                    # 1.2
+    getf    f1, roll_width                  # 1.2
     lfs     f2, FLT_0(0)
     lhz     r3, 0xB2(r14)
     bl      rotate_2d
@@ -59,7 +59,7 @@ func    measure_room_to_roll
     fmr     f8, f2
     lfs     f5, 0x94(r14)
     lfs     f6, 0x9C(r14)
-    getf    f9, D_110BF4                    # 10000.0
+    getf    f9, roll_no_room_1              # 10000.0
     lfs     f1, 0x638C(r14)
     lfs     f2, 0x6394(r14)
     fadds   f1, f1, f7
@@ -81,7 +81,7 @@ func    measure_room_to_roll
 .L_11AEC:
     fneg    f7, f7
     fneg    f8, f8
-    getf    f10, D_110BF8                   # 10000.0
+    getf    f10, roll_no_room_2             # 10000.0
     lfs     f1, 0x638C(r14)
     lfs     f2, 0x6394(r14)
     fadds   f1, f1, f7
@@ -134,14 +134,16 @@ func    xform_point_to_scratch
     stfs    f3, 8(r3)
     return
 
-# Copies 28 points within the record of the fighter r14: D_74C40 lists where they are, D_74C74
-# where they go. Nothing calls it.
+# Copies points within the record of the fighter r14: vector_sources lists where they are,
+# vector_targets where they go. The lists have 26 entries each, but the loop goes through 28: the
+# last two sources are the first two targets, the last two targets no places at all. Nothing calls
+# it.
 func    copy_player_vectors
     mtctr   r10
     li      r3, 28
     mtctr   r3
-    addr    r3, D_74C40-2
-    addr    r4, D_74C74-2
+    addr    r3, vector_sources-2
+    addr    r4, vector_targets-2
 .L_11BF4:
     lhzu    r5, 2(r3)
     lhzu    r6, 2(r4)
@@ -189,7 +191,7 @@ func    calc_lying_direction
     lfs     f29, FLT_0(0)
     fmr     f30, f29
     fmr     f31, f29
-    addr    r3, D_74CA8
+    addr    r3, chest_axes_old
     addi    r4, r14, 316
     bl      facing_of_axes
     mr      r16, r3
@@ -198,7 +200,7 @@ func    calc_lying_direction
     lfs     f29, FLT_0(0)
     fmr     f30, f29
     fmr     f31, f29
-    addr    r3, D_74CC0
+    addr    r3, foot_axes_old
     li      r4, 0
     bl      facing_of_axes
     mr      r17, r3
@@ -207,7 +209,7 @@ func    calc_lying_direction
     lfs     f29, FLT_0(0)
     fmr     f30, f29
     fmr     f31, f29
-    addr    r3, D_74CC0
+    addr    r3, foot_axes_old
     li      r4, 0
     bl      facing_of_axes
     mr      r18, r3
@@ -229,7 +231,7 @@ func    calc_lying_direction
     fmr     f11, f1
     stfs    f11, 0x154(r14)
     li      r3, 0
-    getf    f2, D_110BFC                    # 0.4
+    getf    f2, lying_foot_height           # 0.4
     fsubs   f1, f6, f13
     fabs    f1, f1
     fcmpu   cr1, f1, f2
@@ -367,13 +369,13 @@ func    player_move_step
     and.    r3, r16, r4                     # down, down_pose
     beq     .L_11FB0
     getf    f3, D_110C00                    # 0.95
-    getf    f4, D_110C04                    # 0.5816327
+    getf    f4, friction_lying              # 0.5816327
     b       .L_11FC0
 .L_11FB0:
     getf    f3, D_110C08                    # 0.675
-    getf    f4, D_110C0C                    # 0.41326535
+    getf    f4, friction_standing           # 0.41326535
 .L_11FC0:
-    getf    f5, D_110C10                    # 0.98039216
+    getf    f5, friction_common             # 0.98039216
     fmuls   f4, f4, f5
     fmuls   f13, f13, f4
     fmuls   f15, f15, f4
@@ -385,7 +387,7 @@ func    player_move_step
     cmpwi   r3, 0
     bgt     .L_1209C
 .L_11FEC:
-    getw    r3, D_75124
+    getw    r3, coli_ptr
     btst    r17, 0                          # event
     bne     .L_12004
     fmr     f14, f8
@@ -463,10 +465,10 @@ func    player_landing_check
     lbz     r3, 8(r14)
     cmpwi   r3, 0
     bne     .L_12110
-    getw    r15, D_75120
+    getw    r15, player1_ptr
     b       .L_12118
 .L_12110:
-    getw    r15, D_7511C
+    getw    r15, player0_ptr
 .L_12118:
     lwz     r30, 0(r15)
     or      r30, r30, r16
@@ -518,7 +520,7 @@ func    player_landing_check
     lbz     r4, 0x604E(r14)
     cmpwi   r4, 0
     bne     .L_122BC
-    getw    r4, D_75124
+    getw    r4, coli_ptr
     lwz     r4, 0xC0(r4)
     cmpwi   r4, 0
     beq     .L_122BC
@@ -540,7 +542,7 @@ func    player_landing_check
 .L_12228:
     btst    r16, 28
     bne     .L_122BC
-    getf    f1, D_110C14                    # 0.02
+    getf    f1, land_margin                 # 0.02
     fadds   f1, f1, f13
     lfs     f3, 0x14(r14)
     lfs     f2, 0x1A04(r14)
@@ -643,7 +645,7 @@ func    player_hits_wall
     bne     .L_123A0
     b       .L_1244C
 .L_123A0:
-    getf    f1, D_110C18                    # 0.6
+    getf    f1, wall_stick_y_back           # 0.6
     fcmpu   cr0, f13, f1
     blt     .L_1244C
     li      r4, 0x409E
@@ -651,10 +653,10 @@ func    player_hits_wall
 .L_123B8:
     btst    r16, 8                          # back
     bne     .L_123F8
-    getf    f1, D_110C1C                    # 0.6
+    getf    f1, wall_stick_y_front          # 0.6
     fcmpu   cr0, f13, f1
     blt     .L_1244C
-    getf    f1, D_110C20                    # 0.9
+    getf    f1, wall_stick_y_high           # 0.9
     fcmpu   cr0, f13, f1
     bgt     .L_123E8
     li      r4, 0x409E
@@ -675,7 +677,7 @@ func    player_hits_wall
     lfs     f1, FLT_0(0)
     lfs     f16, 0x20(r14)
     fcmpu   cr0, f16, f1
-    getf    f1, D_110C24                    # 0.4
+    getf    f1, wall_stick_up_speed         # 0.4
     blt     .L_1242C
     fmuls   f16, f16, f1
 .L_1242C:
@@ -688,7 +690,7 @@ func    player_hits_wall
     li      r31, 1
     b       .L_1246C
 .L_1244C:
-    getf    f1, D_110C28                    # 0.4
+    getf    f1, wall_bump_speed             # 0.4
     lfs     f15, 0x1C(r14)
     lfs     f17, 0x24(r14)
     fmuls   f15, f15, f1
@@ -703,14 +705,14 @@ func    player_hits_wall
     getw    r4, stage_sounds
     lwz     r3, 0(r4)
     bl      sound_play_game
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     lfs     f1, FLT_TENTH(0)
     stfs    f1, 0xA0(r3)
 .L_1249C:
     return
 
 # Says in r3 whether the fighter is drawn: always in the ending, during a replay and while
-# D_114F30 is 1, otherwise once the fighter is active and set up.
+# debug_replay_on is 1, otherwise once the fighter is active and set up.
 func    fighter_is_shown
     getw    r4, main_mode_mask
     andis.  r0, r4, 0xC                     # ENDING_INT, ENDING_DSP
@@ -721,11 +723,11 @@ func    fighter_is_shown
     li32    r2, 0x18000
     and.    r0, r2, r4                      # REPLAY_INT, REPLAY_DSP
     bne     .L_12518
-    getw    r4, D_75128
+    getw    r4, replay_ptr
     lbz     r3, 0x6D(r4)
     cmpwi   r3, 2
     bge     .L_12518
-    getw    r4, D_114F30
+    getw    r4, debug_replay_on
     cmpwi   r4, 1
     beq     .L_12518
 .L_12500:
@@ -743,50 +745,50 @@ func    fighter_is_shown
 
     .data
 
-entry   D_110BEC
+entry   roll_ring_edge
     .float  5.0
 
-entry   D_110BF0
+entry   roll_width
     .float  1.2
 
-entry   D_110BF4
+entry   roll_no_room_1
     .float  10000.0
 
-entry   D_110BF8
+entry   roll_no_room_2
     .float  10000.0
 
-entry   D_110BFC
+entry   lying_foot_height
     .float  0.4
 
 entry   D_110C00
     .float  0.95
 
-entry   D_110C04
+entry   friction_lying
     .float  0.5816327
 
 entry   D_110C08
     .float  0.675
 
-entry   D_110C0C
+entry   friction_standing
     .float  0.41326535
 
-entry   D_110C10
+entry   friction_common
     .float  0.98039216
 
-entry   D_110C14
+entry   land_margin
     .float  0.02
 
-entry   D_110C18
+entry   wall_stick_y_back
     .float  0.6
 
-entry   D_110C1C
+entry   wall_stick_y_front
     .float  0.6
 
-entry   D_110C20
+entry   wall_stick_y_high
     .float  0.9
 
-entry   D_110C24
+entry   wall_stick_up_speed
     .float  0.4
 
-entry   D_110C28
+entry   wall_bump_speed
     .float  0.4

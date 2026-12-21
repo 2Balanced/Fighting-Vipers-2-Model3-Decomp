@@ -665,7 +665,7 @@ const Joint D_AA4F0[] = {
 };
 
 /* TOKIO: the 64 bones: name, number, where it sits, its turn and scale, and its children. */
-const Joint D_AB414[] = {
+const Joint tokio_joints[] = {
     {"n_hara_TOKIO", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, 1, D_275008},
     {"c_hara", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, 2, D_27500C},
     {"c_mune", 2, 1, 0, 0, 0, 0, 0, 1.570796, 0, 1.0, 0.999999, 0.999999, 1, D_275010},

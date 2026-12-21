@@ -2,13 +2,13 @@
 /* DATA 0x2796B0 */
 /* Names of the fighters
 
-   For the rankings, the list of wins and the name entry. D_2796F0 holds the columns of the five
-   lines of the ranking while they slide in and out. */
+   For the rankings, the list of wins and the name entry. time_ranking_columns holds the columns
+   of the five lines of the ranking while they slide in and out. */
 
 /* The names of the fighters as the rankings show them. */
-char *D_2796B0[] = {
+char *ranking_chara_names[] = {
     "GRACE  ", "BAHN   ", "RAXEL  ", "TOKIO  ", "SANMAN ", "JANE   ", "HONEY  ", "PICKY  ",
     "MAHLER ", "BM     ", "CHARLIE", "EMI    ", "KUHN   ", "KUHN   ", "DELSOL ", "KUMA   ",
 };
 
-short D_2796F0[] = {64, 64, 64, 64, 64};
+short time_ranking_columns[] = {64, 64, 64, 64, 64};

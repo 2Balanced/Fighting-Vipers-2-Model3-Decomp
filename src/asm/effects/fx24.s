@@ -29,11 +29,11 @@ func    fx24_init
 .L_2DACC:
     stwu    r3, 4(r29)
     bdnz    .L_2DACC
-    addr    r3, D_1285E0
+    addr    r3, fx24_object_places
     lfs     f1, 0(r3)
     lfs     f2, 4(r3)
     lfs     f3, 8(r3)
-    addr    r6, D_128634
+    addr    r6, fx24_object_angles
     lhz     r3, 0(r6)
     lhz     r4, 2(r6)
     lhz     r5, 4(r6)
@@ -51,11 +51,11 @@ func    fx24_init
     puth    r3, fx24_film_2_frame
     li      r3, 160
     putw    r3, fx24_step_frames
-    getf    f1, D_128598                    # 10.3
-    getf    f2, D_12859C                    # -3.6
-    getf    f3, D_1285A0                    # 169.5
-    getf    f4, D_1285A4                    # 0.35
-    getf    f5, D_1285A8                    # 0.35
+    getf    f1, fx24_film_x_default         # 10.3
+    getf    f2, fx24_film_y_default         # -3.6
+    getf    f3, fx24_film_z_default         # 169.5
+    getf    f4, fx24_film_x_scale_default   # 0.35
+    getf    f5, fx24_film_y_scale_default   # 0.35
     lfs     f6, FLT_0(0)
     putf    f1, fx24_film_x
     putf    f2, fx24_film_y
@@ -63,11 +63,11 @@ func    fx24_init
     putf    f4, fx24_film_x_scale
     putf    f5, fx24_film_y_scale
     putf    f6, sko_picture_fade
-    getf    f1, D_1285AC                    # -271.6
-    getf    f2, D_1285B0                    # -10.158
-    getf    f3, D_1285B4                    # -587.96
-    getf    f4, D_1285B8                    # -59.5
-    getf    f5, D_1285BC                    # -268.8
+    getf    f1, fx24_mover_x_from           # -271.6
+    getf    f2, fx24_mover_y_default        # -10.158
+    getf    f3, fx24_mover_z_from           # -587.96
+    getf    f4, fx24_mover_x_to             # -59.5
+    getf    f5, fx24_mover_z_to             # -268.8
     putf    f1, fx24_mover_start_x
     putf    f2, fx24_mover_y
     putf    f3, fx24_mover_start_z
@@ -75,7 +75,7 @@ func    fx24_init
     putf    f3, fx24_mover_z
     putf    f4, fx24_mover_end_x
     putf    f5, fx24_mover_end_z
-    getf    f1, D_1285C0                    # 160.0
+    getf    f1, fx24_mover_time             # 160.0
     putf    f1, fx24_mover_frames
     li32    r3, 0xFDE4
     li      r4, 0
@@ -118,11 +118,11 @@ func    fx24_move
     bl      restore_regs
     return
 
-# Runs the routine of the present step (D_1285C8, by fx24_step) and film 4 at place 143 of the
-# texture memory: 62 pictures, the next one every other frame, over and over.
+# Runs the routine of the present step (fx24_move_steps, by fx24_step) and film 4 at place 143 of
+# the texture memory: 62 pictures, the next one every other frame, over and over.
 func    fx24_run_step
     enter
-    addr    r3, D_1285C8
+    addr    r3, fx24_move_steps
     getb    r4, fx24_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
@@ -158,9 +158,9 @@ func    fx24_run_step
     sth     r4, 0(r12)
     return
 
-# The first step, 160 frames: the object drifts from the first point of D_1285E0 to the second and
-# turns from the first angles of D_128634 to the second. After ten frames there is the sound
-# scream; at the end TruckRoll, and the second step begins.
+# The first step, 160 frames: the object drifts from the first point of fx24_object_places to the
+# second and turns from the first angles of fx24_object_angles to the second. After ten frames
+# there is the sound scream; at the end TruckRoll, and the second step begins.
 func    fx24_move_step_1
     enter
     getw    r5, debug_switches
@@ -172,9 +172,9 @@ func    fx24_move_step_1
     li32    r3, sd_scream22
     bl      sound_play_game
 .L_2DE2C:
-    addr    r3, D_128628
+    addr    r3, fx24_object_times
     lfs     f4, 0(r3)
-    addr    r3, D_1285E0
+    addr    r3, fx24_object_places
     lfs     f1, 0(r3)
     lfs     f2, 4(r3)
     lfs     f3, 8(r3)
@@ -182,7 +182,7 @@ func    fx24_move_step_1
     lfs     f6, 0x10(r3)
     lfs     f7, 0x14(r3)
     bl      fx24_move_by_part
-    addr    r9, D_128634
+    addr    r9, fx24_object_angles
     lhz     r3, 0(r9)
     lhz     r4, 2(r9)
     lhz     r5, 4(r9)
@@ -213,9 +213,9 @@ func    fx24_move_step_2
     getw    r5, debug_switches
     btst    r5, 26                          # game stopped
     bne     .L_2DFA4
-    addr    r3, D_128628
+    addr    r3, fx24_object_times
     lfs     f4, 4(r3)
-    addr    r3, D_1285E0
+    addr    r3, fx24_object_places
     lfs     f1, 0x18(r3)
     lfs     f2, 0x1C(r3)
     lfs     f3, 0x20(r3)
@@ -223,7 +223,7 @@ func    fx24_move_step_2
     lfs     f6, 0x28(r3)
     lfs     f7, 0x2C(r3)
     bl      fx24_move_by_part
-    addr    r9, D_128634
+    addr    r9, fx24_object_angles
     lhz     r3, 6(r9)
     lhz     r4, 8(r9)
     lhz     r5, 0xA(r9)
@@ -293,7 +293,8 @@ func    fx24_turn_by_part
     pop     r16, r17, r18
     blr
 
-# Does nothing. The last routine in the lists of the effect's steps (D_1285C8, D_1285D4).
+# Does nothing. The last routine in the lists of the effect's steps (fx24_move_steps,
+# fx24_draw_steps).
 func    fx24_empty
     blr
 
@@ -331,7 +332,7 @@ func    fx24_run_second_film
 func    fx24_fade_to_white
     enter
     getf    f1, sko_picture_fade
-    getf    f4, D_1285C4                    # 0.02
+    getf    f4, fx24_white_step             # 0.02
     lfs     f5, FLT_1(0)
     fadds   f1, f1, f4
     fcmpu   cr0, f1, f5
@@ -373,12 +374,12 @@ func    fx24_draw
     bl      restore_regs
     return
 
-# Draws what the present step shows (D_1285D4), then model 0x11A7 and, turning about Y by 512 a
-# frame, model 0x11AD. In the first step these two move along x and z, in 160 frames from
+# Draws what the present step shows (fx24_draw_steps), then model 0x11A7 and, turning about Y by
+# 512 a frame, model 0x11AD. In the first step these two move along x and z, in 160 frames from
 # fx24_mover_start_x and fx24_mover_start_z to fx24_mover_end_x and fx24_mover_end_z.
 func    fx24_move_and_draw
     enter
-    addr    r3, D_1285D4
+    addr    r3, fx24_draw_steps
     getb    r4, fx24_step
     lwzx    r5, r3, r4
     addi    r1, r1, -16
@@ -478,67 +479,67 @@ func    fx24_draw_second_film
 
     .data
 
-entry   D_128598
+entry   fx24_film_x_default
     .float  10.3
 
-entry   D_12859C
+entry   fx24_film_y_default
     .float  -3.6
 
-entry   D_1285A0
+entry   fx24_film_z_default
     .float  169.5
 
-entry   D_1285A4
+entry   fx24_film_x_scale_default
     .float  0.35
 
-entry   D_1285A8
+entry   fx24_film_y_scale_default
     .float  0.35
 
-entry   D_1285AC
+entry   fx24_mover_x_from
     .float  -271.6
 
-entry   D_1285B0
+entry   fx24_mover_y_default
     .float  -10.158
 
-entry   D_1285B4
+entry   fx24_mover_z_from
     .float  -587.96
 
-entry   D_1285B8
+entry   fx24_mover_x_to
     .float  -59.5
 
-entry   D_1285BC
+entry   fx24_mover_z_to
     .float  -268.8
 
-entry   D_1285C0
+entry   fx24_mover_time
     .float  160.0
 
-entry   D_1285C4
+entry   fx24_white_step
     .float  0.02
 
 # What is done in each of the three steps.
 # Used by fx24_run_step.
-entry   D_1285C8
+entry   fx24_move_steps
     .4byte  fx24_move_step_1, fx24_move_step_2, fx24_empty
 
 # What is drawn in each of them.
 # Used by fx24_move_and_draw.
-entry   D_1285D4
+entry   fx24_draw_steps
     .4byte  fx24_draw_object, fx24_draw_object, fx24_empty
 
 # The way of the object. In the first step it goes from the first point to the second, in the second
 # step from the third to the fourth; the last two aren't used.
 # Used by fx24_init, fx24_move_step_1, fx24_move_step_2.
-entry   D_1285E0
+entry   fx24_object_places
     .float  -27.0, 34.0, 108.0, 14.3, -3.7, 163.5
     .float  14.3, -3.7, 163.5, 14.3, -3.7, 163.5
     .float  14.3, -3.7, 163.5, 14.3, -3.7, 163.5
 
 # How many frames the steps take. The third number isn't read.
 # Used by fx24_move_step_1, fx24_move_step_2.
-entry   D_128628
+entry   fx24_object_times
     .float  160.0, 30.0, 120.0
 
 # The object's angles: in the first step from the first three to the second three, in the second step
 # on to the third.
 # Used by fx24_init, fx24_move_step_1, fx24_move_step_2.
-entry   D_128634
+entry   fx24_object_angles
     .2byte  -30956, 21658, 0, -24040, 24752, -22402, -13484, 32214, -16396, 0

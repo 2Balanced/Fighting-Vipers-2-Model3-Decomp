@@ -2,7 +2,7 @@
 /* RODATA 0xB3D8C */
 #include "text.h"
 
-extern const TextLine D_B3420[];
+extern const TextLine bookkeep_titles[];
 extern unsigned char text_layer[];
 extern signed char test_page_no;
 extern int irq_buttons_pressed;
@@ -22,7 +22,7 @@ void draw_bookkeeping(void)
     clear_text_layer();
     sprintf(buf, "BOOKKEEPING  %d/%d", i + 1, 5);
     draw_text(buf, text_layer, 0x17, 3, 0, 0);
-    draw_text(D_B3420[i].text, text_layer, D_B3420[i].x, D_B3420[i].y, 0, 0);
+    draw_text(bookkeep_titles[i].text, text_layer, bookkeep_titles[i].x, bookkeep_titles[i].y, 0, 0);
     switch (i) {
     case 0:
         draw_bookkeeping_coins();

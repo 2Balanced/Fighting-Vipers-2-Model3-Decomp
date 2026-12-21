@@ -1,31 +1,30 @@
 /* RODATA 0xA1168 */
-/* DATA 0x274368 */
+/* DATA 0x27436C */
 /* Switches of the debug windows
 
-   D_274378 is 1 while the debug windows run, D_27437C while they are drawn. The six counters
-   belong to window_double_press, which repeats a key that is held. D_27439C is the address of
-   the list with the names of the motions in the data ROM (include/motions.inc). */
+   windows_active is 1 while the debug windows run, windows_visible while they are drawn. The
+   six counters belong to window_double_press, which looks for a button pressed twice. motion_names
+   is the address of the list with the names of the motions in the data ROM
+   (include/motions.inc). */
 
-short D_274368[] = {3855, 0};
+char *task_enable_names[] = {"DIS", "EN "};
 
-char *D_27436C[] = {"DIS", "EN "};
+int no_sub_mode_name = 0;
 
-int D_274374 = 0;
+int windows_active = 0;
 
-int D_274378 = 0;
+int windows_visible[] = {0, 0};
 
-int D_27437C[] = {0, 0};
+int window_take_pressed = 0;
 
-int D_274384 = 0;
+int window_take_frames = 0;
 
-int D_274388 = 0;
+int window_close_pressed = 0;
 
-int D_27438C = 0;
+int window_close_frames = 0;
 
-int D_274390 = 0;
+int window_open_pressed = 0;
 
-int D_274394 = 0;
+int window_open_frames = 0;
 
-int D_274398 = 0;
-
-void *D_27439C = 0;
+void *motion_names = 0;

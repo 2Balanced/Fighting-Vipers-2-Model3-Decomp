@@ -139,7 +139,7 @@ func    ramobj_put_moved_texture
     mtlr    r2
     blr
 
-table   D_24354
+table   main_mode_jumps
     # jumps of the main state machine
     .4byte  lbl_AC74                        # 0 WARNING_INT
     .4byte  lbl_AD14                        # 1 WARNING_DSP
@@ -166,7 +166,7 @@ table   D_24354
     .4byte  lbl_E418                        # 22 RESULT_INT
     .4byte  lbl_E49C                        # 23 RESULT_DSP
 
-entry   D_243B4
+entry   game_sub_mode_jumps
     # jumps of a fight's states
     .4byte  lbl_BD2C                        # 0 ROUND_MASK_INT
     .4byte  lbl_BEAC                        # 1 ROUND_MASK_IN
@@ -189,7 +189,7 @@ entry   D_243B4
     .4byte  lbl_DB04                        # 18 VIC_DSP
     .4byte  lbl_DB48                        # 19 NEXT_PROG_SEL
 
-entry   D_24404
+entry   sel_sub_mode_jumps
     # jumps of the character selection's states
     .4byte  lbl_BADC                        # 0 SEL_START
     .4byte  lbl_BB10                        # 1 SELECT
@@ -198,7 +198,7 @@ entry   D_24404
     .4byte  lbl_BBB8                        # 4 DECIDE_INT
     .4byte  lbl_BC1C                        # 5 DECIDE_DSP
 
-entry   D_2441C
+entry   adv_sub_mode_jumps
     # jumps of the attract mode's states
     .4byte  lbl_B1A0                        # 0 DONT_RECYCLE_INT
     .4byte  lbl_B1B8                        # 1 DONT_RECYCLE_DSP
@@ -213,7 +213,7 @@ entry   D_2441C
     .4byte  lbl_B764                        # 10 ADV_REPLAY_DSP
     .4byte  lbl_B7C8                        # 11 ADV_DEMO_DSP
 
-entry   D_2444C
+entry   ending_steps
     # its other states, C functions: the ending and the name entry
     .4byte  ending_load_match
     .4byte  ending_wait
@@ -226,7 +226,7 @@ entry   D_2444C
     .4byte  name_cube_input
     .4byte  name_cube_show
 
-entry   D_24474
+entry   sko_steps
     # its last states: the picture after a super knock-out
     .4byte  sko_replay_wait
     .4byte  sko_set_image_stage
@@ -237,7 +237,7 @@ entry   D_24474
     .4byte  sko_trans_wait2
     .4byte  sko_image_stage_end
 
-entry   D_24494
+entry   main_mode_names
     # names of the states
     .4byte  D_8CA97                         # "WARNING_INT"
     .4byte  D_8CAA3                         # "WARNING_DSP"
@@ -264,7 +264,7 @@ entry   D_24494
     .4byte  D_8CB77                         # "RESULT_INT"
     .4byte  D_8CB82                         # "RESULT_DSP"
 
-entry   D_244F4
+entry   game_sub_mode_names
     .4byte  D_8CB8D                         # "ROUND_MASK_INT"
     .4byte  D_8CB9C                         # "ROUND_MASK_IN"
     .4byte  D_8CBAA                         # "ROUND_MASK_DSP"
@@ -286,7 +286,7 @@ entry   D_244F4
     .4byte  D_8CC4F                         # "VIC_DSP"
     .4byte  D_8CC57                         # "NEXT_PROG_SEL"
 
-entry   D_24544
+entry   sel_sub_mode_names
     .4byte  D_8CC65                         # "SEL_START"
     .4byte  D_8CC6F                         # "SELECT"
     .4byte  D_8CC76                         # "STAGE_SEL_INT"
@@ -294,7 +294,7 @@ entry   D_24544
     .4byte  D_8CC92                         # "DECIDE_INT"
     .4byte  D_8CC9D                         # "DECIDE_DSP"
 
-entry   D_2455C
+entry   adv_sub_mode_names
     .4byte  D_8CCA8                         # "DONT_RECYCLE_INT"
     .4byte  D_8CCB9                         # "DONT_RECYCLE_DSP"
     .4byte  D_8CCCA                         # "ADV_SEGA_INT"
@@ -326,7 +326,7 @@ entry   D_2455C
     .4byte  D_8CE6C                         # "SKO_TRANS_WAIT2"
     .4byte  D_8CE7C                         # "SKO_IMAGE_STAGE_END"
 
-entry   D_245D4
+entry   test_sub_mode_jumps
     # jumps of the test mode's screens
     .4byte  test_mode_states                          # 0
     .4byte  lbl_EA24                        # 1
@@ -424,11 +424,11 @@ entry   D_125298
     .float  0.08, 0.65, 0.0, 0.001; .2byte  1248, 0
     .4byte  0, 1496
 
-entry   D_125520
+entry   pmg_push_size
     .4byte  452
 
 # The state of the polygon library: how many words it has (113); behind it 0x2C270 and the same size
 # in bytes.
 # Used by pmg_pop_state.
-entry   D_125524
+entry   pmg_state_size
     .4byte  113, 0x2C270, 452

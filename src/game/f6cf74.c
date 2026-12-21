@@ -1,5 +1,5 @@
 /* FUNC 0x6CF74 0x14C */
-extern unsigned char game_menu_cursor, D_2924FC, D_12054D, D_120557;
+extern unsigned char game_menu_cursor, country_unlocked, match_point_vs, country;
 extern int debug_switches;
 extern void change_match_count_1p(signed char), change_match_count_vs(signed char),
     change_round_time_1p(signed char), change_round_time_vs(signed char);
@@ -41,7 +41,7 @@ void game_assignment_change(signed char dir)
         toggle_survival_mode();
         break;
     case 9:
-        if (D_2924FC != 0 || (debug_switches & 0x400000))
+        if (country_unlocked != 0 || (debug_switches & 0x400000))
             change_country(dir);
         else
             country_code_step();
@@ -50,11 +50,11 @@ void game_assignment_change(signed char dir)
         toggle_vs_finish();
         break;
     case 11:
-        if (D_12054D > 2)
+        if (match_point_vs > 2)
             toggle_super_ko();
         break;
     case 12:
-        if (D_120557 == 0)
+        if (country == 0)
             toggle_bike_logo();
         break;
     case 13:

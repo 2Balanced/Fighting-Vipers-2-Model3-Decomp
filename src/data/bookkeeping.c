@@ -7,14 +7,14 @@
 
    Five pages: everything together, the games against the computer by their length and then by
    stage, the games against each other by their length, and the fighters. Places are in
-   characters, column first. D_2927E4, the names of the fighters, also serves the diagram of
-   wins (draw_vs_diagram_of). In D_29284C the stages of 3-B and 4-B have changed places: in
-   course.c they are 11 and 10. */
+   characters, column first. chara_numbers, the names of the fighters, also serves the diagram
+   of wins (draw_vs_diagram_of). In stage_numbers the stages of 3-B and 4-B have changed
+   places: in course.c they are 11 and 10. */
 
 char D_2927E0[4] = "\034";
 
 /* The fighters in the order of the page. */
-NumberName D_2927E4[] = {
+NumberName chara_numbers[] = {
     {0, "  GRACE"},
     {1, "   BAHN"},
     {2, "  RAXEL"},
@@ -31,7 +31,7 @@ NumberName D_2927E4[] = {
 };
 
 /* The titles of the five pages. */
-const TextLine D_B3420[] = {
+const TextLine bookkeep_titles[] = {
     {23, 4, "GLOBAL DATA   "},
     {23, 4, "1P PLAY DATA 1"},
     {23, 4, "1P PLAY DATA 2"},
@@ -40,7 +40,7 @@ const TextLine D_B3420[] = {
 };
 
 /* GLOBAL DATA: place and text of its lines. */
-const TextLine D_B3498[] = {
+const TextLine bookkeep_global_lines[] = {
     {15, 8, " COIN CHUTE #1"},
     {15, 9, " COIN CHUTE #2"},
     {15, 10, "TOTAL COINS"},
@@ -64,7 +64,7 @@ const TextLine D_B3498[] = {
 };
 
 /* 1P PLAY DATA 1: place and text of its lines. */
-const TextLine D_B3690[] = {
+const TextLine bookkeep_1p_lines[] = {
     {15, 8, "1P GAME     COUNT"},
     {15, 9, "1P CLEAR    COUNT"},
     {15, 11, "1P PLAY TIME"},
@@ -106,7 +106,7 @@ const TextLine D_B3690[] = {
 };
 
 /* 1P PLAY DATA 2: place and text of its lines. The last one is the heading of the list of stages. */
-const TextLine D_B39A8[] = {
+const TextLine bookkeep_stage_lines[] = {
     {15, 8, "1P GAME     COUNT"},
     {15, 9, "1P CONTINUE COUNT"},
     {15, 11, "1P PLAY TIME"},
@@ -115,7 +115,7 @@ const TextLine D_B39A8[] = {
 };
 
 /* VS GAME DATA: place and text of its lines. */
-const TextLine D_B3A00[] = {
+const TextLine bookkeep_vs_lines[] = {
     {15, 8, "VS SET COUNT"},
     {15, 10, "VS SET TIME TOTAL"},
     {15, 11, "VS SET TIME AVERAGE"},
@@ -156,13 +156,13 @@ const TextLine D_B3A00[] = {
 };
 
 /* CHARACTER DATA: place and text of its lines. */
-const TextLine D_B3CE8[] = {
+const TextLine bookkeep_chara_lines[] = {
     {19, 8, ""},
     {10, 11, "               1P PLAY        VS PLAY"},
 };
 
 /* The stages in the order of the page, and the place of each in the book-keeping record. */
-NameNumber D_29284C[] = {
+NameNumber stage_numbers[] = {
     {"1    ", 9},
     {"2    ", 1},
     {"3-A  ", 7},
@@ -178,4 +178,4 @@ NameNumber D_29284C[] = {
     {"FINAL", 4},
 };
 
-char D_2928B4[4] = "\034";
+char clear_cursor_text[4] = "\034";

@@ -7,7 +7,7 @@ register Player *g asm("r14");
 extern short light_xang, light_yang;
 extern float arena_scale;
 extern int arena_view_bits;
-extern int D_B1C48[], D_B1C5C[];
+extern int corner_open_bits[], wall_broken_bits[];
 extern void mtx_push(void), mtx_pop(void), mtx_identity(void);
 extern void mtx_mul(float *);
 extern void mtx_scale_x(float), mtx_scale_z(float), mtx_move_z(float);
@@ -29,11 +29,11 @@ void arena_draw_wall_shadows(void)
     if (light_xang + 0x4000 > 0x8000)
         mtx_turn_y(0x8000);
     for (i = 0; i < 4; i++) {
-        if (!(arena_view_bits & D_B1C5C[i]) & (a < 0x8000)) {
+        if (!(arena_view_bits & wall_broken_bits[i]) & (a < 0x8000)) {
             mtx_push();
             mtx_move_z(-6.0f);
             pmg_draw_model(0x773);
-            if (!(arena_view_bits & D_B1C48[i]) & (a > 0x4000))
+            if (!(arena_view_bits & corner_open_bits[i]) & (a > 0x4000))
                 pmg_draw_model(0x825);
             mtx_pop();
         }

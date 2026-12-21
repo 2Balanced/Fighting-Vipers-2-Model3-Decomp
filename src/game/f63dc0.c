@@ -8,7 +8,7 @@ register Cpu *cur asm("r12");
 register Player *g asm("r14");
 register Player *g2 asm("r15");
 
-extern CpuList D_849F8[], D_84A78[], D_84AF8[], D_84B78[];
+extern CpuList cpu_throws[], cpu_throws_foe_crouches[], cpu_back_throws[], cpu_back_throws_crouches[];
 extern void cpu_stop_sequence(void), cpu_end_mode(void);
 extern unsigned char cpu_random(void);
 extern int cpu_pick_sequence(unsigned short **, int);
@@ -37,23 +37,23 @@ void cpu_mode_throw(void)
         return;
     if (g2->en_flag < 0) {
         if (g2->flag & 0x800000) {
-            table = D_84B78[a].list;
-            n = D_84B78[a].count;
+            table = cpu_back_throws_crouches[a].list;
+            n = cpu_back_throws_crouches[a].count;
         } else {
-            table = D_84AF8[a].list;
-            n = D_84AF8[a].count;
+            table = cpu_back_throws[a].list;
+            n = cpu_back_throws[a].count;
         }
     } else if (cpu_random() < b) {
         if (g2->flag & 0x800000) {
-            table = D_84A78[a].list;
-            n = D_84A78[a].count;
+            table = cpu_throws_foe_crouches[a].list;
+            n = cpu_throws_foe_crouches[a].count;
         } else {
-            table = D_849F8[a].list;
-            n = D_849F8[a].count;
+            table = cpu_throws[a].list;
+            n = cpu_throws[a].count;
         }
     } else {
-        table = D_849F8[i].list;
-        n = D_849F8[i].count;
+        table = cpu_throws[i].list;
+        n = cpu_throws[i].count;
     }
     cpu_pick_sequence(table, n);
     cur->step++;

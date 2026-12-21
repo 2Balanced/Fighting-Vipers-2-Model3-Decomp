@@ -12,7 +12,7 @@
 # Writes the special registers to the battery RAM, to look at after a crash. Nothing calls it.
 func    crash_log
     mflr    r17
-    addr    r16, D_11F024
+    addr    r16, bookkeep
     mfmsr   r3
     addi    r2, r16, 484
     bkput   r3
@@ -95,12 +95,12 @@ func    crash_log
     mtlr    r17
     blr
 
-# Clears the book-keeping record D_11F024 and saves it to the battery RAM like that.
+# Clears the book-keeping record bookkeep and saves it to the battery RAM like that.
 func    clear_bookkeeping
     mflr    r2
     bl      save_regs
     li      r3, 256
-    addr    r4, D_11F024
+    addr    r4, bookkeep
     mtctr   r3
     li      r3, 0
 .L_AB8C:

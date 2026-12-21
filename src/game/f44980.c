@@ -6,8 +6,8 @@
 extern unsigned char board_switches;
 extern int CROM_MOTION_COUNT;
 extern MotionData CROM_MOTIONS[];
-extern MoveHead *const D_B4368[];
-extern struct { char *name[0x200]; } *D_27439C;
+extern MoveHead *const moves[];
+extern struct { char *name[0x200]; } *motion_names;
 extern unsigned char text_layer[];
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
@@ -30,7 +30,7 @@ void check_move_frames(void)
     f = 0;
     for (i = 1; i <= cnt; i++) {
         MotionData *m = &CROM_MOTIONS[i];
-        MoveHead *p = D_B4368[i - 1];
+        MoveHead *p = moves[i - 1];
         short l;
 
         p++;
@@ -50,7 +50,7 @@ void check_move_frames(void)
     if (n != 0) {
         draw_text("wrong data for mothead. follow2_coma > length", text_layer, 0xA, 2, 0, 0);
         for (i = 0; i < n; i++) {
-            *(char **)buf = D_27439C->name[no[i]];
+            *(char **)buf = motion_names->name[no[i]];
             draw_text(*(char **)buf, text_layer, 0xA, i + 5, 0, 0);
             sprintf(buf, "%d", want[i]);
             draw_text(buf, text_layer, 0x26, i + 5, 0, 0);

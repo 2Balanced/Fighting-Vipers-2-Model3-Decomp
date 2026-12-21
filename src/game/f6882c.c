@@ -3,7 +3,7 @@
 
 extern void armor_hide_pieces(void);
 extern void armor_clear_pieces(signed char, char *, void *);
-extern void *D_862A4[];
+extern void *armor_starts[];
 extern int main_mode_mask;
 
 register Player *g asm("r14");
@@ -20,7 +20,7 @@ void armor_reset_pieces(void)
         return;
     }
     p = ((char *)g->pieces);
-    q = D_862A4[g->chara];
+    q = armor_starts[g->chara];
     if (g->armor_flag & 4) {
         if (g->armor_flag & 8)
             return;

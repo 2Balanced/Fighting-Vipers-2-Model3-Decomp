@@ -4,9 +4,9 @@
 #include "text.h"
 
 extern char D_B3F74[];
-extern Settings D_120520;
+extern Settings bookkeep_assignment;
 extern unsigned char text_layer[];
-extern char D_2928B4[];
+extern char clear_cursor_text[];
 extern unsigned char completed_timer, sub_mode_request;
 extern signed char clear_cursor;
 extern int irq_buttons_pressed;
@@ -18,7 +18,7 @@ extern char D_B3EE0[];
 extern char D_B3EC8[];
 
 /* Place and text of the lines. The cursor stands at the second or the third. */
-const TextLine D_B3F2C[] = {
+const TextLine all_initialize_lines[] = {
     {23, 3, "ALL INITIALIZE"},
     {25, 22, "YES(INITIAL)"},
     {25, 24, D_B3F00},
@@ -41,19 +41,20 @@ void draw_all_initialize(void)
         return;
     }
     for (i = 0; i < 5; i++)
-        draw_text(D_B3F2C[i].text, text_layer, D_B3F2C[i].x, D_B3F2C[i].y, 0, 0);
+        draw_text(all_initialize_lines[i].text, text_layer, all_initialize_lines[i].x,
+                  all_initialize_lines[i].y, 0, 0);
     if (irq_buttons_pressed & 0x40F6F608)
         clear_cursor ^= 1;
-    draw_text(D_2928B4, text_layer, 0x14, D_B3F2C[clear_cursor + 1].y, 0, 0);
+    draw_text(clear_cursor_text, text_layer, 0x14, all_initialize_lines[clear_cursor + 1].y, 0, 0);
     if (irq_buttons_pressed & 0x80010104) {
         if (clear_cursor != 0)
             sub_mode_request = 0;
         else {
-            unsigned char r = D_120520.country;
+            unsigned char r = bookkeep_assignment.country;
 
             init_bookkeep_assignment();
             completed_timer = 0x40;
-            D_120520.country = r;
+            bookkeep_assignment.country = r;
             save_bookkeep_assignment();
         }
     }

@@ -79,7 +79,7 @@ func    sound_play_game
 
 # Queues a sound command if the settings allow sound in the attract mode.
 func    sound_play_demo
-    addr    r5, D_120520
+    addr    r5, bookkeep_assignment
     push    r3
     lbz     r3, 0x2F(r5)
     cmpwi   r3, 0

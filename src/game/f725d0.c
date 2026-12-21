@@ -6,10 +6,10 @@
 
 register Player *cur asm("r12");
 
-extern Player *D_7511C, *D_75120;
-extern Coli *D_75124;
-extern Replay *D_75128;
-extern Camera *D_7515C;
+extern Player *player0_ptr, *player1_ptr;
+extern Coli *coli_ptr;
+extern Replay *replay_ptr;
+extern Camera *camera_ptr;
 extern int ending_load_start, ending_part_start, ending_texture_wait, vblank_count;
 extern unsigned char ending_state, ending_page;
 extern void task_stop(void *);
@@ -23,28 +23,28 @@ void ending_load_match(void)
 {
     int a, b, c, d;
 
-    task_stop(D_75128);
-    task_stop(D_7511C);
-    task_stop(D_75120);
-    task_stop(D_7515C);
-    a = D_7511C->chara;
-    b = D_75120->chara;
-    c = D_7511C->color;
-    d = D_75120->color;
+    task_stop(replay_ptr);
+    task_stop(player0_ptr);
+    task_stop(player1_ptr);
+    task_stop(camera_ptr);
+    a = player0_ptr->chara;
+    b = player1_ptr->chara;
+    c = player0_ptr->color;
+    d = player1_ptr->color;
     ending_take_match();
-    if (a != D_7511C->chara || c != D_7511C->color) {
-        cur = D_7511C;
+    if (a != player0_ptr->chara || c != player0_ptr->color) {
+        cur = player0_ptr;
         player();
         player_load_textures(0);
     }
-    if (b != D_75120->chara || d != D_75120->color) {
-        cur = D_75120;
+    if (b != player1_ptr->chara || d != player1_ptr->color) {
+        cur = player1_ptr;
         player();
         player_load_textures(1);
     }
     ending_texture_wait = 0;
     ending_part_start = ending_load_start = vblank_count;
-    D_75124->wall_break = 0;
+    coli_ptr->wall_break = 0;
     load_stage_record();
     send_stage_dspcc();
     play_stage_ambience();

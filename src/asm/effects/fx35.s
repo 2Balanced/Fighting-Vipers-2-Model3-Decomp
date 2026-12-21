@@ -19,16 +19,16 @@ func    fx35_setup
 # Sets the values all pieces share, for fx35_build_pieces: moments of inertia 1.4, 1 and 1.4, how
 # much they turn (0.2), mass 20, friction 0.5, fall -0.0045, bounce 0.4.
 func    fx35_init
-    getf    f1, D_128BE0                    # 1.4
+    getf    f1, fx35_moment_x_default       # 1.4
     lfs     f2, FLT_1(0)
-    getf    f3, D_128BE4                    # 1.4
-    getf    f4, D_128BE8                    # 0.2
-    getf    f5, D_128BEC                    # 0.2
-    getf    f6, D_128BF0                    # 0.2
-    getf    f7, D_128BF4                    # 20.0
+    getf    f3, fx35_moment_z_default       # 1.4
+    getf    f4, fx35_omega_x_default        # 0.2
+    getf    f5, fx35_omega_y_default        # 0.2
+    getf    f6, fx35_omega_z_default        # 0.2
+    getf    f7, fx35_mass_default           # 20.0
     lfs     f8, FLT_HALF(0)
-    getf    f9, D_128BF8                    # -0.0045
-    getf    f10, D_128BFC                   # 0.4
+    getf    f9, fx35_gravity_default        # -0.0045
+    getf    f10, fx35_bounce_default        # 0.4
     putf    f1, fx35_moment_x
     putf    f2, fx35_moment_y
     putf    f3, fx35_moment_z
@@ -58,9 +58,9 @@ func    fx35_restart
     putb    r3, fx35_exhibit
     putb    r3, fx35_piece_count
     putw    r3, fx35_sounds
-    getf    f1, D_128C00                    # 0.2
-    getf    f2, D_128C04                    # 0.6
-    getf    f3, D_128C08                    # 0.2
+    getf    f1, fx35_speed_x_default        # 0.2
+    getf    f2, fx35_speed_y_default        # 0.6
+    getf    f3, fx35_speed_z_default        # 0.2
     putf    f1, fx35_speed_x
     putf    f2, fx35_speed_y
     putf    f3, fx35_speed_z
@@ -98,9 +98,9 @@ func    fx35_move
     beq     .L_2FB20
     bl      fx35_restart
 .L_2FB20:
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx35_find_exhibit
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx35_find_exhibit
     bl      fx35_break_exhibit
     getb    r3, fx35_active
@@ -119,7 +119,7 @@ func    fx35_find_exhibit
     getb    r3, fx35_exhibit
     cmpwi   r3, 0
     bne     .L_2FBD4
-    getw    r3, D_75124
+    getw    r3, coli_ptr
     lwz     r4, 0xC0(r3)
     cmpwi   r4, 0
     beq     .L_2FBD4
@@ -180,13 +180,13 @@ func    fx35_break_exhibit
     return
 
 # Fills the entries of the pieces at r29, 16 bytes each, with place and model number, from the
-# lists of the exhibit (D_128C68 and D_128C7C).
+# lists of the exhibit (fx35_piece_places and fx35_piece_models).
 func    fx35_place_pieces
     getb    r7, fx35_piece_count
     li      r4, 0
     li      r6, 0
 .L_2FC90:
-    addr    r3, D_128C68
+    addr    r3, fx35_piece_places
     getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r5, r3
@@ -197,7 +197,7 @@ func    fx35_place_pieces
     stfs    f1, 0(r29)
     stfs    f2, 4(r29)
     stfs    f3, 8(r29)
-    addr    r3, D_128C7C
+    addr    r3, fx35_piece_models
     getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r5, r3
@@ -211,9 +211,9 @@ func    fx35_place_pieces
     blr
 
 # Makes the pieces rigid bodies, 436 bytes each, from fx35_bodies on: each at its own place in the
-# exhibit (the records at r12, 16 bytes each; D_128C90 is the exhibit's place, D_128CCC its
-# direction), with the values fx35_init has set, a random speed, a random turning, and the eight
-# corners of each piece (D_129880).
+# exhibit (the records at r12, 16 bytes each; fx35_exhibit_places is the exhibit's place,
+# fx35_exhibit_angles its direction), with the values fx35_init has set, a random speed, a random
+# turning, and the eight corners of each piece (fx35_piece_corners).
 func    fx35_build_pieces
     enter
     bl      mtx_push
@@ -227,7 +227,7 @@ func    fx35_build_pieces
     addi    r29, r27, 356
     addi    r28, r27, 0
     bl      mtx_identity
-    addr    r3, D_128C90
+    addr    r3, fx35_exhibit_places
     getb    r5, fx35_exhibit
     mulli   r5, r5, 12
     add     r5, r5, r3
@@ -235,7 +235,7 @@ func    fx35_build_pieces
     lfs     f2, 4(r5)
     lfs     f3, 8(r5)
     bl      mtx_translate
-    addr    r4, D_128CCC
+    addr    r4, fx35_exhibit_angles
     getb    r5, fx35_exhibit
     mulli   r5, r5, 2
     add     r6, r4, r5
@@ -299,7 +299,7 @@ func    fx35_build_pieces
     stfs    f7, 0x80(r31)
     li      r3, 8
     stw     r3, 0(r28)
-    addr    r3, D_129880
+    addr    r3, fx35_piece_corners
     getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r3, r5
@@ -344,7 +344,7 @@ func    fx35_build_pieces
     stfsux  f12, r2, r3
     stfs    f13, 4(r2)
     stfs    f14, 8(r2)
-    addr    r3, D_129880
+    addr    r3, fx35_piece_corners
     getb    r5, fx35_exhibit
     mulli   r5, r5, 4
     lwzx    r3, r3, r5
@@ -458,7 +458,7 @@ func    fx35_move_pieces
     lfs     f1, 0x34(r31)
     lfs     f2, 0x38(r31)
     lfs     f3, 0x3C(r31)
-    getf    f2, D_128C20                    # -0.75
+    getf    f2, fx35_floor_y                # -0.75
     lfs     f4, FLT_0(0)
     lfs     f5, FLT_1(0)
     lfs     f6, FLT_0(0)
@@ -548,7 +548,7 @@ func    fx35_stop_slow_piece
     lfs     f3, 0x48(r31)
     fabs    f1, f1
     fabs    f3, f3
-    getf    f4, D_128C28                    # 0.0001
+    getf    f4, fx35_rest_turn              # 0.0001
     lfs     f5, FLT_0(0)
     fcmpu   cr0, f1, f4
     fcmpu   cr1, f3, f4
@@ -610,16 +610,16 @@ func    fx35_draw
     lfs     f1, FLT_1(0)
     flag_on pmg_flags, 26
     putf    f1, light_direct
-    getf    f1, D_128C2C                    # -0.6696
-    getf    f2, D_128C30                    # -0.6561
-    getf    f3, D_128C34                    # -0.3481
+    getf    f1, fx35_light_1_x              # -0.6696
+    getf    f2, fx35_light_1_y              # -0.6561
+    getf    f3, fx35_light_1_z              # -0.3481
     flag_on pmg_flags, 25
     putf    f1, light_dir_x
     putf    f2, light_dir_y
     putf    f3, light_dir_z
     b       .L_306E8
 .L_30524:
-    getf    f1, D_128C38                    # 0.4
+    getf    f1, fx35_light_2_ambient        # 0.4
     lfs     f2, FLT_1(0)
     flag_on pmg_flags, 24
     putf    f1, light_ambient
@@ -627,16 +627,16 @@ func    fx35_draw
     lfs     f1, FLT_1(0)
     flag_on pmg_flags, 26
     putf    f1, light_direct
-    getf    f1, D_128C3C                    # 0.3458
-    getf    f2, D_128C40                    # -0.6515
-    getf    f3, D_128C44                    # -0.6753
+    getf    f1, fx35_light_2_x              # 0.3458
+    getf    f2, fx35_light_2_y              # -0.6515
+    getf    f3, fx35_light_2_z              # -0.6753
     flag_on pmg_flags, 25
     putf    f1, light_dir_x
     putf    f2, light_dir_y
     putf    f3, light_dir_z
     b       .L_306E8
 .L_305BC:
-    getf    f1, D_128C48                    # 0.4
+    getf    f1, fx35_light_3_ambient        # 0.4
     lfs     f2, FLT_1(0)
     flag_on pmg_flags, 24
     putf    f1, light_ambient
@@ -644,16 +644,16 @@ func    fx35_draw
     lfs     f1, FLT_1(0)
     flag_on pmg_flags, 26
     putf    f1, light_direct
-    getf    f1, D_128C4C                    # 0.5051
-    getf    f2, D_128C50                    # -0.579
-    getf    f3, D_128C54                    # 0.64
+    getf    f1, fx35_light_3_x              # 0.5051
+    getf    f2, fx35_light_3_y              # -0.579
+    getf    f3, fx35_light_3_z              # 0.64
     flag_on pmg_flags, 25
     putf    f1, light_dir_x
     putf    f2, light_dir_y
     putf    f3, light_dir_z
     b       .L_306E8
 .L_30654:
-    getf    f1, D_128C58                    # 0.8
+    getf    f1, fx35_light_4_ambient        # 0.8
     lfs     f2, FLT_1(0)
     flag_on pmg_flags, 24
     putf    f1, light_ambient
@@ -661,9 +661,9 @@ func    fx35_draw
     lfs     f1, FLT_1(0)
     flag_on pmg_flags, 26
     putf    f1, light_direct
-    getf    f1, D_128C5C                    # -0.6808
-    getf    f2, D_128C60                    # -0.584
-    getf    f3, D_128C64                    # 0.4421
+    getf    f1, fx35_light_4_x              # -0.6808
+    getf    f2, fx35_light_4_y              # -0.584
+    getf    f3, fx35_light_4_z              # 0.4421
     flag_on pmg_flags, 25
     putf    f1, light_dir_x
     putf    f2, light_dir_y
@@ -702,37 +702,37 @@ func    fx35_draw_pieces
 
     .data
 
-entry   D_128BE0
+entry   fx35_moment_x_default
     .float  1.4
 
-entry   D_128BE4
+entry   fx35_moment_z_default
     .float  1.4
 
-entry   D_128BE8
+entry   fx35_omega_x_default
     .float  0.2
 
-entry   D_128BEC
+entry   fx35_omega_y_default
     .float  0.2
 
-entry   D_128BF0
+entry   fx35_omega_z_default
     .float  0.2
 
-entry   D_128BF4
+entry   fx35_mass_default
     .float  20.0
 
-entry   D_128BF8
+entry   fx35_gravity_default
     .float  -0.0045
 
-entry   D_128BFC
+entry   fx35_bounce_default
     .float  0.4
 
-entry   D_128C00
+entry   fx35_speed_x_default
     .float  0.2
 
-entry   D_128C04
+entry   fx35_speed_y_default
     .float  0.6
 
-entry   D_128C08
+entry   fx35_speed_z_default
     .float  0.2
 
 entry   D_128C0C
@@ -750,80 +750,80 @@ entry   D_128C18
 entry   D_128C1C
     .float  0.01
 
-entry   D_128C20
+entry   fx35_floor_y
     .float  -0.75
 
 entry   D_128C24
     .float  0.01
 
-entry   D_128C28
+entry   fx35_rest_turn
     .float  0.0001
 
-entry   D_128C2C
+entry   fx35_light_1_x
     .float  -0.6696
 
-entry   D_128C30
+entry   fx35_light_1_y
     .float  -0.6561
 
-entry   D_128C34
+entry   fx35_light_1_z
     .float  -0.3481
 
-entry   D_128C38
+entry   fx35_light_2_ambient
     .float  0.4
 
-entry   D_128C3C
+entry   fx35_light_2_x
     .float  0.3458
 
-entry   D_128C40
+entry   fx35_light_2_y
     .float  -0.6515
 
-entry   D_128C44
+entry   fx35_light_2_z
     .float  -0.6753
 
-entry   D_128C48
+entry   fx35_light_3_ambient
     .float  0.4
 
-entry   D_128C4C
+entry   fx35_light_3_x
     .float  0.5051
 
-entry   D_128C50
+entry   fx35_light_3_y
     .float  -0.579
 
-entry   D_128C54
+entry   fx35_light_3_z
     .float  0.64
 
-entry   D_128C58
+entry   fx35_light_4_ambient
     .float  0.8
 
-entry   D_128C5C
+entry   fx35_light_4_x
     .float  -0.6808
 
-entry   D_128C60
+entry   fx35_light_4_y
     .float  -0.584
 
-entry   D_128C64
+entry   fx35_light_4_z
     .float  0.4421
 
 # Where the pieces are in each of the five exhibits.
 # Used by fx35_place_pieces.
-entry   D_128C68
+entry   fx35_piece_places
     .4byte  D_128CE0, D_128CE0, D_128FB0, D_1291C0, D_12940C
 
 # The models of the pieces.
 # Used by fx35_place_pieces.
-entry   D_128C7C
+entry   fx35_piece_models
     .4byte  D_1296D0, D_1296D0, D_129748, D_1297A0, D_129802
 
 # Where the exhibits stand.
 # Used by fx35_build_pieces.
-entry   D_128C90
+entry   fx35_exhibit_places
     .float  0.0, -0.75, -17.0, 0.0, -0.75, -17.0
     .float  17.0, -0.75, 0.0, 0.0, -0.75, 17.0
     .float  -17.0, -0.75, 0.0
 
 # And which way they face.
 # Used by fx35_build_pieces.
-entry   D_128CCC
+entry   fx35_exhibit_angles
     .2byte  -8192, -8192, -24576, -24576, 24576, 0, 0, 0, 0, 0
 
 # Exhibits 0 and 1: the places of their 60 pieces.
@@ -977,7 +977,7 @@ entry   D_129802
 
 # The eight corners of each piece, for each exhibit.
 # Used by fx35_build_pieces.
-entry   D_129880
+entry   fx35_piece_corners
     .4byte  D_129894, D_129894, D_12AF14, D_12BF94, D_12D1F4
 
 # Exhibits 0 and 1.

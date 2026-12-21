@@ -5,7 +5,7 @@ register Player *g asm("r14");
 
 extern unsigned char match_no, round_end, survival_mode;
 extern unsigned char D_5817FF;
-extern void *D_862A4[];
+extern void *armor_starts[];
 extern void player_set_armor_values(void);
 extern void armor_clear_pieces(int, char *, void *);
 
@@ -26,5 +26,5 @@ reset:
     g->flag = g->flag & ~2;
     player_set_armor_values();
     D_5817FF = 0;
-    armor_clear_pieces(0x18, g->pieces, D_862A4[g->chara]);
+    armor_clear_pieces(0x18, g->pieces, armor_starts[g->chara]);
 }

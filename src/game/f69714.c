@@ -4,7 +4,7 @@
 #include "letter.h"
 #include "pad.h"
 
-extern Camera *D_7515C;
+extern Camera *camera_ptr;
 extern signed char name_letter_step[], name_letter_no;
 extern unsigned char sub_mode_request, who_plays;
 extern signed char name_letters[];
@@ -13,7 +13,7 @@ extern short name_cube_yang[], name_cube_xang[];
 extern float name_cube_slide;
 extern int mode_timer;
 extern Pad player_pads[];
-extern const TurningLetter D_B2230[];
+extern const TurningLetter letter_models[];
 extern void name_cube_draw(void), name_cube_done(void);
 extern void pmg_push_state(void), pmg_pop_state(void);
 extern void light_set_direction(float, float, float);
@@ -28,7 +28,7 @@ extern void pmg_draw_model(int);
 /* An older name entry with letters on turning cubes: sets it up. */
 void name_cube_init(void)
 {
-    Camera *p = D_7515C;
+    Camera *p = camera_ptr;
 
     p->xang = 0;
     p->yang = 0;
@@ -109,7 +109,7 @@ void name_cube_input(void)
     if (mode_timer <= 0x80)
         name_cube_done();
     if (player_pads[n].pressed & 0xE0) {
-        switch (D_B2230[name_letters[name_letter_no]].model) {
+        switch (letter_models[name_letters[name_letter_no]].model) {
         case 0x125C:
             name_letter_no--;
             break;
@@ -159,7 +159,7 @@ void name_cube_show(void)
             break;
         }
         mtx_turn_y(-0x8000);
-        pmg_draw_model(D_B2230[name_letters[i]].model);
+        pmg_draw_model(letter_models[name_letters[i]].model);
         i++;
     }
     mtx_pop();

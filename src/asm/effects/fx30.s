@@ -40,10 +40,10 @@ func    fx30_move
     btst    r3, 26                          # game stopped
     bne     .L_2D5F4
     mr      r29, r12
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     bl      fx30_start
     addi    r29, r12, 4
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     bl      fx30_start
 .L_2D5F4:
     pop     r14, r15
@@ -89,7 +89,8 @@ func    fx30_start
     return
 
 # Draws EMI's film for both fighters, except in the winner's pose and while a challenger joins.
-# The places come from the matrices in D_122480 for player 1 and D_123980 for player 2.
+# The places come from the matrices in osage_pieces_1 for player 1 and osage_pieces_2 for player
+# 2.
 func    fx30_draw
     enter
     bl      save_regs
@@ -104,13 +105,13 @@ func    fx30_draw
     getw    r3, main_mode_mask
     andis.  r0, r3, 0x30                    # INTRUDE_INT, INTRUDE_DSP
     bne     .L_2D728
-    getw    r14, D_7511C
+    getw    r14, player0_ptr
     mr      r29, r12
-    addr    r17, D_122480
+    addr    r17, osage_pieces_1
     bl      fx30_draw_films
-    getw    r14, D_75120
+    getw    r14, player1_ptr
     addi    r29, r12, 4
-    addr    r17, D_123980
+    addr    r17, osage_pieces_2
     bl      fx30_draw_films
 .L_2D728:
     pop     r14, r15
@@ -128,13 +129,13 @@ func    fx30_draw_films
     lhz     r3, 0(r29)
     btst    r3, 0
     beq     .L_2DA94
-    addr    r5, D_12845C
+    addr    r5, fx30_film_small
     btst    r3, 1
     bne     .L_2D794
-    addr    r5, D_1284B0
+    addr    r5, fx30_film_large
     btst    r3, 2
     bne     .L_2D794
-    addr    r5, D_128514
+    addr    r5, fx30_film_long
 .L_2D794:
     lhz     r4, 2(r29)
     lwzx    r16, r5, r4
@@ -166,8 +167,8 @@ func    fx30_draw_films
     lfs     f30, 0x28(r3)
     lfs     f31, 0x2C(r3)
     lfs     f1, FLT_0(0)
-    getf    f2, D_12840C                    # 0.236
-    getf    f3, D_128410                    # 0.037
+    getf    f2, fx30_place_1_y              # 0.236
+    getf    f3, fx30_place_1_z              # 0.037
     bl      mtx_translate
     li32    r3, 0x8000
     bl      mtx_rot_z
@@ -203,8 +204,8 @@ func    fx30_draw_films
     lfs     f30, 0x28(r3)
     lfs     f31, 0x2C(r3)
     lfs     f1, FLT_0(0)
-    getf    f2, D_128420                    # 0.2
-    getf    f3, D_128424                    # 0.03
+    getf    f2, fx30_place_2_y              # 0.2
+    getf    f3, fx30_place_2_z              # 0.03
     bl      mtx_translate
     li32    r3, 0x8000
     bl      mtx_rot_z
@@ -240,8 +241,8 @@ func    fx30_draw_films
     lfs     f30, 0x28(r3)
     lfs     f31, 0x2C(r3)
     lfs     f1, FLT_0(0)
-    getf    f2, D_128434                    # 0.236
-    getf    f3, D_128438                    # -0.037
+    getf    f2, fx30_place_3_y              # 0.236
+    getf    f3, fx30_place_3_z              # -0.037
     bl      mtx_translate
     li32    r3, 0x8000
     bl      mtx_rot_z
@@ -277,8 +278,8 @@ func    fx30_draw_films
     lfs     f30, 0x28(r3)
     lfs     f31, 0x2C(r3)
     lfs     f1, FLT_0(0)
-    getf    f2, D_128448                    # 0.2
-    getf    f3, D_12844C                    # -0.03
+    getf    f2, fx30_place_4_y              # 0.2
+    getf    f3, fx30_place_4_z              # -0.03
     bl      mtx_translate
     li32    r3, 0x8000
     bl      mtx_rot_z
@@ -308,10 +309,10 @@ func    fx30_draw_films
 
     .data
 
-entry   D_12840C
+entry   fx30_place_1_y
     .float  0.236
 
-entry   D_128410
+entry   fx30_place_1_z
     .float  0.037
 
 entry   D_128414
@@ -323,10 +324,10 @@ entry   D_128418
 entry   D_12841C
     .float  2.0
 
-entry   D_128420
+entry   fx30_place_2_y
     .float  0.2
 
-entry   D_128424
+entry   fx30_place_2_z
     .float  0.03
 
 entry   D_128428
@@ -338,10 +339,10 @@ entry   D_12842C
 entry   D_128430
     .float  2.0
 
-entry   D_128434
+entry   fx30_place_3_y
     .float  0.236
 
-entry   D_128438
+entry   fx30_place_3_z
     .float  -0.037
 
 entry   D_12843C
@@ -353,10 +354,10 @@ entry   D_128440
 entry   D_128444
     .float  2.0
 
-entry   D_128448
+entry   fx30_place_4_y
     .float  0.2
 
-entry   D_12844C
+entry   fx30_place_4_z
     .float  -0.03
 
 entry   D_128450
@@ -370,22 +371,22 @@ entry   D_128458
 
 # The film of version 2: one model a frame, ended by -1.
 # Used by fx30_draw_films.
-entry   D_12845C
+entry   fx30_film_small
     .4byte  3936, 3946, 3943, 3953, 3950, 3962, 3956, 3974
     .4byte  3968, 3939, 3935, 3945, 3942, 3952, 3949, 3961
     .4byte  3955, 3973, 3967, 3941, -1
 
 # The one of version 4, drawn twice as large.
 # Used by fx30_draw_films.
-entry   D_1284B0
+entry   fx30_film_large
     .4byte  3936, 3946, 3943, 3953, 3950, 3962, 3956, 3974
     .4byte  3968, 3939, 3935, 3945, 3942, 3952, 3949, 3961
     .4byte  3955, 3973, 3967, 3941, 3938, 3948, 3944, 3954
     .4byte  -1
 
-# And for the others.
+# The one for neither version. fx30_start always asks for one of the two, so it is never shown.
 # Used by fx30_draw_films.
-entry   D_128514
+entry   fx30_film_long
     .4byte  3936, 3946, 3943, 3953, 3950, 3962, 3956, 3974
     .4byte  3968, 3939, 3935, 3945, 3942, 3952, 3949, 3961
     .4byte  3955, 3973, 3967, 3941, 3938, 3948, 3944, 3954

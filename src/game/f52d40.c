@@ -2,9 +2,9 @@
 /* DATA 0x274DAC */
 #include "player.h"
 
-extern Player *D_274D94[];
+extern Player *player_works[];
 
-int D_274DAC[] = {0x317E74, 0x32025C};
+int player_key_places[] = {0x317E74, 0x32025C};
 
 /* Tells both fighters where the keys of their motion are unpacked to. */
 void keys_set_fighters(void)
@@ -12,8 +12,8 @@ void keys_set_fighters(void)
     int i;
 
     for (i = 0; i < 2; i++) {
-        Player *o = D_274D94[i];
-        o->keys = D_274DAC[i];
+        Player *o = player_works[i];
+        o->keys = player_key_places[i];
         o->keys_used = 0;
     }
 }

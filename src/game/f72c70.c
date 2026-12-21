@@ -4,16 +4,16 @@
 #include "task.h"
 
 extern unsigned char ending_page, stage_no, round_end, ending_winner;
-extern Player *D_7511C, *D_75120;
-extern Replay *D_75128;
+extern Player *player0_ptr, *player1_ptr;
+extern Replay *replay_ptr;
 extern MatchRecord ending_matches[];
 extern void ending_copy_replay(int, int);
 
 /* Takes a match kept for the ending back. */
 void ending_take_match(void)
 {
-    Player *a = D_7511C, *b = D_75120;
-    Replay *c = D_75128;
+    Player *a = player0_ptr, *b = player1_ptr;
+    Replay *c = replay_ptr;
     MatchRecord *p = &ending_matches[ending_page - 1];
 
     a->chara = p->chara1;

@@ -16,15 +16,15 @@
     .text
 
 # Chooses the picture that follows the super K.O., sko_picture_no: by the number of the match
-# (table D_8CEB8) in the survival mode, by the count of wins in a row (D_8CEA8) when two people
-# play, otherwise by the stage (D_8CE98).
+# (table sko_picture_by_match) in the survival mode, by the count of wins in a row
+# (sko_picture_by_streak) when two people play, otherwise by the stage (sko_picture_by_stage).
 func    sko_pick_picture
     getb    r3, survival_mode
     cmpwi   r3, 0
     beq     .L_D158
     getb    r3, match_no
     andi.   r3, r3, 0xF
-    addr    r4, D_8CEB8
+    addr    r4, sko_picture_by_match
     lbzx    r5, r3, r4
     b       .L_D198
 .L_D158:
@@ -33,12 +33,12 @@ func    sko_pick_picture
     bne     .L_D184
     getw    r3, win_streak
     andi.   r3, r3, 0xF
-    addr    r4, D_8CEA8
+    addr    r4, sko_picture_by_streak
     lbzx    r5, r3, r4
     b       .L_D198
 .L_D184:
     getb    r3, stage_no
-    addr    r4, D_8CE98
+    addr    r4, sko_picture_by_stage
     lbzx    r5, r3, r4
 .L_D198:
     putb    r5, sko_picture_no
@@ -61,7 +61,7 @@ func    sko_set_image_stage
     bl      sko_pick_picture
     getb    r3, sko_picture_no
     putb    r3, sko_stage_no
-    getf    f1, D_110BC4                    # 0.25
+    getf    f1, sko_slow_motion             # 0.25
     putf    f1, coma_step
     getb    r3, stage_no
     putb    r3, sko_return_stage_no
@@ -112,7 +112,7 @@ func    sko_trans_wait
     bl      sko_draw_cover
     li      r3, 9
     putb    r3, hide_stage
-    getw    r3, D_2750B8
+    getw    r3, tex_send_flag
     cmpwi   r3, 0
     bne     .L_D418
     getw    r6, cur_stage
@@ -136,13 +136,13 @@ func    sko_trans_wait
     putb    r3, hide_stage
     bl      play_stage_ambience
     addb    sko_state, 1
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r0, 26
     stb     r0, 0xE2(r3)                    # SUPER_KO_INIT
     getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_D418
-    obj_start D_75118, lbl_15A74
+    obj_start control_ptr, lbl_15A74
 .L_D418:
     return
 
@@ -163,7 +163,7 @@ func    sko_image_disp
     li      r3, 2
     putb    r3, hide_stage
     addb    sko_state, 1
-    getw    r3, D_7515C
+    getw    r3, camera_ptr
     li      r0, 6
     stb     r0, 0xE2(r3)                    # GAME
 .L_D4A8:
@@ -177,21 +177,21 @@ func    sko_reset_stage
     enter
     bl      sko_draw_cover
     li      r5, 0x802
-    getw    r4, D_7511C
+    getw    r4, player0_ptr
     lwz     r3, 0(r4)
     and     r3, r3, r5                      # super_ko_ok, hadaka
     stw     r3, 0(r4)
-    getw    r4, D_75120
+    getw    r4, player1_ptr
     lwz     r3, 0(r4)
     and     r3, r3, r5                      # super_ko_ok, hadaka
     stw     r3, 0(r4)
     bl      stop_stage_ambience
-    obj_off D_75158
+    obj_off record_ptr
     getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_D548
-    getw    r3, D_75128
-    getw    r4, D_75158
+    getw    r3, replay_ptr
+    getw    r4, record_ptr
     li      r0, 68
     li      r5, 52
     add     r3, r3, r0
@@ -216,7 +216,7 @@ func    sko_reset_stage
 func    sko_trans_wait2
     enter
     bl      sko_draw_cover
-    getw    r3, D_2750B8
+    getw    r3, tex_send_flag
     cmpwi   r3, 0
     bne     .L_D624
     lfs     f1, FLT_1(0)
@@ -228,11 +228,11 @@ func    sko_trans_wait2
     bl      clear_layers_0_2
     bl      sko_draw_cover
     addb    sko_state, 1
-    getw    r4, D_7511C
+    getw    r4, player0_ptr
     lwz     r3, 0(r4)
     ori     r3, r3, 0x1                     # event
     stw     r3, 0(r4)
-    getw    r4, D_75120
+    getw    r4, player1_ptr
     lwz     r3, 0(r4)
     ori     r3, r3, 0x1                     # event
     stw     r3, 0(r4)
@@ -257,7 +257,7 @@ func    sko_draw_cover
     bl      mtx_load
     bl      mtx_invert
     lfs     f1, FLT_0(0)
-    getf    f3, D_110BC8                    # -0.1
+    getf    f3, sko_cover_distance          # -0.1
     fmr     f2, f1
     bl      mtx_translate
     li      r3, 0x12D9
@@ -270,8 +270,8 @@ func    sko_draw_cover
 
     .data
 
-entry   D_110BC4
+entry   sko_slow_motion
     .float  0.25
 
-entry   D_110BC8
+entry   sko_cover_distance
     .float  -0.1

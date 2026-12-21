@@ -1,6 +1,6 @@
 /* FUNC 0x3BE94 0xCC */
 extern short layer_1[], layer_2[], layer_3[], text_layer[];
-extern int D_274640;
+extern int layer_2_requested;
 
 /* Fills a block of w by h tiles with spaces. */
 void erase_tiles(short w, short h, short x, short y, short type)
@@ -33,5 +33,5 @@ void erase_tiles(short w, short h, short x, short y, short type)
         p += 64;
     }
     if (type == 2)
-        D_274640 = 1;
+        layer_2_requested = 1;
 }

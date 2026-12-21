@@ -1,22 +1,22 @@
 /* FUNC 0x5E52C 0x70 */
 /* DATA 0x279650 */
 extern unsigned char D_279652;
-extern int D_274634, mode_timer;
+extern int tile_colors_requested, mode_timer;
 
-unsigned char D_279650 = 0;
-unsigned char D_279651 = 0;
+unsigned char ending_colors_state = 0;
+unsigned char ending_colors_step = 0;
 
 /* Has the colours of the ending loaded before it starts. */
 void wait_ending_colors(void)
 {
-    if (D_279650 == 0) {
-        D_274634 = 1;
-        D_279650++;
+    if (ending_colors_state == 0) {
+        tile_colors_requested = 1;
+        ending_colors_state++;
     }
-    if (D_279650 == 1 && D_279651 > 10) {
-        D_274634 = 0;
-        D_279650 = 0;
-        D_279651 = 0;
+    if (ending_colors_state == 1 && ending_colors_step > 10) {
+        tile_colors_requested = 0;
+        ending_colors_state = 0;
+        ending_colors_step = 0;
         D_279652 = 0xF;
         mode_timer = 0;
     }

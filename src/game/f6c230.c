@@ -3,7 +3,7 @@
 #include "stage.h"
 
 extern unsigned char stage_no;
-extern Ground D_75E5C[], D_75FA0[];
+extern Ground ground_layer_1[], ground_layer_2[];
 extern char ground_clip_1[], ground_clip_2[];
 extern void ground_find_visible(int, char *, float, float);
 extern void ground_draw_visible(int, char *);
@@ -12,12 +12,12 @@ extern void ground_draw_visible(int, char *);
    layers of 6 x 6 squares. */
 void draw_ground(void)
 {
-    if (D_75E5C[stage_no].size > 0.1) {
-        ground_find_visible(6, ground_clip_1, D_75E5C[stage_no].size, D_75E5C[stage_no].margin);
-        ground_draw_visible((int)D_75E5C[stage_no].models, ground_clip_1);
+    if (ground_layer_1[stage_no].size > 0.1) {
+        ground_find_visible(6, ground_clip_1, ground_layer_1[stage_no].size, ground_layer_1[stage_no].margin);
+        ground_draw_visible((int)ground_layer_1[stage_no].models, ground_clip_1);
     }
-    if (D_75FA0[stage_no].size > 0.1) {
-        ground_find_visible(6, ground_clip_2, D_75FA0[stage_no].size, D_75FA0[stage_no].margin);
-        ground_draw_visible((int)D_75FA0[stage_no].models, ground_clip_2);
+    if (ground_layer_2[stage_no].size > 0.1) {
+        ground_find_visible(6, ground_clip_2, ground_layer_2[stage_no].size, ground_layer_2[stage_no].margin);
+        ground_draw_visible((int)ground_layer_2[stage_no].models, ground_clip_2);
     }
 }

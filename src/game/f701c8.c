@@ -2,23 +2,23 @@
 #include "book.h"
 #include "player.h"
 
-extern Player *D_7511C, *D_75120;
-extern Fights D_11F7E0[];
-extern unsigned char round_end, round_winner, D_120554;
+extern Player *player0_ptr, *player1_ptr;
+extern Fights vs_diagram[];
+extern unsigned char round_end, round_winner, super_ko_option;
 extern void bookkeep_save_vs_diagram(void);
 
 /* VS DIAGRAM: who fought whom, who won and how. */
 void count_vs_result(void)
 {
-    unsigned char a = D_7511C->chara;
-    unsigned char b = D_75120->chara;
+    unsigned char a = player0_ptr->chara;
+    unsigned char b = player1_ptr->chara;
     int w, l;
 
-    D_11F7E0[a].fights[b]++;
-    D_11F7E0[b].fights[a]++;
+    vs_diagram[a].fights[b]++;
+    vs_diagram[b].fights[a]++;
     if (round_winner == 2) {
-        D_11F7E0[a].draws++;
-        D_11F7E0[b].draws++;
+        vs_diagram[a].draws++;
+        vs_diagram[b].draws++;
     } else {
         if (round_winner == 0) {
             w = a;
@@ -27,23 +27,23 @@ void count_vs_result(void)
             w = b;
             l = a;
         }
-        D_11F7E0[w].won[l]++;
-        D_11F7E0[l].lost[w]++;
+        vs_diagram[w].won[l]++;
+        vs_diagram[l].lost[w]++;
         switch (round_end) {
         case 0:
-            (D_11F7E0 + w)->wins_ko = D_11F7E0[w].wins_ko + 1;
+            (vs_diagram + w)->wins_ko = vs_diagram[w].wins_ko + 1;
             break;
         case 2:
-            D_11F7E0[w].wins_time++;
+            vs_diagram[w].wins_time++;
             break;
         case 3:
-            if (D_120554 != 0)
-                D_11F7E0[w].wins_sko2++;
+            if (super_ko_option != 0)
+                vs_diagram[w].wins_sko2++;
             else
-                D_11F7E0[w].wins_sko1++;
+                vs_diagram[w].wins_sko1++;
             break;
         default:
-            (D_11F7E0 + w)->wins_ko = D_11F7E0[w].wins_ko + 1;
+            (vs_diagram + w)->wins_ko = vs_diagram[w].wins_ko + 1;
             break;
         }
     }
