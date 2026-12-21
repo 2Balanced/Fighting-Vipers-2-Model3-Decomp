@@ -410,7 +410,7 @@ void draw_body_figures(void)
         tiles_body_right_10
     };
 
-    if ((sub_mode_mask & 0x200000) || (unsigned int)win_streak <= 1)
+    if ((sub_mode_mask & 0x200000) || (win_streak >= 0 && win_streak <= 1))
         body_figure_streak = win_streak;
     switch (who_plays) {
     case 1:
@@ -1029,7 +1029,10 @@ void set_view_for_model(void)
     pmg_flags |= 0x7000000;
 }
 
-/* Nothing, and nothing calls it or points to it. */
+/* Nothing, and nothing calls it or points to it. It lies between set_view_for_model and
+   draw_join_line.
+   An empty function between two of one subject was most likely a hook of that subject whose body
+   was compiled out. */
 void F_5B458(void)
 {
 }

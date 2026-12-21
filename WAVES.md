@@ -937,3 +937,16 @@ are written and never read get nothing but a 0.
 The local model was asked once, for agree or a better name on eleven proposals and three that
 were to stay. It agreed with eight and argued against two, which then kept their address; two of
 its own names were not taken.
+
+## The unused moves, the casts, the empty functions (2026-12-21)
+
+The 18 moves that no number leads to were each compared, line by line, with the 2,573 records in use.
+Four are another form of a used move and have its name now (`unused_SIDE_ROLL_PAI_alt`,
+`unused_UKEMI_BROLL_alt`, `unused_TA_DOWN_LOW_R_alt`, `unused_BM_WIN_POSE_alt`); 14 are like
+none and keep their address, with what they hold in the comment. So 78 names made of an address
+are left: 10 empty functions, 54 variables and tables, 14 unused moves.
+
+Of the six casts three went by plain forms: a range test for an unsigned comparison, a field's
+address indexed by the number doubled, and an old-style definition under a prototype
+(cpu_pick_sequence). 24 more forms were compiled for the six, each as its whole file in both
+revisions. The 10 empty functions have their neighbours in their comments.

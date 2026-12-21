@@ -72,7 +72,7 @@ int cpu_try_dodge(int);
 int cpu_try_attack(int);
 void cpu_press(unsigned char, signed char);
 void cpu_end_mode(void);
-int cpu_pick_sequence(unsigned short **table, short n);
+int cpu_pick_sequence(unsigned short **table, int n);
 unsigned char cpu_random(void);
 void cpu_read_step(signed char i, unsigned char *out);
 void *cpu_start_sequence(short a, int b);
@@ -902,8 +902,8 @@ void cpu_mode_turn(unsigned int flags)
     if (g->en_dist < 2.0 && (!(flags & 0x4000) || g2->motd_follow1 - g2->mot_coma > 15)) {
         r = cpu_random();
         if (r < cur->rate.attack) {
-            cpu_pick_sequence((int)cpu_attacks_foe_behind[g->chara].list,
-                              cpu_attacks_foe_behind[g->chara].count);
+            cpu_pick_sequence(cpu_attacks_foe_behind[g->chara].list,
+                              (unsigned short)cpu_attacks_foe_behind[g->chara].count);
             cur->cpu_mode = 5;
             cur->step = 1;
             goto done;
@@ -957,9 +957,7 @@ void cpu_mode_rise(void)
     }
 }
 
-/* Mode 5 (attack): picks a sequence of attacks by what both are doing. The count is passed as a whole
-   number here, while cpu_mode_turn passes it as the short that cpu_pick_sequence takes; one declaration
-   cannot give both, so these calls say it with a cast. */
+/* Mode 5 (attack): picks a sequence of attacks by what both are doing. */
 void cpu_mode_attack(unsigned int f)
 {
     switch ((signed char)cur->step) {
@@ -982,12 +980,10 @@ void cpu_mode_attack(unsigned int f)
         if (cur->csw_flag & 1) {
             if (g->mot_kind & 4) {
                 if (f & 0x40)
-                    ((int (*)(unsigned short **table,
-                        int n))cpu_pick_sequence)(cpu_stance_foe_behind[g->chara].list,
+                    cpu_pick_sequence(cpu_stance_foe_behind[g->chara].list,
                                       cpu_stance_foe_behind[g->chara].count);
                 else
-                    ((int (*)(unsigned short **table,
-                        int n))cpu_pick_sequence)(cpu_attacks_stance[g->chara].list,
+                    cpu_pick_sequence(cpu_attacks_stance[g->chara].list,
                         cpu_attacks_stance[g->chara].count);
             } else if (f & 0x20000) {
                 if (g2->land_time > 10)
@@ -996,27 +992,24 @@ void cpu_mode_attack(unsigned int f)
                 if (g->en_dist > 2.0 && g->chara != 0xC)
                     cpu_start_sequence(0x63, 0);
                 else
-                    ((int (*)(unsigned short **table,
-                        int n))cpu_pick_sequence)(cpu_attacks_foe_down[g->chara].list,
+                    cpu_pick_sequence(cpu_attacks_foe_down[g->chara].list,
                                       cpu_attacks_foe_down[g->chara].count);
             } else if ((g->flag & 0x800000) && (f & 0x4000)) {
-                ((int (*)(unsigned short **table,
-                    int n))cpu_pick_sequence)(cpu_attacks_crouching[g->chara].list,
+                cpu_pick_sequence(cpu_attacks_crouching[g->chara].list,
                                   cpu_attacks_crouching[g->chara].count);
             } else if (g->flag & 0x20000000) {
                 if (!(f & 0x800) && g->land_time > 0x13)
                     return;
-                ((int (*)(unsigned short **table, int n))cpu_pick_sequence)(cpu_attacks_air[g->chara].list,
+                cpu_pick_sequence(cpu_attacks_air[g->chara].list,
                     cpu_attacks_air[g->chara].count);
             } else if (f & 0x800) {
                 cpu_end_mode();
                 return;
             } else if (f & 0x4000) {
-                ((int (*)(unsigned short **table,
-                    int n))cpu_pick_sequence)(cpu_attacks_foe_attacks[g->chara].list,
+                cpu_pick_sequence(cpu_attacks_foe_attacks[g->chara].list,
                                   cpu_attacks_foe_attacks[g->chara].count);
             } else {
-                ((int (*)(unsigned short **table, int n))cpu_pick_sequence)(cpu_attacks[g->chara].list,
+                cpu_pick_sequence(cpu_attacks[g->chara].list,
                     cpu_attacks[g->chara].count);
             }
             cur->step++;
@@ -1293,8 +1286,12 @@ void cpu_mode_guard_attack(void)
     cpu_end_mode();
 }
 
-/* Starts one of the n sequences of a list, by chance. */
-int cpu_pick_sequence(unsigned short **table, short n)
+/* Starts one of the n sequences of a list, by chance. The callers pass the count as a whole number,
+   with its sign, and the function takes it as a short: a definition in the old style under a prototype
+   with int. cpu_mode_turn alone passes it without the sign. */
+int cpu_pick_sequence(table, n)
+unsigned short **table;
+short n;
 {
     int v;
     short r;

@@ -1162,6 +1162,7 @@ file cpu  (53 functions)
   how    rodata: rule 160, use 264; data: use 128
   bss    none of its own, 10 shared with other files
   from   cpu_levels.c (use), cpu_picks_a.c (use), cpu_picks_b.c (use)
+  has    an old-style definition of cpu_pick_sequence under a prototype (its callers pass an int, its code takes a short)
   62144 cpu0
   621B0 cpu1
   6221C cpu_init

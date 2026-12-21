@@ -4,7 +4,8 @@
 #   The type is the right one, with the structures of include/; the declarations in the C files
 #   differ from it where the compiler needs that. [] is an array of unknown length.
 #   D_<address> has no name because nothing shows what it is for; what is known stands beside it.
-#   The move data has 18 moves that no number leads to (unused_<address> in src/data/moves.s).
+#   The move data has 18 moves that no number leads to (unused_<address> in src/data/moves.s,
+#   or unused_<the move it is another form of>_alt).
 #   UPPER-CASE names are places of the board and of the CROMs.
 # No source file defines a variable in memory or a place in the 2D graphics, so their addresses
 # stand only here: the build and the tools take them from this list. The tables and numbers of the

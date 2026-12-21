@@ -1410,7 +1410,9 @@ move_AK_TA_KAMAE:                       # 41
     at_hand 1, 1, 1, 10
     at_end
 
-# No number leads here.
+# No number leads here. A move of 22 frames that takes status 27 away at frame 8, with no attack and no
+# sound; no used move is like it. It lies between AK_TA_KAMAE and AK_TA_SY, where the moves still lie
+# in the order of their names.
 unused_B7CE4:
     move 0x84000010, 0, 0
       frames 1, 7, 22
@@ -7125,7 +7127,9 @@ move_NODO_YARARE_02_WA:                 # 575
     at_state 138, 23
     at_end
 
-# No number leads here.
+# No number leads here. The first of four moves of 80 frames among the OKOSHI throws: the two lines for
+# the hands, and in this one a turn at frame 40 and at_flip_mirror at 50. No used move has these frames;
+# the throws name other moves for the one who is thrown.
 unused_C1734:
     move 0x87000C00, 0, 0
       frames 1, 1, 80
@@ -7145,7 +7149,7 @@ move_OKOSHI_B_UP_NA:                    # 576
     at_voice 1, 4
     at_end
 
-# No number leads here.
+# No number leads here. The second of the four: 80 frames and the hands, nothing else.
 unused_C17A0:
     move 0x87000800, 0, 0
       frames 1, 1, 80
@@ -7162,7 +7166,7 @@ move_OKOSHI_UN_NA:                      # 577
     at_voice 1, 4
     at_end
 
-# No number leads here.
+# No number leads here. The third of the four: 80 frames, the hands, turned a quarter at the start.
 unused_C17FC:
     move 0x86000000, 0, 0
       frames 1, 1, 80
@@ -7193,7 +7197,7 @@ move_OKOSHI_UP_NA:                      # 579
     at_voice 1, 4
     at_end
 
-# No number leads here.
+# No number leads here. The fourth of the four: 80 frames, the hands, a quarter turn at frame 16.
 unused_C18A8:
     move 0x87000000, 0, 0
       frames 1, 1, 80
@@ -8757,8 +8761,9 @@ move_SHUN_OUT_SAKA_TSU:                 # 739
     at_unused 10, 34
     at_end
 
-# No number leads here.
-unused_C4048:
+# No number leads here. SIDE_ROLL_PAI, the next move, line for line, without its three effects. It has a
+# place of its own before it, so it belonged to a motion that is gone, not to SIDE_ROLL_PAI itself.
+unused_SIDE_ROLL_PAI_alt:
     move 0x8C000000, 0, 0
       frames 1, 46, 46
       events
@@ -9239,13 +9244,15 @@ move_SUI_DRK_012_01:                    # 777
     at_down_time 48, 70
     at_end
 
-# No number leads here.
+# No number leads here. The first of five moves among those named SUI_: 29 frames and nothing else,
+# the shape of TEST_PAR_L and TEST_PAR_R with other frames.
 unused_C4F4C:
     move 0x85000000, 0, 0
       frames 1, 13, 29
       stop
 
-# No number leads here.
+# No number leads here. A high punch of damage 15 at frames 10 to 12, with the sound the standing
+# punches have; no used move has these numbers.
 unused_C4F64:
     move 0x84800000, 0, 0
       frames 10, 12, 28
@@ -9279,7 +9286,7 @@ move_SUI_DRP_092_01:                    # 779
     at_sound 28, sd_Khit6_22
     at_end
 
-# No number leads here.
+# No number leads here. 35 frames, state 31 taken away at frame 8; no attack.
 unused_C5058:
     move 0x84000000, 0, 0, 1
       frames 1, 13, 35
@@ -9287,7 +9294,7 @@ unused_C5058:
     at_no_state 8, 31
     at_end
 
-# No number leads here.
+# No number leads here. A high punch of damage 20 at frames 9 to 13, like unused_C4F64.
 unused_C5078:
     move 0x84800000, 0, 0
       frames 9, 13, 30
@@ -9297,7 +9304,7 @@ unused_C5078:
     at_sound 6, sd_motion4e_44
     at_end
 
-# No number leads here.
+# No number leads here. A slower high blow of damage 30 at frames 19 to 23, with the same sound.
 unused_C50BC:
     move 0x84800000, 0, 0
       frames 19, 23, 50
@@ -13174,20 +13181,21 @@ move_TOM_NSTART:                        # 1102
     at_hand 1, 1, 1, 10
     at_end
 
-# No number leads here.
+# No number leads here. The first of three moves between TOM_NSTART and TOU_SJU_PU_01 that hold frames
+# and nothing else: 24 frames.
 unused_CC5CC:
     move 0x84000000, 0, 0
       frames 1, 7, 24
       events
     at_end
 
-# No number leads here.
+# No number leads here. The same 24 frames, with 1 in the fourth word of the head.
 unused_CC5E8:
     move 0x84000000, 0, 0, 1
       frames 1, 7, 24
       stop
 
-# No number leads here.
+# No number leads here. 30 frames, with 1 in the fourth word of the head.
 unused_CC600:
     move 0x85000000, 0, 0, 1
       frames 1, 7, 30
@@ -13678,8 +13686,9 @@ move_UKEMI_BROLL:                       # 1157
     at_no_status 84, 31
     at_end
 
-# No number leads here.
-unused_CD244:
+# No number leads here. UKEMI_BROLL, the move before it, ten frames longer: 94 for 84 at the end of the
+# frames and of status 31. Everything else is the same.
+unused_UKEMI_BROLL_alt:
     move 0x8C000000, 0x7F, 0, 0x1000
       frames 1, 10, 94
       jump 0, 1, 74, 75, 1.2, 0.0, 1.0
@@ -14039,7 +14048,8 @@ move_TA_USKI_PU:                        # 1180
     at_sound 12, sd_motion4e_44
     at_end
 
-# No number leads here.
+# No number leads here. A blow of damage 8 at frames 13 to 15, guarded like a high kick, built like
+# TA_USKI_PU before it; no used move has these numbers.
 unused_CDBC4:
     move 0x84800000, 0, 0
       frames 13, 15, 36
@@ -16100,8 +16110,9 @@ move_TKO_TA_KI_L:                       # 1366
     at_sound 13, sd_kaiten1_22
     at_end
 
-# No number leads here.
-unused_D1764:
+# No number leads here. The head of TA_DOWN_LOW_R (1197) with 48 and 49 for 44 and 45 in the jump,
+# and of its events only the face: no effects, no lying down.
+unused_TA_DOWN_LOW_R_alt:
     move 0x8E020100, 0, 0x7F
       jump 0, 2, 48, 49, 0.4, 0.0, 1.0
       break_fall 10, 1, 100
@@ -23836,8 +23847,9 @@ move_R_WIND_BRK_Y:                      # 2233
     at_sound 102, sd_Down05_16
     at_end
 
-# No number leads here.
-unused_DE248:
+# No number leads here. The same record as BM_WIN_POSE_A and BM_WIN_POSE_B, and as no other move: the
+# head that the winners' poses and the poses of the demo have, the face and the hands, no voice.
+unused_BM_WIN_POSE_alt:
     move 0x400000, 0x7F, 0x7F, 0x8000000
       events
     at_face 1, 3

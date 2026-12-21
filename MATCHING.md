@@ -477,21 +477,34 @@ passes delete anything.
   - Two variables that the program keeps side by side as a list of two are indexed from the
     first: `(&player0_ptr)[1]`, `(&entry1_ptr)[n]->flag` (entry_land_fighters).
 
-  Six names keep a cast, each in one function, because the file's one declaration cannot
+  Three names keep a cast, each in one function, because the file's one declaration cannot
   give both of two uses and no plain form does:
 
   | File, function | Cast | Why |
   |---|---|---|
-  | cloth.c, draw_shape_cylinder_x | `((void (*)(float))mtx_push)(v[3])` | the length is in the first floating-point register at the call; the ten other calls of the file pass nothing |
-  | cpu.c, cpu_mode_attack | `((int (*)(unsigned short **table, int n))cpu_pick_sequence)(...)` | the count is loaded with its sign here and without in cpu_mode_turn, which fits the definition's `short` |
-  | window.c, window_close_front | `((void (*)(void))clear_text_layer)()` | called with nothing, while the four `window_move_...` before it pass a number |
-  | name_entry.c, name_entry_input | `(*(signed char *)&name_letter_step)` | one number here, a list in name_cube_input: stores to the other lists there do not let it stay in a register |
-  | texture.c, send_model | `(int *)((int *)&CROM_MODEL_DATA)[n * 2 + 1]` | the second word of a record, reached by the number doubled from the address of the table plus 4 |
-  | fight_status.c, draw_body_figures | `(unsigned int)win_streak <= 1` | an unsigned comparison of a number that draw_slide_line divides with its sign |
+  | cloth.c, draw_shape_cylinder_x | `((void (*)(float))mtx_push)(v[3])` | the length is in the first floating-point register at the call; the ten other calls of the file pass nothing. A prototype with a `float` refuses those ten, a declaration without prototype does not give this call's code, and a prototype inside the function is refused as conflicting with the file's |
+  | window.c, window_close_front | `((void (*)(void))clear_text_layer)()` | called with nothing, while the four `window_move_...` before it pass a number. Without a prototype the four change; a prototype inside the function is refused |
+  | name_entry.c, name_entry_input | `(*(signed char *)&name_letter_step)` | one number here, a list in name_cube_input: stores to the other lists there do not let it stay in a register. A second declaration inside the function is refused |
 
   Each of these is a sign that the two functions once saw different declarations, which one
-  file allows only inside a function or by a cast; those in window.c and name_entry.c would
-  also fit a border between files that is not drawn.
+  file does not allow: GCC 2.7.2 refuses a declaration inside a function that disagrees with
+  the file's ("conflicting types"). Those in window.c and name_entry.c would fit a border
+  between files that is not drawn (RESEARCH.md, "The files of the C half"); the one in cloth.c
+  lies between two functions that call `mtx_push()` plainly, and no border explains it.
+
+  Three more went on a third look (2026-12-21), each by a plain form:
+  - `x >= 0 && x <= 1` of a signed number is one unsigned comparison, as `(unsigned)x <= 1`
+    is (draw_body_figures, `win_streak`).
+  - The second word of record n, reached by the number doubled from the first record's field:
+    `(&CROM_MODEL_DATA->polygons)[n * 2]` (send_model), beside `(CROM_MODEL_DATA + n)->size`.
+  - A definition in the old style under a prototype: `int cpu_pick_sequence(unsigned short
+    **table, int n);` above, `int cpu_pick_sequence(table, n) unsigned short **table; short n;`
+    below. The seven calls of cpu_mode_attack load the count with its sign, as for an `int`,
+    and the function's own code takes a `short`; only this pair gives both. The one call of
+    cpu_mode_turn loads it without the sign and says so: `(unsigned short)...count`.
+- A call that passes nothing is the same code with and without a prototype: the `crclr` comes
+  only with arguments. So a function that takes nothing does not show whether its callers saw
+  a prototype.
 - Small inline functions: `static inline int facing(short ang, short hi, short lo)`
   (set_air_throw_flags), `next` (player_turn_in_throw), `put` (draw_vs_diagram), one
   with its constants inside (name_entry_draw).

@@ -1938,7 +1938,10 @@ void jump_off_wall_empty(void)
 {
 }
 
-/* Nothing, and nothing calls it or points to it. */
+/* Nothing, and nothing calls it or points to it. It lies between jump_off_wall_empty, which
+   jump_off_wall calls, and player_land_hurt.
+   An empty function between two of one subject was most likely a hook of that subject whose body
+   was compiled out. */
 void F_4B360(void)
 {
 }

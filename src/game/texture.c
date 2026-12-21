@@ -534,7 +534,7 @@ void send_models(short *p)
 }
 
 /* Sends model n to the graphics board: its nodes, then its polygons. The place of the polygons is
-   read as the second of two words by the number doubled, not as a part of the record. */
+   read from the first record's by the number doubled, not as a part of record n. */
 void send_model(int n)
 {
     int cnt, src, dst, pos, k;
@@ -549,7 +549,7 @@ void send_model(int n)
         relocate_nodes(src, dma_buffer, pos, k);
         dma_copy_and_wait(dst, dma_buffer, k * 10);
         polygon_ram_next += cnt;
-        send_words(((pos & 0xFFFFFF) << 2) | 0x98000000, (int *)((int *)&CROM_MODEL_DATA)[n * 2 + 1], cnt);
+        send_words(((pos & 0xFFFFFF) << 2) | 0x98000000, (&CROM_MODEL_DATA->polygons)[n * 2], cnt);
     }
 }
 

@@ -189,7 +189,8 @@ them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_
 that one routine loads by the routine and its value (`fx08_random_speed_1_1`; WAVES.md, "Names in
 place of addresses"). The tables and texts that nothing points to have a name where the evidence
 shows what they were for (`fv2base_joints`; WAVES.md, "Tables that nothing points to").
-The move data has 18 moves that no number leads to (`unused_B7CE4`).
+The move data has 18 moves that no number leads to (`unused_B7CE4`); four are another form of a
+move in use and are named after it (`unused_UKEMI_BROLL_alt`).
 
 Some names are the original's: the program holds lists that pair names with routines, such as the
 tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,

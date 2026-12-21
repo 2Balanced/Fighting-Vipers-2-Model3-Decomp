@@ -150,7 +150,8 @@ void cam_result(void)
 {
 }
 
-/* Nothing, and nothing calls it or points to it. */
+/* Nothing, and nothing calls it or points to it. It lies between cam_result and player_draw_extra:
+   after the camera modes NAME and RESULT, before what only some fighters have. */
 void F_6B148(void)
 {
 }

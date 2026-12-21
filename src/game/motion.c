@@ -1667,7 +1667,10 @@ void motion_get_origin(Node *o, int mode, float v)
     mtx_pop();
 }
 
-/* Nothing, and nothing calls it or points to it; so the next two. */
+/* Nothing, and nothing calls it or points to it; so the next two. The three lie between
+   motion_get_origin and motion_unpack_keys.
+   An empty function between two of one subject was most likely a hook of that subject whose body
+   was compiled out. */
 void F_53DFC(void)
 {
 }

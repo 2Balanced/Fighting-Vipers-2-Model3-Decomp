@@ -309,12 +309,14 @@ void game_main_empty(void)
 {
 }
 
-/* Nothing, and nothing calls it or points to it. */
+/* Nothing, and nothing calls it or points to it. It lies after game_main_empty, which game_main
+   calls, and before F_39220, at the end of the file. */
 void F_3921C(void)
 {
 }
 
-/* Nothing, and nothing calls it or points to it. */
+/* Nothing, and nothing calls it or points to it. The last function of the file, after F_3921C;
+   windows_init of window.c follows. */
 void F_39220(void)
 {
 }

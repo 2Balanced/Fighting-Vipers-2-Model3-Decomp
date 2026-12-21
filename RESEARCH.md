@@ -224,11 +224,14 @@ places between two functions. The names of the files are ours.
   prototype, so they add no border to the file map by that sign; the casts that stay in
   `window.c` (clear_text_layer with and without a number) and `name_entry.c` (name_letter_step as
   a list in the older name entry, as one number in the newer) would each fit a border between
-  the two functions.
+  the two functions. A third look on 2026-12-21 left 3: the casts in `fight_status.c`,
+  `texture.c` and `cpu.c` went by plain forms (MATCHING.md has them), those in `cloth.c`,
+  `window.c` and `name_entry.c` stay.
 - *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
   jtag_shift_data are defined in the old style, because later functions of their files call them
   without a prototype in sight. draw_model_if_visible declares pmg_draw_model inside its body for
-  the same reason, as it did before.
+  the same reason, as it did before. cpu_pick_sequence is defined in the old style under a
+  prototype: its callers pass the count as an `int`, and its code takes a `short`.
 - *First values that functions share.* glow_super_ko_page_colors and capsule_draw_surroundings had
   reached another function's array by a name (`shared.txt`). Each now writes the values out
   itself, and the compiler keeps them once. The 17 shared texts are plain texts again.
@@ -253,7 +256,7 @@ them shared an old file, with a build of the whole image after each. All 1,124 f
 their code alone, cut out of their file by `tools/funcs.py`.
 
 **What stays open.** The 36 borders by subject and the 6 with soft signs; the files' names; the
-6 names behind a cast; and 532 bytes of constants and 70 of data that no rule
+3 names behind a cast; and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
 ### The older revision
@@ -1206,6 +1209,52 @@ The local model gave a second opinion on eleven proposed names and three that we
 agreed with eight, and it was right that `D_7ACF4` and `D_1190C` should keep their address. Its
 `pol_num_high` for `D_7AAD0` was not taken, with one sign only, nor `test_map_data` for
 `test_tiles`: the tile maps here are named `tiles_`.
+
+Done 2026-12-21: the 18 moves that no number leads to, the casts and the empty functions.
+
+*The unused moves.* The table `moves` has one pointer for each motion, 3,003 of them, to 2,573
+records, which lie behind it in the order they were made: by name up to number 1,156, then as
+they were added. 18 more records lie among them that no pointer leads to. No move names another by
+anything but its number (`next_move`, the throws, the cancels), no word of the image holds the
+address of one of the 18, and the older revision has the same 18, byte for byte. So they are
+moves whose motions were taken out of the game before either revision: what is left of cut
+content. Each was compared line by line with the 2,573 in use.
+
+| Move | What it is |
+|---|---|
+| `unused_SIDE_ROLL_PAI_alt` (was `unused_C4048`) | SIDE_ROLL_PAI, the next record, without its three effects |
+| `unused_UKEMI_BROLL_alt` (`unused_CD244`) | UKEMI_BROLL, the record before it, ten frames longer (94 for 84, twice) |
+| `unused_TA_DOWN_LOW_R_alt` (`unused_D1764`) | The head of TA_DOWN_LOW_R with a jump of 48 and 49 frames for 44 and 45, and none of its events but the face |
+| `unused_BM_WIN_POSE_alt` (`unused_DE248`) | The same record as BM_WIN_POSE_A and BM_WIN_POSE_B, and as no other |
+| `unused_C1734`, `unused_C17A0`, `unused_C17FC`, `unused_C18A8` | Four of 80 frames among the OKOSHI throws: the hands, and three of them turned or turning. No used move has their frames |
+| `unused_C4F4C`, `unused_C4F64`, `unused_C5058`, `unused_C5078`, `unused_C50BC` | Five among the moves named SUI_: three blows of damage 15, 20 and 30 with the sound of the standing punches, and two that hold frames only |
+| `unused_CC5CC`, `unused_CC5E8`, `unused_CC600` | Three between TOM_NSTART and TOU_SJU_PU_01 that hold 24, 24 and 30 frames and nothing else |
+| `unused_B7CE4` | 22 frames between AK_TA_KAMAE and AK_TA_SY, with one status taken away at frame 8 |
+| `unused_CDBC4` | A blow of damage 8 behind TA_USKI_PU, built like it |
+
+The four with a name are another form of a move in use, so the name says which; `unused_` stays
+in front, because a name `move_...` is the name of a motion, and these have none. Each has its
+own place among the records, so it was a move of its own and not an older state of its twin's
+record. The other 14 are like no move in use and keep their address; their place says only
+which names their motions had as neighbours.
+
+*The casts.* Three of the six went (MATCHING.md, "Calls and prototypes"). For the three that
+stay, each form the original could have had was tried: a declaration inside the function is
+refused by this compiler when the file has another, a declaration without prototype changes
+the other calls or this one, and no prototype later in the file fits, since every one of these
+calls is a call with a prototype in sight. A border of the file map would explain two:
+`window.c` between window_move_right and window_close_front (clear_text_layer with a number
+before, without after), and `name_entry.c` between name_cube_input and name_entry_input
+(name_letter_step a list before, one number after). The map's hard rules allow both: no `tied`
+line of `files.txt` covers the place in window.c, and in name_entry.c the places at
+name_cube_draw, name_cube_save, ranking_make_place, name_entry_init and name_entry_input are
+free. Each would be a border of a new kind, two prototypes that disagree, stronger than
+`proto`; each would need the constants and data of its file to split in order at that place,
+which was not tried. The cast in `cloth.c` lies between two plain calls and has no such way out.
+
+*The empty functions.* The 10 keep their addresses. Each comment now names the two functions
+it lies between, since an empty function between two of one subject was most likely a hook of
+that subject whose body was compiled out.
 
 Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
 and the tables that keep their address, the 2D graphics).
