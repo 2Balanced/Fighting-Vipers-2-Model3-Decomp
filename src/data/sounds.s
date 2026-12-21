@@ -509,5 +509,5 @@ entry   choose_sounds_asia
     .4byte  sd_CHA_00, sd_EMI_0A, sd_KuhnHit2_22, sd_KuhnHit_22, sd_DEL_03
     .4byte  sd_submission01_22
 
-entry   D_EE0C0
+entry   unused_12345678
     .4byte  0x12345678

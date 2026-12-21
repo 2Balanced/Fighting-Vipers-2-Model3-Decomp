@@ -36,7 +36,7 @@ extern unsigned char stage_no, board_switches, round_no;
 extern Track scene_0_track[], scene_1_track[], scene_2_track[], scene_3_track[], scene_4_track[];
 extern Track scene_5_track[], scene_6_track[], scene_7_track[], scene_8_track[], scene_9_track[];
 extern Track scene_10_track[], scene_11_track[], scene_12_track[], scene_13_track[], scene_14_track[];
-extern unsigned int D_293A94[];
+extern unsigned int unused_after_demo_scenes[];
 extern int heli_info_no, demo_text_next, demo_text_count, demo_text_clock, demo_text_moving;
 extern int demo_text_frames, demo_text_no, demo_text_step, layer_priority, stage_draw_flags, demo_track;
 extern int layer_2_requested, tile_colors_requested, TILE_COLORS[], tex_send_flag, mode_timer, demo_text_x;

@@ -46,20 +46,20 @@ entry   attk_unit_limbs
 
 # The number at 0x1A78 of the fighter for the other side of the body. Nothing sets that number.
 # Used by start_move.
-entry   D_7AC38
+entry   b1A78_when_mirrored
     .byte   0, 1, 3, 8, 9, 10, 11, 4, 5, 6, 7, 13, 20, 21, 22, 15
     .byte   16, 17
     .space  106
 
 # By attk_point, the least and the most of a factor start_move works out for an attack: all 0, and
 # nothing uses the factor.
-# Used by start_move. The move scripts have points up to 9: 8 and 9 read on into D_7ACF4.
+# Used by start_move. The move scripts have points up to 9: 8 and 9 read on into undrawn_hit_words.
 entry   attk_factor_limits
     .space  64
 
 # Words no code draws, like those of the debug windows. Only start_move reads the first four, as
 # attk_factor_limits[8] and [9].
-entry   D_7ACF4
+entry   undrawn_hit_words
     .4byte  hit_text_4, ex_dam_text, land_text_3, nage_text_4, hit_text_5, b_counter_text_2
     .4byte  s_counter_text_3, counter_text_3, nage_text_5, cnt_nage_text, nagenuke_text, cmb_nage_text
     .4byte  samu_text, total_dam_text, spaces_14_text, air_text_4, syagami_text_5, down_text_5

@@ -38,7 +38,7 @@ extern int CROM_MOTION_COUNT, config_flags, game_flags, cloth0_ptr, cloth1_ptr, 
 extern int cry_sounds[][16], cry_sounds_asia[][16], voice_offset_2p[], game_timer, dma_time;
 extern int tex_exec_count, lzss_max_comp, dma_vwait, dma_miss, lzss_miss, check_timer1[], main_mode_mask;
 extern unsigned char round_no, survival_mode, load_for_demo, smooth_wait, raxel_guitar_2[], board_switches;
-extern unsigned char country, D_7AC38[], attk_unit_limbs[], attk_unit_mirrored[], loaded_charas[];
+extern unsigned char country, b1A78_when_mirrored[], attk_unit_limbs[], attk_unit_mirrored[], loaded_charas[];
 extern unsigned char loaded_colors[], stage_no, zanzou_unit, text_layer[];
 extern signed char match_no;
 extern float coma_step, stage_gravity, scratch_vec[2], stage_x, stage_h, wal_gu_gen;
@@ -2638,7 +2638,7 @@ void start_move(short n)
     if (g->flag & 0x2000000) {
         g->mov_yang = -g->mov_yang;
         g->attk_angle = -g->attk_angle;
-        g->b1A78 = D_7AC38[g->b1A78];
+        g->b1A78 = b1A78_when_mirrored[g->b1A78];
     }
     if (g->motd_kind & 0x800000) {
         short a = g->motd_main;

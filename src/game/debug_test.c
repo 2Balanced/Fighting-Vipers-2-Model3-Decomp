@@ -109,7 +109,7 @@ float mot_test_slow_step = 0.1;
 
 float mot_test_dist = 0.8;
 
-int D_274A20 = 1867;
+int unused_after_mot_test_dist = 1867;
 
 char *pmg_error_text = "NON ERROR";
 

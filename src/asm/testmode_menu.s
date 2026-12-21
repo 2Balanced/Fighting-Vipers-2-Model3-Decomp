@@ -175,7 +175,7 @@ entry   test_state_19                       # test state 19
     # state 20: prepares the coin assignments (coin_settings_load)
 entry   test_state_20                       # test state 20
     setb    test_page_cursor, 0
-    setb    D_581689, 5
+    setb    test_state_20_written_only, 5
     addb    sub_mode_request, 1
     bl      coin_settings_load
     b       test_state_done
@@ -602,7 +602,7 @@ entry   test_state_36                       # test state 36
     puth    r16, test_model_yang
     puth    r16, test_model_zang
     putw    r16, test_model_no
-    putb    r16, D_581726
+    putb    r16, test_state_36_written_only
     putb    r16, test_guard_frames
     setb    test_screen_no, 54
     addb    sub_mode_request, 1
@@ -1127,7 +1127,7 @@ entry   test_state_49                       # test state 49
     b       test_state_done
 entry   test_state_50                       # test state 50
     li      r3, 0
-    putb    r3, D_581502
+    putb    r3, test_state_50_written_only
     setb    test_screen_no, 70
     addb    sub_mode_request, 1
 entry   test_state_51                       # test state 51

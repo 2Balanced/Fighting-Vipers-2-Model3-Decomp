@@ -119,7 +119,7 @@ float coli_lim_ypos = 0.7;
 
 short coli_lim_dir[] = {4096, 0};
 
-int D_27492C = 0;
+int state_set_int_written_only = 0;
 
 float coli_remain_limit = 0.005;
 

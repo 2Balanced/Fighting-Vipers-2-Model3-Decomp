@@ -2346,7 +2346,7 @@ float sink_speed_n = 0.08;
 
 float sink_speed_back = 0.9;
 
-float D_274FF4 = 0.8;
+float unused_after_sink_speed_back = 0.8;
 
 float sink_kao_max = 0.2;
 

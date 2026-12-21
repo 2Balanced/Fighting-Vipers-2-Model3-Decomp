@@ -10,7 +10,8 @@ register Player *g asm("r14"), *g2 asm("r15");
 
 extern unsigned int debug_switches, main_mode_mask, sub_mode_mask, *player0_ptr, *player1_ptr, win_streak;
 extern unsigned int *entry1_ptr, *entry2_ptr, game_flags;
-extern unsigned char survival_mode, who_plays, vs_finish, D_581691, D_581693, last_player;
+extern unsigned char survival_mode, who_plays, vs_finish, compared_never_written_1, compared_never_written_2;
+extern unsigned char last_player;
 extern unsigned char last_player_before, chute_type, bonus_remain1, bonus_remain2;
 extern int entry_timer, buttons_held, buttons_pressed;
 
@@ -70,7 +71,7 @@ void start_button_join(void)
     if (mode == 3) {
         if (vs_finish != 0 && vs_finish >= win_streak)
             return;
-        if (D_581691 != D_581693) {
+        if (compared_never_written_1 != compared_never_written_2) {
             if (n != 0)
                 return;
         }
@@ -97,7 +98,7 @@ void start_button_continue(void)
         if ((b & 0x20) && !(d & 2) && !(a & 0x10000000))
             credit_continue(2);
     } else if (m == 3) {
-        int same = D_581691 == D_581693;
+        int same = compared_never_written_1 == compared_never_written_2;
 
         if (last_player == 1 && !(b & 0x10)) {
             if (same) {

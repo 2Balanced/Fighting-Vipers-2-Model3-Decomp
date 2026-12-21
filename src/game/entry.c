@@ -427,7 +427,7 @@ signed char entry_costumes[4] = {0};
 
 signed char entry_last_costumes[4] = {0};
 
-int D_279678 = 0;
+int unused_after_entry_last_costumes = 0;
 
 signed char entry_kept_cursors[4] = {0, 10};
 

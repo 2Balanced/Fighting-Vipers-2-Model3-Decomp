@@ -109,7 +109,7 @@ zero padding between them:
   (`fv2base_joints`), the fences by stage in another numbering of the stages (FINISH05 before
   FINISH00, the ADV stages as SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2; `stage_fences`), copies of
   `wall_jumps` and `quarter_yangs`, the rows and input bits of the old test screens, words like
-  those of the debug windows that no code draws (`D_7ACF4`), "JAPANESE" and "AMERICAN" beside the
+  those of the debug windows that no code draws (`undrawn_hit_words`), "JAPANESE" and "AMERICAN" beside the
   four countries (`japanese_american_texts`), lists of one to eight of EMI's bears (`emi_bear_lists`) and what
   TOKIO's second cloth would not go through (`tokio_cloth_1_solids`). `fvipers2o` has all of them
   too. The compiled code ends with the linker's global offset table, empty (`global_offset_table`:
@@ -456,8 +456,8 @@ as the first line: only the older revision uses `top` again, and today's image i
   constants in the first. And one place in the assembly half is aligned to 32 bytes
   (`ramobj_reset`): with a shift of 232 before it and 224 after it, nothing else between
   0x6C60 and there is aligned to 16 or more.
-- The tables whose names are still addresses (`D_B1F68`, `D_B21D0`, `D_279678`, and the
-  other unused ones) are the same in the older revision, and nothing more uses them
+- The tables that nothing uses (`unused_vec3_pair`, `unused_zero_pair`,
+  `unused_after_entry_last_costumes` and the others) are the same in the older revision, and nothing more uses them
   there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
 
 **What stays open.** What the first two numbers of `real3d_send_memory_layout` are, which
@@ -560,7 +560,7 @@ A matching build keeps these too. The routines' comments say more.
   and the other two angles stay as `fx34_init` set them.
 - `start_move` keeps a factor of an attack within `attk_factor_limits[attk_point]`, eight pairs of
   limits, but eleven attacks of the move scripts have the point 8 or 9. For those it reads the first
-  four words of `D_7ACF4`, pointers to texts, as floats. It does no harm: what it works out goes to
+  four words of `undrawn_hit_words`, pointers to texts, as floats. It does no harm: what it works out goes to
   two fields of the fighter (0x1A0C, 0x1A10) that nothing uses: `start_move` only copies the second
   to 0x1A14 at the next move, and nothing reads that. The eight pairs are all 0.
 
@@ -1120,7 +1120,7 @@ points to, has a row in `variables.txt` with what is known. 17 have a name, wher
 code around them shows what they were for (`fv2base_joints`, `global_offset_table`,
 `task_work_size`); 23 keep their address. No code points to any of them in either revision. Two are
 read all the same: the boot code uses words of `low_memory` at fixed addresses, and `start_move`
-reads the first words of `D_7ACF4` past the end of a table ("Slips of the original program"). The
+reads the first words of `undrawn_hit_words` past the end of a table ("Slips of the original program"). The
 older revision has all 40, with the same bytes but for pointers that moved.
 
 Done 2026-12-20: source files as in the original ("The files of the C half"; WAVES.md, "The files
@@ -1323,5 +1323,33 @@ name_entry | extra, ending | adv_demo), 32 by subject only. Nothing in the image
 could decide those 32: where a file has no constants, data or variables of its own at its edge,
 the image does not keep its border.
 
+Done 2026-12-21: the last 54 names made of an address. No table, text or variable is named by
+its address now. Nothing new was found out about them: the names changed, not what is known.
+Two are named by what they hold and by the field they change (`undrawn_hit_words`,
+`b1A78_when_mirrored`). For the other 52 nothing shows a purpose, so the name says only what can
+be seen: what the thing holds, where it stands, who writes it or that nothing does. The header of
+`config/fvipers2/variables.txt` has the rules, and each row still says what is and is not known.
+Such a name states no meaning, and a routine's name in it says who writes the variable, not what
+it is for; where the writer is one state of `main_state_step` or of the test mode, the name has
+the state's (`state_set_int`, `test_state_20`), and the row names the routine too. The entries above speak of the 54 by the names of their time; this is the list:
+
+| Rule | How many | Name (was) |
+|---|---|---|
+| by what it holds or changes | 2 | `b1A78_when_mirrored` (`D_7AC38`), `undrawn_hit_words` (`D_7ACF4`) |
+| `unused_<what it holds>` | 6 | `unused_test_nos_and_words` (`D_1190C`), `unused_vec3_pair` (`D_B1F68`), `unused_zero_pair` (`D_B21D0`), `unused_12345678` (`D_EE0C0`), `unused_osage_solids` (`D_124E9C`), `unused_osage_pieces` (`D_1250D8`) |
+| `unused_after_<name>` | 9 | `unused_after_pol_num_low` (`D_7AAD0`), `unused_after_float_step` (`D_11573C`), `unused_after_bookkeep_assignment` (`D_12055C`), `unused_after_tile_reg_08` (`D_274648`), `unused_after_mot_test_dist` (`D_274A20`), `unused_after_sink_speed_back` (`D_274FF4`), `unused_after_entry_last_costumes` (`D_279678`), `unused_after_tower_view_boxes` (`D_279BEC`), `unused_after_demo_scenes` (`D_293A94`) |
+| `written_only_after_<name>` | 1 | `written_only_after_fx_object_count` (`D_5817FB`) |
+| `<routine>_written_only` | 31 | `state_set_int_written_only` (`D_27492C`), `fight_status_reset_written_only_1` (`D_27962A`), `fight_status_reset_written_only_2` (`D_27962C`), `fight_status_reset_written_only_3` (`D_27962E`), `set_view_for_model_written_only` (`D_279632`), `fight_status_reset_written_only_4` (`D_279633`), `fight_status_reset_written_only_5` (`D_279634`), `fight_status_reset_written_only_6` (`D_279635`), `fight_status_reset_written_only_7` (`D_279636`), `wait_ending_colors_written_only` (`D_279652`), `state_round_int_written_only_1` (`D_581462`), `state_round_int_written_only_2` (`D_581463`), `state_adv_replay_int_written_only_1` (`D_58149F`), `test_state_50_written_only` (`D_581502`), `fight_states_after_round_written_only_1` (`D_581504`), `fight_states_after_round_written_only_2` (`D_581507`), `test_state_20_written_only` (`D_581689`), `game_main_written_only_1` (`D_581694`), `game_main_written_only_2` (`D_581695`), `game_main_written_only_3` (`D_581696`), `game_main_written_only_4` (`D_581697`), `game_main_written_only_5` (`D_5816BC`), `state_adv_replay_int_written_only_2` (`D_5816D4`), `state_adv_int_written_only` (`D_5816D7`), `fight_states_after_round_written_only_3` (`D_5816E0`), `load_stage_record_written_only` (`D_581710`), `test_state_36_written_only` (`D_581726`), `player_reset_armor_written_only` (`D_5817FF`), `camera_written_only_1` (`D_581814`), `camera_written_only_2` (`D_581818`), `fx14_written_only` (`D_581834`) |
+| `..._never_written_<n>` | 4 | `compared_never_written_1` (`D_581691`), `compared_never_written_2` (`D_581693`), `sign_queue_never_written_1` (`D_5816A6`), `sign_queue_never_written_2` (`D_5816B8`) |
+| `<routine>_always_<value>` | 1 | `state_judge_always_3` (`D_58FDB7`) |
+
+`unused_after_bookkeep_assignment` is named after the structure that ends before it, not after
+that structure's last field. `written_only_after_fx_object_count` has three writers
+(`state_sel_int`, `state_round_mask_int`, `fx08_init`); `game_main_written_only_4` is also cleared
+by `state_game_int`, and `fx14_written_only` is set by `fx14_init` and `fx14_move`. The local
+model was not asked this time: the names follow from the rule and the uses, and it had argued
+before that two of these should not get a name with a meaning.
+
 Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
-and the tables that keep their address, the 2D graphics).
+that keep their address, the variables and tables whose names say only what can be seen, the 2D
+graphics).

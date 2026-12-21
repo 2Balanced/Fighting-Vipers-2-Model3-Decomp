@@ -3,7 +3,20 @@
 # address  name  type  what it holds
 #   The type is the right one, with the structures of include/; the declarations in the C files
 #   differ from it where the compiler needs that. [] is an array of unknown length.
-#   D_<address> has no name because nothing shows what it is for; what is known stands beside it.
+#   No name is an address. Where nothing shows what a thing is for, its name says only what can be
+#   seen, and its note says what is and is not known:
+#     unused_<what it holds>      a table or text that nothing reads (unused_zero_pair,
+#                                 unused_12345678, unused_osage_solids)
+#     unused_after_<name>         the same where the contents tell nothing: after the name before it
+#     <routine>_written_only      a variable that this routine alone writes and nothing reads, or
+#                                 this state of the game or of the test mode (state_set_int,
+#                                 test_state_20), which is a place in a routine; several of one
+#                                 end in _1, _2, ... in address order
+#     written_only_after_<name>   the same with more than one writer: after the name before it
+#     ..._never_written_<n>       a variable that is read and that nothing writes, after what reads it
+#     <routine>_always_<value>    read, and written by this routine only, always with this value
+#   Such a name states no meaning. undrawn_hit_words and b1A78_when_mirrored are named by what they
+#   hold and by the field they change; no more is known of them either.
 #   The move data has 18 moves that no number leads to (unused_<address> in src/data/moves.s,
 #   or unused_<the move it is another form of>_alt).
 #   UPPER-CASE names are places of the board and of the CROMs.
@@ -62,7 +75,7 @@
 0x010F49 clock_min_year u8 CLOCK SETTING: the smallest year; also clock_min_hour, clock_min_minute, clock_min_second
 0x010F4A clock_max_minute u8 CLOCK SETTING: the largest minute; also clock_max_second
 0x0112B0 test_options_rows u8[16] The rows of the sixteen lines of draw_test_options_menu, as its print lines have them: MATCH COUNT(1P) at 6 to the empty last line at 41. Nothing reads it, and nothing calls draw_test_options_menu
-0x01190C D_1190C u8[212] After the old test screens: the even numbers 74 to 88 (8 bytes), of the kind screens of the test mode put into test_screen_no (those in use are 50 to 70, 92 to 98 and 108), then words of the test mode without labels: SELECT WITH SERVICE BUTTON, AND PRESS TEST BUTTON, PRESS TEST BUTTON TO EXIT, PRESS TEST BUTTON TO CONTINUE, EXIT, ON, OFF, PRESS SERVICE+TEST BUTTON TO EXIT, //1, //2 and spaces. Nothing points into it; fvipers2o has it at 0x11824. A mixed block, so it has no one name
+0x01190C unused_test_nos_and_words u8[212] After the old test screens: the even numbers 74 to 88 (8 bytes), of the kind screens of the test mode put into test_screen_no (those in use are 50 to 70, 92 to 98 and 108), then words of the test mode without labels: SELECT WITH SERVICE BUTTON, AND PRESS TEST BUTTON, PRESS TEST BUTTON TO EXIT, PRESS TEST BUTTON TO CONTINUE, EXIT, ON, OFF, PRESS SERVICE+TEST BUTTON TO EXIT, //1, //2 and spaces. Nothing points into it; fvipers2o has it at 0x11824
 0x01AD2C cam_mode_routines void(*[41])() By cam_mode: what the camera does
 0x024354 main_mode_jumps void(*[24])() By main_mode: the place in main_state_step
 0x0243B4 game_sub_mode_jumps void(*[20])() By sub_mode during a game: the place in main_state_step
@@ -271,14 +284,14 @@
 0x07AAA4 font_words char*[2] The words for "*FONT" in window CONFIG
 0x07AAAC color_0_words char*[8] The words for "*COLOR 0" in window CONFIG
 0x07AACC pol_num_low s32 POLYGON_TEST: the least for "*pol_num", 0. The line takes its bounds from two addresses, this one and model_count, and window_change_value reads both as words
-0x07AAD0 D_7AAD0 s32 16, after pol_num_low as if it were a most for it, but no line of the debug windows points to it: "*pol_num" takes model_count
+0x07AAD0 unused_after_pol_num_low s32 16, after pol_num_low as if it were a most for it, but no line of the debug windows points to it: "*pol_num" takes model_count
 0x07AAD4 joint_lists Joint*[2][4][2] The lists of joints for drawing, by player and by the armour that is off (armor_flag: 4 upper, 8 lower): for the upper and the lower body
 0x07AB14 attk_unit_balls u32[48] By attk_unit, with what an attack strikes: the balls of the fighter's own body, one bit for each. It goes into attk_mask
 0x07ABD4 attk_unit_mirrored u8[48] By attk_unit: the unit for the same attack with the other side of the body
 0x07AC04 attk_unit_limbs u8[52] By attk_unit: the limbs that strike, 1 and 2 the arms, 4 and 8 the legs
-0x07AC38 D_7AC38 u8[124] For a mirrored fighter: the number of the other side for the one in its field b1A78, which nothing sets. Only the first 18 are filled in
+0x07AC38 b1A78_when_mirrored u8[124] For a mirrored fighter: the number of the other side for the one in its field b1A78, which nothing sets. Only the first 18 are filled in
 0x07ACB4 attk_factor_limits f32[8][2] By attk_point: the least and the most of a factor start_move works out. All are 0, and nothing uses the factor
-0x07ACF4 D_7ACF4 char*[22] Words no code draws, like those of the debug windows: hit, ex dam, land, nage; hit, b_counter, s_counter, counter, nage, cnt nage, nagenuke, cmb nage, samu, total dam and spaces; air, syagami, down, yoke, behind, tender, point (message_words and atk_res_bits have several of them). Only its first four words are read, as floats: start_move reads attk_factor_limits[attk_point], and eleven attacks of the move scripts have point 8 or 9, past that table's end; what start_move works out from them goes to fields of the fighter that nothing uses (f1A0C, f1A10)
+0x07ACF4 undrawn_hit_words char*[22] Words no code draws, like those of the debug windows: hit, ex dam, land, nage; hit, b_counter, s_counter, counter, nage, cnt nage, nagenuke, cmb nage, samu, total dam and spaces; air, syagami, down, yoke, behind, tender, point (message_words and atk_res_bits have several of them). Only its first four words are read, as floats: start_move reads attk_factor_limits[attk_point], and eleven attacks of the move scripts have point 8 or 9, past that table's end; what start_move works out from them goes to fields of the fighter that nothing uses (f1A0C, f1A10)
 0x07AD4C grace_models s32[45] GRACE: the models of the body with all armour
 0x07AE00 grace_shadows s32[24] GRACE: the models of the shadow with all armour
 0x07AE60 grace_models_lower_off s32[45] GRACE: the models of the body without the lower armour
@@ -2904,28 +2917,28 @@
 0x08C95E ppppp_text char[70] "ppppp", in aaaaa_words
 0x08C9A4 debug_mode_text char[11] "DEBUG MODE"
 0x08C9AF spaces_10_text char[11] 10 spaces, printed by update_debug_switches
-0x08C9BA hit_text_4 char[4] "hit", in D_7ACF4
-0x08C9BE ex_dam_text char[9] "  ex dam", in D_7ACF4
-0x08C9C7 land_text_3 char[9] "    land", in D_7ACF4
-0x08C9D0 nage_text_4 char[9] "    nage", in D_7ACF4
-0x08C9D9 hit_text_5 char[11] "       hit", in D_7ACF4
-0x08C9E4 b_counter_text_2 char[11] " b_counter", in D_7ACF4
-0x08C9EF s_counter_text_3 char[11] " s_counter", in D_7ACF4
-0x08C9FA counter_text_3 char[11] "   counter", in D_7ACF4
-0x08CA05 nage_text_5 char[11] "      nage", in D_7ACF4
-0x08CA10 cnt_nage_text char[11] "  cnt nage", in D_7ACF4
-0x08CA1B nagenuke_text char[11] "  nagenuke", in D_7ACF4
-0x08CA26 cmb_nage_text char[11] "  cmb nage", in D_7ACF4
-0x08CA31 samu_text char[9] "    samu", in D_7ACF4
-0x08CA3A total_dam_text char[15] "total dam     ", in D_7ACF4
-0x08CA49 spaces_14_text char[15] 14 spaces, in D_7ACF4
-0x08CA58 air_text_4 char[9] " air    ", in D_7ACF4
-0x08CA61 syagami_text_5 char[9] " syagami", in D_7ACF4
-0x08CA6A down_text_5 char[9] " down   ", in D_7ACF4
-0x08CA73 yoke_text_4 char[9] " yoke   ", in D_7ACF4
-0x08CA7C behind_text char[9] " behind ", in D_7ACF4
-0x08CA85 tender_text_2 char[9] " tender ", in D_7ACF4
-0x08CA8E point_text_4 char[9] " point  ", in D_7ACF4
+0x08C9BA hit_text_4 char[4] "hit", in undrawn_hit_words
+0x08C9BE ex_dam_text char[9] "  ex dam", in undrawn_hit_words
+0x08C9C7 land_text_3 char[9] "    land", in undrawn_hit_words
+0x08C9D0 nage_text_4 char[9] "    nage", in undrawn_hit_words
+0x08C9D9 hit_text_5 char[11] "       hit", in undrawn_hit_words
+0x08C9E4 b_counter_text_2 char[11] " b_counter", in undrawn_hit_words
+0x08C9EF s_counter_text_3 char[11] " s_counter", in undrawn_hit_words
+0x08C9FA counter_text_3 char[11] "   counter", in undrawn_hit_words
+0x08CA05 nage_text_5 char[11] "      nage", in undrawn_hit_words
+0x08CA10 cnt_nage_text char[11] "  cnt nage", in undrawn_hit_words
+0x08CA1B nagenuke_text char[11] "  nagenuke", in undrawn_hit_words
+0x08CA26 cmb_nage_text char[11] "  cmb nage", in undrawn_hit_words
+0x08CA31 samu_text char[9] "    samu", in undrawn_hit_words
+0x08CA3A total_dam_text char[15] "total dam     ", in undrawn_hit_words
+0x08CA49 spaces_14_text char[15] 14 spaces, in undrawn_hit_words
+0x08CA58 air_text_4 char[9] " air    ", in undrawn_hit_words
+0x08CA61 syagami_text_5 char[9] " syagami", in undrawn_hit_words
+0x08CA6A down_text_5 char[9] " down   ", in undrawn_hit_words
+0x08CA73 yoke_text_4 char[9] " yoke   ", in undrawn_hit_words
+0x08CA7C behind_text char[9] " behind ", in undrawn_hit_words
+0x08CA85 tender_text_2 char[9] " tender ", in undrawn_hit_words
+0x08CA8E point_text_4 char[9] " point  ", in undrawn_hit_words
 0x08CA97 warning_int_text_2 char[12] "WARNING_INT", in main_mode_names
 0x08CAA3 warning_dsp_text_2 char[12] "WARNING_DSP", in main_mode_names
 0x08CAAF adv_int_text_2 char[8] "ADV_INT", in main_mode_names
@@ -5856,12 +5869,12 @@
 0x0B1C98 wall_break_bits s32[4] The bits for broken walls in wall_break of the task COLI
 0x0B1CA8 turned_walls_stages u8[16] By stage, 1: a wall that is seen from outside is turned round, so that its face shows. Stage 18 has walls too and reads behind the end, where a 0 stands
 0x0B1CD8 box_side_corners u8[4][4] The corners of the four sides of a box, as places in box_corners; the last one of the third side should be 6
-0x0B1F68 D_B1F68 Vec3[2] (-0.3333, -0.3032, 0.8927) and (0.4745, 0.9059, 0.0078); the first is 1 long, the second is 121, 231 and 2 of 255. Nothing points to them, and no other table has these numbers
+0x0B1F68 unused_vec3_pair Vec3[2] (-0.3333, -0.3032, 0.8927) and (0.4745, 0.9059, 0.0078); the first is 1 long, the second is 121, 231 and 2 of 255. Nothing points to them, and no other table has these numbers
 0x0B2080 attk_point_armor s8[10][2] By attk_point: the half of the armour an attack can knock off (0 upper, 1 lower) and the half it wears down
 0x0B2094 armor_piece_turns u16[16] How a piece of armour that flies off starts to turn, sixteen by turns
 0x0B20B4 armor_piece_speeds f32[32] How much the speed of each piece of armour differs
 0x0B2134 armor_piece_yangs u16[46] How much the direction of each piece of armour differs; only the first 32 are taken
-0x0B21D0 D_B21D0 s32[2] Two zeros; nothing points to them
+0x0B21D0 unused_zero_pair s32[2] Two zeros; nothing points to them
 0x0B2230 letter_models TurningLetter[32] Name entry with the cubes: the models of the letters that turn, in the order of letter_pictures
 0x0B22B0 letter_pictures Letter[42] Name entry: the pictures of each letter, large and small, and its character
 0x0B2520 emi_bear_shapes u16[7][4] draw_emi_bear_old, which nothing calls: two models of EMI's bear, with the upper armour and without it, and the frame of the motion from which on they are shown
@@ -5968,7 +5981,7 @@
 0x0EE000 choose_sounds s32[16] By fighter: what it says when a player has chosen it
 0x0EE040 choose_sounds_2 s32[16] The same in the other costume
 0x0EE080 choose_sounds_asia s32[16] The same for the country Asia
-0x0EE0C0 D_EE0C0 u32 0x12345678, a marker, after choose_sounds_asia. entry_step reads choose_sounds, choose_sounds_2 and choose_sounds_asia by fighter, 16 words each, and never this far
+0x0EE0C0 unused_12345678 u32 0x12345678, a marker, after choose_sounds_asia. entry_step reads choose_sounds, choose_sounds_2 and choose_sounds_asia by fighter, 16 words each, and never this far
 0x0EE0C4 bahn_command_script u16[2700] BAHN: the script that turns the buttons into moves; also kuma_command_script
 0x0EF5DC bm_command_script u16[2868] B.M.: the script that turns the buttons into moves
 0x0F0C44 kuhn12_command_script u16[3086] KUHN (12): the script that turns the buttons into moves
@@ -7013,7 +7026,7 @@
 0x1156DC test_tiles s16[44] Like a tile map of 8 by 4: 8, 4, 0, 0, the codes 65 to 96 (A to `), then eight zeros. Nothing points to it. The name is positional: from the text TEST before it and from its shape
 0x115734 int_step s32 The debug windows: how many steps at once an integer changes with the button for speed held (*INT STEP)
 0x115738 float_step f32 The same for a real number (*FLOAT STEP)
-0x11573C D_11573C u8[8] Eight zeros between float_step and win_config_font; nothing points to them
+0x11573C unused_after_float_step u8[8] Eight zeros between float_step and win_config_font; nothing points to them
 0x115744 win_config_font s32 Window CONFIG (*FONT); nothing but the window uses it
 0x115748 win_config_color_0 s32 Window CONFIG (*COLOR 0); nothing but the window uses it
 0x11574C win_config_color_1 s32 Window CONFIG (*COLOR 1); nothing but the window uses it
@@ -7231,7 +7244,7 @@
 0x120556 game_time_vs s8 Length of a round between two players, in steps of 64 frames, in bookkeep_assignment (*VS GAME TIME)
 0x120557 country s8 COUNTRY, in bookkeep_assignment: 0 Japan, 1 U.S.A., 2 export, 3 Asia
 0x120558 vs_finish u8 The option VS FINISH, in bookkeep_assignment; 1: a match between two players ends the game for both. Behind it bike_logo
-0x12055C D_12055C u16[2] 8192 and 0, right after bookkeep_assignment and before cleared_ram_bounds. Nothing points to it, and no routine has 8192 for anything near it
+0x12055C unused_after_bookkeep_assignment u16[2] 8192 and 0, right after bookkeep_assignment and before cleared_ram_bounds. Nothing points to it, and no routine has 8192 for anything near it
 0x120560 cleared_ram_bounds u32[2] 0x300000 and 0x798000, jtag_mask_none and dma_buffer: the memory clear_ram clears, which has both bounds in its own code. Nothing reads them
 0x120568 default_bookkeep Bookkeeping What bookkeep holds at the first start. "SEGA", 0x8221 and 0x312 at its beginning are checked at every start
 0x120BAC default_rankings u8[0x178] The rankings at the first start: ten places of time_ranking, then best_times and survival_records
@@ -7280,8 +7293,8 @@
 0x122390 bm_osage s32[60] B.M.: what swings with all armour; also bm_osage_lower_off
 0x122480 osage_pieces_1 u8[64][84] The state of player 1's swinging pieces: place, speed at 0xC and matrix at 0x24
 0x123980 osage_pieces_2 u8[64][84] The same for player 2
-0x124E9C D_124E9C u8[572] osage_keep_out and osage_draw_solids take its address and go 16 bytes further with each solid, but nothing is read or written there
-0x1250D8 D_1250D8 u8[444] osage_move_anchor takes its address and osage_move_piece goes 12 bytes further with each piece, but nothing is read or written there
+0x124E9C unused_osage_solids u8[572] osage_keep_out and osage_draw_solids take its address and go 16 bytes further with each solid, but nothing is read or written there
+0x1250D8 unused_osage_pieces u8[444] osage_move_anchor takes its address and osage_move_piece goes 12 bytes further with each piece, but nothing is read or written there
 0x125294 reflection_tex_coords_512 f32 reflection_tex_coords: the number 512.0
 0x125298 kuma_places HitPlace[32] KUMA: the places of the body a blow can hit
 0x125520 pmg_push_size s32 How many bytes of the library's state pmg_push_state keeps
@@ -7825,7 +7838,7 @@
 0x27463C line_scroll_layers s32 Bits 0 to 3: the layers whose scroll of each line is sent every frame. 0, nothing writes it
 0x274640 layer_2_requested s32 1: in the next gap between two frames layer 2 is sent instead of the text
 0x274644 tile_reg_08 s32 The tile generator's register 0x08: 0xEF
-0x274648 D_274648 s32[3] Three zeros between tile_reg_08 and layer_priority, the copies of tile registers 0x08 and 0x20 that init_tile_map_regs writes; nothing reads them
+0x274648 unused_after_tile_reg_08 s32[3] Three zeros between tile_reg_08 and layer_priority, the copies of tile registers 0x08 and 0x20 that init_tile_map_regs writes; nothing reads them
 0x274654 layer_priority s32 The tile generator's register 0x20: bits 8 to 11 say which of the four layers lie in front of the 3D picture (0xF00 all, 0x300 the first two)
 0x274658 layer_brightness_0 s32 The tile generator's register 0x40: what is added to red, green and blue, one signed byte each
 0x27465C layer_brightness_1 s32 The tile generator's register 0x44: the same for the other two layers
@@ -7886,7 +7899,7 @@
 0x274920 coli_lim_dist_air f32 With just one in the air, and farther apart than this, the push takes the direction from before the jump (LIM DIST AIR)
 0x274924 coli_lim_ypos f32 For that, both must not be at the same height; a head counts as at most this high (LIM YPOS)
 0x274928 coli_lim_dir s16 LIM DIR; only a debug window shows it
-0x27492C D_27492C s32 main_state_step sets it to 0 when a fight starts, nothing reads it
+0x27492C state_set_int_written_only s32 main_state_step sets it to 0 when a fight starts, at state_set_int; nothing reads it
 0x274930 coli_remain_limit f32 How near a wall counts as touched: REMAIN LIMIT
 0x274934 coli_near_limit f32 How near a wall counts as near: NEAR LIMIT
 0x274938 coli_near_2_limit f32 The same for the second, wider sign (near2)
@@ -7929,7 +7942,7 @@
 0x274A14 mot_test_sync s32 The motion viewer, SYNC: 0 NO SYNC, 1 SYNC, 2 REV SYNC; also chooses the routines in mot_test_roles
 0x274A18 mot_test_slow_step f32 The motion viewer, STEP: how much of a frame slow motion goes on each time
 0x274A1C mot_test_dist f32 The motion viewer, DIST: how far each fighter stands from the middle
-0x274A20 D_274A20 s32 1867, the number of the motion M_ONLY_BUKI, among the settings of the motion viewer, after mot_test_dist; nothing reads it
+0x274A20 unused_after_mot_test_dist s32 1867, the number of the motion M_ONLY_BUKI, among the settings of the motion viewer, after mot_test_dist; nothing reads it
 0x274A24 pmg_error_text char* What pmg_end_frame had too many of, or NON ERROR
 0x274A28 stance_name_0 char* The stance of player 1's fighter as text (END STYLE)
 0x274A2C stance_name_1 char* The same for player 2's fighter
@@ -7985,7 +7998,7 @@
 0x274FE8 sink_speed_a f32 How fast a foot gives way to a push during an attack (speed+A)
 0x274FEC sink_speed_n f32 How fast a foot gives way to a push, except during an attack (speed+N); the same for a hand in hand_give_way, which nothing calls
 0x274FF0 sink_speed_back f32 What is left in the next frame of how far a foot has given way (speed-); the same for face and hands in two routines nothing calls
-0x274FF4 D_274FF4 f32 0.8, between sink_speed_back and sink_kao_max; nothing reads it
+0x274FF4 unused_after_sink_speed_back f32 0.8, between sink_speed_back and sink_kao_max; nothing reads it
 0x274FF8 sink_kao_max f32 kao MAX; only a debug window shows it
 0x274FFC sink_mune_max f32 mune MAX; only a debug window shows it
 0x275000 sink_te_max f32 How far a hand gives way at most (te MAX), in hand_give_way, which nothing calls
@@ -8188,15 +8201,15 @@
 0x279624 round_glow_step_1 u16 Which of 14 pictures the discs of player 1's rounds show while they glow
 0x279626 round_glow_step_2 u16 The same for player 2
 0x279628 armor_glow_step s16 Which of thirty steps the glowing halves of the body figures are at
-0x27962A D_27962A s16 fight_status_reset sets it to 0, nothing reads it
-0x27962C D_27962C s16 fight_status_reset sets it to 0, nothing reads it
-0x27962E D_27962E s16 fight_status_reset sets it to 0, nothing reads it
+0x27962A fight_status_reset_written_only_1 s16 fight_status_reset sets it to 0, nothing reads it
+0x27962C fight_status_reset_written_only_2 s16 fight_status_reset sets it to 0, nothing reads it
+0x27962E fight_status_reset_written_only_3 s16 fight_status_reset sets it to 0, nothing reads it
 0x279630 super_ko_glow_step s16 The place in super_ko_upper_glow and super_ko_lower_glow
-0x279632 D_279632 u8 set_view_for_model sets it to 0, nothing reads it
-0x279633 D_279633 u8 fight_status_reset sets it to 0, nothing reads it
-0x279634 D_279634 u8 fight_status_reset sets it to 0, nothing reads it
-0x279635 D_279635 u8 fight_status_reset sets it to 0, nothing reads it
-0x279636 D_279636 u8 fight_status_reset sets it to 0, nothing reads it
+0x279632 set_view_for_model_written_only u8 set_view_for_model sets it to 0, nothing reads it
+0x279633 fight_status_reset_written_only_4 u8 fight_status_reset sets it to 0, nothing reads it
+0x279634 fight_status_reset_written_only_5 u8 fight_status_reset sets it to 0, nothing reads it
+0x279635 fight_status_reset_written_only_6 u8 fight_status_reset sets it to 0, nothing reads it
+0x279636 fight_status_reset_written_only_7 u8 fight_status_reset sets it to 0, nothing reads it
 0x279638 shake_stick_steps u8[2] By player: the lowest bit chooses one of the two pictures of the sign that tells to shake the stick
 0x27963A round_timer_blink u8 The last seconds of a round: the time is hidden while the lowest bit is set
 0x27963B streak_line_text u8 The champion's line at the top, from the second win on: 0 CHAMPION, 1 the wins in a row
@@ -8211,7 +8224,7 @@
 0x27964C streak_line_wins s32 The wins in a row by which draw_streak_line chooses its texts
 0x279650 ending_colors_state u8 1 while the colours of the ending are loaded, one set a frame
 0x279651 ending_colors_step u8 Which of the eleven sets is the next
-0x279652 D_279652 u8 wait_ending_colors sets it to 15, nothing reads it
+0x279652 wait_ending_colors_written_only u8 wait_ending_colors sets it to 15, nothing reads it
 0x279653 sko_glow_step u8 The place in sko_win_glow or sko_discs_glow: which of 14 pictures the sign SUPER K.O. shows
 0x279654 rank_glow_step u8 Which of 14 steps the glowing letters of the rank are at
 0x279655 over_colors_loaded u8 1 once the colours for CONTINUE or OVER are loaded; from then on the rank glows
@@ -8222,7 +8235,7 @@
 0x27966C entry_last_cursors s8[4] By player: entry_cursors in the last frame; two players, four bytes
 0x279670 entry_costumes s8[4] By player: the costume, 0 or 1; two players, four bytes
 0x279674 entry_last_costumes s8[4] By player: entry_costumes in the last frame; two players, four bytes
-0x279678 D_279678 s32 0, in the state of the selection screen between entry_last_costumes and entry_kept_cursors; nothing reads it
+0x279678 unused_after_entry_last_costumes s32 0, in the state of the selection screen between entry_last_costumes and entry_kept_cursors; nothing reads it
 0x27967C entry_kept_cursors s8[4] By player: where entry_keep_cursors, which nothing calls, keeps entry_cursors; two players, four bytes
 0x279680 entry_start_x f32[2] By player: select_start_x whenever another fighter is chosen; only written
 0x279688 entry_decide_times s32[2] By player: entry_timer when they decided, 0 before
@@ -8251,7 +8264,7 @@
 0x2797BC box_corners f32[8][3] The eight corners of a box, seen from the middle of its floor
 0x27981C western_pieces WesternPiece[14] WESTERN, the pieces around the ring: the model while it stands, the one once it lies, its bit in knocked_pieces
 0x27988C tower_view_boxes Vec3[9][8] TOWER: the corners of the boxes around nine large models
-0x279BEC D_279BEC s32[4] 0x8000000, 0x9000000, 0xA000000 and 0xB000000, after tower_view_boxes; nothing points to it
+0x279BEC unused_after_tower_view_boxes s32[4] 0x8000000, 0x9000000, 0xA000000 and 0xB000000, after tower_view_boxes; nothing points to it
 0x279BFC name_last_choice_tiles u16*[2] Name entry: the pictures of the last choice, by name_letters[3]: END, and the arrow that goes back
 0x279C04 wheel_speed s16 How far turn_wheel turns a wheel in a frame
 0x279C08 view_ang_45 Key[1] Keys of the view angle: one, 45; used as ac_carrier_stage_view_ang, adv_replay_1_view_ang, building_flight_view_ang and 15 more
@@ -11210,7 +11223,7 @@
 0x293748 scene_10_cuts u16[3] Scene 10 of the attract mode: the frames of its cuts, 999 ends them
 0x29374E scene_13_cuts u16[3] Scene 13 of the attract mode: the frames of its cuts, 999 ends them
 0x293754 demo_scenes Scene[16] The film of the attract mode: its scenes
-0x293A94 D_293A94 u32[2] 0x10000000 and 0x1C000000, after demo_scenes. demo_play stops at the scene whose end is -1, the last of demo_scenes, and never reads further
+0x293A94 unused_after_demo_scenes u32[2] 0x10000000 and 0x1C000000, after demo_scenes. demo_play stops at the scene whose end is -1, the last of demo_scenes, and never reads further
 0x293A9C billboard_request u8 What billboard_step is to send to the billboard: 1 to 8, 0 for nothing
 0x293A9D billboard_blink u8 The attract mode: which of two pairs of signs is sent to the billboard
 0x300000 jtag_mask_none u32[81] All bits 0, for jtag_scan: the chip keeps what it has
@@ -11672,8 +11685,8 @@
 0x58145F survival_mode u8 The number of the player who plays the survival mode; 0 without it
 0x581460 survival_stage_no u8 The stage of the survival mode; always 6
 0x581461 bonus_stg_flag u8 Who won the bonus stage (bonus_stg_flag)
-0x581462 D_581462 u8 Cleared with rounds_won_1 and rounds_won_2, a pair as they are; nothing reads it
-0x581463 D_581463 u8 Cleared with rounds_won_1 and rounds_won_2, the second of the pair; nothing reads it
+0x581462 state_round_int_written_only_1 u8 main_state_step clears it at state_round_int, with rounds_won_1 and rounds_won_2, a pair as they are; nothing reads it
+0x581463 state_round_int_written_only_2 u8 main_state_step clears it at state_round_int, with rounds_won_1 and rounds_won_2, the second of the pair; nothing reads it
 0x581464 test_menu_cursor u8 The test mode's menu: the line the cursor is on
 0x581465 game_menu_cursor u8 GAME ASSIGNMENTS: the line the cursor is on
 0x581468 test_model_x f32 The model test: where the model is, x
@@ -11684,7 +11697,7 @@
 0x581492 test_model_yang s16 The model test: the model's angle round y
 0x581494 test_model_zang s16 The model test: the model's angle round z
 0x58149C adv_sub_mode u8 sub_mode while the attract mode runs, otherwise 0
-0x58149F D_58149F u8 main_state_step clears it; nothing reads it
+0x58149F state_adv_replay_int_written_only_1 u8 main_state_step clears it at state_adv_replay_int; nothing reads it
 0x5814A9 last_player u8 Who began, went on or won last: 1 or 2
 0x5814AA who_came_back u8 Meant: 1 and 2 added up for the losers who paid to go on against the winner. In CONTINUE a part of the number of a sound is stored instead; only who_came_back_before takes it
 0x5814AB cpu_match_over u8 1: a match against the computer has ended
@@ -11706,12 +11719,12 @@
 0x5814FB opening_stage_view u8 1: during the opening poses the camera goes round the stage instead of the fighters; for a single player who holds the stick up
 0x5814FC tetsuzan_finish u8 1: BAHN's TETSUZAN ended the match; 2: so the winner's pose for it runs
 0x581500 set_dsp_frames s16 Frames since SET_DSP began, in which the fighters stand ready; after 32 the round is called
-0x581502 D_581502 u8 test_mode_screens clears it; nothing reads it
+0x581502 test_state_50_written_only u8 test_mode_screens clears it at test_state_50; nothing reads it
 0x581503 grey_lift u8 Added to the grey the screen turns to
-0x581504 D_581504 u8 REPLAY_INT clears it, with no_replay; nothing reads it
+0x581504 fight_states_after_round_written_only_1 u8 fight_states_after_round clears it in REPLAY_INT, with no_replay; nothing reads it
 0x581505 no_replay u8 1: the round gets no replay. REPLAY_INT clears it and sets it on the way that starts no replay and goes on to VIC_INT; nothing reads it
 0x581506 replay_done u8 1: the replay is over or was skipped
-0x581507 D_581507 u8 REPLAY_INT clears it, with no_replay; nothing reads it
+0x581507 fight_states_after_round_written_only_2 u8 fight_states_after_round clears it in REPLAY_INT, with no_replay; nothing reads it
 0x581508 winner_player Player* The fighter who won the round
 0x58150C loser_player Player* The fighter who lost the round
 0x581588 test_page_no u8 A page within a page of the test mode: of the clock (0 menu, 1 set the time, 2 and 3 done), of BOOKKEEPING, of VS DIAGRAM
@@ -11722,27 +11735,27 @@
 0x581593 who_came_back_before u8 who_came_back of the match before; nothing reads it
 0x581684 win_streak_copy s32 Written together with win_streak when that grows; nothing reads it
 0x581688 test_page_cursor u8 The cursor within a page of the test mode: the picture of the C.R.T. TEST, the billboard, VS DIAGRAM (from 13)
-0x581689 D_581689 u8 5 when COIN ASSIGNMENTS opens; nothing reads it
-0x581691 D_581691 u8 Only compared with D_581693; nothing writes either, so both stay 0
-0x581693 D_581693 u8 Only compared with D_581691; nothing writes either, so both stay 0
-0x581694 D_581694 u8 game_main clears it; nothing reads it
-0x581695 D_581695 u8 game_main clears it; nothing reads it
-0x581696 D_581696 u8 game_main clears it; nothing reads it
-0x581697 D_581697 u8 game_main and main_state_step clear it; nothing reads it
+0x581689 test_state_20_written_only u8 5 when COIN ASSIGNMENTS opens, at test_state_20; nothing reads it
+0x581691 compared_never_written_1 u8 Only compared with compared_never_written_2; nothing writes either, so both stay 0
+0x581693 compared_never_written_2 u8 Only compared with compared_never_written_1; nothing writes either, so both stay 0
+0x581694 game_main_written_only_1 u8 game_main clears it; nothing reads it
+0x581695 game_main_written_only_2 u8 game_main clears it; nothing reads it
+0x581696 game_main_written_only_3 u8 game_main clears it; nothing reads it
+0x581697 game_main_written_only_4 u8 game_main clears it, and main_state_step at state_game_int; nothing reads it
 0x58169D input_history_text char[8][32] The input history as text, from input_history_to_text, which nothing calls; it lies over the variables that follow
-0x5816A6 D_5816A6 u8 sign_build_message_queue: 255 for random digits; nothing writes it and nothing calls that routine
-0x5816B8 D_5816B8 u8 sign_build_message_queue reads it; nothing writes it and nothing calls that routine
-0x5816BC D_5816BC u8 game_main clears it; nothing reads it
-0x5816D4 D_5816D4 u16 main_state_step clears it; nothing reads it
-0x5816D7 D_5816D7 u8 main_state_step sets it to 2; nothing reads it
-0x5816E0 D_5816E0 u8 REPLAY_INT clears it, with no_replay; nothing reads it
+0x5816A6 sign_queue_never_written_1 u8 sign_build_message_queue: 255 for random digits; nothing writes it and nothing calls that routine
+0x5816B8 sign_queue_never_written_2 u8 sign_build_message_queue reads it; nothing writes it and nothing calls that routine
+0x5816BC game_main_written_only_5 u8 game_main clears it; nothing reads it
+0x5816D4 state_adv_replay_int_written_only_2 u16 main_state_step clears it at state_adv_replay_int; nothing reads it
+0x5816D7 state_adv_int_written_only u8 main_state_step sets it to 2 at state_adv_int; nothing reads it
+0x5816E0 fight_states_after_round_written_only_3 u8 fight_states_after_round clears it in REPLAY_INT, with no_replay; nothing reads it
 0x581704 played_chara u8[2] The character of the one who plays, and the same without the 16 of the second version; nothing reads them
-0x581710 D_581710 s32 Cleared with the stage; nothing reads it
+0x581710 load_stage_record_written_only s32 load_stage_record clears it with the stage; nothing reads it
 0x581714 energy_left_1 u16 The energy fighter 1 had left at the end of the match; nothing reads it
 0x581716 energy_left_2 u16 The energy fighter 2 had left at the end of the match; nothing reads it
 0x581724 short_replay_on u8 1: the replay is a short one; nothing reads it
 0x581725 test_guard_frames u8 The model test: frames since guard was pressed once; pressed again within 15 it changes test_step_no
-0x581726 D_581726 u8 The model test clears it when it opens; nothing reads it
+0x581726 test_state_36_written_only u8 The model test clears it when it opens, at test_state_36; nothing reads it
 0x581727 test_step_no u8 The model test: which step the numbers change by
 0x581728 test_step_size f32 The model test: the step
 0x58172C scratch_vec Vec3 A vector for use within a routine
@@ -11799,24 +11812,24 @@
 0x5817F4 coma_step f32 How far the motions go on in each frame (COMA STEP)
 0x5817F8 fx_ang u16 The angle round y at which the routines fxNN_draw_at_variables draw their effect
 0x5817FA fx_object_count u8 Effects 6 and 37: how many pictures or objects they draw
-0x5817FB D_5817FB u8 Cleared wherever the start of a fight clears coli's wall_break, and by effect 8 with what it keeps of the broken fence; nothing reads it, so whether it counted or marked something of the walls is not known
+0x5817FB written_only_after_fx_object_count u8 Cleared at state_sel_int and state_round_mask_int, where the start of a fight clears coli's wall_break, and by fx08_init with what effect 8 keeps of the broken fence; nothing reads it, so whether it counted or marked something of the walls is not known
 0x5817FC fx08_side_angle_1 u16 Effect 8: the angle of the side of the fence whose pieces are in fx08_bodies_1
 0x5817FE fx09_count u8 Effect 9: how many pictures it has
-0x5817FF D_5817FF u8 Cleared with the armour; nothing reads it
+0x5817FF player_reset_armor_written_only u8 player_reset_armor clears it with the armour; nothing reads it
 0x581800 swing_light_ambi f32 Window EFC_TOBI: the ambient light for light_swing, which nothing calls (ambi)
 0x581804 swing_light_intensity f32 Window EFC_TOBI: the direct light for light_swing, which nothing calls (intensity)
 0x581808 swing_light_x_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (x_vec); only the window reads it
 0x58180C swing_light_y_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (y_vec); only the window reads it
 0x581810 swing_light_z_vec f32 Window EFC_TOBI, beside swing_light_intensity: which way a light shines (z_vec); only the window reads it
-0x581814 D_581814 f32 camera sets it to 0.01; nothing reads it
-0x581818 D_581818 f32 camera sets it to 0.01; nothing reads it
+0x581814 camera_written_only_1 f32 camera sets it to 0.01; nothing reads it
+0x581818 camera_written_only_2 f32 camera sets it to 0.01; nothing reads it
 0x58181C meteo_x f32 Effect 14, the meteor: where it is, x (meteo_x)
 0x581820 meteo_y f32 Effect 14, the meteor: where it is, y (meteo_y)
 0x581824 meteo_z f32 Effect 14, the meteor: where it is, z (meteo_z)
 0x581828 meteo_spd f32 Effect 14, the meteor: how fast it is (meteo_spd)
 0x58182C meteo_scale f32 Effect 14, the meteor: how much smaller it gets in a frame (meteo_scale)
 0x581830 fx14_fog_density f32 Effect 14: how thick the fog is
-0x581834 D_581834 f32 Effect 14 sets it to 0.000026, beside fx14_fog_density; nothing reads it
+0x581834 fx14_written_only f32 Effect 14 sets it to 0.000026, beside fx14_fog_density; nothing reads it
 0x581838 sko_picture_fade f32 The picture after a super K.O.: how far it is faded
 0x58183C sko_picture_fade_step f32 The picture after a super K.O.: by how much sko_picture_fade rises in a frame
 0x581840 sko_picture_step s32 The picture after a super K.O.: the step, as an offset of 0, 4, 8 or 12 into the lists of effects 14 and 16
@@ -11946,7 +11959,7 @@
 0x58FD99 sub_mode u8 The step within the main mode; its names depend on that
 0x58FD9A mode_request u8 The main mode of the next frame
 0x58FD9B sub_mode_request u8 The sub mode of the next frame
-0x58FD9C test_screen_no u8 A number of its own that fourteen screens and pages of the test mode set when they open, even, 50 to 108 (the clock 92 and its pages 94, 96 and 98); COIN ASSIGNMENTS, for one, sets none. Nothing reads it. D_1190C begins with eight more numbers of this kind, 74 to 88
+0x58FD9C test_screen_no u8 A number of its own that fourteen screens and pages of the test mode set when they open, even, 50 to 108 (the clock 92 and its pages 94, 96 and 98); COIN ASSIGNMENTS, for one, sets none. Nothing reads it. unused_test_nos_and_words begins with eight more numbers of this kind, 74 to 88
 0x58FD9F stage_no u8 The number of the stage in use
 0x58FDA0 loaded_stage_no u8 The stage whose textures are loaded, 255 for none yet
 0x58FDA2 test_stage_no u8 The stage chosen in the test mode's state 39, 0 to 27
@@ -11968,7 +11981,7 @@
 0x58FDB4 ending_state u8 The step of the ending, an index into ending_steps
 0x58FDB5 ending_page u8 The page of the staff, from 1, and the match that is shown with it
 0x58FDB6 test_step u8 The step of the test of the CPU's memory or the video memory
-0x58FDB7 D_58FDB7 u8 Always 3. With 1, draw_super_ko_judgement would write SUPER K.O. without its worth
+0x58FDB7 state_judge_always_3 u8 Always 3. With 1, draw_super_ko_judgement would write SUPER K.O. without its worth
 0x58FDB8 continue_count u8 How often the player has continued (continue in the debug windows)
 0x58FDB9 win_sets u8 Rounds won against the computer (win set in the debug windows)
 0x58FDBA lose_sets u8 Rounds lost against the computer (lose set)

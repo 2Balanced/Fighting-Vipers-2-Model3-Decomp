@@ -179,9 +179,10 @@ are named by address (`F_3921C`). Five more empty ones are named after their onl
 (`game_frame_empty`), and five that nothing calls after the bits of the viewport they set
 (`view_set_bit_5`). The variables in memory have names, and so have the tables, numbers and
 variables inside the program that code reads, and the places in the 2D graphics that it draws;
-`variables.txt` says what each holds. 54 keep their address (`D_58FDB7`): 40 that code touches
-without showing what they are for, nearly all written and never read, and 14 tables that nothing
-points to. Each has a row that says what is known. The places in the assembly that tables or other routines jump to have names
+`variables.txt` says what each holds. For 54 nothing shows what they are for: 40 that code
+touches, nearly all written and never read, and 14 tables that nothing points to. Their names
+say only what can be seen (`game_main_written_only_1`, `unused_after_pol_num_low`), and each has
+a row that says what is known. The places in the assembly that tables or other routines jump to have names
 too, the states of the game after the program's own words for them (`state_ready_int`).
 The texts, and what only other tables point to, are named by rule: from the table that points to
 them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_text`; WAVES.md,

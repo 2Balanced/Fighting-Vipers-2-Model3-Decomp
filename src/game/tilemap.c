@@ -66,7 +66,7 @@ int layer_2_requested = 0;
 
 int tile_reg_08 = 0;
 
-int D_274648[] = {0, 0, 0};
+int unused_after_tile_reg_08[] = {0, 0, 0};
 
 int layer_priority = 0;
 

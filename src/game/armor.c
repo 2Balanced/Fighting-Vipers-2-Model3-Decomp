@@ -21,7 +21,7 @@ typedef struct {
     short *models2;                     /* 0x4 the same for the other side */
 } Burst;
 
-extern unsigned char match_no, round_end, survival_mode, D_5817FF, sko_state;
+extern unsigned char match_no, round_end, survival_mode, player_reset_armor_written_only, sko_state;
 extern Chara *chara_records[];
 extern int rounds_to_win, game_timer, main_mode_mask, debug_switches;
 extern float stage_gravity, coma_step, stage_x, cage_height;
@@ -122,7 +122,7 @@ reset:
     g->burst = 0;
     g->flag = g->flag & ~2;
     player_set_armor_values();
-    D_5817FF = 0;
+    player_reset_armor_written_only = 0;
     armor_clear_pieces(0x18, g->pieces, armor_starts[g->chara]);
 }
 
@@ -448,7 +448,7 @@ void armor_throw_pieces(void)
 
    No code and no table points here. */
 
-const int D_B21D0[] = {0, 0};
+const int unused_zero_pair[] = {0, 0};
 
 /* Pieces still in the air are put on the ground; in the survival mode they are gone at once. Three
    details are what the bytes require. The flags are read once into a local: CSE forgets every value

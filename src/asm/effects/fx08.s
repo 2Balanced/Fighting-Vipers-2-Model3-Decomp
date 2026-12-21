@@ -34,7 +34,7 @@ func    fx08_init
     stwu    r3, 4(r29)
     bdnz    .L_27930
     li      r3, 0
-    putb    r3, D_5817FB
+    putb    r3, written_only_after_fx_object_count
     puth    r3, fx08_side_angle_1
     puth    r3, fx08_side_angle_2
     putw    r3, knocked_pieces

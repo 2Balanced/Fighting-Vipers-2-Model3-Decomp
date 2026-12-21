@@ -37,7 +37,7 @@ func    fx14_init
     getf    f2, fx14_init_0_000026          # 2.6e-05
     getf    f3, fx14_fade_step              # 0.025
     putf    f4, fx14_fog_density
-    putf    f2, D_581834
+    putf    f2, fx14_written_only
     putf    f1, sko_picture_fade
     putf    f3, sko_picture_fade_step
     li      r3, 0
@@ -90,7 +90,7 @@ func    fx14_move
     putw    r3, fog_g
     putw    r3, fog_b
     putf    f4, fx14_fog_density
-    putf    f2, D_581834
+    putf    f2, fx14_written_only
     putf    f1, sko_picture_fade
     putf    f1, fog_density
     putf    f1, fog_offset

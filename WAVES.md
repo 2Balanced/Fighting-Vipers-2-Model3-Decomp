@@ -961,3 +961,15 @@ each in the order of the files; the middle one holds the static variables, which
 functions that use one to one file (28 more places inside files ruled out, 6 borders with fewer
 places), and the order of the others is a soft sign for 4 borders. 7 decided, 6 needed, 10 with
 soft signs, 32 by subject. No file changed.
+
+## The last address names of the data (2026-12-21)
+
+The 54 variables and tables that kept an address have names by rule now, from what can be seen
+and nothing else: `unused_<what it holds>` or `unused_after_<name>` for what nothing reads,
+`<routine>_written_only` for a variable only that routine or state of the game writes, `written_only_after_<name>`
+where several write it, `..._never_written_<n>` for one that is read and never written, and
+`<routine>_always_<value>`. Two are named by what they hold and change (`undrawn_hit_words`,
+`b1A78_when_mirrored`). The rules stand in the header of `config/fvipers2/variables.txt`, the
+list of old and new names in RESEARCH.md. The sections above keep the names of their time.
+Declaration lines that grew past 110 columns were cut in two, in the same order. 14 unused moves
+and 10 empty functions are the names made of an address that are left.

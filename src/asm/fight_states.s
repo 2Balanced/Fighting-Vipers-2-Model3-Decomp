@@ -37,10 +37,10 @@ func    fight_states_after_round
     bl      copy_word_block
     bl      replay_find_range
     li      r3, 0
-    putb    r3, D_581504
-    putb    r3, D_581507
+    putb    r3, fight_states_after_round_written_only_1
+    putb    r3, fight_states_after_round_written_only_2
     putb    r3, no_replay
-    putb    r3, D_5816E0
+    putb    r3, fight_states_after_round_written_only_3
     getb    r3, round_winner
     cmplwi  r3, 2
     bne     .L_D794
@@ -264,8 +264,8 @@ entry   state_next_prog_sel                 # fight state 19: NEXT_PROG_SEL
     getb    r3, coin_setting_no
     cmpwi   r3, 27
     beq     .L_DC88
-    getb    r3, D_581691
-    getb    r4, D_581693
+    getb    r3, compared_never_written_1
+    getb    r4, compared_never_written_2
     cmplw   r3, r4
     bne     .L_DCF8
 .L_DC88:

@@ -14,7 +14,8 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern float sink_speed_back, D_274FF4, sink_kao_max, sink_mune_max, sink_te_max, sink_asi_max;
+extern float sink_speed_back, unused_after_sink_speed_back, sink_kao_max, sink_mune_max, sink_te_max;
+extern float sink_asi_max;
 extern float test_model_x, test_model_y, test_model_z;
 extern unsigned char children_1[], children_2_42[], children_3[], children_4_41[], children_5[];
 extern unsigned char children_6_11_26[], children_7[], children_8[], children_9_10[], children_12_22[];

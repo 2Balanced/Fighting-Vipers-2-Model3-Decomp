@@ -25,7 +25,8 @@ typedef struct {
 } Piece;                                /* 0x8 */
 
 extern unsigned char stage_no, who_plays, drawing_view_2, main_mode, sub_mode, round_no;
-extern int arena_view_bits, vblank_count, knocked_pieces, D_279BEC[], ground_clip_1[][7], sub_mode_mask;
+extern int arena_view_bits, vblank_count, knocked_pieces, unused_after_tower_view_boxes[], ground_clip_1[][7];
+extern int sub_mode_mask;
 extern int debug_switches;
 extern float arena_scale, stage_x, cage_height, museum_light, scratch_mtx[12], view_window_left;
 extern float view_window_top, view_window_right, view_window_bottom;
@@ -1063,7 +1064,7 @@ void draw_helicopter(float x, float y, float z, short a, short b)
 
    No code and no table points here. */
 
-const float D_B1F68[] = {-0.3333, -0.3032, 0.8927, 0.4745, 0.9059, 0.0078};
+const float unused_vec3_pair[] = {-0.3333, -0.3032, 0.8927, 0.4745, 0.9059, 0.0078};
 
 /* The columns outside the ring of the stage ROOM_00, some of them broken: a model at two of the walls
    and one at each corner, when the camera sees them. */

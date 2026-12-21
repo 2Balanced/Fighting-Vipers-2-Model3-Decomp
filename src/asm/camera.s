@@ -94,8 +94,8 @@ func    camera
     putf    f3, swing_light_z_vec
     putf    f4, swing_light_ambi
     putf    f5, swing_light_intensity
-    putf    f6, D_581814
-    putf    f6, D_581818
+    putf    f6, camera_written_only_1
+    putf    f6, camera_written_only_2
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_1(0)
     getf    f3, cam_test_aim_z_start        # 2.0

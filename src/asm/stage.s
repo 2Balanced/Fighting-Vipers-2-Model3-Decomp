@@ -108,7 +108,7 @@ func    load_stage_record
     lwz     r3, 0(r16)
     putw    r3, stage_flags
     li      r3, 0
-    putw    r3, D_581710
+    putw    r3, load_stage_record_written_only
     lfs     f1, 0x34(r16)
     lfs     f2, 0x30(r16)
     lfs     f3, 0x38(r16)

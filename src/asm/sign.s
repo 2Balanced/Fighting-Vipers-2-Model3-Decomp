@@ -105,14 +105,14 @@ func    sign_build_message_queue
     bl      sign_queue_add
     li      r21, 168
     bl      sign_queue_add
-    # Flag 21: two random digits for player 1 in every fourth frame; once D_5816A6 is set, the
-    # digits of D_5816B8, and the flag goes.
+    # Flag 21: two random digits for player 1 in every fourth frame; once sign_queue_never_written_1
+    # is set, the digits of sign_queue_never_written_2, and the flag goes.
 .L_12FA8:
     btst    r18, 21
     beq     .L_13030
     bl      rand_next
     andi.   r6, r3, 0xFF
-    getb    r26, D_5816A6
+    getb    r26, sign_queue_never_written_1
     cmpwi   r26, 255
     bne     .L_12FDC
     getw    r3, frame_count
@@ -121,7 +121,7 @@ func    sign_build_message_queue
     b       .L_13030
 .L_12FDC:
     rlwinm  r18, r18, 0, ~0x200000
-    getb    r6, D_5816B8
+    getb    r6, sign_queue_never_written_2
     li      r5, 17
     divw    r7, r6, r5
     mullw   r0, r7, r5
@@ -147,7 +147,7 @@ func    sign_build_message_queue
     beq     .L_130BC
     bl      rand_next
     andi.   r6, r3, 0xFF
-    getb    r26, D_5816A6
+    getb    r26, sign_queue_never_written_1
     cmpwi   r26, 255
     bne     .L_13064
     getw    r3, frame_count
@@ -156,7 +156,7 @@ func    sign_build_message_queue
     b       .L_130BC
 .L_13064:
     rlwinm  r18, r18, 0, ~0x100000
-    getb    r6, D_5816B8
+    getb    r6, sign_queue_never_written_2
     li      r5, 17
     divw    r7, r6, r5
     mullw   r0, r7, r5

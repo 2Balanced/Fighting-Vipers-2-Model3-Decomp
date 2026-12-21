@@ -213,7 +213,7 @@ func    draw_lost_test_screen_3
     return
 
 # Even numbers from 74 to 88, then words of these screens without labels. Nothing points here.
-table   D_1190C
+table   unused_test_nos_and_words
     .byte   74, 76, 78, 80, 82, 84, 86, 88
     .asciz  "SELECT WITH SERVICE BUTTON   "
     .asciz  "  AND PRESS TEST BUTTON      "

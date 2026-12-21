@@ -185,7 +185,7 @@ entry   state_adv_int                       # state 2: ADV_INT
     putw    r3, vs_match_count
     bl      entry_reset
     li      r3, 2
-    putb    r3, D_5816D7
+    putb    r3, state_adv_int_written_only
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play
     li      r3, 0
@@ -458,8 +458,8 @@ entry   state_adv_replay_int                # attract state 9: ADV_REPLAY_INT
     obj_start cpu0_ptr, cpu0
     obj_start cpu1_ptr, cpu1
     obj_start osage_ptr, osage
-    setb    D_58149F, 0
-    seth    D_5816D4, 0
+    setb    state_adv_replay_int_written_only_1, 0
+    seth    state_adv_replay_int_written_only_2, 0
     getw    r3, adv_frame
     putw    r3, mode_timer
     getw    r3, effect_ptr
@@ -521,7 +521,7 @@ entry   state_sel_int                       # state 4: SEL_INT
     getw    r5, coli_ptr
     li      r3, 0
     stw     r3, 0xC0(r5)
-    putb    r3, D_5817FB
+    putb    r3, written_only_after_fx_object_count
     getw    r5, camera_ptr
     lfs     f1, FLT_0(0)
     stfs    f1, 0xA0(r5)
@@ -700,7 +700,7 @@ entry   state_decide_dsp                    # selection state 5: DECIDE_DSP
     # GAME_INT: note who plays (who_plays), count the match in the book-keeping
 entry   state_game_int                      # state 6: GAME_INT
     li      r3, 0
-    putb    r3, D_581697
+    putb    r3, game_main_written_only_4
     bl      note_who_plays
     bl      count_game
     setb    sub_mode_request, 0
@@ -742,7 +742,7 @@ entry   state_round_mask_int                # fight state 0: ROUND_MASK_INT
     getw    r5, coli_ptr
     li      r3, 0
     stw     r3, 0xC0(r5)
-    putb    r3, D_5817FB
+    putb    r3, written_only_after_fx_object_count
     putb    r3, sko_state
     li32    r3, sd_SE_OFF
     bl      sound_play_game
@@ -850,8 +850,8 @@ entry   state_round_int                     # fight state 4: ROUND_INT
     li      r3, 0
     putb    r3, rounds_won_1
     putb    r3, rounds_won_2
-    putb    r3, D_581462
-    putb    r3, D_581463
+    putb    r3, state_round_int_written_only_1
+    putb    r3, state_round_int_written_only_2
     putw    r3, match_time
     bl      clear_round_results
     getw    r14, player0_ptr
@@ -889,7 +889,7 @@ entry   state_set_int                       # fight state 6: SET_INT
     putb    r3, short_replay_like_sko
     putb    r3, light_flash_asked
     putb    r3, sko_image_on
-    putw    r3, D_27492C
+    putw    r3, state_set_int_written_only
     li      r3, 1
     putb    r3, half_frame_poses
     lfs     f1, FLT_1(0)
@@ -1165,7 +1165,7 @@ entry   state_judge                         # fight state 13: JUDGE
     getb    r18, champion
     li      r3, 0
     putb    r3, cpu_match_over
-    setb    D_58FDB7, 3
+    setb    state_judge_always_3, 3
     getb    r21, rounds_won_1
     getb    r20, rounds_won_2
     putb    r21, rounds_won_before_1

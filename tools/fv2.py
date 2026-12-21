@@ -178,7 +178,7 @@ def read_variables(path=None):
 
 def read_names():
     """{name: address} of everything in symbols.txt and variables.txt. A table in the code
-    (pmg_axes_mtx, D_1190C) is in both: a unit of symbols.txt and a row of the list, at one address."""
+    (pmg_axes_mtx, unused_test_nos_and_words) is in both: a unit of symbols.txt and a row of the list, at one address."""
     out = {v.name: v.addr for v in read_variables()}
     for s in read_symbols():
         if s.name in out and out[s.name] != s.addr:

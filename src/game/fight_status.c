@@ -58,17 +58,23 @@ typedef struct {
     unsigned short y;
 } Place;
 
-extern unsigned char D_279634, D_279633, D_279636, D_279635, who_plays, champion, survival_mode;
+extern unsigned char fight_status_reset_written_only_5, fight_status_reset_written_only_4;
+extern unsigned char fight_status_reset_written_only_7, fight_status_reset_written_only_6, who_plays;
+extern unsigned char champion, survival_mode;
 extern unsigned char round_timer_blink, sudden_death_noted, super_ko_option, round_winner, rounds_won_1;
 extern unsigned char rounds_won_2, round_no, round_results[], chute_type, continue_blink, match_no;
-extern unsigned char streak_line_text, round_end, match_winner, D_279632, join_line_text, main_mode;
+extern unsigned char streak_line_text, round_end, match_winner, set_view_for_model_written_only;
+extern unsigned char join_line_text, main_mode;
 extern unsigned char sub_mode, adv_page, sko_state, over_colors_loaded, name_colors_loaded;
 extern unsigned char shake_stick_steps[], course_ways[], stage_no, sko_glow_step, rounds_won_before_1;
-extern unsigned char rounds_won_before_2, D_58FDB7, picture_fade_kind, flicker_colors_step, cr_rate;
+extern unsigned char rounds_won_before_2, state_judge_always_3, picture_fade_kind, flicker_colors_step;
+extern unsigned char cr_rate;
 extern unsigned char credit_remain1, credit_remain2, slide_lines_state, credit1, credit2, country;
-extern unsigned char D_279652, ending_colors_state, ending_colors_step, bonus_stg_flag, entry_players;
+extern unsigned char wait_ending_colors_written_only, ending_colors_state, ending_colors_step, bonus_stg_flag;
+extern unsigned char entry_players;
 extern unsigned char smooth_paused;
-extern short D_27962A, armor_glow_step, D_27962E, D_27962C, super_ko_glow_step, light_yang, light_xang;
+extern short fight_status_reset_written_only_1, armor_glow_step, fight_status_reset_written_only_3;
+extern short fight_status_reset_written_only_2, super_ko_glow_step, light_yang, light_xang;
 extern unsigned short tiles_body_left_0[], tiles_body_left_1[], tiles_body_left_2[], tiles_body_left_3[];
 extern unsigned short tiles_body_left_4[], tiles_body_left_5[], tiles_body_left_6[], tiles_body_left_7[];
 extern unsigned short tiles_body_left_8[], tiles_body_left_9[], tiles_body_left_10[], tiles_body_right_0[];
@@ -383,14 +389,14 @@ void fight_status_reset(void)
     load_tile_colors(body_figure_colors, 2);
     load_tile_colors(body_figure_colors, 3);
     load_tile_colors(body_figure_colors, 4);
-    D_279634 = 0;
-    D_279633 = 0;
-    D_27962A = 0;
+    fight_status_reset_written_only_5 = 0;
+    fight_status_reset_written_only_4 = 0;
+    fight_status_reset_written_only_1 = 0;
     armor_glow_step = 0;
-    D_279636 = 0;
-    D_279635 = 0;
-    D_27962E = 0;
-    D_27962C = 0;
+    fight_status_reset_written_only_7 = 0;
+    fight_status_reset_written_only_6 = 0;
+    fight_status_reset_written_only_3 = 0;
+    fight_status_reset_written_only_2 = 0;
     super_ko_glow_step = 0;
 }
 
@@ -1012,7 +1018,7 @@ void set_view_for_model(void)
     f1 = 1.0f;
     f2 = 1.0f;
     f3 = 0.8f;
-    D_279632 = 0;
+    set_view_for_model_written_only = 0;
     o->pos.y = d;
     o->pos.z = e;
     o->xang = 0;
@@ -2073,12 +2079,12 @@ void draw_super_ko_judgement(void)
         if (t > 0xE0)
             return;
         if (t > 0x80 && t <= 0xE0) {
-            if (super_ko_option == 0 || D_58FDB7 == 1)
+            if (super_ko_option == 0 || state_judge_always_3 == 1)
                 draw_tiles(tiles_judge_ko, 8, 0xC, 0x15, 0);
             else
                 draw_picture(0x9D, 8, 0x12, 0);
         } else if (t > 1 && t <= 0x80) {
-            if (super_ko_option != 0 && D_58FDB7 != 1) {
+            if (super_ko_option != 0 && state_judge_always_3 != 1) {
                 if (round_winner == 0)
                     n = rounds_won_before_1;
                 else
@@ -2791,7 +2797,7 @@ void wait_ending_colors(void)
         tile_colors_requested = 0;
         ending_colors_state = 0;
         ending_colors_step = 0;
-        D_279652 = 0xF;
+        wait_ending_colors_written_only = 0xF;
         mode_timer = 0;
     }
 }
@@ -2989,18 +2995,19 @@ unsigned short round_glow_step_2 = 0x0000;
 
 short armor_glow_step = 0;
 
-short D_27962A = 0;
+short fight_status_reset_written_only_1 = 0;
 
-short D_27962C = 0;
+short fight_status_reset_written_only_2 = 0;
 
-short D_27962E = 0;
+short fight_status_reset_written_only_3 = 0;
 
 short super_ko_glow_step = 0;
 
-unsigned char D_279632 = 0;
+unsigned char set_view_for_model_written_only = 0;
 
 /* fight_status_reset clears these, nothing reads them. */
-unsigned char D_279633 = 0, D_279634 = 0, D_279635 = 0, D_279636 = 0;
+unsigned char fight_status_reset_written_only_4 = 0, fight_status_reset_written_only_5 = 0;
+unsigned char fight_status_reset_written_only_6 = 0, fight_status_reset_written_only_7 = 0;
 
 unsigned char shake_stick_steps[2] = {0};
 
@@ -3039,7 +3046,7 @@ unsigned char ending_colors_step = 0;
 
 /* Which picture of a moving sign is shown */
 
-unsigned char D_279652 = 15;
+unsigned char wait_ending_colors_written_only = 15;
 
 unsigned char sko_glow_step = 0;
 

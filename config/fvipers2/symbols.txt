@@ -424,7 +424,7 @@
 0x011594  func   draw_lost_test_screen_2
 0x0116E8  func   draw_coin_settings_labels
 0x011868  func   draw_lost_test_screen_3
-0x01190C  data   D_1190C    # split 2026-12-19: table in the code
+0x01190C  data   unused_test_nos_and_words    # split 2026-12-19: table in the code
 0x0119E0  func   check_abs_gt_5
 0x011A00  func   store_two_floats
 0x011A3C  func   store_three_floats

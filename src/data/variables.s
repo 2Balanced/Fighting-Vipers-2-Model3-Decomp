@@ -106,7 +106,7 @@ entry   country
 entry   vs_finish
     .space  4
 
-entry   D_12055C
+entry   unused_after_bookkeep_assignment
     .2byte  8192, 0
 
 # The memory clear_ram clears, from jtag_mask_none up to dma_buffer. clear_ram has both bounds in its

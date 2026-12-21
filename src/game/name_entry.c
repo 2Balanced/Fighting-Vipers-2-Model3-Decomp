@@ -74,7 +74,7 @@ void name_entry_done(void);
 void name_entry_save(void);
 int name_is_rude(void);
 
-int D_279BEC[] = {0x8000000, 0x9000000, 0xA000000, 0xB000000};
+int unused_after_tower_view_boxes[] = {0x8000000, 0x9000000, 0xA000000, 0xB000000};
 
 /* The models of the letters that turn, in the order of letter_pictures. */
 const TurningLetter letter_models[] = {

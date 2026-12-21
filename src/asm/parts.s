@@ -1610,7 +1610,7 @@ func    osage_move_anchor
     mr      r27, r28
 .L_233F0:
     addi    r28, r28, 24
-    addr    r30, D_1250D8
+    addr    r30, unused_osage_pieces
     lwz     r17, 0xC(r1)
     lwz     r16, 8(r1)
     lwz     r0, 4(r1)
@@ -1970,7 +1970,7 @@ func    osage_keep_out
     push    r18, r19, r20, r21
     pushf   f12, f13, f14, f15
     bl      mtx_push
-    addr    r21, D_124E9C
+    addr    r21, unused_osage_solids
     addi    r17, r27, 24
     addr    r16, osage_keep_out_routines
 .L_239D8:
@@ -2163,7 +2163,7 @@ func    osage_draw_solids
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     push    r18, r19, r20, r21
-    addr    r21, D_124E9C
+    addr    r21, unused_osage_solids
     addr    r16, osage_draw_solid_routines
 .L_23CFC:
     lwz     r4, 0(r28)
@@ -2821,9 +2821,9 @@ entry   osage_pieces_2
     .space  5404
 
 # Used by osage_keep_out, osage_draw_solids.
-entry   D_124E9C
+entry   unused_osage_solids
     .space  572
 
 # Used by osage_move_anchor.
-entry   D_1250D8
+entry   unused_osage_pieces
     .space  444

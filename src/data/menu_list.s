@@ -257,5 +257,5 @@ entry   color_0_words
 entry   pol_num_low
     .space  4
 
-entry   D_7AAD0
+entry   unused_after_pol_num_low
     .4byte  16

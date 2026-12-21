@@ -55,7 +55,7 @@ int billboard_reset(void);
 void billboard_clear_wins(int x);
 void billboard_lamp_off(int x);
 
-unsigned int D_293A94[] = {0x10000000, 0x1C000000};
+unsigned int unused_after_demo_scenes[] = {0x10000000, 0x1C000000};
 
 unsigned char billboard_request = 0;
 

@@ -380,7 +380,7 @@ typedef struct Player {
     unsigned char strength;             /* 0x1A76 how hard the blow is (strength_effects) */
     unsigned char nChoices;             /* 0x1A77 */
     unsigned char b1A78;                /* 0x1A78 a number that a mirrored fighter exchanges for the one of
-                                           the other side (D_7AC38); nothing sets it */
+                                           the other side (b1A78_when_mirrored); nothing sets it */
     char pad1A79[0x1A7A - 0x1A79];
     unsigned char wall_no;              /* 0x1A7A the wall a wall jump turns to */
     unsigned char attk_limbs;           /* 0x1A7B the limbs that strike, 1 and 2 the arms, 4 and 8 the legs

@@ -929,7 +929,7 @@ entry   int_step
 entry   float_step
     .float  20.0
 
-entry   D_11573C
+entry   unused_after_float_step
     .space  8
 
 entry   win_config_font
