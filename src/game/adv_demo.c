@@ -786,8 +786,8 @@ void demo_draw_things(void)
 
 /* Film: draws the models that go with the fighter of the scene.
 
-   The braces around demo_obj_xpos are surely not the original's: no other form found gives its code in
-   a file that keeps r12, r14 and r15 for cur, g and g2, as this one does (MATCHING.md,
+   Its code depends on the whole file: on cur, g and g2 being declared, and on the prototypes of
+   mtx_turn_y and mtx_turn_x taking a short, as the other functions here need them (MATCHING.md,
    "Stand-ins"). */
 void demo_draw_fighter_things(void)
 {
@@ -801,7 +801,7 @@ void demo_draw_fighter_things(void)
         mtx_push();
         mtx_identity();
         if (board_switches & 1) {
-            mtx_translate((*p)->pos.x + ({ demo_obj_xpos; }), (*p)->pos.y + demo_obj_ypos,
+            mtx_translate((*p)->pos.x + demo_obj_xpos, (*p)->pos.y + demo_obj_ypos,
                           (*p)->pos.z + demo_obj_zpos);
             mtx_turn_z((*p)->zang + demo_obj_xang);
             mtx_turn_y((*p)->yang + demo_obj_yang);

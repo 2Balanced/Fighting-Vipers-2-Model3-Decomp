@@ -47,10 +47,11 @@ and `g2` (r15) at its top, whether its functions use them or not, as the header 
 file of the original included must have. Each one left out changes the hoisting threshold
 of every loop (see Loops), and r12 left out lets the compiler use it. All 1,124 functions
 give their code with the three declared. Sixteen of the 56 files hold functions that need
-each of the three; for demo_draw_fighter_things, which seemed to need r12 free, a form
-was found that does not (see Stand-ins). No file has a `FLAGS` line, and no flag reserves
-r12 any more. A draft of one function alone must declare all three too, or be compiled
-with `-ffixed-12` if it does not use `cur` (tools/wave.py does that for its drafts).
+each of the three; demo_draw_fighter_things, which seemed to need r12 free, needs the
+three as well once its calls have the file's prototypes (see Stand-ins). No file has a
+`FLAGS` line, and no flag reserves r12 any more. A draft of one function alone must declare
+all three too, or be compiled with `-ffixed-12` if it does not use `cur` (tools/wave.py does
+that for its drafts).
 
 That is why the headers in `include/` hold structures only. Which register variables and
 prototypes a file sees changes its code, so every file declares its own. The same function
@@ -465,7 +466,7 @@ passes delete anything.
 
 ## Stand-ins
 
-Five functions hold a test that does nothing, and one a pair of braces. The original had *some* test there:
+Five functions hold a test that does nothing. The original had *some* test there:
 its effect on registers or copies is visible, but flow or cross-jumping removed
 the test itself, so what it asked can't be read any more. Each is marked in its
 file.
@@ -477,7 +478,6 @@ file.
 | act_thrown_kind | two values swap f0/f11 because one is live past its block | the macro `EASE_IN()` in both arms of `if (coma_step != x)` |
 | draw_join_line | `if/else` with constants keeps its branches | `c = 2;` in one arm, never read |
 | draw_select_credits | `mr r11,r30` copies a register that is known to be 0 | `side` set by a test and set again below |
-| demo_draw_fighter_things | the address of demo_obj_xpos is not hoisted out of the loop, as it is in every plain form once `cur`, `g` and `g2` are declared | `(*p)->pos.x + ({ demo_obj_xpos; })`, a statement expression around the variable |
 
 How to make one: an `if` with the same code in both arms is merged after register
 allocation and the test deleted with it, if it only uses values that are in
@@ -485,20 +485,31 @@ registers anyway. An `if / else if` that sets a variable nobody reads loses its
 assignments in `flow` and its jumps at the end, and until then its labels stop
 cse. A single `if` is not enough for that: it is turned into arithmetic or skipped.
 
-demo_draw_fighter_things is another kind: its form is surely not the original's. Alone, the
-function matched only with none of the three register variables declared, by a `FLAGS` line
-that freed r12. The loop pass moves the address of demo_obj_xpos out of the loop when
-threshold x savings x lifetime >= the instructions in the loop; the threshold is 57 with no
-register variable and 54 with `cur`, `g` and `g2`, the loop has 114 instructions (110 with one
-call of mtx_scale behind the `if`), and the lifetime is 2. So with the three declared, as its
-file has them (demo_start and demo_swap_fighters need them), the address moves out, which the
-original does not do: the loop would have to be 108 instructions long, or the lifetime 3.
-A statement expression around the variable, `(*p)->pos.x + ({ demo_obj_xpos; })`, leaves a
-note between the address and its use, which counts for the lifetime; it gives the original's
-114 words with any choice of the three registers. Tried without it, and none matched: one
-call behind the if/else; the product in place; the sums' operands swapped, for x and for all
-three; the sums in locals first; the loop as `for` and as `do`; the switch test as `!= 0`
-and as a bit-field; a comma, a `?:`, `*&` and an inline function around the variable; a
-statement expression around the field, around the call and around all three variables; and
-tools/permute.py for 1,200 seconds on two forms (741,143 compiles). What the original had
-there is not known.
+demo_draw_fighter_things had a stand-in until 2026-12-21, and needs none: a case of a
+function whose code depends on declarations it does not seem to care about. The loop pass
+moves an address out of a loop when threshold x savings x lifetime >= the instructions in
+the loop. The threshold is 57 with no register variable and 54 with `cur`, `g` and `g2`, and
+goes down by 3 with each address moved. The original moves the address of demo_obj_xpos and
+no other; each has a lifetime of 2.
+- With `mtx_turn_y(int)` and `mtx_turn_x(int)` in sight the loop has 114 instructions: with
+  no register variable the first address goes out (114 >= 114) and no second (108), which
+  is the original's code; with the three declared none goes (108 < 114). That is how the
+  function stood as a file of its own, and why it seemed to need r12 free.
+- With `mtx_turn_y(short)` and `mtx_turn_x(short)`, as demo_set_light in the same file needs
+  them, the loop is three instructions shorter for each of the two before the passes join
+  them: it has 108. Now the three declared give the original's code (108 >= 108, then 102 < 108),
+  and no register variable moves two addresses out.
+So the plain form `(*p)->pos.x + demo_obj_xpos` is right, in its file and only there; alone
+with other prototypes it is not. The stand-in was a statement expression around the variable,
+`({ demo_obj_xpos; })`: its block leaves a NOTE_INSN_BLOCK_END between the address and its
+use, the lifetime is 3, and the address goes out with any threshold.
+
+What the loop pass counts, for the next case like it:
+- *Instructions in the loop* are the real ones (insn, jump, call), as the `.loop` dump says
+  ("108 real insns"), before combine: a conversion of an argument that later disappears into
+  a load still counts. So the types in a prototype change what is hoisted.
+- *Lifetime* is counted in places that include every note but the line notes: the notes of
+  a block with declarations (begin and end), of a loop (begin, continue, end), and of a
+  deleted instruction. Without `-g` there are no line notes at all.
+- When a loop hoists one address too many or too few, read the `.loop` dump (`-dL`) of the
+  function *in its file* first, and check the prototypes of the calls in the loop.

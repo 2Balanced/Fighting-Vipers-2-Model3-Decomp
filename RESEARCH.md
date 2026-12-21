@@ -207,9 +207,10 @@ places between two functions. The names of the files are ours.
   that way, 16 files hold functions that need each of the three, and the count of free registers
   decides what the loop pass hoists. So the original's files all included one header with the
   three. The flag `-ffixed-12`, which had stood in for it, is gone; no file has a `FLAGS` line.
-- *demo_draw_fighter_things* was the one function that seemed to need r12 free. It is in the file
-  in a form that gives its code with the three declared, a statement expression around one
-  variable: a stand-in, surely not the original (MATCHING.md, "Stand-ins", with what was tried).
+- *demo_draw_fighter_things* was the one function that seemed to need r12 free. It does not: with
+  the file's prototypes for `mtx_turn_y` and `mtx_turn_x` (a `short`, as `demo_set_light` in
+  the same file needs) its plain form gives the code with the three declared, and with none declared it
+  does not. A stand-in that had held its place until 2026-12-21 is gone (MATCHING.md, "Stand-ins").
 - *One declaration for each name.* The functions of the files had declared 549 names in two or
   more ways while each was matched alone. A search tried, for each, every declaration in use
   and kept one only when the file still gave the image; 542 came out that way, 7 by hand. Most
@@ -246,7 +247,7 @@ them shared an old file, with a build of the whole image after each. All 1,124 f
 their code alone, cut out of their file by `tools/funcs.py`.
 
 **What stays open.** The 36 borders by subject and the 6 with soft signs; the files' names; the
-76 names behind a cast and the stand-in; and 532 bytes of constants and 70 of data that no rule
+76 names behind a cast; and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
 ### The older revision

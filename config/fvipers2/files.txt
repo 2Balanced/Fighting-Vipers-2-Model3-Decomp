@@ -51,7 +51,7 @@
 #          function body, as draw_model_if_visible has
 #   regs   cur (r12), g (r14) and g2 (r15) are declared for the whole file, and each takes a register from
 #          the loops' count. Every file of src/game/ declares all three, and every function gives its code
-#          so; only demo_draw_fighter_things needed another form for it (a stand-in, see adv_demo)
+#          so. demo_draw_fighter_things gives it only so, and only with its file's prototypes (see adv_demo)
 #   extern a variable or table lies in one file and only another file's code uses it: the placement
 #          avoids it where the order allows (69 are left, not listed per border)
 #
@@ -1593,7 +1593,7 @@ file adv_demo  (22 functions)
   how    rodata: rule 28, use 52, place 80; data: rule 788, use 3,768, place 4
   bss    30 variables 5809E0-581A08, 16 more shared with other files
   from   demo.c (part; rule 788, use 3,800, place 80: no code uses it), light_pulse.c (part; place: no code uses it)
-  has    demo_draw_fighter_things writes its first sum as (*p)->pos.x + ({ demo_obj_xpos; }): a stand-in, no likely original. The plain form gives the image only with none of r12, r14 and r15 declared, and the file declares all three (demo_start, demo_swap_fighters need them)
+  has    demo_draw_fighter_things gives the image only with r12, r14 and r15 declared and with mtx_turn_y and mtx_turn_x taking a short; demo_start and demo_swap_fighters need the registers and demo_set_light the prototypes. Alone, with int, it gave the image only with none declared
   tied   demo_set_motion .. demo_set_light: round: adv_demo ends at B428C and is aligned to 8: rounded up, its block reaches B4290, but adv_demo@demo_title starts at B428C
   72DA0 demo_init
   72E50 demo_step
