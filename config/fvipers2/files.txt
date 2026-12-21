@@ -13,12 +13,26 @@
 # wherever one of the rules below applies. Elsewhere only the subject does: the names of the files and
 # most of their borders are a reading, not a finding.
 #
+# The variables in memory lie in three stretches, each in the order of the files: the large ones
+# (0x300000-0x5809EC, each over 8 bytes), the static ones (0x5809EC-0x580BBC: all 48 are used by one
+# file's code and by no assembly) and the small ones (0x580BBC-0x580E28); the assembly half's follow.
+# So the linker gave out the variables without a first value file by file, as it met them, and kept
+# those of up to 8 bytes apart; a file's static variables were its own block between the two. Of the
+# 210 variables there that one C file alone uses, 204 lie in the order of the files (not so: three of
+# database's and one of main's among jtag's, of which 16 lie before database's, with those real3d
+# shares; two of player's after texture's, with the joints of the assembly half). The stretches have
+# no padding a border would explain; their holes are variables nothing uses any more (the older
+# revision uses the one at 0x580C74). They show the order, and what belongs together, but not
+# that two neighbours are two files: one file's variables would lie the same way if they were declared
+# in that order. That is the soft sign 'vars' below.
+#
 # 55 borders between the C files:
 #    7 decided: the rules allow exactly one place
 #    6 needed: there must be a border, the rules allow several places
-#    6 with soft signs only: one file is possible, but needs something unusual
-#   36 by subject only: the rules allow the two files to be one, and the border anywhere in a range
-# Inside the files the rules rule out a border at 174 of the 1,068 places between two functions.
+#   10 with soft signs only: one file is possible, but needs something unusual, or the variables in
+#      memory speak for two
+#   32 by subject only: the rules allow the two files to be one, and the border anywhere in a range
+# Inside the files the rules rule out a border at 202 of the 1,068 places between two functions.
 #
 # The build and the rounding. Today's assembler does not round a section's size up, so the build does
 # not leave the layout to it: each file's first lines give the address of its code (FUNC), its
@@ -43,6 +57,7 @@
 #   round  a file's constants or data end at a multiple of the file's own alignment: what follows can't
 #          start before that
 #   libc   the C library lies between
+#   static a static variable belongs to one file: no border between two functions that use it
 # Soft (one file is possible, with something unusual):
 #   gap    zero bytes that only a border explains (the alignment of the next file, or the rounding of the
 #          one before); without it they are a constant or variable nothing uses. This compiler does write
@@ -54,6 +69,12 @@
 #          so. demo_draw_fighter_things gives it only so, and only with its file's prototypes (see adv_demo)
 #   extern a variable or table lies in one file and only another file's code uses it: the placement
 #          avoids it where the order allows (69 are left, not listed per border)
+#   vars   in one stretch of the variables in memory, three or more that only the one file's code uses
+#          lie before three or more that only the other's uses, and in no stretch one of the second
+#          file's lies before one of the first's. Between two functions of one file that is so at 2 of
+#          36 places (texture before ramobj_clear_dma_list, and one that 'static' rules out), at the
+#          borders at 5 of 5. Of the 13 borders that are decided or needed only main | window has a
+#          variable on either side (one each, in order), so the sign rests on that comparison
 #
 # How a table or variable got its file:
 #   rule   a hard rule ties it (the code's own constants, a table's texts), or it lies between two such
@@ -83,6 +104,7 @@
 # tables NAME: a file of tables only, with the C files the rules would also allow it in
 # border A | B at FUNCTION: CLASS. The places the rules allow, and the evidence;
 #   before, after: what keeps the border from the place before the first one allowed, after the last
+#   static: the places the static variables rule out; against: a sign that speaks for one file
 
 file real3d  (12 functions)
   rodata 92D34-92D7C/4
@@ -451,11 +473,13 @@ file pad  (4 functions)
   data 274728-274750/4
   how    data: use 40
   bss    2 variables 5809EC-580A02, 1 more shared with other files
+  tied   pads_init .. pads_step: static: pad_repeat_1, pad_repeat_2 belong to one file only
   3F5FC pads_init
   3F68C pads_set_repeat
   3F6F4 pads_step
   3F774 pad_repeat
-border pad | player at players_init: subject only; the rules allow one file, or the border at any of 122 places (pads_set_repeat .. player_slide).
+border pad | player at players_init: subject only; the rules allow one file, or the border at any of 120 places (pad_repeat .. player_slide).
+  static pad_repeat_1: not at 2 places (pads_set_repeat .. pads_step)
 
 file player  (127 functions)
   rodata A13D8-A15DB/8  data 274750-2748E0/4
@@ -839,7 +863,9 @@ file debug_test  (50 functions)
   50D5C set_point_shown
   50D84 camera_test_open
   50DA4 camera_test_close
-border debug_test | motion at skeleton_animate: subject only; the rules allow one file, or the border at any of 95 places (model_test_close .. player_clear_give_way).
+border debug_test | motion at skeleton_animate: soft signs only; the rules allow one file, or the border at any of 95 places (model_test_close .. player_clear_give_way).
+  soft   vars: debug_test's 8 large variables lie before motion's 3; debug_test's 22 small variables lie before motion's 6; with it, 40 places (skeleton_animate .. motion_unpack_keys)
+  against extern: the node memories of both lie mixed in one block of the large variables (player_nodes_1, _2 and weapon_nodes_1, _2 of debug_test among moving_nodes_0 .. 7 and moving_object_0 .. 7 of motion and adv_demo): one file defines them all, so the other uses what it does not define
 
 file motion  (72 functions)
   rodata A2390-A2604/8  data 274D14-2750B8/4
@@ -970,6 +996,7 @@ file texture  (24 functions)
   56BF0 polygon_test_step
   56CCC send_test_models
 border texture | zanzou at zanzou: soft signs only; the rules allow one file, or the border at any of 34 places (texture_queue_clear .. find_area).
+  soft   vars: texture's 5 large variables lie before zanzou's 3; with it, 9 places (send_models .. zanzou)
   soft   proto: view_set_priority: with a prototype in polygon_test_step, without in player_draw_trails; with it, 8 places (send_test_models .. player_draw_trails)
 
 file zanzou  (11 functions)
@@ -988,7 +1015,8 @@ file zanzou  (11 functions)
   573F4 find_obstacle
   57448 find_breakable
   57494 find_area
-border zanzou | cloth at cloth0: subject only; the rules allow one file, or the border at any of 34 places (trail_start .. draw_shape_cylinder_z).
+border zanzou | cloth at cloth0: soft signs only; the rules allow one file, or the border at any of 34 places (trail_start .. draw_shape_cylinder_z).
+  soft   vars: zanzou's 3 large variables lie before cloth's 4; with it, 7 places (player_meet_obstacles .. player_load_cloth)
 
 file cloth  (24 functions)
   rodata B0EA8-B0EC4/4  data 2765C4-276B24/4
@@ -1134,7 +1162,8 @@ file entry  (20 functions)
   60774 entry_note_time
   60798 draw_select_credits
   60D34 entry_reset
-border entry | adv at adv_next_page: subject only; the rules allow one file, or the border at any of 23 places (entry_step .. draw_press_start).
+border entry | adv at adv_next_page: subject only; the rules allow one file, or the border at any of 15 places (entry_step .. draw_press_start).
+  static adv_page_time, ranking_kind, ranking_page_frame: not at 8 places (adv_draw_page .. adv_dim_light)
 
 file adv  (12 functions)
   rodata B1758-B188F/8  data 27969C-279724/4
@@ -1142,6 +1171,7 @@ file adv  (12 functions)
   bss    10 variables 580A21-580A40, 6 more shared with other files
   from   fighter_names.c (rule 64, use 130), rank_marks.c (part; use)
   tied   draw_time_ranking .. draw_victory_streaks: mid: adv@draw_best_times would start at B1804, but holds items aligned to 8
+  tied   adv_next_page .. adv_dim_light: static: adv_page_time, ranking_kind, ranking_page_frame, ranking_text belong to one file only
   60DB8 adv_next_page
   60E8C adv_draw_page
   60F40 ranking_next_page
@@ -1154,7 +1184,8 @@ file adv  (12 functions)
   61C70 draw_survival_records
   61F44 adv_dim_light
   620F0 draw_press_start
-border adv | cpu at cpu0: soft signs only; the rules allow one file, or the border at any of 63 places (adv_draw_page .. cpu_mirror_buttons).
+border adv | cpu at cpu0: soft signs only; the rules allow one file, or the border at any of 54 places (draw_press_start .. cpu_mirror_buttons).
+  static adv_page_time, ranking_kind, ranking_page_frame: not at 9 places (adv_draw_page .. adv_dim_light)
   soft   gap: 1 byte inside adv before cpu_levels_by_match at B1890 (cpu_levels, a table file before the merge), 0 explained when one file; a border explains them at 8 places (cpu0 .. cpu_look)
 
 file cpu  (53 functions)
@@ -1321,7 +1352,8 @@ file armor  (25 functions)
   69178 armor_draw_pieces
   69380 player_0_lose_armor
   693E8 armor_draw_burst
-border armor | name_entry at name_entry_check: subject only; the rules allow one file, or the border at any of 31 places (player_set_armor_values .. name_entry_draw).
+border armor | name_entry at name_entry_check: subject only; the rules allow one file, or the border at any of 19 places (player_set_armor_values .. name_entry_check).
+  static ranking_place: not at 12 places (name_entry_run .. name_entry_draw)
 
 file name_entry  (16 functions)
   rodata B2230-B2508/8  data 279BEC-279C04/4
@@ -1330,6 +1362,7 @@ file name_entry  (16 functions)
   from   letters.c (use), view_boxes.c (part; place: no code uses it)
   tied   name_cube_init .. name_cube_show: mid: name_entry@name_cube_input would start at B24B4, but holds items aligned to 8
   tied   name_cube_draw .. name_cube_done: round: name_entry ends at B24F4 and is aligned to 8: rounded up, its block reaches B24F8, but name_entry@name_cube_done starts at B24F4
+  tied   name_entry_check .. name_entry_draw: static: ranking_place, ranking_chara, ranking_entries, ranking_time and 11 more belong to one file only
   69574 name_entry_check
   696B8 name_entry_run
   69714 name_cube_init
@@ -1346,13 +1379,16 @@ file name_entry  (16 functions)
   6A974 name_entry_save
   6AB98 name_is_rude
   6AC34 name_entry_draw
-border name_entry | extra at cam_name_init: subject only; the rules allow one file, or the border at any of 28 places (name_entry_run .. turn_wheel).
+border name_entry | extra at cam_name_init: soft signs only; the rules allow one file, or the border at any of 16 places (cam_name_init .. turn_wheel).
+  static ranking_place: not at 12 places (name_entry_run .. name_entry_draw)
+  soft   vars: name_entry's 15 static variables lie before extra's 3; with it, only at cam_name_init
 
 file extra  (18 functions)
   rodata B2508-B25F0/8  data 279C04-279C06/2
   how    rodata: rule 228; data: use 2
   bss    3 variables 580B74-580B7A, 3 more shared with other files
   tied   cam_name_init .. cam_result_init: mid: extra@cam_name would start at B2514, but holds items aligned to 8
+  tied   cam_name_init .. cam_name: static: name_cam_distance, name_cam_angle, name_cam_step belong to one file only
   6AFE4 cam_name_init
   6B058 cam_name
   6B0EC cam_result_init
@@ -1481,6 +1517,8 @@ file bookkeeping  (12 functions)
   tied   draw_bookkeeping .. draw_bookkeeping_coins: order: .LC0 at B3D8C (bookkeeping) after .LC112 at B3D20 (bookkeeping@draw_bookkeeping_coins)
   tied   draw_bookkeeping_1p_times .. draw_bookkeeping_vs_times: cross: .LC1 at B3E38 is used by draw_bookkeeping_1p_times (bookkeeping), draw_bookkeeping_stages (bookkeeping@draw_bookkeeping_stages), draw_bookkeepi
   tied   draw_bookkeeping_clear .. draw_all_initialize: cross: .LC0 at B3F74 is used by draw_bookkeeping_clear (bookkeeping), draw_all_initialize (bookkeeping@draw_all_initialize)
+  tied   draw_bookkeeping_coins .. split_match_time: static: time_parts belongs to one file only
+  tied   open_bookkeeping_clear .. draw_all_initialize: static: completed_timer, clear_cursor belong to one file only
   6E8B8 draw_bookkeeping
   6EAA0 draw_bookkeeping_coins
   6EE50 draw_bookkeeping_1p_times
@@ -1493,7 +1531,8 @@ file bookkeeping  (12 functions)
   6F938 open_all_initialize
   6F960 draw_bookkeeping_clear
   6FAEC draw_all_initialize
-border bookkeeping | count at count_game: subject only; the rules allow one file, or the border at any of 20 places (draw_bookkeeping_1p_times .. count_vs_result).
+border bookkeeping | count at count_game: subject only; the rules allow one file, or the border at any of 14 places (open_bookkeeping_clear .. count_vs_result).
+  static time_parts, completed_timer: not at 6 places (draw_bookkeeping_1p_times .. draw_bookkeeping_clear)
   before order: .LC0 at B3D8C (bookkeeping) after .LC112 at B3D20 (count)
 
 file count  (13 functions)
@@ -1587,7 +1626,8 @@ file ending  (12 functions)
   72B7C ending_keep_match
   72C70 ending_take_match
   72D20 ending_copy_replay
-border ending | adv_demo at demo_init: subject only; the rules allow one file, or the border at any of 22 places (ending_step .. heli_info_step).
+border ending | adv_demo at demo_init: soft signs only; the rules allow one file, or the border at any of 22 places (ending_step .. heli_info_step).
+  soft   vars: ending's 3 large variables lie before adv_demo's 1; ending's 5 small variables lie before adv_demo's 27; with it, only at demo_init
 
 file adv_demo  (22 functions)
   rodata B41F0-B4294/8  data 2928C4-293A94/4

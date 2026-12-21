@@ -488,9 +488,10 @@ passes delete anything.
 
   Each of these is a sign that the two functions once saw different declarations, which one
   file does not allow: GCC 2.7.2 refuses a declaration inside a function that disagrees with
-  the file's ("conflicting types"). Those in window.c and name_entry.c would fit a border
-  between files that is not drawn (RESEARCH.md, "The files of the C half"); the one in cloth.c
-  lies between two functions that call `mtx_push()` plainly, and no border explains it.
+  the file's ("conflicting types"). That in window.c would fit a border between files
+  that is not drawn (RESEARCH.md, "The files of the C half"). The one in cloth.c lies between
+  two functions that call `mtx_push()` plainly, and name_letter_step is a static variable, which
+  one file alone can use: no border explains those two.
 
   Three more went on a third look (2026-12-21), each by a plain form:
   - `x >= 0 && x <= 1` of a signed number is one unsigned comparison, as `(unsigned)x <= 1`

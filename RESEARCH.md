@@ -196,10 +196,64 @@ file and a float once per function, and it puts a `crxor` before a call that has
 sight; the assembler of the time rounded each section of a file up to its alignment. So a text that
 appears twice, a constant out of order, a block that does not end on its alignment, and a call
 with a prototype before one without all say where a file ended. 7 borders are decided that way
-(one place fits), 6 more must exist somewhere in a range, 6 have only soft signs (zero bytes that
-a border would explain), and 36 are by subject alone: there the rules allow one file, or the
-border anywhere in a range. Inside the files the rules rule out a border at 174 of the 1,068
-places between two functions. The names of the files are ours.
+(one place fits), 6 more must exist somewhere in a range, 10 have only soft signs (zero bytes that
+a border would explain, a call with and without prototype, the order of the variables in memory),
+and 32 are by subject alone: there the rules allow one file, or the border anywhere in a range.
+Inside the files the rules rule out a border at 202 of the 1,068 places between two functions.
+The names of the files are ours.
+
+**The variables in memory.** They were not used for the map, and were looked at on 2026-12-21
+together with every other kind of evidence that came to mind. They lie in three stretches, each
+in the order of the files: the large ones (0x300000 to 0x5809EC, each over 8 bytes), the static
+ones (0x5809EC to 0x580BBC) and the small ones (0x580BBC to 0x580E28, each up to 8 bytes); the
+variables of the assembly half follow. This compiler writes a variable without a first value as
+`.comm`, in the order of the declarations and whether or not anything uses it, and a static one
+into the file's own `.bss`: those declared inside functions first, as the functions come, then
+the file's own in the order of their declarations. So the linker of the time gave the commons
+out file by file as it met them, the small ones apart, and put the files' `.bss` between the
+two. The holes in the stretches are variables nothing uses: the older revision uses the one at
+0x580C74. Of the 210 variables there that the code of one C file alone uses, 204 lie in the
+order of the files. The six that do not: three of database's and `nodes_offset_set`, which only
+main uses, lie among jtag's, 16 of which so come before database's, together with the ones that
+real3d shares (so real3d's file declared them: it uses most of jtag's); and `joint_memory_1` and
+`_2`, which player uses, lie after texture's among joints that only the assembly half uses.
+
+What that gives, and what not:
+
+| Kind of evidence | What was tested | On the 13 borders that are decided or needed | Used |
+|---|---|---|---|
+| Static variables | All 48 of the middle stretch are used by one file's code and by no assembly, of 229 in the other two only 162 by one file; so they are the static ones, and no border lies between two functions that use one | None of the 13 is touched | Hard rule `static`: 28 more places inside files ruled out, 6 borders have fewer places |
+| Order of the variables | For a place between two functions: do the variables that only code before it uses lie before those that only code after it uses, with three or more on both sides in one stretch | Only main \| window has a variable on either side (one each, in order). Between two functions of one file it is so at 2 of 36 places, at the borders at 5 of 5 | Soft sign `vars`: 4 borders by subject gain it, texture \| zanzou has it as a second sign |
+| Padding among the variables | Zero bytes that the next variable's own alignment does not explain | None in the three stretches: the statics of two files lie packed, the holes of the others are unused variables | No |
+| Calls across a place | Of 1,284 calls between two C functions, those from within ten functions before a place to within ten after it, or back | No call at 7 of the 13 (the memory tests call each other's helpers, up to 18 calls), no call at 452 of 1,068 places inside files | No: the known borders look like the inside of a file |
+| Two declarations | The 56 names that two neighbours declare in two ways: each file compiled with the other's declaration, 112 trials | One declaration serves both files for 53; the other 3 are calls with and without a prototype, which the sign `proto` has (fight_status \| entry of the 13) | Nothing new |
+| Old-style definitions | Where they lie | 6 functions in 3 files, each explained by a call inside its file | No |
+| Habits of writing | Per file: the share of functions with `double` constants, `for`, `while`, `switch` | The files with known borders are too small to score them (most hold one function); elsewhere the habits change with the subject, as the files' names do | No |
+| The older revision | Its layout against this one | Constants and data lie 808 bytes lower, a multiple of 8; code has no padding; the variables have the same addresses | No |
+
+The order of the variables cannot show that two neighbours are two files: one file's variables
+would lie the same way if it declared them in that order. It is a soft sign because inside the
+files the order of the variables does not follow the order of the functions (2 of 36 places),
+and at the borders it does. The 13 known borders cannot score it, since 12 of them have no
+variables of their own on both sides; that is the weak point of the sign. With it the border
+has fewer places: debug_test | motion 40 (skeleton_animate to motion_unpack_keys), texture |
+zanzou 9, zanzou | cloth 7, name_entry | extra and ending | adv_demo only where they are drawn.
+Three more borders have such variables in order, but fewer than three on a side, and keep
+their class (main | window, window | tilemap, ground | game_assignments). No border moved, no file was
+split or joined, and `src/game/` is as it was.
+
+Three things speak the other way or for more files. The node memories of debug_test
+(`player_nodes_1`, `_2`, `weapon_nodes_1`, `_2`) lie mixed with those of motion and adv_demo
+(`moving_nodes_0` to `_7`, `moving_object_0` to `_7`) in one block, so one file declared them all
+and the other uses what it does not declare: a sign for one file, or for a header with those
+declarations that both included, beside the 28 small variables of the two, which lie apart.
+Inside `texture.c` the place before ramobj_clear_dma_list is the one place in a file where the
+variables are in order with three or more on both sides and the hard rules allow a border; the
+joints that only the assembly half uses lie behind texture's own, with the lists of the RAM
+objects. So the functions from ramobj_clear_dma_list on may have been a file of their own; a
+soft sign, and the map does not draw it. And `name_letter_step` is a static variable, so the
+two functions of `name_entry.c` that use it as a list and as one number were in one file: no
+border explains that cast.
 
 **What putting the files together needed beyond the map.**
 - *The three register variables in every file.* `cur` (r12), `g` (r14) and `g2` (r15) are declared
@@ -224,7 +278,8 @@ places between two functions. The names of the files are ours.
   prototype, so they add no border to the file map by that sign; the casts that stay in
   `window.c` (clear_text_layer with and without a number) and `name_entry.c` (name_letter_step as
   a list in the older name entry, as one number in the newer) would each fit a border between
-  the two functions. A third look on 2026-12-21 left 3: the casts in `fight_status.c`,
+  the two functions. (For name_letter_step that is ruled out since: it is a static variable; see
+  "The variables in memory" above.) A third look on 2026-12-21 left 3: the casts in `fight_status.c`,
   `texture.c` and `cpu.c` went by plain forms (MATCHING.md has them), those in `cloth.c`,
   `window.c` and `name_entry.c` stay.
 - *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
@@ -255,7 +310,7 @@ build, check_timer1 and player_pads). The files went in one at a time, or togeth
 them shared an old file, with a build of the whole image after each. All 1,124 functions also give
 their code alone, cut out of their file by `tools/funcs.py`.
 
-**What stays open.** The 36 borders by subject and the 6 with soft signs; the files' names; the
+**What stays open.** The 32 borders by subject and the 10 with soft signs; the files' names; the
 3 names behind a cast; and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
@@ -1251,10 +1306,22 @@ name_cube_draw, name_cube_save, ranking_make_place, name_entry_init and name_ent
 free. Each would be a border of a new kind, two prototypes that disagree, stronger than
 `proto`; each would need the constants and data of its file to split in order at that place,
 which was not tried. The cast in `cloth.c` lies between two plain calls and has no such way out.
+(Later the same day the border in `name_entry.c` fell away: name_letter_step lies among the
+static variables, which belong to one file; "The files of the C half" has it.)
 
 *The empty functions.* The 10 keep their addresses. Each comment now names the two functions
 it lies between, since an empty function between two of one subject was most likely a hook of
 that subject whose body was compiled out.
+
+Done 2026-12-21: the 36 borders of the file map that rested on the subject alone, against every
+kind of evidence not used before ("The files of the C half", "The variables in memory", has the
+table). The variables in memory gave a hard rule (static variables) and a soft sign (their
+order); the calls, the declarations, the padding, the habits of writing and the older revision
+gave nothing. End state of the 55 borders: 7 decided, 6 needed, 10 with soft signs only (6
+before: gap or proto; 4 new by the order of the variables: debug_test | motion, zanzou | cloth,
+name_entry | extra, ending | adv_demo), 32 by subject only. Nothing in the image is left that
+could decide those 32: where a file has no constants, data or variables of its own at its edge,
+the image does not keep its border.
 
 Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
 and the tables that keep their address, the 2D graphics).

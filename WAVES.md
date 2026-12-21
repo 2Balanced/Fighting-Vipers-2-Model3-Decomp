@@ -950,3 +950,14 @@ Of the six casts three went by plain forms: a range test for an unsigned compari
 address indexed by the number doubled, and an old-style definition under a prototype
 (cpu_pick_sequence). 24 more forms were compiled for the six, each as its whole file in both
 revisions. The 10 empty functions have their neighbours in their comments.
+
+## The borders by subject (2026-12-21)
+
+The 36 borders of the file map that only the subject had drawn were set against what the map had
+not used: the variables in memory, the padding among them, the calls across each place, the
+names that neighbours declare in two ways (112 trial compiles), old-style definitions, habits of
+writing, the older revision. Only the variables carry a signal. They lie in three stretches,
+each in the order of the files; the middle one holds the static variables, which tie the
+functions that use one to one file (28 more places inside files ruled out, 6 borders with fewer
+places), and the order of the others is a soft sign for 4 borders. 7 decided, 6 needed, 10 with
+soft signs, 32 by subject. No file changed.
