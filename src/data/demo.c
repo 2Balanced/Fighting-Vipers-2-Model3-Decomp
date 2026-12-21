@@ -184,18 +184,19 @@ Thing *scene_13_things[9] = {&scene_13_things_0};
 /* Beside EMI. */
 Thing *scene_7_more[9] = {&emi_bear_0};
 
-Thing *D_293428[] = {&emi_bear_0, &emi_bear_1};
+Thing *emi_two_bears[] = {&emi_bear_0, &emi_bear_1};
 
-Thing *D_293430[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2};
+Thing *emi_three_bears[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2};
 
-Thing *D_29343C[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3};
+Thing *emi_four_bears[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3};
 
-Thing *D_29344C[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4};
+Thing *emi_five_bears[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4};
 
-Thing *D_293460[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4, &emi_bear_5};
+Thing *emi_six_bears[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4,
+    &emi_bear_5};
 
-Thing *D_293478[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4, &emi_bear_5,
-    &emi_bear_6};
+Thing *emi_seven_bears[] = {&emi_bear_0, &emi_bear_1, &emi_bear_2, &emi_bear_3, &emi_bear_4,
+    &emi_bear_5, &emi_bear_6};
 
 /* All eight, for demo_eight_bears. */
 Thing *emi_eight_bears[] = {
@@ -204,8 +205,8 @@ Thing *emi_eight_bears[] = {
 };
 
 /* One more of them each time; nothing uses these lists. */
-Thing **D_2934B8[] = {scene_7_more, D_293428, D_293430, D_29343C, D_29344C, D_293460, D_293478,
-    emi_eight_bears};
+Thing **emi_bear_lists[] = {scene_7_more, emi_two_bears, emi_three_bears, emi_four_bears,
+    emi_five_bears, emi_six_bears, emi_seven_bears, emi_eight_bears};
 
 /* Nothing slides in. */
 Slide scene_8_slides = {15};

@@ -55,8 +55,9 @@ Swing tokio_cloth_0[] = {
     {1388, 12, 0, 0.021, 0.75, 0.011, 0.1, tokio_cloth_0_solids},
 };
 
-/* What it cannot go through. */
-Solid D_27680C[] = {
+/* What TOKIO's second piece would not go through: tokio_cloth_1 points to cloth_test_shapes
+   instead. */
+Solid tokio_cloth_1_solids[] = {
     {1, 1, 0.14, 0, 0.16, 0, -0.15, 0.15},
     {4},
 };

@@ -27,17 +27,21 @@
 #              <what>_<k>, from the table's own name
 #   armour     a list for each state of the armour (models, shadows, what swings): <name>,
 #              <name>_upper_off, <name>_lower_off, <name>_all_off
-#   bones      a list of the bones that hang on a joint: children_<bone>_<bone>..., no_children if none
+#   bones      a list of the bones that hang on a joint: children_<bone>_<bone>...
 #   shared     a list that tables of several kinds share is no_<what> if it holds nothing but its end,
 #              and a curve that many tracks share is named by its one value (zang_0); otherwise an
 #              entry has the name its first user gives it, and its note names the others
 #   Where no rule gives a good name the address stays, and the row is left out: texts that are empty
-#   or only signs, and six lists that only the unused list D_2934B8 points to.
+#   or only signs. The tables and texts that nothing points to have a row each, with what is
+#   known of them; RESEARCH.md says what they were for where the evidence shows it.
+0x000000 low_memory u32[64] The first 0x100 bytes, below the reset vector. The boot code uses words of it at fixed addresses, never by this name: hook_vectors puts a branch at 0, the old first words of the vectors from 4 on and the machine state at 0x7C, which unhook_vectors puts back; get_bridge_version keeps the processor it ran for at 0x80 and the PCI bridge's device and revision at 0x84, which test_rams, pci_read, pci_write, mmu_init_bats and mmu_init_pages read
 0x004EAC pmg_axes_mtx f32[12] The matrix pmg_init loads and stores as number 0, ahead of all others: it exchanges the axes
 0x009EB0 security_text_size s32 How many bytes security_start_check compares: 128
 0x009EB4 security_text char[132] The copyright text the security board must make of security_data
 0x009F38 security_data_size s32 How many bytes security_start_check sends: 130
 0x009F3C security_data u8[130] What the security board has to decode at the start, into security_text
+0x010B10 test_menu_rows u8[16] The rows of the sixteen lines of draw_test_main_menu, as its print lines have them: CPU MEMORY TEST at 6 to EXIT at 37. Nothing reads it, and nothing calls draw_test_main_menu
+0x010E58 input_test_bits s32[24]+u8[48] The 24 inputs of the old input test (draw_test_input_labels), PUNCH to START for 1P and 2P, then COIN CHUTE //1 to B TEST: the bit of each, then their columns (30 for 1P, 39 for 2P, 34 for the rest) and their rows, the rows of the labels. Nothing reads it, and nothing calls draw_test_input_labels
 0x010EE8 cpu_test_steps void(*[4])() The steps of the test of the CPU's memory, by test_step
 0x010EF8 video_test_steps void(*[4])() The steps of the test of the graphics memory, by test_step
 0x010F08 clock_max u8*[6] CLOCK SETTING: the largest year, month, day, hour, minute and second; for the day a list by month
@@ -49,6 +53,8 @@
 0x010F48 clock_max_hour u8 CLOCK SETTING: the largest hour
 0x010F49 clock_min_year u8 CLOCK SETTING: the smallest year; also clock_min_hour, clock_min_minute, clock_min_second
 0x010F4A clock_max_minute u8 CLOCK SETTING: the largest minute; also clock_max_second
+0x0112B0 test_options_rows u8[16] The rows of the sixteen lines of draw_test_options_menu, as its print lines have them: MATCH COUNT(1P) at 6 to the empty last line at 41. Nothing reads it, and nothing calls draw_test_options_menu
+0x01190C D_1190C u8[212] After the old test screens: the even numbers 74 to 88 (8 bytes), then words of the test mode without labels: SELECT WITH SERVICE BUTTON, AND PRESS TEST BUTTON, PRESS TEST BUTTON TO EXIT, PRESS TEST BUTTON TO CONTINUE, EXIT, ON, OFF, PRESS SERVICE+TEST BUTTON TO EXIT, //1, //2 and spaces. Nothing points into it; fvipers2o has it at 0x11824
 0x01AD2C cam_mode_routines void(*[41])() By cam_mode: what the camera does
 0x024354 main_mode_jumps void(*[24])() By main_mode: the place in main_state_step
 0x0243B4 game_sub_mode_jumps void(*[20])() By sub_mode during a game: the place in main_state_step
@@ -61,6 +67,7 @@
 0x024544 sel_sub_mode_names char*[6] By sub_mode during the choice of the fighters: its name
 0x02455C adv_sub_mode_names char*[30] By sub_mode during the attract mode: its name, for 0 to 11. Behind them are the names for the ten steps of the ending and the eight after a super K.O., which nothing uses
 0x0245D4 test_sub_mode_jumps void(*[52])() By sub_mode in the test mode: the place in post_match_main_states
+0x074B80 global_offset_table u32[4] The linker's global offset table, empty, after the last C function: blrl, then three words of 0. GNU ld for the PowerPC writes a blrl in the word before _GLOBAL_OFFSET_TABLE_, for code that finds the table with bl, and the address of _DYNAMIC (0 without one) in its first word. No code finds or reads it; fvipers2o has it at 0x74858
 0x074B90 pmg_error_too_many_text char[28] "PMG ERROR:TOO MANY VIEWPORT"
 0x074BAC pmg_error_too_many_text_2 char[32] "PMG ERROR:TOO MANY CULLING NODE"
 0x074BCC pmg_error_too_many_text_3 char[26] "PMG ERROR:TOO MANY MATRIX"
@@ -104,6 +111,7 @@
 0x07515C camera_ptr Camera* The record of the task CAMERA
 0x075160 trash_ptr Task* The record of the task TRASH
 0x075164 task_count s32 How many tasks there are: 23
+0x075168 task_work_size u32 0x1B800: the size of the 23 tasks' work areas together, which lie one after another from entry1_work (0x700000) to the end of trash_work (0x71B800); it follows task_count. Nothing reads it. A number, not the address of the code at 0x1B800: fvipers2o has the same word, though that code lies at 0x1B718 there
 0x07516C test_stage Stage The record of the stage TEST
 0x0751DC western_stage Stage The record of the stage WESTERN
 0x07524C ac_carrier_stage Stage The record of the stage AC_CARRIER
@@ -252,13 +260,15 @@
 0x07AA50 cam_fix_words char*[2] The words for "*cam_fix?" in window DEBUG_REPLAY
 0x07AAA4 font_words char*[2] The words for "*FONT" in window CONFIG
 0x07AAAC color_0_words char*[8] The words for "*COLOR 0" in window CONFIG
-0x07AACC no_children u8[4] The bones that hang on a joint: none
+0x07AACC pol_num_low s32 POLYGON_TEST: the least for "*pol_num", 0. The line takes its bounds from two addresses, this one and model_count, and window_change_value reads both as words
+0x07AAD0 D_7AAD0 s32 16, after pol_num_low as if it were a most for it, but no line of the debug windows points to it: "*pol_num" takes model_count
 0x07AAD4 joint_lists Joint*[2][4][2] The lists of joints for drawing, by player and by the armour that is off (armor_flag: 4 upper, 8 lower): for the upper and the lower body
 0x07AB14 attk_unit_balls u32[48] By attk_unit, with what an attack strikes: the balls of the fighter's own body, one bit for each. It goes into attk_mask
 0x07ABD4 attk_unit_mirrored u8[48] By attk_unit: the unit for the same attack with the other side of the body
 0x07AC04 attk_unit_limbs u8[52] By attk_unit: the limbs that strike, 1 and 2 the arms, 4 and 8 the legs
 0x07AC38 D_7AC38 u8[124] For a mirrored fighter: the number of the other side for the one in its field b1A78, which nothing sets. Only the first 18 are filled in
-0x07ACB4 attk_factor_limits f32[8][2] By attk_point: the least and the most of a factor start_move works out. All are 0, and nothing reads the factor
+0x07ACB4 attk_factor_limits f32[8][2] By attk_point: the least and the most of a factor start_move works out. All are 0, and nothing uses the factor
+0x07ACF4 D_7ACF4 char*[22] Words no code draws, like those of the debug windows: hit, ex dam, land, nage; hit, b_counter, s_counter, counter, nage, cnt nage, nagenuke, cmb nage, samu, total dam and spaces; air, syagami, down, yoke, behind, tender, point (message_words and atk_res_bits have several of them). Only its first four words are read, as floats: start_move reads attk_factor_limits[attk_point], and eleven attacks of the move scripts have point 8 or 9, past that table's end; what start_move works out from them goes to fields of the fighter that nothing uses (f1A0C, f1A10)
 0x07AD4C grace_models s32[45] GRACE: the models of the body with all armour
 0x07AE00 grace_shadows s32[24] GRACE: the models of the shadow with all armour
 0x07AE60 grace_models_lower_off s32[45] GRACE: the models of the body without the lower armour
@@ -2984,6 +2994,7 @@
 0x08DEBC adv_dam2_ground_2 s16[36] ADV_DAM2: the second layer of what lies around the ring, 6 by 6 squares
 0x08DF04 adv_bm_ground_2 s16[36] ADV_BM: the second layer of what lies around the ring, 6 by 6 squares
 0x08DF4C select_ground_2 s16[36] SELECT: the second layer of what lies around the ring, 6 by 6 squares
+0x08DF94 D_8DF94 int*[27] The fences by stage in another numbering than stage_records: 0 to 12 agree, 13 to 18 hold FINISH05 and then FINISH00 to FINISH04, 19 to 25 the ADV stages in the order SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2, then SELECT. Nothing uses it; fvipers2o has the same list and the same stage_records
 0x08E000 sequence_0_buttons u8[2] The buttons of each step, at most 16; 255 or a 0 in the frames ends them
 0x08E002 sequence_1_buttons u8[2] The buttons of each step, at most 16; 255 or a 0 in the frames ends them
 0x08E004 sequence_2_buttons u8[4] The buttons of each step, at most 16; 255 or a 0 in the frames ends them
@@ -5713,16 +5724,21 @@
 0x0A13D8 attk_scales f32[5] How much larger the balls of the part that strikes become (attk_scale), by the second byte of the command
 0x0A13EC move_command_sizes u8[28] How many bytes each command in the data of a motion takes
 0x0A1408 turn_rules TurnRule[10] The ten ways in which a fighter may turn: the most in a frame, the largest difference, and what happens beyond that
+0x0A1444 wall_jumps_2 WallJump[16] The same 16 entries as wall_jumps (fight_states.c), which jump_off_wall reads; nothing reads this copy, in fvipers2o neither
 0x0A14C4 nearest_quarter s8[16] By the upper four bits of an angle, the nearest of the four directions in quarter_yangs
 0x0A14D4 quarter_yangs u16[4] The four directions as angles
 0x0A14DC grace_hand_film s16[8] The models of GRACE's hand in shape 7 of event_hand, shown in turn for two frames each; then the hand gets shape 1
 0x0A1780 wall_directions Vec3[4] The direction in which each of the four walls lies: 0 at -z, 1 at +x, 2 at +z, 3 at -x
 0x0A17D0 actions Action[52] What a fighter can do, by the numbers in command and action: the routine that starts it and the one that runs in every frame
 0x0A1970 wall_jumps WallJump[16] How a fighter comes off a wall, by kind: the speed that is left, how many frames longer it stays in the air, a motion
+0x0A19F0 D_A19F0 u16[16] Angles by the upper four bits of an angle: 0 for 0 and 1, 32768 for 2 and 3, 49152 for 4 to 7, 16384 for 8 to 15. Nothing reads it
+0x0A1A10 D_A1A10 u8[16] A quarter, 0 to 3, by the upper four bits of an angle, like nearest_quarter (turns.c) one step later: 0 for 0 to 2, 1 for 3 to 6, 2 for 7 to 10, 3 for 11 to 14, 0 for 15. Nothing reads it
+0x0A1A20 quarter_yangs_2 u16[4] The four directions as angles, 0, 16384, 32768 and 49152, the same as quarter_yangs (turns.c); nothing reads this copy
 0x0A1A28 walls_behind u8[16] By the upper four bits of a fighter's direction, the walls behind it: 1, 2, 4 and 8 are the walls 0 to 3
 0x0A1DC8 chest_axes Vec3[2] The two axes of the chest that facing_of_axes looks at: the second one if the first points up or down
 0x0A1DE0 foot_axes Vec3[2] The same for a foot
 0x0A1DF8 free_kinds s8[2][3] What frames_until_free notes as free_kind, by what is asked: the motion is past its end, not a fighter who is down, one who is down
+0x0A2628 fv2base_joints Joint[64] The skeleton FV2BASE: its first joint is n_hara_FV2BASE, the others are named as the fighters' joints are. No fighter's table points to it, in fvipers2o neither
 0x0A3784 picky_joints Joint[66] PICKY: its bones
 0x0A4710 bahn_joints Joint[66] BAHN: its bones; also kuma_joints
 0x0A5690 grace_joints Joint[64] GRACE: its bones
@@ -5768,10 +5784,12 @@
 0x0B1C98 wall_break_bits s32[4] The bits for broken walls in wall_break of the task COLI
 0x0B1CA8 turned_walls_stages u8[16] By stage, 1: a wall that is seen from outside is turned round, so that its face shows. Stage 18 has walls too and reads behind the end, where a 0 stands
 0x0B1CD8 box_side_corners u8[4][4] The corners of the four sides of a box, as places in box_corners; the last one of the third side should be 6
+0x0B1F68 D_B1F68 Vec3[2] (-0.3333, -0.3032, 0.8927) and (0.4745, 0.9059, 0.0078); the first is 1 long, the second 1.02. Nothing points to them
 0x0B2080 attk_point_armor s8[10][2] By attk_point: the half of the armour an attack can knock off (0 upper, 1 lower) and the half it wears down
 0x0B2094 armor_piece_turns u16[16] How a piece of armour that flies off starts to turn, sixteen by turns
 0x0B20B4 armor_piece_speeds f32[32] How much the speed of each piece of armour differs
 0x0B2134 armor_piece_yangs u16[46] How much the direction of each piece of armour differs; only the first 32 are taken
+0x0B21D0 D_B21D0 s32[2] Two zeros; nothing points to them
 0x0B2230 letter_models TurningLetter[32] Name entry with the cubes: the models of the letters that turn, in the order of letter_pictures
 0x0B22B0 letter_pictures Letter[42] Name entry: the pictures of each letter, large and small, and its character
 0x0B2520 emi_bear_shapes u16[7][4] draw_emi_bear_old, which nothing calls: two models of EMI's bear, with the upper armour and without it, and the frame of the motion from which on they are shown
@@ -5878,6 +5896,7 @@
 0x0EE000 choose_sounds s32[16] By fighter: what it says when a player has chosen it
 0x0EE040 choose_sounds_2 s32[16] The same in the other costume
 0x0EE080 choose_sounds_asia s32[16] The same for the country Asia
+0x0EE0C0 D_EE0C0 u32 0x12345678, a marker, after choose_sounds_asia. entry_step reads choose_sounds, choose_sounds_2 and choose_sounds_asia by fighter, 16 words each, and never this far
 0x0EE0C4 bahn_command_script u16[2700] BAHN: the script that turns the buttons into moves; also kuma_command_script
 0x0EF5DC bm_command_script u16[2868] B.M.: the script that turns the buttons into moves
 0x0F0C44 kuhn12_command_script u16[3086] KUHN (12): the script that turns the buttons into moves
@@ -6866,8 +6885,11 @@
 0x11561C pad_masks_1 u32[11] Where player 1 has these bits in the button words, ended by 0
 0x115648 pad_masks_2 u32[11] The same for player 2
 0x115674 font_test_text u8[96] write_font_test: every letter of the narrow font
+0x1156D4 D_1156D4 char[8] "TEST" and three empty texts, after font_test_text (the letters write_font_test writes; nothing calls it). Nothing points to it
+0x1156DC D_1156DC s16[44] Like a tile map of 8 by 4: 8, 4, 0, 0, the codes 65 to 96 (A to `), then eight zeros. Nothing points to it
 0x115734 int_step s32 The debug windows: how many steps at once an integer changes with the button for speed held (*INT STEP)
 0x115738 float_step f32 The same for a real number (*FLOAT STEP)
+0x11573C D_11573C u8[8] Eight zeros between float_step and win_config_font; nothing points to them
 0x115744 win_config_font s32 Window CONFIG (*FONT); nothing but the window uses it
 0x115748 win_config_color_0 s32 Window CONFIG (*COLOR 0); nothing but the window uses it
 0x11574C win_config_color_1 s32 Window CONFIG (*COLOR 1); nothing but the window uses it
@@ -7085,6 +7107,7 @@
 0x120556 game_time_vs s8 Length of a round between two players, in steps of 64 frames, in bookkeep_assignment (*VS GAME TIME)
 0x120557 country s8 COUNTRY, in bookkeep_assignment: 0 Japan, 1 U.S.A., 2 export, 3 Asia
 0x120558 vs_finish u8 The option VS FINISH, in bookkeep_assignment; 1: a match between two players ends the game for both. Behind it bike_logo
+0x12055C D_12055C u16[2]+u32[2] 8192 and 0, then 0x300000 and 0x798000, right after bookkeep_assignment and before default_bookkeep. Nothing points to it
 0x120568 default_bookkeep Bookkeeping What bookkeep holds at the first start. "SEGA", 0x8221 and 0x312 at its beginning are checked at every start
 0x120BAC default_rankings u8[0x178] The rankings at the first start: ten places of time_ranking, then best_times and survival_records
 0x120D24 default_assignment Settings What bookkeep_assignment holds at the first start
@@ -7547,6 +7570,7 @@
 0x2742CC texture_memory_items char*[4] The menu of test_texture_memory: its lines, ended by 0
 0x2742DC rom_checksum_items char*[2] The menu of test_rom_checksums: its line, ended by 0
 0x2742E4 viper_rank_drawn u8 1 once game_disp_continue has drawn the VIPER RANK; SEL and GAME set it back
+0x2742E8 D_2742E8 char[8] "\034", the sign of the cursor, as in the cursor texts that code draws (test_cursor_text and others); nothing points to this one
 0x2742F0 main_mode_name char* The name of the main state, which windows_draw shows
 0x2742F4 sub_mode_name char* The name of the step the main state is in, which windows_draw shows
 0x2742F8 irq_interval_ticks s32 How long after the last frame interrupt this one came, in ticks of the time base; only written
@@ -7588,6 +7612,7 @@
 0x27463C line_scroll_layers s32 Bits 0 to 3: the layers whose scroll of each line is sent every frame. 0, nothing writes it
 0x274640 layer_2_requested s32 1: in the next gap between two frames layer 2 is sent instead of the text
 0x274644 tile_reg_08 s32 The tile generator's register 0x08: 0xEF
+0x274648 D_274648 s32[3] Three zeros between tile_reg_08 and layer_priority, the copies of tile registers 0x08 and 0x20 that init_tile_map_regs writes; nothing reads them
 0x274654 layer_priority s32 The tile generator's register 0x20: bits 8 to 11 say which of the four layers lie in front of the 3D picture (0xF00 all, 0x300 the first two)
 0x274658 layer_brightness_0 s32 The tile generator's register 0x40: what is added to red, green and blue, one signed byte each
 0x27465C layer_brightness_1 s32 The tile generator's register 0x44: the same for the other two layers
@@ -7691,6 +7716,7 @@
 0x274A14 mot_test_sync s32 The motion viewer, SYNC: 0 NO SYNC, 1 SYNC, 2 REV SYNC; also chooses the routines in mot_test_roles
 0x274A18 mot_test_slow_step f32 The motion viewer, STEP: how much of a frame slow motion goes on each time
 0x274A1C mot_test_dist f32 The motion viewer, DIST: how far each fighter stands from the middle
+0x274A20 D_274A20 s32 1867, the number of the motion M_ONLY_BUKI, among the settings of the motion viewer, after mot_test_dist; nothing reads it
 0x274A24 pmg_error_text char* What pmg_end_frame had too many of, or NON ERROR
 0x274A28 stance_name_0 char* The stance of player 1's fighter as text (END STYLE)
 0x274A2C stance_name_1 char* The same for player 2's fighter
@@ -7746,6 +7772,7 @@
 0x274FE8 sink_speed_a f32 How fast a foot gives way to a push during an attack (speed+A)
 0x274FEC sink_speed_n f32 How fast a foot gives way to a push, except during an attack (speed+N); the same for a hand in hand_give_way, which nothing calls
 0x274FF0 sink_speed_back f32 What is left in the next frame of how far a foot has given way (speed-); the same for face and hands in two routines nothing calls
+0x274FF4 D_274FF4 f32 0.8, between sink_speed_back and sink_kao_max; nothing reads it
 0x274FF8 sink_kao_max f32 kao MAX; only a debug window shows it
 0x274FFC sink_mune_max f32 mune MAX; only a debug window shows it
 0x275000 sink_te_max f32 How far a hand gives way at most (te MAX), in hand_give_way, which nothing calls
@@ -7834,6 +7861,7 @@
 0x276750 raxel_cloth_2 Swing[1] RAXEL's third piece
 0x276768 tokio_cloth_0_solids Solid[5] What tokio_cloth_0 cannot go through
 0x2767F4 tokio_cloth_0 Swing[1] TOKIO's first piece
+0x27680C tokio_cloth_1_solids Solid[2] What TOKIO's second piece would not go through: one solid and the end. Each list of solids lies just before the piece that uses it, this one before tokio_cloth_1, which points to cloth_test_shapes instead; nothing points to it
 0x276844 tokio_cloth_1 Swing[1] TOKIO's second piece
 0x27685C emi_cloth_0_solids Solid[4] What emi_cloth_0 cannot go through
 0x2768CC emi_cloth_0 Swing[1] EMI's first piece
@@ -7981,6 +8009,7 @@
 0x27966C entry_last_cursors BytePair[2] By player: entry_cursors in the last frame
 0x279670 entry_costumes BytePair[2] By player: the costume, 0 or 1
 0x279674 entry_last_costumes BytePair[2] By player: entry_costumes in the last frame
+0x279678 D_279678 s32 0, in the state of the selection screen between entry_last_costumes and entry_kept_cursors; nothing reads it
 0x27967C entry_kept_cursors BytePair[2] By player: where entry_keep_cursors, which nothing calls, keeps entry_cursors
 0x279680 entry_start_x f32[2] By player: select_start_x whenever another fighter is chosen; only written
 0x279688 entry_decide_times s32[2] By player: entry_timer when they decided, 0 before
@@ -7994,6 +8023,7 @@
 0x2796A0 rank_nd char[4] The sign ND
 0x2796A4 rank_rd char[4] The sign RD
 0x2796A8 rank_th char[4] The sign TH
+0x2796AC D_2796AC char[1][4] "\034", the sign of the cursor, after rank_th; nothing points to it
 0x2796B0 ranking_chara_names char*[16] The fighters' names as the rankings show them
 0x2796F0 time_ranking_columns s16[5] The column of each line of the time ranking, which slide in
 0x2796FA best_times_columns s16[6] The same for the page of the best times
@@ -8008,6 +8038,7 @@
 0x2797BC box_corners f32[8][3] The eight corners of a box, seen from the middle of its floor
 0x27981C western_pieces WesternPiece[14] WESTERN, the pieces around the ring: the model while it stands, the one once it lies, its bit in knocked_pieces
 0x27988C tower_view_boxes Vec3[9][8] TOWER: the corners of the boxes around nine large models
+0x279BEC D_279BEC s32[4] 0x8000000, 0x9000000, 0xA000000 and 0xB000000, after tower_view_boxes; nothing points to it
 0x279BFC name_last_choice_tiles u16*[2] Name entry: the pictures of the last choice, by name_letters[3]: END, and the arrow that goes back
 0x279C04 wheel_speed s16 How far turn_wheel turns a wheel in a frame
 0x279C08 view_ang_45 Key[1] Keys of the view angle: one, 45; used as ac_carrier_stage_view_ang, adv_replay_1_view_ang, building_flight_view_ang and 15 more
@@ -10839,6 +10870,7 @@
 0x2924B0 off_on_texts char*[2] OFF and ON
 0x2924B8 difficulty_texts char*[5] The steps of the option DIFFICULTY
 0x2924CC country_texts char*[4] The countries of the option COUNTRY
+0x2924DC D_2924DC char*[2] "JAPANESE" and "AMERICAN", after country_texts (JAPAN, U.S.A., EXPORT, ASIA), which draw_game_assignments shows for COUNTRY; change_country keeps COUNTRY at 0 to 3, so nothing reads this list
 0x2924E4 country_code s32[6] The buttons that unlock the option COUNTRY, one after another; any of the buttons in a word will do
 0x2924FC country_unlocked u8 1: the option COUNTRY can be changed, until the page is left
 0x292500 test_cursor_text char[4] The sign for the chosen line of the test menu
@@ -10855,6 +10887,7 @@
 0x292768 coin_to_credit_texts char*[10] MANUAL SETTING: what COIN TO CREDIT means, by its value
 0x292790 bonus_adder_texts char*[10] MANUAL SETTING: what BONUS ADDER means, by its value
 0x2927B8 coin_rate_texts char*[10] MANUAL SETTING: what COIN CHUTE MULTIPLIER means, by its value
+0x2927E0 D_2927E0 char[4] "\034", the sign of the cursor, before chara_numbers; nothing reads it. draw_vs_diagram's 0x2927DC is chara_numbers[vs_diagram_chara - 1], with vs_diagram_chara 1 and up
 0x2927E4 chara_numbers NumberName[13] The fighters in the order of the pages of the rankings and the book-keeping: number and name
 0x29284C stage_numbers NameNumber[13] BOOKKEEPING: the stages in the order of the page, and the place of each in bookkeep
 0x2928B4 clear_cursor_text char[4] The sign for the chosen line of the pages that clear the record
@@ -10915,7 +10948,14 @@
 0x2933BC scene_11_things Thing*[9] Scene 11 of the attract mode: the models drawn with the stage
 0x2933E0 scene_13_things Thing*[9] Scene 13 of the attract mode: the models drawn with the stage
 0x293404 scene_7_more Thing*[9] Scene 7 of the attract mode: the models drawn with the fighters
+0x293428 emi_two_bears Thing*[2] emi_bear_0 and emi_bear_1. Only emi_bear_lists points to it. No 0 ends it, unlike scene_7_more and emi_eight_bears, so demo_draw_fighter_things, which draws a list up to its 0, could not take it as it is
+0x293430 emi_three_bears Thing*[3] emi_bear_0 to emi_bear_2. Only emi_bear_lists points to it; no 0 ends it
+0x29343C emi_four_bears Thing*[4] emi_bear_0 to emi_bear_3. Only emi_bear_lists points to it; no 0 ends it
+0x29344C emi_five_bears Thing*[5] emi_bear_0 to emi_bear_4. Only emi_bear_lists points to it; no 0 ends it
+0x293460 emi_six_bears Thing*[6] emi_bear_0 to emi_bear_5. Only emi_bear_lists points to it; no 0 ends it
+0x293478 emi_seven_bears Thing*[7] emi_bear_0 to emi_bear_6. Only emi_bear_lists points to it; no 0 ends it
 0x293494 emi_eight_bears Thing*[9] The film of the attract mode, EMI's scene with demo_eight_bears: the eight bears; 0 ends the list
+0x2934B8 emi_bear_lists Thing**[8] The lists of EMI's bears by how many there are, 1 to 8: scene_7_more, emi_two_bears to emi_seven_bears, emi_eight_bears. Nothing reads it: when both players hold KICK as the film starts, demo_draw_fighter_things takes emi_eight_bears itself
 0x2934D8 scene_8_slides Slide[1] Scene 8 of the attract mode: the texts that slide in; also scene_14_slides
 0x2934E4 scene_0_slides Slide[1] Scene 0 of the attract mode: the texts that slide in
 0x2934F0 scene_1_slides Slide[1] Scene 1 of the attract mode: the texts that slide in
@@ -10957,6 +10997,7 @@
 0x293748 scene_10_cuts u16[3] Scene 10 of the attract mode: the frames of its cuts, 999 ends them
 0x29374E scene_13_cuts u16[3] Scene 13 of the attract mode: the frames of its cuts, 999 ends them
 0x293754 demo_scenes Scene[16] The film of the attract mode: its scenes
+0x293A94 D_293A94 u32[2] 0x10000000 and 0x1C000000, after demo_scenes. demo_play stops at the scene whose end is -1, the last of demo_scenes, and never reads further
 0x293A9C billboard_request u8 What billboard_step is to send to the billboard: 1 to 8, 0 for nothing
 0x293A9D billboard_blink u8 The attract mode: which of two pairs of signs is sent to the billboard
 0x300000 jtag_mask_none u32[81] All bits 0, for jtag_scan: the chip keeps what it has

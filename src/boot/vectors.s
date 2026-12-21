@@ -19,9 +19,10 @@ func    \name
 
     .text
 
-# The first words are free for the program. get_bridge_version keeps the old vectors from
-# address 4 on while it tries the PCI bridge, and the machine state at 0x7C.
-table   D_0
+# The first words are free for the program, which uses them at fixed addresses and never by this
+# name. get_bridge_version keeps the old vectors from address 4 on while it tries the PCI bridge,
+# and the machine state at 0x7C.
+table   low_memory
     .space  0x80
     .4byte  0                               # 0x80: the processor the next word was found with
     .4byte  0x00023000                      # 0x84: the PCI bridge: MPC106, revision 0x30

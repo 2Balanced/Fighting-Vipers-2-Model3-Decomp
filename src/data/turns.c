@@ -24,7 +24,7 @@ const TurnRule turn_rules[] = {
 };
 
 /* Not used: the same numbers as in wall_jumps (fight_states.c). */
-const WallJump D_A1444[] = {
+const WallJump wall_jumps_2[] = {
     {1.0, 0, 1226 /* TA_JUMP_SAN */},
     {1.3, 0, 1226 /* TA_JUMP_SAN */},
     {0.2, 0, 1226 /* TA_JUMP_SAN */},

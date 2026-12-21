@@ -34,7 +34,8 @@ func    draw_test_main_menu
     print   exit_text, 22, 37               # "EXIT"
     return
 
-table   D_10B10
+# The rows of its sixteen lines. Nothing reads them.
+table   test_menu_rows
     .byte   6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 37
 
 # The input test: the names of the buttons, directions, coin chutes and switches, for two players.
@@ -62,7 +63,9 @@ func    draw_test_input_labels
     print   D_8856B, 15, 45
     return
 
-table   D_10E58
+# For each of the 24 inputs, PUNCH to START for 1P and 2P and then the chutes and switches: its
+# bit, then the columns and the rows of the marks. Nothing reads it.
+table   input_test_bits
     .4byte  23, 15, 22, 14, 21, 13, 20, 12
     .4byte  18, 10, 19, 11, 16, 8, 17, 9
     .4byte  27, 26, 31, 30, 28, 29, 1, 0
@@ -140,7 +143,8 @@ func    draw_test_options_menu
     print   D_88626, 20, 45
     return
 
-table   D_112B0
+# The rows of its sixteen lines. Nothing reads them.
+table   test_options_rows
     .byte   6, 7, 9, 11, 12, 15, 17, 19, 21, 23, 25, 27, 29, 31, 36, 41
 
 # The settings for coins and credits: chutes, credits for a start and for going on, manual
@@ -208,6 +212,7 @@ func    draw_lost_test_screen_3
     print   D_88729, 26, 14
     return
 
+# Even numbers from 74 to 88, then words of these screens without labels. Nothing points here.
 table   D_1190C
     .byte   74, 76, 78, 80, 82, 84, 86, 88
     .asciz  "SELECT WITH SERVICE BUTTON   "

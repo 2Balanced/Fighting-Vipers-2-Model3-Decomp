@@ -52,11 +52,13 @@ entry   D_7AC38
     .space  106
 
 # By attk_point, the least and the most of a factor start_move works out for an attack: all 0, and
-# nothing reads the factor.
-# Used by start_move.
+# nothing uses the factor.
+# Used by start_move. The move scripts have points up to 9: 8 and 9 read on into D_7ACF4.
 entry   attk_factor_limits
     .space  64
 
+# Words no code draws, like those of the debug windows. Only start_move reads the first four, as
+# attk_factor_limits[8] and [9].
 entry   D_7ACF4
     .4byte  hit_text_4, ex_dam_text, land_text_3, nage_text_4, hit_text_5, b_counter_text_2
     .4byte  s_counter_text_3, counter_text_3, nage_text_5, cnt_nage_text, nagenuke_text, cmb_nage_text

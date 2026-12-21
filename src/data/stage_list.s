@@ -228,7 +228,9 @@ entry   select_ground_2
     .2byte  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
     .2byte  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
 
-# One more list by stage; nothing uses it.
+# One more list of the fences by stage, in another numbering: from 13 on FINISH05 first, then
+# FINISH00 to FINISH04, and the ADV stages as SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2. The
+# comments give the stages of this revision's numbers. Nothing uses it.
 entry   D_8DF94
     .4byte  test_stage_fence                                # 0 TEST
     .4byte  western_fence                                   # 1 WESTERN

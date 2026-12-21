@@ -103,5 +103,6 @@ entry   trash_ptr
 entry   task_count
     .4byte  23
 
-entry   D_75168
-    .4byte  lbl_1B800
+# The size of all the work areas together, entry1_work to the end of trash_work. Nothing reads it.
+entry   task_work_size
+    .4byte  0x1B800

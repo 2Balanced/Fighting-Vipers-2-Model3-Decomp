@@ -163,8 +163,8 @@ const unsigned short D_A19F0[] = {
 /* Not used: like nearest_quarter (turns.c) with other limits. */
 const unsigned char D_A1A10[] = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0};
 
-/* Not used: the four directions as angles. */
-const unsigned short D_A1A20[] = {0, 16384, 32768, 49152};
+/* Not used: the four directions as angles, as in quarter_yangs (turns.c). */
+const unsigned short quarter_yangs_2[] = {0, 16384, 32768, 49152};
 
 /* The walls a fighter has behind it, by the upper four bits of its direction: 1, 2, 4 and 8 are
    walls 0 to 3. */

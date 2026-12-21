@@ -1168,7 +1168,7 @@ entry   polygon_test_lines
     ranged_real xpos_text_8, test_model_x, REAL, 0.1, -1000.0, 1000.0  # *xpos
     ranged_real ypos_text_8, test_model_y, REAL, 0.1, -1000.0, 1000.0  # *ypos
     ranged_real zpos_text_8, test_model_z, REAL, 0.1, -1000.0, 1000.0  # *zpos
-    line    pol_num_text, 0, 0, loc_or_pol_num, 1, no_children, model_count, WORD, 2, DECIMAL, 0  # *pol_num
+    line    pol_num_text, 0, 0, loc_or_pol_num, 1, pol_num_low, model_count, WORD, 2, DECIMAL, 0  # *pol_num
 
 entry   polygon_test_window
     window  polygon_test_text_2, 0, 0, polygon_test_open, polygon_test_step, 0, model_test_close, polygon_test_lines, 72, 4, 0, 12, 22, 5, 12

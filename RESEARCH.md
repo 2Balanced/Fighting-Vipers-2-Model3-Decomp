@@ -104,6 +104,17 @@ zero padding between them:
   | `fighters.s`, `armour.s` | Models, hands, heads, weight, armour and the places of the body a blow can hit | 37,736 |
   | `cpu.s`, `cpu_lists.s` | The computer player: 684 sequences of buttons, and when it picks which | 32,592 |
   | `stages.s`, `stage_list.s` | The 27 stages: models, sounds, effects, walls, light, fog, gravity | 23,764 |
+- 34 tables and texts that nothing points to (WAVES.md, "Tables that nothing points to") look like
+  what an earlier state of the program left: a skeleton FV2BASE that no fighter uses
+  (`fv2base_joints`), the fences by stage in another numbering of the stages (FINISH05 before
+  FINISH00, the ADV stages as SQUARE, TOWER, DAM, BM, SQUARE2, TOWER2, DAM2; `D_8DF94`), copies of
+  `wall_jumps` and `quarter_yangs`, the rows and input bits of the old test screens, words like
+  those of the debug windows that no code draws (`D_7ACF4`), "JAPANESE" and "AMERICAN" beside the
+  four countries (`D_2924DC`), lists of one to eight of EMI's bears (`emi_bear_lists`) and what
+  TOKIO's second cloth would not go through (`tokio_cloth_1_solids`). `fvipers2o` has all of them
+  too. The compiled code ends with the linker's global offset table, empty (`global_offset_table`:
+  blrl and three zeros), and after the list of the tasks' work areas stands the size of all of them
+  together (`task_work_size`).
 - There are no 3D models in the program. They are in the video ROM (ICs 26-41): a search for
   polygon lists (7 header words, of which words 1-3 hold a unit normal; 4 words per vertex
   not shared with the polygon before; bit 2 of word 1 ends the list) finds 8,612 lists of 8 or
@@ -269,6 +280,11 @@ A matching build keeps these too. The routines' comments say more.
 - `fx34_turn_step_2` loads the second angle of each object from byte 7 of its table instead of 8,
   half of one number and half of the next. It does no harm: `fx34_turn_by_part` only turns about z,
   and the other two angles stay as `fx34_init` set them.
+- `start_move` keeps a factor of an attack within `attk_factor_limits[attk_point]`, eight pairs of
+  limits, but eleven attacks of the move scripts have the point 8 or 9. For those it reads the first
+  four words of `D_7ACF4`, pointers to texts, as floats. It does no harm: what it works out goes to
+  two fields of the fighter (0x1A0C, 0x1A10) that nothing uses: `start_move` only copies the second
+  to 0x1A14 at the next move, and nothing reads that. The eight pairs are all 0.
 
 ### Two codes in the attract mode
 The attract mode (ADV_DSP, `src/asm/game.s`) watches player 1's buttons for two codes. A wrong
@@ -815,15 +831,22 @@ comment beside them gives, 22 that do nothing, and the numbers of six errors.
 Done 2026-12-20: names by rule for what only other tables point to and for the texts (WAVES.md,
 "Names by rule"). 9,579 more have a name: 2,676 texts after their words, the others after the
 table that points to them and the index, or the name that index already has. 76 keep their
-address: empty texts, texts of signs only, and six lists that only an unused list points to.
+address: empty texts, texts of signs only, and six lists that only an unused list points to
+(named since, in the next entry).
+
+Done 2026-12-20: what the 34 tables and texts that nothing points to were for (WAVES.md, "Tables
+that nothing points to"). Each of them, and each of the six lists of bears that only one of them
+points to, has a row in `variables.txt` with what is known. 17 have a name, where the data or the
+code around them shows what they were for (`fv2base_joints`, `global_offset_table`,
+`task_work_size`); 23 keep their address. No code points to any of them in either revision. Two are
+read all the same: the boot code uses words of `low_memory` at fixed addresses, and `start_move`
+reads the first words of `D_7ACF4` past the end of a table ("Slips of the original program"). The
+older revision has all 40, with the same bytes but for pointers that moved.
 
 Next, in no fixed order:
 1. Source files as in the original, by their constant pools and by the order of the
    functions ("What is where in the C half"). `config/fvipers2/shared.txt` lists constants
    that functions of one such file shared.
-2. The 34 tables and texts that nothing points to, which keep their address: what they were
-   for, such as a list of the stages' fences (`D_8DF94`) and a list of words like those of the
-   debug windows (`D_7ACF4`).
-3. The older revision (`fvipers2o`) against this one: which functions changed.
-4. The last 23 functions without a name: 15 empty ones, three that send numbers to the
+2. The older revision (`fvipers2o`) against this one: which functions changed.
+3. The last 23 functions without a name: 15 empty ones, three that send numbers to the
    graphics board, and five that set a number of a display node.

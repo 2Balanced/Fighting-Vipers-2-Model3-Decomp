@@ -164,8 +164,10 @@ graphics that it draws; `variables.txt` says what each holds. The few without on
 somewhere and never read, or the other way round, or are a number that is only a factor or a size.
 The texts, and what only other tables point to, are named by rule: from the table that points to
 them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_text`; WAVES.md,
-"Names by rule"). Empty texts, signs and a few lists that nothing uses keep their address
-(`D_7AA58`).
+"Names by rule"). Empty texts and signs keep their address (`D_7AA58`). So do 23 of the 34 tables
+and texts that nothing points to, with a row that says what is known of each; the others have a
+name where the evidence shows what they were for (`fv2base_joints`; WAVES.md, "Tables that nothing
+points to").
 
 Some names are the original's: the program holds lists that pair names with routines, such as the
 tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,

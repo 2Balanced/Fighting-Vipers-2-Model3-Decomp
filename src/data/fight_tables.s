@@ -8,8 +8,10 @@
 
     .section .rodata
 
-# The end of the compiled code: one instruction, blrl, and zeros. Nothing uses them.
-entry   D_74B80
+# The end of the compiled code: the linker's global offset table, empty. GNU ld puts a blrl in the
+# word before the table, for code that finds it with bl, and _DYNAMIC (0 here) in its first word.
+# Nothing uses it.
+entry   global_offset_table
     .4byte  0x4E800021, 0x00000000, 0x00000000, 0x00000000
 
 # Used by pmg_end_frame.

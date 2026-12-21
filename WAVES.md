@@ -698,7 +698,7 @@ that nothing points to; they were not part of this stage and keep their address.
 | Scenes of the attract mode | 68 | `scene_<i>_<field>` | `scene_3_group`, `scene_0_lights` |
 | Windows | 177 | `<title>_window`, `<title>_lines` | `scroll_test_window` |
 | Words a line of a window shows | 30 | `<label>_words`, or `<window>_bits` for the names of bits | `message_words`, `mot_kind_bits` |
-| Bones that hang on a joint | 46 | `children_<bone>_<bone>...` | `children_27_37` |
+| Bones that hang on a joint | 45 | `children_<bone>_<bone>...` | `children_27_37` |
 | Fields of other records | 28 | the record's name and the field | `finish05_fence_models`, `emi_cloth_2_solids` |
 | Shared by tables of several kinds | 11 | `no_<what>` for a list that holds only its end; a curve of one key that many tracks share after its value | `no_osage`, `zang_0`, `view_ang_45_n` |
 | By hand | 4 | the attract mode's helicopter, whose tables mix kinds | `helicopter_joints` |
@@ -722,7 +722,7 @@ the computer's sequences were written, each from its routine (`player_set_hands`
 | An empty text, or one of spaces | 61 |
 | A text of signs only (`********`) | 8 |
 | An empty text written as the number 0, which two lists of stances point to | 1 |
-| A list of the teddy bears that only `D_2934B8` points to, a list of lists that nothing uses | 6 |
+| A list of the teddy bears that only an unused list of lists points to (named since: "Tables that nothing points to") | 6 |
 
 **The sources.** The names don't change a byte, but they make lines longer. Where that made a line
 longer than 104 characters, it was wrapped: the scenes of the attract mode and their groups of
@@ -783,3 +783,54 @@ list, what ends it, where it is copied. The one difference was its own mistake. 
 list of models has six users and not seven, one of them FINISH00: the question showed six of the
 seven places, and it took FINISH05's record for FINISH00's by the name of its sounds, which FINISH05
 shares. No row changed. The notes it was shown had been read beside the same routines before.
+
+## Tables that nothing points to (2026-12-20)
+
+RESEARCH step 2: the 34 tables and texts that nothing points to, and the six lists of bears that
+only one of them points to. Each has a row in `variables.txt` now; 17 have a name, 23 keep their
+address.
+
+**The search.** Both revisions were searched for each of them, by its extent in the symbol table:
+every lis/addi and lis/ori pair followed through the registers, small-data and absolute (`d(0)`)
+offsets, branches and every data word. The older revision has all 40: the four tables of the old
+test screens 0xE8 lower, 13 up to 0xEE0C0 0x328 lower, the rest at the same address, with the same
+bytes but for pointers that moved by 0x328. Then every indexed use (`lwzx` and the like, `add`) of
+an address up to 1 KB before each was traced to the index that picks the entry. All stay inside
+their own tables, by a bound in the code or by the values the index can take, but one:
+`start_move` reads `attk_factor_limits[attk_point]`, eight pairs, and eleven attacks have the point
+8 or 9, so the first four words of `D_7ACF4` are read as floats (RESEARCH, "Slips of the original
+program"). Two bases near an entry were something else: 4 bytes before `D_2927E0` is
+`chara_numbers[vs_diagram_chara - 1]`, and the one in `billboard_step` is its own jump table.
+`low_memory` (0 to 0xFF) is used by the boot code at fixed addresses, never by its name.
+
+**The names.** A name only where the data or the code shows what an entry was for; its note says
+what that is:
+
+| Name | What shows it |
+|---|---|
+| `low_memory` | the words that hook_vectors, unhook_vectors and get_bridge_version keep at 0, from 4 on, at 0x7C, 0x80 and 0x84 |
+| `test_menu_rows`, `test_options_rows` | the rows of the sixteen lines that the old screen just before prints |
+| `input_test_bits` | 24 bits, then the columns 30, 39 and 34 and the rows of the labels of the old input test |
+| `global_offset_table` | blrl and three zeros after the last C function: what GNU ld puts at the head of the PowerPC GOT |
+| `task_work_size` | 0x1B800, from entry1_work (0x700000) to the end of trash_work, after task_count; `fvipers2o` has the same word, though the code at 0x1B800 moved |
+| `wall_jumps_2`, `quarter_yangs_2` | the same values as `wall_jumps` and `quarter_yangs` |
+| `fv2base_joints` | a skeleton whose first joint is n_hara_FV2BASE, as the fighters' are n_hara_PICKY and so on |
+| `tokio_cloth_1_solids` | each list of solids stands just before the piece that uses it; `tokio_cloth_1` takes `cloth_test_shapes` instead |
+| `emi_two_bears` to `emi_seven_bears`, `emi_bear_lists` | lists of two to seven of EMI's bears, and the list of the lists of one to eight |
+
+The 23 that keep their address: three cursor signs ("\034"), words like those of the debug windows
+(`D_7ACF4`), the fences in another numbering of the stages (`D_8DF94`), "JAPANESE" and "AMERICAN"
+(`D_2924DC`), two tables of angles beside `wall_jumps`, the words of the old test screens without
+labels, a marker (0x12345678), "TEST" and a map of 8 by 4 letters, and numbers and zeros whose use
+nothing shows.
+
+**Corrections.** Stage 3's `no_children` (0x7AACC) was no list of bones: the rule took the pointer
+at offset 116 of POLYGON_TEST's lines for a joint's (116 is 56 modulo 60), so the bones rule counts
+45 now. It is `pol_num_low`, the least for "*pol_num"; the word after it (`D_7AAD0`, 16) is a most
+that no line uses. `D_75168` was written as the address of `lbl_1B800` in `src/asm/camera.s`; it is
+a number, and that label is gone. The comment on `attk_factor_limits` says now that points 8 and 9
+read past it. `fv2.read_names` lets a table in the code that keeps its address stand in both lists
+(`D_1190C`: a unit of `symbols.txt` and a row of the list).
+
+The local model was not asked: what decided each entry was a path through the code or a comparison
+of the two images, which a question can't carry whole.

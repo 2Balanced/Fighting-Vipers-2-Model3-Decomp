@@ -249,8 +249,8 @@ entry   color_0_words
     .4byte  black_text, red_text_2, blue_text_2, pink_text, green_text_2, sky_blue_text
     .4byte  yellow_text, white_text
 
-# Bounds of a line of the debug windows, low and high.
-entry   no_children
+# The least for *pol_num in the window POLYGON_TEST, and 16, which no line uses.
+entry   pol_num_low
     .space  4
 
 entry   D_7AAD0

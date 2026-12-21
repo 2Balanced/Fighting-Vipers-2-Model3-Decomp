@@ -53,7 +53,8 @@ extern unsigned char children_58_61[];
 extern unsigned char children_59[];
 extern unsigned char children_60[];
 
-const Joint D_A2628[] = {
+/* FV2BASE: a skeleton no fighter's table points to. */
+const Joint fv2base_joints[] = {
     {"n_hara_FV2BASE", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, 1, children_1},
     {"c_hara", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, 2, children_2_42},
     {"c_mune", 2, 1, 0, 0, 0, 0, 0, 1.570796, 0, 1.0, 0.999999, 0.999999, 1, children_3},

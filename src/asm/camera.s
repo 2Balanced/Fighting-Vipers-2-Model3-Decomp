@@ -1904,7 +1904,6 @@ func    cam_test_marker
     fmuls   f29, f1, f18
     fmuls   f30, f2, f18
     fmuls   f31, f3, f18
-entry   lbl_1B800
     addi    r3, r16, 0
     bl      pmg_draw_model
     fadds   f12, f12, f15

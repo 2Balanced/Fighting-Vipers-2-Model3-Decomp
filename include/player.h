@@ -322,7 +322,8 @@ typedef struct Player {
     float f1A0C;                        /* 0x1A0C a factor for the limb that strikes, spread over the frames
                                            up to motd_main */
     float f1A10;                        /* 0x1A10 and over those after it, and that of the attack before;
-                                           always 0, not read */
+                                           0 but for attk_point 8 and 9 (RESEARCH.md, slips), and
+                                           nothing uses them; start_move copies f1A10 to f1A14 */
     float f1A14;                        /* 0x1A14 */
     float leap_x;                       /* 0x1A18 */
     float leap_y;                       /* 0x1A1C */
