@@ -368,11 +368,11 @@ func    player_move_step
     li32    r4, 0x28000
     and.    r3, r16, r4                     # down, down_pose
     beq     .L_11FB0
-    getf    f3, D_110C00                    # 0.95
+    getf    f3, player_move_step_0_95       # 0.95
     getf    f4, friction_lying              # 0.5816327
     b       .L_11FC0
 .L_11FB0:
-    getf    f3, D_110C08                    # 0.675
+    getf    f3, player_move_step_0_675      # 0.675
     getf    f4, friction_standing           # 0.41326535
 .L_11FC0:
     getf    f5, friction_common             # 0.98039216
@@ -760,13 +760,13 @@ entry   roll_no_room_2
 entry   lying_foot_height
     .float  0.4
 
-entry   D_110C00
+entry   player_move_step_0_95
     .float  0.95
 
 entry   friction_lying
     .float  0.5816327
 
-entry   D_110C08
+entry   player_move_step_0_675
     .float  0.675
 
 entry   friction_standing

@@ -67,12 +67,12 @@ func    apply_attack_hit
     lbz     r28, 0x1A70(r14)
     lbz     r21, 0x1A70(r15)
     utof    f12, r28
-    getf    f1, D_110C4C                    # 0.033333335
+    getf    f1, apply_attack_hit_0_033333335  # 0.033333335
     fmuls   f12, f12, f1
     fmr     f1, f12
     bl      sqrt_fast
     fmr     f12, f1
-    getf    f1, D_110C50                    # 30.0
+    getf    f1, apply_attack_hit_30         # 30.0
     fmuls   f12, f12, f1
     addr    r3, blow_push_scale
     lfs     f1, 0(r3)
@@ -765,7 +765,7 @@ func    apply_attack_hit
     sth     r4, 0xEEE(r14)
     neg     r4, r4
     sth     r4, 0xEEE(r15)
-    b       lbl_14464
+    b       apply_attack_hit_end
 .L_141A4:
     li      r3, 6
     lhz     r4, 0x66(r15)
@@ -954,7 +954,7 @@ func    apply_attack_hit
     stfs    f12, 0x606C(r15)
     stfs    f13, 0x6068(r15)
     sth     r25, 0x6070(r15)
-entry   lbl_14464
+entry   apply_attack_hit_end
     lwz     r3, 0xE8(r14)
     btst    r3, 1                           # hit
     beq     .L_14490
@@ -1174,7 +1174,7 @@ func    calc_profit_hit
     pop     r14, r15, r27, r28
     blr
 
-# Left over from the code for a blow: goes on near the end of apply_attack_hit (lbl_14464) only if
+# Left over from the code for a blow: goes on near the end of apply_attack_hit (apply_attack_hit_end) only if
 # 0x6053 of the opponent is 0 or 1, the kind of the blow (0x1A74) 3 to 6, and the damage r28 below
 # 20 and below the energy left; otherwise it returns.
 func    attack_hit_rest
@@ -1197,7 +1197,7 @@ func    attack_hit_rest
     lhz     r4, 0x66(r15)
     subf.   r0, r28, r4
     blelr
-    b       lbl_14464
+    b       apply_attack_hit_end
 
 # Returns the strength r3 of a blow changed by a quarter: more if the armour over the place it
 # hits is gone (0xF44 of the opponent: bit 2 for the upper, bit 3 for the lower part), less if it
@@ -1208,15 +1208,15 @@ func    adjust_for_armor
     lwz     r4, 0xF44(r15)
     srwi    r6, r6, 2
     jumptab r31, armor_hit_jumps
-entry   lbl_147EC
+entry   armor_hit_upper
     btst    r4, 2
     bne     .L_1481C
     b       .L_14814
-entry   lbl_147F8
+entry   armor_hit_lower
     btst    r4, 3
     bne     .L_1481C
     b       .L_14814
-entry   lbl_14804
+entry   armor_hit_both
     li      r5, 12
     and     r0, r4, r5
     cmpw    r0, r5
@@ -2191,7 +2191,7 @@ func    body_draw
 # the edges f1, f2 and f3, for the mass 1: 12 / the sum of the squares of the other two. Nothing
 # calls it.
 func    body_set_box
-    getf    f7, D_110C64                    # 12.0
+    getf    f7, body_set_box_12             # 12.0
     fmuls   f4, f1, f1
     fmuls   f5, f2, f2
     fmuls   f6, f3, f3
@@ -2382,10 +2382,10 @@ func    body_load_from_stack
 
     .data
 
-entry   D_110C4C
+entry   apply_attack_hit_0_033333335
     .float  0.033333335
 
-entry   D_110C50
+entry   apply_attack_hit_30
     .float  30.0
 
 entry   blow_push_weight
@@ -2400,5 +2400,5 @@ entry   reaction_low_y
 entry   reaction_low_y_back
     .float  0.6
 
-entry   D_110C64
+entry   body_set_box_12
     .float  12.0

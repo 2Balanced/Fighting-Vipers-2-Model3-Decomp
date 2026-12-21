@@ -104,8 +104,8 @@ func    fx13_start_burst
 func    fx13_set_random_speed
     enter
     bl      fx13_random_numbers
-    getf    f4, D_127110                    # 0.003
-    getf    f5, D_127114                    # 0.006
+    getf    f4, fx13_set_random_speed_0_003  # 0.003
+    getf    f5, fx13_set_random_speed_0_006  # 0.006
     fmuls   f1, f1, f5
     fmuls   f2, f2, f4
     fmuls   f3, f3, f5
@@ -244,7 +244,7 @@ func    fx13_draw_flash
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getf    f1, D_12711C                    # 2.0
+    getf    f1, fx13_draw_flash_scale       # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -309,16 +309,16 @@ func    fx13_draw_sparks
 
     .data
 
-entry   D_127110
+entry   fx13_set_random_speed_0_003
     .float  0.003
 
-entry   D_127114
+entry   fx13_set_random_speed_0_006
     .float  0.006
 
 entry   fx13_spark_gravity
     .float  -0.0005
 
-entry   D_12711C
+entry   fx13_draw_flash_scale
     .float  2.0
 
 # The flash: one model a frame, ended by -1.

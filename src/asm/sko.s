@@ -142,7 +142,7 @@ func    sko_trans_wait
     getb    r3, main_mode
     cmpwi   r3, 13                          # ENDING_DSP
     beq     .L_D418
-    obj_start control_ptr, lbl_15A74
+    obj_start control_ptr, control_frame
 .L_D418:
     return
 

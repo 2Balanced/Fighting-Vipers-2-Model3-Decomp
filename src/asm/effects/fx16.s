@@ -63,7 +63,7 @@ func    fx16_move
     putw    r3, sko_picture_frame
     bl      fx16_place_objects
     lfs     f1, FLT_0(0)
-    getf    f2, D_127554                    # 0.01
+    getf    f2, fx16_move_0_01              # 0.01
     li      r3, 255
     putw    r3, fog_r
     putw    r3, fog_g
@@ -490,7 +490,7 @@ func    fx16_draw_step_2
 entry   fx16_fade_step
     .float  0.01
 
-entry   D_127554
+entry   fx16_move_0_01
     .float  0.01
 
 entry   fx16_impact_y

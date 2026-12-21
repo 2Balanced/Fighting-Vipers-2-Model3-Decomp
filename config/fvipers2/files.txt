@@ -1268,17 +1268,17 @@ file pmg  (22 functions)
   67834 pmg_new_node
   67874 view_set_matrix
   678AC view_set_priority
-  678C8 F_678C8
-  678E4 F_678E4
-  67900 F_67900
-  6791C F_6791C
+  678C8 view_set_bits_8_9
+  678E4 view_set_bit_5
+  67900 view_set_bit_2
+  6791C view_set_bit_7
   67938 view_set_window
   6796C view_set_angle
   6798C view_set_edge_angles
   679C0 light_set_direct
   679DC light_set_direction
   67A08 light_set_ambient
-  67A2C F_67A2C
+  67A2C view_set_word_70
   67A50 light_set_spot
   67AA4 fog_set_scroll
   67AC8 fog_set

@@ -24,7 +24,7 @@ up to date.
 
 The whole program is source now (2026-12-19): the compiled C (1,124 functions of the game
 and the 8 of the C library), the hand-written assembly (1,143 routines), and the tables and
-texts. All routines have a comment on what they do, and all but 15 of the C functions have a name.
+texts. All routines have a comment on what they do, and all but 10 of the C functions have a name.
 The 2D graphics still come from the original image, so building needs your own dump.
 This repository contains no game files.
 
@@ -174,18 +174,22 @@ variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 
 ## Names
 
-All routines have names but 15 of the C functions: ten are empty and nothing calls them, and five set
-numbers of the viewport that nothing uses. They are named by address (`F_67900`). Five more empty ones
-are named after their only caller (`game_frame_empty`). The variables in memory have names, and so
-have the tables, numbers and variables inside the program that code reads, and the places in the 2D
-graphics that it draws; `variables.txt` says what each holds. The few without one are written
-somewhere and never read, or the other way round, or are a number that is only a factor or a size.
+All routines have names but 10 of the C functions: they are empty and nothing calls them, so they
+are named by address (`F_3921C`). Five more empty ones are named after their only caller
+(`game_frame_empty`), and five that nothing calls after the bits of the viewport they set
+(`view_set_bit_5`). The variables in memory have names, and so have the tables, numbers and
+variables inside the program that code reads, and the places in the 2D graphics that it draws;
+`variables.txt` says what each holds. 64 keep their address (`D_58FD9C`): 42 that code touches
+without showing what they are for, nearly all written and never read, and 22 tables that nothing
+points to. Each has a row that says what is known. The places in the assembly that tables or other routines jump to have names
+too, the states of the game after the program's own words for them (`state_ready_int`).
 The texts, and what only other tables point to, are named by rule: from the table that points to
 them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_text`; WAVES.md,
-"Names by rule"). Empty texts and signs keep their address (`D_7AA58`). So do 23 of the 34 tables
-and texts that nothing points to, with a row that says what is known of each; the others have a
-name where the evidence shows what they were for (`fv2base_joints`; WAVES.md, "Tables that nothing
-points to").
+"Names by rule"). A text without words is named by what it holds (`empty_text_3`), and a number
+that one routine loads by the routine and its value (`fx08_random_speed_1_1`; WAVES.md, "Names in
+place of addresses"). The tables and texts that nothing points to have a name where the evidence
+shows what they were for (`fv2base_joints`; WAVES.md, "Tables that nothing points to").
+The move data has 18 moves that no number leads to (`unused_B7CE4`).
 
 Some names are the original's: the program holds lists that pair names with routines, such as the
 tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,

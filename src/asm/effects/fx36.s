@@ -300,7 +300,7 @@ func    fx36_draw_lightning
     addi    r4, r4, 4
     sth     r4, 2(r12)
 .L_30C9C:
-    getf    f1, D_12E824                    # 2.0
+    getf    f1, fx36_draw_lightning_scale   # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -347,7 +347,7 @@ func    fx36_draw_texture_film
 entry   fx36_front_distance
     .float  -0.3
 
-entry   D_12E824
+entry   fx36_draw_lightning_scale
     .float  2.0
 
 # The frames in which lightning strikes.

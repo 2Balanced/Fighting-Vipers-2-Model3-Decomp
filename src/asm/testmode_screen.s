@@ -43,7 +43,7 @@ table   test_menu_rows
 func    draw_test_input_labels
     enter
     bl      clear_text_layer
-    print   D_884E5, 25, 3
+    print   empty_text, 25, 3
     print   player_1p_2p_text, 18, 8        # "PLAYER      1P       2P"
     print   punch_text, 18, 11              # "PUNCH"
     print   kick_text, 18, 13               # "KICK"
@@ -60,7 +60,7 @@ func    draw_test_input_labels
     print   test_text_2, 18, 38             # "TEST"
     print   b_service_text, 18, 40          # "B SERVICE"
     print   b_test_text, 18, 42             # "B TEST"
-    print   D_8856B, 15, 45
+    print   empty_text_2, 15, 45
     return
 
 # For each of the 24 inputs, PUNCH to START for 1P and 2P and then the chutes and switches: its
@@ -122,7 +122,7 @@ entry   clock_max_minute
 func    draw_test_options_menu
     enter
     bl      clear_text_layer
-    print   D_8856C, 25, 3
+    print   empty_text_3, 25, 3
     print   match_count_1p_text, 18, 6      # "MATCH COUNT(1P)"
     print   match_count_vs_text, 18, 7      # "MATCH COUNT(VS)"
     print   difficulty_text, 18, 9          # "DIFFICULTY"
@@ -138,9 +138,9 @@ func    draw_test_options_menu
     print   country_text, 18, 29            # "COUNTRY"
     print   vs_finish_text, 18, 31          # "VS FINISH"
     print   initialize_text, 18, 36         # "INITIALIZE"
-    print   D_88624, 18, 41
-    print   D_88625, 20, 44
-    print   D_88626, 20, 45
+    print   empty_text_4, 18, 41
+    print   empty_text_5, 20, 44
+    print   empty_text_6, 20, 45
     return
 
 # The rows of its sixteen lines. Nothing reads them.
@@ -152,7 +152,7 @@ table   test_options_rows
 func    draw_coin_credit_settings
     enter
     bl      clear_text_layer
-    print   D_88627, 23, 3
+    print   empty_text_7, 23, 3
     print   coin_chute_type_text, 15, 6     # "COIN CHUTE TYPE"
     print   credit_to_1p_start_text, 15, 8  # "CREDIT TO 1P START       CREDIT(S)"
     print   text_1p_continue_credit_s, 25, 9  # "1P CONTINUE    CREDIT(S)"
@@ -161,31 +161,31 @@ func    draw_coin_credit_settings
     print   coin_credit_setting_text, 15, 13  # "COIN/CREDIT SETTING"
     print   coin_chute_text, 21, 15         # "COIN CHUTE   "
     print   manual_setting_text, 15, 27     # "MANUAL SETTING"
-    print   D_886E1, 15, 30
-    print   D_886E2, 18, 33
-    print   D_886E3, 18, 34
+    print   empty_text_8, 15, 30
+    print   empty_text_9, 18, 33
+    print   empty_text_10, 18, 34
     return
 
 # What is left of a screen: clears the text layer and writes three texts that are empty now.
 func    draw_lost_test_screen_1
     enter
     bl      clear_text_layer
-    print   D_886E4, 32, 15
-    print   D_886E5, 21, 21
-    print   D_886E6, 32, 21
+    print   empty_text_11, 32, 15
+    print   empty_text_12, 21, 21
+    print   empty_text_13, 32, 21
     return
 
 # The same with seven empty texts. Nothing calls it.
 func    draw_lost_test_screen_2
     enter
     bl      clear_text_layer
-    print   D_886E7, 21, 15
-    print   D_886E8, 21, 21
-    print   D_886E9, 21, 22
-    print   D_886EA, 21, 23
-    print   D_886EB, 21, 24
-    print   D_886EC, 21, 25
-    print   D_886ED, 21, 26
+    print   empty_text_14, 21, 15
+    print   empty_text_15, 21, 21
+    print   empty_text_16, 21, 22
+    print   empty_text_17, 21, 23
+    print   empty_text_18, 21, 24
+    print   empty_text_19, 21, 25
+    print   empty_text_20, 21, 26
     return
 
 # The page of the manual setting: COIN TO CREDIT, BONUS ADDER, COIN CHUTE MULTIPLIER. Heading and
@@ -193,23 +193,23 @@ func    draw_lost_test_screen_2
 func    draw_coin_settings_labels
     enter
     bl      clear_text_layer
-    print   D_886EE, 23, 3
-    print   D_886EF, 24, 4
+    print   empty_text_21, 23, 3
+    print   empty_text_22, 24, 4
     print   coin_to_credit_text, 15, 6      # "COIN TO CREDIT"
     print   bonus_adder_text, 15, 8         # "BONUS ADDER"
     print   coin_chute_multiplier_text, 15, 10  # "COIN CHUTE    MULTIPLIER"
-    print   D_88724, 15, 26
-    print   D_88725, 18, 29
-    print   D_88726, 18, 30
+    print   empty_text_23, 15, 26
+    print   empty_text_24, 18, 29
+    print   empty_text_25, 18, 30
     return
 
 # The same with three empty texts. Nothing calls it.
 func    draw_lost_test_screen_3
     enter
     bl      clear_text_layer
-    print   D_88727, 26, 10
-    print   D_88728, 15, 14
-    print   D_88729, 26, 14
+    print   empty_text_26, 26, 10
+    print   empty_text_27, 15, 14
+    print   empty_text_28, 26, 14
     return
 
 # Even numbers from 74 to 88, then words of these screens without labels. Nothing points here.

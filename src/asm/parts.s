@@ -382,10 +382,10 @@ func    ramobj_put_points_normals
     lwz     r4, 0x48(r16)
     lwz     r5, 0x50(r16)
     bl      mesh_point_normals
-    getf    f13, D_120DB0                   # 524288.0
-    getf    f14, D_120DB4                   # 256.0
-    getf    f15, D_120DB8                   # 127.0
-    getf    f16, D_120DBC                   # 1.0737418e+09
+    getf    f13, ramobj_put_points_normals_524288  # 524288.0
+    getf    f14, ramobj_put_points_normals_256  # 256.0
+    getf    f15, ramobj_put_points_normals_127  # 127.0
+    getf    f16, ramobj_put_points_normals_2p30  # 1.0737418e+09
     lfs     f17, FLT_0(0)
     lwz     r7, 0x34(r16)
     addr    r8, face_normals-4
@@ -545,7 +545,7 @@ func    mesh_point_normals
     stw     r16, 8(r1)
     stw     r17, 0xC(r1)
     pushf   f12, f13, f14, f15
-    getf    f15, D_120DC0                   # 127.0
+    getf    f15, mesh_point_normals_127     # 127.0
     addi    r5, r5, -4
     addi    r4, r4, -2
 .L_22340:
@@ -609,7 +609,7 @@ func    inv_sqrt_safe
 # 1 / the square root of f1, in f2: the processor's estimate, made better in two steps.
 func    inv_sqrt
     lfs     f3, FLT_HALF(0)
-    getf    f4, D_120DC4                    # 3.0
+    getf    f4, inv_sqrt_3                  # 3.0
     frsqrte f2, f1
     fmuls   f0, f2, f2
     fmuls   f2, f2, f3
@@ -1119,10 +1119,10 @@ func    ramobj_put_points
     lhz     r3, 0x28(r16)
     or.     r3, r3, r3
     beq     .L_22E30
-    getf    f13, D_120DC8                   # 524287.0
-    getf    f14, D_120DCC                   # 256.0
-    getf    f15, D_120DD0                   # 127.0
-    getf    f16, D_120DD4                   # 1.0737418e+09
+    getf    f13, ramobj_put_points_524287   # 524287.0
+    getf    f14, ramobj_put_points_256      # 256.0
+    getf    f15, ramobj_put_points_127      # 127.0
+    getf    f16, ramobj_put_points_2p30     # 1.0737418e+09
     lfs     f17, FLT_0(0)
     lwz     r26, 0x34(r16)
     mr      r7, r26
@@ -2272,11 +2272,11 @@ func    osage_wind
     stw     r17, 0xC(r1)
     lfs     f12, 0x50(r12)
     lfs     f13, 0x54(r12)
-    getf    f10, D_120E40                   # 0.15915494
+    getf    f10, osage_wind_0_15915494      # 0.15915494
     fmuls   f1, f10, f13
     fadds   f12, f12, f1
     stfs    f12, 0x50(r12)
-    addr    r2, D_120E44
+    addr    r2, osage_wind_10430_378
     lfs     f1, 0(r2)
     fmuls   f1, f1, f12
     ftoi_near r3, f1
@@ -2292,7 +2292,7 @@ func    osage_wind
     fmuls   f1, f10, f13
     fadds   f12, f12, f1
     stfs    f12, 0x60(r12)
-    addr    r2, D_120E48
+    addr    r2, osage_wind_10430_378_2
     lfs     f1, 0(r2)
     fmuls   f1, f1, f12
     ftoi_near r3, f1
@@ -2443,34 +2443,34 @@ func    ramobj_put_reflection
 entry   ramobj_put_routines
     .4byte  ramobj_put_points_normals, ramobj_put_points, ramobj_put_reflection, ramobj_put_moved_texture
 
-entry   D_120DB0
+entry   ramobj_put_points_normals_524288
     .float  524288.0
 
-entry   D_120DB4
+entry   ramobj_put_points_normals_256
     .float  256.0
 
-entry   D_120DB8
+entry   ramobj_put_points_normals_127
     .float  127.0
 
-entry   D_120DBC
+entry   ramobj_put_points_normals_2p30
     .byte   78, 128, 0, 0
 
-entry   D_120DC0
+entry   mesh_point_normals_127
     .float  127.0
 
-entry   D_120DC4
+entry   inv_sqrt_3
     .float  3.0
 
-entry   D_120DC8
+entry   ramobj_put_points_524287
     .float  524287.0
 
-entry   D_120DCC
+entry   ramobj_put_points_256
     .float  256.0
 
-entry   D_120DD0
+entry   ramobj_put_points_127
     .float  127.0
 
-entry   D_120DD4
+entry   ramobj_put_points_2p30
     .byte   78, 128, 0, 0
 
 entry   osage_gravity_default
@@ -2509,13 +2509,13 @@ entry   osage_draw_routines
 entry   osage_draw_solid_routines
     .4byte  osage_draw_ball, osage_draw_cyl_z, osage_draw_cyl_x, osage_draw_cyl_y
 
-entry   D_120E40
+entry   osage_wind_0_15915494
     .float  0.15915494
 
-entry   D_120E44
+entry   osage_wind_10430_378
     .float  10430.378
 
-entry   D_120E48
+entry   osage_wind_10430_378_2
     .float  10430.378
 
 # The gust of PICKY's motions after ten wins in a row, frame by frame from 24 to 39.

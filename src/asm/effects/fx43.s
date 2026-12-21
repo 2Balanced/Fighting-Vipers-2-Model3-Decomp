@@ -93,7 +93,7 @@ func    fx43_draw
     lfs     f29, FLT_0(0)
     lfs     f30, FLT_0(0)
     lfs     f31, FLT_0(0)
-    getf    f1, D_12F210                    # 2.0
+    getf    f1, fx43_draw_scale             # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -108,7 +108,7 @@ func    fx43_draw
 
     .data
 
-entry   D_12F210
+entry   fx43_draw_scale
     .float  2.0
 
 # The lightning: one model a frame, ended by -1.

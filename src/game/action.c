@@ -233,14 +233,15 @@ const WallJump wall_jumps[] = {
     {0, 0, 1226 /* TA_JUMP_SAN */},
 };
 
-/* Not used: the direction a fighter would get, by the upper four bits of an angle. */
+/* Not used: an angle by four bits, of which the highest one set decides. The bits come in opposite
+   pairs, 8 and 4, 2 and 1, as those of the stick do; what was to index it is not known. */
 const unsigned short D_A19F0[] = {
     0, 0, 32768, 32768, 49152, 49152, 49152, 49152, 16384, 16384, 16384, 16384, 16384, 16384,
     16384, 16384,
 };
 
-/* Not used: like nearest_quarter (player.c) with other limits. */
-const unsigned char D_A1A10[] = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0};
+/* Not used: like nearest_quarter (player.c), each quarter one step later. */
+const unsigned char nearest_quarter_2[] = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0};
 
 /* Not used: the four directions as angles, as in quarter_yangs (player.c). */
 const unsigned short quarter_yangs_2[] = {0, 16384, 32768, 49152};

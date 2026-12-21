@@ -148,7 +148,7 @@ func    fx40_draw_second_film
     addi    r4, r4, 4
     sth     r4, 6(r12)
 .L_31860:
-    getf    f1, D_12ED48                    # 2.0
+    getf    f1, fx40_draw_second_film_scale  # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -165,7 +165,7 @@ func    fx40_draw_second_film
 entry   fx40_film_2_y
     .float  1100.0
 
-entry   D_12ED48
+entry   fx40_draw_second_film_scale
     .float  2.0
 
 # The first film: one model a frame, ended by -1.

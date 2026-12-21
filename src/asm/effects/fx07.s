@@ -149,7 +149,7 @@ func    fx07_place_rays
     stfs    f2, 0xC(r28)
     stfs    f3, 0x10(r28)
     bl      fx07_rand_direction
-    getf    f4, D_126A40                    # 0.005
+    getf    f4, fx07_place_rays_0_005       # 0.005
     fmuls   f1, f1, f4
     fmuls   f2, f2, f4
     fmuls   f3, f3, f4
@@ -345,7 +345,7 @@ func    fx07_place_sparks
     andi.   r10, r3, 0xF
     itof    f4, r10
     lfs     f5, FLT_TENTH(0)
-    getf    f7, D_126A44                    # 0.01
+    getf    f7, fx07_place_sparks_0_01      # 0.01
     fmuls   f6, f4, f5
     fmuls   f8, f4, f7
     fmuls   f1, f1, f6
@@ -368,7 +368,7 @@ func    fx07_rand_velocity
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_126A48                    # 0.01
+    getf    f7, fx07_rand_velocity_0_01     # 0.01
     fmuls   f1, f1, f7
     rlwinm  r10, r3, 27, 0xF
     addi    r10, r10, 7
@@ -544,13 +544,13 @@ func    fx07_draw_rays
 
     .data
 
-entry   D_126A40
+entry   fx07_place_rays_0_005
     .float  0.005
 
-entry   D_126A44
+entry   fx07_place_sparks_0_01
     .float  0.01
 
-entry   D_126A48
+entry   fx07_rand_velocity_0_01
     .float  0.01
 
 entry   fx07_spark_gravity

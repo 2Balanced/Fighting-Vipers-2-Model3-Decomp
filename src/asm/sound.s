@@ -65,7 +65,7 @@ func    sound_play
     push    r8
     getb    r5, main_mode
     cmpwi   r5, 3                           # ADV_DSP
-    bne     lbl_7584
+    bne     sound_queue_body
     b       sound_play_demo
 
 # Queues a sound command, but not while the attract mode runs.
@@ -74,8 +74,8 @@ func    sound_play_game
     push    r8
     getb    r5, main_mode
     cmpwi   r5, 3                           # ADV_DSP
-    beq     lbl_75E8
-    b       lbl_7584
+    beq     sound_queue_end
+    b       sound_queue_body
 
 # Queues a sound command if the settings allow sound in the attract mode.
 func    sound_play_demo
@@ -84,15 +84,15 @@ func    sound_play_demo
     lbz     r3, 0x2F(r5)
     cmpwi   r3, 0
     pop     r3
-    beq     lbl_75E8
-    b       lbl_7584
+    beq     sound_queue_end
+    b       sound_queue_body
 
 # Queues the command r3 for the sound board, if it is not 0; its lower three bytes are what gets
 # sent. If 32 are waiting, it waits too. The first one switches on the interrupt that sends them.
 func    sound_queue
     push    r4, r5, r6, r7
     push    r8
-entry   lbl_7584
+entry   sound_queue_body
 .L_7584:
     cmpwi   r3, 0
     beq     .L_75E8
@@ -116,7 +116,7 @@ entry   lbl_7584
     addr    r4, SOUND_DATA
     li      r5, 39
     stb     r5, 4(r4)
-entry   lbl_75E8
+entry   sound_queue_end
 .L_75E8:
     pop     r8
     pop     r4, r5, r6, r7

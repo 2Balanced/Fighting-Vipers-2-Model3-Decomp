@@ -45,7 +45,7 @@ func    fx08_init
     getw    r5, cur_stage
     lwz     r3, 0x24(r5)
     lfs     f1, 0x38(r5)
-    putf    f1, D_581770
+    putf    f1, fx08_fence_height
     getf    f1, kabe_grv_default            # -0.0045
     putf    f1, kabe_grv
     lfs     f1, 4(r3)
@@ -204,7 +204,7 @@ func    fx08_place_pieces
     fdivs   f3, f6, f2
     getf    f4, fx08_piece_y                # 1.8
     fneg    f5, f1
-    getf    f7, D_126AA8                    # 2.0
+    getf    f7, fx08_place_pieces_2         # 2.0
     fdivs   f8, f3, f7
     fadds   f1, f1, f8
     li      r16, 32
@@ -408,14 +408,14 @@ func    fx08_random_speed
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_126AAC                    # 0.01
+    getf    f7, fx08_random_speed_0_01      # 0.01
     fmuls   f1, f1, f7
     andi.   r10, r3, 0x7
     addi    r10, r10, 5
     itof    f2, r10
-    getf    f3, D_126AB0                    # 0.02
+    getf    f3, fx08_random_speed_0_02      # 0.02
     fmuls   f2, f2, f3
-    getf    f7, D_126AB4                    # 1.1
+    getf    f7, fx08_random_speed_1_1       # 1.1
     fmuls   f3, f2, f7
     fneg    f3, f2
     return
@@ -450,7 +450,7 @@ func    fx08_move_pieces
     stfs    f4, 0(r22)
     stfs    f5, 4(r22)
     stfs    f6, 8(r22)
-    getf    f7, D_126AB8                    # 0.01
+    getf    f7, fx08_move_pieces_0_01       # 0.01
     fmadds  f1, f7, f4, f1
     fmadds  f2, f7, f5, f2
     fmadds  f3, f7, f6, f3
@@ -741,7 +741,7 @@ func    fx08_draw_film
     lfs     f2, 4(r29)
     lfs     f3, 8(r29)
     bl      mtx_translate
-    getf    f1, D_126ADC                    # 2.0
+    getf    f1, fx08_draw_film_scale        # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -765,19 +765,19 @@ entry   kabe_omega_y_default
 entry   fx08_piece_y
     .float  1.8
 
-entry   D_126AA8
+entry   fx08_place_pieces_2
     .float  2.0
 
-entry   D_126AAC
+entry   fx08_random_speed_0_01
     .float  0.01
 
-entry   D_126AB0
+entry   fx08_random_speed_0_02
     .float  0.02
 
-entry   D_126AB4
+entry   fx08_random_speed_1_1
     .float  1.1
 
-entry   D_126AB8
+entry   fx08_move_pieces_0_01
     .float  0.01
 
 entry   fx08_rest_turn
@@ -804,7 +804,7 @@ entry   fx08_no_ground_3
 entry   fx08_silent_drop
     .float  90.0
 
-entry   D_126ADC
+entry   fx08_draw_film_scale
     .float  2.0
 
 # How fast each piece turns about Z. The pieces count from 32 down to 1, so the first number isn't

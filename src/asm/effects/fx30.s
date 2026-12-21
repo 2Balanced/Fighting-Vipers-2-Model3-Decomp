@@ -175,9 +175,9 @@ func    fx30_draw_films
     lhz     r3, 0(r29)
     btst    r3, 2
     beq     .L_2D850
-    getf    f1, D_128414                    # 2.0
-    getf    f2, D_128418                    # 2.0
-    getf    f3, D_12841C                    # 2.0
+    getf    f1, fx30_draw_films_scale_x     # 2.0
+    getf    f2, fx30_draw_films_scale_y     # 2.0
+    getf    f3, fx30_draw_films_scale_z     # 2.0
     bl      mtx_scale
 .L_2D850:
     li      r3, 0
@@ -212,9 +212,9 @@ func    fx30_draw_films
     lhz     r3, 0(r29)
     btst    r3, 2
     beq     .L_2D900
-    getf    f1, D_128428                    # 2.0
-    getf    f2, D_12842C                    # 2.0
-    getf    f3, D_128430                    # 2.0
+    getf    f1, fx30_draw_films_scale_x_2   # 2.0
+    getf    f2, fx30_draw_films_scale_y_2   # 2.0
+    getf    f3, fx30_draw_films_scale_z_2   # 2.0
     bl      mtx_scale
 .L_2D900:
     li      r3, 0
@@ -249,9 +249,9 @@ func    fx30_draw_films
     lhz     r3, 0(r29)
     btst    r3, 2
     beq     .L_2D9B0
-    getf    f1, D_12843C                    # 2.0
-    getf    f2, D_128440                    # 2.0
-    getf    f3, D_128444                    # 2.0
+    getf    f1, fx30_draw_films_scale_x_3   # 2.0
+    getf    f2, fx30_draw_films_scale_y_3   # 2.0
+    getf    f3, fx30_draw_films_scale_z_3   # 2.0
     bl      mtx_scale
 .L_2D9B0:
     li      r3, 0
@@ -286,9 +286,9 @@ func    fx30_draw_films
     lhz     r3, 0(r29)
     btst    r3, 2
     beq     .L_2DA60
-    getf    f1, D_128450                    # 2.0
-    getf    f2, D_128454                    # 2.0
-    getf    f3, D_128458                    # 2.0
+    getf    f1, fx30_draw_films_scale_x_4   # 2.0
+    getf    f2, fx30_draw_films_scale_y_4   # 2.0
+    getf    f3, fx30_draw_films_scale_z_4   # 2.0
     bl      mtx_scale
 .L_2DA60:
     li      r3, 0
@@ -315,13 +315,13 @@ entry   fx30_place_1_y
 entry   fx30_place_1_z
     .float  0.037
 
-entry   D_128414
+entry   fx30_draw_films_scale_x
     .float  2.0
 
-entry   D_128418
+entry   fx30_draw_films_scale_y
     .float  2.0
 
-entry   D_12841C
+entry   fx30_draw_films_scale_z
     .float  2.0
 
 entry   fx30_place_2_y
@@ -330,13 +330,13 @@ entry   fx30_place_2_y
 entry   fx30_place_2_z
     .float  0.03
 
-entry   D_128428
+entry   fx30_draw_films_scale_x_2
     .float  2.0
 
-entry   D_12842C
+entry   fx30_draw_films_scale_y_2
     .float  2.0
 
-entry   D_128430
+entry   fx30_draw_films_scale_z_2
     .float  2.0
 
 entry   fx30_place_3_y
@@ -345,13 +345,13 @@ entry   fx30_place_3_y
 entry   fx30_place_3_z
     .float  -0.037
 
-entry   D_12843C
+entry   fx30_draw_films_scale_x_3
     .float  2.0
 
-entry   D_128440
+entry   fx30_draw_films_scale_y_3
     .float  2.0
 
-entry   D_128444
+entry   fx30_draw_films_scale_z_3
     .float  2.0
 
 entry   fx30_place_4_y
@@ -360,13 +360,13 @@ entry   fx30_place_4_y
 entry   fx30_place_4_z
     .float  -0.03
 
-entry   D_128450
+entry   fx30_draw_films_scale_x_4
     .float  2.0
 
-entry   D_128454
+entry   fx30_draw_films_scale_y_4
     .float  2.0
 
-entry   D_128458
+entry   fx30_draw_films_scale_z_4
     .float  2.0
 
 # The film of version 2: one model a frame, ended by -1.

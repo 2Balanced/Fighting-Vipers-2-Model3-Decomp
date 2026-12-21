@@ -887,3 +887,28 @@ compile to their code that way), which `tools/permute.py`, `tools/variants.py` a
 old-style definitions. `config/fvipers2/shared.txt` is gone.
 
 The local model was not asked: every candidate was decided by the compiler.
+
+## Names in place of addresses (2026-12-21)
+
+The last sweep over every name in `src/`, `include/` and `config/` that was made of an address:
+462 distinct names of five kinds, and 11 more that named a second time what already had a name.
+92 are left: 10 empty functions, 64 variables and tables, 18 unused moves. RESEARCH.md has the
+counts and the table of what each name rests on.
+
+Two rules were added to "Names by rule":
+
+| Kind | Names | Rule | Examples |
+|---|---|---|---|
+| Texts without words | 62 | by what the text holds: `empty_text`, `spaces_<n>_text`, `dashes_text`, `stars_text`; the same again ends in `_2`, `_3` ... in the order of the addresses | `empty_text_12`, `spaces_29_text` |
+| Numbers of one routine | 139 | `<routine>_<value>`, the value with `_` for the point and `m` for minus; `<routine>_scale` (`_x`, `_y`, `_z`) where the number goes straight into `mtx_scale`, `<routine>_window_right` and `_window_bottom` where it becomes an edge of the picture | `fx14_move_m200`, `stage`'s `tower_draw_scale_x`, `pmg_set_defaults_window_right` |
+
+Such a name says who loads the number and what it is, no more; the comment beside the load still
+gives the value. The numbers that had a meaning of their own were named in the earlier stages.
+
+The places in the assembly that tables jump to took their names from the tables: the lists of
+states stand beside lists of the program's own words for the same states, index by index. The
+places that other routines branch into are named after their routine and what they do. Two
+labels in `find_effect_list` were only reached from inside it and are local now.
+
+Everything else was read use by use, in both halves and in the older revision's variants; what
+the uses did not show kept its address, with a row in `variables.txt`.

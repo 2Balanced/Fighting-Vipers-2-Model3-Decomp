@@ -113,13 +113,14 @@ int D_274A20 = 1867;
 
 char *pmg_error_text = "NON ERROR";
 
-const int D_A1ECC[] = {0};
+/* An empty text, for the two names below until stance_name sets them. */
+const int stance_name_empty[] = {0};
 
 /* Where the debug window reads the stance of player 0 as text. */
-char *stance_name_0 = D_A1ECC;
+char *stance_name_0 = stance_name_empty;
 
 /* The same for player 1. */
-char *stance_name_1 = D_A1ECC;
+char *stance_name_1 = stance_name_empty;
 
 /* the lights in use ... */
 

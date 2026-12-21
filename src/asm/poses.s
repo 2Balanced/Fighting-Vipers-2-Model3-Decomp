@@ -445,7 +445,7 @@ func    show_fight_objects
     return
 
 # Starts one of the motions every fighter has: r3 is the fighter's record, r4 twice the motion's
-  # number in the list at 0x8C (D_E9394 and the following ones). Returns the length of the motion in
+  # number in the list at 0x8C (grace_moves and the following ones). Returns the length of the motion in
 # frames in r5.
 func    start_basic_motion
     enter

@@ -132,19 +132,19 @@ func    fx41_set_random_velocity
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_12EEBC                    # 0.01
+    getf    f7, fx41_set_random_velocity_0_01  # 0.01
     fmuls   f1, f1, f7
     bl      rand_next
     andi.   r10, r3, 0xF
     addi    r10, r10, 7
     itof    f2, r10
-    getf    f7, D_12EEC0                    # 0.01
+    getf    f7, fx41_set_random_velocity_0_01_2  # 0.01
     fmuls   f2, f2, f7
     bl      rand_next
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f3, r10
-    getf    f7, D_12EEC4                    # 0.01
+    getf    f7, fx41_set_random_velocity_0_01_3  # 0.01
     fmuls   f3, f3, f7
     stfs    f1, 0x14(r29)
     stfs    f2, 0x18(r29)
@@ -268,13 +268,13 @@ func    fx41_draw_pieces
 
     .data
 
-entry   D_12EEBC
+entry   fx41_set_random_velocity_0_01
     .float  0.01
 
-entry   D_12EEC0
+entry   fx41_set_random_velocity_0_01_2
     .float  0.01
 
-entry   D_12EEC4
+entry   fx41_set_random_velocity_0_01_3
     .float  0.01
 
 entry   fx41_piece_gravity

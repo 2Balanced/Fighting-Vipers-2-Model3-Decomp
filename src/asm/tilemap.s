@@ -718,7 +718,7 @@ func    update_debug_switches
     oris    r31, r31, 0x800
     rlwinm  r31, r31, 0, ~0x4000000         # game stopped
     oris    r31, r31, 0x200
-    print   D_8C9AF, 50, 0                  # "          "
+    print   spaces_10_text, 50, 0           # "          "
     b       .L_20BEC
 .L_20BEC:
     putw    r31, debug_switches

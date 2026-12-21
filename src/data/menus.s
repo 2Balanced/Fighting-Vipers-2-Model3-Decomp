@@ -14,7 +14,7 @@ entry   point_shown_no
 
 # The lines of window 0, MAIN_MENU.
 entry   main_menu_lines
-    line    D_88A66, 0, 0, window_title, 0, 0, 0, ZSTR, 0, TEXT_LEFT, 0
+    line    empty_text_29, 0, 0, window_title, 0, 0, 0, ZSTR, 0, TEXT_LEFT, 0
     opens   config_text, 10                                     # <CONFIG>
     opens   test_text_4, 1                                      # <TEST>
     opens   rob0_info_text, 11                                  # <ROB0_INFO>
@@ -85,7 +85,7 @@ entry   test_window
 entry   event_time_lines
     calls   event_max_init_text, event_max_init                 # event_max_init()
     words   event_now_avg_max_text                              # EVENT     ?    NOW  AVG  MAX
-    line    D_88D6E, 0, task_setups, 0, 0, 0, 0, BYTE, 4, DECIMAL, 4
+    line    empty_text_30, 0, task_setups, 0, 0, 0, 0, BYTE, 4, DECIMAL, 4
 
 entry   event_time_window
     window  event_time_text_2, 0, 0, 0, 0, 0, 0, event_time_lines, 2, 3, 30, 12, 30, 26, 42
@@ -148,7 +148,7 @@ entry   coin_lines
     number  bonus_adder_man_text, bonus_adder_man, BYTE+OBJ, DECIMAL  # bonus_adder_man
     number  credit_to_start_text, credit_to_start, BYTE+OBJ, DECIMAL  # credit_to_start
     number  credit_to_continue_text, credit_to_continue, BYTE+OBJ, DECIMAL  # credit_to_continue
-    words   D_88F11
+    words   empty_text_31
     number  credit_remain1_text, credit_remain1, BYTE+OBJ, DECIMAL  # credit_remain1
     number  credit_remain2_text, credit_remain2, BYTE+OBJ, DECIMAL  # credit_remain2
     number  bonus_remain1_text, bonus_remain1, BYTE+OBJ, DECIMAL  # bonus_remain1
@@ -164,7 +164,7 @@ entry   coin_lines
     number  meter2_pool_text, meter2_pool, BYTE+OBJ, DECIMAL    # meter2_pool
     number  meter1_wcnt_text, meter1_wcnt, BYTE+OBJ, DECIMAL    # meter1_wcnt
     number  meter2_wcnt_text, meter2_wcnt, BYTE+OBJ, DECIMAL    # meter2_wcnt
-    words   D_88FC5
+    words   empty_text_32
     number  coin_cnt1_text, coin_cnt1, WORD+OBJ, DECIMAL        # coin_cnt1
     number  coin_cnt2_text, coin_cnt2, WORD+OBJ, DECIMAL        # coin_cnt2
     number  coin_credits_text, coin_credits, WORD+OBJ, DECIMAL  # coin_credits
@@ -180,7 +180,7 @@ entry   rob_obj_change_lines
     ranged  rob0_kao_text, player0_work+0x6079, BYTE, DECIMAL, 1, -1, 4  # *rob0_kao
     ranged  rob0_left_hand_text, player0_work+0x607A, BYTE, DECIMAL, 1, -1, 7  # *rob0_left_hand
     ranged  rob0_right_hand_text, player0_work+0x607B, BYTE, DECIMAL, 1, -1, 7  # *rob0_right_hand
-    words   D_89041
+    words   empty_text_33
     ranged  rob1_kao_text, player1_work+0x6079, BYTE, DECIMAL, 1, -1, 4  # *rob1_kao
     ranged  rob1_left_hand_text, player1_work+0x607A, BYTE, DECIMAL, 1, -1, 7  # *rob1_left_hand
     ranged  rob1_right_hand_text, player1_work+0x607B, BYTE, DECIMAL, 1, -1, 7  # *rob1_right_hand
@@ -194,7 +194,7 @@ entry   point_lines
     number  rob1_vipers_text, player1_work+0x6064, WORD, DECIMAL  # rob1_vipers
     number  vipers_point_s_text, vipers_point_s, WORD, DECIMAL  # vipers_point_s
     number  vipers_point_text, vipers_point, WORD, DECIMAL      # vipers_point
-    words   D_890A7
+    words   empty_text_34
     number  vipers_rank_text, vipers_rank, WORD, DECIMAL        # vipers_rank
     number  perfect_text, match_perfect, BYTE, DECIMAL          # perfect
     number  straight_text, match_straight, BYTE, DECIMAL        # straight
@@ -220,7 +220,7 @@ entry   config_lines
     ranged_real coma_step_text, coma_step, REAL, 0.05, 0.0, 2.0          # *COMA STEP
     flag    time_heran_text, 0x28, WORD+OBJ, 31                          # *TIME HERAN
     flag    hp_heran_text, 0x28, WORD+OBJ, 30                            # *HP   HERAN
-    words   D_8919A
+    words   empty_text_35
     flag    energy_config_text, 0x28, WORD+OBJ, 23              # *ENERGY CONFIG
     ranged  energy1_text, energy1, HALF, DECIMAL, 1, 1, 2000    # *ENERGY1
     ranged  energy2_text, energy2, HALF, DECIMAL, 1, 1, 2000    # *ENERGY2
@@ -228,7 +228,7 @@ entry   config_lines
     ranged  vs_energy_text, energy_vs, HALF, DECIMAL, 1, 1, 2000  # *VS ENERGY
     ranged  text_1p_match_point, match_point_1p, BYTE, DECIMAL, 1, 1, 5  # *1P MATCH POINT
     ranged  vs_match_point_text, match_point_vs, BYTE, DECIMAL, 1, 1, 5  # *VS MATCH POINT
-    words   D_891F2
+    words   empty_text_36
     ranged  text_1p_game_time, game_time_1p, BYTE, DECIMAL, 1, 1, 127  # *1P GAME TIME
     ranged  vs_game_time_text, game_time_vs, BYTE, DECIMAL, 1, 1, 127  # *VS GAME TIME
     ranged  adv_time_text, adv_time, HALF, DECIMAL, 1, 1, 32767     # *ADV  TIME
@@ -238,7 +238,7 @@ entry   config_lines
     ranged  adv_frame_text, adv_frame, WORD, DECIMAL, 1, 1, 65536   # *ADV  FRAME
     ranged  svv_frame_text, svv_frame, WORD, DECIMAL, 1, 1, 65536   # *SVV  FRAME
     ranged_name cam_mode_text, camera_work+0xE2, BYTE, cam_mode_words, 1, 0, 40  # *CAM_MODE
-    words   D_89265
+    words   empty_text_37
     ranged_name survival_kanou_text, survival_kanou, BYTE, survival_kanou_words, 1, 0, 1  # *SURVIVAL KANOU
     number  survival_mode_text, survival_mode, BYTE, DECIMAL     # SURVIVAL MODE
     flag    disp_angle_text, 0x28, WORD+OBJ, 29                  # *DISP ANGLE
@@ -254,21 +254,21 @@ entry   config_lines
     ranged_name play_delsol_text, 0x3D, BYTE+OBJ, survival_kanou_words, 1, 0, 1  # *PLAY DELSOL
     flag    negative_clamp_text, 0x28, WORD+OBJ, 22              # *NEGATIVE CLAMP
     calls   load_dbase_text, load_dbase                          # load_dbase_()
-    words   D_89323
+    words   empty_text_38
     ranged  revise_limit_text, revise_limit, HALF, HEX, 0xB6, 0, 16380  # *REVISE LIMIT
     ranged_real recalc_dist_text, recalc_dist, REAL, 0.001, 0.001, 2.0  # *RECALC DIST
     ranged_real reendir_air_text, reendir_air, REAL, 0.005, 0.005, 2.0  # *REENDIR AIR
     ranged_real reendir_gnd_text, reendir_gnd, REAL, 0.005, 0.005, 2.0  # *REENDIR GND
-    words   D_89359
+    words   empty_text_39
     ranged_name smooth_text, smooth_off, BYTE, smooth_words, 1, 0, 1  # *SMOOTH
     ranged_real smooth_limit_text, smooth_limit, REAL, 0.005, 0.0, 1.0  # *SMOOTH LIMIT
     ranged  before_coma_text, before_coma, BYTE, DECIMAL, 1, 2, 20  # *BEFORE COMA
     ranged  after_coma_text, after_coma_default, BYTE, DECIMAL, 1, 2, 20  # *AFTER  COMA
-    words   D_8938A
+    words   empty_text_40
     ranged_real stage_x_text, stage_x, REAL, 0.1, 2.0, 1000.0   # *STAGE_X
     ranged_real stage_h_text, stage_h, REAL, 0.1, 2.0, 1000.0   # *STAGE_H
     ranged_real cage_height_text, cage_height, REAL, 0.1, 0.1, 1000.0  # *CAGE_HEIGHT
-    words   D_893AA
+    words   empty_text_41
     ranged_name font_text, win_config_font, WORD, font_words, 1, 0, 1  # *FONT
     ranged_name color_0_text, win_config_color_0, WORD, color_0_words, 1, 0, 7  # *COLOR 0
     ranged_name color_1_text, win_config_color_1, WORD, color_0_words, 1, 0, 7  # *COLOR 1
@@ -343,7 +343,7 @@ entry   damage_info_lines
     number  nage_combo_cnt_text, player0_work+0x6055, BYTE+OBJ, DECIMAL  # nage_combo_cnt
     number  combo_damage_text, player0_work+0x6040, HALF+OBJ, DECIMAL  # combo_damage
     named   message_text, player0_work+0x60A4, WORD+OBJ, message_words, 9  # message
-    words   D_89603                                             # -----------------------------
+    words   dashes_text                     # -----------------------------
     words   rob1_text                                           # ROB1
     number  combo_cnt_text_2, player1_work+0x6053, BYTE+OBJ, DECIMAL  # combo_cnt
     number  down_combo_cnt_text_2, player1_work+0x6054, BYTE+OBJ, DECIMAL  # down_combo_cnt
@@ -591,7 +591,7 @@ entry   kao_info_0_lines
     number  t_zang_text, 0x5D5E, HALF+OBJ, UPPER8               # T    ZANG
     number  n_yang_text, 0x5D60, HALF+OBJ, UPPER8               # N    YANG
     number  n_zang_text, 0x5D62, HALF+OBJ, UPPER8               # N    ZANG
-    words   D_89B2C
+    words   empty_text_42
     number  adj_yang_text, adj_yang, HALF, HEX, 0x40            # *ADJ  YANG
     number  adj_zang_text, adj_zang, HALF, HEX, 0x40            # *ADJ  ZANG
     ranged_real ratio_text, smooth_ratio, REAL, 0.01, 0.01, 1.0  # *RATIO
@@ -645,12 +645,12 @@ entry   coli_main_lines
     number  dir_diff_text, 0xD4, HALF+OBJ, HEX8                 # DIR DIFF
     real    wall_x_text, 0x5C, REAL+OBJ                         # WALL X
     real    wall_z_text, 0x60, REAL+OBJ                         # WALL Z
-    words   D_89CD5
+    words   empty_text_43
     number  rob_yang_text, player0_work+0xC, HALF, HEX8         # ROB  YANG
     number  no_revise_text, player0_work+0xEF8, HALF, HEX8      # NO REVISE
     number  emy_yang_text, player1_work+0xC, HALF, HEX8         # EMY  YANG
     number  no_revise_text_2, player1_work+0xEF8, HALF, HEX8    # NO REVISE
-    words   D_89CFE
+    words   empty_text_44
     named   behind_w0_text, player0_work+0xEB4, WORD, behind_w0_words, 9  # BEHIND W0
     named   behind_w1_text, player1_work+0xEB4, WORD, behind_w0_words, 9  # BEHIND W1
     real    naiseki_jmp_text, 0xA8, REAL+OBJ                    # NAISEKI JMP
@@ -673,7 +673,7 @@ entry   coli_sub_lines
     number  yara_mask_0_text, player0_work+0xEA8, WORD, HEX8    # YARA MASK 0
     real    attk_scale0_text, player0_work+0x1A24, REAL         # ATTK SCALE0
     real    y_min_0_text, player0_work+0xE34, REAL              # Y MIN     0
-    words   D_89DC5
+    words   empty_text_45
     number  attk_point1_text, player1_work+0x1A75, BYTE, DECIMAL  # ATTK POINT1
     number  attk_unit_1_text, player1_work+0x1A74, BYTE, DECIMAL  # ATTK UNIT 1
     number  attk_mask_1_text, player1_work+0xE7C, WORD, HEX8    # ATTK MASK 1
@@ -739,7 +739,7 @@ entry   coli_move_lines
     real    ref_ratio_1_text_2, 0x70, REAL+OBJ                  # REF RATIO 1
     real    dir_gx_text_2, 0x44, REAL+OBJ                       # DIR GX
     real    dir_gz_text_2, 0x48, REAL+OBJ                       # DIR GZ
-    words   D_8A030
+    words   empty_text_46
     real    rob_x_text, 0xAC, REAL+OBJ                          # ROB   X
     real    z_text, 0xB0, REAL+OBJ                              # Z
     real    wall_x_text_2, player0_work+0xDE4, REAL             # WALL  X
@@ -748,7 +748,7 @@ entry   coli_move_lines
     real    z_text_3, player0_work+0xDF8, REAL                  # Z
     real    total_x_text, player0_work+0xDFC, REAL              # TOTAL X
     real    z_text_4, player0_work+0xE04, REAL                  # Z
-    words   D_8A071
+    words   empty_text_47
     real    rob_x_text_2, 0xB4, REAL+OBJ                        # ROB   X
     real    z_text_5, 0xB8, REAL+OBJ                            # Z
     real    wall_x_text_3, player1_work+0xDE4, REAL             # WALL  X
@@ -793,7 +793,7 @@ entry   coli_wall_lines
     real    naiseki_w1_text, 0x9C, REAL+OBJ                     # NAISEKI W1
     real    naiseki_w2_text, 0xA0, REAL+OBJ                     # NAISEKI W2
     real    naiseki_w3_text, 0xA4, REAL+OBJ                     # NAISEKI W3
-    words   D_8A1E0
+    words   empty_text_48
     real    remain0_0_text, player0_work+0xE20, REAL            # REMAIN0  0
     real    text_1, player0_work+0xE24, REAL                    # 1
     real    text_2, player0_work+0xE28, REAL                    # 2
@@ -1039,7 +1039,7 @@ entry   efc_tobi_lines
     ranged  hit_tobi_off_text, hit_tobi_off, BYTE, DECIMAL, 1, 0, 1  # *hit_tobi_off
     ranged  kabe_hit_off_text, kabe_hit_off, BYTE, DECIMAL, 1, 0, 1  # *kabe_hit_off
     ranged  hit_test_text, hit_test, WORD, DECIMAL, 1, 0, 16    # *hit_test
-    ranged  test_text_6, D_581850, WORD, DECIMAL, 1, 0, 16      # *test
+    ranged  test_text_6, efc_tobi_test, WORD, DECIMAL, 1, 0, 16  # *test
     line    meteo_yang_text, 0, 0, meteo_yang, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0  # *meteo_yang
     line    meteo_zang_text, 0, 0, meteo_zang, 0x10, 0, 65535, HALF+OBJ, 0, HEX, 0  # *meteo_zang
     ranged_real meteo_x_text, meteo_x, REAL, 10.0, -10000.0, 10000.0  # *meteo_x
@@ -1053,7 +1053,7 @@ entry   efc_tobi_lines
     ranged_real xz_spd_text, fx01_xz_spd, REAL, 0.0001, 0.0, 0.1  # *xz_spd
     ranged_real y_spd_text, fx01_y_spd, REAL, 0.0001, 0.0, 0.1  # *y_spd
     ranged_real smk_scale_text, smk_scale, REAL, 0.1, 0.1, 1.0  # *smk_scale
-    ranged_real light_text, D_581758, REAL, 0.01, 0.0, 1.0      # *light
+    ranged_real light_text, efc_tobi_light, REAL, 0.01, 0.0, 1.0  # *light
     ranged_real xpos_text_5, fx_xpos, REAL, 0.1, -25.0, 25.0    # *xpos
     ranged_real ypos_text_5, fx_ypos, REAL, 0.1, -25.0, 25.0    # *ypos
     ranged_real zpos_text_5, fx_zpos, REAL, 0.1, -25.0, 25.0    # *zpos
@@ -1122,7 +1122,7 @@ entry   rob0_armor_lines
     number  damage_d_text, 0xF3C, WORD+OBJ, DECIMAL             # damage_d
     number  limit_u_text, 0xF40, HALF+OBJ, DECIMAL              # limit_u
     number  limit_d_text, 0xF42, HALF+OBJ, DECIMAL              # limit_d
-    words   D_8AAA7
+    words   empty_text_49
     real    weight_all_text, 0xA0, REAL+OBJ                     # weight_all
     real    weight_h_text, 0xF34, REAL+OBJ                      # weight_h
     real    weight_u_text, 0xF2C, REAL+OBJ                      # weight_u
@@ -1301,7 +1301,7 @@ entry   mode_info_lines
     number  mode_request_text, mode_request, BYTE, HEX          # MODE_REQUEST
     number  s_mode_request_text, sub_mode_request, BYTE, HEX    # S-MODE_REQUEST
     number  game_para_disp_text, game_para_disp, WORD, HEX8     # GAME_PARA_DISP
-    words   D_8AFAD
+    words   empty_text_50
     ranged  game_timer_text, game_timer, WORD, DECIMAL, 0xA, 0, 65530  # *GAME TIMER
     number  survival_flag_text, survival_mode, BYTE, DECIMAL    # SURVIVAL FLAG
     number  random_chara_text, random_chara, BYTE, DECIMAL      # RANDOM_CHARA
@@ -1401,12 +1401,12 @@ entry   mot_test_lines
     ranged_real dist_text_2, mot_test_dist, REAL, 0.01, 0.01, 3.0           # *DIST
     ranged_real step_text_4, mot_test_slow_step, REAL, 0.01, 0.01, 3.0      # *STEP
     line    mot_num1_text, 0, 0, 4, 1, mot_test_first, mot_test_count, WORD+OBJ, 2, DECIMAL, 0  # *MOT_NUM1
-    named   D_8B285, 4, WORD+OBJ, motion_names, 10
+    named   empty_text_51, 4, WORD+OBJ, motion_names, 10
     number  leng_text, 0xA, HALF+OBJ, DECIMAL                   # LENG
     number  leng_text_2, 8, HALF+OBJ, DECIMAL                   # LENG
     real    frame_text, 0, REAL+OBJ                             # FRAME
     line    mot_num2_text, 0, 0, 0x10, 1, mot_test_first, mot_test_count, WORD+OBJ, 2, DECIMAL, 0  # *MOT_NUM2
-    named   D_8B2A0, 0x10, WORD+OBJ, motion_names, 10
+    named   empty_text_52, 0x10, WORD+OBJ, motion_names, 10
     number  leng_text_3, 0x16, HALF+OBJ, DECIMAL                # LENG
     number  leng_text_4, 0x14, HALF+OBJ, DECIMAL                # LENG
     real    frame_text_2, 0xC, REAL+OBJ                         # FRAME
@@ -1419,7 +1419,7 @@ entry   mot_info_lines
     ranged_name smooth_text_2, smooth_off, BYTE, smooth_words, 9, 0, 1  # *SMOOTH
     ranged  before_org_text, before_coma, BYTE, DECIMAL, 1, 2, 60  # *BEFORE ORG
     ranged  after_org_text, after_coma_default, BYTE, DECIMAL, 1, 2, 60  # *AFTER  ORG
-    named   D_8B2DA, player0_work+0x5C, HALF, motion_names, 10
+    named   empty_text_53, player0_work+0x5C, HALF, motion_names, 10
     line    end_style_text, 0, 0, stance_name_0, 0, 0, 0, WORD, 0, TEXT_AT, 0  # END STYLE
     number  after_coma_text_2, player0_work+0x5D50, BYTE, DECIMAL    # AFTER  COMA
     line    before_text, 0, 0, player0_work, 0, 0, 0, WORD, 25, BIT, 25  # BEFORE
@@ -1427,7 +1427,7 @@ entry   mot_info_lines
     number  leng_text_5, player0_work+0x1A28, HALF, DECIMAL          # LENG
     number  follow2_text, player0_work+0x1A30, HALF, DECIMAL         # FOLLOW2
     number  mot_coma_text_4, player0_work+0x5E, HALF, DECIMAL        # MOT_COMA
-    named   D_8B314, player1_work+0x5C, HALF, motion_names, 10
+    named   empty_text_54, player1_work+0x5C, HALF, motion_names, 10
     line    end_style_text_2, 0, 0, stance_name_1, 0, 0, 0, WORD, 0, TEXT_AT, 0  # END STYLE
     number  after_coma_text_3, player1_work+0x5D50, BYTE, DECIMAL    # AFTER  COMA
     line    before_text_2, 0, 0, player1_work, 0, 0, 0, WORD, 25, BIT, 25  # BEFORE
@@ -1502,14 +1502,14 @@ entry   adv_info_lines
     named   next_chara_text, 0x22, HALF+THROUGH, chara_names, 9    # NEXT CHARA
     named   motion_text, 0x24, HALF+THROUGH, motion_names, 10      # MOTION
     number  stage_text_3, stage_no, BYTE, DECIMAL                  # STAGE
-    words   D_8B522
+    words   empty_text_55
     line    ambient_text_3, 0, 0, demo_light_ambient, 1, 0, 0, REAL, 0, FLOAT4, 0  # *AMBIENT
     number  lightang_x_text, demo_light_xang, HALF, HEX8, 1     # *LIGHTANG X
     number  lightang_y_text, demo_light_yang, HALF, HEX8, 1     # *LIGHTANG Y
     ranged_real adj_amb_text, demo_adj_amb, REAL, 0.01, 0.0, 1.0  # *ADJ AMB
     number  adj_xang_text, demo_obj_xang, HALF, HEX, 0x40       # *ADJ XANG
     number  adj_yang_text_2, demo_obj_yang, HALF, HEX, 0x40     # *ADJ YANG
-    words   D_8B561
+    words   empty_text_56
     ranged  yaji_text, demo_show_light_axes, BYTE, DECIMAL, 1, 0, 2  # *YAJI
     number  search_x_text, moving_nodes_0+600, HALF, HEX8, 0x40      # *SEARCH X
     number  search_y_text, moving_nodes_0+602, HALF, HEX8, 0x40      # *SEARCH Y
@@ -1539,7 +1539,7 @@ entry   heli_info_lines
     real    x_pos_text, heli_info_x, REAL                              # X POS
     real    y_pos_text, heli_info_y, REAL                              # Y POS
     real    z_pos_text, heli_info_z, REAL                              # Z POS
-    words   D_8B633
+    words   empty_text_57
     number  flag_text_4, 0, WORD+THROUGH, HEX                   # flag
     number  fcv_work_ptr_text, 8, WORD+THROUGH, HEX8            # fcv_work_ptr
     number  fcv_work_text, 0xC, WORD+THROUGH, HEX8              # fcv_work

@@ -25,7 +25,7 @@ func    main_state_step
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
     bne     .L_AC64
-entry   lbl_ABF0
+entry   main_state_dispatch
 .L_ABF0:
     addw    mode_timer, -1
     getb    r10, mode_request
@@ -40,11 +40,11 @@ entry   lbl_ABF0
     addr    r4, no_sub_mode_name
     putw    r4, sub_mode_name
     jumptab r10, main_mode_jumps
-entry   lbl_AC64
+entry   main_state_done
 .L_AC64:
     return
     # WARNING_INT: setup, set timer, advance to next state
-entry   lbl_AC74                            # state 0: WARNING_INT
+entry   state_warning_int                   # state 0: WARNING_INT
     bl      clear_screen
     getw    r3, game_disp_ptr
     lis     r0, 0x8040
@@ -70,15 +70,15 @@ entry   lbl_AC74                            # state 0: WARNING_INT
 .L_AD00:
     addb    mode_request, 1
     # WARNING_DSP: wait for timer, then advance
-entry   lbl_AD14                            # state 1: WARNING_DSP
+entry   state_warning_dsp                   # state 1: WARNING_DSP
     getw    r3, mode_timer
     cmpwi   r3, 0
     bgt-    .L_AC64
     bl      send_listed_models
     addb    mode_request, 1
-    b       lbl_AC64
+    b       main_state_done
     # ADV_INT: clear globals, reset players and entry objects, sounds
-entry   lbl_AD40                            # state 2: ADV_INT
+entry   state_adv_int                       # state 2: ADV_INT
     addr    r4, bookkeep
     li      r3, 0
     putb    r3, round_end
@@ -193,7 +193,7 @@ entry   lbl_AD40                            # state 2: ADV_INT
     setb    sub_mode_request, 0
     addb    mode_request, 1
     # ADV_DSP: attract button handling, then sub-state dispatch
-entry   lbl_B00C                            # state 3: ADV_DSP
+entry   state_adv_dsp                       # state 3: ADV_DSP
     getw    r7, buttons_held
     getw    r6, buttons_pressed
     btst    r7, 3
@@ -264,17 +264,17 @@ entry   lbl_B00C                            # state 3: ADV_DSP
     stb     r3, 0xB8(r14)
     stb     r3, 0xB8(r15)
     setb    mode_request, 4
-    b       lbl_ABF0
+    b       main_state_dispatch
     # DONT_RECYCLE_INT: skip to next attract sub-state
-entry   lbl_B1A0                            # attract state 0: DONT_RECYCLE_INT
+entry   state_dont_recycle_int              # attract state 0: DONT_RECYCLE_INT
     addb    sub_mode_request, 1
     b       .L_B13C
     # DONT_RECYCLE_DSP: skip to next attract sub-state
-entry   lbl_B1B8                            # attract state 1: DONT_RECYCLE_DSP
+entry   state_dont_recycle_dsp              # attract state 1: DONT_RECYCLE_DSP
     setb    sub_mode_request, 2
     b       .L_B13C
     # ADV_SEGA_INT: reset display and camera values, timer 192, sounds
-entry   lbl_B1C8                            # attract state 2: ADV_SEGA_INT
+entry   state_adv_sega_int                  # attract state 2: ADV_SEGA_INT
     lfs     f1, FLT_0(0)
     putf    f1, fog_scroll_atten
     putf    f1, fog_scroll_density
@@ -305,14 +305,14 @@ entry   lbl_B1C8                            # attract state 2: ADV_SEGA_INT
     bl      sound_play
     b       .L_B13C
     # ADV_SEGA_DSP: wait for timer, then advance
-entry   lbl_B2F4                            # attract state 3: ADV_SEGA_DSP
+entry   state_adv_sega_dsp                  # attract state 3: ADV_SEGA_DSP
     getw    r3, mode_timer
     cmpwi   r3, 0
     bgt-    .L_B13C
     setb    sub_mode_request, 4
     b       .L_B13C
     # FV2_TITLE_INT: load stage and characters, timer 192
-entry   lbl_B314                            # attract state 4: FV2_TITLE_INT
+entry   state_fv2_title_int                 # attract state 4: FV2_TITLE_INT
     obj_off coli_ptr
     obj_off player0_ptr
     obj_off player1_ptr
@@ -351,7 +351,7 @@ entry   lbl_B314                            # attract state 4: FV2_TITLE_INT
     setw    mode_timer, 192
     addb    sub_mode_request, 1
     # FV2_TITLE_DSP: wait, then pick next attract step
-entry   lbl_B410                            # attract state 5: FV2_TITLE_DSP
+entry   state_fv2_title_dsp                 # attract state 5: FV2_TITLE_DSP
     getw    r3, mode_timer
     cmpwi   r3, 138
     bne     .L_B42C
@@ -387,7 +387,7 @@ entry   lbl_B410                            # attract state 5: FV2_TITLE_DSP
     setb    sub_mode_request, 6
     b       .L_B13C
     # ADV_RATING_INT: clear counters, timer 192
-entry   lbl_B4DC                            # attract state 6: ADV_RATING_INT
+entry   state_adv_rating_int                # attract state 6: ADV_RATING_INT
     li      r3, 0
     stw     r3, 0x5DC0(r14)
     stw     r3, 0x5DC0(r15)
@@ -396,7 +396,7 @@ entry   lbl_B4DC                            # attract state 6: ADV_RATING_INT
     setw    mode_timer, 192
     addb    sub_mode_request, 1
     # ADV_RATING_DSP: wait, then advance attract step
-entry   lbl_B510                            # attract state 7: ADV_RATING_DSP
+entry   state_adv_rating_dsp                # attract state 7: ADV_RATING_DSP
     getw    r3, mode_timer
     cmpwi   r3, 0
     bgt-    .L_B13C
@@ -419,7 +419,7 @@ entry   lbl_B510                            # attract state 7: ADV_RATING_DSP
     setb    sub_mode_request, 8
     b       .L_B13C
     # ADV_REPLAY_WAIT: wait for replay data, set up actions
-entry   lbl_B594                            # attract state 8: ADV_REPLAY_WAIT
+entry   state_adv_replay_wait               # attract state 8: ADV_REPLAY_WAIT
     getw    r3, tex_send_flag
     cmpwi   r3, 0
     bne     .L_B5C0
@@ -429,7 +429,7 @@ entry   lbl_B594                            # attract state 8: ADV_REPLAY_WAIT
 .L_B5C0:
     b       .L_B13C
     # ADV_REPLAY_INT: spawn both fighters, start fight objects
-entry   lbl_B5C4                            # attract state 9: ADV_REPLAY_INT
+entry   state_adv_replay_int                # attract state 9: ADV_REPLAY_INT
     li32    r3, sd_TheNextPhase
     bl      sound_play
     bl      stage_restart
@@ -481,7 +481,7 @@ entry   lbl_B5C4                            # attract state 9: ADV_REPLAY_INT
     addb    sub_mode_request, 1
     b       .L_B13C
     # ADV_REPLAY_DSP: countdown, then restart attract loop
-entry   lbl_B764                            # attract state 10: ADV_REPLAY_DSP
+entry   state_adv_replay_dsp                # attract state 10: ADV_REPLAY_DSP
     getw    r14, player0_ptr
     getw    r15, player1_ptr
     li      r3, 0x2000
@@ -503,7 +503,7 @@ entry   lbl_B764                            # attract state 10: ADV_REPLAY_DSP
     setb    sub_mode_request, 0
     b       .L_B13C
     # ADV_DEMO_DSP: runs the demo, then back to ADV_SEGA_INT
-entry   lbl_B7C8                            # attract state 11: ADV_DEMO_DSP
+entry   state_adv_demo_dsp                  # attract state 11: ADV_DEMO_DSP
     setb    load_in_spare_time, 1
     bl      demo_step
     getb    r3, demo_state
@@ -513,7 +513,7 @@ entry   lbl_B7C8                            # attract state 11: ADV_DEMO_DSP
 .L_B7F4:
     b       .L_B13C
     # SEL_INT: reset stage, players, camera, objects and sounds
-entry   lbl_B7F8                            # state 4: SEL_INT
+entry   state_sel_int                       # state 4: SEL_INT
     li      r3, 0
     putb    r3, load_in_spare_time
     putb    r3, demo_state
@@ -607,7 +607,7 @@ entry   lbl_B7F8                            # state 4: SEL_INT
     setb    sub_mode_request, 0
     addb    mode_request, 1
     # SEL_DSP: selection sub-state dispatch
-entry   lbl_BA74                            # state 5: SEL_DSP
+entry   state_sel_dsp                       # state 5: SEL_DSP
     getw    r3, mode_timer
     cmpwi   r3, 62
     bgt     .L_BA88
@@ -625,9 +625,9 @@ entry   lbl_BA74                            # state 5: SEL_DSP
     jumptab r6, sel_sub_mode_jumps
     # Every selection state ends here
 .L_BAD8:
-    b       lbl_AC64
+    b       main_state_done
     # SEL_START: wait until the timer has run out
-entry   lbl_BADC                            # selection state 0: SEL_START
+entry   state_sel_start                     # selection state 0: SEL_START
     getw    r3, mode_timer
     cmpwi   r3, 50
     bne     .L_BAF0
@@ -638,7 +638,7 @@ entry   lbl_BADC                            # selection state 0: SEL_START
     addb    sub_mode_request, 1
     b       .L_BAD8
     # SELECT: wait for both players to confirm
-entry   lbl_BB10                            # selection state 1: SELECT
+entry   state_select                        # selection state 1: SELECT
     getw    r9, entry1_ptr
     getw    r8, entry2_ptr
     lwz     r7, 0(r9)
@@ -673,10 +673,10 @@ entry   lbl_BB10                            # selection state 1: SELECT
     setb    sub_mode_request, 4
     b       .L_BAD8
     # STAGE_SEL_INT and STAGE_SEL_DSP: do nothing
-entry   lbl_BBB4                            # selection state 2: STAGE_SEL_INT, selection state 3: STAGE_SEL_DSP
+entry   state_stage_sel_int                 # selection state 2: STAGE_SEL_INT, selection state 3: STAGE_SEL_DSP
     b       .L_BAD8
     # DECIDE_INT: stop the entry objects, silence, prepare the match (entry_end)
-entry   lbl_BBB8                            # selection state 4: DECIDE_INT
+entry   state_decide_int                    # selection state 4: DECIDE_INT
     obj_off entry1_ptr
     obj_off entry2_ptr
     li32    r3, sd_ALL_SOUND_OFF
@@ -691,14 +691,14 @@ entry   lbl_BBB8                            # selection state 4: DECIDE_INT
     bl      entry_end
     b       .L_BAD8
     # DECIDE_DSP: go to game state when ready
-entry   lbl_BC1C                            # selection state 5: DECIDE_DSP
+entry   state_decide_dsp                    # selection state 5: DECIDE_DSP
     getb    r3, picture_fade_kind
     cmpwi   r3, 0
     bne-    .L_BAD8
     setb    mode_request, 6
     b       .L_BAD8
     # GAME_INT: note who plays (who_plays), count the match in the book-keeping
-entry   lbl_BC3C                            # state 6: GAME_INT
+entry   state_game_int                      # state 6: GAME_INT
     li      r3, 0
     putb    r3, D_581697
     bl      note_who_plays
@@ -706,7 +706,7 @@ entry   lbl_BC3C                            # state 6: GAME_INT
     setb    sub_mode_request, 0
     addb    mode_request, 1
     # GAME_DSP: fight sub-state dispatch
-entry   lbl_BC70                            # state 7: GAME_DSP
+entry   state_game_dsp                      # state 7: GAME_DSP
     li      r3, 0
     putb    r3, replay_sound_count
     getb    r10, sub_mode_request
@@ -719,7 +719,7 @@ entry   lbl_BC70                            # state 7: GAME_DSP
     lwzx    r4, r4, r3
     putw    r4, sub_mode_name
     jumptab r10, game_sub_mode_jumps
-entry   lbl_BCCC
+entry   game_state_done
 .L_BCCC:
     getb    r3, match_no
     cmplwi  r3, 8
@@ -736,9 +736,9 @@ entry   lbl_BCCC
     addb    match_no, 1
 .L_BD1C:
     setb    mode_request, 10
-    b       lbl_ABF0
+    b       main_state_dispatch
     # ROUND_MASK_INT: sounds, timer, pick stage and characters
-entry   lbl_BD2C                            # fight state 0: ROUND_MASK_INT
+entry   state_round_mask_int                # fight state 0: ROUND_MASK_INT
     getw    r5, coli_ptr
     li      r3, 0
     stw     r3, 0xC0(r5)
@@ -803,9 +803,9 @@ entry   lbl_BD2C                            # fight state 0: ROUND_MASK_INT
     setw    mode_timer, 64
     addb    sub_mode_request, 1
     bl      load_stage_record
-    b       lbl_BCCC
+    b       game_state_done
     # ROUND_MASK_IN: draw the round mask model
-entry   lbl_BEAC                            # fight state 1: ROUND_MASK_IN
+entry   state_round_mask_in                 # fight state 1: ROUND_MASK_IN
     getb    r3, match_no
     cmpwi   r3, 1
     beq     .L_BEDC
@@ -822,23 +822,23 @@ entry   lbl_BEAC                            # fight state 1: ROUND_MASK_IN
     bl      sko_draw_cover
 .L_BEE8:
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # ROUND_MASK_DSP: start the camera object
-entry   lbl_BF00                            # fight state 2: ROUND_MASK_DSP
+entry   state_round_mask_dsp                # fight state 2: ROUND_MASK_DSP
     getw    r3, tex_send_flag
     cmpwi   r3, 0
     bne-    .L_BCCC
     obj_start camera_ptr, camera
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # ROUND_MASK_OUT: draw mask, reset camera state
-entry   lbl_BF48                            # fight state 3: ROUND_MASK_OUT
+entry   state_round_mask_out                # fight state 3: ROUND_MASK_OUT
     bl      sko_draw_cover
     bl      picture_fade_end
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # ROUND_INT: clear round counters, reset players, sounds
-entry   lbl_BF68                            # fight state 4: ROUND_INT
+entry   state_round_int                     # fight state 4: ROUND_INT
     getb    r3, survival_mode
     cmpwi   r3, 0
     bne     .L_BF84
@@ -870,13 +870,13 @@ entry   lbl_BF68                            # fight state 4: ROUND_INT
     bl      count_stage
     bl      send_stage_dspcc
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # ROUND_DSP: advance to set-up step
-entry   lbl_C030                            # fight state 5: ROUND_DSP
+entry   state_round_dsp                     # fight state 5: ROUND_DSP
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # SET_INT: start collision and recording, stop control, place the players
-entry   lbl_C048                            # fight state 6: SET_INT
+entry   state_set_int                       # fight state 6: SET_INT
     li32    r3, sd_SE_OFF
     bl      sound_play_game
     li32    r3, sd_CV_OFF
@@ -1014,9 +1014,9 @@ entry   lbl_C048                            # fight state 6: SET_INT
     li      r4, 1
     putb    r4, opening_over
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # SET_INT_POSE: start the opening poses in the first round
-entry   lbl_C368                            # fight state 7: SET_INT_POSE
+entry   state_set_int_pose                  # fight state 7: SET_INT_POSE
     getb    r3, survival_mode
     cmpwi   r3, 0
     beq     .L_C398
@@ -1025,7 +1025,7 @@ entry   lbl_C368                            # fight state 7: SET_INT_POSE
     beq     .L_C398
     li      r3, 9
     putb    r3, sub_mode_request
-    b       lbl_BCCC
+    b       game_state_done
 .L_C398:
     li      r3, 10
     putb    r3, smooth_wait
@@ -1039,7 +1039,7 @@ entry   lbl_C368                            # fight state 7: SET_INT_POSE
     addh    set_dsp_frames, 1
     addb    sub_mode_request, 1
     # SET_DSP: wait for the timer; the round is called after 32 frames
-entry   lbl_C3EC                            # fight state 8: SET_DSP
+entry   state_set_dsp                       # fight state 8: SET_DSP
     getb    r3, survival_mode
     cmpwi   r3, 0
     bne     .L_C464
@@ -1070,9 +1070,9 @@ entry   lbl_C3EC                            # fight state 8: SET_DSP
     cmpwi   r3, 0
     bgt-    .L_BCCC
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # READY_INT: start control object, play ready sound
-entry   lbl_C48C                            # fight state 9: READY_INT
+entry   state_ready_int                     # fight state 9: READY_INT
     obj_start control_ptr, control
     setw    mode_timer, 96
     li32    r3, sd_actionbigine
@@ -1082,14 +1082,14 @@ entry   lbl_C48C                            # fight state 9: READY_INT
     stb     r0, 0xE2(r3)
     addb    sub_mode_request, 1
     # READY_DSP: wait for timer, then advance
-entry   lbl_C4E8                            # fight state 10: READY_DSP
+entry   state_ready_dsp                     # fight state 10: READY_DSP
     getw    r3, mode_timer
     cmpwi   r3, 0
     bgt-    .L_BCCC
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
     # FIGHT_INT: start computer players, play fight sound
-entry   lbl_C510                            # fight state 11: FIGHT_INT
+entry   state_fight_int                     # fight state 11: FIGHT_INT
     obj_start cpu0_ptr, cpu0
     obj_start cpu1_ptr, cpu1
     getb    r3, music_restart_due
@@ -1115,7 +1115,7 @@ entry   lbl_C510                            # fight state 11: FIGHT_INT
     bl      clear_input_history
     addb    sub_mode_request, 1
     # FIGHT_DSP: count down the round's time until it is over or a fighter has lost
-entry   lbl_C5C4                            # fight state 12: FIGHT_DSP
+entry   state_fight_dsp                     # fight state 12: FIGHT_DSP
     getb    r3, who_plays
     cmplwi  r3, 3
     beq     .L_C5FC
@@ -1151,9 +1151,9 @@ entry   lbl_C5C4                            # fight state 12: FIGHT_DSP
     putw    r3, game_flags
 .L_C67C:
     addb    sub_mode_request, 1
-    b       lbl_ABF0
+    b       main_state_dispatch
     # JUDGE: decide the round, count the wins, update the records
-entry   lbl_C694                            # fight state 13: JUDGE
+entry   state_judge                         # fight state 13: JUDGE
     obj_off cpu0_ptr
     obj_off cpu1_ptr
     getw    r14, player0_ptr
@@ -1177,7 +1177,7 @@ entry   lbl_C694                            # fight state 13: JUDGE
     cmpwi   r3, 0
     beq     .L_C754
     setb    mode_request, 22
-    b       lbl_AC64
+    b       main_state_done
 .L_C754:
     li      r31, 2
     cmpw    r24, r23
@@ -1611,7 +1611,7 @@ entry   lbl_C694                            # fight state 13: JUDGE
     add     r3, r3, r6
     putw    r3, vipers_rank
     # JUDGE_DSP: wait for the timer, or for the picture after a super K.O.
-entry   lbl_CF8C                            # fight state 14: JUDGE_DSP
+entry   state_judge_dsp                     # fight state 14: JUDGE_DSP
 .L_CF8C:
     getb    r3, sko_image_on
     cmpwi   r3, 0
@@ -1637,7 +1637,7 @@ entry   lbl_CF8C                            # fight state 14: JUDGE_DSP
     rlwinm  r2, r2, 0, ~0x800
     stw     r2, 0(r14)
     bl      player_reset_armor
-    b       lbl_BCCC
+    b       game_state_done
 .L_D028:
     li      r3, 17
     putb    r3, sub_mode_request
@@ -1652,7 +1652,7 @@ entry   lbl_CF8C                            # fight state 14: JUDGE_DSP
     putb    r3, fade_from_white_on
     lfs     f1, FLT_1(0)
     putf    f1, white_fade
-    b       lbl_BC70
+    b       state_game_dsp
 .L_D074:
     getw    r3, mode_timer
     cmpwi   r3, 0
@@ -1683,7 +1683,7 @@ entry   lbl_CF8C                            # fight state 14: JUDGE_DSP
     li32    r3, sd_CV_OFF_2P
     bl      sound_play_game
     addb    sub_mode_request, 1
-    b       lbl_BCCC
+    b       game_state_done
 
 # ---- constants and tables --------------------------------------------------------------
 

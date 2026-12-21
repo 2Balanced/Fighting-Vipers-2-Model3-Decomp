@@ -51,60 +51,60 @@ entry   mot_kind_bits
     .4byte  turn_text, trans_text, attack_text, kamae_text, walk_text, mvback_text
     .4byte  jump_text, guard_text_2, down_text_2, rise_text, down_pose_text, yarare_text
     .4byte  nage_text, nagerare_text, dturn_text, mirror_text, ride_on_text_2, back_text
-    .4byte  gacha_text, sakadachi_text, D_7AA58, yoke_text, run_text, sp_kamae_text
+    .4byte  gacha_text, sakadachi_text, stars_text, yoke_text, run_text, sp_kamae_text
     .4byte  kaeseru_text, nagerenai_text_3
 
 # Names of the 32 bits of "BIT" in the window ROB0_mot_kind2 and in ROB1_mot_kind2.
 entry   mot_kind2_bits
-    .4byte  D_7AA58, D_7AA58, replay_text_2, short_replay_text, bone_text, cut_follow2_text
-    .4byte  zibaku_text, zibaku_ok_text, D_7AA58, stand_wall_text, guard_ok_text, joint_kata_rev_text
+    .4byte  stars_text, stars_text, replay_text_2, short_replay_text, bone_text, cut_follow2_text
+    .4byte  zibaku_text, zibaku_ok_text, stars_text, stand_wall_text, guard_ok_text, joint_kata_rev_text
     .4byte  tsukami_text, tsukamare_text, tsukami_move_text, g_atk_text, rot_attack_text, dash_text
     .4byte  z_move_text, ukemi_text, zanzou_cont_text, muteki_text, rev_nagekaeshi_text, hanashi_text
-    .4byte  D_7AA58, D_7AA58, escape_text_2, sankaku_text, super_ko_text_2, kabe_shift_text
-    .4byte  D_7AA58, D_7AA58
+    .4byte  stars_text, stars_text, escape_text_2, sankaku_text, super_ko_text_2, kabe_shift_text
+    .4byte  stars_text, stars_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_rob_flag and in ROB1_rob_flag.
 entry   rob_flag_bits
     .4byte  mot_end_text, left_look_text, fix_hara_text, ypos_chk_pass_text, compel_text, lost_text
     .4byte  mirror_text_2, init_end_text, pl_syagami_text, can_ukemi_text, next_mirror_text
     .4byte  mot_change_text, mk_change_req_text, land_text_2, wall_hit_text, rob_calc_text
-    .4byte  ring_out_text, D_7AA58, mot_next_null_text, attack_last_text, super_ko_ok_text
-    .4byte  kao_init_text, D_7AA58, D_7AA58, gyang_disp_text, smooth_before_text, smooth_after_text
+    .4byte  ring_out_text, stars_text, mot_next_null_text, attack_last_text, super_ko_ok_text
+    .4byte  kao_init_text, stars_text, stars_text, gyang_disp_text, smooth_before_text, smooth_after_text
     .4byte  rise_cancel_text, stage_coli_text, self_down_pose_text, hadaka_text, event_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_en_flag and in ROB1_en_flag.
 entry   en_flag_bits
     .4byte  from_behind_text, not_look_me_text, run_text_2, look_right_text, kamae_mirror_text
-    .4byte  utsubuse_down_text, leg_near_down_text, down_attack_text, ahead_text, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58
+    .4byte  utsubuse_down_text, leg_near_down_text, down_attack_text, ahead_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_en_nage_flag and in ROB0_en_touch_nage_flag,
 # ROB1_en_nage_flag, ROB1_en_touch_nage_flag.
 entry   en_nage_flag_bits
     .4byte  nagereru_text, syagami_text_2, right_text_2, sy_right_text, left_text_2, sy_left_text
     .4byte  uranage_text, usy_nage_text, nagereru2_text, rev_text, head_ao_text, head_utu_text
-    .4byte  leg_ao_text, leg_utu_text, D_7AA58, D_7AA58, air_text_2, air_ura_text, airz_text
+    .4byte  leg_ao_text, leg_utu_text, stars_text, stars_text, air_text_2, air_ura_text, airz_text
     .4byte  airz_ura_text, combo_text, combo_ura_text, tsukami_text_2, tsukami_ura_text
     .4byte  near_wall_front_text, near_wall_back_text, near_wall_left_text, near_wall_right_text
-    .4byte  kabe_nagereru_text, kabe_sy_nagereru_text, kabe_ura_nagereru_text, D_7AA58
+    .4byte  kabe_nagereru_text, kabe_sy_nagereru_text, kabe_ura_nagereru_text, stars_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_atk_res and in ROB1_atk_res.
 entry   atk_res_bits
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, down_point_text, air_text_3, syagami_text_3, yoke_text_2, D_7AA58, nage_miss_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, down_point_text, air_text_3, syagami_text_3, yoke_text_2, stars_text, nage_miss_text
     .4byte  nage_kaesi_text, nage_hit_text, kaesi_text, guard_hazusi_text, guard_3_4_text
     .4byte  guard_half_text, s_counter_text, at_self_down_text, point_text_3, tender_text
     .4byte  get_finish_text, get_down_text, counter_text, hit_text, guard_text_3
 
 # Names of the 32 bits of "BIT" in the window ROB0_sankaku and in ROB1_sankaku.
 entry   sankaku_bits
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, stop_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stop_text
     .4byte  ukemi_text_2, check_text, touch_text, hit_text_2, sankaku_text_2, ireb_text
     .4byte  iref_text, attack_text_2, run_text_3, mvback_text_2, mvfront_text, kanaami_text
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, down_text_3, up_text_2
+    .4byte  stars_text, stars_text, stars_text, stars_text, down_text_3, up_text_2
     .4byte  back_text_2, front_text
 
 # Words for "*CAM_MODE" in the window CONFIG and in CAMERA_INFO, CAMERA_TEST.
@@ -116,7 +116,7 @@ entry   cam_mode_words
     .4byte  sel_camera_text, sic_init_text, sic_text, super_ko_init_text, super_ko_text_3
     .4byte  demo_init_text, demo_text, nage_cam_init_text, nage_camera_text, result_init_text
     .4byte  result_text, name_entry_init_text, name_entry_text, proto1_init_text, proto1_text
-    .4byte  proto2_init_text, proto2_text, reset_text, D_7AA58
+    .4byte  proto2_init_text, proto2_text, reset_text, stars_text
 
 # Names of the 32 bits of "BIT" in the window CPU0_flag and in CPU1_flag.
 entry   flag_bits
@@ -125,7 +125,7 @@ entry   flag_bits
     .4byte  cancel_ok_text, nagekaeshi_ok_text, attack_ok_text, gacha_ok_text, down_attack_ok_text
     .4byte  nage_ok_text, guard_ok_text_2, emy_attack_text, emy_nage_text, emy_nage_ready_text
     .4byte  emy_jump_text, emy_down_text, emy_run_text, emy_backdash_text, emy_attack_follow_text
-    .4byte  emy_behind_text, emy_accumlate_text, emy_guard_text, D_7AA58, mode_exec_ok_text
+    .4byte  emy_behind_text, emy_accumlate_text, emy_guard_text, stars_text, mode_exec_ok_text
     .4byte  mode_select_ok_text, dont_act_text_2
 
 # Words for "mode_name" in the window ROB0_REPRAM and in CPU0.
@@ -133,7 +133,7 @@ entry   mode_name_words
     .4byte  no_act_mode_text, furimuki_mode_text, forward_mode_text, backward_mode_text, rise_mode_text
     .4byte  attack_mode_text, dash_nage_mode_text, nage_mode_text, cancel_mode_text, guard_mode_text
     .4byte  yoke_mode_text, ukemi_mode_text, nagekaeshi_mode_text, gacha_mode_text, revise_mode_text
-    .4byte  ga_kaeshi_mode_text, D_7AA58
+    .4byte  ga_kaeshi_mode_text, stars_text
 
 # Words for "MODE_NAME" in the window MODE_INFO.
 entry   mode_name_words_2
@@ -153,29 +153,29 @@ entry   game_sub_mode_words
 # Words for "SEL_SUB_MODE" in the window MODE_INFO.
 entry   sel_sub_mode_words
     .4byte  sel_start_text, select_text_2, stage_sel_int_text, stage_sel_dsp_text, decide_int_text
-    .4byte  decide_dsp_text, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
+    .4byte  decide_dsp_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
 
 # Words for "ADV_SUB_MODE" in the window MODE_INFO.
 entry   adv_sub_mode_words
     .4byte  dont_recycle_int_text, dont_recycle_dsp_text, adv_sega_int_text, adv_sega_dsp_text
     .4byte  fv2_title_int_text, fv2_title_dsp_text, adv_replay_wait_text, adv_replay_int_text
-    .4byte  adv_replay_dsp_text, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58
+    .4byte  adv_replay_dsp_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text
 
 # Words for "NAME_SUB_MODE" in the window MODE_INFO.
 entry   name_sub_mode_words
-    .4byte  name_entry_init_text_2, name_entry_ctrl_text, name_entry_disp_text, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
+    .4byte  name_entry_init_text_2, name_entry_ctrl_text, name_entry_disp_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_tire_flag and in ROB1_tire_flag.
 entry   tire_flag_bits
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58, D_7AA58
-    .4byte  D_7AA58, D_7AA58, D_7AA58, D_7AA58, tire_b_broll_text, tire_b_froll_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, stars_text, stars_text
+    .4byte  stars_text, stars_text, stars_text, stars_text, tire_b_broll_text, tire_b_froll_text
     .4byte  tire_f_broll_text, tire_f_froll_text
 
 # Names of the 32 bits of "BIT" in the window ROB0_get_on and in ROB1_get_on.
@@ -225,7 +225,7 @@ entry   act_name_words
 
 # Words for "message" in the window DAMAGE_INFO.
 entry   message_words
-    .4byte  D_7AA58, hit_text_3, b_counter_text, s_counter_text_2, counter_text_2, nage_text_3
+    .4byte  stars_text, hit_text_3, b_counter_text, s_counter_text_2, counter_text_2, nage_text_3
     .4byte  counter_nage_text, touch_nage_text, counter_touch_nage_text, nage_combo_text
     .4byte  nagekaeshi_text_2
 
@@ -233,9 +233,13 @@ entry   message_words
 entry   cam_fix_words
     .4byte  normal_text_2, fix_text_2
 
-entry   D_7AA58
+# The word wherever a bit or a value has none.
+entry   stars_text
     .asciz  "********"
     .balign 4
+
+# Sixteen texts of five letters; nothing reads the list.
+entry   aaaaa_words
     .4byte  aaaaa_text, bbbbb_text, ccccc_text, ddddd_text, eeeee_text, fffff_text
     .4byte  ggggg_text, hhhhh_text, iiiii_text, jjjjj_text, kkkkk_text, lllll_text
     .4byte  mmmmm_text, nnnnn_text, ooooo_text, ppppp_text

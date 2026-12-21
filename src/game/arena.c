@@ -1059,7 +1059,7 @@ void draw_helicopter(float x, float y, float z, short a, short b)
     mtx_pop();
 }
 
-/* Two directions that nothing uses
+/* Two vectors that nothing uses: the first is 1 long, the second is 121, 231 and 2 of 255
 
    No code and no table points here. */
 

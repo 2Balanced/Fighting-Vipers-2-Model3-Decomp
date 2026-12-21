@@ -54,25 +54,25 @@ func    test_mode_screens
 .L_EFBC:
     setb    sub_mode_request, 0
     bl      restore_regs
-    b       lbl_E6F4
+    b       test_state_done
     # state 8: clears the screen, draws the lines of the input test
-entry   lbl_EFD0                            # test state 8
+entry   test_state_8                        # test state 8
     bl      draw_input_test
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 9: input test, ON or OFF for every button
-entry   lbl_EFEC                            # test state 9
+entry   test_state_9                        # test state 9
     bl      draw_input_states
-    b       lbl_E6F4
+    b       test_state_done
     # state 12: silence, sound_test_no = 0
-entry   lbl_EFF4                            # test state 12
+entry   test_state_12                       # test state 12
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
     seth    sound_test_no, 0
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 13: sound test
-entry   lbl_F024                            # test state 13
+entry   test_state_13                       # test state 13
     getw    r3, buttons_held
     btst    r3, 3
     bne     .L_F05C
@@ -88,28 +88,28 @@ entry   lbl_F024                            # test state 13
 .L_F05C:
     bl      draw_sound_test
     bl      sound_test_step
-    b       lbl_E6F4
+    b       test_state_done
 .L_F068:
     li32    r3, sd_ALL_SOUND_OFF
     bl      sound_play_game
     setb    sub_mode_request, 0
-    b       lbl_E6F4
+    b       test_state_done
     # state 14: test_page_cursor = 0
-entry   lbl_F084                            # test state 14
+entry   test_state_14                       # test state 14
     setb    test_page_cursor, 0
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 15: C.R.T. test
-entry   lbl_F0A8                            # test state 15
+entry   test_state_15                       # test state 15
     bl      draw_crt_test
-    b       lbl_E6F4
+    b       test_state_done
     # state 18: the cursor game_menu_cursor stands on line 14
-entry   lbl_F0B0                            # test state 18
+entry   test_state_18                       # test state 18
     setb    game_menu_cursor, 14
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 19: game assignments: moves the cursor, changes the value of a line
-entry   lbl_F0D4                            # test state 19
+entry   test_state_19                       # test state 19
     getb    r16, game_menu_cursor
     bl      draw_game_assignments
     getw    r17, buttons_pressed
@@ -171,48 +171,48 @@ entry   lbl_F0D4                            # test state 19
     bl      game_assignment_change
 .L_F1B4:
     putb    r16, game_menu_cursor
-    b       lbl_E6F4
+    b       test_state_done
     # state 20: prepares the coin assignments (coin_settings_load)
-entry   lbl_F1C0                            # test state 20
+entry   test_state_20                       # test state 20
     setb    test_page_cursor, 0
     setb    D_581689, 5
     addb    sub_mode_request, 1
     bl      coin_settings_load
-    b       lbl_E6F4
+    b       test_state_done
     # state 21: coin assignments
-entry   lbl_F1F4                            # test state 21
+entry   test_state_21                       # test state 21
     bl      coin_settings_input
-    b       lbl_E6F4
+    b       test_state_done
     # state 22: test_page_no = 0
-entry   lbl_F1FC                            # test state 22
+entry   test_state_22                       # test state 22
     setb    test_page_no, 0
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 23: bookkeeping
-entry   lbl_F220                            # test state 23
+entry   test_state_23                       # test state 23
     bl      draw_bookkeeping
-    b       lbl_E6F4
+    b       test_state_done
     # state 24: test_page_no = 0, test_page_cursor = 13
-entry   lbl_F228                            # test state 24
+entry   test_state_24                       # test state 24
     setb    test_page_no, 0
     setb    test_page_cursor, 13
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 25: VS diagram
-entry   lbl_F258                            # test state 25
+entry   test_state_25                       # test state 25
     bl      draw_vs_diagram
-    b       lbl_E6F4
+    b       test_state_done
     # state 16: prepares the clock
-entry   lbl_F260                            # test state 16
+entry   test_state_16                       # test state 16
     setb    D_58FD9C, 92
     li      r3, 3
     putb    r3, clock_cursor
     putb    r3, clock_cursor_old
     setb    test_page_no, 0
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 17: shows and sets the clock
-entry   lbl_F2A4                            # test state 17
+entry   test_state_17                       # test state 17
     getw    r3, buttons_pressed
     getb    r4, test_page_no
     cmplwi  r4, 1
@@ -231,13 +231,13 @@ entry   lbl_F2A4                            # test state 17
     bne     .L_F304
     li      r4, -1
     btst    r3, 13
-    beq     lbl_E6F4
+    beq     test_state_done
 .L_F304:
     putb    r5, clock_cursor_old
     add     r5, r5, r4
     andi.   r5, r5, 0x3
     putb    r5, clock_cursor
-    b       lbl_E6F4
+    b       test_state_done
 .L_F320:
     cmplwi  r5, 0
     cmplwi  cr1, r5, 1
@@ -266,12 +266,12 @@ entry   lbl_F2A4                            # test state 17
     bne     .L_F464
     andi.   r0, r3, 0x8400
     bne     .L_F444
-    b       lbl_E6F4
+    b       test_state_done
 .L_F3A0:
     li32    r2, 0x80000004
     and.    r0, r2, r3
     bne     .L_F4F0
-    b       lbl_E6F4
+    b       test_state_done
 .L_F3B4:
     addr    r9, clock_edit
     lbzx    r3, r6, r9
@@ -307,14 +307,14 @@ entry   lbl_F2A4                            # test state 17
     add     r3, r3, r8
 .L_F43C:
     stbx    r3, r6, r9
-    b       lbl_E6F4
+    b       test_state_done
 .L_F444:
     putb    r6, clock_cursor_old
     cmpwi   r6, 0
     addi    r6, r6, -1
     ble     .L_F4F0
     putb    r6, clock_cursor
-    b       lbl_E6F4
+    b       test_state_done
 .L_F464:
     putb    r6, clock_cursor_old
     cmplwi  r6, 5
@@ -327,7 +327,7 @@ entry   lbl_F2A4                            # test state 17
     lbz     r3, 0(r3)
     addr    r4, clock_edit
     stbx    r3, r4, r6
-    b       lbl_E6F4
+    b       test_state_done
 .L_F4A4:
     getb    r3, clock_edit
     getb    r4, clock_edit+1
@@ -341,7 +341,7 @@ entry   lbl_F2A4                            # test state 17
     li32    r2, 0x80000104
     and.    r0, r2, r3
     bne     .L_F4F0
-    b       lbl_E6F4
+    b       test_state_done
 .L_F4F0:
     getb    r3, test_page_no
     addi    r3, r3, -1
@@ -349,7 +349,7 @@ entry   lbl_F2A4                            # test state 17
     putb    r3, clock_cursor_old
     setb    test_page_no, 0
     setb    D_58FD9C, 92
-    b       lbl_E6F4
+    b       test_state_done
 .L_F528:
     li      r3, 90
     li      r4, 1
@@ -365,58 +365,58 @@ entry   lbl_F2A4                            # test state 17
     putb    r3, clock_cursor_old
     setb    test_page_no, 1
     setb    D_58FD9C, 94
-    b       lbl_E6F4
+    b       test_state_done
 .L_F594:
     setb    test_page_no, 2
     setb    D_58FD9C, 96
-    b       lbl_E6F4
+    b       test_state_done
 .L_F5B0:
     setb    test_page_no, 3
     setb    D_58FD9C, 98
-    b       lbl_E6F4
+    b       test_state_done
 .L_F5CC:
     setb    sub_mode_request, 0
-    b       lbl_E6F4
+    b       test_state_done
     # state 10: test_page_cursor = 0
-entry   lbl_F5DC                            # test state 10
+entry   test_state_10                       # test state 10
     setb    test_page_cursor, 0
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 11: output test
-entry   lbl_F600                            # test state 11
+entry   test_state_11                       # test state 11
     bl      billboard_test
-    b       lbl_E6F4
+    b       test_state_done
     # state 26: open_bookkeeping_clear goes on to state 27
-entry   lbl_F608                            # test state 26
+entry   test_state_26                       # test state 26
     bl      open_bookkeeping_clear
-    b       lbl_E6F4
+    b       test_state_done
     # state 27: asks, then clears the backup data
-entry   lbl_F610                            # test state 27
+entry   test_state_27                       # test state 27
     bl      draw_bookkeeping_clear
-    b       lbl_E6F4
+    b       test_state_done
     # state 28: open_all_initialize goes on to state 29
-entry   lbl_F618                            # test state 28
+entry   test_state_28                       # test state 28
     bl      open_all_initialize
-    b       lbl_E6F4
+    b       test_state_done
     # state 29: asks, then initializes everything
-entry   lbl_F620                            # test state 29
+entry   test_state_29                       # test state 29
     bl      draw_all_initialize
-    b       lbl_E6F4
-entry   lbl_F628                            # test state 30
+    b       test_state_done
+entry   test_state_30                       # test state 30
     setb    D_58FD9C, 108
     addb    sub_mode_request, 1
-    b       lbl_E6F4
+    b       test_state_done
     # state 31: clears the bookkeeping on the test button
-entry   lbl_F64C                            # test state 31
+entry   test_state_31                       # test state 31
     getw    r3, buttons_pressed
     li32    r2, 0x80000104
     and.    r0, r2, r3
-    beq     lbl_E6F4
+    beq     test_state_done
     bl      clear_bookkeeping
     setb    sub_mode_request, 0
-    b       lbl_E6F4
+    b       test_state_done
     # state 32: places the fighters, starts control and collision
-entry   lbl_F678                            # test state 32
+entry   test_state_32                       # test state 32
     getw    r14, player0_ptr
     li      r3, 0
     getf    f1, test_32_player_1_x          # -1.0
@@ -448,14 +448,14 @@ entry   lbl_F678                            # test state 32
     obj_start coli_ptr, coli
     bl      effects_restart
     addb    sub_mode_request, 1
-entry   lbl_F764                            # test state 33
+entry   test_state_33                       # test state 33
     getw    r3, game_flags
     lis     r4, 0x3000
     andc    r3, r3, r4
     putw    r3, game_flags
-    b       lbl_E6F4
+    b       test_state_done
     # state 34: places the fighters, stops control
-entry   lbl_F780                            # test state 34
+entry   test_state_34                       # test state 34
     obj_off control_ptr
     getw    r14, player0_ptr
     li      r3, 0
@@ -479,7 +479,7 @@ entry   lbl_F780                            # test state 34
     setb    D_58FD9C, 52
     addb    sub_mode_request, 1
     # state 35: chooses the motion test_motion_no and plays it
-entry   lbl_F818                            # test state 35
+entry   test_state_35                       # test state 35
     getw    r14, player0_ptr
     getw    r16, test_motion_no
     getw    r17, buttons_pressed
@@ -584,8 +584,8 @@ entry   lbl_F818                            # test state 35
     stb     r19, 0xB8(r14)
     addb    sub_mode_request, -1
 .L_F9BC:
-    b       lbl_E6F4
-entry   lbl_F9C0                            # test state 36
+    b       test_state_done
+entry   test_state_36                       # test state 36
     obj_off control_ptr
     obj_off coli_ptr
     obj_off player0_ptr
@@ -607,7 +607,7 @@ entry   lbl_F9C0                            # test state 36
     setb    D_58FD9C, 54
     addb    sub_mode_request, 1
     # state 37: shows the model test_model_no, moved and turned by the buttons
-entry   lbl_FA94                            # test state 37
+entry   test_state_37                       # test state 37
     getw    r16, test_model_no
     getw    r17, buttons_pressed
     getw    r18, buttons_held
@@ -908,8 +908,8 @@ entry   lbl_FA94                            # test state 37
     print   speed_up_pos_1p_g_text, 35, 9   # "speed up pos(1p: G       )"
     print   speed_up_ang_2p_g_text, 35, 10  # "speed up ang(2p: G       )"
     print   pos_ang_clr_1p_pk_s_text, 35, 11  # "pos ang clr (1p: PK+S    )"
-    b       lbl_E6F4
-entry   lbl_10168                           # test state 38
+    b       test_state_done
+entry   test_state_38                       # test state 38
     obj_off control_ptr
     obj_off coli_ptr
     obj_off player0_ptr
@@ -919,7 +919,7 @@ entry   lbl_10168                           # test state 38
     setb    D_58FD9C, 56
     addb    sub_mode_request, 1
     # state 39: chooses the stage
-entry   lbl_101E8                           # test state 39
+entry   test_state_39                       # test state 39
     enter
     stw     r31, 4(r1)
     stw     r30, 8(r1)
@@ -959,8 +959,8 @@ entry   lbl_101E8                           # test state 39
     lwz     r30, 8(r1)
     lwz     r31, 4(r1)
     leave
-    b       lbl_E6F4
-entry   lbl_1028C                           # test state 40
+    b       test_state_done
+entry   test_state_40                       # test state 40
     obj_off control_ptr
     obj_off coli_ptr
     getw    r14, player0_ptr
@@ -988,9 +988,9 @@ entry   lbl_1028C                           # test state 40
     putb    r4, who_plays
     setb    D_58FD9C, 58
     addb    sub_mode_request, 1
-entry   lbl_1034C                           # test state 41
-    b       lbl_E6F4
-entry   lbl_10350                           # test state 42
+entry   test_state_41                       # test state 41
+    b       test_state_done
+entry   test_state_42                       # test state 42
     obj_off control_ptr
     obj_off coli_ptr
     getw    r14, player0_ptr
@@ -1017,9 +1017,9 @@ entry   lbl_10350                           # test state 42
     putb    r5, who_plays
     setb    D_58FD9C, 60
     addb    sub_mode_request, 1
-entry   lbl_1040C                           # test state 43
-    b       lbl_E6F4
-entry   lbl_10410                           # test state 44
+entry   test_state_43                       # test state 43
+    b       test_state_done
+entry   test_state_44                       # test state 44
     obj_off control_ptr
     obj_off coli_ptr
     getw    r14, player0_ptr
@@ -1047,16 +1047,16 @@ entry   lbl_10410                           # test state 44
     putb    r4, who_plays
     setb    D_58FD9C, 64
     addb    sub_mode_request, 1
-entry   lbl_104D0                           # test state 45
-    b       lbl_E6F4
-entry   lbl_104D4                           # test state 46, test state 47
+entry   test_state_45                       # test state 45
+    b       test_state_done
+entry   test_state_46                       # test state 46, test state 47
     blr
-entry   lbl_104D8                           # test state 48
+entry   test_state_48                       # test state 48
     setb    D_58FD9C, 68
     addb    sub_mode_request, 1
     # state 49: changes bits of video_mode_bits and sends them to the graphics chips
     # (real3d_set_video_mode)
-entry   lbl_104F8                           # test state 49
+entry   test_state_49                       # test state 49
     enter
     stw     r31, 4(r1)
     stw     r30, 8(r1)
@@ -1124,18 +1124,18 @@ entry   lbl_104F8                           # test state 49
     lwz     r30, 8(r1)
     lwz     r31, 4(r1)
     leave
-    b       lbl_E6F4
-entry   lbl_10610                           # test state 50
+    b       test_state_done
+entry   test_state_50                       # test state 50
     li      r3, 0
     putb    r3, D_581502
     setb    D_58FD9C, 70
     addb    sub_mode_request, 1
-entry   lbl_1063C                           # test state 51
+entry   test_state_51                       # test state 51
     pushm   16
     enter
     leave
     popm    16
-    b       lbl_E6F4
+    b       test_state_done
 
 # Copies 256 levels from r3 into the brightness curve brightness_curve, beginning with entry 1 on
 # both sides, and sets the level that build_grey_palette adds (grey_lift) to 0. Nothing calls it.

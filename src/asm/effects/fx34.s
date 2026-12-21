@@ -137,18 +137,18 @@ func    fx34_random_speed
     andi.   r10, r3, 0x3F
     addi    r10, r10, -32
     itof    f1, r10
-    getf    f7, D_128958                    # 0.02
+    getf    f7, fx34_random_speed_0_02      # 0.02
     fmuls   f1, f1, f7
     andi.   r10, r3, 0xF
     addi    r10, r10, 5
     itof    f2, r10
-    getf    f3, D_12895C                    # 0.06
+    getf    f3, fx34_random_speed_0_06      # 0.06
     fmuls   f2, f2, f3
     bl      rand_next
     andi.   r10, r3, 0x3F
     addi    r10, r10, -32
     itof    f3, r10
-    getf    f7, D_128960                    # 0.02
+    getf    f7, fx34_random_speed_0_02_2    # 0.02
     fmuls   f3, f3, f7
     return
 
@@ -556,13 +556,13 @@ entry   fx34_piece_y
 entry   fx34_piece_z
     .float  -115.7
 
-entry   D_128958
+entry   fx34_random_speed_0_02
     .float  0.02
 
-entry   D_12895C
+entry   fx34_random_speed_0_06
     .float  0.06
 
-entry   D_128960
+entry   fx34_random_speed_0_02_2
     .float  0.02
 
 entry   fx34_piece_gravity

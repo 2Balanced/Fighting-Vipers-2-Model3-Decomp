@@ -405,12 +405,12 @@ func    fx35_random_speed
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_128C0C                    # 0.01
+    getf    f7, fx35_random_speed_0_01      # 0.01
     fmuls   f1, f1, f7
     andi.   r10, r3, 0x7
     addi    r10, r10, 5
     itof    f2, r10
-    getf    f3, D_128C10                    # 0.02
+    getf    f3, fx35_random_speed_0_02      # 0.02
     fmuls   f2, f2, f3
     fneg    f3, f1
     return
@@ -423,19 +423,19 @@ func    fx35_random_turn
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_128C14                    # 0.01
+    getf    f7, fx35_random_turn_0_01       # 0.01
     fmuls   f1, f1, f7
     bl      rand_next
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f2, r10
-    getf    f7, D_128C18                    # 0.01
+    getf    f7, fx35_random_turn_0_01_2     # 0.01
     fmuls   f2, f2, f7
     bl      rand_next
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f3, r10
-    getf    f7, D_128C1C                    # 0.01
+    getf    f7, fx35_random_turn_0_01_3     # 0.01
     fmuls   f3, f3, f7
     return
 
@@ -468,7 +468,7 @@ func    fx35_move_pieces
     stfs    f4, 0(r22)
     stfs    f5, 4(r22)
     stfs    f6, 8(r22)
-    getf    f7, D_128C24                    # 0.01
+    getf    f7, fx35_move_pieces_0_01       # 0.01
     fmadds  f1, f7, f4, f1
     fmadds  f2, f7, f5, f2
     fmadds  f3, f7, f6, f3
@@ -735,25 +735,25 @@ entry   fx35_speed_y_default
 entry   fx35_speed_z_default
     .float  0.2
 
-entry   D_128C0C
+entry   fx35_random_speed_0_01
     .float  0.01
 
-entry   D_128C10
+entry   fx35_random_speed_0_02
     .float  0.02
 
-entry   D_128C14
+entry   fx35_random_turn_0_01
     .float  0.01
 
-entry   D_128C18
+entry   fx35_random_turn_0_01_2
     .float  0.01
 
-entry   D_128C1C
+entry   fx35_random_turn_0_01_3
     .float  0.01
 
 entry   fx35_floor_y
     .float  -0.75
 
-entry   D_128C24
+entry   fx35_move_pieces_0_01
     .float  0.01
 
 entry   fx35_rest_turn

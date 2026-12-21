@@ -12,7 +12,7 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern unsigned char D_580D79, bonus_adder, D_580D7F, sub_mode_request, coin_manual_page, coin_setting_no;
+extern unsigned char bookkeep_bD, bonus_adder, bookkeep_bE, sub_mode_request, coin_manual_page, coin_setting_no;
 extern unsigned char credit_to_continue, credit_to_start;
 extern int buttons_pressed;
 extern signed char bonus_adder_man, chute1_coin_rate_man, chute2_coin_rate_man, chute_type;
@@ -221,8 +221,8 @@ void coin_settings_load(void)
     credit_to_continue = bookkeep_assignment.credit_to_continue;
     coin_manual_page = bookkeep_assignment.manual_page;
     coin_setting_no = bookkeep_assignment.setting_no;
-    D_580D79 = bookkeep_assignment.bD;
-    D_580D7F = bookkeep_assignment.bE;
+    bookkeep_bD = bookkeep_assignment.bD;
+    bookkeep_bE = bookkeep_assignment.bE;
     bonus_adder = bookkeep_assignment.bonus_adder;
     coin_to_credit_man = bookkeep_assignment.coin_to_credit_man;
     chute1_coin_rate_man = bookkeep_assignment.chute1_coin_rate_man;
@@ -240,8 +240,8 @@ void coin_settings_save(void)
     bookkeep_assignment.credit_to_continue = credit_to_continue;
     bookkeep_assignment.manual_page = coin_manual_page;
     bookkeep_assignment.setting_no = coin_setting_no;
-    bookkeep_assignment.bD = D_580D79;
-    bookkeep_assignment.bE = D_580D7F;
+    bookkeep_assignment.bD = bookkeep_bD;
+    bookkeep_assignment.bE = bookkeep_bE;
     bookkeep_assignment.bonus_adder = bonus_adder;
     bookkeep_assignment.coin_to_credit_man = coin_to_credit_man;
     bookkeep_assignment.chute1_coin_rate_man = chute1_coin_rate_man;

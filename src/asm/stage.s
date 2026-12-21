@@ -352,9 +352,9 @@ func    great_bm_draw
     andis.  r0, r3, 0x3                     # NAME_INT, NAME_DSP
     bne     .L_185F0
     bl      mtx_push
-    getf    f1, D_110F80                    # 2.0
-    getf    f2, D_110F84                    # 2.0
-    getf    f3, D_110F88                    # 2.0
+    getf    f1, great_bm_draw_scale_x       # 2.0
+    getf    f2, great_bm_draw_scale_y       # 2.0
+    getf    f3, great_bm_draw_scale_z       # 2.0
     bl      mtx_scale
     li      r3, 0x5F2
     bl      pmg_draw_model
@@ -509,9 +509,9 @@ func    tower_draw
     fneg    f3, f18
     bl      mtx_translate
     bl      mtx_push
-    getf    f1, D_110F90                    # 2.1
-    getf    f2, D_110F94                    # 2.1
-    getf    f3, D_110F98                    # 2.1
+    getf    f1, tower_draw_scale_x          # 2.1
+    getf    f2, tower_draw_scale_y          # 2.1
+    getf    f3, tower_draw_scale_z          # 2.1
     bl      mtx_scale
     li      r3, 0x648
     bl      pmg_draw_model
@@ -665,9 +665,9 @@ func    building_draw
     li      r3, 0x932
     bl      pmg_draw_model
     bl      mtx_push
-    getf    f1, D_110FA0                    # 2.7
-    getf    f2, D_110FA4                    # 2.7
-    getf    f3, D_110FA8                    # 2.7
+    getf    f1, building_draw_scale_x       # 2.7
+    getf    f2, building_draw_scale_y       # 2.7
+    getf    f3, building_draw_scale_z       # 2.7
     bl      mtx_scale
     li      r3, 0x69A
     bl      pmg_draw_model
@@ -731,9 +731,9 @@ func    adv_tower_draw
     bl      mtx_push
     li32    r3, 0xE6C0
     bl      mtx_rot_y
-    getf    f1, D_110FAC                    # 2.0
-    getf    f2, D_110FB0                    # 2.0
-    getf    f3, D_110FB4                    # 2.0
+    getf    f1, adv_tower_draw_scale_x      # 2.0
+    getf    f2, adv_tower_draw_scale_y      # 2.0
+    getf    f3, adv_tower_draw_scale_z      # 2.0
     bl      mtx_scale
     li      r3, 0x71B
     bl      pmg_draw_model
@@ -802,46 +802,46 @@ func    return_zero_cb
 
     .data
 
-entry   D_110F80
+entry   great_bm_draw_scale_x
     .float  2.0
 
-entry   D_110F84
+entry   great_bm_draw_scale_y
     .float  2.0
 
-entry   D_110F88
+entry   great_bm_draw_scale_z
     .float  2.0
 
 entry   tower_helicopter_y
     .float  22.5
 
-entry   D_110F90
+entry   tower_draw_scale_x
     .float  2.1
 
-entry   D_110F94
+entry   tower_draw_scale_y
     .float  2.1
 
-entry   D_110F98
+entry   tower_draw_scale_z
     .float  2.1
 
 entry   building_helicopter_y
     .float  22.5
 
-entry   D_110FA0
+entry   building_draw_scale_x
     .float  2.7
 
-entry   D_110FA4
+entry   building_draw_scale_y
     .float  2.7
 
-entry   D_110FA8
+entry   building_draw_scale_z
     .float  2.7
 
-entry   D_110FAC
+entry   adv_tower_draw_scale_x
     .float  2.0
 
-entry   D_110FB0
+entry   adv_tower_draw_scale_y
     .float  2.0
 
-entry   D_110FB4
+entry   adv_tower_draw_scale_z
     .float  2.0
 
 # Used by set_wind.

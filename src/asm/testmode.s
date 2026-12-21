@@ -48,26 +48,26 @@ func    test_mode_states
     bl      pmg_init
     bl      load_tiles_test_mode
     addb    sub_mode_request, 1
-    b       lbl_E6F4
-entry   lbl_EA24                            # test state 1
+    b       test_state_done
+entry   test_state_1                        # test state 1
     bl      draw_test_menu
     cmpwi   r3, 0
     blt     .L_EA3C
     putb    r3, sub_mode_request
-    b       lbl_E6F4
+    b       test_state_done
 .L_EA3C:
     bl      clear_text_layer
     bl      irq_off
     b       startup
-entry   lbl_EA48                            # test state 2
+entry   test_state_2                        # test state 2
     addb    sub_mode_request, 1
     li      r3, 0
     putb    r3, test_step
     bl      clear_text_layer
     print   cpu_rom_test_text, 20, 5        # "CPU ROM TEST"
     print   testing_now_text_2, 15, 45      # "TESTING NOW"
-    b       lbl_E6F4
-entry   lbl_EAC8                            # test state 3
+    b       test_state_done
+entry   test_state_3                        # test state 3
     enter
     mfctr   r0
     stw     r0, 4(r1)
@@ -78,7 +78,7 @@ entry   lbl_EAC8                            # test state 3
     lwz     r0, 4(r1)
     mtctr   r0
     leave
-    b       lbl_E6F4
+    b       test_state_done
 
 # Test of the CPU's memory, first step: checks the ROMs (test_roms), writes PRESS TEST BUTTON TO
 # CONTINUE and goes on to the next step.
@@ -139,8 +139,8 @@ func    test_mode_video_states
     bl      clear_text_layer
     print   video_rom_test_text, 20, 5      # "VIDEO ROM TEST"
     print   testing_now_text_4, 15, 45      # "TESTING NOW"
-    b       lbl_E6F4
-entry   lbl_ED4C                            # test state 5
+    b       test_state_done
+entry   test_state_5                        # test state 5
     enter
     mfctr   r0
     stw     r0, 4(r1)
@@ -151,7 +151,7 @@ entry   lbl_ED4C                            # test state 5
     lwz     r0, 4(r1)
     mtctr   r0
     leave
-    b       lbl_E6F4
+    b       test_state_done
 
 # Test of the video memory, first step: checks the video ROMs (test_vroms), writes PRESS TEST
 # BUTTON TO CONTINUE and goes on to the next step.

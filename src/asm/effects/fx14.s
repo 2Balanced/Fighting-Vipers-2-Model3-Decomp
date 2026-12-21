@@ -34,7 +34,7 @@ func    fx14_init
     bdnz    .L_2A0DC
     lfs     f1, FLT_0(0)
     getf    f4, fx14_fog_density_default    # 0.0014
-    getf    f2, D_127254                    # 2.6e-05
+    getf    f2, fx14_init_0_000026          # 2.6e-05
     getf    f3, fx14_fade_step              # 0.025
     putf    f4, fx14_fog_density
     putf    f2, D_581834
@@ -83,8 +83,8 @@ func    fx14_move
     putw    r3, sko_picture_step
     putw    r3, sko_picture_frame
     lfs     f1, FLT_0(0)
-    getf    f4, D_127274                    # 0.0014
-    getf    f2, D_127278                    # 2.6e-05
+    getf    f4, fx14_move_0_0014            # 0.0014
+    getf    f2, fx14_move_0_000026          # 2.6e-05
     li      r3, 255
     putw    r3, fog_r
     putw    r3, fog_g
@@ -96,13 +96,13 @@ func    fx14_move
     putf    f1, fog_offset
     flag_on pmg_flags, 24
     pmg_node
-    getf    f1, D_12727C                    # -200.0
-    getf    f2, D_127280                    # -100.0
-    getf    f3, D_127284                    # 1100.0
+    getf    f1, fx14_move_m200              # -200.0
+    getf    f2, fx14_move_m100              # -100.0
+    getf    f3, fx14_move_1100              # 1100.0
     putf    f1, meteo_x
     putf    f2, meteo_y
     putf    f3, meteo_z
-    getf    f4, D_127288                    # 500.0
+    getf    f4, fx14_move_500               # 500.0
     stfs    f4, 0x20(r12)
 .L_2A33C:
     getw    r3, main_mode_mask
@@ -379,7 +379,7 @@ func    fx14_draw_step_3
 entry   fx14_fog_density_default
     .float  0.0014
 
-entry   D_127254
+entry   fx14_init_0_000026
     .float  0.000026
 
 entry   fx14_fade_step
@@ -403,22 +403,22 @@ entry   meteo_spd_default
 entry   meteo_scale_default
     .float  3.0
 
-entry   D_127274
+entry   fx14_move_0_0014
     .float  0.0014
 
-entry   D_127278
+entry   fx14_move_0_000026
     .float  0.000026
 
-entry   D_12727C
+entry   fx14_move_m200
     .float  -200.0
 
-entry   D_127280
+entry   fx14_move_m100
     .float  -100.0
 
-entry   D_127284
+entry   fx14_move_1100
     .float  1100.0
 
-entry   D_127288
+entry   fx14_move_500
     .float  500.0
 
 entry   fx14_fog_thin_step

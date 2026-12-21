@@ -54,7 +54,7 @@ func    reflection_tex_coords
     fmadds  f1, f17, f17, f1
     fmadds  f1, f18, f18, f1
     bl      inv_sqrt
-    getf    f3, D_125294                    # 512.0
+    getf    f3, reflection_tex_coords_512   # 512.0
     fmuls   f2, f2, f3
     fmuls   f16, f16, f2
     fmuls   f17, f17, f2
@@ -141,77 +141,77 @@ func    ramobj_put_moved_texture
 
 table   main_mode_jumps
     # jumps of the main state machine
-    .4byte  lbl_AC74                        # 0 WARNING_INT
-    .4byte  lbl_AD14                        # 1 WARNING_DSP
-    .4byte  lbl_AD40                        # 2 ADV_INT
-    .4byte  lbl_B00C                        # 3 ADV_DSP
-    .4byte  lbl_B7F8                        # 4 SEL_INT
-    .4byte  lbl_BA74                        # 5 SEL_DSP
-    .4byte  lbl_BC3C                        # 6 GAME_INT
-    .4byte  lbl_BC70                        # 7 GAME_DSP
+    .4byte  state_warning_int               # 0 WARNING_INT
+    .4byte  state_warning_dsp               # 1 WARNING_DSP
+    .4byte  state_adv_int                   # 2 ADV_INT
+    .4byte  state_adv_dsp                   # 3 ADV_DSP
+    .4byte  state_sel_int                   # 4 SEL_INT
+    .4byte  state_sel_dsp                   # 5 SEL_DSP
+    .4byte  state_game_int                  # 6 GAME_INT
+    .4byte  state_game_dsp                  # 7 GAME_DSP
     .4byte  post_match_main_states                          # 8 CONTINUE_INT
-    .4byte  lbl_DDF8                        # 9 CONTINUE_DSP
-    .4byte  lbl_DFF0                        # 10 INTRUDE_INT
-    .4byte  lbl_E120                        # 11 INTRUDE_DSP
-    .4byte  lbl_E15C                        # 12 ENDING_INT
-    .4byte  lbl_E270                        # 13 ENDING_DSP
-    .4byte  lbl_E278                        # 14 NAME_INT
-    .4byte  lbl_E2CC                        # 15 NAME_DSP
-    .4byte  lbl_E418                        # 16 RANKING_INT
-    .4byte  lbl_E418                        # 17 RANKING_DSP
-    .4byte  lbl_E2F0                        # 18 OVER_INT
-    .4byte  lbl_E3B0                        # 19 OVER_DSP
-    .4byte  lbl_E4BC                        # 20 TEST_INT
-    .4byte  lbl_E6BC                        # 21 TEST_DSP
-    .4byte  lbl_E418                        # 22 RESULT_INT
-    .4byte  lbl_E49C                        # 23 RESULT_DSP
+    .4byte  state_continue_dsp              # 9 CONTINUE_DSP
+    .4byte  state_intrude_int               # 10 INTRUDE_INT
+    .4byte  state_intrude_dsp               # 11 INTRUDE_DSP
+    .4byte  state_ending_int                # 12 ENDING_INT
+    .4byte  state_ending_dsp                # 13 ENDING_DSP
+    .4byte  state_name_int                  # 14 NAME_INT
+    .4byte  state_name_dsp                  # 15 NAME_DSP
+    .4byte  state_ranking_int               # 16 RANKING_INT
+    .4byte  state_ranking_int               # 17 RANKING_DSP
+    .4byte  state_over_int                  # 18 OVER_INT
+    .4byte  state_over_dsp                  # 19 OVER_DSP
+    .4byte  state_test_int                  # 20 TEST_INT
+    .4byte  state_test_dsp                  # 21 TEST_DSP
+    .4byte  state_ranking_int               # 22 RESULT_INT
+    .4byte  state_result_dsp                # 23 RESULT_DSP
 
 entry   game_sub_mode_jumps
     # jumps of a fight's states
-    .4byte  lbl_BD2C                        # 0 ROUND_MASK_INT
-    .4byte  lbl_BEAC                        # 1 ROUND_MASK_IN
-    .4byte  lbl_BF00                        # 2 ROUND_MASK_DSP
-    .4byte  lbl_BF48                        # 3 ROUND_MASK_OUT
-    .4byte  lbl_BF68                        # 4 ROUND_INT
-    .4byte  lbl_C030                        # 5 ROUND_DSP
-    .4byte  lbl_C048                        # 6 SET_INT
-    .4byte  lbl_C368                        # 7 SET_INT_POSE
-    .4byte  lbl_C3EC                        # 8 SET_DSP
-    .4byte  lbl_C48C                        # 9 READY_INT
-    .4byte  lbl_C4E8                        # 10 READY_DSP
-    .4byte  lbl_C510                        # 11 FIGHT_INT
-    .4byte  lbl_C5C4                        # 12 FIGHT_DSP
-    .4byte  lbl_C694                        # 13 JUDGE
-    .4byte  lbl_CF8C                        # 14 JUDGE_DSP
+    .4byte  state_round_mask_int            # 0 ROUND_MASK_INT
+    .4byte  state_round_mask_in             # 1 ROUND_MASK_IN
+    .4byte  state_round_mask_dsp            # 2 ROUND_MASK_DSP
+    .4byte  state_round_mask_out            # 3 ROUND_MASK_OUT
+    .4byte  state_round_int                 # 4 ROUND_INT
+    .4byte  state_round_dsp                 # 5 ROUND_DSP
+    .4byte  state_set_int                   # 6 SET_INT
+    .4byte  state_set_int_pose              # 7 SET_INT_POSE
+    .4byte  state_set_dsp                   # 8 SET_DSP
+    .4byte  state_ready_int                 # 9 READY_INT
+    .4byte  state_ready_dsp                 # 10 READY_DSP
+    .4byte  state_fight_int                 # 11 FIGHT_INT
+    .4byte  state_fight_dsp                 # 12 FIGHT_DSP
+    .4byte  state_judge                     # 13 JUDGE
+    .4byte  state_judge_dsp                 # 14 JUDGE_DSP
     .4byte  fight_states_after_round                          # 15 REPLAY_INT
-    .4byte  lbl_D8E4                        # 16 REPLAY_DSP
-    .4byte  lbl_D98C                        # 17 VIC_INT
-    .4byte  lbl_DB04                        # 18 VIC_DSP
-    .4byte  lbl_DB48                        # 19 NEXT_PROG_SEL
+    .4byte  state_replay_dsp                # 16 REPLAY_DSP
+    .4byte  state_vic_int                   # 17 VIC_INT
+    .4byte  state_vic_dsp                   # 18 VIC_DSP
+    .4byte  state_next_prog_sel             # 19 NEXT_PROG_SEL
 
 entry   sel_sub_mode_jumps
     # jumps of the character selection's states
-    .4byte  lbl_BADC                        # 0 SEL_START
-    .4byte  lbl_BB10                        # 1 SELECT
-    .4byte  lbl_BBB4                        # 2 STAGE_SEL_INT
-    .4byte  lbl_BBB4                        # 3 STAGE_SEL_DSP
-    .4byte  lbl_BBB8                        # 4 DECIDE_INT
-    .4byte  lbl_BC1C                        # 5 DECIDE_DSP
+    .4byte  state_sel_start                 # 0 SEL_START
+    .4byte  state_select                    # 1 SELECT
+    .4byte  state_stage_sel_int             # 2 STAGE_SEL_INT
+    .4byte  state_stage_sel_int             # 3 STAGE_SEL_DSP
+    .4byte  state_decide_int                # 4 DECIDE_INT
+    .4byte  state_decide_dsp                # 5 DECIDE_DSP
 
 entry   adv_sub_mode_jumps
     # jumps of the attract mode's states
-    .4byte  lbl_B1A0                        # 0 DONT_RECYCLE_INT
-    .4byte  lbl_B1B8                        # 1 DONT_RECYCLE_DSP
-    .4byte  lbl_B1C8                        # 2 ADV_SEGA_INT
-    .4byte  lbl_B2F4                        # 3 ADV_SEGA_DSP
-    .4byte  lbl_B314                        # 4 FV2_TITLE_INT
-    .4byte  lbl_B410                        # 5 FV2_TITLE_DSP
-    .4byte  lbl_B4DC                        # 6 ADV_RATING_INT
-    .4byte  lbl_B510                        # 7 ADV_RATING_DSP
-    .4byte  lbl_B594                        # 8 ADV_REPLAY_WAIT
-    .4byte  lbl_B5C4                        # 9 ADV_REPLAY_INT
-    .4byte  lbl_B764                        # 10 ADV_REPLAY_DSP
-    .4byte  lbl_B7C8                        # 11 ADV_DEMO_DSP
+    .4byte  state_dont_recycle_int          # 0 DONT_RECYCLE_INT
+    .4byte  state_dont_recycle_dsp          # 1 DONT_RECYCLE_DSP
+    .4byte  state_adv_sega_int              # 2 ADV_SEGA_INT
+    .4byte  state_adv_sega_dsp              # 3 ADV_SEGA_DSP
+    .4byte  state_fv2_title_int             # 4 FV2_TITLE_INT
+    .4byte  state_fv2_title_dsp             # 5 FV2_TITLE_DSP
+    .4byte  state_adv_rating_int            # 6 ADV_RATING_INT
+    .4byte  state_adv_rating_dsp            # 7 ADV_RATING_DSP
+    .4byte  state_adv_replay_wait           # 8 ADV_REPLAY_WAIT
+    .4byte  state_adv_replay_int            # 9 ADV_REPLAY_INT
+    .4byte  state_adv_replay_dsp            # 10 ADV_REPLAY_DSP
+    .4byte  state_adv_demo_dsp              # 11 ADV_DEMO_DSP
 
 entry   ending_steps
     # its other states, C functions: the ending and the name entry
@@ -329,63 +329,63 @@ entry   adv_sub_mode_names
 entry   test_sub_mode_jumps
     # jumps of the test mode's screens
     .4byte  test_mode_states                          # 0
-    .4byte  lbl_EA24                        # 1
-    .4byte  lbl_EA48                        # 2
-    .4byte  lbl_EAC8                        # 3
+    .4byte  test_state_1                    # 1
+    .4byte  test_state_2                    # 2
+    .4byte  test_state_3                    # 3
     .4byte  test_mode_video_states                          # 4
-    .4byte  lbl_ED4C                        # 5
+    .4byte  test_state_5                    # 5
     .4byte  test_mode_screens                          # 6
     .4byte  test_mode_screens                          # 7
-    .4byte  lbl_EFD0                        # 8
-    .4byte  lbl_EFEC                        # 9
-    .4byte  lbl_F5DC                        # 10
-    .4byte  lbl_F600                        # 11
-    .4byte  lbl_EFF4                        # 12
-    .4byte  lbl_F024                        # 13
-    .4byte  lbl_F084                        # 14
-    .4byte  lbl_F0A8                        # 15
-    .4byte  lbl_F260                        # 16
-    .4byte  lbl_F2A4                        # 17
-    .4byte  lbl_F0B0                        # 18
-    .4byte  lbl_F0D4                        # 19
-    .4byte  lbl_F1C0                        # 20
-    .4byte  lbl_F1F4                        # 21
-    .4byte  lbl_F1FC                        # 22
-    .4byte  lbl_F220                        # 23
-    .4byte  lbl_F228                        # 24
-    .4byte  lbl_F258                        # 25
-    .4byte  lbl_F608                        # 26
-    .4byte  lbl_F610                        # 27
-    .4byte  lbl_F618                        # 28
-    .4byte  lbl_F620                        # 29
-    .4byte  lbl_F628                        # 30
-    .4byte  lbl_F64C                        # 31
-    .4byte  lbl_F678                        # 32
-    .4byte  lbl_F764                        # 33
-    .4byte  lbl_F780                        # 34
-    .4byte  lbl_F818                        # 35
-    .4byte  lbl_F9C0                        # 36
-    .4byte  lbl_FA94                        # 37
-    .4byte  lbl_10168                       # 38
-    .4byte  lbl_101E8                       # 39
-    .4byte  lbl_1028C                       # 40
-    .4byte  lbl_1034C                       # 41
-    .4byte  lbl_10350                       # 42
-    .4byte  lbl_1040C                       # 43
-    .4byte  lbl_10410                       # 44
-    .4byte  lbl_104D0                       # 45
-    .4byte  lbl_104D4                       # 46
-    .4byte  lbl_104D4                       # 47
-    .4byte  lbl_104D8                       # 48
-    .4byte  lbl_104F8                       # 49
-    .4byte  lbl_10610                       # 50
-    .4byte  lbl_1063C                       # 51
+    .4byte  test_state_8                    # 8
+    .4byte  test_state_9                    # 9
+    .4byte  test_state_10                   # 10
+    .4byte  test_state_11                   # 11
+    .4byte  test_state_12                   # 12
+    .4byte  test_state_13                   # 13
+    .4byte  test_state_14                   # 14
+    .4byte  test_state_15                   # 15
+    .4byte  test_state_16                   # 16
+    .4byte  test_state_17                   # 17
+    .4byte  test_state_18                   # 18
+    .4byte  test_state_19                   # 19
+    .4byte  test_state_20                   # 20
+    .4byte  test_state_21                   # 21
+    .4byte  test_state_22                   # 22
+    .4byte  test_state_23                   # 23
+    .4byte  test_state_24                   # 24
+    .4byte  test_state_25                   # 25
+    .4byte  test_state_26                   # 26
+    .4byte  test_state_27                   # 27
+    .4byte  test_state_28                   # 28
+    .4byte  test_state_29                   # 29
+    .4byte  test_state_30                   # 30
+    .4byte  test_state_31                   # 31
+    .4byte  test_state_32                   # 32
+    .4byte  test_state_33                   # 33
+    .4byte  test_state_34                   # 34
+    .4byte  test_state_35                   # 35
+    .4byte  test_state_36                   # 36
+    .4byte  test_state_37                   # 37
+    .4byte  test_state_38                   # 38
+    .4byte  test_state_39                   # 39
+    .4byte  test_state_40                   # 40
+    .4byte  test_state_41                   # 41
+    .4byte  test_state_42                   # 42
+    .4byte  test_state_43                   # 43
+    .4byte  test_state_44                   # 44
+    .4byte  test_state_45                   # 45
+    .4byte  test_state_46                   # 46
+    .4byte  test_state_46                   # 47
+    .4byte  test_state_48                   # 48
+    .4byte  test_state_49                   # 49
+    .4byte  test_state_50                   # 50
+    .4byte  test_state_51                   # 51
 
 # ---- constants and tables --------------------------------------------------------------
 
     .data
 
-entry   D_125294
+entry   reflection_tex_coords_512
     .float  512.0
 
 # KUMA: 32 places of the body: x, y, z, radius and the part (48 for each).

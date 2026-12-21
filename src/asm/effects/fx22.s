@@ -159,8 +159,8 @@ func    fx22_draw_flames
     bl      mtx_rot_y
     lhz     r3, 0xA(r28)
     bl      mtx_rot_x
-    getf    f1, D_127D18                    # 2.0
-    getf    f2, D_127D1C                    # 3.8
+    getf    f1, fx22_draw_flames_scale_x    # 2.0
+    getf    f2, fx22_draw_flames_scale_y    # 3.8
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     lwz     r4, 4(r29)
@@ -198,8 +198,8 @@ entry   fx22_no_ground
 entry   fx22_flames_y
     .float  -1.4
 
-entry   D_127D18
+entry   fx22_draw_flames_scale_x
     .float  2.0
 
-entry   D_127D1C
+entry   fx22_draw_flames_scale_y
     .float  3.8

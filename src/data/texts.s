@@ -9,7 +9,7 @@
     .section .rodata
 
 # Used by show_board_test.
-string  D_874E0, "                             "
+string  spaces_29_text, "                             "
 
 string  crom03_mask_ic_1_text, "(CROM03 MASK)  IC. 1"
     .balign 4
@@ -424,7 +424,7 @@ string  display_reg_backup_text, "DISPLAY REG BACKUP"
 
 string  exit_text, "EXIT"
 
-entry   D_884E5
+entry   empty_text
     .space  1
 
 # Used by draw_test_input_labels.
@@ -456,10 +456,10 @@ string  b_service_text, "B SERVICE"
 
 string  b_test_text, "B TEST"
 
-entry   D_8856B
+entry   empty_text_2
     .space  1
 
-entry   D_8856C
+entry   empty_text_3
     .space  1
 
 # Used by draw_test_options_menu.
@@ -504,16 +504,16 @@ string  vs_finish_text, "VS FINISH"
 # Used by draw_test_options_menu.
 string  initialize_text, "INITIALIZE"
 
-entry   D_88624
+entry   empty_text_4
     .space  1
 
-entry   D_88625
+entry   empty_text_5
     .space  1
 
-entry   D_88626
+entry   empty_text_6
     .space  1
 
-entry   D_88627
+entry   empty_text_7
     .space  1
 
 # Used by draw_coin_credit_settings.
@@ -540,49 +540,49 @@ string  coin_chute_text, "COIN CHUTE   "
 # Used by draw_coin_credit_settings.
 string  manual_setting_text, "MANUAL SETTING"
 
-entry   D_886E1
+entry   empty_text_8
     .space  1
 
-entry   D_886E2
+entry   empty_text_9
     .space  1
 
-entry   D_886E3
+entry   empty_text_10
     .space  1
 
-entry   D_886E4
+entry   empty_text_11
     .space  1
 
-entry   D_886E5
+entry   empty_text_12
     .space  1
 
-entry   D_886E6
+entry   empty_text_13
     .space  1
 
-entry   D_886E7
+entry   empty_text_14
     .space  1
 
-entry   D_886E8
+entry   empty_text_15
     .space  1
 
-entry   D_886E9
+entry   empty_text_16
     .space  1
 
-entry   D_886EA
+entry   empty_text_17
     .space  1
 
-entry   D_886EB
+entry   empty_text_18
     .space  1
 
-entry   D_886EC
+entry   empty_text_19
     .space  1
 
-entry   D_886ED
+entry   empty_text_20
     .space  1
 
-entry   D_886EE
+entry   empty_text_21
     .space  1
 
-entry   D_886EF
+entry   empty_text_22
     .space  1
 
 # Used by draw_coin_settings_labels.
@@ -594,22 +594,22 @@ string  bonus_adder_text, "BONUS ADDER"
 # Used by draw_coin_settings_labels.
 string  coin_chute_multiplier_text, "COIN CHUTE    MULTIPLIER"
 
-entry   D_88724
+entry   empty_text_23
     .space  1
 
-entry   D_88725
+entry   empty_text_24
     .space  1
 
-entry   D_88726
+entry   empty_text_25
     .space  1
 
-entry   D_88727
+entry   empty_text_26
     .space  1
 
-entry   D_88728
+entry   empty_text_27
     .space  1
 
-entry   D_88729
+entry   empty_text_28
     .space  1
 
 string  entry1_text, "entry1"
@@ -725,7 +725,7 @@ string  center_look_2p_pk_s_text, "center look (2p: PK+S    )"
     .balign 4
 
 string  main_menu_text, "MAIN_MENU"
-string  D_88A66, ""
+string  empty_text_29, ""
 string  config_text, "<CONFIG>"
 string  test_text_4, "<TEST>"
 string  rob0_info_text, "<ROB0_INFO>"
@@ -786,7 +786,7 @@ string  check_timer2_text, "<CHECK_TIMER2>"
 string  event_time_text_2, "EVENT_TIME"
 string  event_max_init_text, "event_max_init()"
 string  event_now_avg_max_text, "EVENT     ?    NOW  AVG  MAX"
-string  D_88D6E, ""
+string  empty_text_30, ""
 string  check_timer0_text_2, "CHECK_TIMER0"
 
 entry   text_00
@@ -842,7 +842,7 @@ string  chute2_coin_rate_man_text, "chute2_coin_rate_man"
 string  bonus_adder_man_text, "bonus_adder_man"
 string  credit_to_start_text, "credit_to_start"
 string  credit_to_continue_text, "credit_to_continue"
-string  D_88F11, ""
+string  empty_text_31, ""
 string  credit_remain1_text, "credit_remain1"
 string  credit_remain2_text, "credit_remain2"
 string  bonus_remain1_text, "bonus_remain1"
@@ -858,7 +858,7 @@ string  meter1_pool_text, "meter1_pool"
 string  meter2_pool_text, "meter2_pool"
 string  meter1_wcnt_text, "meter1_wcnt"
 string  meter2_wcnt_text, "meter2_wcnt"
-string  D_88FC5, ""
+string  empty_text_32, ""
 string  coin_cnt1_text, "coin_cnt1"
 string  coin_cnt2_text, "coin_cnt2"
 string  coin_credits_text, "coin_credits"
@@ -869,7 +869,7 @@ string  rob_obj_change_text_2, "ROB_OBJ_CHANGE"
 string  rob0_kao_text, "*rob0_kao"
 string  rob0_left_hand_text, "*rob0_left_hand"
 string  rob0_right_hand_text, "*rob0_right_hand"
-string  D_89041, ""
+string  empty_text_33, ""
 string  rob1_kao_text, "*rob1_kao"
 string  rob1_left_hand_text, "*rob1_left_hand"
 string  rob1_right_hand_text, "*rob1_right_hand"
@@ -878,7 +878,7 @@ string  rob0_vipers_text, "rob0_vipers"
 string  rob1_vipers_text, "rob1_vipers"
 string  vipers_point_s_text, "vipers_point_s"
 string  vipers_point_text, "vipers_point"
-string  D_890A7, ""
+string  empty_text_34, ""
 string  vipers_rank_text, "vipers_rank"
 string  perfect_text, "perfect"
 string  straight_text, "straight"
@@ -899,7 +899,7 @@ string  cb_flush_text, "*CB FLUSH"
 string  coma_step_text, "*COMA STEP"
 string  time_heran_text, "*TIME HERAN"
 string  hp_heran_text, "*HP   HERAN"
-string  D_8919A, ""
+string  empty_text_35, ""
 string  energy_config_text, "*ENERGY CONFIG"
 string  energy1_text, "*ENERGY1"
 string  energy2_text, "*ENERGY2"
@@ -907,7 +907,7 @@ string  text_1p_energy, "*1P ENERGY"
 string  vs_energy_text, "*VS ENERGY"
 string  text_1p_match_point, "*1P MATCH POINT"
 string  vs_match_point_text, "*VS MATCH POINT"
-string  D_891F2, ""
+string  empty_text_36, ""
 string  text_1p_game_time, "*1P GAME TIME"
 string  vs_game_time_text, "*VS GAME TIME"
 string  adv_time_text, "*ADV  TIME"
@@ -917,7 +917,7 @@ string  game_frame_vs_text, "*GAME FRAME VS"
 string  adv_frame_text, "*ADV  FRAME"
 string  svv_frame_text, "*SVV  FRAME"
 string  cam_mode_text, "*CAM_MODE"
-string  D_89265, ""
+string  empty_text_37, ""
 string  survival_kanou_text, "*SURVIVAL KANOU"
 string  survival_mode_text, " SURVIVAL MODE"
 string  disp_angle_text, "*DISP ANGLE"
@@ -933,21 +933,21 @@ string  play_kuhn_text, "*PLAY KUHN"
 string  play_delsol_text, "*PLAY DELSOL"
 string  negative_clamp_text, "*NEGATIVE CLAMP"
 string  load_dbase_text, "load_dbase_()"
-string  D_89323, ""
+string  empty_text_38, ""
 string  revise_limit_text, "*REVISE LIMIT"
 string  recalc_dist_text, "*RECALC DIST"
 string  reendir_air_text, "*REENDIR AIR"
 string  reendir_gnd_text, "*REENDIR GND"
-string  D_89359, ""
+string  empty_text_39, ""
 string  smooth_text, "*SMOOTH"
 string  smooth_limit_text, "*SMOOTH LIMIT"
 string  before_coma_text, "*BEFORE COMA"
 string  after_coma_text, "*AFTER  COMA"
-string  D_8938A, ""
+string  empty_text_40, ""
 string  stage_x_text, "*STAGE_X"
 string  stage_h_text, "*STAGE_H"
 string  cage_height_text, "*CAGE_HEIGHT"
-string  D_893AA, ""
+string  empty_text_41, ""
 string  font_text, "*FONT"
 string  color_0_text, "*COLOR 0"
 string  color_1_text, "*COLOR 1"
@@ -1012,7 +1012,7 @@ string  down_combo_cnt_text, "down_combo_cnt"
 string  nage_combo_cnt_text, "nage_combo_cnt"
 string  combo_damage_text, "combo_damage"
 string  message_text, "message"
-string  D_89603, "-----------------------------"
+string  dashes_text, "-----------------------------"
 string  rob1_text, "ROB1"
 string  combo_cnt_text_2, "combo_cnt"
 string  down_combo_cnt_text_2, "down_combo_cnt"
@@ -1132,7 +1132,7 @@ string  t_zang_text, "T    ZANG"
 string  n_yang_text, "N    YANG"
 string  n_zang_text, "N    ZANG"
 
-entry   D_89B2C
+entry   empty_text_42
     .space  1
 
 string  adj_yang_text, "*ADJ  YANG"
@@ -1176,12 +1176,12 @@ string  real_dir_text, "REAL DIR "
 string  dir_diff_text, "DIR DIFF"
 string  wall_x_text, "WALL X"
 string  wall_z_text, "WALL Z"
-string  D_89CD5, ""
+string  empty_text_43, ""
 string  rob_yang_text, "ROB  YANG"
 string  no_revise_text, "NO REVISE"
 string  emy_yang_text, "EMY  YANG"
 string  no_revise_text_2, "NO REVISE"
-string  D_89CFE, ""
+string  empty_text_44, ""
 string  behind_w0_text, "BEHIND W0"
 string  behind_w1_text, "BEHIND W1"
 string  naiseki_jmp_text, "NAISEKI JMP"
@@ -1199,7 +1199,7 @@ string  no_coli_0_text, "NO   COLI 0"
 string  yara_mask_0_text, "YARA MASK 0"
 string  attk_scale0_text, "ATTK SCALE0"
 string  y_min_0_text, "Y MIN     0"
-string  D_89DC5, ""
+string  empty_text_45, ""
 string  attk_point1_text, "ATTK POINT1"
 string  attk_unit_1_text, "ATTK UNIT 1"
 string  attk_mask_1_text, "ATTK MASK 1"
@@ -1256,7 +1256,7 @@ string  ref_ratio_1_text_2, "REF RATIO 1"
 string  dir_gx_text_2, "DIR GX"
 string  dir_gz_text_2, "DIR GZ"
 
-entry   D_8A030
+entry   empty_text_46
     .space  1
 
 string  rob_x_text, "ROB   X"
@@ -1267,7 +1267,7 @@ string  right_x_text, "RIGHT X"
 string  z_text_3, "      Z"
 string  total_x_text, "TOTAL X"
 string  z_text_4, "      Z"
-string  D_8A071, ""
+string  empty_text_47, ""
 string  rob_x_text_2, "ROB   X"
 string  z_text_5, "      Z"
 string  wall_x_text_3, "WALL  X"
@@ -1308,7 +1308,7 @@ string  naiseki_w1_text, "NAISEKI W1"
 string  naiseki_w2_text, "NAISEKI W2"
 string  naiseki_w3_text, "NAISEKI W3"
 
-entry   D_8A1E0
+entry   empty_text_48
     .space  1
 
 string  remain0_0_text, "REMAIN0  0"
@@ -1549,7 +1549,7 @@ string  damage_u_text, "damage_u"
 string  damage_d_text, "damage_d"
 string  limit_u_text, "limit_u"
 string  limit_d_text, "limit_d"
-string  D_8AAA7, ""
+string  empty_text_49, ""
 string  weight_all_text, "weight_all"
 string  weight_h_text, "weight_h"
 string  weight_u_text, "weight_u"
@@ -1673,7 +1673,7 @@ string  name_sub_mode_text, "NAME_SUB_MODE"
 string  mode_request_text, "MODE_REQUEST"
 string  s_mode_request_text, "S-MODE_REQUEST"
 string  game_para_disp_text, "GAME_PARA_DISP"
-string  D_8AFAD, ""
+string  empty_text_50, ""
 string  game_timer_text, "*GAME TIMER"
 string  survival_flag_text, "SURVIVAL FLAG"
 string  random_chara_text, "RANDOM_CHARA"
@@ -1746,13 +1746,13 @@ string  sync_text, "*SYNC"
 string  dist_text_2, "*DIST"
 string  step_text_4, "*STEP"
 string  mot_num1_text, "*MOT_NUM1"
-string  D_8B285, ""
+string  empty_text_51, ""
 string  leng_text, "LENG"
 string  leng_text_2, "LENG"
 string  frame_text, "FRAME"
 string  mot_num2_text, "*MOT_NUM2"
 
-entry   D_8B2A0
+entry   empty_text_52
     .space  1
 
 string  leng_text_3, "LENG"
@@ -1762,7 +1762,7 @@ string  mot_info_text_2, "MOT_INFO"
 string  smooth_text_2, "*SMOOTH"
 string  before_org_text, "*BEFORE ORG"
 string  after_org_text, "*AFTER  ORG"
-string  D_8B2DA, ""
+string  empty_text_53, ""
 string  end_style_text, "END STYLE"
 string  after_coma_text_2, "AFTER  COMA"
 string  before_text, "BEFORE"
@@ -1771,7 +1771,7 @@ string  leng_text_5, "LENG"
 string  follow2_text, "FOLLOW2"
 string  mot_coma_text_4, "MOT_COMA"
 
-entry   D_8B314
+entry   empty_text_54
     .space  1
 
 string  end_style_text_2, "END STYLE"
@@ -1831,14 +1831,14 @@ string  disp_chara_text, "DISP CHARA"
 string  next_chara_text, "NEXT CHARA"
 string  motion_text, "MOTION"
 string  stage_text_3, "STAGE"
-string  D_8B522, ""
+string  empty_text_55, ""
 string  ambient_text_3, "*AMBIENT"
 string  lightang_x_text, "*LIGHTANG X"
 string  lightang_y_text, "*LIGHTANG Y"
 string  adj_amb_text, "*ADJ AMB"
 string  adj_xang_text, "*ADJ XANG"
 string  adj_yang_text_2, "*ADJ YANG"
-string  D_8B561, ""
+string  empty_text_56, ""
 string  yaji_text, "*YAJI"
 string  search_x_text, "*SEARCH X"
 string  search_y_text, "*SEARCH Y"
@@ -1863,7 +1863,7 @@ string  sound01_text, "*SOUND01"
 string  x_pos_text, "X POS"
 string  y_pos_text, "Y POS"
 string  z_pos_text, "Z POS"
-string  D_8B633, ""
+string  empty_text_57, ""
 string  flag_text_4, "flag"
 string  fcv_work_ptr_text, "fcv_work_ptr"
 string  fcv_work_text, "fcv_work"
@@ -2419,7 +2419,7 @@ string  ppppp_text, "ppppp"
 string  debug_mode_text, "DEBUG MODE"
 
 # Used by update_debug_switches.
-string  D_8C9AF, "          "
+string  spaces_10_text, "          "
 
 string  hit_text_4, "hit"
 string  ex_dam_text, "  ex dam"
@@ -2435,7 +2435,7 @@ string  nagenuke_text, "  nagenuke"
 string  cmb_nage_text, "  cmb nage"
 string  samu_text, "    samu"
 string  total_dam_text, "total dam     "
-string  D_8CA49, "              "
+string  spaces_14_text, "              "
 string  air_text_4, " air    "
 string  syagami_text_5, " syagami"
 string  down_text_5, " down   "

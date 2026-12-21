@@ -4,6 +4,7 @@
 #   The type is the right one, with the structures of include/; the declarations in the C files
 #   differ from it where the compiler needs that. [] is an array of unknown length.
 #   D_<address> has no name because nothing shows what it is for; what is known stands beside it.
+#   The move data has 18 moves that no number leads to (unused_<address> in src/data/moves.s).
 #   UPPER-CASE names are places of the board and of the CROMs.
 # No source file defines a variable in memory or a place in the 2D graphics, so their addresses
 # stand only here: the build and the tools take them from this list. The tables and numbers of the
@@ -31,9 +32,15 @@
 #   shared     a list that tables of several kinds share is no_<what> if it holds nothing but its end,
 #              and a curve that many tracks share is named by its one value (zang_0); otherwise an
 #              entry has the name its first user gives it, and its note names the others
-#   Where no rule gives a good name the address stays, and the row is left out: texts that are empty
-#   or only signs. The tables and texts that nothing points to have a row each, with what is
-#   known of them; RESEARCH.md says what they were for where the evidence shows it.
+#   no words   a text without words is named by what it holds: empty_text, spaces_<n>_text,
+#              dashes_text, stars_text; the same again ends in _2, _3, ... in address order
+#   numbers    a number that one assembly routine loads and that has no name of its own:
+#              <routine>_<value>, the value with _ for the point and m for minus (fx14_move_m200,
+#              fx35_random_turn_0_01), <routine>_scale, _scale_x, _scale_y, _scale_z for the size
+#              the routine draws at, <routine>_window_right and _window_bottom for the edges of the
+#              picture; the same again ends in _2, _3, ...
+#   The tables and texts that nothing points to have a row each, with what is known of them;
+#   RESEARCH.md says what they were for where the evidence shows it.
 0x000000 low_memory u32[64] The first 0x100 bytes, below the reset vector. The boot code uses words of it at fixed addresses, never by this name: hook_vectors puts a branch at 0, the old first words of the vectors from 4 on and the machine state at 0x7C, which unhook_vectors puts back; get_bridge_version keeps the processor it ran for at 0x80 and the PCI bridge's device and revision at 0x84, which test_rams, pci_read, pci_write, mmu_init_bats and mmu_init_pages read
 0x004EAC pmg_axes_mtx f32[12] The matrix pmg_init loads and stores as number 0, ahead of all others: it exchanges the axes
 0x009EB0 security_text_size s32 How many bytes security_start_check compares: 128
@@ -258,6 +265,8 @@
 0x07A958 act_name_words char*[51] The words for "act_name" in window ROB0_INFO; also in ROB0_REPRAM
 0x07AA24 message_words char*[11] The words for "message" in window DAMAGE_INFO
 0x07AA50 cam_fix_words char*[2] The words for "*cam_fix?" in window DEBUG_REPLAY
+0x07AA58 stars_text char[9] "********", in the word lists of the debug windows wherever a bit or a value has no word (mot_kind_bits to message_words)
+0x07AA64 aaaaa_words char*[16] Pointers to the texts "aaaaa" to "ppppp"; nothing reads them
 0x07AAA4 font_words char*[2] The words for "*FONT" in window CONFIG
 0x07AAAC color_0_words char*[8] The words for "*COLOR 0" in window CONFIG
 0x07AACC pol_num_low s32 POLYGON_TEST: the least for "*pol_num", 0. The line takes its bounds from two addresses, this one and model_count, and window_change_value reads both as words
@@ -907,6 +916,7 @@
 0x087360 armor_burst_0_1 u16[64] Player 0's flash where the armour comes off: the other half, a model for each step, drawn as it is
 0x0873E0 armor_burst_1_0 u16[64] Player 1's flash where the armour comes off: a model for each step of burst_frame, drawn turned half round
 0x087460 armor_burst_1_1 u16[64] Player 1's flash where the armour comes off: the other half, a model for each step, drawn as it is
+0x0874E0 spaces_29_text char[30] 29 spaces, printed by show_board_test
 0x0874FE crom03_mask_ic_1_text char[22] "(CROM03 MASK)  IC. 1", in rom_tests
 0x087514 crom02_mask_ic_2_text char[24] "(CROM02 MASK)  IC. 2", in rom_tests
 0x08752C crom01_mask_ic_3_text char[24] "(CROM01 MASK)  IC. 3", in rom_tests
@@ -1095,6 +1105,7 @@
 0x0884BE all_initialize_text char[15] "ALL INITIALIZE"
 0x0884CD display_reg_backup_text char[19] "DISPLAY REG BACKUP"
 0x0884E0 exit_text char[5] "EXIT"
+0x0884E5 empty_text char[1] "", printed by draw_test_input_labels
 0x0884E6 player_1p_2p_text char[24] "PLAYER      1P       2P"
 0x0884FE punch_text char[6] "PUNCH"
 0x088504 kick_text char[5] "KICK"
@@ -1111,6 +1122,8 @@
 0x088555 test_text_2 char[5] "TEST"
 0x08855A b_service_text char[10] "B SERVICE"
 0x088564 b_test_text char[7] "B TEST"
+0x08856B empty_text_2 char[1] "", printed by draw_test_input_labels
+0x08856C empty_text_3 char[1] "", printed by draw_test_options_menu
 0x08856D match_count_1p_text char[16] "MATCH COUNT(1P)"
 0x08857D match_count_vs_text char[16] "MATCH COUNT(VS)"
 0x08858D difficulty_text char[11] "DIFFICULTY"
@@ -1126,6 +1139,10 @@
 0x088607 country_text char[8] "COUNTRY"
 0x08860F vs_finish_text char[10] "VS FINISH"
 0x088619 initialize_text char[11] "INITIALIZE"
+0x088624 empty_text_4 char[1] "", printed by draw_test_options_menu
+0x088625 empty_text_5 char[1] "", printed by draw_test_options_menu
+0x088626 empty_text_6 char[1] "", printed by draw_test_options_menu
+0x088627 empty_text_7 char[1] "", printed by draw_coin_credit_settings
 0x088628 coin_chute_type_text char[16] "COIN CHUTE TYPE"
 0x088638 credit_to_1p_start_text char[35] "CREDIT TO 1P START       CREDIT(S)"
 0x08865B text_1p_continue_credit_s char[25] "1P CONTINUE    CREDIT(S)"
@@ -1134,9 +1151,30 @@
 0x0886B0 coin_credit_setting_text char[20] "COIN/CREDIT SETTING"
 0x0886C4 coin_chute_text char[14] "COIN CHUTE   "
 0x0886D2 manual_setting_text char[15] "MANUAL SETTING"
+0x0886E1 empty_text_8 char[1] "", printed by draw_coin_credit_settings
+0x0886E2 empty_text_9 char[1] "", printed by draw_coin_credit_settings
+0x0886E3 empty_text_10 char[1] "", printed by draw_coin_credit_settings
+0x0886E4 empty_text_11 char[1] "", printed by draw_lost_test_screen_1
+0x0886E5 empty_text_12 char[1] "", printed by draw_lost_test_screen_1
+0x0886E6 empty_text_13 char[1] "", printed by draw_lost_test_screen_1
+0x0886E7 empty_text_14 char[1] "", printed by draw_lost_test_screen_2
+0x0886E8 empty_text_15 char[1] "", printed by draw_lost_test_screen_2
+0x0886E9 empty_text_16 char[1] "", printed by draw_lost_test_screen_2
+0x0886EA empty_text_17 char[1] "", printed by draw_lost_test_screen_2
+0x0886EB empty_text_18 char[1] "", printed by draw_lost_test_screen_2
+0x0886EC empty_text_19 char[1] "", printed by draw_lost_test_screen_2
+0x0886ED empty_text_20 char[1] "", printed by draw_lost_test_screen_2
+0x0886EE empty_text_21 char[1] "", printed by draw_coin_settings_labels
+0x0886EF empty_text_22 char[1] "", printed by draw_coin_settings_labels
 0x0886F0 coin_to_credit_text char[15] "COIN TO CREDIT"
 0x0886FF bonus_adder_text char[12] "BONUS ADDER"
 0x08870B coin_chute_multiplier_text char[25] "COIN CHUTE    MULTIPLIER"
+0x088724 empty_text_23 char[1] "", printed by draw_coin_settings_labels
+0x088725 empty_text_24 char[1] "", printed by draw_coin_settings_labels
+0x088726 empty_text_25 char[1] "", printed by draw_coin_settings_labels
+0x088727 empty_text_26 char[1] "", printed by draw_lost_test_screen_3
+0x088728 empty_text_27 char[1] "", printed by draw_lost_test_screen_3
+0x088729 empty_text_28 char[1] "", printed by draw_lost_test_screen_3
 0x08872A entry1_text char[7] "entry1", in task_setups
 0x088731 entry2_text char[7] "entry2", in task_setups
 0x088738 cpu0_text char[5] "cpu0", in task_setups
@@ -1208,6 +1246,7 @@
 0x088A23 text_2p_look_2p_k_s char[27] "2P look     (2p: K+S     )"
 0x088A3E center_look_2p_pk_s_text char[30] "center look (2p: PK+S    )"
 0x088A5C main_menu_text char[10] "MAIN_MENU", in main_menu_window
+0x088A66 empty_text_29 char[1] "", in main_menu_lines
 0x088A67 config_text char[9] "<CONFIG>", in main_menu_lines
 0x088A70 test_text_4 char[7] "<TEST>", in main_menu_lines
 0x088A77 rob0_info_text char[12] "<ROB0_INFO>", in main_menu_lines
@@ -1268,6 +1307,7 @@
 0x088D35 event_time_text_2 char[11] "EVENT_TIME", in event_time_window
 0x088D40 event_max_init_text char[17] "event_max_init()", in event_time_lines
 0x088D51 event_now_avg_max_text char[29] "EVENT     ?    NOW  AVG  MAX", in event_time_lines
+0x088D6E empty_text_30 char[1] "", in event_time_lines
 0x088D6F check_timer0_text_2 char[13] "CHECK_TIMER0", in check_timer0_window
 0x088D7C text_00 char[3] "00", in check_timer0_lines
 0x088D7F text_01 char[3] "01", in check_timer0_lines
@@ -1311,6 +1351,7 @@
 0x088EDE bonus_adder_man_text char[16] "bonus_adder_man", in coin_lines
 0x088EEE credit_to_start_text char[16] "credit_to_start", in coin_lines
 0x088EFE credit_to_continue_text char[19] "credit_to_continue", in coin_lines
+0x088F11 empty_text_31 char[1] "", in coin_lines
 0x088F12 credit_remain1_text char[15] "credit_remain1", in coin_lines
 0x088F21 credit_remain2_text char[15] "credit_remain2", in coin_lines
 0x088F30 bonus_remain1_text char[14] "bonus_remain1", in coin_lines
@@ -1326,6 +1367,7 @@
 0x088FA1 meter2_pool_text char[12] "meter2_pool", in coin_lines
 0x088FAD meter1_wcnt_text char[12] "meter1_wcnt", in coin_lines
 0x088FB9 meter2_wcnt_text char[12] "meter2_wcnt", in coin_lines
+0x088FC5 empty_text_32 char[1] "", in coin_lines
 0x088FC6 coin_cnt1_text char[10] "coin_cnt1", in coin_lines
 0x088FD0 coin_cnt2_text char[10] "coin_cnt2", in coin_lines
 0x088FDA coin_credits_text char[13] "coin_credits", in coin_lines
@@ -1336,6 +1378,7 @@
 0x089016 rob0_kao_text char[10] "*rob0_kao", in rob_obj_change_lines
 0x089020 rob0_left_hand_text char[16] "*rob0_left_hand", in rob_obj_change_lines
 0x089030 rob0_right_hand_text char[17] "*rob0_right_hand", in rob_obj_change_lines
+0x089041 empty_text_33 char[1] "", in rob_obj_change_lines
 0x089042 rob1_kao_text char[10] "*rob1_kao", in rob_obj_change_lines
 0x08904C rob1_left_hand_text char[16] "*rob1_left_hand", in rob_obj_change_lines
 0x08905C rob1_right_hand_text char[17] "*rob1_right_hand", in rob_obj_change_lines
@@ -1344,6 +1387,7 @@
 0x08907F rob1_vipers_text char[12] "rob1_vipers", in point_lines
 0x08908B vipers_point_s_text char[15] "vipers_point_s", in point_lines
 0x08909A vipers_point_text char[13] "vipers_point", in point_lines
+0x0890A7 empty_text_34 char[1] "", in point_lines
 0x0890A8 vipers_rank_text char[12] "vipers_rank", in point_lines
 0x0890B4 perfect_text char[8] "perfect", in point_lines
 0x0890BC straight_text char[9] "straight", in point_lines
@@ -1364,6 +1408,7 @@
 0x089177 coma_step_text char[11] "*COMA STEP", in config_lines
 0x089182 time_heran_text char[12] "*TIME HERAN", in config_lines
 0x08918E hp_heran_text char[12] "*HP   HERAN", in config_lines
+0x08919A empty_text_35 char[1] "", in config_lines
 0x08919B energy_config_text char[15] "*ENERGY CONFIG", in config_lines
 0x0891AA energy1_text char[9] "*ENERGY1", in config_lines
 0x0891B3 energy2_text char[9] "*ENERGY2", in config_lines
@@ -1371,6 +1416,7 @@
 0x0891C7 vs_energy_text char[11] "*VS ENERGY", in config_lines
 0x0891D2 text_1p_match_point char[16] "*1P MATCH POINT", in config_lines
 0x0891E2 vs_match_point_text char[16] "*VS MATCH POINT", in config_lines
+0x0891F2 empty_text_36 char[1] "", in config_lines
 0x0891F3 text_1p_game_time char[14] "*1P GAME TIME", in config_lines
 0x089201 vs_game_time_text char[14] "*VS GAME TIME", in config_lines
 0x08920F adv_time_text char[11] "*ADV  TIME", in config_lines
@@ -1380,6 +1426,7 @@
 0x089243 adv_frame_text char[12] "*ADV  FRAME", in config_lines
 0x08924F svv_frame_text char[12] "*SVV  FRAME", in config_lines
 0x08925B cam_mode_text char[10] "*CAM_MODE", in config_lines
+0x089265 empty_text_37 char[1] "", in config_lines
 0x089266 survival_kanou_text char[16] "*SURVIVAL KANOU", in config_lines
 0x089276 survival_mode_text char[15] " SURVIVAL MODE", in config_lines
 0x089285 disp_angle_text char[12] "*DISP ANGLE", in config_lines
@@ -1395,17 +1442,21 @@
 0x0892F8 play_delsol_text char[13] "*PLAY DELSOL", in config_lines
 0x089305 negative_clamp_text char[16] "*NEGATIVE CLAMP", in config_lines
 0x089315 load_dbase_text char[14] "load_dbase_()", in config_lines
+0x089323 empty_text_38 char[1] "", in config_lines
 0x089324 revise_limit_text char[14] "*REVISE LIMIT", in config_lines
 0x089332 recalc_dist_text char[13] "*RECALC DIST", in config_lines
 0x08933F reendir_air_text char[13] "*REENDIR AIR", in config_lines
 0x08934C reendir_gnd_text char[13] "*REENDIR GND", in config_lines
+0x089359 empty_text_39 char[1] "", in config_lines
 0x08935A smooth_text char[8] "*SMOOTH", in config_lines
 0x089362 smooth_limit_text char[14] "*SMOOTH LIMIT", in config_lines
 0x089370 before_coma_text char[13] "*BEFORE COMA", in config_lines
 0x08937D after_coma_text char[13] "*AFTER  COMA", in config_lines
+0x08938A empty_text_40 char[1] "", in config_lines
 0x08938B stage_x_text char[9] "*STAGE_X", in config_lines
 0x089394 stage_h_text char[9] "*STAGE_H", in config_lines
 0x08939D cage_height_text char[13] "*CAGE_HEIGHT", in config_lines
+0x0893AA empty_text_41 char[1] "", in config_lines
 0x0893AB font_text char[6] "*FONT", in config_lines
 0x0893B1 color_0_text char[9] "*COLOR 0", in config_lines
 0x0893BA color_1_text char[9] "*COLOR 1", in config_lines
@@ -1470,6 +1521,7 @@
 0x0895DF nage_combo_cnt_text char[15] "nage_combo_cnt", in damage_info_lines
 0x0895EE combo_damage_text char[13] "combo_damage", in damage_info_lines
 0x0895FB message_text char[8] "message", in damage_info_lines
+0x089603 dashes_text char[30] "-----------------------------", in damage_info_lines
 0x089621 rob1_text char[5] "ROB1", in damage_info_lines
 0x089626 combo_cnt_text_2 char[10] "combo_cnt", in damage_info_lines
 0x089630 down_combo_cnt_text_2 char[15] "down_combo_cnt", in damage_info_lines
@@ -1588,6 +1640,7 @@
 0x089B0E t_zang_text char[10] "T    ZANG", in kao_info_0_lines
 0x089B18 n_yang_text char[10] "N    YANG", in kao_info_0_lines
 0x089B22 n_zang_text char[10] "N    ZANG", in kao_info_0_lines
+0x089B2C empty_text_42 char[1] "", in kao_info_0_lines
 0x089B2D adj_yang_text char[11] "*ADJ  YANG", in kao_info_0_lines
 0x089B38 adj_zang_text char[11] "*ADJ  ZANG", in kao_info_0_lines
 0x089B43 ratio_text char[7] "*RATIO", in kao_info_0_lines
@@ -1629,10 +1682,12 @@
 0x089CBE dir_diff_text char[9] "DIR DIFF", in coli_main_lines
 0x089CC7 wall_x_text char[7] "WALL X", in coli_main_lines
 0x089CCE wall_z_text char[7] "WALL Z", in coli_main_lines
+0x089CD5 empty_text_43 char[1] "", in coli_main_lines
 0x089CD6 rob_yang_text char[10] "ROB  YANG", in coli_main_lines
 0x089CE0 no_revise_text char[10] "NO REVISE", in coli_main_lines
 0x089CEA emy_yang_text char[10] "EMY  YANG", in coli_main_lines
 0x089CF4 no_revise_text_2 char[10] "NO REVISE", in coli_main_lines
+0x089CFE empty_text_44 char[1] "", in coli_main_lines
 0x089CFF behind_w0_text char[10] "BEHIND W0", in coli_main_lines
 0x089D09 behind_w1_text char[10] "BEHIND W1", in coli_main_lines
 0x089D13 naiseki_jmp_text char[12] "NAISEKI JMP", in coli_main_lines
@@ -1650,6 +1705,7 @@
 0x089DA1 yara_mask_0_text char[12] "YARA MASK 0", in coli_sub_lines
 0x089DAD attk_scale0_text char[12] "ATTK SCALE0", in coli_sub_lines
 0x089DB9 y_min_0_text char[12] "Y MIN     0", in coli_sub_lines
+0x089DC5 empty_text_45 char[1] "", in coli_sub_lines
 0x089DC6 attk_point1_text char[12] "ATTK POINT1", in coli_sub_lines
 0x089DD2 attk_unit_1_text char[12] "ATTK UNIT 1", in coli_sub_lines
 0x089DDE attk_mask_1_text char[12] "ATTK MASK 1", in coli_sub_lines
@@ -1705,6 +1761,7 @@
 0x08A016 ref_ratio_1_text_2 char[12] "REF RATIO 1", in coli_move_lines
 0x08A022 dir_gx_text_2 char[7] "DIR GX", in coli_move_lines
 0x08A029 dir_gz_text_2 char[7] "DIR GZ", in coli_move_lines
+0x08A030 empty_text_46 char[1] "", in coli_move_lines
 0x08A031 rob_x_text char[8] "ROB   X", in coli_move_lines
 0x08A039 z_text char[8] "      Z", in coli_move_lines
 0x08A041 wall_x_text_2 char[8] "WALL  X", in coli_move_lines
@@ -1713,6 +1770,7 @@
 0x08A059 z_text_3 char[8] "      Z", in coli_move_lines
 0x08A061 total_x_text char[8] "TOTAL X", in coli_move_lines
 0x08A069 z_text_4 char[8] "      Z", in coli_move_lines
+0x08A071 empty_text_47 char[1] "", in coli_move_lines
 0x08A072 rob_x_text_2 char[8] "ROB   X", in coli_move_lines
 0x08A07A z_text_5 char[8] "      Z", in coli_move_lines
 0x08A082 wall_x_text_3 char[8] "WALL  X", in coli_move_lines
@@ -1752,6 +1810,7 @@
 0x08A1BF naiseki_w1_text char[11] "NAISEKI W1", in coli_wall_lines
 0x08A1CA naiseki_w2_text char[11] "NAISEKI W2", in coli_wall_lines
 0x08A1D5 naiseki_w3_text char[11] "NAISEKI W3", in coli_wall_lines
+0x08A1E0 empty_text_48 char[1] "", in coli_wall_lines
 0x08A1E1 remain0_0_text char[11] "REMAIN0  0", in coli_wall_lines
 0x08A1EC text_1 char[11] "         1", in coli_wall_lines
 0x08A1F7 text_2 char[11] "         2", in coli_wall_lines
@@ -1990,6 +2049,7 @@
 0x08AA8E damage_d_text char[9] "damage_d", in rob0_armor_lines
 0x08AA97 limit_u_text char[8] "limit_u", in rob0_armor_lines
 0x08AA9F limit_d_text char[8] "limit_d", in rob0_armor_lines
+0x08AAA7 empty_text_49 char[1] "", in rob0_armor_lines
 0x08AAA8 weight_all_text char[11] "weight_all", in rob0_armor_lines
 0x08AAB3 weight_h_text char[9] "weight_h", in rob0_armor_lines
 0x08AABC weight_u_text char[9] "weight_u", in rob0_armor_lines
@@ -2113,6 +2173,7 @@
 0x08AF82 mode_request_text char[13] "MODE_REQUEST", in mode_info_lines
 0x08AF8F s_mode_request_text char[15] "S-MODE_REQUEST", in mode_info_lines
 0x08AF9E game_para_disp_text char[15] "GAME_PARA_DISP", in mode_info_lines
+0x08AFAD empty_text_50 char[1] "", in mode_info_lines
 0x08AFAE game_timer_text char[12] "*GAME TIMER", in mode_info_lines
 0x08AFBA survival_flag_text char[14] "SURVIVAL FLAG", in mode_info_lines
 0x08AFC8 random_chara_text char[13] "RANDOM_CHARA", in mode_info_lines
@@ -2185,10 +2246,12 @@
 0x08B26F dist_text_2 char[6] "*DIST", in mot_test_lines
 0x08B275 step_text_4 char[6] "*STEP", in mot_test_lines
 0x08B27B mot_num1_text char[10] "*MOT_NUM1", in mot_test_lines
+0x08B285 empty_text_51 char[1] "", in mot_test_lines
 0x08B286 leng_text char[5] "LENG", in mot_test_lines
 0x08B28B leng_text_2 char[5] "LENG", in mot_test_lines
 0x08B290 frame_text char[6] "FRAME", in mot_test_lines
 0x08B296 mot_num2_text char[10] "*MOT_NUM2", in mot_test_lines
+0x08B2A0 empty_text_52 char[1] "", in mot_test_lines
 0x08B2A1 leng_text_3 char[5] "LENG", in mot_test_lines
 0x08B2A6 leng_text_4 char[5] "LENG", in mot_test_lines
 0x08B2AB frame_text_2 char[6] "FRAME", in mot_test_lines
@@ -2196,6 +2259,7 @@
 0x08B2BA smooth_text_2 char[8] "*SMOOTH", in mot_info_lines
 0x08B2C2 before_org_text char[12] "*BEFORE ORG", in mot_info_lines
 0x08B2CE after_org_text char[12] "*AFTER  ORG", in mot_info_lines
+0x08B2DA empty_text_53 char[1] "", in mot_info_lines
 0x08B2DB end_style_text char[10] "END STYLE", in mot_info_lines
 0x08B2E5 after_coma_text_2 char[12] "AFTER  COMA", in mot_info_lines
 0x08B2F1 before_text char[7] "BEFORE", in mot_info_lines
@@ -2203,6 +2267,7 @@
 0x08B2FE leng_text_5 char[5] "LENG", in mot_info_lines
 0x08B303 follow2_text char[8] "FOLLOW2", in mot_info_lines
 0x08B30B mot_coma_text_4 char[9] "MOT_COMA", in mot_info_lines
+0x08B314 empty_text_54 char[1] "", in mot_info_lines
 0x08B315 end_style_text_2 char[10] "END STYLE", in mot_info_lines
 0x08B31F after_coma_text_3 char[12] "AFTER  COMA", in mot_info_lines
 0x08B32B before_text_2 char[7] "BEFORE", in mot_info_lines
@@ -2260,12 +2325,14 @@
 0x08B50A next_chara_text char[11] "NEXT CHARA", in adv_info_lines
 0x08B515 motion_text char[7] "MOTION", in adv_info_lines
 0x08B51C stage_text_3 char[6] "STAGE", in adv_info_lines
+0x08B522 empty_text_55 char[1] "", in adv_info_lines
 0x08B523 ambient_text_3 char[9] "*AMBIENT", in adv_info_lines
 0x08B52C lightang_x_text char[12] "*LIGHTANG X", in adv_info_lines
 0x08B538 lightang_y_text char[12] "*LIGHTANG Y", in adv_info_lines
 0x08B544 adj_amb_text char[9] "*ADJ AMB", in adv_info_lines
 0x08B54D adj_xang_text char[10] "*ADJ XANG", in adv_info_lines
 0x08B557 adj_yang_text_2 char[10] "*ADJ YANG", in adv_info_lines
+0x08B561 empty_text_56 char[1] "", in adv_info_lines
 0x08B562 yaji_text char[6] "*YAJI", in adv_info_lines
 0x08B568 search_x_text char[10] "*SEARCH X", in adv_info_lines
 0x08B572 search_y_text char[10] "*SEARCH Y", in adv_info_lines
@@ -2290,6 +2357,7 @@
 0x08B621 x_pos_text char[6] "X POS", in heli_info_lines
 0x08B627 y_pos_text char[6] "Y POS", in heli_info_lines
 0x08B62D z_pos_text char[6] "Z POS", in heli_info_lines
+0x08B633 empty_text_57 char[1] "", in heli_info_lines
 0x08B634 flag_text_4 char[5] "flag", in heli_info_lines
 0x08B639 fcv_work_ptr_text char[13] "fcv_work_ptr", in heli_info_lines
 0x08B646 fcv_work_text char[9] "fcv_work", in heli_info_lines
@@ -2817,23 +2885,24 @@
 0x08C8EE sky_blue_text char[9] "SKY BLUE", in color_0_words
 0x08C8F7 yellow_text char[7] "YELLOW", in color_0_words
 0x08C8FE white_text char[6] "WHITE", in color_0_words
-0x08C904 aaaaa_text char[6] "aaaaa", in D_7AA58
-0x08C90A bbbbb_text char[6] "bbbbb", in D_7AA58
-0x08C910 ccccc_text char[6] "ccccc", in D_7AA58
-0x08C916 ddddd_text char[6] "ddddd", in D_7AA58
-0x08C91C eeeee_text char[6] "eeeee", in D_7AA58
-0x08C922 fffff_text char[6] "fffff", in D_7AA58
-0x08C928 ggggg_text char[6] "ggggg", in D_7AA58
-0x08C92E hhhhh_text char[6] "hhhhh", in D_7AA58
-0x08C934 iiiii_text char[6] "iiiii", in D_7AA58
-0x08C93A jjjjj_text char[6] "jjjjj", in D_7AA58
-0x08C940 kkkkk_text char[6] "kkkkk", in D_7AA58
-0x08C946 lllll_text char[6] "lllll", in D_7AA58
-0x08C94C mmmmm_text char[6] "mmmmm", in D_7AA58
-0x08C952 nnnnn_text char[6] "nnnnn", in D_7AA58
-0x08C958 ooooo_text char[6] "ooooo", in D_7AA58
-0x08C95E ppppp_text char[70] "ppppp", in D_7AA58
+0x08C904 aaaaa_text char[6] "aaaaa", in aaaaa_words
+0x08C90A bbbbb_text char[6] "bbbbb", in aaaaa_words
+0x08C910 ccccc_text char[6] "ccccc", in aaaaa_words
+0x08C916 ddddd_text char[6] "ddddd", in aaaaa_words
+0x08C91C eeeee_text char[6] "eeeee", in aaaaa_words
+0x08C922 fffff_text char[6] "fffff", in aaaaa_words
+0x08C928 ggggg_text char[6] "ggggg", in aaaaa_words
+0x08C92E hhhhh_text char[6] "hhhhh", in aaaaa_words
+0x08C934 iiiii_text char[6] "iiiii", in aaaaa_words
+0x08C93A jjjjj_text char[6] "jjjjj", in aaaaa_words
+0x08C940 kkkkk_text char[6] "kkkkk", in aaaaa_words
+0x08C946 lllll_text char[6] "lllll", in aaaaa_words
+0x08C94C mmmmm_text char[6] "mmmmm", in aaaaa_words
+0x08C952 nnnnn_text char[6] "nnnnn", in aaaaa_words
+0x08C958 ooooo_text char[6] "ooooo", in aaaaa_words
+0x08C95E ppppp_text char[70] "ppppp", in aaaaa_words
 0x08C9A4 debug_mode_text char[11] "DEBUG MODE"
+0x08C9AF spaces_10_text char[11] 10 spaces, printed by update_debug_switches
 0x08C9BA hit_text_4 char[4] "hit", in D_7ACF4
 0x08C9BE ex_dam_text char[9] "  ex dam", in D_7ACF4
 0x08C9C7 land_text_3 char[9] "    land", in D_7ACF4
@@ -2848,6 +2917,7 @@
 0x08CA26 cmb_nage_text char[11] "  cmb nage", in D_7ACF4
 0x08CA31 samu_text char[9] "    samu", in D_7ACF4
 0x08CA3A total_dam_text char[15] "total dam     ", in D_7ACF4
+0x08CA49 spaces_14_text char[15] 14 spaces, in D_7ACF4
 0x08CA58 air_text_4 char[9] " air    ", in D_7ACF4
 0x08CA61 syagami_text_5 char[9] " syagami", in D_7ACF4
 0x08CA6A down_text_5 char[9] " down   ", in D_7ACF4
@@ -5731,13 +5801,14 @@
 0x0A1780 wall_directions Vec3[4] The direction in which each of the four walls lies: 0 at -z, 1 at +x, 2 at +z, 3 at -x
 0x0A17D0 actions Action[52] What a fighter can do, by the numbers in command and action: the routine that starts it and the one that runs in every frame
 0x0A1970 wall_jumps WallJump[16] How a fighter comes off a wall, by kind: the speed that is left, how many frames longer it stays in the air, a motion
-0x0A19F0 D_A19F0 u16[16] Angles by the upper four bits of an angle: 0 for 0 and 1, 32768 for 2 and 3, 49152 for 4 to 7, 16384 for 8 to 15. Nothing reads it
-0x0A1A10 D_A1A10 u8[16] A quarter, 0 to 3, by the upper four bits of an angle, like nearest_quarter (player.c) one step later: 0 for 0 to 2, 1 for 3 to 6, 2 for 7 to 10, 3 for 11 to 14, 0 for 15. Nothing reads it
+0x0A19F0 D_A19F0 u16[16] Angles by four bits, of which the highest one set decides: 16384 for 8, 49152 for 4, 32768 for 2, 0 for 1 or none. The bits come in opposite pairs, as the four of the stick do (8 left, 4 right, 2 up, 1 down in an Input frame), but nothing reads the table, in either revision, so what indexes it is not known
+0x0A1A10 nearest_quarter_2 u8[16] A quarter, 0 to 3, by the upper four bits of an angle, like nearest_quarter (player.c) one step later: 0 for 0 to 2, 1 for 3 to 6, 2 for 7 to 10, 3 for 11 to 14, 0 for 15. Nothing reads it
 0x0A1A20 quarter_yangs_2 u16[4] The four directions as angles, 0, 16384, 32768 and 49152, the same as quarter_yangs (player.c); nothing reads this copy
 0x0A1A28 walls_behind u8[16] By the upper four bits of a fighter's direction, the walls behind it: 1, 2, 4 and 8 are the walls 0 to 3
 0x0A1DC8 chest_axes Vec3[2] The two axes of the chest that facing_of_axes looks at: the second one if the first points up or down
 0x0A1DE0 foot_axes Vec3[2] The same for a foot
 0x0A1DF8 free_kinds s8[2][3] What frames_until_free notes as free_kind, by what is asked: the motion is past its end, not a fighter who is down, one who is down
+0x0A1ECC stance_name_empty char[4] An empty text: what stance_name_0 and stance_name_1 point to until stance_name sets them
 0x0A2628 fv2base_joints Joint[64] The skeleton FV2BASE: its first joint is n_hara_FV2BASE, the others are named as the fighters' joints are. No fighter's table points to it, in fvipers2o neither
 0x0A3784 picky_joints Joint[66] PICKY: its bones
 0x0A4710 bahn_joints Joint[66] BAHN: its bones; also kuma_joints
@@ -5784,7 +5855,7 @@
 0x0B1C98 wall_break_bits s32[4] The bits for broken walls in wall_break of the task COLI
 0x0B1CA8 turned_walls_stages u8[16] By stage, 1: a wall that is seen from outside is turned round, so that its face shows. Stage 18 has walls too and reads behind the end, where a 0 stands
 0x0B1CD8 box_side_corners u8[4][4] The corners of the four sides of a box, as places in box_corners; the last one of the third side should be 6
-0x0B1F68 D_B1F68 Vec3[2] (-0.3333, -0.3032, 0.8927) and (0.4745, 0.9059, 0.0078); the first is 1 long, the second 1.02. Nothing points to them
+0x0B1F68 D_B1F68 Vec3[2] (-0.3333, -0.3032, 0.8927) and (0.4745, 0.9059, 0.0078); the first is 1 long, the second is 121, 231 and 2 of 255. Nothing points to them, and no other table has these numbers
 0x0B2080 attk_point_armor s8[10][2] By attk_point: the half of the armour an attack can knock off (0 upper, 1 lower) and the half it wears down
 0x0B2094 armor_piece_turns u16[16] How a piece of armour that flies off starts to turn, sixteen by turns
 0x0B20B4 armor_piece_speeds f32[32] How much the speed of each piece of armour differs
@@ -6578,22 +6649,36 @@
 0x110554 crc_table u16[256] crc_rom: the table of CRC-16 with the polynomial 0x1021
 0x110760 atan_angle_consts f32[14] atan_angle; it takes only the ninth number, 16384, a quarter of a turn
 0x110798 sincos_coeffs f64[15] sincos_float: the polynomials for sine and cosine, 2 divided by pi, and -0.5
+0x110810 asin_angle_16384 f32 asin_angle: the number 16384.0
 0x110814 quarter_pi_single f32 A quarter of pi. atan2_float loads it and then takes quarter_pi instead; the two numbers behind it aren't used
 0x110820 quarter_pi f64 A quarter of pi
 0x110828 atan_coeffs f64[7] atan_poly: the coefficients of the two polynomials
 0x110860 individual_coin_settings u8[16] The coin settings there are when the chutes are INDIVIDUAL, by the setting's number; then the index into coin_rates
 0x110870 coin_rates u8[28][4] By coin setting: coins for a credit, the value of a coin in each chute, coins for one extra coin
 0x1108E0 fatal_error_texts char*[27] The messages of fatal_error by the number of the error, each with a byte ahead of it
+0x11094C pmg_set_defaults_window_right f32 pmg_set_defaults: the right edge of the picture, 638.0
+0x110950 pmg_set_defaults_window_bottom f32 pmg_set_defaults: the lower edge of the picture, 480.0
+0x110954 pmg_set_defaults_window_right_2 f32 pmg_set_defaults: the right edge of the picture, 496.0
+0x110958 pmg_set_defaults_window_bottom_2 f32 pmg_set_defaults: the lower edge of the picture, 384.0
 0x11095C light_dir_y_default f32 What light_dir_y starts with
 0x110960 spot_x_default f32 What spot_x starts with
 0x110964 spot_y_default f32 What spot_y starts with
 0x110968 spot_start_default f32 What spot_start starts with
 0x11096C spot_extent_default f32 What spot_extent starts with
 0x110970 lod_least_range f32 pmg_set_lod: a range in which a level fades in counts as at least this
+0x110974 pmg_apply_window_16 f32 pmg_apply_window: the number 16.0
+0x110978 pmg_apply_window_4 f32 pmg_apply_window: the number 4.0
+0x11097C pmg_apply_light_16 f32 pmg_apply_light: the number 16.0
+0x110980 pmg_apply_light_8 f32 pmg_apply_light: the number 8.0
+0x110984 pmg_apply_light_256 f32 pmg_apply_light: the number 256.0
 0x110988 spot_start_least f32 pmg_apply_light takes spot_start to be at least this, 1e-9, before it divides by it
+0x11098C pmg_apply_light_256_2 f32 pmg_apply_light: the number 256.0
+0x110990 pmg_apply_light_256_3 f32 pmg_apply_light: the number 256.0
 0x110994 default_viewport u8[0xC0] What pmg_viewport holds at the start
 0x110A54 default_node u8[0x28] What pmg_open_node puts into a new node
 0x110A7C empty_node u8[0x58] The node pmg_clear_nodes fills the lists with
+0x110AE4 normalize3_len_1_5 f32 normalize3_len: the number 1.5
+0x110AE8 normalize3_len_at_1_5 f32 normalize3_len_at: the number 1.5
 0x110AEC tick_us_end_frame f32 Microseconds of one tick of the time base, for end_frame
 0x110AF0 tick_us_stopwatch f32 The same for stopwatch3_read
 0x110AF4 tick_us_frame_time f32 The same for frame_time_us
@@ -6624,7 +6709,9 @@
 0x110BF4 roll_no_room_1 f32 measure_room_to_roll: the distance that stands for no room on the first side
 0x110BF8 roll_no_room_2 f32 measure_room_to_roll: the distance that stands for no room on the other side
 0x110BFC lying_foot_height f32 calc_lying_direction: a foot counts when its height differs by no more than this from that of the body's middle
+0x110C00 player_move_step_0_95 f32 player_move_step: the number 0.95
 0x110C04 friction_lying f32 player_move_step, on the ground: the part of the speed that is left after a frame for one who lies, before friction_common
+0x110C08 player_move_step_0_675 f32 player_move_step: the number 0.675
 0x110C0C friction_standing f32 The same for one who stands
 0x110C10 friction_common f32 What both are multiplied by, 1 / 1.02
 0x110C14 land_margin f32 player_landing_check: a fighter lands when the body is this much above the height for it, or lower
@@ -6639,10 +6726,13 @@
 0x110C38 sign_codes_all u8[8] Codes of the light sign that flag 31 sends, up to 255: those of sign_codes_fight and of sign_codes_end
 0x110C40 sign_codes_end u8[4] Codes of the light sign that flag 28 sends, up to 255
 0x110C44 sign_codes_fight u8[8] Codes of the light sign that flag 29 sends, up to 255
+0x110C4C apply_attack_hit_0_033333335 f32 apply_attack_hit: the number 0.033333335
+0x110C50 apply_attack_hit_30 f32 apply_attack_hit: the number 30.0
 0x110C54 blow_push_weight f32 apply_attack_hit: how much the weight of the one who is hit, weight_all, counts for how far the blow pushes
 0x110C58 blow_push_weight_base f32 What is added to that
 0x110C5C reaction_low_y f32 reaction_by_height: the body's height up to which 876 becomes 879
 0x110C60 reaction_low_y_back f32 The same with the back turned, for 878 and 880
+0x110C64 body_set_box_12 f32 body_set_box: the number 12.0
 0x110C68 stick_to_command void(*[4])() control_step_player: from the direction of the stick as the fighter sees it, the place that sets the buttons
 0x110C78 stick_to_command_back void(*[4])() The same for a fighter who lies face down
 0x110C88 stick_angles s16[16] By the four bits of the stick: its direction as an angle
@@ -6653,10 +6743,25 @@
 0x110EE4 history_chars u8[9] input_history_to_text: a letter for each button
 0x110EED history_stick_chars u8[16] input_history_rest: the sign for each direction of the stick
 0x110EFD history_button_chars u16[16][4] input_history_rest: by the low four bits of a value in the history, the signs of the buttons in it, two bytes each and four to a set; it lies at an odd address
+0x110F80 great_bm_draw_scale_x f32 great_bm_draw: the size it draws at: x, 2.0
+0x110F84 great_bm_draw_scale_y f32 great_bm_draw: the size it draws at: y, 2.0
+0x110F88 great_bm_draw_scale_z f32 great_bm_draw: the size it draws at: z, 2.0
 0x110F8C tower_helicopter_y f32 TOWER: how high above the ring the helicopter is
+0x110F90 tower_draw_scale_x f32 tower_draw: the size it draws at: x, 2.1
+0x110F94 tower_draw_scale_y f32 tower_draw: the size it draws at: y, 2.1
+0x110F98 tower_draw_scale_z f32 tower_draw: the size it draws at: z, 2.1
 0x110F9C building_helicopter_y f32 BUILDING: how high above the ring the helicopter is
+0x110FA0 building_draw_scale_x f32 building_draw: the size it draws at: x, 2.7
+0x110FA4 building_draw_scale_y f32 building_draw: the size it draws at: y, 2.7
+0x110FA8 building_draw_scale_z f32 building_draw: the size it draws at: z, 2.7
+0x110FAC adv_tower_draw_scale_x f32 adv_tower_draw: the size it draws at: x, 2.0
+0x110FB0 adv_tower_draw_scale_y f32 adv_tower_draw: the size it draws at: y, 2.0
+0x110FB4 adv_tower_draw_scale_z f32 adv_tower_draw: the size it draws at: z, 2.0
 0x110FB8 wind_settings WindSettings[27] The winds there are; each stage names two of them
 0x111318 shadow_colors u8[30][4] By stage, the colour of the shadows: blue, green, red. It goes to place 16 of the polygons' colour table; the window SHADOW_COLOR shows it
+0x111390 camera_load_defaults_0_45 f32 camera_load_defaults: the number 0.45
+0x111394 camera_load_defaults_2_2 f32 camera_load_defaults: the number 2.2
+0x111398 camera_load_defaults_1_9 f32 camera_load_defaults: the number 1.9
 0x11139C cam_ypos_bias_default f32 What ypos_bias of the camera's record starts with
 0x1113A0 cam_dist_bias_default f32 What dist_bias of the camera's record starts with
 0x1113A4 cam_dist_ratio_default f32 What dist_ratio of the camera's record starts with
@@ -6674,8 +6779,10 @@
 0x1113D4 swing_light_y_default f32 What swing_light_y_vec starts with
 0x1113D8 swing_light_z_default f32 What swing_light_z_vec starts with
 0x1113DC swing_light_direct_default f32 What swing_light_intensity starts with
+0x1113E0 camera_0_01 f32 camera: the number 0.01
 0x1113E4 cam_test_aim_z_start f32 Camera mode TEST: the z of the point looked at, when the task starts
 0x1113E8 cam_z_start f32 The camera's z when its task starts, for mode TEST too
+0x1113EC camera_2_4142137 f32 camera: the number 2.4142137
 0x1113F0 cam_shake_decay f32 A shaking camera: every second frame the shift is multiplied by this, so that it swings back half as far
 0x1113F4 cam_shake_least f32 Once the shift is no more than this, the camera stops shaking
 0x1113F8 split_1_top f32 The screen split before the first round between two people, player 1's part: its top edge
@@ -6684,7 +6791,15 @@
 0x111404 split_2_left f32 Player 2's part: its left edge
 0x111408 split_2_right f32 Player 2's part: its right edge
 0x11140C split_2_bottom f32 Player 2's part: its bottom edge
+0x111410 camera_draw_view_window_right f32 camera_draw_view: the right edge of the picture, 496.0
+0x111414 camera_draw_view_window_bottom f32 camera_draw_view: the lower edge of the picture, 384.0
+0x111418 camera_draw_view_window_right_2 f32 camera_draw_view: the right edge of the picture, 496.0
+0x11141C camera_draw_view_window_bottom_2 f32 camera_draw_view: the lower edge of the picture, 384.0
 0x111420 vs_view_top f32 The scene before the first round with one player, outside the survival mode: the picture's top edge
+0x111424 camera_draw_view_window_right_3 f32 camera_draw_view: the right edge of the picture, 496.0
+0x111428 camera_draw_view_window_bottom_3 f32 camera_draw_view: the lower edge of the picture, 384.0
+0x11142C camera_draw_view_window_right_4 f32 camera_draw_view: the right edge of the picture, 496.0
+0x111430 camera_draw_view_window_bottom_4 f32 camera_draw_view: the lower edge of the picture, 384.0
 0x111434 survival_wipe_distance f32 How far in front of the camera camera_draw_wipe draws the wipe of the survival mode, along z
 0x111438 demo_wipe_cues u8[14][4] camera_start_wipe, the cuts in the film of the attract mode, one record each: the frame (a halfword), the scene and the kind, 0 for wipe_kind 1, 1 for 3; -1 ends the list
 0x111470 survival_wipe_models s32[17] The picture that covers the change of the opponent in the survival mode: sixteen models, one a frame, ended by -1
@@ -6697,6 +6812,8 @@
 0x1114CC screen_angle_right f32 The right edge of the screen as an angle
 0x1114D0 screen_angle_y_0 f32 The edge of the screen where y is 0, as an angle
 0x1114D4 screen_angle_y_384 f32 The edge of the screen where y is 384, as an angle
+0x1114D8 find_on_screen_496 f32 find_on_screen: the number 496.0
+0x1114DC find_on_screen_384 f32 find_on_screen: the number 384.0
 0x1114E0 cam_test_z_reset f32 Camera mode TEST: the camera's z after punch, kick and start of player 1
 0x1114E4 cam_test_aim_z_reset f32 The z of the point looked at after the same buttons
 0x1114E8 look_angles_least_dist f32 look_angles: a distance that is smaller counts as this
@@ -6705,6 +6822,8 @@
 0x111504 cam_select_z f32 The camera's z while the fighter is chosen
 0x111508 cam_test_ball_size f32 Camera mode TEST: the size of the ball at the point looked at
 0x11150C cam_test_marker_step f32 Camera mode TEST: the next of the other markers would stand this part of the way nearer to the camera; there is only one
+0x111510 cam_game_init_0_7 f32 cam_game_init: the number 0.7
+0x111514 cam_game_0_12 f32 cam_game: the number 0.12
 0x111518 cam_lost_near f32 cam_game, for a fighter who has lost: with f19 up to this the point looked at follows slowest. f19 is the room of fight_camera_focus, but nothing sets it here
 0x11151C cam_lost_rate_near f32 Which part of the way it goes in a frame then
 0x111520 cam_lost_far f32 From here on f19 doesn't make it faster
@@ -6713,6 +6832,7 @@
 0x11152C cam_lost_rate_least f32 The part of the way it grows from
 0x111530 cam_room_least f32 fight_camera_focus: the least room the fighters take up
 0x111534 cam_room_most f32 fight_camera_focus: the most room they take up
+0x111538 fight_camera_follow_0_12 f32 fight_camera_follow: the number 0.12
 0x11153C cam_follow_near f32 fight_camera_follow: a motion that carries the fighter along makes the camera faster only when the room is more than this
 0x111540 cam_follow_rate f32 Which part of the way the point looked at goes in a frame as a rule
 0x111544 cam_follow_far f32 From this room on the camera doesn't get faster
@@ -6732,10 +6852,13 @@
 0x11157C cam_replay_x f32 Camera mode REPLAY: where the camera is, x
 0x111580 cam_replay_y f32 Camera mode REPLAY: where the camera is, y
 0x111584 cam_replay_z f32 Camera mode REPLAY: where the camera is, z
+0x111588 cam_set_to_game_2_4142 f32 cam_set_to_game: the number 2.4142
+0x11158C cam_set_to_game_0_7 f32 cam_set_to_game: the number 0.7
 0x111590 cam_set_to_game_dist f32 Camera mode SET2GAME: how far from the point looked at the fight camera starts
 0x111594 cam_sic_shift_x f32 Camera mode SIC: by how much tower_flight_track is moved, x
 0x111598 cam_sic_shift_y f32 Camera mode SIC: by how much tower_flight_track is moved, y
 0x11159C cam_sic_shift_z f32 Camera mode SIC: by how much tower_flight_track is moved, z
+0x1115A0 cam_adv_replay_0_12 f32 cam_adv_replay: the number 0.12
 0x1115A4 cam_adv_near f32 cam_adv_replay: with f19 up to this the point looked at follows slowest. f19 is the room of fight_camera_focus, but nothing sets it here
 0x1115A8 cam_adv_rate_near f32 Which part of the way it goes in a frame then
 0x1115AC cam_adv_far f32 From here on f19 doesn't make it faster
@@ -7113,6 +7236,16 @@
 0x120D24 default_assignment Settings What bookkeep_assignment holds at the first start
 0x120D60 voice_offset_2p s32[16] By fighter: what is added to the number of a cry for player 2, for the fighter's second voice. KUHN and KUMA have only one
 0x120DA0 ramobj_put_routines void(*[4])() ramobj_step: what is written anew for each of the four kinds of RAM objects
+0x120DB0 ramobj_put_points_normals_524288 f32 ramobj_put_points_normals: the number 524288.0
+0x120DB4 ramobj_put_points_normals_256 f32 ramobj_put_points_normals: the number 256.0
+0x120DB8 ramobj_put_points_normals_127 f32 ramobj_put_points_normals: the number 127.0
+0x120DBC ramobj_put_points_normals_2p30 f32 ramobj_put_points_normals: the number 1073741824.0, 2 to the 30th
+0x120DC0 mesh_point_normals_127 f32 mesh_point_normals: the number 127.0
+0x120DC4 inv_sqrt_3 f32 inv_sqrt: the number 3.0
+0x120DC8 ramobj_put_points_524287 f32 ramobj_put_points: the number 524287.0
+0x120DCC ramobj_put_points_256 f32 ramobj_put_points: the number 256.0
+0x120DD0 ramobj_put_points_127 f32 ramobj_put_points: the number 127.0
+0x120DD4 ramobj_put_points_2p30 f32 ramobj_put_points: the number 1073741824.0, 2 to the 30th
 0x120DD8 osage_gravity_default f32 What falls on the fighters, the hair and other chains: by how much faster in a frame, for 0x78 of the task osage
 0x120DDC osage_init_routines void(*[3])() What happens with the three kinds of entries in a fighter's list when the chains start: a point where a chain hangs, a piece, a solid
 0x120DE8 osage_move_routines void(*[3])() The same when the chains move
@@ -7120,6 +7253,9 @@
 0x120E14 osage_keep_out_routines void(*[4])() Keeping a point out of a solid, by its shape: a ball, cylinders along z, x and y
 0x120E24 osage_draw_routines void(*[3])() The three kinds of entries when the chains are drawn
 0x120E30 osage_draw_solid_routines void(*[4])() Routines that would show the four shapes of solids; nothing calls them
+0x120E40 osage_wind_0_15915494 f32 osage_wind: the number 0.15915494
+0x120E44 osage_wind_10430_378 f32 osage_wind: the number 10430.378
+0x120E48 osage_wind_10430_378_2 f32 osage_wind: the number 10430.378
 0x120E4C osage_picky_gust f32[17] osage_wind_picky: the gust of PICKY's motions, frame by frame from 24 on
 0x120E90 osage_lists s32*[16][4] By fighter and by the armour that is left: the list of what swings
 0x120F90 osage_no_list s32[4] The empty list: for EMI while bit 1 of the task's flags is set
@@ -7144,6 +7280,7 @@
 0x123980 osage_pieces_2 u8[64][84] The same for player 2
 0x124E9C D_124E9C u8[572] osage_keep_out and osage_draw_solids take its address and go 16 bytes further with each solid, but nothing is read or written there
 0x1250D8 D_1250D8 u8[444] osage_move_anchor takes its address and osage_move_piece goes 12 bytes further with each piece, but nothing is read or written there
+0x125294 reflection_tex_coords_512 f32 reflection_tex_coords: the number 512.0
 0x125298 kuma_places HitPlace[32] KUMA: the places of the body a blow can hit
 0x125520 pmg_push_size s32 How many bytes of the library's state pmg_push_state keeps
 0x125524 pmg_state_size s32[3] pmg_pop_state: how many words the state of the library for the graphics has; then an address and the size in bytes, which nothing reads
@@ -7168,6 +7305,10 @@
 0x125608 fx01_guard_scale f32 Effect 1: the size of the sparks of a blocked blow
 0x12560C fx01_break_spd f32 Effect 1: how fast the sparks fly when the guard breaks
 0x125610 fx01_break_scale f32 Effect 1: the size of the sparks when the guard breaks
+0x125614 fx01_random_spread_dir_0_01 f32 fx01_random_spread_dir: the number 0.01
+0x125618 fx01_random_vector_0_01 f32 fx01_random_vector: the number 0.01
+0x12561C fx01_random_vector_4 f32 fx01_random_vector: the number 4.0
+0x125620 fx01_random_vector_3 f32 fx01_random_vector: the number 3.0
 0x125624 fx01_blow_spd f32 fx01_add_scaled_dir: the largest part of the speed that the direction of the blow adds
 0x125628 fx01_blow_y_part f32 fx01_add_scaled_dir: the part of it that counts along y
 0x12562C fx01_laser_spark_size f32 Effect 1, while the laser is on: how much larger the sparks of a blow are that is blocked or breaks the guard
@@ -7196,6 +7337,9 @@
 0x1261B0 fx06_film_3 s32[97] Film 3 of effect 6
 0x126334 fx06_film_6 s32[97] Film 6 of effect 6
 0x1264B8 fx06_pictures u8[59][24] The pictures of effect 6: place, width and height (floats), direction and number of the film (bytes 0x14 and 0x16), -1 in the last one
+0x126A40 fx07_place_rays_0_005 f32 fx07_place_rays: the number 0.005
+0x126A44 fx07_place_sparks_0_01 f32 fx07_place_sparks: the number 0.01
+0x126A48 fx07_rand_velocity_0_01 f32 fx07_rand_velocity: the number 0.01
 0x126A4C fx07_spark_gravity f32 Effect 7: how much faster the sparks fall in each frame
 0x126A50 fx07_ray_scale f32 How much larger the rays are drawn. The three words behind it aren't used
 0x126A60 fx07_film s32[12] A spark with the piece of the trail it leaves: a film
@@ -7203,6 +7347,11 @@
 0x126A9C kabe_grv_default f32 What kabe_grv starts with
 0x126AA0 kabe_omega_y_default f32 What kabe_omega_y starts with
 0x126AA4 fx08_piece_y f32 Effect 8: how high the pieces of a side of the fence start
+0x126AA8 fx08_place_pieces_2 f32 fx08_place_pieces: the number 2.0
+0x126AAC fx08_random_speed_0_01 f32 fx08_random_speed: the number 0.01
+0x126AB0 fx08_random_speed_0_02 f32 fx08_random_speed: the number 0.02
+0x126AB4 fx08_random_speed_1_1 f32 fx08_random_speed: the number 1.1
+0x126AB8 fx08_move_pieces_0_01 f32 fx08_move_pieces: the number 0.01
 0x126ABC fx08_rest_turn f32 Effect 8: a piece that turns no more than this about x and z comes to rest
 0x126AC0 carrier_ground_z_least f32 AC_CARRIER: beyond this z there is no ground for the pieces
 0x126AC4 carrier_ground_z_most f32 AC_CARRIER: the other end
@@ -7211,6 +7360,7 @@
 0x126AD0 store_ground_x_least f32 STORE: beyond this x there is no ground for the pieces
 0x126AD4 fx08_no_ground_3 f32 The height of the ground there
 0x126AD8 fx08_silent_drop f32 Effect 8: where the ground outside is this much lower or more (drop of the stage's record), no piece makes a sound as it lands
+0x126ADC fx08_draw_film_scale f32 fx08_draw_film: the size it draws at, 2.0
 0x126AE0 fx08_piece_spins f32[32] How fast each piece of the broken fence turns about z. The pieces count from 32 down to 1, so the first number isn't used
 0x126B60 fx08_film s32[9] A side of the fence that breaks: a film
 0x126B84 fx08_sound_touches u8[44] At which touch of the ground each piece of the broken fence makes a sound
@@ -7222,16 +7372,28 @@
 0x126FD0 fx11_picture_y f32 Effect 11: how high the four pictures on the corners of the ring are
 0x126FD4 fx11_film s32[67] The pictures on the corners of ROOM_00: a film, over and over
 0x1270E0 fx12_film s32[12] The flash when armour breaks: a film
+0x127110 fx13_set_random_speed_0_003 f32 fx13_set_random_speed: the number 0.003
+0x127114 fx13_set_random_speed_0_006 f32 fx13_set_random_speed: the number 0.006
 0x127118 fx13_spark_gravity f32 Effect 13: what the speed upwards of a spark loses in a frame, times the frames since the start
+0x12711C fx13_draw_flash_scale f32 fx13_draw_flash: the size it draws at, 2.0
 0x127120 fx13_film s32[5] The flash of a blow inside a throw: a film
 0x127134 fx13_spark_film s32[9] The sparks of a blow inside a throw: eight models, three frames each
 0x127158 fx13_mirrored_parts u8[40] By part of the body: the part on the other side, for a fighter who is mirrored
 0x127180 fx15_film s32[12] The trail of a kick or a punch: a film
 0x1271B0 kabe_hit_spd_default f32 What kabe_hit_spd starts with
 0x1271B4 fx17_spark_inward f32 Effect 17: how fast a spark flies towards the middle of the opponent's body
+0x1271B8 fx17_place_spark_0_01 f32 fx17_place_spark: the number 0.01
+0x1271BC fx17_place_spark_0_01_2 f32 fx17_place_spark: the number 0.01
+0x1271C0 fx17_place_spark_0_01_3 f32 fx17_place_spark: the number 0.01
+0x1271C4 fx17_random_vector_0_01 f32 fx17_random_vector: the number 0.01
+0x1271C8 fx17_random_vector_0_006 f32 fx17_random_vector: the number 0.006
+0x1271CC fx17_random_vector_0_007 f32 fx17_random_vector: the number 0.007
+0x1271D0 fx17_random_vector_4 f32 fx17_random_vector: the number 4.0
+0x1271D4 fx17_draw_sparks_scale f32 fx17_draw_sparks: the size it draws at, 0.8
 0x1271D8 fx17_film_scale f32 How much larger the flash of the fence is drawn. The word behind it isn't used
 0x1271E0 fx17_film s32[28] The flash where a fighter strikes the fence: a film
 0x127250 fx14_fog_density_default f32 What fx14_fog_density starts with
+0x127254 fx14_init_0_000026 f32 fx14_init: the number 0.000026
 0x127258 fx14_fade_step f32 What sko_picture_fade_step is set to for effect 14
 0x12725C meteo_x_default f32 What meteo_x starts with
 0x127260 meteo_y_default f32 What meteo_y starts with
@@ -7239,6 +7401,12 @@
 0x127268 meteo_size_default f32 Effect 14, the meteor: the size it starts with
 0x12726C meteo_spd_default f32 What meteo_spd starts with
 0x127270 meteo_scale_default f32 What meteo_scale starts with
+0x127274 fx14_move_0_0014 f32 fx14_move: the number 0.0014
+0x127278 fx14_move_0_000026 f32 fx14_move: the number 0.000026
+0x12727C fx14_move_m200 f32 fx14_move: the number -200.0
+0x127280 fx14_move_m100 f32 fx14_move: the number -100.0
+0x127284 fx14_move_1100 f32 fx14_move: the number 1100.0
+0x127288 fx14_move_500 f32 fx14_move: the number 500.0
 0x12728C fx14_fog_thin_step f32 By how much fx14_fog_density falls in a frame
 0x127290 fx14_white_step f32 fx14_fade_to_white: by how much sko_picture_fade rises in a frame
 0x127294 fx14_step_1_density f32 FINISH01: the density of the haze in the first step. The two words behind it aren't used
@@ -7247,6 +7415,7 @@
 0x1272C0 fx14_meteo_film s32[33] FINISH01: the thing that comes down, a film, over and over
 0x127344 fx14_step_3_film s32[131] FINISH01: the film of the third step
 0x127550 fx16_fade_step f32 What sko_picture_fade_step is set to for effect 16
+0x127554 fx16_move_0_01 f32 fx16_move: the number 0.01
 0x127558 fx16_impact_y f32 Effect 16: below this height one of the ten objects has come down
 0x12755C fx16_impact_film_y f32 Effect 16: how high the film of that is drawn
 0x127560 fx16_move_steps void(*[4])() FINISH00: what is done in each of the four steps
@@ -7276,10 +7445,15 @@
 0x127B8C fx23_water_v s32[97] The same downwards
 0x127D10 fx22_no_ground f32 Effect 22: where the ground is this low or lower there is none
 0x127D14 fx22_flames_y f32 Effect 22: how low a fighter must have fallen for the flames to start
+0x127D18 fx22_draw_flames_scale_x f32 fx22_draw_flames: the size it draws at: x, 2.0
+0x127D1C fx22_draw_flames_scale_y f32 fx22_draw_flames: the size it draws at: y, 3.8
 0x127D20 fx25_splash_y f32 Effect 25: how low a fighter must have fallen for the splash
 0x127D24 fx25_splash_film s32[33] The splash of a fighter who falls into the water of DAM: a film
 0x127DA8 fx25_surface_film_models s32[65] The surface of the water of DAM: a film, over and over
 0x127EAC fx26_gravity_default f32 What fx26_gravity starts with
+0x127EB0 fx26_random_speed_0_008 f32 fx26_random_speed: the number 0.008
+0x127EB4 fx26_random_speed_0_015 f32 fx26_random_speed: the number 0.015
+0x127EB8 fx26_draw_explosions_scale f32 fx26_draw_explosions: the size it draws at, 2.0
 0x127EBC fx26_shrink_step f32 Effect 26: how much smaller a piece gets with each frame since the start, after 40 frames
 0x127EC0 fx26_starts_x Vec3[10] Where the ten pieces start, seen from the middle of the body: in a row along x
 0x127F38 fx26_starts_z Vec3[10] The same along z
@@ -7302,22 +7476,36 @@
 0x1281AC fx28_film_2_x f32 Effect 28: the same for the second film, x
 0x1281B0 fx28_film_2_z f32 Effect 28: the same for the second film, z
 0x1281B4 fx28_film s32[33] SANMAN's armour: a film, one model a frame, ended by -1; fx28_draw_films shows the same model at both places
+0x128238 fx29_draw_flash_scale f32 fx29_draw_flash: the size it draws at, 0.7
 0x12823C fx29_film_stand_y f32 Effect 29: where the film for a fighter who stands lies at part 6 of the body, y
 0x128240 fx29_film_mirror_x f32 Effect 29: where it lies at part 10 for a mirrored fighter, x
 0x128244 fx29_film_mirror_y f32 Effect 29: where it lies at part 10 for a mirrored fighter, y
 0x128248 fx29_film_mirror_z f32 Effect 29: where it lies at part 10 for a mirrored fighter, z
+0x12824C fx29_draw_film_scale f32 fx29_draw_film: the size it draws at, 1.2
 0x128250 fx29_film_stand s32[15] The light of a guard shift, for a fighter who stands: a film
 0x12828C fx29_film_crouch s32[15] The same for a fighter who crouches
 0x1282C8 fx29_flash_film s32[17] The flash when a guard shift has caught a blow: a film
 0x12830C fx29_crouch_places f32[16][4] By fighter, the light of a guard shift while crouching: the place beside part 1 of the body, and the size
 0x12840C fx30_place_1_y f32 Effect 30: the first of the four places of the film in their matrices, y
 0x128410 fx30_place_1_z f32 Effect 30: the first place, z
+0x128414 fx30_draw_films_scale_x f32 fx30_draw_films: the size it draws at: x, 2.0
+0x128418 fx30_draw_films_scale_y f32 fx30_draw_films: the size it draws at: y, 2.0
+0x12841C fx30_draw_films_scale_z f32 fx30_draw_films: the size it draws at: z, 2.0
 0x128420 fx30_place_2_y f32 Effect 30: the second place, y
 0x128424 fx30_place_2_z f32 Effect 30: the second place, z
+0x128428 fx30_draw_films_scale_x_2 f32 fx30_draw_films: the size it draws at: x, 2.0
+0x12842C fx30_draw_films_scale_y_2 f32 fx30_draw_films: the size it draws at: y, 2.0
+0x128430 fx30_draw_films_scale_z_2 f32 fx30_draw_films: the size it draws at: z, 2.0
 0x128434 fx30_place_3_y f32 Effect 30: the third place, y
 0x128438 fx30_place_3_z f32 Effect 30: the third place, z
+0x12843C fx30_draw_films_scale_x_3 f32 fx30_draw_films: the size it draws at: x, 2.0
+0x128440 fx30_draw_films_scale_y_3 f32 fx30_draw_films: the size it draws at: y, 2.0
+0x128444 fx30_draw_films_scale_z_3 f32 fx30_draw_films: the size it draws at: z, 2.0
 0x128448 fx30_place_4_y f32 Effect 30: the fourth place, y
 0x12844C fx30_place_4_z f32 Effect 30: the fourth place, z
+0x128450 fx30_draw_films_scale_x_4 f32 fx30_draw_films: the size it draws at: x, 2.0
+0x128454 fx30_draw_films_scale_y_4 f32 fx30_draw_films: the size it draws at: y, 2.0
+0x128458 fx30_draw_films_scale_z_4 f32 fx30_draw_films: the size it draws at: z, 2.0
 0x12845C fx30_film_small s32[21] EMI's armour: the film of version 2
 0x1284B0 fx30_film_large s32[25] EMI's armour: the film of version 4, drawn twice as large
 0x128514 fx30_film_long s32[33] EMI's armour: the film for neither version. fx30_start always asks for one of the two, so it is never shown
@@ -7341,8 +7529,13 @@
 0x128648 fx31_beam_x_default f32 What fx31_beam_x starts with
 0x12864C fx31_beam_y_default f32 What fx31_beam_y starts with
 0x128650 fx31_beam_z_default f32 What fx31_beam_z starts with
+0x128654 fx31_draw_beam_scale_x f32 fx31_draw_beam: the size it draws at: x, 0.22
+0x128658 fx31_draw_beam_scale_y f32 fx31_draw_beam: the size it draws at: y, 1.6
+0x12865C fx31_draw_beam_scale_z f32 fx31_draw_beam: the size it draws at: z, 0.22
 0x128660 fx31_flash_x f32 Effect 31: where the flash lies at part 1 of the body, x
 0x128664 fx31_flash_y f32 Effect 31: where the flash lies at part 1 of the body, y
+0x128668 fx31_draw_flash_scale_x f32 fx31_draw_flash: the size it draws at: x, 0.8
+0x12866C fx31_draw_flash_scale_y f32 fx31_draw_flash: the size it draws at: y, 0.8
 0x128670 fx31_flash_film s32[17] The laser of EMI's bear: the flash where it leaves the armour, a film
 0x1286B4 fx31_beam_film s32[17] The laser of EMI's bear: the beam, a film
 0x1286F8 fx32_film s32[66] What a hard fall sets off in GREAT_BM: a film
@@ -7358,6 +7551,7 @@
 0x128824 fx33_film_x f32 Effect 33: where the film is drawn, x; fx33_film_y has the height
 0x128828 fx33_film_z f32 Effect 33: where the film is drawn, z
 0x12882C fx33_film_y_most f32 Effect 33: how high the film rises
+0x128830 fx33_draw_film_scale f32 fx33_draw_film: the size it draws at, 6.0
 0x128834 fx33_object_film_y f32 Effect 33: how far below the object, along its own axis, its film is drawn
 0x128838 fx33_step_2_model_x f32 Effect 33: where model 0x11F8 stands in the second step, x
 0x12883C fx33_step_2_model_y f32 Effect 33: where model 0x11F8 stands in the second step, y
@@ -7377,6 +7571,9 @@
 0x12894C fx34_piece_x f32 Effect 34: where the pieces start, x
 0x128950 fx34_piece_y f32 Effect 34: where the pieces start, y
 0x128954 fx34_piece_z f32 Effect 34: where the pieces start, z
+0x128958 fx34_random_speed_0_02 f32 fx34_random_speed: the number 0.02
+0x12895C fx34_random_speed_0_06 f32 fx34_random_speed: the number 0.06
+0x128960 fx34_random_speed_0_02_2 f32 fx34_random_speed: the number 0.02
 0x128964 fx34_piece_gravity f32 Effect 34: what the speed upwards of a piece loses in a frame, times the frames since the start
 0x128968 fx34_fade_step f32 fx34_fade_out: by how much sko_picture_fade rises in a frame
 0x12896C fx34_move_steps void(*[4])() FINISH04: what is done in each step
@@ -7395,7 +7592,13 @@
 0x128C00 fx35_speed_x_default f32 What fx35_speed_x starts with
 0x128C04 fx35_speed_y_default f32 What fx35_speed_y starts with
 0x128C08 fx35_speed_z_default f32 What fx35_speed_z starts with
+0x128C0C fx35_random_speed_0_01 f32 fx35_random_speed: the number 0.01
+0x128C10 fx35_random_speed_0_02 f32 fx35_random_speed: the number 0.02
+0x128C14 fx35_random_turn_0_01 f32 fx35_random_turn: the number 0.01
+0x128C18 fx35_random_turn_0_01_2 f32 fx35_random_turn: the number 0.01
+0x128C1C fx35_random_turn_0_01_3 f32 fx35_random_turn: the number 0.01
 0x128C20 fx35_floor_y f32 Effect 35: the height of the floor the pieces fall on
+0x128C24 fx35_move_pieces_0_01 f32 fx35_move_pieces: the number 0.01
 0x128C28 fx35_rest_turn f32 fx35_stop_slow_piece, which nothing calls: a piece that turns no more than this about x and z comes to rest
 0x128C2C fx35_light_1_x f32 Effect 35, the light on the pieces of exhibit 1: which way it shines, x
 0x128C30 fx35_light_1_y f32 Effect 35, the light on the pieces of exhibit 1: which way it shines, y
@@ -7430,6 +7633,7 @@
 0x12BF94 fx35_corners_3 Vec3[392] Exhibit 3: the eight corners of each of its pieces
 0x12D1F4 fx35_corners_4 Vec3[473] Exhibit 4: the eight corners of each of its pieces
 0x12E820 fx36_front_distance f32 Effect 36: how far in front of the camera its first film is drawn, along z
+0x12E824 fx36_draw_lightning_scale f32 fx36_draw_lightning: the size it draws at, 2.0
 0x12E828 fx36_lightning_frames s16[7] FINISH05: the frames in which lightning strikes, ended by -1
 0x12E836 fx36_film_2_frames s16[5] FINISH05: the frames in which the second film starts, ended by -1
 0x12E840 fx36_lightning_film s32[28] FINISH05: the lightning, a film
@@ -7444,10 +7648,15 @@
 0x12EC30 fx38_film_x f32 Effect 38: where the film is drawn, x
 0x12EC34 fx38_film_y f32 Effect 38: where the film is drawn, y
 0x12EC38 fx38_film_z f32 Effect 38: where the film is drawn, z
+0x12EC3C fx38_draw_film_scale f32 fx38_draw_film: the size it draws at, 5.0
 0x12EC40 fx39_film s32[65] The fifth part of the water in ADV_DAM: a film, over and over
 0x12ED44 fx40_film_2_y f32 Effect 40: how high the second film is drawn
+0x12ED48 fx40_draw_second_film_scale f32 fx40_draw_second_film: the size it draws at, 2.0
 0x12ED4C fx40_film_1 s32[34] The first film in ADV_BM
 0x12EDD4 fx40_film_2 s32[58] The second film in ADV_BM
+0x12EEBC fx41_set_random_velocity_0_01 f32 fx41_set_random_velocity: the number 0.01
+0x12EEC0 fx41_set_random_velocity_0_01_2 f32 fx41_set_random_velocity: the number 0.01
+0x12EEC4 fx41_set_random_velocity_0_01_3 f32 fx41_set_random_velocity: the number 0.01
 0x12EEC8 fx41_piece_gravity f32 Effect 41: what the speed upwards of a piece loses in a frame, times the frames since the start
 0x12EECC fx41_shrink_step f32 Effect 41: how much smaller a piece gets with each frame since the start, after 40 frames
 0x12EED0 fx41_piece_lists s32*[16] WESTERN, by the number of the thing a fighter is thrown into: its pieces
@@ -7467,6 +7676,7 @@
 0x12F1B0 fx42_film_z_start f32 Effect 42: how far in front of the camera the film starts, along z; fx42_film_speed brings it nearer
 0x12F1B4 fx42_film_speed f32 How much nearer the film of the move TETSUZAN comes each frame. The two words behind it aren't used
 0x12F1C0 fx42_film s32[20] The end of a match won with TETSUZAN: a film
+0x12F210 fx43_draw_scale f32 fx43_draw: the size it draws at, 2.0
 0x12F214 fx43_film s32[28] The lightning of the name entry: a film
 0x151200 tiles_sko_title_jp u16[706] The page that explains the super K.O., Japanese: SUPER K.O.
 0x151784 tiles_sko_text_1_jp u16[562] Its first text: if the finishing blow is a super K.O. move ...
@@ -11132,22 +11342,22 @@
 0x580BB0 light_in_direct_step f32 light_flash_step: what the direct light gains in a frame as it comes back
 0x580BB4 light_in_ambient_step f32 light_flash_step: what the ambient light gains in a frame as it comes back
 0x580BB8 light_in_fog_step f32 light_flash_step: what the fog's ambient light gains in a frame as it comes back
-0x580BBC D_580BBC s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BBC chip_other_0_0 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 0 of the first processor's ten chips (video is 9, the polygon chip 7, chip_pixel_0 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580BC4 jtag_id_command_0 s32 The command that reads the chips' identification, for jtag_scan: its bits from 64 on
 0x580BC8 chip_texture_01 s32[2] Where the chip with texture memory 01 is in the chain of the test port: its number, and the place of its command
 0x580BD0 jtag_command_bits s32 How many bits the commands of all chips have together
 0x580BD4 chip_texture_10 s32[2] The chip with texture memory 10, as in chip_texture_01
-0x580BDC D_580BDC s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
-0x580BE4 D_580BE4 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BDC chip_other_5_1 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 5 of the second processor's seven (chip_pixel_1 is 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
+0x580BE4 chip_other_0_1 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 0 of the second processor's seven (chip_pixel_1 is 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580BEC jtag_other_chips s32 How many other chips the bits for one chip also pass: one bit each
-0x580BF0 D_580BF0 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580BF0 chip_other_2_0 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 2 of the first processor's ten chips (video is 9, the polygon chip 7, chip_pixel_0 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580BF8 chip_polygon s32[2] The polygon chip, as in chip_texture_01
 0x580C00 chip_pixel_0 s32[2] The chip with the depth buffer and video memory 0, as in chip_texture_01
 0x580C08 chip_video s32[2] The video chip, as in chip_texture_01
-0x580C10 D_580C10 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C10 chip_other_2_1 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 2 of the second processor's seven (chip_pixel_1 is 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580C18 real3d_processors u8 How many graphics processors the board has, 1 or 2; 0 if the chips didn't answer
 0x580C1C chip_texture_00 s32[2] The chip with texture memory 00, as in chip_texture_01
-0x580C24 D_580C24 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C24 chip_other_1_1 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 1 of the second processor's seven (chip_pixel_1 is 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580C2C chip_pixel_1 s32[2] The chip with the depth buffer and video memory 1, as in chip_texture_01
 0x580C34 scan_error_count s32 How many wrong bits jtag_self_test has found
 0x580C38 scan_errors ScanError* The list of the wrong bits jtag_self_test has found, in dma_buffer
@@ -11158,8 +11368,8 @@
 0x580C50 jtag_id_command_1 s32 The command that reads the chips' identification: its bits 32 to 63
 0x580C54 jtag_id_place s32 The command that reads the chips' identification: its place in the chain; 0, it is for all chips
 0x580C58 scan_pattern_no s32 jtag_self_test: the number of the pattern
-0x580C5C D_580C5C s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
-0x580C64 D_580C64 s32[2] The place of another chip in the chain of the test port, as in chip_texture_01; its command has 4 bits; nothing reads it
+0x580C5C chip_other_5_0 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 5 of the first processor's ten chips (video is 9, the polygon chip 7, chip_pixel_0 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
+0x580C64 chip_other_1_0 s32[2] Another chip in the chain of the test port, as in chip_texture_01: number 1 of the first processor's ten chips (video is 9, the polygon chip 7, chip_pixel_0 6, the textures 4 and 3). Its command has 4 bits; nothing reads the place, and nothing shows which chip it is
 0x580C6C chip_culling s32[2] The culling chip, as in chip_texture_01
 0x580C74 nodes_offset s32 Not used in this revision. In the older one database_load keeps here how far into the file of models the first block of nodes lies (RESEARCH.md, "The older revision")
 0x580C78 model_count u32 How many models there are (*pol_num in the debug windows)
@@ -11230,13 +11440,13 @@
 0x580D76 bonus_adder_man u8 MANUAL SETTING: the bonus adder (bonus_adder_man)
 0x580D77 coin_manual_page u8 1: the page MANUAL SETTING is open
 0x580D78 credit_to_continue u8 Credits for going on (credit_to_continue)
-0x580D79 D_580D79 u8 Byte 0xD of the saved options; goes back there unread
+0x580D79 bookkeep_bD u8 The copy of byte 0xD of the saved coin options (bD of bookkeep_assignment): coin_settings_load takes it from there and coin_settings_save puts it back, unread
 0x580D7A credit_to_start u8 Credits for a game (credit_to_start)
 0x580D7B bonus_adder u8 The bonus adder that was saved (bonus_adder); goes back unread
 0x580D7C chute_type u8 1: the two chutes count apart, each for its player; 0: together (chute_type)
 0x580D7D chute2_coin_rate_man u8 MANUAL SETTING: what a coin in chute 2 counts (chute2_coin_rate_man)
 0x580D7E coin_credit_pair u8 CREDIT TO START and CREDIT TO CONTINUE: which of the pairs in credit_pairs
-0x580D7F D_580D7F u8 Byte 0xE of the saved options; goes back there unread
+0x580D7F bookkeep_bE u8 The copy of byte 0xE of the saved coin options (bE of bookkeep_assignment), like bookkeep_bD
 0x580D80 chute1_coin_rate_man u8 MANUAL SETTING: what a coin in chute 1 counts (chute1_coin_rate_man)
 0x580D82 coin_menu_cursor s8 COIN ASSIGNMENTS: the line the cursor is on
 0x580D83 coin_to_credit_man u8 MANUAL SETTING: coins for a credit (coin_to_credit_man)
@@ -11362,10 +11572,10 @@
 0x581080 pmg_lod_changed u32[2][8] A bit for each of the 128 entries of lod_table that is still to be sent, for each of the two halves of the frames
 0x5810C0 pmg_flags u32 What has changed for the next node, a bit each: 19 goes on with the lists of the frame before, 24 fog and ambient light, 25 the light's direction, 26 its strength, 27 view, 28 window, 29 viewport, 30 the view by the angles of its four edges, 31 a node is open
 0x5810C4 view_priority s32 The viewport's priority, 0 to 3: which is drawn over which
-0x5810C8 D_5810C8 u32 Bit 5 of the viewport's first word, 0; only F_678E4 changes it, and nothing calls that
-0x5810CC D_5810CC u32 Bits 8 and 9 of the viewport's first word, 0; only F_678C8 changes them, and nothing calls that
-0x5810D0 D_5810D0 u32 Bit 2 of the viewport's first word, 0; only F_67900 changes it, and nothing calls that
-0x5810D4 D_5810D4 u32 Bit 7 of the viewport's first word, 0; only F_6791C changes it, and nothing calls that
+0x5810C8 view_bit_5 u32 Bit 5 of the viewport's first word, 0; only view_set_bit_5 changes it, and nothing calls that. What the bit tells the board is not known
+0x5810CC view_bits_8_9 u32 Bits 8 and 9 of the viewport's first word, 0; only view_set_bits_8_9 changes them, and nothing calls that. What they tell the board is not known
+0x5810D0 view_bit_2 u32 Bit 2 of the viewport's first word, 0; only view_set_bit_2 changes it, and nothing calls that. What the bit tells the board is not known
+0x5810D4 view_bit_7 u32 Bit 7 of the viewport's first word, 0; only view_set_bit_7 changes it, and nothing calls that. What the bit tells the board is not known
 0x5810D8 view_angle u32 How wide the view is, as an angle
 0x5810DC view_angle_right u32 The view by the angles of its edges (pmg_flags, bit 30): to the right one
 0x5810E0 view_angle_left u32 The view by the angles of its edges: to the left one
@@ -11379,8 +11589,8 @@
 0x581100 light_dir_x f32 Which way the light shines, a vector of any length: x
 0x581104 light_dir_y f32 Which way the light shines, a vector of any length: y
 0x581108 light_dir_z f32 Which way the light shines, a vector of any length: z
-0x58110C D_58110C f32 Times 16 the upper half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
-0x581110 D_581110 f32 Times 16 the lower half of the viewport's word 0x70, 0; only F_67A2C changes it, and nothing calls that
+0x58110C view_word_70_high f32 Times 16 the upper half of the viewport's word 0x70, 0; only view_set_word_70 changes it, and nothing calls that
+0x581110 view_word_70_low f32 Times 16 the lower half of the viewport's word 0x70, 0; only view_set_word_70 changes it, and nothing calls that
 0x581114 spot_y f32 The spotlight: its middle on the screen, from the top
 0x581118 spot_x f32 The spotlight: its middle on the screen, from the left
 0x58111C spot_ysize u32 The spotlight: its size from top to bottom
@@ -11544,13 +11754,13 @@
 0x58174C fx01_xz_spd f32 Effect 1: how fast a spark flies sideways (xz_spd)
 0x581750 fx01_y_spd f32 Effect 1: how fast a spark flies upwards (y_spd)
 0x581754 smk_scale f32 The size of the smoke (smk_scale)
-0x581758 D_581758 f32 Only a debug window shows it, as light
+0x581758 efc_tobi_light f32 Only the debug window EFC_TOBI shows it, as light; no code reads or writes it
 0x58175C fx_xpos f32 Where the routines fxNN_draw_at_variables draw their effect (xpos)
 0x581760 fx_ypos f32 Where the routines fxNN_draw_at_variables draw their effect (ypos)
 0x581764 fx_zpos f32 Where the routines fxNN_draw_at_variables draw their effect (zpos)
 0x581768 fx_x_scale f32 How wide the routines fxNN_draw_at_variables draw their effect (x_scale)
 0x58176C fx_y_scale f32 How high the routines fxNN_draw_at_variables draw their effect (y_scale)
-0x581770 D_581770 f32 The number at 0x38 of the stage's record; nothing reads it
+0x581770 fx08_fence_height f32 fx08_init copies the stage's fence_height (0x38 of its record) here; nothing reads it
 0x581774 y_spd_base f32 Only a debug window shows it, as y_spd_base
 0x581778 kabe_grv f32 Window EFC_KABE, the pieces of the fence: how fast they fall (kabe_grv)
 0x58177C kabe_hanekaeri f32 Window EFC_KABE, the pieces of the fence: how much they bounce (hanekaeri)
@@ -11609,7 +11819,7 @@
 0x58183C sko_picture_fade_step f32 The picture after a super K.O.: by how much sko_picture_fade rises in a frame
 0x581840 sko_picture_step s32 The picture after a super K.O.: the step, as an offset of 0, 4, 8 or 12 into the lists of effects 14 and 16
 0x581844 sko_picture_frame s32 The picture after a super K.O.: the frame of the step
-0x581850 D_581850 s32 Only a debug window shows it, as test
+0x581850 efc_tobi_test s32 Only the debug window EFC_TOBI shows it, as test; no code reads or writes it
 0x581854 hit_test s32 Only a debug window shows it, as hit_test
 0x581858 fx01_spark_scale f32 Effect 1: the size of the sparks, which falls by 0.02 a frame
 0x58185C hit_scale f32 Window EFC_TOBI, effect 1: the size of the sparks of a hit (hit_scale)
@@ -11618,7 +11828,7 @@
 0x581868 kabe_hit_time s32 Window EFC_TOBI, effect 17: how many frames the sparks on the wall last (kabe_hit_time)
 0x58186C white_fade f32 How white the screen is, 0 to 1
 0x581886 fx07_active u8 Not 0: effect 7, the burst of the last blow, runs
-0x581887 sko_camera_track u8 Which of the tracks in D_113138 the camera follows for the picture after a super K.O.
+0x581887 sko_camera_track u8 Which of the tracks in sko_camera_tracks the camera follows for the picture after a super K.O.
 0x58188A meteo_yang u16 Effect 14, the meteor: its angle round y (meteo_yang)
 0x58188C meteo_zang u16 Effect 14, the meteor: its angle round z (meteo_zang)
 0x58188E fade_from_white_on u8 1: the screen comes back from white

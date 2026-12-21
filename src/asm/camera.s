@@ -5,7 +5,7 @@
 # The camera, and with it the whole picture: once a frame the task "camera" moves the camera and
 # then draws effects, fighters and stage in their order, with their light. What the camera does is
 # its mode, a number from 0 to 40 at 0xE2 of its record; cam_mode_routines has the routine for
-  # each. The game has names for the modes, for its debug window CAMERA_INFO (D_7A47C), and the
+  # each. The game has names for the modes, for its debug window CAMERA_INFO (cam_mode_words), and the
 # routines are named after them: cam_game follows the fight, cam_set shows the scene before it,
 # cam_s_replay and cam_replay the replays, cam_nage a throw, cam_victory the winner. Most modes
 # come in two halves: _init sets up and goes on to the other. PROTO1 and PROTO2 are trials; PROTO2
@@ -21,9 +21,9 @@
 # than 4.5. The numbers can be changed in the debug window CAMERA_INFO.
 func    camera_load_defaults
     getw    r5, camera_ptr
-    getf    f1, D_111390                    # 0.45
-    getf    f2, D_111394                    # 2.2
-    getf    f3, D_111398                    # 1.9
+    getf    f1, camera_load_defaults_0_45   # 0.45
+    getf    f2, camera_load_defaults_2_2    # 2.2
+    getf    f3, camera_load_defaults_1_9    # 1.9
     stfs    f1, 0x28C(r5)
     stfs    f2, 0x290(r5)
     stfs    f3, 0x294(r5)
@@ -88,7 +88,7 @@ func    camera
     getf    f3, swing_light_z_default       # -0.5
     lfs     f4, FLT_0(0)
     getf    f5, swing_light_direct_default  # 0.64
-    getf    f6, D_1113E0                    # 0.01
+    getf    f6, camera_0_01                 # 0.01
     putf    f1, swing_light_x_vec
     putf    f2, swing_light_y_vec
     putf    f3, swing_light_z_vec
@@ -115,7 +115,7 @@ func    camera
     sth     r3, 0xA(r12)
     sth     r3, 0xC(r12)
     stb     r3, 0xE5(r12)
-    getf    f4, D_1113EC                    # 2.4142137
+    getf    f4, camera_2_4142137            # 2.4142137
     stfs    f4, 0xA8(r12)
     stfs    f4, 0xAC(r12)
     li      r2, 0
@@ -346,8 +346,8 @@ func    camera_draw_view
 .L_195A4:
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    getf    f3, D_111410                    # 496.0
-    getf    f4, D_111414                    # 384.0
+    getf    f3, camera_draw_view_window_right  # 496.0
+    getf    f4, camera_draw_view_window_bottom  # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -396,8 +396,8 @@ func    camera_draw_view
     beq     .L_197A8
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    getf    f3, D_111418                    # 496.0
-    getf    f4, D_11141C                    # 384.0
+    getf    f3, camera_draw_view_window_right_2  # 496.0
+    getf    f4, camera_draw_view_window_bottom_2  # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -407,8 +407,8 @@ func    camera_draw_view
 .L_197A8:
     lfs     f1, FLT_0(0)
     getf    f2, vs_view_top                 # 62.0
-    getf    f3, D_111424                    # 496.0
-    getf    f4, D_111428                    # 384.0
+    getf    f3, camera_draw_view_window_right_3  # 496.0
+    getf    f4, camera_draw_view_window_bottom_3  # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -431,8 +431,8 @@ func    camera_draw_view
 .L_19854:
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    getf    f3, D_11142C                    # 496.0
-    getf    f4, D_111430                    # 384.0
+    getf    f3, camera_draw_view_window_right_4  # 496.0
+    getf    f4, camera_draw_view_window_bottom_4  # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -1253,8 +1253,8 @@ func    find_on_screen
     getf    f7, screen_angle_y_384          # 3072.0
     lfs     f8, FLT_0(0)
     lfs     f9, FLT_0(0)
-    getf    f10, D_1114D8                   # 496.0
-    getf    f11, D_1114DC                   # 384.0
+    getf    f10, find_on_screen_496         # 496.0
+    getf    f11, find_on_screen_384         # 384.0
     bl      project_point
     mtlr    r31
     pop     r31, r30
@@ -1930,7 +1930,7 @@ func    cam_game_init
     stw     r17, 8(r1)
     stw     r18, 0xC(r1)
     bl      camera_reset
-    getf    f1, D_111510                    # 0.7
+    getf    f1, cam_game_init_0_7           # 0.7
     stfs    f1, 0x2B0(r12)
     li      r3, 0
     stb     r3, 0x378(r12)
@@ -2024,7 +2024,7 @@ func    cam_game
     fsubs   f1, f16, f5
     fsubs   f2, f17, f6
     fsubs   f3, f18, f7
-    getf    f4, D_111514                    # 0.12
+    getf    f4, cam_game_0_12               # 0.12
     getf    f8, cam_lost_near               # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1BA04
@@ -2223,7 +2223,7 @@ func    fight_camera_follow
     beq     .L_1BD10
     btst    r3, 13                          # nage
     bne     .L_1BD1C
-    getf    f4, D_111538                    # 0.12
+    getf    f4, fight_camera_follow_0_12    # 0.12
     getf    f8, cam_follow_near             # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1BD24
@@ -3287,9 +3287,9 @@ func    camera_track_at_fighter
 func    cam_set_to_game
     enter
     bl      camera_reset
-    getf    f4, D_111588                    # 2.4142
+    getf    f4, cam_set_to_game_2_4142      # 2.4142
     stfs    f4, 0xA8(r12)
-    getf    f1, D_11158C                    # 0.7
+    getf    f1, cam_set_to_game_0_7         # 0.7
     stfs    f1, 0x2B0(r12)
     lfs     f1, 0x58(r12)
     lfs     f2, 0x5C(r12)
@@ -3646,7 +3646,7 @@ func    cam_adv_replay
     fsubs   f1, f16, f5
     fsubs   f2, f17, f6
     fsubs   f3, f18, f7
-    getf    f4, D_1115A0                    # 0.12
+    getf    f4, cam_adv_replay_0_12         # 0.12
     getf    f8, cam_adv_near                # 2.0
     fcmpu   cr0, f19, f8
     bgt     .L_1D508
@@ -4655,13 +4655,13 @@ func    camera_draw_markers
 
     .data
 
-entry   D_111390
+entry   camera_load_defaults_0_45
     .float  0.45
 
-entry   D_111394
+entry   camera_load_defaults_2_2
     .float  2.2
 
-entry   D_111398
+entry   camera_load_defaults_1_9
     .float  1.9
 
 entry   cam_ypos_bias_default
@@ -4715,7 +4715,7 @@ entry   swing_light_z_default
 entry   swing_light_direct_default
     .float  0.64
 
-entry   D_1113E0
+entry   camera_0_01
     .float  0.01
 
 entry   cam_test_aim_z_start
@@ -4724,7 +4724,7 @@ entry   cam_test_aim_z_start
 entry   cam_z_start
     .float  -5.0
 
-entry   D_1113EC
+entry   camera_2_4142137
     .float  2.4142137
 
 entry   cam_shake_decay
@@ -4751,31 +4751,31 @@ entry   split_2_right
 entry   split_2_bottom
     .float  314.0
 
-entry   D_111410
+entry   camera_draw_view_window_right
     .float  496.0
 
-entry   D_111414
+entry   camera_draw_view_window_bottom
     .float  384.0
 
-entry   D_111418
+entry   camera_draw_view_window_right_2
     .float  496.0
 
-entry   D_11141C
+entry   camera_draw_view_window_bottom_2
     .float  384.0
 
 entry   vs_view_top
     .float  62.0
 
-entry   D_111424
+entry   camera_draw_view_window_right_3
     .float  496.0
 
-entry   D_111428
+entry   camera_draw_view_window_bottom_3
     .float  384.0
 
-entry   D_11142C
+entry   camera_draw_view_window_right_4
     .float  496.0
 
-entry   D_111430
+entry   camera_draw_view_window_bottom_4
     .float  384.0
 
 entry   survival_wipe_distance
@@ -4827,10 +4827,10 @@ entry   screen_angle_y_0
 entry   screen_angle_y_384
     .float  3072.0
 
-entry   D_1114D8
+entry   find_on_screen_496
     .float  496.0
 
-entry   D_1114DC
+entry   find_on_screen_384
     .float  384.0
 
 entry   cam_test_z_reset
@@ -4860,10 +4860,10 @@ entry   cam_test_ball_size
 entry   cam_test_marker_step
     .float  0.04
 
-entry   D_111510
+entry   cam_game_init_0_7
     .float  0.7
 
-entry   D_111514
+entry   cam_game_0_12
     .float  0.12
 
 entry   cam_lost_near
@@ -4890,7 +4890,7 @@ entry   cam_room_least
 entry   cam_room_most
     .float  15.0
 
-entry   D_111538
+entry   fight_camera_follow_0_12
     .float  0.12
 
 entry   cam_follow_near
@@ -4950,10 +4950,10 @@ entry   cam_replay_y
 entry   cam_replay_z
     .float  4.72
 
-entry   D_111588
+entry   cam_set_to_game_2_4142
     .float  2.4142
 
-entry   D_11158C
+entry   cam_set_to_game_0_7
     .float  0.7
 
 entry   cam_set_to_game_dist
@@ -4968,7 +4968,7 @@ entry   cam_sic_shift_y
 entry   cam_sic_shift_z
     .float  375.332
 
-entry   D_1115A0
+entry   cam_adv_replay_0_12
     .float  0.12
 
 entry   cam_adv_near

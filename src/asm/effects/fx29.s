@@ -168,7 +168,7 @@ func    fx29_draw_flash
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getf    f1, D_128238                    # 0.7
+    getf    f1, fx29_draw_flash_scale       # 0.7
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -230,7 +230,7 @@ func    fx29_draw_film
     bl      mtx_translate
     addi    r3, r17, 0
     bl      mtx_rot_y
-    getf    f1, D_12824C                    # 1.2
+    getf    f1, fx29_draw_film_scale        # 1.2
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -268,7 +268,7 @@ func    fx29_draw_film
 
     .data
 
-entry   D_128238
+entry   fx29_draw_flash_scale
     .float  0.7
 
 entry   fx29_film_stand_y
@@ -283,7 +283,7 @@ entry   fx29_film_mirror_y
 entry   fx29_film_mirror_z
     .float  -0.02
 
-entry   D_12824C
+entry   fx29_draw_film_scale
     .float  1.2
 
 # The film for a fighter who stands: one model a frame, ended by -1.

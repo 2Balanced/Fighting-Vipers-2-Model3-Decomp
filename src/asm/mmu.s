@@ -246,7 +246,7 @@ func    dtlb_fault
     mtspr   SRR1, r1
     mtdsisr r2
     b       .L_94B0
-entry   lbl_9494
+entry   dtlb_fault_no_page
     mfspr   r3, SRR1
     mfdsisr r2
     rlwimi  r2, r3, 9, 0x2000000
@@ -277,13 +277,13 @@ func    dtlb_load_miss
     add     r3, r3, r1
     lbz     r3, 0(r3)
     rlwinm. r0, r3, 0, 0x4
-    bc      13, 2, lbl_9494
+    bc      13, 2, dtlb_fault_no_page
     rlwinm. r0, r3, 0, 0x3
     bne     .L_9514
     mfspr   r1, SRR1
     rlwinm  r1, r1, 18, 0x1
     rlwnm.  r0, r2, r1, 0x40000000
-    bc      5, 2, lbl_9494
+    bc      5, 2, dtlb_fault_no_page
 .L_9514:
     mfspr   r1, DMISS
     srwi    r2, r1, 23
@@ -322,7 +322,7 @@ func    dtlb_store_miss
     cmpwi   r1, 132
     beq+    .L_95C0
     cmpwi   r1, 4
-    bc      5, 2, lbl_9494
+    bc      5, 2, dtlb_fault_no_page
     mfspr   r1, SRR1
     rlwinm  r1, r1, 18, 0x1
     rlwnm.  r0, r2, r1, 0x40000000
@@ -381,7 +381,7 @@ func    dtlb_fault_2
     mtspr   SRR1, r1
     mtdsisr r2
     b       .L_9674
-entry   lbl_9658
+entry   dtlb_fault_no_page_2
     mfspr   r3, SRR1
     mfdsisr r2
     rlwimi  r2, r3, 9, 0x2000000
@@ -412,13 +412,13 @@ func    dtlb_load_miss_2
     add     r3, r3, r1
     lbz     r3, 0(r3)
     rlwinm. r0, r3, 0, 0x4
-    bc      13, 2, lbl_9658
+    bc      13, 2, dtlb_fault_no_page_2
     rlwinm. r0, r3, 0, 0x3
     bne     .L_96D8
     mfspr   r1, SRR1
     rlwinm  r1, r1, 18, 0x1
     rlwnm.  r0, r2, r1, 0x40000000
-    bc      5, 2, lbl_9658
+    bc      5, 2, dtlb_fault_no_page_2
 .L_96D8:
     mfspr   r1, DMISS
     rlwimi  r3, r1, 0, 0xFFFFF000
@@ -443,7 +443,7 @@ func    dtlb_store_miss_2
     cmpwi   r1, 132
     beq+    .L_9754
     cmpwi   r1, 4
-    bc      5, 2, lbl_9658
+    bc      5, 2, dtlb_fault_no_page_2
     mfspr   r1, SRR1
     rlwinm  r1, r1, 18, 0x1
     rlwnm.  r0, r2, r1, 0x40000000

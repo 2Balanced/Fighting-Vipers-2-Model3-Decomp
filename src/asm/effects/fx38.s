@@ -106,7 +106,7 @@ func    fx38_draw_film
     getf    f29, fx38_film_x                # 34.41
     getf    f30, fx38_film_y                # 56.58
     getf    f31, fx38_film_z                # 15.36
-    getf    f1, D_12EC3C                    # 5.0
+    getf    f1, fx38_draw_film_scale        # 5.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -129,5 +129,5 @@ entry   fx38_film_y
 entry   fx38_film_z
     .float  15.36
 
-entry   D_12EC3C
+entry   fx38_draw_film_scale
     .float  5.0

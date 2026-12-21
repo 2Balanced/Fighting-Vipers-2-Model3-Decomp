@@ -899,7 +899,7 @@ func    normalize3_len
     fmr     f7, f2
     fmr     f8, f3
     lfs     f2, FLT_HALF(0)
-    getf    f3, D_110AE4                    # 1.5
+    getf    f3, normalize3_len_1_5          # 1.5
     enter
     stw     r3, 4(r1)
     bl      normalize_f6
@@ -917,7 +917,7 @@ func    normalize3_len_at
     lfs     f7, 4(r3)
     lfs     f8, 8(r3)
     lfs     f2, FLT_HALF(0)
-    getf    f3, D_110AE8                    # 1.5
+    getf    f3, normalize3_len_at_1_5       # 1.5
     enter
     stw     r4, 4(r1)
     bl      normalize_f6
@@ -933,8 +933,8 @@ func    normalize3_len_at
 
     .data
 
-entry   D_110AE4
+entry   normalize3_len_1_5
     .float  1.5
 
-entry   D_110AE8
+entry   normalize3_len_at_1_5
     .float  1.5

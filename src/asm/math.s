@@ -15,12 +15,12 @@
 # Cosine of the angle r3 (65536 is a full turn), in f1.
 func    cos_angle
     addi    r4, r3, 0x4000
-    b       lbl_2724
+    b       sin_angle_r4
 
 # Sine of the angle r3, in f1, from the table of a quarter turn in the ROM.
 func    sin_angle
     mr      r4, r3
-entry   lbl_2724
+entry   sin_angle_r4
     andi.   r0, r4, 0x4000
     addr    r5, CROM_SINE
     rlwinm  r6, r4, 2, 0xFFFC
@@ -198,7 +198,7 @@ func    asin_angle
     lfsux   f2, r5, r6
     lfs     f3, 4(r5)
     blt+    cr2, .L_29B4
-    getf    f4, D_110810                    # 16384.0
+    getf    f4, asin_angle_16384            # 16384.0
     b       .L_29B8
 .L_29B4:
     fmadds  f4, f4, f2, f3
@@ -524,16 +524,16 @@ func    sqrt_fast_raw
     fmr     f6, f1
     fadds   f3, f3, f2
     bso     cr1, .L_2E58
-    bso     lbl_30F8
-    ble     cr1, lbl_30F8
+    bso     float_special_zero
+    ble     cr1, float_special_zero
     bl      rsqrt_step3
     mtlr    r3
     fmul    f1, f1, f6
     frsp    f1, f1
     blr
 .L_2E58:
-    bc      13, 5, lbl_3100
-    bc      13, 4, lbl_30F8
+    bc      13, 5, float_special_inf
+    bc      13, 4, float_special_zero
     b       float_special
 
 # 1 over the square root of f1. f5 to f11 keep their values, f2 to f4 don't.
@@ -556,14 +556,14 @@ func    rsqrt_fast_raw
     mflr    r3
     fadds   f3, f3, f2
     bso     .L_2F04
-    ble     cr1, lbl_3100
-    bso     cr1, lbl_30F8
+    ble     cr1, float_special_inf
+    bso     cr1, float_special_zero
     bl      rsqrt_step3
     mtlr    r3
     frsp    f1, f1
     blr
 .L_2F04:
-    bc      5, 7, lbl_3100
+    bc      5, 7, float_special_inf
     b       float_special
     .space  20
 
@@ -700,10 +700,10 @@ func    hash2_round
 func    float_special
     lis     r0, 0x7FFF
     b       .L_3110
-entry   lbl_30F8
+entry   float_special_zero
     li      r0, 0
     b       .L_3110
-entry   lbl_3100
+entry   float_special_inf
     lis     r0, 0x7F80
     b       .L_3110
     lis     r0, 0xFF80
@@ -740,7 +740,7 @@ entry   sincos_coeffs
     .2byte  16042, 3810, 4397, 25765; .float  1.7841549; .2byte  28105, -14205; .float  -0.5
         .2byte  22912, 0
 
-entry   D_110810
+entry   asin_angle_16384
     .float  16384.0
 
 # Used by atan2_float.

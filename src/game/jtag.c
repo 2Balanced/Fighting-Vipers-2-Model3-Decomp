@@ -1,11 +1,11 @@
 /* FUNC 0x33590 0x193C */
 /* RODATA 0x92D7C */
-/* SYM D_15 0x15 */
-/* SYM D_16 0x16 */
-/* SYM D_17 0x17 */
-/* SYM D_18 0x18 */
-/* SYM D_19 0x19 */
-/* SYM D_1A 0x1A */
+/* SYM error_mercury_id 0x15 */
+/* SYM error_venus_id 0x16 */
+/* SYM error_earth_id 0x17 */
+/* SYM error_mars_id 0x18 */
+/* SYM error_jupiter_id 0x19 */
+/* SYM error_video_board 0x1A */
 
 /* The boundary scan of the board's chips (JTAG) */
 
@@ -26,12 +26,13 @@ typedef struct {
 extern int jtag_state, jtag_id_command_0, jtag_id_command_1, jtag_id_command_2, jtag_id_command_bits;
 extern int jtag_id_place, jtag_sent_command_0, jtag_sent_command_1, jtag_sent_command_2, jtag_sent_bits;
 extern int jtag_sent_place, jtag_id_bits, jtag_other_chips, scan_pattern_no, scan_error_count;
-extern int chip_video[], chip_culling[], chip_polygon[], chip_pixel_0[], D_580C5C[], chip_texture_00[];
-extern int chip_texture_01[], D_580BF0[], D_580C64[], D_580BBC[], chip_pixel_1[], D_580BDC[];
-extern int chip_texture_10[], chip_texture_11[], D_580C10[], D_580C24[], D_580BE4[];
+extern int chip_video[], chip_culling[], chip_polygon[], chip_pixel_0[], chip_other_5_0[], chip_texture_00[];
+extern int chip_texture_01[], chip_other_2_0[], chip_other_1_0[], chip_other_0_0[], chip_pixel_1[], chip_other_5_1[];
+extern int chip_texture_10[], chip_texture_11[], chip_other_2_1[], chip_other_1_1[], chip_other_0_1[];
 extern ScanError *scan_errors;
 extern unsigned char real3d_processors;
-extern char D_15[], D_16[], D_17[], D_18[], D_19[], D_1A[], jtag_mask_all[], jtag_mask_none[];
+extern char error_mercury_id[], error_venus_id[], error_earth_id[], error_mars_id[];
+extern char error_jupiter_id[], error_video_board[], jtag_mask_all[], jtag_mask_none[];
 extern char jtag_zeros[];
 extern Ver chip_revisions;
 extern unsigned int jtag_command_bits;
@@ -1559,36 +1560,36 @@ void jtag_find_chips(void)
         chip_culling[1] = 0x24;
         chip_polygon[1] = 0x1F;
         chip_pixel_0[1] = 0x1A;
-        D_580C5C[1] = 0x16;
+        chip_other_5_0[1] = 0x16;
         chip_texture_00[1] = 0x11;
         chip_texture_01[1] = 0xC;
-        D_580BF0[1] = 8;
-        D_580C64[1] = 4;
-        D_580BBC[1] = 0;
+        chip_other_2_0[1] = 8;
+        chip_other_1_0[1] = 4;
+        chip_other_0_0[1] = 0;
         chip_pixel_1[1] = 0x1A;
-        D_580BDC[1] = 0x16;
+        chip_other_5_1[1] = 0x16;
         chip_texture_10[1] = 0x11;
         chip_texture_11[1] = 0xC;
-        D_580C10[1] = 8;
-        D_580C24[1] = 4;
-        D_580BE4[1] = 0;
+        chip_other_2_1[1] = 8;
+        chip_other_1_1[1] = 4;
+        chip_other_0_1[1] = 0;
         chip_video[0] = 9;
         chip_culling[0] = 8;
         chip_polygon[0] = 7;
         chip_pixel_0[0] = 6;
-        D_580C5C[0] = 5;
+        chip_other_5_0[0] = 5;
         chip_texture_00[0] = 4;
         chip_texture_01[0] = 3;
-        D_580BF0[0] = 2;
-        D_580C64[0] = 1;
-        D_580BBC[0] = 0;
+        chip_other_2_0[0] = 2;
+        chip_other_1_0[0] = 1;
+        chip_other_0_0[0] = 0;
         chip_pixel_1[0] = 6;
-        D_580BDC[0] = 5;
+        chip_other_5_1[0] = 5;
         chip_texture_10[0] = 4;
         chip_texture_11[0] = 3;
-        D_580C10[0] = 2;
-        D_580C24[0] = 1;
-        D_580BE4[0] = 0;
+        chip_other_2_1[0] = 2;
+        chip_other_1_1[0] = 1;
+        chip_other_0_1[0] = 0;
     } else {
         for (i = 1; i <= 6; i++)
             jtag_clock(0, 1);
@@ -1608,36 +1609,36 @@ void jtag_find_chips(void)
             chip_culling[1] = 0x43;
             chip_polygon[1] = 0x3E;
             chip_pixel_0[1] = 0x39;
-            D_580C5C[1] = 0x35;
+            chip_other_5_0[1] = 0x35;
             chip_texture_00[1] = 0x30;
             chip_texture_01[1] = 0x2B;
-            D_580BF0[1] = 0x27;
-            D_580C64[1] = 0x23;
-            D_580BBC[1] = 0x1F;
+            chip_other_2_0[1] = 0x27;
+            chip_other_1_0[1] = 0x23;
+            chip_other_0_0[1] = 0x1F;
             chip_pixel_1[1] = 0x1A;
-            D_580BDC[1] = 0x16;
+            chip_other_5_1[1] = 0x16;
             chip_texture_10[1] = 0x11;
             chip_texture_11[1] = 0xC;
-            D_580C10[1] = 8;
-            D_580C24[1] = 4;
-            D_580BE4[1] = 0;
+            chip_other_2_1[1] = 8;
+            chip_other_1_1[1] = 4;
+            chip_other_0_1[1] = 0;
             chip_video[0] = 16;
             chip_culling[0] = 15;
             chip_polygon[0] = 14;
             chip_pixel_0[0] = 13;
-            D_580C5C[0] = 12;
+            chip_other_5_0[0] = 12;
             chip_texture_00[0] = 11;
             chip_texture_01[0] = 10;
-            D_580BF0[0] = 9;
-            D_580C64[0] = 8;
-            D_580BBC[0] = 7;
+            chip_other_2_0[0] = 9;
+            chip_other_1_0[0] = 8;
+            chip_other_0_0[0] = 7;
             chip_pixel_1[0] = 6;
-            D_580BDC[0] = 5;
+            chip_other_5_1[0] = 5;
             chip_texture_10[0] = 4;
             chip_texture_11[0] = 3;
-            D_580C10[0] = 2;
-            D_580C24[0] = 1;
-            D_580BE4[0] = 0;
+            chip_other_2_1[0] = 2;
+            chip_other_1_1[0] = 1;
+            chip_other_0_1[0] = 0;
         } else {
             real3d_processors = 0;
             jtag_command_bits = 0x2E;
@@ -1651,36 +1652,36 @@ void jtag_find_chips(void)
             chip_culling[1] = 0x24;
             chip_polygon[1] = 0x1F;
             chip_pixel_0[1] = 0x1A;
-            D_580C5C[1] = 0x16;
+            chip_other_5_0[1] = 0x16;
             chip_texture_00[1] = 0x11;
             chip_texture_01[1] = 0xC;
-            D_580BF0[1] = 8;
-            D_580C64[1] = 4;
-            D_580BBC[1] = 0;
+            chip_other_2_0[1] = 8;
+            chip_other_1_0[1] = 4;
+            chip_other_0_0[1] = 0;
             chip_pixel_1[1] = 0x1A;
-            D_580BDC[1] = 0x16;
+            chip_other_5_1[1] = 0x16;
             chip_texture_10[1] = 0x11;
             chip_texture_11[1] = 0xC;
-            D_580C10[1] = 8;
-            D_580C24[1] = 4;
-            D_580BE4[1] = 0;
+            chip_other_2_1[1] = 8;
+            chip_other_1_1[1] = 4;
+            chip_other_0_1[1] = 0;
             chip_video[0] = 9;
             chip_culling[0] = 8;
             chip_polygon[0] = 7;
             chip_pixel_0[0] = 6;
-            D_580C5C[0] = 5;
+            chip_other_5_0[0] = 5;
             chip_texture_00[0] = 4;
             chip_texture_01[0] = 3;
-            D_580BF0[0] = 2;
-            D_580C64[0] = 1;
-            D_580BBC[0] = 0;
+            chip_other_2_0[0] = 2;
+            chip_other_1_0[0] = 1;
+            chip_other_0_0[0] = 0;
             chip_pixel_1[0] = 6;
-            D_580BDC[0] = 5;
+            chip_other_5_1[0] = 5;
             chip_texture_10[0] = 4;
             chip_texture_11[0] = 3;
-            D_580C10[0] = 2;
-            D_580C24[0] = 1;
-            D_580BE4[0] = 0;
+            chip_other_2_1[0] = 2;
+            chip_other_1_1[0] = 1;
+            chip_other_0_1[0] = 0;
         }
     }
     for (i = 1; i <= 6; i++)
@@ -1689,8 +1690,10 @@ void jtag_find_chips(void)
 }
 
 /* Stops with an error unless every chip identifies itself as it should, and notes their
-   revisions. The errors D_15 to D_1A are the numbers 0x15 to 0x1A, which the code loads the way it
-   loads addresses: they must have been names in the original too (the SYM lines above). */
+   revisions. The six errors are the numbers 0x15 to 0x1A, which the code loads the way it loads
+   addresses: they must have been names in the original too (the SYM lines above). Ours are from
+   the texts fatal_error has for these numbers: MERCURY, VENUS, EARTH, MARS and JUPITER ASIC HAS A
+   DIFFERENT ID CODE, and VIDEO BOARD ABNORMAL STATUS. */
 void jtag_check_chips(void)
 {
     unsigned int buf[12];
@@ -1713,43 +1716,43 @@ void jtag_check_chips(void)
         p3 = buf[1];
         p4 = buf[0];
         if ((e ^ 0x416C7057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((j ^ 0x416C3057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((r ^ 0x316C4057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((v ^ 0x416C5057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p2 ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((v2 ^ 0x416C5057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p3 ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p4 ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if (e != 0x416C7057 && e != 0x516C7057)
-            fatal_error(D_19);
+            fatal_error(error_jupiter_id);
         if (j != 0x416C3057)
-            fatal_error(D_15);
+            fatal_error(error_mercury_id);
         if (r != 0x316C4057)
-            fatal_error(D_16);
+            fatal_error(error_venus_id);
         if (v != 0x416C5057 && v != 0x516C5057)
-            fatal_error(D_17);
+            fatal_error(error_earth_id);
         if (p != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         if (p2 != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         if (v2 != 0x416C5057 && v2 != 0x516C5057)
-            fatal_error(D_17);
+            fatal_error(error_earth_id);
         if (p3 != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         if (p4 != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         if (v != v2)
-            fatal_error(D_17);
+            fatal_error(error_earth_id);
         break;
     case 1:
         jtag_scan(buf, jtag_zeros, jtag_mask_none, jtag_id_bits, jtag_id_command_0, jtag_id_command_1,
@@ -1761,29 +1764,29 @@ void jtag_check_chips(void)
         p = buf[1];
         p2 = buf[0];
         if ((e ^ 0x416C7057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((j ^ 0x416C3057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((r ^ 0x316C4057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((v ^ 0x416C5057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if ((p2 ^ 0x316C6057) & 0xFFFFFFF)
-            fatal_error(D_1A);
+            fatal_error(error_video_board);
         if (e != 0x416C7057 && e != 0x516C7057)
-            fatal_error(D_19);
+            fatal_error(error_jupiter_id);
         if (j != 0x416C3057)
-            fatal_error(D_15);
+            fatal_error(error_mercury_id);
         if (r != 0x316C4057)
-            fatal_error(D_16);
+            fatal_error(error_venus_id);
         if (v != 0x416C5057 && v != 0x516C5057)
-            fatal_error(D_17);
+            fatal_error(error_earth_id);
         if (p != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         if (p2 != 0x316C6057)
-            fatal_error(D_18);
+            fatal_error(error_mars_id);
         break;
     }
     chip_revisions.p = p >> 28;

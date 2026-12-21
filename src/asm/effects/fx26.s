@@ -379,12 +379,12 @@ func    fx26_random_speed
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_127EB0                    # 0.008
+    getf    f7, fx26_random_speed_0_008     # 0.008
     fmuls   f1, f1, f7
     andi.   r10, r3, 0x7
     addi    r10, r10, 5
     itof    f2, r10
-    getf    f3, D_127EB4                    # 0.015
+    getf    f3, fx26_random_speed_0_015     # 0.015
     fmuls   f2, f2, f3
     fneg    f3, f1
     return
@@ -467,7 +467,7 @@ func    fx26_draw_explosions
     addi    r7, r7, 1
     stw     r7, 4(r29)
 .L_2CA94:
-    getf    f1, D_127EB8                    # 2.0
+    getf    f1, fx26_draw_explosions_scale  # 2.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -530,13 +530,13 @@ func    fx26_draw_pieces
 entry   fx26_gravity_default
     .float  -0.0001
 
-entry   D_127EB0
+entry   fx26_random_speed_0_008
     .float  0.008
 
-entry   D_127EB4
+entry   fx26_random_speed_0_015
     .float  0.015
 
-entry   D_127EB8
+entry   fx26_draw_explosions_scale
     .float  2.0
 
 entry   fx26_shrink_step

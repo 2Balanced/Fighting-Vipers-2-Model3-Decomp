@@ -9,10 +9,10 @@ register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
 extern char view_mtx[];
-extern int view_priority, D_5810C8, D_5810CC, D_5810D0, D_5810D4, view_angle, view_angle_right;
+extern int view_priority, view_bit_5, view_bits_8_9, view_bit_2, view_bit_7, view_angle, view_angle_right;
 extern int view_angle_left, view_angle_bottom, view_angle_top, fog_r, fog_g, fog_b, view_lod, pmg_flags;
 extern float view_window_left, view_window_top, view_window_right, view_window_bottom, light_direct;
-extern float light_dir_x, light_dir_y, light_dir_z, light_ambient, fog_ambient, D_581110, D_58110C, spot_y;
+extern float light_dir_x, light_dir_y, light_dir_z, light_ambient, fog_ambient, view_word_70_low, view_word_70_high, spot_y;
 extern float spot_x, spot_extent, spot_start, fog_scroll_atten, fog_scroll_density, fog_density, fog_atten;
 extern float fog_offset;
 extern unsigned int spot_ysize, spot_xsize, spot_color, spot_fog_color, texture_offset;
@@ -48,30 +48,30 @@ void view_set_priority(int x)
 
 /* Bits 8 and 9 of the viewport's first word, for the next node. Nothing calls it or the next three,
    and the four numbers stay 0; what the bits tell the board is not known. */
-void F_678C8(int x)
+void view_set_bits_8_9(int x)
 {
-    D_5810CC = x;
+    view_bits_8_9 = x;
     pmg_flags |= 0x20000000;
 }
 
 /* Bit 5 of the viewport's first word. */
-void F_678E4(int x)
+void view_set_bit_5(int x)
 {
-    D_5810C8 = x;
+    view_bit_5 = x;
     pmg_flags |= 0x20000000;
 }
 
 /* Bit 2 of the viewport's first word. */
-void F_67900(int x)
+void view_set_bit_2(int x)
 {
-    D_5810D0 = x;
+    view_bit_2 = x;
     pmg_flags |= 0x20000000;
 }
 
 /* Bit 7 of the viewport's first word. */
-void F_6791C(int x)
+void view_set_bit_7(int x)
 {
-    D_5810D4 = x;
+    view_bit_7 = x;
     pmg_flags |= 0x20000000;
 }
 
@@ -132,10 +132,10 @@ void light_set_ambient(float a, float b)
 /* Two numbers for the viewport's word 0x70, which pmg_apply_light fills with the fog and the ambient
    light: a for the lower half and b for the upper, each times 16 in 14 bits. Nothing calls it, both
    stay 0, and what they tell the board is not known. */
-void F_67A2C(float a, float b)
+void view_set_word_70(float a, float b)
 {
-    D_581110 = a;
-    D_58110C = b;
+    view_word_70_low = a;
+    view_word_70_high = b;
     pmg_flags |= 0x1000000;
 }
 

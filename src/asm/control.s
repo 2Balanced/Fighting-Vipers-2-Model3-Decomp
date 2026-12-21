@@ -21,9 +21,9 @@ func    control
     lis     r3, 0x1000
     stw     r3, 0x2324(r14)
     stw     r3, 0x2324(r15)
-    addr    r3, lbl_15A74
+    addr    r3, control_frame
     stw     r3, 4(r12)
-entry   lbl_15A74
+entry   control_frame
     enter
     getw    r3, debug_switches
     btst    r3, 26                          # game stopped
@@ -113,7 +113,7 @@ func    control_step_player
     li      r3, 1
     stb     r3, 0x231A(r14)
     stb     r3, 0x231B(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_15BF4:
     getw    r3, main_mode_mask
     lis     r4, 0x100
@@ -292,14 +292,14 @@ func    control_step_player
 .L_15E6C:
     lis     r26, 0x1B00
     stw     r26, 0x48(r14)
-    b       lbl_16964
+    b       control_see_inputs
 .L_15E78:
     li      r3, 0
     bl      control_join_buttons
     li      r3, 0
     stw     r3, 0x5DCC(r14)
     btst    r21, 26                         # lost
-    bne     lbl_16980
+    bne     control_player_done
     lbz     r3, 0x4C(r14)
     cmpwi   r3, 47                          # NAGE_READY
     bne     .L_15EBC
@@ -310,7 +310,7 @@ func    control_step_player
     addi    r3, r3, -8
     andi.   r3, r3, 0x3F
     stb     r3, 0x231B(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_15EBC:
     rlwinm  r21, r21, 0, ~0x10              # rise_cancel
     stw     r21, 0(r14)
@@ -327,7 +327,7 @@ func    control_step_player
     cmpwi   r3, 3
     cmpwi   cr1, r3, 5
     bgt     .L_15FF8
-    bgt     cr1, lbl_16980
+    bgt     cr1, control_player_done
     or.     r10, r31, r31
     beq     .L_15F08
     li      r10, 1
@@ -388,7 +388,7 @@ func    control_step_player
     b       .L_15FD0
 .L_15FD0:
     stw     r7, 0x48(r14)
-    b       lbl_16964
+    b       control_see_inputs
 .L_15FD8:
     lhz     r3, 0x5E(r14)
     lhz     r4, 0x1A54(r14)
@@ -401,11 +401,11 @@ func    control_step_player
 .L_15FF8:
     lbz     r3, 0x4C(r14)
     cmpwi   r3, 40                          # POWER_SAVING
-    beq     lbl_16288
+    beq     control_script_goes_on
     btst    r31, 2
     beq     .L_160B4
     andi.   r0, r31, 0xB
-    bne     lbl_16284
+    bne     control_script_goes_on_marked
     rlwinm  r22, r22, 0, 0x7FFFFFFF
     lbz     r3, 0x231A(r14)
     stb     r3, 0x231B(r14)
@@ -439,7 +439,7 @@ func    control_step_player
     beq     .L_16090
     li      r19, 128
     bl      run_commands
-    b       lbl_16980
+    b       control_player_done
 .L_16090:
     lbz     r3, 0x2366(r14)
     stb     r3, 0x231C(r14)
@@ -449,10 +449,10 @@ func    control_step_player
     sth     r3, 0x2348(r14)
     sth     r3, 0x5E0A(r14)
     bl      control_player_step
-    b       lbl_16980
+    b       control_player_done
 .L_160B4:
     bl      control_player_step
-    b       lbl_16288
+    b       control_script_goes_on
 
 # Decides from stick and buttons what the fighter does next and writes the request to 0x48. Guard
 # comes first. Then the frames of the history nobody has looked at yet (from 0x231B to 0x231A,
@@ -508,7 +508,7 @@ func    control_player_step
     enter
     bl      control_note_stick
     leave
-    b       lbl_16980
+    b       control_player_done
 .L_1617C:
     btst    r30, 4
     bne     .L_161B0
@@ -578,10 +578,11 @@ func    control_player_step
     stb     r3, 0x231E(r14)
 .L_16280:
     blr
-    # Handles the pending command timer at 0x2348.
-entry   lbl_16284
+    # Goes on with the command under way (script, script_time); the first way in sets the top bit of
+    # control_flag before.
+entry   control_script_goes_on_marked
     oris    r22, r22, 0x8000
-entry   lbl_16288
+entry   control_script_goes_on
     lwz     r3, 0x2338(r14)
     cmpwi   r3, 0
     beq     .L_162EC
@@ -595,7 +596,7 @@ entry   lbl_16288
     lbz     r3, 0x6057(r14)
     cmpwi   r3, 0
     ble     .L_162DC
-    b       lbl_16980
+    b       control_player_done
 .L_162C0:
     lhz     r3, 0x5E(r14)
     lhz     r4, 0x1A28(r14)
@@ -609,7 +610,7 @@ entry   lbl_16288
     sth     r0, 0x2348(r14)
 .L_162E4:
     bl      run_new_command
-    b       lbl_1696C
+    b       control_reset_looks
 .L_162EC:
     li      r0, 0
     stb     r0, 0x2363(r14)
@@ -642,7 +643,7 @@ entry   lbl_16288
     subf    r16, r8, r9
     andi.   r16, r16, 0x3F
     stb     r16, 0x231B(r14)
-    b       lbl_16980
+    b       control_player_done
 .L_1635C:
     mtcrf   0xff, r22
     blt     cr1, .L_163A8
@@ -833,7 +834,7 @@ entry   lbl_16288
     ori     r24, r24, 0x40
     stw     r24, 0x2320(r14)
     bl      run_commands
-    b       lbl_1696C
+    b       control_reset_looks
 .L_165EC:
     enter
     bl      control_note_stick
@@ -850,7 +851,7 @@ entry   lbl_16288
     addis   r19, r19, 0x4
 .L_1662C:
     bl      run_commands
-    b       lbl_1696C
+    b       control_reset_looks
 .L_16634:
     lwz     r3, 0x1AA4(r14)
     btst    r3, 12
@@ -881,7 +882,7 @@ entry   lbl_16288
     beq     .L_167D0
     stw     r7, 0x48(r14)
     stw     r5, 0x80(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_166AC:
     cmpwi   r19, 0
     beq     .L_16730
@@ -918,10 +919,10 @@ entry   lbl_16288
     bl      run_commands
     btst    r17, 31
     bne     .L_16730
-    b       lbl_16980
+    b       control_player_done
 .L_16728:
     bl      run_command_script
-    b       lbl_1696C
+    b       control_reset_looks
 .L_16730:
     li      r19, 0
     lwz     r3, 0x70(r14)
@@ -1088,22 +1089,23 @@ entry   lbl_16288
     lis     r7, 0x200
 .L_1695C:
     stw     r7, 0x48(r14)
-    b       lbl_16980
-    # The byte at 0x231A goes to 0x231B.
-entry   lbl_16964
+    b       control_player_done
+    # All inputs count as seen: input_no goes to input_seen.
+entry   control_see_inputs
     lbz     r3, 0x231A(r14)
     stb     r3, 0x231B(r14)
-    # The byte at 0x231B goes to 0x231C, 0x231D and 0x231E.
-entry   lbl_1696C
+    # The commands look back no further than that: input_seen goes to look_buttons, look_stick and
+    # look_guard.
+entry   control_reset_looks
 .L_1696C:
     lbz     r3, 0x231B(r14)
     stb     r3, 0x231C(r14)
-entry   lbl_16974
+entry   control_reset_look_stick
     lbz     r3, 0x231B(r14)
     stb     r3, 0x231D(r14)
     stb     r3, 0x231E(r14)
-    # Saves the button word at 0x2324 and returns.
-entry   lbl_16980
+    # Keeps control_flag and returns.
+entry   control_player_done
 .L_16980:
     stw     r22, 0x2324(r14)
     lwz     r1, 0x44(r12)
@@ -1237,7 +1239,7 @@ func    run_commands_after_guard
     stb     r2, 0x236A(r14)
     li      r2, 251
     stb     r2, 0x236B(r14)
-    b       lbl_16C00
+    b       run_command_script_body
 
 # Runs the command script r20 for the stick alone. The search may go back to the frame 0x231D of
 # the history; a new punch, kick or escape in an earlier frame ends it.
@@ -1248,7 +1250,7 @@ func    run_commands_of_stick
     stb     r3, 0x236A(r14)
     li      r3, 255
     stb     r3, 0x236B(r14)
-    b       lbl_16C00
+    b       run_command_script_body
 
 # Runs a short command script of its own, fixed_command. Nothing calls it.
 func    run_fixed_command
@@ -1291,7 +1293,7 @@ func    run_command_script
     lbz     r3, 0x231C(r14)
     stb     r3, 0x2369(r14)
     # Saves script pointer, sets up slot index and button masks.
-entry   lbl_16C00
+entry   run_command_script_body
     stw     r20, 0x4C(r12)
     stw     r19, 0x54(r12)
     enter
@@ -1342,11 +1344,11 @@ entry   lbl_16C00
 .L_16CB8:
     li      r3, 0
     stw     r3, 0x2348(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_16CC4:
     lwz     r7, 4(r20)
     stw     r7, 0x48(r14)
-    b       lbl_16974
+    b       control_reset_look_stick
 .L_16CD0:
     lhz     r5, 2(r20)
     andi.   r6, r5, 0xFF
@@ -1515,7 +1517,7 @@ entry   lbl_16C00
     bge     .L_16F10
     sth     r5, 0x2348(r14)
     stw     r20, 0x2338(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_16F10:
     li      r3, 0
     stw     r3, 0x2338(r14)
@@ -1534,7 +1536,7 @@ entry   lbl_16C00
     bgt     .L_16F54
     sth     r5, 0x2348(r14)
     stw     r20, 0x2338(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_16F54:
     mr      r20, r4
     b       .L_16C68
@@ -2039,7 +2041,7 @@ entry   lbl_16C00
     stw     r7, 0x48(r14)
     li      r3, 0
     stw     r3, 0x2348(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_17624:
     addi    r20, r20, 12
     b       .L_16C68
@@ -2085,7 +2087,7 @@ entry   lbl_16C00
     stw     r7, 0x48(r14)
     li      r3, 0
     stw     r3, 0x2348(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_176C4:
     addi    r20, r20, 12
     b       .L_16C68
@@ -2104,7 +2106,7 @@ entry   lbl_16C00
     li      r0, 0x7FFE
     sth     r0, 0x2348(r14)
     stw     r20, 0x2338(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_17708:
     lbz     r6, 1(r20)
     lwz     r5, 0x78(r14)
@@ -2176,7 +2178,7 @@ entry   lbl_16C00
     stw     r3, 0x48(r14)
     li      r3, 0
     stw     r3, 0x233C(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_17800:
     btst    r27, 27
     beq     .L_17AF4
@@ -2246,12 +2248,12 @@ entry   lbl_16C00
     bge-    .L_16C68
     sth     r3, 0x2348(r14)
     stw     r20, 0x2338(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_178F8:
     li      r3, 0x7FFF
     sth     r3, 0x2348(r14)
     stw     r20, 0x2338(r14)
-    b       lbl_1696C
+    b       control_reset_looks
 .L_17908:
     lwz     r3, 4(r20)
     lwz     r4, 8(r20)

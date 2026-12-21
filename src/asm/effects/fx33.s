@@ -289,7 +289,7 @@ func    fx33_draw_film
     putf    f1, fx33_film_y
 .L_2EE5C:
     fmr     f30, f1
-    getf    f1, D_128830                    # 6.0
+    getf    f1, fx33_draw_film_scale        # 6.0
     fmr     f2, f1
     fmr     f3, f1
     bl      mtx_scale
@@ -411,7 +411,7 @@ entry   fx33_film_z
 entry   fx33_film_y_most
     .float  367.0
 
-entry   D_128830
+entry   fx33_draw_film_scale
     .float  6.0
 
 entry   fx33_object_film_y

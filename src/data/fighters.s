@@ -62,7 +62,7 @@ entry   attk_factor_limits
 entry   D_7ACF4
     .4byte  hit_text_4, ex_dam_text, land_text_3, nage_text_4, hit_text_5, b_counter_text_2
     .4byte  s_counter_text_3, counter_text_3, nage_text_5, cnt_nage_text, nagenuke_text, cmb_nage_text
-    .4byte  samu_text, total_dam_text, D_8CA49, air_text_4, syagami_text_5, down_text_5
+    .4byte  samu_text, total_dam_text, spaces_14_text, air_text_4, syagami_text_5, down_text_5
     .4byte  yoke_text_4, behind_text, tender_text_2, point_text_4
 
 # GRACE: the 24 models of the body, then 21 for its joints: with all armour.

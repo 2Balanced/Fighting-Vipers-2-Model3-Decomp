@@ -398,8 +398,8 @@ as the first line: only the older revision uses `top` again, and today's image i
   constants in the first. And one place in the assembly half is aligned to 32 bytes
   (`ramobj_reset`): with a shift of 232 before it and 224 after it, nothing else between
   0x6C60 and there is aligned to 16 or more.
-- The tables whose names are still addresses (`D_A19F0`, `D_A1A10`, `D_A1ECC`, `D_B1F68`, `D_B21D0`,
-  `D_279678`, and the 23 unused ones) are the same in the older revision, and nothing more uses them
+- The tables whose names are still addresses (`D_A19F0`, `D_B1F68`, `D_B21D0`, `D_279678`, and the
+  other unused ones) are the same in the older revision, and nothing more uses them
   there. One variable did get its name from it: `D_580C80` is `nodes_offset_set`.
 
 **What stays open.** What the first two numbers of `real3d_send_memory_layout` are, which
@@ -1092,12 +1092,64 @@ names. The texts of the debug menus were not searched for this step.
 | `F_4B35C` | `jump_off_wall_empty` | Empty; `jump_off_wall` calls it when the jump's motion starts |
 | `F_688CC` | `replay_play_frame_empty` | Empty; `replay_play_frame` calls it twice a frame under one flag of the replay. It lies among the functions of the armor pieces |
 | `F_3921C`, `F_39220`, `F_4497C`, `F_4B360`, `F_53DFC`, `F_53E00`, `F_53E04`, `F_5B458`, `F_6B148`, `F_6FF7C` | none | Empty, and nothing calls them or points to them in either revision. Only their place in a file is known |
-| `F_678C8`, `F_678E4`, `F_67900`, `F_6791C` | none | Each sets some bits of the viewport's first word (8 and 9, 5, 2, 7). Nothing calls them, the bits stay 0, and nothing here says what they tell the board |
-| `F_67A2C` | none | Sets two numbers of the viewport's word 0x70, sent with the fog and the ambient light. Nothing calls it, both stay 0 |
+| `F_678C8`, `F_678E4`, `F_67900`, `F_6791C` | none (since: `view_set_bits_8_9`, `view_set_bit_5`, `view_set_bit_2`, `view_set_bit_7`) | Each sets some bits of the viewport's first word (8 and 9, 5, 2, 7). Nothing calls them, the bits stay 0, and nothing here says what they tell the board |
+| `F_67A2C` | none (since: `view_set_word_70`) | Sets two numbers of the viewport's word 0x70, sent with the fog and the ambient light. Nothing calls it, both stay 0 |
 
 The empty functions that are called are named after the caller, since nothing else is known of
 them: the name says where, not what for. Four rows of `symbols.txt` said "reached only through a
 table" of empty functions; no table points to them, and the rows say so now.
 
-Next: nothing is left on this list. Open questions stand in the sections above (the 15 functions
+Done 2026-12-21: the names still made of an address, in one sweep over `src/`, `include/` and
+`config/` (WAVES.md, "Names in place of addresses"). Counted as distinct names:
+
+| Kind | Before | After | Reached by code / by tables only / by nothing, before |
+|---|---|---|---|
+| Functions (`F_`) | 15 | 10 | 0 / 0 / 15 |
+| Places in the assembly (`lbl_`) | 137 | 0 | 30 / 106 / 1 |
+| Tables, numbers, texts and variables (`D_`) | 286 | 64 | 228 / 35 / 23 |
+| The same thing named a second time by its address | 11 | 0 | units of `symbols.txt` and three comments |
+| Numbers of errors (`D_15` to `D_1A`) | 6 | 0 | 6 / 0 / 0 |
+| Moves that no number leads to (`unused_`) | 18 | 18 | 0 / 0 / 18 |
+
+What the names rest on:
+
+| Names | How many | What they rest on |
+|---|---|---|
+| `state_warning_int` ... `state_adv_demo_dsp` | 57 | The places `main_mode_jumps`, `game_sub_mode_jumps`, `sel_sub_mode_jumps` and `adv_sub_mode_jumps` jump to, after the program's own word for the state at the same index (`main_mode_names` and the three lists beside it, which the debug windows show). A place that serves several states has the first one's name |
+| `test_state_1` ... `test_state_51` | 47 | The places `test_sub_mode_jumps` jumps to. The test mode has no words for its states, so the name is the number |
+| `armor_hit_upper`, `armor_hit_lower`, `armor_hit_both` | 3 | The three places of `armor_hit_jumps`: each tests bit 2, bit 3 or both of the armour that is off |
+| `main_state_dispatch`, `main_state_done`, `game_state_done`, `test_state_done`, `control_frame`, `control_player_done`, `control_reset_looks` and 21 more | 28 | Places inside a routine that another routine branches to, named after the routine and what the lines there do (`stopwatch_read` is the common end of the four `stopwatchN_read`; `scsi_irq_end_512` is the end of `scsi_irq` that leaves 512 for the condition register) |
+| `error_mercury_id`, `error_venus_id`, `error_earth_id`, `error_mars_id`, `error_jupiter_id`, `error_video_board` | 6 | The numbers 0x15 to 0x1A that `jtag_check_chips` gives `fatal_error`: `fatal_error_texts` has MERCURY, VENUS, EARTH, MARS and JUPITER ASIC HAS A DIFFERENT ID CODE and VIDEO BOARD ABNORMAL STATUS for them |
+| `efc_tobi_light`, `efc_tobi_test` | 2 | Only the debug window EFC_TOBI shows them, as `*light` and `*test` |
+| `stance_name_empty` | 1 | An empty text that `stance_name_0` and `stance_name_1` point to until `stance_name` sets them. It was listed as reached by nothing; the two pointers start with it |
+| `nearest_quarter_2` | 1 | The table of `nearest_quarter` (player.c) with each quarter one step later, beside `quarter_yangs_2`, the unused twin of `quarter_yangs` |
+| `fx08_fence_height` | 1 | `fx08_init` copies the stage's `fence_height` there; nothing reads it |
+| `bookkeep_bD`, `bookkeep_bE` | 2 | The copies of the fields `bD` and `bE` of `bookkeep_assignment`, loaded and saved with the coin options and never used |
+| `view_bit_5`, `view_bits_8_9`, `view_bit_2`, `view_bit_7`, `view_word_70_high`, `view_word_70_low`; `view_set_bit_5`, `view_set_bits_8_9`, `view_set_bit_2`, `view_set_bit_7`, `view_set_word_70` | 6 + 5 | `pmg_apply_viewport` and `pmg_apply_light` put them into these bits of the viewport's first word and into the halves of its word 0x70; the five functions set them. The names say where the numbers go, since nothing says what they tell the board |
+| `chip_other_5_0` ... `chip_other_0_1` | 8 | Chips in the chain of the test port that nothing reads: their number in the chain of their processor, and the processor |
+| `empty_text` ... `empty_text_57`, `spaces_10_text`, `spaces_14_text`, `spaces_29_text`, `dashes_text`, `stars_text` | 62 | By rule: a text without words is named by what it holds. `stars_text` is the word of the debug windows wherever a bit or a value has none; `aaaaa_words` is a new name for the unread list behind it |
+| `camera_draw_view_window_right`, `fx30_draw_films_scale_x`, `fx08_random_speed_1_1` ... | 139 | By rule: a number that one assembly routine loads is named by the routine and its value, or by the routine and `scale` or `window` where it goes straight into `mtx_scale` or `view_window_right` and `view_window_bottom` |
+
+What keeps its address, and why:
+
+- 10 functions: empty, and nothing calls them or points to them. No text of the debug windows or
+  test menus can speak of them or of the five viewport setters: the windows show variables, and
+  the only two variables a window showed by address are the two of EFC_TOBI above. The windows
+  have lines for the fog and the lights, none for the viewport's bits.
+- 42 variables and tables that code touches: 34 are written and never read, `D_581691` and
+  `D_581693` are compared and never written, `D_5816A6` and `D_5816B8` are read by a routine of
+  the light sign that nothing calls, `D_58FDB7` is always 3 and read once, `D_7AC38` exchanges a
+  field that nothing sets, and nothing is read or written in `D_124E9C` and `D_1250D8`. No debug
+  window shows any of them.
+- 22 tables and texts that nothing points to. `D_A19F0` holds four angles by a mask of four bits
+  in opposite pairs, as the stick's bits are, but nothing reads it in either revision. `D_B1F68`
+  is a vector 1 long and a triple that is 121, 231 and 2 of 255; no other table has those numbers.
+  `D_B21D0` is two zeros and `D_279678` a zero in the state of the selection screen.
+- 18 moves in `src/data/moves.s` that no number leads to: a move has its name from the motion of
+  its number.
+
+`symbols.txt` names its units as the sources do now, so `tools/fv2.py` lets a name stand in
+both lists at one address.
+
+Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
 and the tables that keep their address, the 2D graphics).

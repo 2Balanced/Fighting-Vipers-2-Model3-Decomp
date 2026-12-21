@@ -177,10 +177,10 @@ func    scsi_irq
     stb     r9, SCSI+0x14@l(r10)
 .L_7364:
     btst    r9, 0
-    beq     lbl_73FC
+    beq     scsi_irq_end_512
     lbz     r9, 0xC(r10)
     btst    r9, 3
-    beq     lbl_73FC
+    beq     scsi_irq_end_512
     li      r8, 44
     lwbrx   r9, r8, r10
     getw    r7, dma_next
@@ -196,7 +196,7 @@ func    scsi_irq
     lwbrx   r9, 0, r9
     lis     r8, 0x9808
     cmplw   r9, r8
-    beq     lbl_73E8
+    beq     scsi_irq_dma_done
     lbz     r9, 0x3B(r10)
     ori     r9, r9, 0x14
     stb     r9, 0x3B(r10)
@@ -210,13 +210,13 @@ func    scsi_irq_wait
     cmpwi   r2, 33
     ble-    .L_73D4
     b       .L_73F4
-entry   lbl_73E8
+entry   scsi_irq_dma_done
     li      r9, 0
     putb    r9, dma_running
 .L_73F4:
     li      r9, 0x400
     b       .L_7400
-entry   lbl_73FC
+entry   scsi_irq_end_512
     li      r9, 512
 .L_7400:
     mtcrf   4, r9

@@ -157,7 +157,7 @@ func    effects_may_run
 func    find_effect_list
     addr    r9, western_effects
     mr      r4, r6
-entry   lbl_2003C
+.L_2003C:
     cmpwi   r4, 0
     beq     .L_20064
     lbz     r3, 0(r9)
@@ -169,8 +169,7 @@ entry   lbl_2003C
 .L_20058:
     addi    r9, r9, 1
     addi    r4, r4, -1
-    b       lbl_2003C
-entry   lbl_20064
+    b       .L_2003C
 .L_20064:
     blr
 

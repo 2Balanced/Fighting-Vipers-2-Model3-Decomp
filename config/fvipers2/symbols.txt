@@ -7,7 +7,7 @@
 # First made by tools/analyze.py --init from bl targets, prologues and pointers; edit
 # freely: rename, split or merge units. Renaming a function here renames it in the asm;
 # a C file then defines it under the same name.
-0x000000  data   D_0
+0x000000  data   low_memory
 0x000100  func   ExcReset
 0x000200  func   ExcMachineCheck
 0x000300  func   ExcDSI
@@ -168,7 +168,7 @@
 0x004958  func   mtx_push_pop    # split 2026-12-19: no reference in the image
 0x00498C  func   pmg_init
 0x004AF0  func   pmg_set_defaults
-0x004EAC  data   D_4EAC    # split 2026-12-19: table in the code
+0x004EAC  data   pmg_axes_mtx    # split 2026-12-19: table in the code
 0x004EDC  func   pmg_begin_frame
 0x005004  func   pmg_end_frame
 0x0053A0  func   pmg_copy_begin
@@ -353,7 +353,7 @@
 0x009C84  func   security_check
 0x009D6C  func   security_exchange
 0x009E44  func   security_start_check
-0x009EB0  data   D_9EB0    # split 2026-12-19: table in the code
+0x009EB0  data   security_text_size    # split 2026-12-19: table in the code
 0x009FC0  func   irq_time_start
 0x009FF0  func   irq_time_end
 0x00A030  func   wait_vblank
@@ -414,11 +414,11 @@
 0x0106EC  func   build_grey_palette
 0x010790  func   fill_curve_between
 0x010804  func   draw_test_main_menu
-0x010B10  data   D_10B10    # split 2026-12-19: table in the code
+0x010B10  data   test_menu_rows    # split 2026-12-19: table in the code
 0x010B20  func   draw_test_input_labels
-0x010E58  data   D_10E58    # split 2026-12-19: table in the code
+0x010E58  data   input_test_bits    # split 2026-12-19: table in the code
 0x010F4C  func   draw_test_options_menu
-0x0112B0  data   D_112B0    # split 2026-12-19: table in the code
+0x0112B0  data   test_options_rows    # split 2026-12-19: table in the code
 0x0112C0  func   draw_coin_credit_settings
 0x0114F0  func   draw_lost_test_screen_1
 0x011594  func   draw_lost_test_screen_2
@@ -547,7 +547,7 @@
 0x01AA90  func   set_stage_fog
 0x01AB4C  func   find_on_screen
 0x01ABC8  func   project_point
-0x01AD2C  data   D_1AD2C    # split 2026-12-19: table in the code
+0x01AD2C  data   cam_mode_routines    # split 2026-12-19: table in the code
 0x01ADD0  func   cam_fix    # split 2026-12-19: reached only through a table (word at 0x1ad2c)
 0x01ADD4  func   cam_test    # split 2026-12-19: reached only through a table (word at 0x1ad30)
 0x01B530  func   look_angles
@@ -782,7 +782,7 @@
 0x024168  func   reflection_tex_coords
 0x024280  func   set_texture_offset    # split 2026-12-19: no reference in the image
 0x0242A4  func   ramobj_put_moved_texture    # split 2026-12-19: reached only through a table (word at 0x120dac)
-0x024354  data   D_24354    # split 2026-12-19: table in the code
+0x024354  data   main_mode_jumps    # split 2026-12-19: table in the code
 0x0246A4  func   fx00_setup    # split 2026-12-19: reached only through a table (word at 0x114fe0)
 0x0246C4  func   fx00_init
 0x024728  func   fx00_move
@@ -2078,17 +2078,17 @@
 0x067834  func   pmg_new_node
 0x067874  func   view_set_matrix
 0x0678AC  func   view_set_priority
-0x0678C8  func   F_678C8    # split 2026-12-19: a function of its own in the source
-0x0678E4  func   F_678E4    # split 2026-12-19: a function of its own in the source
-0x067900  func   F_67900    # split 2026-12-19: a function of its own in the source
-0x06791C  func   F_6791C    # split 2026-12-19: a function of its own in the source
+0x0678C8  func   view_set_bits_8_9    # split 2026-12-19: a function of its own in the source
+0x0678E4  func   view_set_bit_5    # split 2026-12-19: a function of its own in the source
+0x067900  func   view_set_bit_2    # split 2026-12-19: a function of its own in the source
+0x06791C  func   view_set_bit_7    # split 2026-12-19: a function of its own in the source
 0x067938  func   view_set_window    # split 2026-12-19: a function of its own in the source
 0x06796C  func   view_set_angle    # split 2026-12-19: a function of its own in the source
 0x06798C  func   view_set_edge_angles    # split 2026-12-19: a function of its own in the source
 0x0679C0  func   light_set_direct
 0x0679DC  func   light_set_direction
 0x067A08  func   light_set_ambient
-0x067A2C  func   F_67A2C    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x067A2C  func   view_set_word_70    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x067A50  func   light_set_spot    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x067AA4  func   fog_set_scroll
 0x067AC8  func   fog_set

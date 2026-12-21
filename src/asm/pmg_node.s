@@ -54,7 +54,7 @@ func    pmg_apply_viewport
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 3, 0x18
     stwbrx  r0, 0, r2
-    getw    r3, D_5810CC
+    getw    r3, view_bits_8_9
     addi    r2, r18, 0
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0x300
@@ -63,7 +63,7 @@ func    pmg_apply_viewport
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0x300
     stwbrx  r0, 0, r2
-    getw    r3, D_5810D0
+    getw    r3, view_bit_2
     addi    r2, r18, 0
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 2, 0x4
@@ -72,7 +72,7 @@ func    pmg_apply_viewport
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 2, 0x4
     stwbrx  r0, 0, r2
-    getw    r3, D_5810C8
+    getw    r3, view_bit_5
     addi    r2, r18, 0
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 5, 0x20
@@ -81,7 +81,7 @@ func    pmg_apply_viewport
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 5, 0x20
     stwbrx  r0, 0, r2
-    getw    r3, D_5810D4
+    getw    r3, view_bit_7
     addi    r2, r18, 0
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 7, 0x80
@@ -97,7 +97,7 @@ func    pmg_apply_window
     enter
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getf    f12, D_110974                   # 16.0
+    getf    f12, pmg_apply_window_16        # 16.0
     getf    f14, view_window_top
     fmuls   f13, f12, f14
     ftoi    r3, f13
@@ -116,7 +116,7 @@ func    pmg_apply_window
     fsubs   f14, f12, f14
     getf    f12, view_window_right
     fsubs   f15, f12, f15
-    getf    f12, D_110978                   # 4.0
+    getf    f12, pmg_apply_window_4         # 4.0
     fmuls   f13, f12, f14
     ftoi    r3, f13
     addi    r2, r18, 80
@@ -332,22 +332,22 @@ func    pmg_apply_light
     enter
     pushf   f12, f13, f14, f15
     pushf   f16, f17, f18, f19
-    getf    f13, D_11097C                   # 16.0
-    getf    f12, D_58110C
+    getf    f13, pmg_apply_light_16         # 16.0
+    getf    f12, view_word_70_high
     fmuls   f12, f12, f13
     ftoi    r3, f12
     addi    r2, r18, 112
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0x3FFF0000
     stwbrx  r0, 0, r2
-    getf    f12, D_581110
+    getf    f12, view_word_70_low
     fmuls   f12, f12, f13
     ftoi    r3, f12
     addi    r2, r18, 112
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 0, 0x3FFF
     stwbrx  r0, 0, r2
-    getf    f13, D_110980                   # 8.0
+    getf    f13, pmg_apply_light_8          # 8.0
     getf    f12, spot_y
     fmuls   f12, f12, f13
     ftoi    r3, f12
@@ -386,7 +386,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 8, 0x700
     stwbrx  r0, 0, r2
-    getf    f13, D_110984                   # 256.0
+    getf    f13, pmg_apply_light_256        # 256.0
     getf    f12, fog_scroll_density
     fmuls   f12, f12, f13
     ftoi    r3, f12
@@ -426,7 +426,7 @@ func    pmg_apply_light
     stfs    f12, 0(r19)
     lwbrx   r0, 0, r19
     stw     r0, 0x8C(r18)
-    getf    f13, D_11098C                   # 256.0
+    getf    f13, pmg_apply_light_256_2      # 256.0
     getf    f12, fog_atten
     fmuls   f12, f12, f13
     ftoi    r3, f12
@@ -471,7 +471,7 @@ func    pmg_apply_light
     lwbrx   r0, 0, r2
     rlwimi  r0, r3, 16, 0xFF0000
     stwbrx  r0, 0, r2
-    getf    f13, D_110990                   # 256.0
+    getf    f13, pmg_apply_light_256_3      # 256.0
     getf    f12, fog_offset
     fmuls   f12, f12, f13
     ftoi    r3, f12
@@ -715,28 +715,28 @@ func    pmg_close_node
 
     .data
 
-entry   D_110974
+entry   pmg_apply_window_16
     .float  16.0
 
-entry   D_110978
+entry   pmg_apply_window_4
     .float  4.0
 
-entry   D_11097C
+entry   pmg_apply_light_16
     .float  16.0
 
-entry   D_110980
+entry   pmg_apply_light_8
     .float  8.0
 
-entry   D_110984
+entry   pmg_apply_light_256
     .float  256.0
 
 entry   spot_start_least
     .byte   48, 137, 112, 95
 
-entry   D_11098C
+entry   pmg_apply_light_256_2
     .float  256.0
 
-entry   D_110990
+entry   pmg_apply_light_256_3
     .float  256.0
 
 # Used by pmg_init_viewport.

@@ -345,7 +345,7 @@ func    show_board_test
     bl      draw_scan_error
     addic.  r16, r16, -1
     bne-    .L_1B10
-    print   D_874E0, 19, 44                 # "                             "
+    print   spaces_29_text, 19, 44          # "                             "
 .L_1B54:
     return
 

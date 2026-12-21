@@ -77,19 +77,19 @@ func    pmg_set_defaults
     flag_off pmg_flags, 19
     li      r3, 0
     flag_on pmg_flags, 29
-    putw    r3, D_5810C8
+    putw    r3, view_bit_5
     li      r3, 0
     flag_on pmg_flags, 29
     putw    r3, view_priority
     li      r3, 0
     flag_on pmg_flags, 29
-    putw    r3, D_5810CC
+    putw    r3, view_bits_8_9
     li      r3, 0
     flag_on pmg_flags, 29
-    putw    r3, D_5810D0
+    putw    r3, view_bit_2
     li      r3, 0
     flag_on pmg_flags, 29
-    putw    r3, D_5810D4
+    putw    r3, view_bit_7
     li      r3, 0x4000
     flag_on pmg_flags, 28
     flag_off pmg_flags, 30
@@ -99,8 +99,8 @@ func    pmg_set_defaults
     beq     .L_4C84
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    getf    f3, D_11094C                    # 638.0
-    getf    f4, D_110950                    # 480.0
+    getf    f3, pmg_set_defaults_window_right  # 638.0
+    getf    f4, pmg_set_defaults_window_bottom  # 480.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -110,8 +110,8 @@ func    pmg_set_defaults
 .L_4C84:
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
-    getf    f3, D_110954                    # 496.0
-    getf    f4, D_110958                    # 384.0
+    getf    f3, pmg_set_defaults_window_right_2  # 496.0
+    getf    f4, pmg_set_defaults_window_bottom_2  # 384.0
     flag_on pmg_flags, 28
     putf    f1, view_window_left
     putf    f2, view_window_top
@@ -136,8 +136,8 @@ func    pmg_set_defaults
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     flag_on pmg_flags, 24
-    putf    f1, D_581110
-    putf    f2, D_58110C
+    putf    f1, view_word_70_low
+    putf    f2, view_word_70_high
     lfs     f1, FLT_0(0)
     lfs     f2, FLT_0(0)
     flag_on pmg_flags, 24
@@ -667,16 +667,16 @@ func    pmg_pop_state
 
     .data
 
-entry   D_11094C
+entry   pmg_set_defaults_window_right
     .float  638.0
 
-entry   D_110950
+entry   pmg_set_defaults_window_bottom
     .float  480.0
 
-entry   D_110954
+entry   pmg_set_defaults_window_right_2
     .float  496.0
 
-entry   D_110958
+entry   pmg_set_defaults_window_bottom_2
     .float  384.0
 
 entry   light_dir_y_default

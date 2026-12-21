@@ -241,22 +241,22 @@ func    stopwatch3_start
 # Stores the time of stopwatch 0 at r3, in microseconds.
 func    stopwatch0_read
     mfspr   r2, SPRG0
-    b       lbl_A44C
+    b       stopwatch_read
 
 # Stores the time of stopwatch 1 at r3, in microseconds.
 func    stopwatch1_read
     mfspr   r2, SPRG1
-    b       lbl_A44C
+    b       stopwatch_read
 
 # Stores the time of stopwatch 2 at r3, in microseconds. Nothing calls it.
 func    stopwatch2_read
     mfspr   r2, SPRG2
-    b       lbl_A44C
+    b       stopwatch_read
 
 # Stores the time of stopwatch 3 at r3, in microseconds.
 func    stopwatch3_read
     mfspr   r2, SPRG3
-entry   lbl_A44C
+entry   stopwatch_read
     mftb    r4
     subf    r4, r2, r4
     getf    f2, tick_us_stopwatch           # 0.059999

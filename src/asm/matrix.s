@@ -123,29 +123,29 @@ func    mtx_store_rot
 func    mtx_set_scale
     fmr     f20, f1
     fsubs   f21, f20, f20
-    b       lbl_2144
+    b       mtx_identity_scaled
 
 # Makes the current matrix the identity.
 func    mtx_identity
     lfs     f20, FLT_1(0)
     fsubs   f21, f20, f20
-entry   lbl_2144
+entry   mtx_identity_scaled
     fsubs   f29, f20, f20
     fsubs   f30, f20, f20
     fsubs   f31, f20, f20
-    b       lbl_2168
+    b       mtx_identity_rot_scaled
 
 # Makes the rotation a scaling by f1 and leaves the translation. Nothing calls it.
 func    mtx_set_rot_scale
     fmr     f20, f1
     fsubs   f21, f20, f20
-    b       lbl_2168
+    b       mtx_identity_rot_scaled
 
 # Makes the rotation the identity and leaves the translation.
 func    mtx_identity_rot
     lfs     f20, FLT_1(0)
     fsubs   f21, f20, f20
-entry   lbl_2168
+entry   mtx_identity_rot_scaled
     fmr     f24, f20
     fmr     f28, f20
     fsubs   f22, f20, f20
@@ -174,7 +174,7 @@ func    mtx_mul_rot
     fmr     f10, f23
     fmr     f11, f26
     fmuls   f20, f20, f0
-    b       lbl_2224
+    b       mtx_mul_rot_part
 
 # Multiplies the current matrix by the one at r3.
 func    mtx_mul
@@ -203,7 +203,7 @@ func    mtx_mul
     fmadds  f31, f28, f11, f31
     fmr     f11, f26
     fmuls   f20, f9, f0
-entry   lbl_2224
+entry   mtx_mul_rot_part
     fmuls   f23, f9, f3
     fmuls   f26, f9, f6
     fmr     f9, f21
@@ -431,7 +431,7 @@ func    mtx_rot_axis_any
     fmuls   f29, f9, f9
     fmuls   f30, f10, f10
     fmuls   f31, f11, f11
-    b       lbl_2584
+    b       mtx_rot_axis_turn
 
 # Turns the current matrix by r3 about the axis f1-f3, of length 1.
 func    mtx_rot_axis
@@ -444,7 +444,7 @@ func    mtx_rot_axis
     fmuls   f30, f2, f2
     fmuls   f31, f3, f3
     bl      sincos_angle
-entry   lbl_2584
+entry   mtx_rot_axis_turn
     fnmsubs f0, f2, f29, f2
     fnmsubs f4, f2, f30, f2
     fnmsubs f8, f2, f31, f2
@@ -547,14 +547,14 @@ func    mtx_unmul_point
     fsubs   f4, f1, f29
     fsubs   f5, f2, f30
     fsubs   f6, f3, f31
-    b       lbl_26F0
+    b       mtx_unmul_vec_rot
 
 # Takes the vector f1-f3 back through the rotation only.
 func    mtx_unmul_vec
     fmr     f4, f1
     fmr     f5, f2
     fmr     f6, f3
-entry   lbl_26F0
+entry   mtx_unmul_vec_rot
     fmuls   f1, f20, f4
     fmuls   f2, f23, f4
     fmuls   f3, f26, f4

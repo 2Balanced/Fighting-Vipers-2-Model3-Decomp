@@ -144,9 +144,9 @@ func    fx31_draw_beam
     bl      mtx_translate
     li32    r3, 0x9340
     bl      mtx_rot_z
-    getf    f1, D_128654                    # 0.22
-    getf    f2, D_128658                    # 1.6
-    getf    f3, D_12865C                    # 0.22
+    getf    f1, fx31_draw_beam_scale_x      # 0.22
+    getf    f2, fx31_draw_beam_scale_y      # 1.6
+    getf    f3, fx31_draw_beam_scale_z      # 0.22
     bl      mtx_scale
     addi    r3, r16, 0
     bl      pmg_draw_model
@@ -195,8 +195,8 @@ func    fx31_draw_flash
     bl      mtx_rot_y
     lhz     r3, 0xA(r17)
     bl      mtx_rot_x
-    getf    f1, D_128668                    # 0.8
-    getf    f2, D_12866C                    # 0.8
+    getf    f1, fx31_draw_flash_scale_x     # 0.8
+    getf    f2, fx31_draw_flash_scale_y     # 0.8
     lfs     f3, FLT_1(0)
     bl      mtx_scale
     li      r3, 0
@@ -226,13 +226,13 @@ entry   fx31_beam_y_default
 entry   fx31_beam_z_default
     .float  0.05
 
-entry   D_128654
+entry   fx31_draw_beam_scale_x
     .float  0.22
 
-entry   D_128658
+entry   fx31_draw_beam_scale_y
     .float  1.6
 
-entry   D_12865C
+entry   fx31_draw_beam_scale_z
     .float  0.22
 
 entry   fx31_flash_x
@@ -241,10 +241,10 @@ entry   fx31_flash_x
 entry   fx31_flash_y
     .float  -0.1
 
-entry   D_128668
+entry   fx31_draw_flash_scale_x
     .float  0.8
 
-entry   D_12866C
+entry   fx31_draw_flash_scale_y
     .float  0.8
 
 # The flash where the beam leaves the armour: one model a frame, ended by -1.

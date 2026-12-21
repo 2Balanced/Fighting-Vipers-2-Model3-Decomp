@@ -76,12 +76,12 @@ entry   body_ball_models
     .2byte  4683, 4697, 4714, 4619, 4810, 4682, 4618, 4683, 4697, 4714, 4619, 4810
     .2byte  4682, 4618, 4683, 4697, 4682, 4618, 4682, 4618
 
-# Which armour protects the place a blow of this kind hits: the upper part (lbl_147EC), the lower part
-# (lbl_147F8), or both (lbl_14804).
+# Which armour protects the place a blow of this kind hits: the upper part, the lower part
+# or both.
 # Used by adjust_for_armor.
 entry   armor_hit_jumps
-    .4byte  lbl_147EC, lbl_14804, lbl_147F8, lbl_14804, lbl_14804, lbl_147F8
-    .4byte  lbl_147F8, lbl_147EC, lbl_147EC, lbl_147F8, 0
+    .4byte  armor_hit_upper, armor_hit_both, armor_hit_lower, armor_hit_both, armor_hit_both, armor_hit_lower
+    .4byte  armor_hit_lower, armor_hit_upper, armor_hit_upper, armor_hit_lower, 0
 
 # How many frames the fighter who blocks a blow is free again before the one who struck, by 0x1A75 of
 # the attacker; less than 0 means after.

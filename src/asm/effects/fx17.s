@@ -165,19 +165,19 @@ func    fx17_place_spark
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f4, r10
-    getf    f8, D_1271B8                    # 0.01
+    getf    f8, fx17_place_spark_0_01       # 0.01
     fmadds  f1, f4, f8, f5
     bl      rand_next
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f4, r10
-    getf    f8, D_1271BC                    # 0.01
+    getf    f8, fx17_place_spark_0_01_2     # 0.01
     fmadds  f2, f4, f8, f6
     bl      rand_next
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f4, r10
-    getf    f8, D_1271C0                    # 0.01
+    getf    f8, fx17_place_spark_0_01_3     # 0.01
     fmadds  f3, f4, f8, f7
     getf    f4, kabe_hit_spd
     fmuls   f1, f1, f4
@@ -196,7 +196,7 @@ func    fx17_random_vector
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_1271C4                    # 0.01
+    getf    f7, fx17_random_vector_0_01     # 0.01
     fmuls   f1, f1, f7
     rlwinm  r10, r3, 27, 0xF
     addi    r10, r10, -7
@@ -209,9 +209,9 @@ func    fx17_random_vector
     andi.   r10, r3, 0xFF
     addi    r10, r10, 31
     itof    f4, r10
-    getf    f5, D_1271C8                    # 0.006
-    getf    f7, D_1271CC                    # 0.007
-    getf    f6, D_1271D0                    # 4.0
+    getf    f5, fx17_random_vector_0_006    # 0.006
+    getf    f7, fx17_random_vector_0_007    # 0.007
+    getf    f6, fx17_random_vector_4        # 4.0
     fdivs   f7, f7, f6
     fdivs   f5, f5, f6
     fmuls   f6, f4, f5
@@ -335,7 +335,7 @@ func    fx17_draw_sparks
     bl      mtx_rot_y
     lhz     r3, 0x1E(r29)
     bl      mtx_rot_z
-    getf    f12, D_1271D4                   # 0.8
+    getf    f12, fx17_draw_sparks_scale     # 0.8
     fmr     f1, f12
     fmr     f2, f12
     fmr     f3, f12
@@ -373,28 +373,28 @@ entry   kabe_hit_spd_default
 entry   fx17_spark_inward
     .float  0.05
 
-entry   D_1271B8
+entry   fx17_place_spark_0_01
     .float  0.01
 
-entry   D_1271BC
+entry   fx17_place_spark_0_01_2
     .float  0.01
 
-entry   D_1271C0
+entry   fx17_place_spark_0_01_3
     .float  0.01
 
-entry   D_1271C4
+entry   fx17_random_vector_0_01
     .float  0.01
 
-entry   D_1271C8
+entry   fx17_random_vector_0_006
     .float  0.006
 
-entry   D_1271CC
+entry   fx17_random_vector_0_007
     .float  0.007
 
-entry   D_1271D0
+entry   fx17_random_vector_4
     .float  4.0
 
-entry   D_1271D4
+entry   fx17_draw_sparks_scale
     .float  0.8
 
 # Used by fx17_draw_sparks.

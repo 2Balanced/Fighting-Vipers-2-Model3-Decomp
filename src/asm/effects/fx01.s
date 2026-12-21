@@ -342,7 +342,7 @@ func    fx01_random_spread_dir
     fmr     f9, f1
     fmr     f10, f1
 .L_25044:
-    getf    f7, D_125614                    # 0.01
+    getf    f7, fx01_random_spread_dir_0_01  # 0.01
     fmuls   f1, f8, f7
     fmuls   f2, f9, f7
     fmuls   f3, f10, f7
@@ -398,7 +398,7 @@ func    fx01_random_vector
     andi.   r10, r3, 0x1F
     addi    r10, r10, -16
     itof    f1, r10
-    getf    f7, D_125618                    # 0.01
+    getf    f7, fx01_random_vector_0_01     # 0.01
     fmuls   f1, f1, f7
     rlwinm  r10, r3, 27, 0xF
     addi    r10, r10, -7
@@ -413,7 +413,7 @@ func    fx01_random_vector
     itof    f4, r10
     getf    f5, fx01_xz_spd
     getf    f7, fx01_y_spd
-    getf    f6, D_12561C                    # 4.0
+    getf    f6, fx01_random_vector_4        # 4.0
     fdivs   f7, f7, f6
     fdivs   f5, f5, f6
     fmuls   f6, f4, f5
@@ -421,7 +421,7 @@ func    fx01_random_vector
     fmuls   f1, f1, f6
     fmuls   f2, f2, f8
     fmuls   f3, f3, f6
-    getf    f7, D_125620                    # 3.0
+    getf    f7, fx01_random_vector_3        # 3.0
     fmuls   f1, f1, f7
     fmuls   f2, f2, f7
     fmuls   f3, f3, f7
@@ -700,16 +700,16 @@ entry   fx01_break_spd
 entry   fx01_break_scale
     .float  0.8
 
-entry   D_125614
+entry   fx01_random_spread_dir_0_01
     .float  0.01
 
-entry   D_125618
+entry   fx01_random_vector_0_01
     .float  0.01
 
-entry   D_12561C
+entry   fx01_random_vector_4
     .float  4.0
 
-entry   D_125620
+entry   fx01_random_vector_3
     .float  3.0
 
 entry   fx01_blow_spd
