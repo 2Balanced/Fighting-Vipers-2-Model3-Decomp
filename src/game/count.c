@@ -13,10 +13,11 @@ extern Player *player0_ptr, *player1_ptr;
 extern unsigned char who_plays, champion, survival_mode, match_no, stage_no, main_mode, round_end;
 extern unsigned char round_winner, super_ko_option, play_time_on[2];
 extern int game_frame_vs, game_timer;
-extern unsigned int main_mode_mask, win_streak, game_time_copy, game_flags;
+extern unsigned int main_mode_mask, game_time_copy, game_flags;
+extern int win_streak;
 extern Fights vs_diagram[];
 extern Bookkeeping bookkeep;
-extern IntPair play_time;
+extern int play_time[2];
 
 extern void bookkeep_save_vs_diagram(void);
 
@@ -115,7 +116,6 @@ void count_game_over(void)
 /* Bookkeeping: somebody goes on after a defeat. */
 void count_continue(void)
 {
-    int *p;
     int idx;
 
     if (who_plays - 1u > 1)
@@ -124,8 +124,7 @@ void count_continue(void)
         idx = 0x1F;
     else
         idx = stage_no;
-    p = ((int *)&bookkeep);
-    p[idx + 0xF0]++;
+    bookkeep.continues[idx]++;
 }
 
 /* Nothing, and nothing calls it or points to it. */
@@ -154,10 +153,10 @@ void count_frame(void)
             r->time_vs++;
             break;
         }
-        if ((*(BytePair *)&play_time_on).p1 != 0)
-            play_time.p1++;
-        if ((*(BytePair *)&play_time_on).p2 != 0)
-            play_time.p2++;
+        if (play_time_on[0] != 0)
+            play_time[0]++;
+        if (play_time_on[1] != 0)
+            play_time[1]++;
     } else {
         r->time_idle++;
     }
@@ -166,7 +165,7 @@ void count_frame(void)
 /* Forgets how long a player has played. */
 void player_clear_play_time(unsigned char i)
 {
-    ((int *)&play_time)[i] = 0;
+    play_time[i] = 0;
     play_time_on[i] = 0;
 }
 
@@ -174,10 +173,9 @@ void player_clear_play_time(unsigned char i)
 void note_victory_streak(unsigned char c)
 {
     Player *p = c ? player1_ptr : player0_ptr;
-    unsigned int *q = ((unsigned int *)&bookkeep) + p->chara;
 
-    if (q[160] < win_streak)
-        q[160] = win_streak;
+    if (bookkeep.best_streak[p->chara] < win_streak)
+        bookkeep.best_streak[p->chara] = win_streak;
 }
 
 /* Sorts a game into the 32 steps of 30 seconds, and once more if it was won. */

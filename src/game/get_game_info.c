@@ -47,7 +47,7 @@ void set_air_throw_flags(int, int, int, short);
 int throw_direction(int, int, short, short, short);
 int wall_throw_flags(int, int, int);
 int facing_of_axes(Vec3 *p, Vec3 *out);
-void set_foe_blow_kind(int a, int b, short c, double d);
+void set_foe_blow_kind(int a, int b, short c, float d);
 int throw_side(int a, int b, int c, short d, short e);
 int wall_in_direction(int a, signed char *out, int b, int c, unsigned int d, float f);
 
@@ -419,7 +419,7 @@ void player_set_foe_info(void)
             r |= 0x2000000;
     }
     r = foe_lying_flag(r, f2);
-    ((void (*)(int, int, short, float))set_foe_blow_kind)(r, f2, ang, dist);
+    set_foe_blow_kind(r, f2, ang, dist);
     set_answer_info();
     if ((((g->en_blow_kind & 0x80000000) >> 10) ^ s1) & 0x200000)
         r |= 0x10000000;
@@ -815,7 +815,7 @@ int throw_side(int a, int b, int c, short d, short e)
 /* Notes the kind of blow (blow_kind) when the opponent, straight ahead, begins an attack: the further
    away, the fewer of its bits. As the test of the angles stands, that is only if they have turned
    their back. */
-void set_foe_blow_kind(int a, int b, short c, double d)
+void set_foe_blow_kind(int a, int b, short c, float d)
 {
     short s;
     int v;

@@ -53,14 +53,14 @@ extern void mtx_pop(void);
 extern void mtx_identity(void);
 extern void mtx_translate(float, float, float);
 extern void pmg_draw_model(int);
-extern void mtx_turn_x(int);
+extern void mtx_turn_x(short);
 extern void draw_digit_3x2(short, short, short, short);
 extern void draw_picture(int, int, int, int);
 extern void clear_layers_0_1(void);
 extern void draw_tiles();
 extern void bookkeep_save_rankings(void);
 extern void clear_layers_0_2(void);
-extern void mtx_turn_y(int);
+extern void mtx_turn_y(short);
 
 void ranking_make_place(void);
 void name_entry_init(void);
@@ -377,8 +377,8 @@ void name_cube_draw(void)
             mtx_translate(1.5f, 1.0f, 0);
             break;
         }
-        mtx_turn_x(((unsigned short *)&name_cube_xang)[i]);
-        mtx_turn_y(((unsigned short *)&name_cube_yang)[i] - 0x8000);
+        mtx_turn_x(name_cube_xang[i]);
+        mtx_turn_y(name_cube_yang[i] - 0x8000);
         pmg_draw_model(letter_models[name_letters[i]].model);
     }
     mtx_pop();
@@ -471,7 +471,7 @@ void ranking_make_place(void)
 void name_entry_init(void)
 {
     camera_ptr->cam_mode = 0x22;
-    (*(unsigned char *)&name_letter_step) = 0;
+    name_letter_step[0] = 0;
     name_letter_no = 0;
     name_letters[name_letter_no] = 0;
     sub_mode_request = 1;
@@ -479,7 +479,8 @@ void name_entry_init(void)
 
 unsigned short *name_last_choice_tiles[] = {tiles_name_end, tiles_name_back};
 
-/* Chooses the letters with the stick and draws them. */
+/* Chooses the letters with the stick and draws them. name_letter_step is one number here, while the
+   older name entry above reads it as a list (name_cube_input does not come out otherwise). */
 void name_entry_input(void)
 {
     int pad = who_plays != 1;

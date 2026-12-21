@@ -43,7 +43,7 @@ extern void tilemap_set_tile_0_filled(void);
 extern void load_continue_tiles(void);
 extern void draw_continue(void);
 extern void draw_viper_rank(void);
-extern int draw_challenger_comes();
+extern void draw_challenger_comes(void);
 extern void load_name_tiles(void);
 extern void load_over_tiles(void);
 extern void draw_game_over(void);

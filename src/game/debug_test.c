@@ -85,10 +85,10 @@ void mot_test_behind_1();
 void mot_test_init_0(void);
 void mot_test_init_1(void);
 void mot_test_clear(MotionTest *);
-void mot_test_place(float x, Player *o, short y);
+void mot_test_place(Player *o, float x, short y);
 void mot_test_place_0(void);
 void mot_test_place_1(void);
-void set_light_angles(short a, short b);
+void set_light_angles(short a, short b, int c);
 void stance_name(Player *p, char **out);
 
 int mot_test_first = 0;
@@ -267,7 +267,7 @@ void cell_info_reset(void)
 /* Scrolls through the characters with the stick. */
 void cell_test_step(void)
 {
-    int v = (*(Pad *)&player_pads).held;
+    int v = player_pads[0].held;
 
     if (v & 0xF0)
         return;
@@ -313,26 +313,26 @@ void scroll_test_step(Window *v)
 {
     int n, w, h;
 
-    if (!((*(Pad *)&player_pads).held & 0xF0)) {
-        if ((*(Pad *)&player_pads).held & 0x200)
+    if (!(player_pads[0].held & 0xF0)) {
+        if (player_pads[0].held & 0x200)
             scroll_test_y++;
-        if ((*(Pad *)&player_pads).held & 0x100)
+        if (player_pads[0].held & 0x100)
             scroll_test_y--;
-        if ((*(Pad *)&player_pads).held & 0x800)
+        if (player_pads[0].held & 0x800)
             scroll_test_x++;
-        if ((*(Pad *)&player_pads).held & 0x400)
+        if (player_pads[0].held & 0x400)
             scroll_test_x--;
     }
     n = *CROM_PICTURE_COUNT;
-    if ((*(Pad *)&player_pads).held & 0x20) {
-        if ((*(Pad *)&player_pads).repeated & 0xF00) {
-            if ((*(Pad *)&player_pads).repeated & 0x200)
+    if (player_pads[0].held & 0x20) {
+        if (player_pads[0].repeated & 0xF00) {
+            if (player_pads[0].repeated & 0x200)
                 scroll_test_no += 10;
-            if ((*(Pad *)&player_pads).repeated & 0x100)
+            if (player_pads[0].repeated & 0x100)
                 scroll_test_no -= 10;
-            if ((*(Pad *)&player_pads).repeated & 0x800)
+            if (player_pads[0].repeated & 0x800)
                 scroll_test_no--;
-            if ((*(Pad *)&player_pads).repeated & 0x400)
+            if (player_pads[0].repeated & 0x400)
                 scroll_test_no++;
             if (scroll_test_no >= n)
                 scroll_test_no = 0;
@@ -501,7 +501,7 @@ void stage_test_restore_light(void)
 /* One frame of the window STAGE_TEST: takes over another stage or another light. */
 void stage_test_step(void)
 {
-    ((void (*)(unsigned short, unsigned short, int))set_light_angles)(light_xang, light_yang, 0);
+    set_light_angles(light_xang, light_yang, 0);
     pmg_flags |= light_changed_flags;
     stage_test_change();
     draw_light_arrow();
@@ -521,8 +521,9 @@ void stage_test2_step(void)
     stage_test_step();
 }
 
-/* Sets the direction of the light by two angles. */
-void set_light_angles(short a, short b)
+/* Sets the direction of the light by two angles. Every caller passes a third number, which is not
+   used. */
+void set_light_angles(short a, short b, int c)
 {
     float out[3];
 
@@ -676,41 +677,41 @@ void mot_test_clear(MotionTest *p)
 /* Window MOT_TEST, kind 0 (each alone): the place of player 0. */
 void mot_test_place_0(void)
 {
-    ((void (*)(int, int, float))mot_test_place)(player0_ptr, 0x4000, -1.0f);
+    mot_test_place(player0_ptr, -1.0f, 0x4000);
 }
 
 /* Window MOT_TEST, kind 0 (each alone): the place of player 1. */
 void mot_test_place_1(void)
 {
-    ((void (*)(int, int, float))mot_test_place)(player1_ptr, -16384, 1.0f);
+    mot_test_place(player1_ptr, 1.0f, -16384);
 }
 
 /* Window MOT_TEST, kind 1 (face to face): the place of player 0. */
 void mot_test_face_0(void)
 {
-    mot_test_place(-mot_test_dist, player0_ptr, 0x4000);
+    mot_test_place(player0_ptr, -mot_test_dist, 0x4000);
 }
 
 /* Window MOT_TEST, kind 1 (face to face): the place of player 1. */
 void mot_test_face_1(void)
 {
-    ((void (*)(void *, float, int))mot_test_place)(player1_ptr, mot_test_dist, -0x4000);
+    mot_test_place(player1_ptr, mot_test_dist, -0x4000);
 }
 
 /* Window MOT_TEST, kind 2 (one behind the other): the place of player 0. */
 void mot_test_behind_0(void)
 {
-    mot_test_place(-mot_test_dist, player0_ptr, 0x4000);
+    mot_test_place(player0_ptr, -mot_test_dist, 0x4000);
 }
 
 /* Window MOT_TEST, kind 2 (one behind the other): the place of player 1. */
 void mot_test_behind_1(void)
 {
-    ((void (*)(int, float, int))mot_test_place)(player1_ptr, mot_test_dist, 0x4000);
+    mot_test_place(player1_ptr, mot_test_dist, 0x4000);
 }
 
 /* Puts a fighter at x with the angle y. */
-void mot_test_place(float x, Player *o, short y)
+void mot_test_place(Player *o, float x, short y)
 {
     g = o;
     g->pos.x = x;

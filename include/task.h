@@ -57,15 +57,4 @@ typedef struct {
     char *name;                         /* 0x14 */
 } TaskSetup;                            /* 0x18 */
 
-/* A value for each of the two players. */
-typedef struct BytePair {
-    unsigned char p1;                   /* 0x0 */
-    unsigned char p2;                   /* 0x1 */
-} BytePair;                             /* 0x2 */
-
-typedef struct IntPair {
-    int p1;                             /* 0x0 */
-    int p2;                             /* 0x4 */
-} IntPair;                              /* 0x8 */
-
 #endif

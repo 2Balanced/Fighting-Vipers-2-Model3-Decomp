@@ -26,7 +26,7 @@ extern Area western_breakables[], ac_carrier_breakables[], hangar_obstacles[], m
 extern Area store_breakables[], hangar_breakables[], room_00_obstacles[], museum_breakables[];
 extern AreaList obstacle_lists[], breakable_lists[];
 extern float cloth_memory[2][4][0x2000], stage_gravity, cloth_more_stiffness, cloth_more_damping;
-extern float cloth_more_weight, cloth_more_reach, cloth_forces[], cloth_speeds[];
+extern float cloth_more_weight, cloth_more_reach, cloth_forces[2][4096], cloth_speeds[2][4096];
 extern unsigned char country;
 extern int win_streak, *replay_ptr, debug_switches, *player0_ptr, player1_ptr;
 extern short emi_texture_steps[];
@@ -65,7 +65,7 @@ void player_draw_sanman_cloth(Player *);
 void cloth_reset(Player *, RamObject *, Swing *);
 int cloth_out_of_body(Player *, float, float, float, Solid *, Vec3 *);
 int push_out_of_capsule(Shape *, Vec3 *, float, float, float, float, float);
-void cloth_clear(Player *info, RamObject *data);
+void cloth_clear(Player *info, RamObject *data, Swing *c);
 void cloth_step(Player *p, RamObject *s, Swing *c);
 void draw_cloth_shapes(char *arg);
 void draw_shape_ball(Shape *s);
@@ -75,10 +75,10 @@ void draw_shape_cylinder_z(Shape *s);
 float keep_within(float *out, float x, float y, float z, float cx, float cy, float cz, float r);
 void player_load_cloth(Player *p);
 void player_move_cloth(Player *p);
-int push_out_of_ball(Shape *s, Vec3 *v);
-int push_out_of_cylinder_x(Shape *a, Vec3 *b);
-int push_out_of_cylinder_y(Shape *a, Vec3 *b);
-int push_out_of_cylinder_z(Shape *a, Vec3 *b);
+int push_out_of_ball(float x, float y, float z, Shape *s, Vec3 *v);
+int push_out_of_cylinder_x(float x, float y, float z, Shape *a, Vec3 *b);
+int push_out_of_cylinder_y(float x, float y, float z, Shape *a, Vec3 *b);
+int push_out_of_cylinder_z(float x, float y, float z, Shape *a, Vec3 *b);
 
 /* The names of the shapes, which nothing uses. */
 char *cloth_shape_names[] = {"ball", "xy", "yz", "xz"};
@@ -110,7 +110,7 @@ void player_load_cloth(Player *p)
     switch (p->chara) {
     case 1:
         ramobj_load(&cloth_objects[no][0], 0x4FB, cloth_memory[no][0]);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], bahn_cloth);
+        cloth_clear(p, &cloth_objects[no][0], bahn_cloth);
         ramobj_load(&cloth_objects[no][1], 0x14B1, cloth_memory[no][2]);
         cloth_objects[no][1].points = cloth_objects[no][0].points;
         break;
@@ -118,9 +118,9 @@ void player_load_cloth(Player *p)
         ramobj_load(&cloth_objects[no][0], 0x502, cloth_memory[no][0]);
         ramobj_load(&cloth_objects[no][1], 0x503, cloth_memory[no][1]);
         ramobj_load(&cloth_objects[no][2], 0x504, cloth_memory[no][2]);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], raxel_cloth_0);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][1], raxel_cloth_1);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][2], raxel_cloth_2);
+        cloth_clear(p, &cloth_objects[no][0], raxel_cloth_0);
+        cloth_clear(p, &cloth_objects[no][1], raxel_cloth_1);
+        cloth_clear(p, &cloth_objects[no][2], raxel_cloth_2);
         break;
     case 11:
         b = ramobj_load(&cloth_objects[no][0], 0x50D, cloth_memory[no][0]);
@@ -132,9 +132,9 @@ void player_load_cloth(Player *p)
         b = ramobj_load(&cloth_objects[no][6], 0x508, b);
         b = ramobj_load(&cloth_objects[no][7], 0x50B, b);
         ramobj_load(&cloth_objects[no][8], 0x507, b);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], emi_cloth_0);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][1], emi_cloth_1);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][2], emi_cloth_2);
+        cloth_clear(p, &cloth_objects[no][0], emi_cloth_0);
+        cloth_clear(p, &cloth_objects[no][1], emi_cloth_1);
+        cloth_clear(p, &cloth_objects[no][2], emi_cloth_2);
         j = country == 0 ? 0x2D : 0x1B;
         for (i = 3; i < 9; i++) {
             cloth_objects[no][i].kind = 3;
@@ -146,12 +146,12 @@ void player_load_cloth(Player *p)
     case 3:
         ramobj_load(&cloth_objects[no][0], 0x56C, cloth_memory[no][0]);
         ramobj_load(&cloth_objects[no][1], 0x5AC, cloth_memory[no][2]);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], tokio_cloth_0);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][1], tokio_cloth_1);
+        cloth_clear(p, &cloth_objects[no][0], tokio_cloth_0);
+        cloth_clear(p, &cloth_objects[no][1], tokio_cloth_1);
         break;
     case 0:
         ramobj_load(&cloth_objects[no][0], 0x512, cloth_memory[no][0]);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], grace_cloth);
+        cloth_clear(p, &cloth_objects[no][0], grace_cloth);
         break;
     case 6:
         if ((p->armor_flag & 8) && win_streak > 0x1D) {
@@ -160,8 +160,8 @@ void player_load_cloth(Player *p)
         } else {
         ramobj_load(&cloth_objects[no][0], 0x525, cloth_memory[no][0]);
         ramobj_load(&cloth_objects[no][1], 0x14AD, cloth_memory[no][2]);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][0], honey_cloth_0);
-        ((void (*)(Player *, RamObject *, void *))cloth_clear)(p, &cloth_objects[no][1], honey_cloth_1);
+        cloth_clear(p, &cloth_objects[no][0], honey_cloth_0);
+        cloth_clear(p, &cloth_objects[no][1], honey_cloth_1);
         }
         break;
     case 4:
@@ -184,15 +184,15 @@ void player_load_cloth(Player *p)
     mtx_pop();
 }
 
-/* Empties one piece of cloth. */
-void cloth_clear(Player *info, RamObject *data)
+/* Empties one piece of cloth. Its table c is passed and not used. */
+void cloth_clear(Player *info, RamObject *data, Swing *c)
 {
     float *a, *b, *s, *d;
     int val = info->no;
     int i;
 
-    a = cloth_speeds + val * 4096;
-    b = cloth_forces + val * 4096;
+    a = cloth_speeds[val];
+    b = cloth_forces[val];
     s = data->source;
     d = data->points;
     for (i = 0; i < data->count * 3; i++) {
@@ -316,8 +316,8 @@ void cloth_step(Player *p, RamObject *s, Swing *c)
     mtx_push();
     mt = p->mtx[0];
     mtx_load(mt[c->bone]);
-    vel = ((float (*)[0x1000])&cloth_speeds)[no];
-    force = ((float (*)[0x1000])&cloth_forces)[no];
+    vel = cloth_speeds[no];
+    force = cloth_forces[no];
     n = s->columns;
     m = s->rows;
     src = s->source;
@@ -479,20 +479,16 @@ int cloth_out_of_body(Player *p, float x, float y, float z, Solid *s, Vec3 *v)
         mtx_load(m[s->bone]);
         switch (s->kind) {
         case 0:
-            n += ((int (*)(float, float, float, void *, Vec3 *))push_out_of_ball)(v->x, v->y, v->z,
-                &s->shape, v);
+            n += push_out_of_ball(v->x, v->y, v->z, &s->shape, v);
             break;
         case 1:
-            n += ((int (*)(float, float, float, void *, Vec3 *))push_out_of_cylinder_z)(v->x, v->y, v->z,
-                &s->shape, v);
+            n += push_out_of_cylinder_z(v->x, v->y, v->z, &s->shape, v);
             break;
         case 2:
-            n += ((int (*)(float, float, float, void *, Vec3 *))push_out_of_cylinder_x)(v->x, v->y, v->z,
-                &s->shape, v);
+            n += push_out_of_cylinder_x(v->x, v->y, v->z, &s->shape, v);
             break;
         case 3:
-            n += ((int (*)(float, float, float, void *, Vec3 *))push_out_of_cylinder_y)(v->x, v->y, v->z,
-                &s->shape, v);
+            n += push_out_of_cylinder_y(v->x, v->y, v->z, &s->shape, v);
             break;
         }
     }
@@ -500,10 +496,12 @@ int cloth_out_of_body(Player *p, float x, float y, float z, Solid *s, Vec3 *v)
     return n;
 }
 
-/* Moves a point out of a ball. Returns whether it was inside. */
-int push_out_of_ball(Shape *s, Vec3 *v)
+/* Moves a point out of a ball. Returns whether it was inside. The point comes twice, as three
+   numbers and as v; the numbers are read anew from v once it is in the ball's own space. The three
+   for the cylinders take the same and do not use the numbers at all. */
+int push_out_of_ball(float x, float y, float z, Shape *s, Vec3 *v)
 {
-    float x, y, z, dx, dy, dz, d2, r, k;
+    float dx, dy, dz, d2, r, k;
     int hit;
     Vec3 unused;                    /* only its place in the frame is left */
 
@@ -529,7 +527,7 @@ int push_out_of_ball(Shape *s, Vec3 *v)
 }
 
 /* Moves a point out of a cylinder along z. */
-int push_out_of_cylinder_z(Shape *a, Vec3 *b)
+int push_out_of_cylinder_z(float x, float y, float z, Shape *a, Vec3 *b)
 {
     int n;
 
@@ -540,7 +538,7 @@ int push_out_of_cylinder_z(Shape *a, Vec3 *b)
 }
 
 /* Moves a point out of a cylinder along x. */
-int push_out_of_cylinder_x(Shape *a, Vec3 *b)
+int push_out_of_cylinder_x(float x, float y, float z, Shape *a, Vec3 *b)
 {
     int n;
 
@@ -551,7 +549,7 @@ int push_out_of_cylinder_x(Shape *a, Vec3 *b)
 }
 
 /* Moves a point out of a cylinder along y. */
-int push_out_of_cylinder_y(Shape *a, Vec3 *b)
+int push_out_of_cylinder_y(float x, float y, float z, Shape *a, Vec3 *b)
 {
     int result;
 
@@ -709,19 +707,15 @@ void player_draw_cloth(void)
 /* SANMAN's two pieces, which follow two bones. */
 void player_draw_sanman_cloth(Player *o)
 {
-    int i = o->no * 0xA00;
-    char *q;
-    char *p;
+    int i = o->no;
 
     mtx_push();
     mtx_load((char *)o + 0x63C8);
-    mtx_store(((char *)&cloth_objects) + 0x58 + i);
-    ramobj_add(((char *)&cloth_objects) + o->no * 0xA00);
+    mtx_store(cloth_objects[i][0].mtx);
+    ramobj_add(&cloth_objects[o->no][0]);
     mtx_load((char *)o + 0x6368);
-    q = ((char *)&cloth_objects) + 0xA0;
-    p = q + i;
-    mtx_store(p + 0x58);
-    ramobj_add(q + o->no * 0xA00);
+    mtx_store(cloth_objects[i][1].mtx);
+    ramobj_add(&cloth_objects[o->no][1]);
     mtx_pop();
 }
 
@@ -921,14 +915,16 @@ void draw_cloth_shapes(char *arg)
 /* Draws the ball that stands for a part of the body. */
 void draw_shape_ball(Shape *s)
 {
-    ((void (*)(Shape *))mtx_push)(s);
+    mtx_push();
     mtx_translate(s->x, s->y, s->z);
     mtx_scale(s->r, s->r, s->r);
     pmg_draw_model(0x12D5);
     mtx_pop();
 }
 
-/* Draws the cylinder along x that stands for a part of the body. */
+/* Draws the cylinder along x that stands for a part of the body. The length is in the first number
+   register when mtx_push is called, as if it were passed; nowhere else does mtx_push get anything, so
+   the call says it with a cast. */
 void draw_shape_cylinder_x(Shape *s)
 {
     float v[4];

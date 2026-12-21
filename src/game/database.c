@@ -175,7 +175,7 @@ int b;
 /* Loads a list of textures of kind 0. Nothing calls it. */
 void load_texture_list_0(void *p)
 {
-    ((void (*)(void *))real3d_loading_on)(p);
+    real3d_loading_on();
     load_texture_list(p, 0);
     real3d_loading_off();
 }

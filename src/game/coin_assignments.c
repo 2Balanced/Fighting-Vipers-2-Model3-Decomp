@@ -12,16 +12,12 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-typedef struct {
-    char to_start, to_continue;
-} Credits;
-
 extern unsigned char D_580D79, bonus_adder, D_580D7F, sub_mode_request, coin_manual_page, coin_setting_no;
 extern unsigned char credit_to_continue, credit_to_start;
 extern int buttons_pressed;
 extern signed char bonus_adder_man, chute1_coin_rate_man, chute2_coin_rate_man, chute_type;
 extern signed char coin_credit_pair, coin_menu_cursor, coin_to_credit_man;
-extern char bookkeep_assignment[];
+extern Settings bookkeep_assignment;
 extern short text_layer[];
 
 extern void clear_text_layer(void);
@@ -219,38 +215,38 @@ char *coin_rate_texts[10] = {
 void coin_settings_load(void)
 {
     coin_menu_cursor = 4;
-    chute_type = bookkeep_assignment[4];
-    coin_credit_pair = bookkeep_assignment[9];
-    credit_to_start = bookkeep_assignment[5];
-    credit_to_continue = bookkeep_assignment[7];
-    coin_manual_page = bookkeep_assignment[0xA];
-    coin_setting_no = bookkeep_assignment[0xB];
-    D_580D79 = bookkeep_assignment[0xD];
-    D_580D7F = bookkeep_assignment[0xE];
-    bonus_adder = bookkeep_assignment[0xF];
-    coin_to_credit_man = bookkeep_assignment[0x10];
-    chute1_coin_rate_man = bookkeep_assignment[0x11];
-    chute2_coin_rate_man = bookkeep_assignment[0x12];
-    bonus_adder_man = bookkeep_assignment[0x13];
+    chute_type = bookkeep_assignment.chute_type;
+    coin_credit_pair = bookkeep_assignment.credit_pair;
+    credit_to_start = bookkeep_assignment.credit_to_start;
+    credit_to_continue = bookkeep_assignment.credit_to_continue;
+    coin_manual_page = bookkeep_assignment.manual_page;
+    coin_setting_no = bookkeep_assignment.setting_no;
+    D_580D79 = bookkeep_assignment.bD;
+    D_580D7F = bookkeep_assignment.bE;
+    bonus_adder = bookkeep_assignment.bonus_adder;
+    coin_to_credit_man = bookkeep_assignment.coin_to_credit_man;
+    chute1_coin_rate_man = bookkeep_assignment.chute1_coin_rate_man;
+    chute2_coin_rate_man = bookkeep_assignment.chute2_coin_rate_man;
+    bonus_adder_man = bookkeep_assignment.bonus_adder_man;
 }
 
 /* Puts the coin settings back into the saved options and leaves the page. */
 void coin_settings_save(void)
 {
     sub_mode_request = 0;
-    (*(Settings *)&bookkeep_assignment).chute_type = chute_type;
-    (*(Settings *)&bookkeep_assignment).credit_pair = coin_credit_pair;
-    (*(Settings *)&bookkeep_assignment).credit_to_start = credit_to_start;
-    (*(Settings *)&bookkeep_assignment).credit_to_continue = credit_to_continue;
-    (*(Settings *)&bookkeep_assignment).manual_page = coin_manual_page;
-    (*(Settings *)&bookkeep_assignment).setting_no = coin_setting_no;
-    (*(Settings *)&bookkeep_assignment).bD = D_580D79;
-    (*(Settings *)&bookkeep_assignment).bE = D_580D7F;
-    (*(Settings *)&bookkeep_assignment).bonus_adder = bonus_adder;
-    (*(Settings *)&bookkeep_assignment).coin_to_credit_man = coin_to_credit_man;
-    (*(Settings *)&bookkeep_assignment).chute1_coin_rate_man = chute1_coin_rate_man;
-    (*(Settings *)&bookkeep_assignment).chute2_coin_rate_man = chute2_coin_rate_man;
-    (*(Settings *)&bookkeep_assignment).bonus_adder_man = bonus_adder_man;
+    bookkeep_assignment.chute_type = chute_type;
+    bookkeep_assignment.credit_pair = coin_credit_pair;
+    bookkeep_assignment.credit_to_start = credit_to_start;
+    bookkeep_assignment.credit_to_continue = credit_to_continue;
+    bookkeep_assignment.manual_page = coin_manual_page;
+    bookkeep_assignment.setting_no = coin_setting_no;
+    bookkeep_assignment.bD = D_580D79;
+    bookkeep_assignment.bE = D_580D7F;
+    bookkeep_assignment.bonus_adder = bonus_adder;
+    bookkeep_assignment.coin_to_credit_man = coin_to_credit_man;
+    bookkeep_assignment.chute1_coin_rate_man = chute1_coin_rate_man;
+    bookkeep_assignment.chute2_coin_rate_man = chute2_coin_rate_man;
+    bookkeep_assignment.bonus_adder_man = bonus_adder_man;
     save_bookkeep_assignment();
 }
 
@@ -392,8 +388,8 @@ void change_credits_to_start(signed char a, signed char *p)
         *p = 10;
     else if (*p > 10)
         *p = 0;
-    credit_to_start = ((Credits *)&credit_pairs)[*p].to_start;
-    credit_to_continue = ((Credits *)&credit_pairs)[*p].to_continue;
+    credit_to_start = credit_pairs[*p][0];
+    credit_to_continue = credit_pairs[*p][1];
 }
 
 /* COIN/CREDIT SETTING: 1 to 27, with individual chutes to 15. The limit is an if statement: the

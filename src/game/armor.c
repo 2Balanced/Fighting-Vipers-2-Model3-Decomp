@@ -63,7 +63,7 @@ void armor_piece_turn(ArmorPiece *);
 void armor_piece_start(ArmorPiece *);
 void armor_load_mirror_piece(void);
 void armor_clear_pieces(signed char n, ArmorPiece *p, int *src);
-void armor_piece_matrix(ArmorPiece *p);
+void armor_piece_matrix(ArmorPiece *p, int n);
 void armor_piece_push(ArmorPiece *p, Player *q);
 
 /* How armour comes off
@@ -370,7 +370,7 @@ void armor_pieces_step(void)
             armor_piece_meet_fighters(p);
             armor_piece_move(p);
             armor_piece_turn(p);
-            ((void (*)(ArmorPiece *, signed char))armor_piece_matrix)(p, count);
+            armor_piece_matrix(p, count);
             count++;
         }
         p++;
@@ -725,8 +725,8 @@ void armor_piece_turn(ArmorPiece *p)
     p->zang = z;
 }
 
-/* Works out the matrix of a piece. */
-void armor_piece_matrix(ArmorPiece *p)
+/* Works out the matrix of a piece. Its number n is passed and not used. */
+void armor_piece_matrix(ArmorPiece *p, int n)
 {
     mtx_push();
     mtx_identity();

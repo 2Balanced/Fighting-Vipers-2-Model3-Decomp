@@ -133,7 +133,7 @@ void texture_load(int n, int m, int *p, int f)
     q = &CROM_TEXTURES[CROM_TEXTURE_SETS[n * 2]];
     k = CROM_TEXTURE_SETS[n * 2 + 1];
     if (*q == 0x90000000) {
-        ((void (*)(int *, int))texture_send_list)(q, k);
+        texture_send_list(q);
         return;
     }
     i = texture_queues[f].head;
@@ -533,12 +533,13 @@ void send_models(short *p)
     crom_bank(3);
 }
 
-/* Sends model n to the graphics board: its nodes, then its polygons. */
+/* Sends model n to the graphics board: its nodes, then its polygons. The place of the polygons is
+   read as the second of two words by the number doubled, not as a part of the record. */
 void send_model(int n)
 {
     int cnt, src, dst, pos, k;
 
-    cnt = ((int *)&CROM_MODEL_DATA)[n * 2];
+    cnt = (CROM_MODEL_DATA + n)->size;
     if (cnt != 0) {
         pos = polygon_ram_next;
         dst = ((model_addresses[n] & 0xFFFFFF) << 2) | 0x8C000000;

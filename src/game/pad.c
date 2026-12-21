@@ -10,7 +10,7 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-extern unsigned char pad_repeat_1[], pad_repeat_2[];
+extern PadRepeat pad_repeat_1, pad_repeat_2;
 extern Pad player_pads[];
 
 void pad_repeat(PadRepeat *p, unsigned int *out, unsigned int press, unsigned int hold);
@@ -22,17 +22,17 @@ void pads_init(void)
     int i;
 
     for (i = 0; i < 10; i++) {
-        (*(PadRepeat *)&pad_repeat_1).wait[i] = 0;
-        (*(PadRepeat *)&pad_repeat_1).count[i] = 0;
+        pad_repeat_1.wait[i] = 0;
+        pad_repeat_1.count[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        (*(PadRepeat *)&pad_repeat_2).wait[i] = 0;
-        (*(PadRepeat *)&pad_repeat_2).count[i] = 0;
+        pad_repeat_2.wait[i] = 0;
+        pad_repeat_2.count[i] = 0;
     }
-    (*(PadRepeat *)&pad_repeat_1).delay = 0x18;
-    (*(PadRepeat *)&pad_repeat_2).delay = 0x18;
-    (*(PadRepeat *)&pad_repeat_1).rate = 8;
-    (*(PadRepeat *)&pad_repeat_2).rate = 8;
+    pad_repeat_1.delay = 0x18;
+    pad_repeat_2.delay = 0x18;
+    pad_repeat_1.rate = 8;
+    pad_repeat_2.rate = 8;
     p = &player_pads;
     p->repeated = 0;
     p[1].repeated = 0;
@@ -41,14 +41,11 @@ void pads_init(void)
 /* Sets after how many frames (a) and how often (b) a held button repeats. */
 void pads_set_repeat(int a, int b)
 {
-    unsigned char *p = &pad_repeat_1;
-    unsigned char *q = &pad_repeat_2;
-
     pads_init();
-    p[0] = a;
-    q[0] = a;
-    p[1] = b;
-    q[1] = b;
+    pad_repeat_1.delay = a;
+    pad_repeat_2.delay = a;
+    pad_repeat_1.rate = b;
+    pad_repeat_2.rate = b;
 }
 
 /* Adds the repeats of held buttons for both players. */
@@ -56,8 +53,8 @@ void pads_step(void)
 {
     player_pads[0].repeated = 0;
     player_pads[1].repeated = 0;
-    pad_repeat(pad_repeat_1, &player_pads[0].repeated, player_pads[0].pressed, player_pads[0].held);
-    pad_repeat(pad_repeat_2, &player_pads[1].repeated, player_pads[1].pressed, player_pads[1].held);
+    pad_repeat(&pad_repeat_1, &player_pads[0].repeated, player_pads[0].pressed, player_pads[0].held);
+    pad_repeat(&pad_repeat_2, &player_pads[1].repeated, player_pads[1].pressed, player_pads[1].held);
 }
 
 /* The ten buttons that repeat while they are held. */

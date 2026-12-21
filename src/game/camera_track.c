@@ -97,7 +97,7 @@ float curve_value_linear(Key *p, int n, float t)
             break;
         }
     }
-    return ((float (*)(Key *, int))curve_pick_linear)(p, result);
+    return curve_pick_linear(p, result, t);
 }
 
 /* The value of a curve before its first key (mode 1), after its last one (3), or between two on a
@@ -113,7 +113,7 @@ float curve_pick_linear(Key *p, int sel, float x)
         r = p->v;
         break;
     case 2:
-        r = ((float (*)(float))curve_line)(x);
+        r = curve_line(p, x);
         break;
     }
     return r;

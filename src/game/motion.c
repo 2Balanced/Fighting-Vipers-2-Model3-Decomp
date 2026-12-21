@@ -1640,7 +1640,7 @@ void object_make_pose(Object *p)
 {
     float f;
 
-    ((void (*)(Object *))mtx_push)(p);
+    mtx_push();
     object_set_matrices(p);
     f = p->frame;
     object_animate((int)p->nodes, (int)p->joints, f * 0.03333333333333333);
@@ -1691,7 +1691,7 @@ void motion_unpack_keys(int a, int b, int c, MotionData *s)
     unpack_kinds = (int)s->kinds;
     unpack_values = (int)s->values;
     unpack_frames = v;
-    ((void (*)(int, int, int, MotionData *))motion_unpack_bones)(a, b, c, s);
+    motion_unpack_bones(a, b, c);
 }
 
 /* Builds n bones from their description; base is the number of the first. */
@@ -2097,7 +2097,7 @@ void player_make_stances(void)
 void make_stance(short a, char *b)
 {
     motion_unpack(a);
-    ((void (*)(int, float, char *))skeleton_animate)((int)g->nodes, 0.033333335f, tokio_joints);
+    skeleton_animate((int)g->nodes, tokio_joints, 0.033333335f);
     skeleton_matrices((int)g->nodes, (int)g->joints);
     copy_pose(g->mtx[0], b);
 }

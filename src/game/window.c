@@ -17,7 +17,8 @@ extern Window *windows[];
 extern Pad player_pads[];
 extern int windows_open, window_front_no, window_top_no, int_step, task_count;
 extern char window_title[], prj29p_fv2_03_27_00_59_text[];
-extern unsigned int debug_switches, window_count;
+extern unsigned int debug_switches;
+extern int window_count;
 extern KeyCall window_pick_keys[], window_line_keys[], window_move_keys[], window_value_keys[];
 extern float float_step;
 extern Task *task_works[][6];
@@ -150,7 +151,7 @@ int windows_unused_word = 0;
 /* Closes all debug windows and opens the main menu. */
 void windows_init(void)
 {
-    int i;
+    unsigned int i;
 
     store_motion_names();
     pads_init();
@@ -187,7 +188,7 @@ void windows_draw(void)
     unsigned int i, j, k;
     Window *o;
 
-    if ((*(int *)&windows_visible) != 0) {
+    if (windows_visible[0] != 0) {
         sprintf(window_title, "%s.%s", main_mode_name, sub_mode_name);
         k = windows_count_open();
         for (i = 1; i <= k; i++) {
@@ -216,9 +217,9 @@ void windows_check_switches(void)
     else
         windows_active = 0;
     if ((board_switches & 0xC0) == 0xC0)
-        (*(int *)&windows_visible) = 1;
+        windows_visible[0] = 1;
     else
-        (*(int *)&windows_visible) = 0;
+        windows_visible[0] = 0;
 }
 
 /* Calls the front window's routine. */
@@ -568,7 +569,9 @@ int window_double_press(unsigned int a, unsigned int b, int *state, unsigned int
     return 0;
 }
 
-/* Closes the front window, unless it is the main menu; the next one in the pile comes to the front. */
+/* Closes the front window, unless it is the main menu; the next one in the pile comes to the front.
+   clear_text_layer is called without the number that the four functions above pass (its own code
+   takes none), so the call says it with a cast. */
 void window_close_front(void)
 {
     int i;
@@ -582,7 +585,7 @@ void window_close_front(void)
         o->order = 0;
         if (o->closed)
             o = o->closed(o);
-        i = ((int (*)(Window *))window_get_top)(o);
+        i = window_get_top();
         if (i != -1)
         {
             o = windows[i];
@@ -629,7 +632,7 @@ int window_get_front(void)
 {
     int i;
 
-    for (i = 0; i < ((int)window_count); i++)
+    for (i = 0; i < window_count; i++)
         if (windows[i]->state == 2)
             return i;
     return -1;
@@ -642,7 +645,7 @@ int window_get_top(void)
     int best = 0;
     int idx = 0;
 
-    for (i = 0; i < ((int)window_count); i++)
+    for (i = 0; i < window_count; i++)
         if (best < windows[i]->order) {
             best = windows[i]->order;
             idx = i;

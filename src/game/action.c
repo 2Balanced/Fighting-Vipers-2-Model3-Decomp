@@ -274,10 +274,10 @@ void start_action(void)
     g->action.w = g->command.w;
 }
 
-/* Starts an action with a move at once; r3 has its number. */
-void start_action_with_move(void)
+/* Starts an action with the move n at once. */
+void start_action_with_move(unsigned short n)
 {
-    ((void (*)(void))set_motion)();
+    set_motion(n);
     g->action.w = g->command.w;
 }
 
@@ -312,14 +312,14 @@ void start_step_back(void)
         return;
     v = g->moves->walk_step_b;
     g->step_back_wait = 0x1e;
-    ((void (*)(unsigned short))start_action_with_move)(v);
+    start_action_with_move(v);
 }
 
 /* Start of action 19 (SY_HIKU), a step back while crouching: not again within 30 frames. */
 void start_crouch_step_back(void)
 {
     if (g->command.b[0] != g->action.b[0] && g->step_back_wait == 0) {
-        ((void (*)(unsigned short))start_action_with_move)(g->moves->crouch_step_b);
+        start_action_with_move(g->moves->crouch_step_b);
         g->step_back_wait = 0x1e;
     }
 }
@@ -328,7 +328,7 @@ void start_crouch_step_back(void)
 void start_crouch_step_in(void)
 {
     if (g->command.b[0] != g->action.b[0])
-        ((void (*)(short))start_action_with_move)(g->moves->crouch_step_f);
+        start_action_with_move(g->moves->crouch_step_f);
 }
 
 /* Start of action 24 (YOKE), unless the number of the attack dodged last equals the fighter's own

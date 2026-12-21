@@ -55,13 +55,11 @@ float ground_depths[27] = {0, 0.2, 0, 0.25, 0, 1.0, 1.0, 0.2, 1.0, 50.0, 0, 0, 1
 void draw_ground(void)
 {
     if (ground_layer_1[stage_no].size > 0.1) {
-        ((void (*)(int, char *, float, float))ground_find_visible)(6, ground_clip_1,
-            ground_layer_1[stage_no].size, ground_layer_1[stage_no].margin);
+        ground_find_visible(ground_layer_1[stage_no].size, ground_layer_1[stage_no].margin, 6, ground_clip_1);
         ground_draw_visible((int)ground_layer_1[stage_no].models, ground_clip_1);
     }
     if (ground_layer_2[stage_no].size > 0.1) {
-        ((void (*)(int, char *, float, float))ground_find_visible)(6, ground_clip_2,
-            ground_layer_2[stage_no].size, ground_layer_2[stage_no].margin);
+        ground_find_visible(ground_layer_2[stage_no].size, ground_layer_2[stage_no].margin, 6, ground_clip_2);
         ground_draw_visible((int)ground_layer_2[stage_no].models, ground_clip_2);
     }
 }

@@ -429,7 +429,7 @@ void arena_show_all_walls(void)
         all_walls_shown = 1;
         break;
     case 6: case 7: case 8:
-        if (round_no == 1 && ((unsigned char *)camera_ptr)[0xE2] == 3)
+        if (round_no == 1 && camera_ptr->cam_mode == 3)
             all_walls_shown = 1;
         break;
     }

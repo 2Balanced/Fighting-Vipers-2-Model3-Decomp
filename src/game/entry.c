@@ -133,11 +133,11 @@ void entry_step(void)
         if (cur->no == 0) {
             g = player0_ptr;
             g2 = player1_ptr;
-            p = &((int *)&player_pads)[0];
+            p = &player_pads[0].held;
         } else {
             g = player1_ptr;
             g2 = player0_ptr;
-            p = &((int *)&player_pads)[4];
+            p = &player_pads[1].held;
         }
         if (!(cur->flag & 0x20)) {
             if (entry_timer > 0x5F)
@@ -446,19 +446,19 @@ void entry_show_fighters(int sel)
     tbl[0] = player0_ptr;
     tbl[1] = player1_ptr;
     sound_play_game(0xA02C0D);
-    if ((sel & 1) || ((unsigned char)entry_cursors[0]) != ((unsigned char)entry_last_cursors[0])) {
+    if ((sel & 1) || entry_cursors[0] != entry_last_cursors[0]) {
         g = player0_ptr;
         p = g;
-        p->chara = fighter_at_cursor(((unsigned char)entry_cursors[0]));
+        p->chara = fighter_at_cursor(entry_cursors[0]);
         p->color = entry_costumes[0];
         player_reset_armor();
         p->flag &= ~1;
         player_load_textures(0);
     }
-    if ((sel & 2) || ((unsigned char)entry_cursors[1]) != ((unsigned char)entry_last_cursors[1])) {
+    if ((sel & 2) || entry_cursors[1] != entry_last_cursors[1]) {
         g = player1_ptr;
         p = g;
-        p->chara = fighter_at_cursor(((unsigned char)entry_cursors[1]));
+        p->chara = fighter_at_cursor(entry_cursors[1]);
         p->color = entry_costumes[1];
         player_reset_armor();
         p->flag &= ~1;
@@ -477,8 +477,8 @@ void entry_end(void)
     pads_set_repeat(0x18, 1);
     task_stop(player0_ptr);
     task_stop(player1_ptr);
-    (*(IntPair *)&entry_decide_times).p2 = 0;
-    (*(IntPair *)&entry_decide_times).p1 = 0;
+    entry_decide_times[1] = 0;
+    entry_decide_times[0] = 0;
     zero = 0;
     entry_players = zero;
     clear_layers_0_1();
@@ -497,7 +497,7 @@ void draw_select(void)
     unsigned int t;
     unsigned short hi, lo;
 
-    if ((*(*(int **)&entry1_ptr) | *((int *)entry2_ptr)) & 1) {
+    if ((entry1_ptr->flag | entry2_ptr->flag) & 1) {
         view_set_priority(3);
         pmg_new_node();
         mtx_push();
@@ -556,32 +556,33 @@ signed char fighter_at_cursor(signed char i)
             p->pos.y -= 0.5; \
             if (p->pos.y <= p->ypos_adjust + 0.0) \
                 p->pos.y = p->ypos_adjust + 0.0; \
-        } else if ((entry_players & (1 << n)) || (*((int **)&entry1_ptr)[n] & 2)) { \
+        } else if ((entry_players & (1 << n)) || ((&entry1_ptr)[n]->flag & 2)) { \
             player_place(n, select_x[n], 8.0f, -1.5f, select_yang[n]); \
             return; \
         } \
     } else \
         p->flag &= ~1;
-/* The fighters chosen come down to the ground as soon as they are loaded. */
+/* The fighters chosen come down to the ground as soon as they are loaded. The two fighters and the
+   two entries are reached as lists of two here, by a number from the first of each pair. */
 void entry_land_fighters(void)
 {
     Player *p;
 
-    p = ((Player **)&player0_ptr)[0];
+    p = (&player0_ptr)[0];
     SIDE(0, p)
-    p = ((Player **)&player0_ptr)[1];
+    p = (&player0_ptr)[1];
     SIDE(1, p)
 }
 
 /* Notes who plays: 1 the first player, 2 the second, 3 both. */
 void note_who_plays(void)
 {
-    int v = *(*(int **)&entry1_ptr);
+    int v = entry1_ptr->flag;
 
     who_plays = 0;
     if (v & 6)
         who_plays = 1;
-    if (*((int *)entry2_ptr) & 6)
+    if (entry2_ptr->flag & 6)
         who_plays += 2;
 }
 
@@ -876,16 +877,16 @@ void draw_select_credits(void)
 /* The cursors at the ends of the row, the first costumes. */
 void entry_reset(void)
 {
-    (*(BytePair *)&entry_kept_cursors).p1 = 0;
-    (*(BytePair *)&entry_last_cursors).p1 = 0;
-    (*(BytePair *)&entry_cursors).p1 = 0;
-    (*(BytePair *)&entry_kept_cursors).p2 = 10;
-    (*(BytePair *)&entry_last_cursors).p2 = 10;
-    (*(BytePair *)&entry_cursors).p2 = 10;
-    (*(BytePair *)&entry_last_costumes).p2 = 0;
-    (*(BytePair *)&entry_costumes).p2 = 0;
-    (*(BytePair *)&entry_last_costumes).p1 = 0;
-    (*(BytePair *)&entry_costumes).p1 = 0;
+    entry_kept_cursors[0] = 0;
+    entry_last_cursors[0] = 0;
+    entry_cursors[0] = 0;
+    entry_kept_cursors[1] = 10;
+    entry_last_cursors[1] = 10;
+    entry_cursors[1] = 10;
+    entry_last_costumes[1] = 0;
+    entry_costumes[1] = 0;
+    entry_last_costumes[0] = 0;
+    entry_costumes[0] = 0;
     entry_start_x[0] = -4.0f;
     entry_start_x[1] = 4.0f;
 }

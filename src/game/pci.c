@@ -12,7 +12,7 @@ register Player *g asm("r14"), *g2 asm("r15");
 extern void pci_write(int, int, int, int, int, int);
 extern int pci_read_r3(int, int, int, int, int, int);
 extern void dma_wait(void);
-extern void dma_copy(void);
+extern void dma_copy(int, int *, int);
 
 /* Three parameters: with five, the argument copies are scheduled differently. */
 
@@ -29,9 +29,9 @@ int pci_read_word(int a, int b)
 }
 
 /* Copies memory with the DMA unit and waits until it is done. */
-void dma_copy_and_wait(void)
+void dma_copy_and_wait(int a, int *p, int n)
 {
-    dma_copy();
+    dma_copy(a, p, n);
     dma_wait();
 }
 
@@ -43,7 +43,7 @@ int real3d_send(int a, int *p, unsigned int n)
 
     for (i = 0; i < n; i++)
         STORE_LE32(&p[i], p[i]);
-    ((void (*)(int, int *, int))dma_copy)(a, p, n);
+    dma_copy(a, p, n);
     dma_wait();
     for (i = 0; i < n; i++)
         STORE_LE32(&p[i], p[i]);

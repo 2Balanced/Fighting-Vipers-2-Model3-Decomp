@@ -485,7 +485,7 @@ void demo_init(void)
     demo_scene = (int)demo_scenes;
     demo_fighter = player0_ptr;
     demo_next_fighter = player1_ptr;
-    heli_info_object = (*(int *)&moving_objects);
+    heli_info_object = moving_objects[0];
 }
 
 /* Runs the film of the attract mode. */
@@ -596,7 +596,7 @@ void demo_play(void)
             player();
             if (q->fighter == 0xB) {
                 demo_fighter->in_film = 1;
-                *((int *)osage_ptr) |= 2;
+                osage_ptr->flag |= 2;
             }
         }
         demo_set_motion(q, demo_fighter);
@@ -1027,7 +1027,7 @@ void demo_set_light(Scene *a)
    float[4][3] the offsets fold differently. */
 void light_from_heli(void)
 {
-    Object *v = (*(Object **)&moving_objects);
+    Object *v = moving_objects[0];
     Mtx *m = &v->mtx[0];
 
     heli_info_object = v;

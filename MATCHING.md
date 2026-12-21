@@ -445,17 +445,53 @@ passes delete anything.
   (load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare, jtag_shift_data). A
   definition with a prototype and narrow parameters (`short`, `char`, `float`) does not
   agree with an earlier `()` declaration; an old-style one does.
-- One declaration for the whole file. Where two functions of a file needed two different
-  declarations of one name when each was matched alone, the file has the one that most of
-  them fit, and the others say what they need at the place of use: a call through a cast
-  (`((void (*)(float, float, int))rotate_2d_to_scratch)(x, z, a)`: the argument order of
-  mixed int and float parameters does not show in the registers, so two callers can
-  disagree and both be right about the code), an element or the address read as another
-  type (`((unsigned short *)&name_cube_xang)`, `(*(Settings *)&bookkeep_assignment)`).
-  76 names are used through a cast in one function or more (98 pairs of a name and a
-  function, 41 of them calls); each stands where the original's one declaration is not
-  known. Signedness is the usual case: a `signed char` array read as unsigned in
-  one function takes a cast on the element, not on the array.
+- One declaration for the whole file, and no cast where a declaration can say it. When the
+  functions were matched one at a time, two functions of a file often had two declarations
+  of one name, and the merged file said the difference with a cast at the place of use: 76
+  names in 98 pairs of a name and a function, 41 of them calls. Those were traces of the
+  method. 92 are gone, and what they taught:
+  - None of the 41 calls has the `crxor` or `creqv` of a call without prototype before it,
+    so each had a prototype in sight, and a function is called with what it takes. An
+    argument too many means the function takes it and does not use it (`set_light_angles(short
+    a, short b, int c)`, `cloth_clear`, the four `push_out_of_...`, `armor_piece_matrix`,
+    `player_set_hands`, `jtag_test_pattern`) or hands it on (`start_action_with_move`,
+    `dma_copy_and_wait`). Where a draft passed one argument fewer or more than the function
+    takes, the value was in its register anyway, and the call as declared gives the same
+    code (`curve_line(p, x)`, `mtx_push()`).
+  - Whole numbers and floating-point numbers are counted apart, so the registers do not show
+    the order of mixed parameters. The loads before the call do: simple arguments are loaded
+    in the order of the parameters (`mot_test_place(Player *o, float x, short y)`,
+    `rotate_2d_to_scratch(float, float, int)`).
+  - A `float` handed to a `double` parameter costs a move, and a `short` handed to an `int`
+    parameter is loaded with its sign: so the load says which of the two the parameter is
+    (`set_foe_blow_kind`, `draw_picture(int, short, short, short)`).
+  - Data read as another type had the wrong declaration. The type in `variables.txt` served
+    every use (`cloth_forces[2][4096]`, `Settings bookkeep_assignment`, `PadRepeat
+    pad_repeat_1`, `int play_time[2]`, `int window_count`, `unsigned int adv_page_time`), or
+    the field or the element was there to be named (`camera_ptr->cam_mode`,
+    `bookkeep.continues[idx]`, `entry1_ptr->flag`, `moving_objects[0]`).
+  - Whether a table is indexed as an array or by a pointer shows in the order of the two
+    registers of the load: `*(CROM_MOTIONS + n)->length`, not `*CROM_MOTIONS[n].length`. A
+    plain list of words that holds records is indexed by words (`&jtag_patterns[i * 82]`,
+    and `[i * 82 - 82]` for the one before).
+  - Two variables that the program keeps side by side as a list of two are indexed from the
+    first: `(&player0_ptr)[1]`, `(&entry1_ptr)[n]->flag` (entry_land_fighters).
+
+  Six names keep a cast, each in one function, because the file's one declaration cannot
+  give both of two uses and no plain form does:
+
+  | File, function | Cast | Why |
+  |---|---|---|
+  | cloth.c, draw_shape_cylinder_x | `((void (*)(float))mtx_push)(v[3])` | the length is in the first floating-point register at the call; the ten other calls of the file pass nothing |
+  | cpu.c, cpu_mode_attack | `((int (*)(unsigned short **table, int n))cpu_pick_sequence)(...)` | the count is loaded with its sign here and without in cpu_mode_turn, which fits the definition's `short` |
+  | window.c, window_close_front | `((void (*)(void))clear_text_layer)()` | called with nothing, while the four `window_move_...` before it pass a number |
+  | name_entry.c, name_entry_input | `(*(signed char *)&name_letter_step)` | one number here, a list in name_cube_input: stores to the other lists there do not let it stay in a register |
+  | texture.c, send_model | `(int *)((int *)&CROM_MODEL_DATA)[n * 2 + 1]` | the second word of a record, reached by the number doubled from the address of the table plus 4 |
+  | fight_status.c, draw_body_figures | `(unsigned int)win_streak <= 1` | an unsigned comparison of a number that draw_slide_line divides with its sign |
+
+  Each of these is a sign that the two functions once saw different declarations, which one
+  file allows only inside a function or by a cast; those in window.c and name_entry.c would
+  also fit a border between files that is not drawn.
 - Small inline functions: `static inline int facing(short ang, short hi, short lo)`
   (set_air_throw_flags), `next` (player_turn_in_throw), `put` (draw_vs_diagram), one
   with its constants inside (name_entry_draw).

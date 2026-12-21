@@ -50,7 +50,7 @@ extern void (*event_routines[])(int, int, Event **);
 extern Camera *camera_ptr;
 extern short revise_limit, zanzou_end;
 extern Range attk_factor_limits[];
-extern Player **player_place_objects[], **player_load_objects[], *player0_ptr[], *player1_ptr[];
+extern Player **player_place_objects[], **player_load_objects[], *player0_ptr, *player1_ptr;
 extern Coli *coli_ptr;
 extern struct { char *name[0x200]; } *motion_names;
 extern MotionData CROM_MOTIONS[];
@@ -93,7 +93,7 @@ extern unsigned char random_hash(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 extern int sprintf(char *, const char *, ...);
 extern float cos_angle(int);
-extern void rotate_2d_to_scratch(int, float, float);
+extern void rotate_2d_to_scratch(float, float, int);
 extern float sin_angle(int);
 extern void trail_start(int, int, char *, char *);
 
@@ -199,7 +199,7 @@ char *move_unused_25(char *p);
 MoveCmd *move_weapon_motion(MoveCmd *s);
 void player_blink(void);
 void player_set_hand(int unused, HandPose *cfg, short *tbl, int *out);
-void player_set_hands(void);
+void player_set_hands(Chara *p);
 void player_set_head(Chara *p);
 void player_start_throw(unsigned char *p);
 void player_take_damage(short d);
@@ -263,8 +263,8 @@ const short grace_hand_film[] = {5094, 5095, 5096, 5089, 5090, 5091, 5092, 5097}
 /* Puts the two fighters' records into r14 and r15 and tells each its opponent. */
 void players_init(void)
 {
-    g = (*(Player **)&player0_ptr);
-    g2 = (*(Player **)&player1_ptr);
+    g = player0_ptr;
+    g2 = player1_ptr;
     g->enemy = g2;
     g2->enemy = g;
 }
@@ -2363,7 +2363,7 @@ void player_turn_by_rule(signed char n)
         d = g->en_dir_yang - g->gyang;
         break;
     case 9:
-        d = ((const short *)&quarter_yangs)[g->wall_no] - g->act_yang;
+        d = quarter_yangs[g->wall_no] - g->act_yang;
         break;
     default:
         d = g->en_dir_yang - g->act_yang;
@@ -2390,7 +2390,7 @@ void player_turn_by_rule(signed char n)
         if (!(g->flag & 0x20000000) || !(g->jump_flag & 1)) {
             x = g->gpos.x;
             z = g->gpos.z;
-            rotate_2d_to_scratch(d, g->pos.x - x, g->pos.z - z);
+            rotate_2d_to_scratch(g->pos.x - x, g->pos.z - z, d);
             x += scratch_vec[0];
             z += scratch_vec[1];
             g->pos.x = x;
@@ -2412,7 +2412,7 @@ void player_turn_in_throw(void)
 {
     unsigned int f = g->mot_kind;
     short a;
-    int t;
+    short t;
 
     if (!(f & 0x3000))
         return;
@@ -2425,7 +2425,7 @@ void player_turn_in_throw(void)
         return;
     }
     a = g->yang;
-    t = ((const short *)&quarter_yangs)[nearest_quarter[(next(a) >> 12) & 0xF]];
+    t = quarter_yangs[nearest_quarter[(next(a) >> 12) & 0xF]];
     a = t - a;
     a /= g->motd_main;
     g->yang += a;
@@ -2617,7 +2617,7 @@ void start_move(short n)
     g->prev_mot_kind = g->mot_kind;
     g->prev_motd_kind = g->motd_kind;
     g->prev_motd_follow2 = g->motd_follow2;
-    g->motd_follow2 = g->motd_follow1 = g->motd_leng = *((unsigned short **)&CROM_MOTIONS)[n * 6];
+    g->motd_follow2 = g->motd_follow1 = g->motd_leng = *(CROM_MOTIONS + n)->length;
     f = ((MoveHead *)p)->status;
     g->motd_kind = f;
     f &= ~0x400;
@@ -3077,8 +3077,7 @@ void player_touch_down(int a, int b)
 {
     if (a & 0x20000000) {
         if (!(g->jump_flag & 1)) {
-            ((void (*)(float, float, int))rotate_2d_to_scratch)(g->mot_origin.x, g->mot_origin.z,
-                (unsigned short)g->yang);
+            rotate_2d_to_scratch(g->mot_origin.x, g->mot_origin.z, (unsigned short)g->yang);
             g->pos.x -= scratch_vec[0];
             g->pos.z -= scratch_vec[1];
         }
@@ -3223,7 +3222,7 @@ void player_set_models(Chara *p)
         g->shadow_models[3] = 0x14AA;
 
     player_set_head(p);
-    ((void (*)(int *))player_set_hands)(p);
+    player_set_hands(p);
 }
 
 /* Puts fighter "type" at a place, so that the task begins anew there. */
@@ -3286,7 +3285,7 @@ void player_set_head(Chara *p)
         s = b[1];
     else
         s = b[0];
-    ((void (*)(void *))player_blink)(p);
+    player_blink();
     g->models[3] = s[(signed char)g->eyes];
     if (!(g->kao_model & 0x80) && (board_switches & 0x80))
         g->models[3] = s[g->kao_model];
@@ -3351,8 +3350,8 @@ void player_blink(void)
     }
 }
 
-/* Puts in the models of both hands. */
-void player_set_hands(void)
+/* Puts in the models of both hands. The record p is passed and not used: it is looked up anew. */
+void player_set_hands(Chara *p)
 {
     Chara *e = chara_records[g->chara];
     unsigned int k = (g->armor_flag >> 2) & 1;
@@ -3492,10 +3491,10 @@ unsigned char loaded_colors[] = {255, 255, 0, 0};
 
 unsigned short *config_energies[] = {energy1, energy2};
 
-Player **player_place_objects[] = {player0_ptr, player1_ptr};
+Player **player_place_objects[] = {&player0_ptr, &player1_ptr};
 
 /* Where the addresses of the two fighters' records are kept. The last two words aren't used here. */
-Player **player_load_objects[] = {player0_ptr, player1_ptr, (Player **)0x3B23D70A, (Player **)0x3D000000};
+Player **player_load_objects[] = {&player0_ptr, &player1_ptr, (Player **)0x3B23D70A, (Player **)0x3D000000};
 
 /* The entry zanzou_debug of the debug windows: starts a trail. */
 void zanzou_debug(void)
@@ -3504,9 +3503,9 @@ void zanzou_debug(void)
     Player *save_g2;
 
     save_g = g;
-    g = (Player *)(*(int *)&player0_ptr);
+    g = player0_ptr;
     save_g2 = g2;
-    g2 = (Player *)(*(int *)&player1_ptr);
+    g2 = player1_ptr;
 
     trail_start(zanzou_unit, zanzou_end, zanzou_root_x, zanzou_leaf_x);
 

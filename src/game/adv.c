@@ -14,7 +14,8 @@ register Player *g asm("r14"), *g2 asm("r15");
 extern unsigned int entry_still_times[], ranking_page_frame;
 extern unsigned char survival_kanou, ranking_kind, ranking_page, adv_page, country;
 extern Settings bookkeep_assignment;
-extern int tile_colors_requested, frame_count, adv_page_time, mode_timer;
+extern int tile_colors_requested, frame_count, mode_timer;
+extern unsigned int adv_page_time;
 extern unsigned short tiles_survival_title[], tiles_sko_title_jp[], tiles_sko_text_1_jp[];
 extern unsigned short tiles_sko_text_2_jp[], tiles_sko_text_3_jp[], tiles_sko_text_4_jp[];
 extern unsigned short tiles_sko_title_en[], tiles_sko_text_1_en[], tiles_sko_text_2_en[];
@@ -525,21 +526,21 @@ void adv_dim_light(void)
 {
     if (adv_page_time == 0)
         return;
-    if (((unsigned int)mode_timer) == adv_page_time + 0x40) {
+    if (mode_timer == adv_page_time + 0x40) {
         adv_light_direct = light_direct;
         adv_light_ambient = light_ambient;
         adv_fog_ambient = fog_ambient;
         adv_light_direct_step = (1.0 - light_direct) / 64.0;
         adv_light_ambient_step = (0.3 - light_ambient) / 64.0;
         *(float *)ranking_text = (0.3 - fog_ambient) / 64.0;
-    } else if (adv_page_time <= ((unsigned int)mode_timer) &&
-        ((unsigned int)mode_timer) < adv_page_time + 0x40) {
+    } else if (adv_page_time <= mode_timer &&
+        mode_timer < adv_page_time + 0x40) {
         adv_light_direct += adv_light_direct_step;
         adv_light_ambient += adv_light_ambient_step;
         adv_fog_ambient += *(float *)ranking_text;
         light_set_direct(adv_light_direct);
         light_set_ambient(adv_light_ambient, adv_fog_ambient);
-    } else if (((unsigned int)mode_timer) < adv_page_time) {
+    } else if (mode_timer < adv_page_time) {
         light_set_direct(1.0);
         light_set_ambient(0.3, 0.3);
     }

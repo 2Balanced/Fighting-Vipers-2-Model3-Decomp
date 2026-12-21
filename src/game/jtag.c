@@ -17,8 +17,6 @@
 register Task *cur asm("r12");
 register Player *g asm("r14"), *g2 asm("r15");
 
-typedef int Rec[82];               /* 0x148 */
-
 typedef struct {
     unsigned int valid : 1;
     unsigned int pad : 11;
@@ -224,9 +222,9 @@ unsigned int *other;
 }
 
 /* Does a scan and adds the bits that differ from the expected ones, where the mask counts them, to
-   the list of errors. */
+   the list of errors. The callers pass one more number, 0, which is not used. */
 void jtag_test_pattern(unsigned int *bits, int b, int c, int n, int e, int f, int g, int h, int i,
-             unsigned int *other, unsigned int *mask)
+             unsigned int *other, unsigned int *mask, unsigned char unused)
 {
     unsigned int k, s, w;
     scan_pattern_no++;
@@ -1485,7 +1483,8 @@ const unsigned int jtag_answers_b[2378] = {
     0x87FFF800, 1551,
 };
 
-/* Sends the test patterns above through the chips and collects the errors. */
+/* Sends the test patterns above through the chips and collects the errors. The tables are plain lists
+   of words, 82 for each pattern. After each loop the pattern before the end is sent once more. */
 void jtag_self_test(void)
 {
     int buf[82];
@@ -1495,46 +1494,40 @@ void jtag_self_test(void)
     res[0] = res[1] = 0;
     scan_error_count = 0;
     scan_pattern_no = 1;
-    if (((*(int *)&chip_revisions) & 0xF00) != 0x500) {
-        jtag_scan(buf, ((const Rec *)&jtag_patterns)[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444,
+    if (chip_revisions.e != 5) {
+        jtag_scan(buf, jtag_patterns, jtag_mask_all, 0xA2C, 0x108, 0x42810A22, 0x5021444,
             0x4D, res);
         for (i = 1; i < 28; i++)
-            ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-                unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns)[i], jtag_mask_all,
+            jtag_test_pattern(buf, &jtag_patterns[i * 82], jtag_mask_all,
                 0xA2C, 0, 0, 0, 0x4D, res,
-                              ((const Rec *)&jtag_answers)[i], jtag_answer_mask,
+                              &jtag_answers[i * 82], jtag_answer_mask,
                               0);
-        ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-            unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns)[i - 1], jtag_mask_all,
+        jtag_test_pattern(buf, &jtag_patterns[i * 82 - 82], jtag_mask_all,
             0xA2C, 0, 0, 0, 0x4D, res,
-                          ((const Rec *)&jtag_answers)[i], jtag_answer_mask,
+                          &jtag_answers[i * 82], jtag_answer_mask,
                           0);
     } else {
-        jtag_scan(buf, ((const Rec *)&jtag_patterns_a)[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22,
+        jtag_scan(buf, jtag_patterns_a, jtag_mask_all, 0xA2C, 0x108, 0x42810A22,
             0x5021444, 0x4D, res);
         for (i = 1; i < 28; i++)
-            ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-                unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns_a)[i], jtag_mask_all,
+            jtag_test_pattern(buf, &jtag_patterns_a[i * 82], jtag_mask_all,
                 0xA2C, 0, 0, 0, 0x4D, res,
-                              ((const Rec *)&jtag_answers_a)[i], jtag_answer_mask_a,
+                              &jtag_answers_a[i * 82], jtag_answer_mask_a,
                               0);
-        ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-            unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns_a)[i - 1], jtag_mask_all,
+        jtag_test_pattern(buf, &jtag_patterns_a[i * 82 - 82], jtag_mask_all,
             0xA2C, 0, 0, 0, 0x4D, res,
-                          ((const Rec *)&jtag_answers_a)[i], jtag_answer_mask_a,
+                          &jtag_answers_a[i * 82], jtag_answer_mask_a,
                           0);
-        jtag_scan(buf, ((const Rec *)&jtag_patterns_b)[0], jtag_mask_all, 0xA2C, 0x108, 0x42810A22,
+        jtag_scan(buf, jtag_patterns_b, jtag_mask_all, 0xA2C, 0x108, 0x42810A22,
             0x5021444, 0x4D, res);
         for (i = 1; i < 24; i++)
-            ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-                unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns_b)[i], jtag_mask_all,
+            jtag_test_pattern(buf, &jtag_patterns_b[i * 82], jtag_mask_all,
                 0xA2C, 0, 0, 0, 0x4D, res,
-                              ((const Rec *)&jtag_answers_b)[i], jtag_answer_mask_b,
+                              &jtag_answers_b[i * 82], jtag_answer_mask_b,
                               0);
-        ((void (*)(int *, const int *, int *, int, int, int, int, int, int *, const int *, const int *,
-            unsigned char))jtag_test_pattern)(buf, ((const Rec *)&jtag_patterns_b)[i - 1], jtag_mask_all,
+        jtag_test_pattern(buf, &jtag_patterns_b[i * 82 - 82], jtag_mask_all,
             0xA2C, 0, 0, 0, 0x4D, res,
-                          ((const Rec *)&jtag_answers_b)[i], jtag_answer_mask_b,
+                          &jtag_answers_b[i * 82], jtag_answer_mask_b,
                           0);
     }
     jtag_reset();

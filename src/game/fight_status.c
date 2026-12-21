@@ -142,7 +142,7 @@ extern void entry_init(void);
 extern void copy_tile_colors(void *, int, int, int);
 extern void draw_big_text(char *s, short x, short y, short mode);
 extern void draw_digit_3x2(short, short, short, short);
-extern void draw_picture(int, int, int, int);
+extern void draw_picture(int, short, short, short);
 extern void draw_tiles(unsigned short *, short, short, short, short);
 extern void erase_picture(int, int, int, int);
 extern void erase_tiles(short, short, short, short, short);
@@ -410,8 +410,8 @@ void draw_body_figures(void)
         tiles_body_right_10
     };
 
-    if ((sub_mode_mask & 0x200000) || ((unsigned int)win_streak) <= 1)
-        body_figure_streak = ((unsigned int)win_streak);
+    if ((sub_mode_mask & 0x200000) || (unsigned int)win_streak <= 1)
+        body_figure_streak = win_streak;
     switch (who_plays) {
     case 1:
         break;
@@ -641,9 +641,9 @@ void draw_fighter_names(void)
 }
 
 /* Draws GAME OVER. */
-int draw_game_over(void)
+void draw_game_over(void)
 {
-    return ((int (*)(int, int, int, int))draw_picture)(0x2e, 0xc, 0x19, 0);
+    draw_picture(0x2e, 0xc, 0x19, 0);
 }
 
 /* CONTINUE ?, the seconds left, and the credits on the side of the one who lost. */
@@ -965,9 +965,9 @@ void draw_winner(void)
 }
 
 /* Draws CHALLENGER COMES. */
-int draw_challenger_comes(void)
+void draw_challenger_comes(void)
 {
-    return ((int (*)(int, int, int, int))draw_picture)(0x32, 4, 0x17, 0);
+    draw_picture(0x32, 4, 0x17, 0);
 }
 
 /* The logo, FIGHTING VIPERS and the 2, as models in front of the camera. Nothing calls it. */
@@ -1827,7 +1827,7 @@ void draw_shake_stick(unsigned char c)
 
     if ((mode_timer & 7) == 0)
         shake_stick_steps[c]++;
-    ((void (*)(int, short, short, short))draw_picture)(a[shake_stick_steps[c] & 1], b[c][0], b[c][1], 0);
+    draw_picture(a[shake_stick_steps[c] & 1], b[c][0], b[c][1], 0);
 }
 
 /* Takes the stick of side idx away. */
@@ -2396,9 +2396,9 @@ int next_armor_color(short n)
 }
 
 /* Draws the Parental Advisory Warning. */
-int draw_advisory(void)
+void draw_advisory(void)
 {
-    return ((int (*)(int, int, int, int))draw_picture)(0x103, 0, 0, 0);
+    draw_picture(0x103, 0, 0, 0);
 }
 
 /* The blinking SUPER K.O. ! of each fighter who can do it. */
@@ -2512,8 +2512,8 @@ void slide_lines_reset(void)
     short *p;
     int zero = 0;
 
-    (*(short *)&slide_lines_columns) = -0x18;
-    p = &(*(short *)&slide_lines_columns);
+    slide_lines_columns.left = -0x18;
+    p = &slide_lines_columns.left;
     p[1] = 0x42;
     slide_lines_timer = 0;
     slide_lines_state = zero;

@@ -840,7 +840,7 @@ int cpu_try_answer_throw(int arg)
 {
     int result = arg;
     if (arg & 0x100000) {
-        int val = ((int (*)(int))cpu_random)(arg);
+        int val = cpu_random();
         unsigned int a = (unsigned char)(val & 0xFF);
         unsigned int b = cur->rate.kaeshi;
         if (a < b) {
@@ -957,7 +957,9 @@ void cpu_mode_rise(void)
     }
 }
 
-/* Mode 5 (attack): picks a sequence of attacks by what both are doing. */
+/* Mode 5 (attack): picks a sequence of attacks by what both are doing. The count is passed as a whole
+   number here, while cpu_mode_turn passes it as the short that cpu_pick_sequence takes; one declaration
+   cannot give both, so these calls say it with a cast. */
 void cpu_mode_attack(unsigned int f)
 {
     switch ((signed char)cur->step) {
@@ -1267,7 +1269,7 @@ void cpu_mode_face(void)
 {
     void *p = cpu_start_sequence(0x170, 0);
 
-    ((void (*)(void *))cpu_end_mode)(p);
+    cpu_end_mode();
 }
 
 /* Mode 15 (ga_kaeshi): another guard attack, by what the opponent strikes with: against the kinds
@@ -1298,7 +1300,7 @@ int cpu_pick_sequence(unsigned short **table, short n)
     short r;
     unsigned short *e;
 
-    v = ((int (*)(unsigned short *))cpu_random)(table) & 0xFF;
+    v = cpu_random() & 0xFF;
     r = v % n;
 
     if (board_switches & 0x80) {

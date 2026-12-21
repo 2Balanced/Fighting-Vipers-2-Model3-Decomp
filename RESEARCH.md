@@ -215,10 +215,16 @@ places between two functions. The names of the files are ours.
   more ways while each was matched alone. A search tried, for each, every declaration in use
   and kept one only when the file still gave the image; 542 came out that way, 7 by hand. Most
   agree on one declaration as they stand. 20 functions got the return type their callers need.
-  76 names are still used through a cast in one function or more (98 pairs of a name and a
-  function, 41 of them calls): a call whose int and float arguments come in another order than
-  the definition takes them, an array read with another sign or as a structure. Each is a place
-  where the original's declaration is not known (MATCHING.md, "Calls and prototypes").
+  76 names were then still used through a cast in one function or more (98 pairs of a name and a
+  function, 41 of them calls). A second pass on 2026-12-21 took each pair in turn: 92 went by the
+  right declaration (a parameter the function takes and does not use, the parameters in the order
+  the loads show, the type `variables.txt` has, the field that was there to be named), and 6 names
+  keep a cast in one function each, where two functions of a file need two declarations
+  (MATCHING.md, "Calls and prototypes", has the table). None of the 41 calls is a call without
+  prototype, so they add no border to the file map by that sign; the casts that stay in
+  `window.c` (clear_text_layer with and without a number) and `name_entry.c` (name_letter_step as
+  a list in the older name entry, as one number in the newer) would each fit a border between
+  the two functions.
 - *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
   jtag_shift_data are defined in the old style, because later functions of their files call them
   without a prototype in sight. draw_model_if_visible declares pmg_draw_model inside its body for
@@ -247,7 +253,7 @@ them shared an old file, with a build of the whole image after each. All 1,124 f
 their code alone, cut out of their file by `tools/funcs.py`.
 
 **What stays open.** The 36 borders by subject and the 6 with soft signs; the files' names; the
-76 names behind a cast; and 532 bytes of constants and 70 of data that no rule
+6 names behind a cast; and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
 ### The older revision
