@@ -1413,7 +1413,7 @@ move_AK_TA_KAMAE:                       # 41
 # No number leads here. A move of 22 frames that takes status 27 away at frame 8, with no attack and no
 # sound; no used move is like it. It lies between AK_TA_KAMAE and AK_TA_SY, where the moves still lie
 # in the order of their names.
-unused_B7CE4:
+unused_after_AK_TA_KAMAE:
     move 0x84000010, 0, 0
       frames 1, 7, 22
       events
@@ -7130,7 +7130,7 @@ move_NODO_YARARE_02_WA:                 # 575
 # No number leads here. The first of four moves of 80 frames among the OKOSHI throws: the two lines for
 # the hands, and in this one a turn at frame 40 and at_flip_mirror at 50. No used move has these frames;
 # the throws name other moves for the one who is thrown.
-unused_C1734:
+unused_after_NODO_YARARE_02_WA:
     move 0x87000C00, 0, 0
       frames 1, 1, 80
       turned 0
@@ -7150,7 +7150,7 @@ move_OKOSHI_B_UP_NA:                    # 576
     at_end
 
 # No number leads here. The second of the four: 80 frames and the hands, nothing else.
-unused_C17A0:
+unused_after_OKOSHI_B_UP_NA:
     move 0x87000800, 0, 0
       frames 1, 1, 80
       events
@@ -7167,7 +7167,7 @@ move_OKOSHI_UN_NA:                      # 577
     at_end
 
 # No number leads here. The third of the four: 80 frames, the hands, turned a quarter at the start.
-unused_C17FC:
+unused_after_OKOSHI_UN_NA:
     move 0x86000000, 0, 0
       frames 1, 1, 80
       turned 0x4000
@@ -7198,7 +7198,7 @@ move_OKOSHI_UP_NA:                      # 579
     at_end
 
 # No number leads here. The fourth of the four: 80 frames, the hands, a quarter turn at frame 16.
-unused_C18A8:
+unused_after_OKOSHI_UP_NA:
     move 0x87000000, 0, 0
       frames 1, 1, 80
       turned 0
@@ -9246,14 +9246,14 @@ move_SUI_DRK_012_01:                    # 777
 
 # No number leads here. The first of five moves among those named SUI_: 29 frames and nothing else,
 # the shape of TEST_PAR_L and TEST_PAR_R with other frames.
-unused_C4F4C:
+unused_after_SUI_DRK_012_01:
     move 0x85000000, 0, 0
       frames 1, 13, 29
       stop
 
 # No number leads here. A high punch of damage 15 at frames 10 to 12, with the sound the standing
 # punches have; no used move has these numbers.
-unused_C4F64:
+unused_after_SUI_DRK_012_01_2:
     move 0x84800000, 0, 0
       frames 10, 12, 28
       attack 5, 0, 15, 0, 0, 0x10000
@@ -9287,15 +9287,15 @@ move_SUI_DRP_092_01:                    # 779
     at_end
 
 # No number leads here. 35 frames, state 31 taken away at frame 8; no attack.
-unused_C5058:
+unused_after_SUI_DRP_092_01:
     move 0x84000000, 0, 0, 1
       frames 1, 13, 35
       events
     at_no_state 8, 31
     at_end
 
-# No number leads here. A high punch of damage 20 at frames 9 to 13, like unused_C4F64.
-unused_C5078:
+# No number leads here. A high punch of damage 20 at frames 9 to 13, like unused_after_SUI_DRK_012_01_2.
+unused_after_SUI_DRP_092_01_2:
     move 0x84800000, 0, 0
       frames 9, 13, 30
       attack 5, 0, 20, 0, 0, 0x10000
@@ -9305,7 +9305,7 @@ unused_C5078:
     at_end
 
 # No number leads here. A slower high blow of damage 30 at frames 19 to 23, with the same sound.
-unused_C50BC:
+unused_after_SUI_DRP_092_01_3:
     move 0x84800000, 0, 0
       frames 19, 23, 50
       attack 13, 0, 30, 0, 0, 0x30000
@@ -13183,20 +13183,20 @@ move_TOM_NSTART:                        # 1102
 
 # No number leads here. The first of three moves between TOM_NSTART and TOU_SJU_PU_01 that hold frames
 # and nothing else: 24 frames.
-unused_CC5CC:
+unused_after_TOM_NSTART:
     move 0x84000000, 0, 0
       frames 1, 7, 24
       events
     at_end
 
 # No number leads here. The same 24 frames, with 1 in the fourth word of the head.
-unused_CC5E8:
+unused_after_TOM_NSTART_2:
     move 0x84000000, 0, 0, 1
       frames 1, 7, 24
       stop
 
 # No number leads here. 30 frames, with 1 in the fourth word of the head.
-unused_CC600:
+unused_after_TOM_NSTART_3:
     move 0x85000000, 0, 0, 1
       frames 1, 7, 30
       events
@@ -14050,7 +14050,7 @@ move_TA_USKI_PU:                        # 1180
 
 # No number leads here. A blow of damage 8 at frames 13 to 15, guarded like a high kick, built like
 # TA_USKI_PU before it; no used move has these numbers.
-unused_CDBC4:
+unused_after_TA_USKI_PU:
     move 0x84800000, 0, 0
       frames 13, 15, 36
       attack 5, 7, 8, 0, 0, 0x4000000

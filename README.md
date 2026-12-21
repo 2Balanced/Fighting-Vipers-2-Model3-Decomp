@@ -174,10 +174,10 @@ variables with starting values are at 0x274248-0x279C08 and 0x292440-0x293A9E.
 
 ## Names
 
-All routines have names but 10 of the C functions: they are empty and nothing calls them, so they
-are named by address (`F_3921C`). Five more empty ones are named after their only caller
-(`game_frame_empty`), and five that nothing calls after the bits of the viewport they set
-(`view_set_bit_5`). The variables in memory have names, and so have the tables, numbers and
+All routines have names. 10 of the C functions are empty and nothing calls them, so they are
+named by their place (`empty_after_count_continue`). Five more empty ones are named after their
+only caller (`game_frame_empty`), and five that nothing calls after the bits of the viewport
+they set (`view_set_bit_5`). The variables in memory have names, and so have the tables, numbers and
 variables inside the program that code reads, and the places in the 2D graphics that it draws;
 `variables.txt` says what each holds. For 54 nothing shows what they are for: 40 that code
 touches, nearly all written and never read, and 14 tables that nothing points to. Their names
@@ -190,8 +190,9 @@ them and the index, or from their words (`default_stage_x`, `credit_to_vs_start_
 that one routine loads by the routine and its value (`fx08_random_speed_1_1`; WAVES.md, "Names in
 place of addresses"). The tables and texts that nothing points to have a name where the evidence
 shows what they were for (`fv2base_joints`; WAVES.md, "Tables that nothing points to").
-The move data has 18 moves that no number leads to (`unused_B7CE4`); four are another form of a
-move in use and are named after it (`unused_UKEMI_BROLL_alt`).
+The move data has 18 moves that no number leads to; four are another form of a move in use and
+are named after it (`unused_UKEMI_BROLL_alt`), the others after the move before them
+(`unused_after_TOM_NSTART`). No name in the sources is made of an address.
 
 Some names are the original's: the program holds lists that pair names with routines, such as the
 tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows that name states,

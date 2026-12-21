@@ -17,8 +17,10 @@
 #     <routine>_always_<value>    read, and written by this routine only, always with this value
 #   Such a name states no meaning. undrawn_hit_words and b1A78_when_mirrored are named by what they
 #   hold and by the field they change; no more is known of them either.
-#   The move data has 18 moves that no number leads to (unused_<address> in src/data/moves.s,
-#   or unused_<the move it is another form of>_alt).
+#   The move data has 18 moves that no number leads to: unused_<the move it is another form of>_alt
+#   for four, unused_after_<the move before it> for the others (src/data/moves.s). The ten empty
+#   functions that nothing calls are empty_after_<the function before it>. Where several follow one
+#   another, the later ones end in _2, _3.
 #   UPPER-CASE names are places of the board and of the CROMs.
 # No source file defines a variable in memory or a place in the 2D graphics, so their addresses
 # stand only here: the build and the tools take them from this list. The tables and numbers of the

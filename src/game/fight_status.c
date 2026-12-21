@@ -1039,7 +1039,7 @@ void set_view_for_model(void)
    draw_join_line.
    An empty function between two of one subject was most likely a hook of that subject whose body
    was compiled out. */
-void F_5B458(void)
+void empty_after_set_view_for_model(void)
 {
 }
 

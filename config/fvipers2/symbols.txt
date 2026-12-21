@@ -1274,8 +1274,8 @@
 0x039128  func   tasks_run
 0x039214  func   trash
 0x039218  func   game_main_empty
-0x03921C  func   F_3921C    # split 2026-12-18: no reference in the image
-0x039220  func   F_39220    # split 2026-12-18: no reference in the image
+0x03921C  func   empty_after_game_main_empty    # split 2026-12-18: no reference in the image
+0x039220  func   empty_after_game_main_empty_2    # split 2026-12-18: no reference in the image
 0x039224  func   windows_init
 0x0392C0  func   windows_step
 0x039338  func   windows_draw
@@ -1543,7 +1543,7 @@
 0x044860  func   ground_height
 0x0448D4  func   broken_wall_height    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x0448FC  func   zanzou_debug
-0x04497C  func   F_4497C    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x04497C  func   empty_after_zanzou_debug    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x044980  func   check_move_frames
 0x044B78  func   player_slide
 0x044BD4  func   coli
@@ -1646,7 +1646,7 @@
 0x04B144  func   aim_speed_at_foe
 0x04B270  func   frames_to_land
 0x04B35C  func   jump_off_wall_empty
-0x04B360  func   F_4B360    # split 2026-12-18: no reference in the image
+0x04B360  func   empty_after_jump_off_wall_empty    # split 2026-12-18: no reference in the image
 0x04B364  func   player_land_hurt
 0x04B3C0  func   act_fall
 0x04B650  func   act_air_recovery
@@ -1787,9 +1787,9 @@
 0x053C64  func   object_unpack_motion
 0x053CC8  func   object_make_pose
 0x053D58  func   motion_get_origin
-0x053DFC  func   F_53DFC    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
-0x053E00  func   F_53E00    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
-0x053E04  func   F_53E04    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x053DFC  func   empty_after_motion_get_origin    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x053E00  func   empty_after_motion_get_origin_2    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x053E04  func   empty_after_motion_get_origin_3    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x053E08  func   motion_unpack_keys
 0x053E74  func   skeleton_build
 0x053F94  func   motion_unpack_bones
@@ -1909,7 +1909,7 @@
 0x05B2F4  func   draw_replay
 0x05B350  func   draw_sega_logo
 0x05B388  func   set_view_for_model
-0x05B458  func   F_5B458    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x05B458  func   empty_after_set_view_for_model    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x05B45C  func   draw_join_line
 0x05B6E4  func   load_lost_armor_colors
 0x05B7A0  func   load_energy_bar_colors
@@ -2142,7 +2142,7 @@
 0x06B058  func   cam_name
 0x06B0EC  func   cam_result_init    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADAC)
 0x06B144  func   cam_result    # split 2026-12-18 (wave 3): reached only through a table (word at 0x1ADB0)
-0x06B148  func   F_6B148    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
+0x06B148  func   empty_after_cam_result    # split 2026-12-18 (wave 3): not reached from the routine before it; no reference in the image
 0x06B14C  func   player_draw_extra
 0x06B1B4  func   player_draw_extra_hip
 0x06B20C  func   draw_emi_bear
@@ -2228,7 +2228,7 @@
 0x06FE70  func   count_match
 0x06FEEC  func   count_game_over
 0x06FF28  func   count_continue
-0x06FF7C  func   F_6FF7C    # split 2026-12-18: no reference in the image
+0x06FF7C  func   empty_after_count_continue    # split 2026-12-18: no reference in the image
 0x06FF80  func   count_frame
 0x070054  func   player_clear_play_time
 0x070080  func   note_victory_streak

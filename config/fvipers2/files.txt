@@ -283,7 +283,7 @@ file game_disp  (27 functions)
   38934 game_disp_result_int
   38980 game_disp_result
   389A0 draw_fight_status
-border game_disp | main at game_main: subject only; the rules allow one file, or the border at any of 35 places (game_disp_step .. F_39220).
+border game_disp | main at game_main: subject only; the rules allow one file, or the border at any of 35 places (game_disp_step .. empty_after_game_main_empty_2).
 
 file main  (9 functions)
   rodata A111C-A1130/4
@@ -296,8 +296,8 @@ file main  (9 functions)
   39128 tasks_run
   39214 trash
   39218 game_main_empty
-  3921C F_3921C
-  39220 F_39220
+  3921C empty_after_game_main_empty
+  39220 empty_after_game_main_empty_2
 border main | window at windows_init: needed, at one of 25 places (game_frame .. window_change_value). mid: main would start at A111C, but holds items aligned to 8; mid: main at A111C comes too soon after A111A for alignment 8
   after  mid: main would start at A111C, but holds items aligned to 8
 
@@ -614,7 +614,7 @@ file player  (127 functions)
   44860 ground_height
   448D4 broken_wall_height
   448FC zanzou_debug
-  4497C F_4497C
+  4497C empty_after_zanzou_debug
   44980 check_move_frames
   44B78 player_slide
 border player | coli at coli: soft signs only; the rules allow one file, or the border at any of 154 places (player .. player_sidestep_limit).
@@ -742,7 +742,7 @@ file action  (93 functions)
   4B144 aim_speed_at_foe
   4B270 frames_to_land
   4B35C jump_off_wall_empty
-  4B360 F_4B360
+  4B360 empty_after_jump_off_wall_empty
   4B364 player_land_hurt
   4B3C0 act_fall
   4B650 act_air_recovery
@@ -912,9 +912,9 @@ file motion  (72 functions)
   53C64 object_unpack_motion
   53CC8 object_make_pose
   53D58 motion_get_origin
-  53DFC F_53DFC
-  53E00 F_53E00
-  53E04 F_53E04
+  53DFC empty_after_motion_get_origin
+  53E00 empty_after_motion_get_origin_2
+  53E04 empty_after_motion_get_origin_3
   53E08 motion_unpack_keys
   53E74 skeleton_build
   53F94 motion_unpack_bones
@@ -1082,7 +1082,7 @@ file fight_status  (72 functions)
   5B2F4 draw_replay
   5B350 draw_sega_logo
   5B388 set_view_for_model
-  5B458 F_5B458
+  5B458 empty_after_set_view_for_model
   5B45C draw_join_line
   5B6E4 load_lost_armor_colors
   5B7A0 load_energy_bar_colors
@@ -1394,7 +1394,7 @@ file extra  (18 functions)
   6B058 cam_name
   6B0EC cam_result_init
   6B144 cam_result
-  6B148 F_6B148
+  6B148 empty_after_cam_result
   6B14C player_draw_extra
   6B1B4 player_draw_extra_hip
   6B20C draw_emi_bear
@@ -1544,7 +1544,7 @@ file count  (13 functions)
   6FE70 count_match
   6FEEC count_game_over
   6FF28 count_continue
-  6FF7C F_6FF7C
+  6FF7C empty_after_count_continue
   6FF80 count_frame
   70054 player_clear_play_time
   70080 note_victory_streak

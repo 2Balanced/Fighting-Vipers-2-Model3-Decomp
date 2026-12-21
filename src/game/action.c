@@ -1942,7 +1942,7 @@ void jump_off_wall_empty(void)
    jump_off_wall calls, and player_land_hurt.
    An empty function between two of one subject was most likely a hook of that subject whose body
    was compiled out. */
-void F_4B360(void)
+void empty_after_jump_off_wall_empty(void)
 {
 }
 

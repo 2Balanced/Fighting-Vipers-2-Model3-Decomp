@@ -3516,7 +3516,7 @@ void zanzou_debug(void)
 /* Nothing, and nothing calls it or points to it. It lies between zanzou_debug and check_move_frames.
    An empty function between two of one subject was most likely a hook of that subject whose body
    was compiled out. */
-void F_4497C(void)
+void empty_after_zanzou_debug(void)
 {
 }
 

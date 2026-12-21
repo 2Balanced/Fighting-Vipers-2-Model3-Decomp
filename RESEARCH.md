@@ -1366,6 +1366,43 @@ the cast seemed to call for has no sign left. `name_letter_step` keeps the type 
 in `variables.txt`; `name_cube_input` comes out only with a list, and three bytes are free
 between it and `name_letters`, so one to three numbers fit.
 
-Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
-that keep their address, the variables and tables whose names say only what can be seen, the 2D
+Done 2026-12-21: the last 24 names made of an address, 10 empty functions and 14 unused moves.
+Nothing new was found out about them; the names say where they stand. An empty function that
+nothing calls is `empty_after_<the function before it>`, an unused move that is like no move in
+use is `unused_after_<the move before it>`, and where several follow one another the later ones
+end in `_2`, `_3`. The comments keep what is known: for the functions their two neighbours, for
+the moves their frames and events. The function before can itself be empty
+(`jump_off_wall_empty`, `game_main_empty`, `cam_result`); the rule takes it all the same. No
+name in `src/`, `include/` or `config/` is made of an address now, and the tracker counts all
+2,295 routines as named.
+
+| Name | Was |
+|---|---|
+| `empty_after_jump_off_wall_empty` | `F_4B360` |
+| `empty_after_count_continue` | `F_6FF7C` |
+| `empty_after_cam_result` | `F_6B148` |
+| `empty_after_set_view_for_model` | `F_5B458` |
+| `empty_after_game_main_empty` | `F_3921C` |
+| `empty_after_game_main_empty_2` | `F_39220` |
+| `empty_after_motion_get_origin` | `F_53DFC` |
+| `empty_after_motion_get_origin_2` | `F_53E00` |
+| `empty_after_motion_get_origin_3` | `F_53E04` |
+| `empty_after_zanzou_debug` | `F_4497C` |
+| `unused_after_AK_TA_KAMAE` | `unused_B7CE4` |
+| `unused_after_NODO_YARARE_02_WA` | `unused_C1734` |
+| `unused_after_OKOSHI_B_UP_NA` | `unused_C17A0` |
+| `unused_after_OKOSHI_UN_NA` | `unused_C17FC` |
+| `unused_after_OKOSHI_UP_NA` | `unused_C18A8` |
+| `unused_after_SUI_DRK_012_01` | `unused_C4F4C` |
+| `unused_after_SUI_DRK_012_01_2` | `unused_C4F64` |
+| `unused_after_SUI_DRP_092_01` | `unused_C5058` |
+| `unused_after_SUI_DRP_092_01_2` | `unused_C5078` |
+| `unused_after_SUI_DRP_092_01_3` | `unused_C50BC` |
+| `unused_after_TOM_NSTART` | `unused_CC5CC` |
+| `unused_after_TOM_NSTART_2` | `unused_CC5E8` |
+| `unused_after_TOM_NSTART_3` | `unused_CC600` |
+| `unused_after_TA_USKI_PU` | `unused_CDBC4` |
+
+Next: nothing is left on this list. Open questions stand in the sections above (the functions,
+variables, tables and moves whose names say only where they stand or who writes them, the 2D
 graphics).

@@ -982,3 +982,11 @@ prototype `clear_text_layer(void)` in window.c, where the four calls with a numb
 the register anyway; and in name_entry_input the pad read into a local before the store.
 30 forms were compiled, each as its whole file in both revisions. MATCHING.md has the table.
 No name in `src/game` is used through a cast now.
+
+## The last address names: empty functions and unused moves (2026-12-21)
+
+The 10 empty functions that nothing calls are `empty_after_<the function before it>`, the 14
+unused moves that are like no move in use `unused_after_<the move before it>`; later ones of a
+row end in `_2`, `_3`. RESEARCH.md has the list of old and new names. With the 54 of the data
+before them, no name in the sources is made of an address any more. The tools still make such
+a name for an address that has none (`tools/fv2.py`), which no address needs now.

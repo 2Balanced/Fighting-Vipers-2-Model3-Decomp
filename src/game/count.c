@@ -130,7 +130,7 @@ void count_continue(void)
 /* Nothing, and nothing calls it or points to it. It lies between count_continue and count_frame.
    An empty function between two of one subject was most likely a hook of that subject whose body
    was compiled out. */
-void F_6FF7C(void)
+void empty_after_count_continue(void)
 {
 }
 

@@ -1671,15 +1671,15 @@ void motion_get_origin(Node *o, int mode, float v)
    motion_get_origin and motion_unpack_keys.
    An empty function between two of one subject was most likely a hook of that subject whose body
    was compiled out. */
-void F_53DFC(void)
+void empty_after_motion_get_origin(void)
 {
 }
 
-void F_53E00(void)
+void empty_after_motion_get_origin_2(void)
 {
 }
 
-void F_53E04(void)
+void empty_after_motion_get_origin_3(void)
 {
 }
 
