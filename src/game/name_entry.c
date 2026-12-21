@@ -479,20 +479,22 @@ void name_entry_init(void)
 
 unsigned short *name_last_choice_tiles[] = {tiles_name_end, tiles_name_back};
 
-/* Chooses the letters with the stick and draws them. name_letter_step is one number here, while the
-   older name entry above reads it as a list (name_cube_input does not come out otherwise). */
+/* Chooses the letters with the stick and draws them. The stick is read before name_letter_step is
+   cleared: read after it, the store would have to come first, since name_letter_step is a list to
+   this file (name_cube_input needs that). */
 void name_entry_input(void)
 {
     int pad = who_plays != 1;
     int lo = 0, hi = 0, b;
+    int rep = player_pads[pad].repeated;
 
-    (*(signed char *)&name_letter_step) = 0;
-    if (player_pads[pad].repeated & 0x400)
-        (*(signed char *)&name_letter_step) = 1;
-    else if (player_pads[pad].repeated & 0x800)
-        (*(signed char *)&name_letter_step) = -1;
-    if ((*(signed char *)&name_letter_step) != 0)
-        name_letters[name_letter_no] += (*(signed char *)&name_letter_step);
+    name_letter_step[0] = 0;
+    if (rep & 0x400)
+        name_letter_step[0] = 1;
+    else if (rep & 0x800)
+        name_letter_step[0] = -1;
+    if (name_letter_step[0] != 0)
+        name_letters[name_letter_no] += name_letter_step[0];
     switch (name_letter_no) {
     case 0:
         lo = 0;

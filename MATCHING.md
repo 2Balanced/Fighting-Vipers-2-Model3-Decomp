@@ -477,21 +477,26 @@ passes delete anything.
   - Two variables that the program keeps side by side as a list of two are indexed from the
     first: `(&player0_ptr)[1]`, `(&entry1_ptr)[n]->flag` (entry_land_fighters).
 
-  Three names keep a cast, each in one function, because the file's one declaration cannot
-  give both of two uses and no plain form does:
+  No name keeps a cast. The last three were held for signs that two functions of a file once
+  saw two declarations; each was our own source, and went by a plain form on a fourth look
+  (2026-12-21):
 
-  | File, function | Cast | Why |
-  |---|---|---|
-  | cloth.c, draw_shape_cylinder_x | `((void (*)(float))mtx_push)(v[3])` | the length is in the first floating-point register at the call; the ten other calls of the file pass nothing. A prototype with a `float` refuses those ten, a declaration without prototype does not give this call's code, and a prototype inside the function is refused as conflicting with the file's |
-  | window.c, window_close_front | `((void (*)(void))clear_text_layer)()` | called with nothing, while the four `window_move_...` before it pass a number. Without a prototype the four change; a prototype inside the function is refused |
-  | name_entry.c, name_entry_input | `(*(signed char *)&name_letter_step)` | one number here, a list in name_cube_input: stores to the other lists there do not let it stay in a register. A second declaration inside the function is refused |
+  | File, function | The cast | The plain form | What it rests on |
+  |---|---|---|---|
+  | cloth.c, draw_shape_cylinder_x | `((void (*)(float))mtx_push)(v[3])` | `float diff = s->to - s->from;` and `mtx_push();` | The length is worked out in the register in which `mtx_scale` takes it later: the first here, the second and third in draw_shape_cylinder_y and _z beside it. The draft kept it in a local array, which loses that, and the cast gave it back by passing the value |
+  | window.c, window_close_front | `((void (*)(void))clear_text_layer)()` | `extern void clear_text_layer(void);` and `clear_text_layer();` in all five | The prototype was wrong. The four `window_move_...` still have their own parameter in the first register at the call, so passing it and passing nothing are the same code; clear_text_layer takes nothing, as ten other files declare it |
+  | name_entry.c, name_entry_input | `(*(signed char *)&name_letter_step)` | `int rep = player_pads[pad].repeated;` before `name_letter_step[0] = 0;` | The pad is read before the step is cleared. Written after it, the read may not pass a store to a list; written before it, the compiler is free, and puts the store where the image has it |
 
-  Each of these is a sign that the two functions once saw different declarations, which one
-  file does not allow: GCC 2.7.2 refuses a declaration inside a function that disagrees with
-  the file's ("conflicting types"). That in window.c would fit a border between files
-  that is not drawn (RESEARCH.md, "The files of the C half"). The one in cloth.c lies between
-  two functions that call `mtx_push()` plainly, and name_letter_step is a static variable, which
-  one file alone can use: no border explains those two.
+  So none of the three says anything about a border between files, which the cast in window.c
+  had seemed to (RESEARCH.md, "The files of the C half"). What they teach instead:
+  - A value that lives on the stack across a call is first worked out in the register of its
+    next use as an argument. A local array or a cast that moves it elsewhere is a sign of a
+    plain scalar.
+  - When a call seems to pass a different number of arguments than the others, look at what
+    is in the register anyway before doubting the prototype that the rest of the program has.
+  - A store to an element of a list keeps its place before a later read of a structure's
+    field; a store to a plain variable does not. If only a cast to a plain variable gives the
+    order, the read may have come first in the source.
 
   Three more went on a third look (2026-12-21), each by a plain form:
   - `x >= 0 && x <= 1` of a signed number is one unsigned comparison, as `(unsigned)x <= 1`

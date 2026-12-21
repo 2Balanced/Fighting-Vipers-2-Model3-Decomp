@@ -253,7 +253,8 @@ joints that only the assembly half uses lie behind texture's own, with the lists
 objects. So the functions from ramobj_clear_dma_list on may have been a file of their own; a
 soft sign, and the map does not draw it. And `name_letter_step` is a static variable, so the
 two functions of `name_entry.c` that use it as a list and as one number were in one file: no
-border explains that cast.
+border explains that cast. (The cast is gone since, and with it the question: both functions
+use it as a list.)
 
 **What putting the files together needed beyond the map.**
 - *The three register variables in every file.* `cur` (r12), `g` (r14) and `g2` (r15) are declared
@@ -281,7 +282,9 @@ border explains that cast.
   the two functions. (For name_letter_step that is ruled out since: it is a static variable; see
   "The variables in memory" above.) A third look on 2026-12-21 left 3: the casts in `fight_status.c`,
   `texture.c` and `cpu.c` went by plain forms (MATCHING.md has them), those in `cloth.c`,
-  `window.c` and `name_entry.c` stay.
+  `window.c` and `name_entry.c` stayed. A fourth look the same day took those three too, each
+  by a plain form: no cast on a name is left, and what the two in `window.c` and
+  `name_entry.c` seemed to say about borders was our own source, not the program's.
 - *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
   jtag_shift_data are defined in the old style, because later functions of their files call them
   without a prototype in sight. draw_model_if_visible declares pmg_draw_model inside its body for
@@ -310,8 +313,8 @@ build, check_timer1 and player_pads). The files went in one at a time, or togeth
 them shared an old file, with a build of the whole image after each. All 1,124 functions also give
 their code alone, cut out of their file by `tools/funcs.py`.
 
-**What stays open.** The 32 borders by subject and the 10 with soft signs; the files' names; the
-3 names behind a cast; and 532 bytes of constants and 70 of data that no rule
+**What stays open.** The 32 borders by subject and the 10 with soft signs; the files' names;
+and 532 bytes of constants and 70 of data that no rule
 and no use ties to a file (`place` in the map).
 
 ### The older revision
@@ -1349,6 +1352,19 @@ that structure's last field. `written_only_after_fx_object_count` has three writ
 by `state_game_int`, and `fx14_written_only` is set by `fx14_init` and `fx14_move`. The local
 model was not asked this time: the names follow from the rule and the uses, and it had argued
 before that two of these should not get a name with a meaning.
+
+Done 2026-12-21: the last three casts. All went by plain forms (MATCHING.md, "Calls and
+prototypes", has the table and what each rests on); both images are the same.
+`draw_shape_cylinder_x` has a plain `float` as its two neighbours have, and `mtx_push()` gets
+nothing. `window.c` declares `clear_text_layer(void)` as ten other files do: the four functions
+that seemed to pass a number have their own parameter in that register anyway.
+`name_entry_input` reads the pad into a local before it clears `name_letter_step`, which is a
+list to the whole file now. 30 forms were compiled for the three, each as its whole file in
+both revisions. Two things this corrects: the entry above on the casts said that each form
+the original could have had was tried, which was not so; and the border in `window.c` that
+the cast seemed to call for has no sign left. `name_letter_step` keeps the type of one number
+in `variables.txt`; `name_cube_input` comes out only with a list, and three bytes are free
+between it and `name_letters`, so one to three numbers fit.
 
 Next: nothing is left on this list. Open questions stand in the sections above (the 10 functions
 that keep their address, the variables and tables whose names say only what can be seen, the 2D

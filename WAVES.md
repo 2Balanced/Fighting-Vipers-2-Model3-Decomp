@@ -973,3 +973,12 @@ where several write it, `..._never_written_<n>` for one that is read and never w
 list of old and new names in RESEARCH.md. The sections above keep the names of their time.
 Declaration lines that grew past 110 columns were cut in two, in the same order. 14 unused moves
 and 10 empty functions are the names made of an address that are left.
+
+## The last three casts (2026-12-21)
+
+All three went by plain forms, found by reading the two assembly texts side by side instead of
+trying declarations: a plain `float` in draw_shape_cylinder_x, as its neighbours have; the
+prototype `clear_text_layer(void)` in window.c, where the four calls with a number had it in
+the register anyway; and in name_entry_input the pad read into a local before the store.
+30 forms were compiled, each as its whole file in both revisions. MATCHING.md has the table.
+No name in `src/game` is used through a cast now.

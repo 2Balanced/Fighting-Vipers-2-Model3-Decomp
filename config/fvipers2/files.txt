@@ -89,7 +89,8 @@
 #
 # What the files needed beyond the map is in the lines 'has' below and, in full, in RESEARCH.md
 # ("The files of the C half"): the names that functions of one file declared in two ways (549), most
-# settled by one declaration, 76 by a cast where one function or another uses them.
+# settled by one declaration, 76 at first by a cast where one function or another used them; all
+# of those went by the right declaration or a plain form since.
 #
 # file NAME  (N functions)
 #   rodata LO-HI/ALIGN  data LO-HI/ALIGN   its blocks in the image: HI is the end of its last item, and

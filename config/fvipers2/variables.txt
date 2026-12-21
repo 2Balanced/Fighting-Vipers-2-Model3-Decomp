@@ -11328,7 +11328,7 @@
 0x580B42 name_rude u8 1: the name was one of those that FV2 replaces
 0x580B44 entry_name char[4] The name that was entered
 0x580B48 name_letter_no s8 Name entry: which letter is being chosen
-0x580B49 name_letter_step s8 1 the next letter of the alphabet is asked for, -1 the one before, 0 neither
+0x580B49 name_letter_step s8 1 the next letter of the alphabet is asked for, -1 the one before, 0 neither. name_entry.c declares it as a list, as name_cube_input needs; three bytes are free behind it, so it may have held up to three
 0x580B4C name_letters s8[4] The letters chosen, as indexes into letter_pictures or letter_models
 0x580B50 name_cube_xstep s16 The older name entry: how far the cube turns round x in a frame
 0x580B52 name_cube_ystep s16 The older name entry: how far the cube turns round y in a frame

@@ -32,7 +32,7 @@ extern void pads_init(void);
 extern void pads_set_repeat(int, int);
 extern void read_pads(void);
 extern void pads_step(void);
-extern void clear_text_layer(int);
+extern void clear_text_layer(void);
 extern void draw_text(char *, unsigned char *, int, int, int, int);
 
 int value_get_int(char *, int *, unsigned int);
@@ -501,7 +501,7 @@ int window_change_value(int id, int fast, int d)
 void window_move_up(int x)
 {
     if (x != -1) {
-        clear_text_layer(x);
+        clear_text_layer();
         if (windows[x]->y != 0)
             windows[x]->y--;
     }
@@ -513,7 +513,7 @@ void window_move_down(int i)
     Window *p;
 
     if (i != -1) {
-        clear_text_layer(i);
+        clear_text_layer();
         p = windows[i];
         if (p->y + p->h + 3 <= 0x3E)
             p->y++;
@@ -526,7 +526,7 @@ void window_move_left(int i)
     Window *o;
 
     if (i != -1) {
-        clear_text_layer(i);
+        clear_text_layer();
         o = windows[i];
         if (o->x != 0)
             o->x--;
@@ -539,7 +539,7 @@ void window_move_right(int idx)
     Window *p;
 
     if (idx != -1) {
-        clear_text_layer(idx);
+        clear_text_layer();
         p = windows[idx];
         if (p->x + p->w + 3 <= 0x3E)
             p->x++;
@@ -569,9 +569,7 @@ int window_double_press(unsigned int a, unsigned int b, int *state, unsigned int
     return 0;
 }
 
-/* Closes the front window, unless it is the main menu; the next one in the pile comes to the front.
-   clear_text_layer is called without the number that the four functions above pass (its own code
-   takes none), so the call says it with a cast. */
+/* Closes the front window, unless it is the main menu; the next one in the pile comes to the front. */
 void window_close_front(void)
 {
     int i;
@@ -579,7 +577,7 @@ void window_close_front(void)
 
     i = window_get_front();
     if (i != 0) {
-        ((void (*)(void))clear_text_layer)();
+        clear_text_layer();
         o = windows[i];
         o->state = 0;
         o->order = 0;

@@ -922,17 +922,14 @@ void draw_shape_ball(Shape *s)
     mtx_pop();
 }
 
-/* Draws the cylinder along x that stands for a part of the body. The length is in the first number
-   register when mtx_push is called, as if it were passed; nowhere else does mtx_push get anything, so
-   the call says it with a cast. */
+/* Draws the cylinder along x that stands for a part of the body. */
 void draw_shape_cylinder_x(Shape *s)
 {
-    float v[4];
+    float diff = s->to - s->from;
 
-    v[3] = s->to - s->from;
-    ((void (*)(float))mtx_push)(v[3]);
+    mtx_push();
     mtx_translate(s->from, s->y, s->z);
-    mtx_scale(v[3], s->r, s->r);
+    mtx_scale(diff, s->r, s->r);
     mtx_rot_z_back(0x4000);
     pmg_draw_model(0x12d6);
     mtx_pop();
