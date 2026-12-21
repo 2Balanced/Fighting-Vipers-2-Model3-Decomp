@@ -34,6 +34,15 @@
 #   32 by subject only: the rules allow the two files to be one, and the border anywhere in a range
 # Inside the files the rules rule out a border at 202 of the 1,068 places between two functions.
 #
+# The 32 by subject are final (2026-12-21). Every hard rule below was applied at each of them, and so
+# was every other kind of evidence that came to mind: the variables in memory, padding among them,
+# the calls across each place, names declared in two ways, old-style definitions, habits of writing,
+# the older revision (RESEARCH.md has the table). None of it speaks there. The two files of such a
+# border give the same image as one file would, and with the border at any place of its range: the
+# image keeps a border only where a file had constants, data or variables of its own at its edge.
+# So these 32 are drawn where the subject changes, and are a reading, not a finding. The same holds
+# for the names of all 56 files.
+#
 # The build and the rounding. Today's assembler does not round a section's size up, so the build does
 # not leave the layout to it: each file's first lines give the address of its code (FUNC), its
 # constants (RODATA) and its data (DATA), and the link script puts every block there. The zero bytes

@@ -1,5 +1,11 @@
 # Fighting Vipers 2 — matching-decompilation feasibility
 
+**State, 2026-12-21: complete.** These notes began as a study of whether the game could be
+decompiled; sections 1 to 5 are that study as it stood on the first day and are left as written
+(the plan in section 5 speaks of 784 C functions; there are 1,124). Section 6 is what was found
+and done since, in order, each entry with its date. "What is done, and what is left" at the
+end is the summary.
+
 Research notes, 2026-12-18. Everything below was measured on our own dumps
 unless marked as coming from the web. Reproduce with the scripts in `tools/`.
 
@@ -283,7 +289,7 @@ use it as a list.)
   "The variables in memory" above.) A third look on 2026-12-21 left 3: the casts in `fight_status.c`,
   `texture.c` and `cpu.c` went by plain forms (MATCHING.md has them), those in `cloth.c`,
   `window.c` and `name_entry.c` stayed. A fourth look the same day took those three too, each
-  by a plain form: no cast on a name is left, and what the two in `window.c` and
+  by a plain form: no cast that stood in for a second declaration is left, and what the two in `window.c` and
   `name_entry.c` seemed to say about borders was our own source, not the program's.
 - *Old-style definitions.* load_texture_list, jtag_clock, jtag_scan, jtag_scan_compare and
   jtag_shift_data are defined in the old style, because later functions of their files call them
@@ -313,9 +319,14 @@ build, check_timer1 and player_pads). The files went in one at a time, or togeth
 them shared an old file, with a build of the whole image after each. All 1,124 functions also give
 their code alone, cut out of their file by `tools/funcs.py`.
 
-**What stays open.** The 32 borders by subject and the 10 with soft signs; the files' names;
-and 532 bytes of constants and 70 of data that no rule
-and no use ties to a file (`place` in the map).
+**What cannot be known from the image.** The 32 borders by subject are final as that: every
+hard rule was applied at each, every other kind of evidence in the table above was tested, and
+none speaks there. Two such files give the same image as one, and with the border at any place
+of its range, so the image cannot decide; they are drawn where the subject changes. The 10 with
+soft signs are likelier than not, and no more. The files' names are ours. And 532 bytes of
+constants and 70 of data are tied to a file by no rule and no use (`place` in the map): each
+could as well be its other neighbour's. Only the original's sources or object files would
+settle any of this.
 
 ### The older revision
 `fvipers2o` is the same program two weeks earlier: its build stamp says 13 March, 15:33, where this
@@ -1403,6 +1414,46 @@ name in `src/`, `include/` or `config/` is made of an address now, and the track
 | `unused_after_TOM_NSTART_3` | `unused_CC600` |
 | `unused_after_TA_USKI_PU` | `unused_CDBC4` |
 
-Next: nothing is left on this list. Open questions stand in the sections above (the functions,
-variables, tables and moves whose names say only where they stand or who writes them, the 2D
-graphics).
+Done 2026-12-21: the 32 borders by subject written down as final. No new kind of evidence
+came to mind after the pass over the variables in memory; `config/fvipers2/files.txt` and "The
+files of the C half" above say plainly that these borders are a reading, that every hard rule
+was tried, and that the image is the same either way. The classes stay 7 decided, 6 needed, 10
+with soft signs, 32 by subject.
+
+Next: nothing.
+
+### What is done, and what is left
+
+**Built from source, and identical.** The whole program image of revision A but its 2D
+graphics: 478,016 bytes of code (1,124 C functions of the game, 8 of the C library, 1,143
+hand-written assembly routines, 20 vector stubs) and 892,826 bytes of tables and texts. Every
+build links it and compares it with the original, byte for byte. The older revision
+(`fvipers2o`) comes from the same sources with 21 conditionals and is identical too. Every
+routine has a name and a comment, every variable, table and text a name and a row in
+`variables.txt`; no name is made of an address, and no cast stands in for a declaration that
+the file could not give (ordinary conversions of pointers remain, as in any C).
+
+**Left on purpose.**
+- The 2D graphics (0x12F284 to 0x274248, 1,331,140 bytes) are data, not program. Every build
+  copies them from the builder's own dump; the places in them that code draws have names.
+- The hand-written assembly stays assembly, as it was in the original.
+- Only the program image was in scope: not the models, textures and motions of the other ROMs,
+  not the sound program, not the Dreamcast version (section 3), which served as a reference.
+
+**What the image does not say.** A build that matches shows that the source gives the same
+bytes, not that it is the source that was written.
+- *Names.* A few are the program's own (tasks, messages, the words of the debug windows); the
+  rest are ours, and the comments are readings of the code. For 54 variables and tables, 10
+  empty functions and 14 unused moves nothing shows a purpose: their names say only what they
+  hold, where they stand or who writes them. Fields of the structures that no code explains
+  have a letter and their offset.
+- *Files.* The functions' order is the image's. Of the 55 borders between the 56 C files 13
+  are fixed by the image (7 at one place, 6 within a range), 10 have soft signs and 32 are by
+  subject; the files' names are ours.
+- *The C itself.* Many forms give the same code, and the one here is the plainest that was
+  found. Five functions hold a test that does nothing, where the original had some test whose
+  question can't be read any more (MATCHING.md, "Stand-ins"). Types in `variables.txt` are
+  the ones the uses show; a C file declares a variable otherwise where only that gives the code.
+- *Single questions.* What the first two numbers of `real3d_send_memory_layout` are, why the
+  build stamp's name gained a `p`, what the unused tables and the written-only variables were
+  for. Another version of the game, or its sources, could answer them; this image does not.

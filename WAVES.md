@@ -14,6 +14,11 @@ C into exactly the original bytes.
 The model matched 574 of the 1,116 C functions. The interactive map shows which ones
 ("Colour by: How it was made").
 
+State, 2026-12-21: the work is finished. The sections below are a log, each as it stood on its
+day: counts and names in them are those of that day (1,116 C units became 1,124 functions
+with the last splits, and names made of an address that a section mentions have other names
+now; RESEARCH.md has the lists). The last section says where it ended.
+
 ## The wave tool
 
 `tools/wave.py` decompiles a batch of functions in one process:
@@ -981,7 +986,8 @@ trying declarations: a plain `float` in draw_shape_cylinder_x, as its neighbours
 prototype `clear_text_layer(void)` in window.c, where the four calls with a number had it in
 the register anyway; and in name_entry_input the pad read into a local before the store.
 30 forms were compiled, each as its whole file in both revisions. MATCHING.md has the table.
-No name in `src/game` is used through a cast now.
+No cast in `src/game` stands in for a second declaration now; ordinary conversions of
+pointers remain.
 
 ## The last address names: empty functions and unused moves (2026-12-21)
 
@@ -990,3 +996,19 @@ unused moves that are like no move in use `unused_after_<the move before it>`; l
 row end in `_2`, `_3`. RESEARCH.md has the list of old and new names. With the 54 of the data
 before them, no name in the sources is made of an address any more. The tools still make such
 a name for an address that has none (`tools/fv2.py`), which no address needs now.
+
+## Where it ended (2026-12-21)
+
+The 32 borders of the file map that rest on subject were written down as final: no kind of
+evidence was left to try, and the image is the same with them drawn elsewhere. With that the
+list of next steps is empty.
+
+- Built from source and byte-identical, in both revisions: all code (1,124 + 8 C functions,
+  1,143 assembly routines, the boot code) and all tables and texts. The 2D graphics stay data
+  from the builder's dump, on purpose.
+- Every routine, variable, table and text has a name and a note; none is named by its address,
+  and no cast stands in for a declaration.
+- What the image cannot say stays unsaid: what 78 things without a visible purpose were for
+  (their names give place or writer only), where 42 of the 55 file borders really were, what
+  the files were called, and what five lost tests asked. RESEARCH.md, "What is done, and what
+  is left", has the full list.

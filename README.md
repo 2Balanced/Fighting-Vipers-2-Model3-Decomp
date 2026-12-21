@@ -22,11 +22,25 @@ up to date.
 
 [map]: https://2balanced.github.io/Fighting-Vipers-2-Model3-Decomp/
 
-The whole program is source now (2026-12-19): the compiled C (1,124 functions of the game
-and the 8 of the C library), the hand-written assembly (1,143 routines), and the tables and
-texts. All routines have a comment on what they do, and all but 10 of the C functions have a name.
-The 2D graphics still come from the original image, so building needs your own dump.
-This repository contains no game files.
+**The decompilation is complete** (2026-12-21). The whole program is source: the compiled C
+(1,124 functions of the game and the 8 of the C library), the hand-written assembly (1,143
+routines), and the tables and texts. It builds to the original image byte for byte, and with
+one switch to the image of the older revision. Every routine has a name and a comment on what
+it does, and every variable and table a name and a note on what it holds.
+
+What that does and does not mean:
+
+- **Left as data on purpose:** the 2D graphics. They are pictures, not program, and every
+  build copies them from your own dump, so building needs one. This repository contains no
+  game files.
+- **Not in scope:** the other ROMs (models, textures, motions, sound) and the Dreamcast version.
+- **Not knowable from the image:** a matching build proves that this source gives the same
+  bytes, not that it is the source SEGA wrote. Most names and all comments are our reading.
+  Where nothing shows what a thing is for, its name says only where it stands or who writes it.
+  Which functions shared a source file is fixed by the image for 13 of the 55 borders between
+  the C files and is a reading by subject for the rest. Five functions hold a test whose
+  original question can't be recovered. [RESEARCH.md](RESEARCH.md) lists all of this under
+  "What is done, and what is left".
 
 | Read | About |
 |---|---|
@@ -199,7 +213,7 @@ tasks' (`src/data/tasks.s`), messages that name themselves, and debug windows th
 flags, fields and variables (`src/data/menus.s`). The others are ours.
 
 To rename something, change it in `config/fvipers2/symbols.txt` or `variables.txt` and in the
-sources that use it. The name of a C file doesn't change: it is the address of its first function.
+sources that use it. The files of `src/libc/` are named by the address of their function.
 
 The type in `variables.txt` is the right one. A C file can declare a variable in another way, for
 instance an unsigned byte as a signed one or a record as an array, because only then does the

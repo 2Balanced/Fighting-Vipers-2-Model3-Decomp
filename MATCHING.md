@@ -8,6 +8,12 @@ the progress page). RESEARCH.md has
 the history (how the compiler was found,
 which gaps it had), this file is the reference.
 
+State, 2026-12-21: all 1,132 C functions give the original's code, in both revisions, and no
+rule here is waiting for a case. What a match does not show is said where it applies: many
+forms of C give the same code, so the form in `src/game/` is the plainest one found, not
+known to be the one that was written, and five functions hold a stand-in for a test that
+can't be read any more ([stand-ins](#stand-ins)).
+
 Contents: [where to start](#where-to-start) ·
 [passes](#the-passes-in-order) · [loads and known values](#loads-and-known-values-cse) ·
 [order of instructions](#order-of-instructions-the-scheduler) ·
@@ -477,9 +483,10 @@ passes delete anything.
   - Two variables that the program keeps side by side as a list of two are indexed from the
     first: `(&player0_ptr)[1]`, `(&entry1_ptr)[n]->flag` (entry_land_fighters).
 
-  No name keeps a cast. The last three were held for signs that two functions of a file once
-  saw two declarations; each was our own source, and went by a plain form on a fourth look
-  (2026-12-21):
+  No name keeps such a cast (ordinary conversions of pointers remain, as in any C: a list of
+  bytes read as words, a text buffer that adv.c uses for a float). The last three were held
+  for signs that two functions of a file once saw two declarations; each was our own source,
+  and went by a plain form on a fourth look (2026-12-21):
 
   | File, function | The cast | The plain form | What it rests on |
   |---|---|---|---|
